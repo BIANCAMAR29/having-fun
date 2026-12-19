@@ -2470,7 +2470,9 @@ function cyLights(nw,off){if(nw<.05)return;if(cgSignX>-120&&cgSignX<W+200){x.sav
 // Obstacles are striped red and black like the Parque de Bombas, or pastel criollo houses. Lights are collected while drawing
 // (pcL) and switched on after dark in pcLights.
 const PCP=4030,PCR='#d42a2e',PCK='#1c1517';let pcOn={},pcL=[],pcR=[],vjRun=null,vjDone=true;
-const pcLt=(px,py,r,c)=>pcL.push([px,py,r,c]),pcWin=(px,py,w,h)=>pcR.push([px,py,w,h]);
+const pcLt=(px,py,r,c)=>pcL.push([px,py,r,c]),pcWin=(px,py,w,h)=>pcR.push([px,py,w,h,wrap(px+wOff,wP)]);
+// which windows are lit is decided by where they are on the street, not on the screen, so they don't flicker as the street scrolls
+let wOff=0,wP=1e9;
 // horizontal red/black boards
 function pcStripes(x0,y0,w,h,s){x.fillStyle=PCR;x.fillRect(x0,y0,w,h);x.fillStyle=PCK;for(let y=y0+s;y<y0+h;y+=s*2)x.fillRect(x0,y,w,Math.min(s,y0+h-y))}
 // corner pilasters checkered red/black
@@ -2744,7 +2746,7 @@ function pcGuancha(gx,by){// La Guancha: the sea, the marina, the boardwalk with
   for(let k=0;k<7;k++){const lx=l+100+k*96;x.fillStyle='#2aa89a';x.fillRect(lx-1,446,2,40);x.fillRect(lx-5,446,10,1.4);x.fillStyle='#fff4d0';for(const d of[-5,5]){x.beginPath();x.arc(lx+d,448,1.6,0,7);x.fill();pcLt(lx+d,448,12,'#ffd27a')}}
   pcSabalo(l+700,478);
   x.restore();if(l<W-60&&r>60)pcOn.guancha=true}
-function pcStrip(off){const o=off*1.6;pcR.length=0;
+function pcStrip(off){const o=off*1.6;pcR.length=0;wOff=o;wP=PCP;
   for(let k=-1;k<2;k++){const base=k*PCP-wrap(o,PCP);if(base>W+20||base+PCP<-20)continue;
     // the ground along the strip: plaza paving, then street, then the boardwalk area
     {const a=Math.max(-20,base),b2=Math.min(W+20,base+2200);if(b2>a){x.fillStyle='#c4a49a';x.fillRect(a,488,b2-a,14);x.fillStyle='#e8e2d8';x.fillRect(a,488,b2-a,2)}}
@@ -2761,7 +2763,7 @@ function pcStrip(off){const o=off*1.6;pcR.length=0;
 
 // --- obstacles: Parque de Bombas towers, or criollo houses with balconies ---
 const PCHC=[['#f2b8c2','#fbf4ee','#c8d0d0'],['#a8d8ea','#fbf8f0','#2f6a5a'],['#f4dd8e','#fbf8f0','#3a5a8a'],['#bfe3c0','#fbf8f0','#8a4a3a'],['#f6c7a0','#fbf8f0','#2f6a5a'],['#e2d4f0','#fbf8f0','#3a5a8a'],['#ece2cc','#d0463a','#2a2422']];
-function pcObstacle(tr){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
+function pcObstacle(tr){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;wOff=sd*997-px;wP=1e9;
   if(sd<.55){// striped tower, hanging from the top and standing from the ground
     pcStripes(px,-20,TW,g-8+20,3.4);pcCheck(px,-20,4,g-8+20,3.4);pcCheck(px+TW-4,-20,4,g-8+20,3.4);
     for(let y=g-44;y>-30;y-=52){pcFan(cx,y,8);x.fillStyle='#8a1a1e';x.fillRect(cx-6,y,12,14)}
@@ -2849,7 +2851,7 @@ function pcVejigante(vx,fy,c,po=0){const ph=t*.3+po,bob=Math.abs(Math.sin(ph))*3
   const sw=Math.sin(ph)*6;x.strokeStyle='#8a6a4a';x.lineWidth=.8;x.beginPath();x.moveTo(22,-12);x.lineTo(30+sw*.3,-24);x.stroke();x.fillStyle='#f0e8c8';x.beginPath();x.ellipse(32+sw*.4,-28,4,5.4,.3,0,7);x.fill();
   x.restore()}
 function pcLights(nw,off){if(nw<.05){pcL.length=0;return}x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw*.85;
-  for(const[rx,ry,w,h]of pcR){if(hash(rx*.13+ry*.7)<.55){x.fillStyle='#ffcf7a';x.fillRect(rx,ry,w,h)}}
+  for(const[rx,ry,w,h,kk]of pcR){if(hash(kk*.13+ry*.7)<.55){x.fillStyle='#ffcf7a';x.fillRect(rx,ry,w,h)}}
   x.globalAlpha=nw;for(const[lx,ly,r,c]of pcL){glow(lx,ly,0,r,c+'aa',c+'00');x.fillStyle='#fff8e8';x.beginPath();x.arc(lx,ly,Math.min(1.4,r*.1),0,7);x.fill()}
   x.restore();pcL.length=0;pcFireworks(nw)}
 function pcFireworks(nw){x.save();x.globalCompositeOperation='lighter';for(const r of rockets){x.globalAlpha=nw;x.fillStyle='#ffe6a0';x.fillRect(r.x-.6,r.y,1.2,5)}
@@ -2859,7 +2861,7 @@ function pcBack(off){pcOn={};pcHills(off);pcStrip(off)}
 const RNP=5800;
 function rnStar(cx,cy,r){x.beginPath();for(let k=0;k<10;k++){const q=k%2?r*.42:r,a=-Math.PI/2+k*Math.PI/5;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.fill()}
 function rnFlag(fx,fy,w,h,wv){for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.beginPath();x.moveTo(fx,fy+k*h/5);x.lineTo(fx+w,fy+k*h/5+wv);x.lineTo(fx+w,fy+(k+1)*h/5+wv);x.lineTo(fx,fy+(k+1)*h/5);x.fill()}x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+h*.85,fy+h/2+wv*.4);x.lineTo(fx,fy+h);x.fill();x.fillStyle='#fff';rnStar(fx+h*.3,fy+h/2+wv*.15,h*.2)}let rnOn={},rnR=[],rnL=[];
-let rnS=null;const rnM=(a,b)=>rnS?[rnS[0]+(a-rnS[0])*rnS[2],rnS[1]+(b-rnS[1])*rnS[2]]:[a,b],rnLt=(lx,ly,r,c)=>{const[a,b]=rnM(lx,ly);rnL.push([a,b,r*(rnS?rnS[2]:1),c])},rnW=(a,b,w,h)=>{const[p,q]=rnM(a,b),k=rnS?rnS[2]:1;rnR.push([p,q,w*k,h*k])};
+let rnS=null;const rnM=(a,b)=>rnS?[rnS[0]+(a-rnS[0])*rnS[2],rnS[1]+(b-rnS[1])*rnS[2]]:[a,b],rnLt=(lx,ly,r,c)=>{const[a,b]=rnM(lx,ly);rnL.push([a,b,r*(rnS?rnS[2]:1),c])},rnW=(a,b,w,h)=>{const[p,q]=rnM(a,b),k=rnS?rnS[2]:1;rnR.push([p,q,w*k,h*k,wrap(a+wOff,wP)])};
 // the sea out to the horizon, with Isla Desecheo far out and the sun's path on the water at sunset
 let rnSun=null,rnVerde=false,rnFlashT=-1;
 // a wave out at sea, like Tres Palmas: a right-hander, so from the beach it peels to the LEFT,
@@ -3102,7 +3104,7 @@ function rnCastillo(cx,by){const S='#9a9a92';x.fillStyle=S;x.fillRect(cx-7,by-62
 // Tres Palmas: the three palms on the green field with the wooden fence, where the big waves break
 function rnTresPalmas(px,by){x.fillStyle='#7ab04a';x.beginPath();x.ellipse(px+60,by,110,8,0,Math.PI,0);x.fill();coco(px,by,0);coco(px+60,by,1);coco(px+135,by,2);
   x.strokeStyle='#8a6a4a';x.lineWidth=1.4;x.beginPath();for(let q=-30;q<160;q+=14){x.moveTo(px+q,by);x.lineTo(px+q,by-12)}x.moveTo(px-30,by-9);x.lineTo(px+156,by-9);x.moveTo(px-30,by-4);x.lineTo(px+156,by-4);x.stroke();if(px>0&&px<W-100)rnOn.trespalmas=true}
-function rnStrip(off){const o=off*1.3;rnR.length=0;rnFaroX=-999;
+function rnStrip(off){const o=off*1.3;rnR.length=0;wOff=o;wP=RNP;rnFaroX=-999;
   for(let k=-1;k<2;k++){const base=k*RNP-wrap(o,RNP);if(base>W+20||base+RNP<-20)continue;const at=(lx,fn,w)=>{const px=base+lx;if(px>-w&&px<W+w)fn(px)};
     const sc=(lx,by,k,fn,w)=>at(lx,px=>{x.save();x.translate(px,by);x.scale(k,k);x.translate(-px,-by);rnS=[px,by,k];fn(px);rnS=null;x.restore()},w*k);
     // the green hills of Rincón behind the town and El Faro, dotted with houses
@@ -3185,7 +3187,7 @@ function rnFront(){const so=streetX();const fg=x.createLinearGradient(0,GROUND,0
 function rnLights(nw,off){if(rnSun){const p=dayC%1,k=rnSun[1]*Math.min(1,.25+Math.max(0,p-.56)*12);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=k*.55;const lg=x.createLinearGradient(0,0,0,GROUND);lg.addColorStop(0,'#3a0a4a');lg.addColorStop(.35,'#a01a4a');lg.addColorStop(.62,'#e05020');lg.addColorStop(.72,'#c06020');lg.addColorStop(1,'#5a1a3a');x.fillStyle=lg;x.fillRect(-20,0,W+40,GROUND);x.globalAlpha=rnSun[1]*.1;x.fillStyle='#ff7a3a';x.fillRect(-20,0,W+40,H);if(rnFlashT>=0&&t-rnFlashT<80&&t>=rnFlashT){const a=Math.sin(Math.PI*(t-rnFlashT)/80);x.globalAlpha=a;glow(rnSun[0],351,0,40,'#40ff70ff','#20ff5000');glow(rnSun[0],351,0,16,'#a0ffb0ff','#40ff7000');x.fillStyle='#b0ffc0';x.fillRect(rnSun[0]-10,348.6,20,3)}x.restore()}
   if(rnSun&&rnSun[2]<366){const[sx,sv,sy]=rnSun;x.save();x.globalCompositeOperation='lighter';x.beginPath();x.rect(-20,0,W+40,352);x.clip();x.globalAlpha=sv*.9;glow(sx,sy,0,34,'#ffe8a0ff','#ff803000');glow(sx,sy,10,150,'#ff904060','#ff604000');x.restore()}
   if(nw<.05){rnL.length=0;return}x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw*.85;
-  for(const[rx,ry,w,h]of rnR){if(hash(rx*.13+ry*.7)<.6){x.fillStyle='#ffcf7a';x.fillRect(rx,ry,w,h)}}
+  for(const[rx,ry,w,h,kk]of rnR){if(hash(kk*.13+ry*.7)<.6){x.fillStyle='#ffcf7a';x.fillRect(rx,ry,w,h)}}
   x.globalAlpha=nw;for(const[lx,ly,r,c]of rnL){glow(lx,ly,0,r,c+'aa',c+'00');x.fillStyle='#fff8e8';x.beginPath();x.arc(lx,ly,Math.min(1.4,r*.1),0,7);x.fill()}
   if(rnFaroX>-200){const a=t/40,len=260,dx=Math.cos(a);x.globalAlpha=.28*nw*(.4+.6*Math.abs(dx));x.fillStyle='#fff4c0';x.beginPath();x.moveTo(rnFaroX,rnFaroY);x.lineTo(rnFaroX+dx*len,rnFaroY-8+Math.sin(a)*6);x.lineTo(rnFaroX+dx*len,rnFaroY+8+Math.sin(a)*6);x.fill()}
   x.restore();rnL.length=0}
