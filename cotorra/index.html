@@ -101,7 +101,7 @@ const bestKey=()=>mode==='medium'?'cotorraBest':'cotorraBest_'+mode;
 let best=0;function loadBest(){best=0;try{best=+localStorage.getItem(bestKey())||0}catch(e){}}loadBest();
 B.textContent=best;
 let wind=0,st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
-const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Ni Benito me revive de esta!','¡Mano, se me fue la guagua!','Sentí el boom, pero no del perreo intenso 😔'];
+const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Mano, se me fue la guagua!','Sentí el boom, pero no del perreo intenso 😔'];
 const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Eso es, puñeta!','¡Qué chulería!'];
 const crashSJ=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Coño, la sombrilla!','¡Ay, mi madre, el balcón!','¡Se me cayó la piragua!']);
 const braggySJ=braggy.map(s=>s.replace('de El Yunque','del Viejo San Juan'));
@@ -227,13 +227,17 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
   if(o==='pava'){ // pava, cartoon style: the brim curls up into a bowl around a soft dented dome, spiky straw fanning out behind
     x.save();x.translate(10,-18.5);x.rotate(-.12);x.lineJoin='round';
     const OLn='#3a230c',rnd=k=>{const v=Math.sin(k*12.9898)*43758.5453;return v-Math.floor(v)};
-    // spiky loose straw behind the back rim
-    for(let k=0;k<15;k++){const a=Math.PI*(1.02+k*.96/14),rx=Math.cos(a)*15,ry=-1+Math.sin(a)*5,dx=Math.cos(a),dy=Math.sin(a)*.8-.45,l=Math.hypot(dx,dy),L=5.5+rnd(k)*4.5,ux=dx/l,uy=dy/l,nx=-uy,ny=ux;
-      x.fillStyle=k%2?'#e9a93a':'#f4c04e';x.beginPath();x.moveTo(rx+nx*1.1,ry+ny*1.1);x.lineTo(rx+ux*L,ry+uy*L);x.lineTo(rx-nx*1.1,ry-ny*1.1);x.closePath();x.fill();x.strokeStyle=OLn;x.lineWidth=.6;x.stroke()}
+    // loose straw behind the back rim: lots of thin curved blades that taper to a point
+    const blade=(bx,by,ux,uy,L,cu,w,col)=>{const nx=-uy,ny=ux,tx=bx+ux*L+nx*cu,ty=by+uy*L+ny*cu,mx=bx+ux*L*.55+nx*cu*.35,my=by+uy*L*.55+ny*cu*.35;
+      x.fillStyle=col;x.beginPath();x.moveTo(bx+nx*w,by+ny*w);x.quadraticCurveTo(mx+nx*w*.55,my+ny*w*.55,tx,ty);x.quadraticCurveTo(mx-nx*w*.55,my-ny*w*.55,bx-nx*w,by-ny*w);x.closePath();x.fill();
+      x.strokeStyle='#5a3812aa';x.lineWidth=.3;x.stroke()};
+    const SC=['#e9a93a','#f4c04e','#d9962e','#ffd36a'];
+    for(let k=0;k<30;k++){const a=Math.PI*(1.0+k/29),rx=Math.cos(a)*14.6,ry=-1+Math.sin(a)*4.7,dx=Math.cos(a)*1.1,dy=Math.sin(a)*.7-.55,l=Math.hypot(dx,dy);
+      blade(rx,ry,dx/l,dy/l,6+rnd(k)*6,(rnd(k+30)-.5)*3.5,.55+rnd(k+60)*.25,SC[k%4])}
     // inside of the bowl
     x.fillStyle='#c27f25';x.beginPath();x.ellipse(0,-1,15,5,0,0,7);x.fill();x.strokeStyle=OLn;x.lineWidth=.9;x.stroke();
     // the soft dome crown with a dent on top
-    const crown=()=>{x.beginPath();x.moveTo(-7,1.5);x.bezierCurveTo(-7.6,-6.5,-4.2,-10.8,-1.6,-10.2);x.quadraticCurveTo(0,-8.6,1.6,-10.2);x.bezierCurveTo(4.2,-10.8,7.6,-6.5,7,1.5);x.closePath()};
+    const crown=()=>{x.beginPath();x.moveTo(-9,1.5);x.bezierCurveTo(-9.4,-4.5,-6,-8.6,-2,-8.4);x.quadraticCurveTo(0,-7.2,2,-8.4);x.bezierCurveTo(6,-8.6,9.4,-4.5,9,1.5);x.closePath()};
     const cg=x.createLinearGradient(-7,-10,6,1);cg.addColorStop(0,'#ffd36a');cg.addColorStop(1,'#d9952e');x.fillStyle=cg;crown();x.fill();
     x.save();crown();x.clip();x.strokeStyle='#7a4a1a66';x.lineWidth=.45;x.beginPath();for(let xx=-10;xx<10;xx+=1.6){x.moveTo(xx,-12);x.lineTo(xx+5,2);x.moveTo(xx+5,-12);x.lineTo(xx,2)}x.stroke();x.restore();
     x.strokeStyle=OLn;x.lineWidth=.9;crown();x.stroke();
@@ -242,8 +246,9 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
     const lg=x.createLinearGradient(0,-1,0,8);lg.addColorStop(0,'#f6c456');lg.addColorStop(1,'#d48f2a');x.fillStyle=lg;lip();x.fill();
     x.save();lip();x.clip();x.strokeStyle='#7a4a1a77';x.lineWidth=.6;x.beginPath();for(let xx=-16;xx<16;xx+=2.6){x.moveTo(xx,1);x.lineTo(xx+3,8)}x.stroke();x.restore();
     x.strokeStyle=OLn;x.lineWidth=1;lip();x.stroke();
-    // a few loose straws poking out at the sides
-    for(const sg of[-1,1])for(let k=0;k<3;k++){const bx=sg*14.6,by=-1+k*1.4,L=4+k*1.5;x.fillStyle='#f4c04e';x.beginPath();x.moveTo(bx,by-.8);x.lineTo(bx+sg*L,by-1-k*.4);x.lineTo(bx,by+.8);x.closePath();x.fill();x.strokeStyle=OLn;x.lineWidth=.5;x.stroke()}
+    // frayed straw poking out at the sides and along the front edge
+    for(const sg of[-1,1])for(let k=0;k<5;k++){const by=-1.5+k*1.3;blade(sg*14.4,by,sg,(k-1.5)*.12-.15,3.5+rnd(k+sg*9+20)*3,(rnd(k+sg*5)-.5)*2,.5,SC[(k+1)%4])}
+    for(let k=0;k<9;k++){const px=-11+k*2.75,py=6.2-Math.abs(px)*.18;blade(px,py,(px/14)*.4,1,1.6+rnd(k+70)*1.4,(rnd(k+80)-.5)*1.2,.45,SC[k%4])}
     x.restore()}
   if(o==='flag'){ // tiny Puerto Rico flag on a stick: 5 red/white stripes, blue triangle, white star
     const w=Math.sin(t*.25)*1.5;x.strokeStyle='#8a6a40';x.lineWidth=1.4;x.beginPath();x.moveTo(-6,0);x.lineTo(-12,-26);x.stroke();
