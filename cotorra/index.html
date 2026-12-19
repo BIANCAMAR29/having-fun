@@ -376,8 +376,12 @@ function drawBird(){
   x.restore();
 }
 
-function loop(){step();draw();requestAnimationFrame(loop)}
-reset();fit();S.textContent=fact();loop();
+// Fixed 60 steps per second, so the game plays the same on 60 Hz and 120 Hz screens.
+let last=0,acc=0;const STEP=1000/60;
+function loop(ts){if(!last)last=ts;acc+=Math.min(ts-last,100);last=ts;
+  let n=0;while(acc>=STEP&&n<5){step();acc-=STEP;n++}if(n===5)acc=0;
+  draw();requestAnimationFrame(loop)}
+reset();fit();S.textContent=fact();requestAnimationFrame(loop);
 
 // ---- leaderboard (shared through the artifact's database; only for people signed in to Claude) ----
 const NF=document.getElementById('nf'),NI=document.getElementById('nick'),LB=document.getElementById('lb'),LBL=document.getElementById('lbl'),LBN=document.getElementById('lbn'),RN=document.getElementById('rename');
