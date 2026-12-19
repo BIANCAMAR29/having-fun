@@ -116,7 +116,7 @@ function note(f1,f2,at,d,v,pan,peakLate){if(!sound||!ac||ac.state!=='running')re
 function coquiCall(v,p,pan,at){at=at||0;
   note(1150*p,1150*p,at,.10,v,pan,false);            // "co": flat, 100 ms
   note(1950*p,2450*p,at+.125,.15,v*1.1,pan,true)}    // "quí": upward sweep, 150 ms, loudest at the end
-function coqui(){try{coquiCall(.07,1,0);coquiCall(.025,.94,.6,1.1)}catch(e){}}
+function coqui(){try{coquiCall(.07,1,0);if(Math.random()<.4)coquiCall(.025,.94,.6,1.1)}catch(e){}}
 function chorus(){try{const n=1+(Math.random()*3|0);for(let i=0;i<n;i++)coquiCall(.015+Math.random()*.015,.9+Math.random()*.16,Math.random()*1.6-.8,i*(.8+Math.random()*.9))}catch(e){}}
 function squawk(){try{tone(900,450,.22,.12,'sawtooth')}catch(e){}}
 const SB=document.getElementById('snd');
@@ -153,9 +153,9 @@ function step(){
   rainA+=((raining?1:0)-rainA)*.01;
   if(rainA>.02)for(const d of drops){d.y+=d.v;d.x-=1.5;if(d.y>H){d.y=-20;d.x=Math.random()*(W+40)}}
   for(const r of ripples){r.l-=.03;if(r.l<0){r.l=1;r.x=Math.random()*W;r.y=GROUND+12+Math.random()*45}}
-  if(st!=='over'&&t%100===0&&Math.random()<.7)chorus();
+  if(st!=='over'&&t%150===0&&Math.random()<.55)chorus();
   // a frog on screen calls out loud when its speech bubble pops up
-  for(const tr of trees){if(tr.x>-TW&&tr.x<W&&tr.g+GAP+60<GROUND&&(t+Math.floor(tr.seed*400))%160===0)coquiCall(.045,.95+tr.seed*.12,(tr.x/W)*1.4-.7)}
+  for(const tr of trees){if(tr.x>-TW&&tr.x<W&&tr.g+GAP+60<GROUND&&(t+Math.floor(tr.seed*400))%220===0)coquiCall(.045,.95+tr.seed*.12,(tr.x/W)*1.4-.7)}
   for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.022}
   parts=parts.filter(p=>p.l>0);
   if(talk&&st==='play')talk.l--;
@@ -282,7 +282,7 @@ function palm(tr){
   if(b+110<GROUND){const oy=b+95;x.fillStyle='#e7a6e0';for(let k=0;k<5;k++){const a=k*1.256;x.beginPath();x.ellipse(px+5+Math.cos(a)*3.5,oy+Math.sin(a)*3.5,3,1.8,a,0,7);x.fill()}x.fillStyle='#b04aa8';x.beginPath();x.arc(px+5,oy,1.6,0,7);x.fill()}
   if(tr.seed>.55)tody(cx+14,b+6);
   // coquí on lower trunk
-  if(b+60<GROUND)coquiFrog(px+TW-6,b+50+tr.seed*30,(t+Math.floor(tr.seed*400))%160<20);
+  if(b+60<GROUND)coquiFrog(px+TW-6,b+50+tr.seed*30,(t+Math.floor(tr.seed*400))%220<20);
   // bromeliad on upper trunk
   if(g>120){const by=g-70;x.fillStyle='#e8343a';for(let k=-2;k<=2;k++){x.beginPath();x.ellipse(px+4+k*3,by-4,2.5,9,k*.35,0,7);x.fill()}x.fillStyle='#3fa85c';x.beginPath();x.ellipse(px+4,by+4,9,4,0,0,7);x.fill()}
 }
