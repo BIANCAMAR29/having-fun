@@ -119,7 +119,7 @@ const ripples=Array.from({length:10},()=>({x:Math.random()*W,y:GROUND+10+Math.ra
 // Facts follow the setting: El Yunque on the forest levels, storms on Huracán, and the sky at night.
 const FACTS={yunque:['El Yunque averages about 120 inches of rain a year.','El Yunque is the only tropical rainforest in the U.S. National Forest System.','It\u2019s the smallest forest in that system, and one of the most diverse.','El Yunque has been a protected forest since 1903.','El Toro is the highest peak in the Sierra de Luquillo.','El Yunque has four kinds of forest: tabonuco, palo colorado, sierra palm and dwarf forest.','Cotorras nest in tree hollows, like old palo colorado trees, but can\u2019t dig their own.','Hurricane María wiped out El Yunque\u2019s wild cotorras in 2017. Aviary-raised birds are bringing them back.','A 2026 estimate puts El Yunque\u2019s wild cotorras at about 100.','Coquís sing mostly from dusk until dawn.','Puerto Rico\u2019s cucubano fireflies glow from lights near their heads instead of flashing their tails.','Only male coquís sing. The co warns other males and the quí calls to females.','97 kinds of birds live in El Yunque, and 45 of them are migratory.','People often mistake the tiny San Pedrito for a hummingbird.','Sierra palms can grow about 45 feet tall.','Yokahú Tower was built in the early 1960s.','Crested, giant and emerald anoles all live in El Yunque.','The cotorra\u2019s favourite food is sierra palm fruit.','13 of Puerto Rico\u2019s 17 native coquí species live in El Yunque.','The name may come from the Taíno word Yuké, for its cloud-covered peaks.','The cotorra is Puerto Rico\u2019s only native parrot, and it\u2019s endangered.','The little green bird with a red throat is the San Pedrito.','La Coca Falls drops 85 feet onto huge rocks beside the road.','Yokahú Tower is 69 feet tall.'],
   hurricane:['The word hurricane comes from the Spanish hurac\u00e1n, likely from Jurac\u00e1n, a Ta\u00edno storm spirit.','Guabancex was the Ta\u00edno spirit of storms, often shown with arms curling in a spiral.','The Atlantic hurricane season runs from June 1 to November 30.','Hurricane Mar\u00eda hit Puerto Rico near Yabucoa on September 20, 2017, as a Category 4 storm.','Puerto Ricans used to name hurricanes after the saint\u2019s day they hit, like San Ciriaco in 1899 and San Felipe in 1928.','San Felipe II, in 1928, is the only Category 5 hurricane on record to hit Puerto Rico.','In the Northern Hemisphere, hurricanes spin counter-clockwise.','A tropical storm becomes a hurricane when its winds reach 74 mph.','Hurricane Hugo hit El Yunque hard in 1989, and the forest grew back.','The busiest stretch of hurricane season is usually August to October.'],
-  sanjuan:['Construction on El Morro began in 1539.','El Morro and Castillo San Crist\u00f3bal became part of the National Park Service in 1949.','The big lawn in front of El Morro is a favourite spot for flying chiringas.','The garita, a Spanish sentry box on the old city walls, is a symbol of Puerto Rico.','Old San Juan\u2019s blue cobblestones are called adoquines. The story goes that they came over as ship ballast.','Piraguas are named for their pyramid shape. Pirag\u00fceros sell them from colorful pushcarts.','Favourite piragua flavours include frambuesa, tamarindo, coco, pi\u00f1a and ajonjol\u00ed.','La Fortaleza is the oldest executive mansion still in use in the Western Hemisphere.','Calle de la Fortaleza is nicknamed Umbrella Street for the colorful umbrellas hung above it.','Old San Juan\u2019s forts and La Fortaleza are a UNESCO World Heritage Site.','Castillo San Crist\u00f3bal is the largest fort Spain built in the Americas.','The top of El Morro\u2019s lighthouse was destroyed in the 1898 bombardment of San Juan.','A colony of street cats lives along the Paseo del Morro, looked after by volunteers.'],
+  sanjuan:['Construction on El Morro began in 1539.','El Morro and Castillo San Crist\u00f3bal became part of the National Park Service in 1949.','The big lawn in front of El Morro is a favourite spot for flying chiringas.','The garita, a Spanish sentry box on the old city walls, is a symbol of Puerto Rico.','Old San Juan\u2019s blue cobblestones are called adoquines. The story goes that they came over as ship ballast.','Piraguas are named for their pyramid shape. Pirag\u00fceros sell them from colorful pushcarts.','Favourite piragua flavours include frambuesa, tamarindo, coco, pi\u00f1a and ajonjol\u00ed.','La Fortaleza is the oldest executive mansion still in use in the Western Hemisphere.','Calle de la Fortaleza is nicknamed Umbrella Street for the colorful umbrellas hung above it.','Old San Juan\u2019s forts and La Fortaleza are a UNESCO World Heritage Site.','Castillo San Crist\u00f3bal is the largest fort Spain built in the Americas.','The top of El Morro\u2019s lighthouse was destroyed in the 1898 bombardment of San Juan.','A colony of street cats lives along the Paseo del Morro, looked after by volunteers.','The flag door in Old San Juan was painted in 2012 by a group of printmakers. In 2016 it was repainted in black and white as a protest against the federal oversight board.','Some summer days, dust from the Sahara Desert drifts across the Atlantic and turns Puerto Rico\u2019s sky hazy.'],
   night:['On winter evenings, Ori\u00f3n rises in the east after sunset.','Ori\u00f3n\u2019s red shoulder star is Betelgeuse, and his blue-white foot is Rigel.','The three stars of Ori\u00f3n\u2019s belt are Alnitak, Alnilam and Mintaka.','Sirius, the brightest star in the night sky, follows Ori\u00f3n across the sky.','From Puerto Rico, the Pleiades pass almost straight overhead.','From Puerto Rico you can spot the Southern Cross low in the south on spring nights. Most of the mainland U.S. can\u2019t.']};
 const fIdx={};
 function fact(){let k=mode==='hurricane'?'hurricane':place==='sanjuan'?'sanjuan':'yunque';if(nightW()>.5&&Math.random()<.6)k='night';const L=FACTS[k];if(fIdx[k]==null)fIdx[k]=Math.random()*L.length|0;return L[fIdx[k]++%L.length]}
@@ -156,8 +156,8 @@ const FAINT=(()=>{let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;retu
 const LAT=18.3*Math.PI/180;
 function skyXY(ra,dec,lst){let h=(lst-ra)*15;h=((h+180)%360+360)%360-180;const H=h*Math.PI/180,d=dec*Math.PI/180;
   const alt=Math.asin(Math.sin(LAT)*Math.sin(d)+Math.cos(LAT)*Math.cos(d)*Math.cos(H))*180/Math.PI;return[W/2+h*2.6,262-alt*2.3,alt]}
-let rainSaid=false,nightSaid=false;
-function reset(){rainSaid=false;nightSaid=false;dayC=0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
+let rainSaid=false,nightSaid=false,dust=0,kiteDay=false,fw=[],rockets=[];
+function reset(){rainSaid=false;nightSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
 // Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
 function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
 function speed(){const M=MODES[mode];return M.speed+M.dSpeed*level()}
@@ -187,7 +187,7 @@ function unlock(){silentClip();try{if(navigator.audioSession)navigator.audioSess
 function tone(f1,f2,d,v,type,at){if(!sound||!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(at||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d+.05);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.06)}
 let rainG=null,waveG=null;
 // Pause all sound when the page is hidden (app switched, tab changed, phone locked); resume when it's back.
-function quiet(){try{if(rainG)rainG.gain.cancelScheduledValues(0),rainG.gain.value=0;if(waveG)waveG.gain.cancelScheduledValues(0),waveG.gain.value=0;if(ac&&ac.state==='running')ac.suspend()}catch(e){}}
+function quiet(){try{if(rainG)rainG.gain.cancelScheduledValues(0),rainG.gain.value=0;if(waveG)waveG.gain.cancelScheduledValues(0),waveG.gain.value=0;if(salsaG)salsaG.gain.cancelScheduledValues(0),salsaG.gain.value=0;if(ac&&ac.state==='running')ac.suspend()}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();else{try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}}});
 addEventListener('pagehide',quiet);addEventListener('blur',()=>{if(document.hidden)quiet()});
 function rainSound(){if(!ac||ac.state!=='running')return;
@@ -207,6 +207,20 @@ function waveSound(){if(!ac||ac.state!=='running')return;
   if(t%10===0){const sw=Math.pow(Math.max(0,Math.sin(t/210)),2);waveG.gain.setTargetAtTime(sound&&place==='sanjuan'?.006+.03*sw:0,ac.currentTime,.6)}}
 // A pigeon from Parque de las Palomas: a soft, low "hoo-HOO-hoo".
 function coo(){try{tone(330,360,.16,.03,'sine');tone(400,350,.3,.04,'sine',.2);tone(340,300,.22,.025,'sine',.55)}catch(e){}}
+// Salsa drifting down from a balcony at night: 2-3 son clave, tumbao bass and a piano montuno, soft and far away.
+let salsaG=null,salsaT=0,salsaBar=0;
+function sn(f,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02)}
+function salsa(){if(!ac||ac.state!=='running')return;const on=sound&&place==='sanjuan'&&st!=='over'&&mode!=='hurricane'&&nightW()>.4;
+  if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
+  if(t%10===0)salsaG.gain.setTargetAtTime(on?.32*Math.min(1,(nightW()-.4)*3)*(1-rainA*.7):0,ac.currentTime,.8);
+  if(!on){salsaT=0;return}
+  const e=60/190/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
+  const CH=[[261.6,329.6,392],[349.2,440,523.3],[392,493.9,587.3],[349.2,440,523.3]],RT=[65.4,87.3,98,87.3];
+  while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT,c=CH[bar];
+    for(const k of(bar%2?[0,3,6]:[2,4]))sn(2400,s+k*e,.05,.06,'sine');
+    sn(RT[bar],s+3*e,e*2.6,.1,'triangle');sn(RT[(bar+1)%4],s+6*e,e*1.8,.1,'triangle');
+    for(const[k,i]of[[0,0],[1,2],[2,1],[3,0],[5,2],[6,1],[7,0]]){sn(c[i]*2,s+k*e,e*.8,.03,'triangle');if(k%2)sn(c[(i+1)%3]*2,s+k*e,e*.8,.022,'triangle')}
+    salsaT+=8*e}}
 function plink(){try{tone(784,770,.09,.06,'triangle');tone(1175,1160,.12,.045,'triangle',.07)}catch(e){}}
 function whoosh(){try{tone(380,700,.08,.12,'triangle')}catch(e){}}
 // Morning: a faint, far-off rooster "co-co-ro-cóóó" (buzzy tone through a soft filter so it sounds distant).
@@ -347,7 +361,11 @@ function step(){
   if(nightW()<.1)nightSaid=false;
   rainA+=((raining?1:0)-rainA)*.01;
   dayC+=(score/DAY-dayC)*.02;if(st==='play'&&Math.floor(dayC)>dayN){dayN=Math.floor(dayC);rooster()}
-  rainSound();waveSound();
+  rainSound();waveSound();salsa();
+  // fireworks over the bay on some nights in San Juan
+  if(place==='sanjuan'&&st!=='over'&&mode!=='hurricane'&&nightW()>.6&&rainA<.3&&rockets.length<2&&Math.random()<.004)rockets.push({x:40+Math.random()*(W-80),y:330,ty:80+Math.random()*110});
+  for(const r of rockets){r.y-=3.2;if(r.y<=r.ty){r.done=true;const c=['#ff5a5f','#ffffff','#5aa9ff','#ffd56a'][Math.random()*4|0];for(let k=0;k<38;k++){const a=k/38*6.283,v=1+Math.random()*.6;fw.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}try{tone(120,45,.35,.045,'sine');tone(90,40,.25,.03,'triangle',.05)}catch(e){}}}
+  rockets=rockets.filter(r=>!r.done);for(const p of fw){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.02;p.l-=.013}fw=fw.filter(p=>p.l>0);
   if(place==='sanjuan'&&st!=='over'&&nightW()<.3&&t%480===0&&Math.random()<.5)coo();
   if(rainA>.02)for(const d of drops){d.y+=d.v;d.x-=1.5;if(d.y>H){d.y=-20;d.x=Math.random()*(W+40)}}
   for(const r of ripples){r.l-=.03;if(r.l<0){r.l=1;r.x=Math.random()*W;r.y=GROUND+12+Math.random()*45}}
@@ -406,6 +424,7 @@ function draw(){
       x.fillStyle=i%3?'#3f8a4e':'#6b8a3a';x.beginPath();x.ellipse(0,0,4,1.8,0,0,7);x.fill();x.restore()}
     x.strokeStyle='rgba(230,240,245,.35)';x.lineWidth=1;x.beginPath();for(let i=0;i<14;i++){const sx=(W+40)-((t*9+i*53)%(W+80)),sy=(i*43)%H;x.moveTo(sx,sy);x.lineTo(sx-26,sy+wind*60)}x.stroke()}
   landLight(SP);skyBehind(SP,nw);
+  if(dust&&place==='sanjuan'&&mode!=='hurricane'){const a=.14*(1-nw)*(1-rainA);if(a>.005){x.fillStyle='rgba(228,198,150,'+a+')';x.fillRect(-30,-30,W+60,H+60)}}
   if(place==='sanjuan')sjLights(nw,off);else if(nw>.1)for(let i=0;i<10;i++){const fx=(i*73+t*.15*(i%3+1))%(W+20)-10,fy=140+(i*61)%340+Math.sin(t/60+i)*12,a=nw*(.65+.35*Math.sin(t/90+i*1.7));
     x.globalAlpha=a*.35;x.fillStyle='#d8ff7a';x.beginPath();x.arc(fx,fy,6,0,7);x.fill();x.globalAlpha=a;x.beginPath();x.arc(fx,fy,1.7,0,7);x.fill()}x.globalAlpha=1;
   for(const m of motes){x.globalAlpha=.5+.4*Math.sin(t/25+m.p);x.fillStyle=m.c;x.beginPath();x.arc(m.x,m.y+Math.sin(t/30+m.p)*6,1.4,0,7);x.fill()}x.globalAlpha=1;
@@ -468,7 +487,7 @@ function sjBack(off){
   const lo=off*.3;x.fillStyle='#7cc46a';x.beginPath();x.moveTo(-20,430);for(let px=-20;px<=W+20;px+=20)x.lineTo(px,352+6*Math.sin((px+lo)/70)+4*Math.sin((px+lo)/23));x.lineTo(W+20,430);x.fill();
   x.fillStyle='#69b65c';x.beginPath();x.moveTo(-20,430);for(let px=-20;px<=W+20;px+=20)x.lineTo(px,368+5*Math.sin((px+lo)/50+1));x.lineTo(W+20,430);x.fill();
   x.fillStyle='#d9cba4';x.beginPath();{const pb=wrap(120-lo,700)-150;x.moveTo(pb-30,430);x.lineTo(pb+170,360);x.lineTo(pb+182,361);x.lineTo(pb+10,430)}x.fill();
-  const kv=(1-nightW())*(mode==='hurricane'?0:1-rainA);if(kv>.05){x.globalAlpha=kv;for(let i=0;i<5;i++){const ax=wrap(i*150+40-lo,750)-100;if(ax<-60||ax>W+60)continue;kite(ax,366,ax+40+Math.sin(t/70+i)*10,110+(i%3)*42+Math.sin(t/50+i*2)*8,i)}x.globalAlpha=1}
+  const kv=(1-nightW())*(mode==='hurricane'?0:1-rainA),KN=kiteDay?7:3,KS=kiteDay?110:250;if(kv>.05){x.globalAlpha=kv;for(let i=0;i<KN;i++){const ax=wrap(i*KS+40-lo,KN*KS)-100;if(ax<-60||ax>W+60)continue;kite(ax,366,ax+40+Math.sin(t/70+i)*10,110+(i%3)*42+Math.sin(t/50+i*2)*8,i)}x.globalAlpha=1}
   skyline(off*1.2,false)}
 function elMorro(mx,base){
   x.fillStyle='#4f4a42';x.beginPath();x.moveTo(mx-20,base+8);x.lineTo(mx-6,base-6);x.lineTo(mx+236,base-6);x.lineTo(mx+250,base+8);x.fill(); // rocks
@@ -537,27 +556,50 @@ function sjObstacle(tr,lit){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
       for(let k=5;k>=0;k--)x.quadraticCurveTo(-23+k*7.67+3.8,15.5,-23+k*7.67,18);x.fill();
       x.strokeStyle='#00000026';x.lineWidth=.7;x.beginPath();for(const ex of[-15,-7.5,0,7.5,15]){x.moveTo(0,7);x.lineTo(ex,17)}x.stroke();
       x.fillStyle='#ffffff38';x.beginPath();x.ellipse(-8,11,6,2,-.2,0,7);x.fill();x.restore()}}
-  const col=SJC[(sd*97|0)%SJC.length],sh=SHUT[(sd*53|0)%SHUT.length],TR='#fbf6ec';
+  const flag=GROUND-b>66&&hash(sd*77)>.8,sign=GROUND-b>70&&(flag||hash(sd*31)<.3),col=flag?'#f4f1ea':SJC[(sd*97|0)%SJC.length],sh=SHUT[(sd*53|0)%SHUT.length],TR='#fbf6ec';
   if(!lit){x.fillStyle=col;x.fillRect(px-3,b+4,TW+6,GROUND-b-4);x.fillStyle='#00000020';x.fillRect(px+TW-4,b+8,7,GROUND-b-8);
     x.fillStyle=TR;x.fillRect(px-5,b,TW+10,5);x.fillStyle='#e9e0cf';x.fillRect(px-4,b+5,TW+8,2.5);x.fillStyle=TR;x.fillRect(px-3,b+9,TW+6,1.5);
-    for(let k=0;k<5;k++){x.fillStyle=TR;x.fillRect(px-2+k*10,b-4,4,4)}}
-  let fl=0;for(let y=b+16;y+30<GROUND-40;y+=34,fl++){
+    for(let k=0;k<5;k++){x.fillStyle=TR;x.fillRect(px-2+k*10,b-4,4,4)}
+    if(flag){x.save();x.beginPath();x.rect(px-3,b+10,TW+6,GROUND-b-10);x.clip();for(let k=0;k<9;k++)brick((k%2?px+TW-2:px+2)+(hash(sd*13+k)-.5)*4,k<4?GROUND-50+k*12:b+14+hash(sd*17+k)*(GROUND-b-70),6+hash(sd*19+k)*5,sd*23+k);x.restore()}}
+  let fl=0;for(let y=b+16;y+30<GROUND-(sign?66:40);y+=34,fl++){
     if(lit){if(hash(sd*50+fl)<.5){x.fillStyle='#ffd98a';x.fillRect(px+11,y+1,18,21)}continue}
     x.fillStyle=TR;x.fillRect(px+8,y-3,24,27);x.fillRect(px+6,y-5,28,2.5);
     x.fillStyle=sh;x.fillRect(px+11,y,18,22);x.strokeStyle='#00000045';x.lineWidth=.6;x.beginPath();for(let ly=y+3;ly<y+22;ly+=2.6){x.moveTo(px+12,ly);x.lineTo(px+28,ly)}x.moveTo(cx,y);x.lineTo(cx,y+22);x.stroke();
     x.fillStyle=TR;x.fillRect(px+2,y+24,TW-4,3);x.fillStyle='#00000025';x.fillRect(px+2,y+27,TW-4,1.5);
     x.strokeStyle='#18181c';x.lineWidth=1;x.beginPath();x.moveTo(px+3,y+14);x.lineTo(px+TW-3,y+14);x.moveTo(px+3,y+17);x.lineTo(px+TW-3,y+17);for(let bx=px+4;bx<px+TW-3;bx+=3){x.moveTo(bx,y+14);x.lineTo(bx,y+24)}x.stroke();
     if(hash(sd*9+fl)>.55){for(let k=0;k<10;k++){x.fillStyle=k%2?'#e0458f':'#f472b0';x.beginPath();x.arc(px+5+hash(k+sd)*10,y+12+k*1.6,2.2,0,7);x.fill()}x.fillStyle='#3f8a4e';x.beginPath();x.arc(px+8,y+13,2.4,0,7);x.fill();x.beginPath();x.arc(px+12,y+15,1.8,0,7);x.fill()}}
-  if(GROUND-b>44){if(lit)return;const dy=GROUND-34,flag=hash(sd*77)>.82;
-    x.fillStyle=TR;x.beginPath();x.moveTo(px+7,GROUND);x.lineTo(px+7,dy+2);x.arc(cx,dy+2,13,Math.PI,0);x.lineTo(px+33,GROUND);x.fill();
-    x.save();x.beginPath();x.moveTo(px+10,GROUND);x.lineTo(px+10,dy+2);x.arc(cx,dy+2,10,Math.PI,0);x.lineTo(px+30,GROUND);x.closePath();x.clip();
-    if(flag){for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(px+10+k*4,dy-9,4,44)}x.fillStyle='#3a8de0';x.beginPath();x.moveTo(px+10,dy-9);x.lineTo(px+30,dy-9);x.lineTo(cx,dy+10);x.fill();
-      x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?1:2.4,a=-Math.PI/2+k*Math.PI/5;x.lineTo(cx+Math.cos(a)*r,dy-2+Math.sin(a)*r)}x.fill()}
-    else{x.fillStyle=sh;x.fillRect(px+10,dy-9,20,44);x.strokeStyle='#00000040';x.lineWidth=.7;x.beginPath();x.moveTo(cx,dy-8);x.lineTo(cx,GROUND);for(let ly=dy+4;ly<GROUND;ly+=8){x.moveTo(px+11,ly);x.lineTo(px+29,ly)}x.stroke()}
-    x.restore();
+  if(GROUND-b>44){if(lit)return;const dy=GROUND-34;
+    if(flag)flagDoor(px,cx);
+    else{x.fillStyle=TR;x.beginPath();x.moveTo(px+7,GROUND);x.lineTo(px+7,dy+2);x.arc(cx,dy+2,13,Math.PI,0);x.lineTo(px+33,GROUND);x.fill();
+      x.fillStyle=sh;x.beginPath();x.moveTo(px+10,GROUND);x.lineTo(px+10,dy+2);x.arc(cx,dy+2,10,Math.PI,0);x.lineTo(px+30,GROUND);x.fill();
+      x.strokeStyle='#00000040';x.lineWidth=.7;x.beginPath();x.moveTo(cx,dy-8);x.lineTo(cx,GROUND);for(let ly=dy+4;ly<GROUND;ly+=8){x.moveTo(px+11,ly);x.lineTo(px+29,ly)}x.stroke()}
+    if(sign)streetSign(cx,GROUND-64,flag?'Calle San José':SIGNS[(sd*41|0)%SIGNS.length]);
     // wall lamp on an iron bracket
     x.strokeStyle='#18181c';x.lineWidth=1;x.beginPath();x.moveTo(px+TW+1,dy-6);x.quadraticCurveTo(px+TW+5,dy-10,px+TW+7,dy-8);x.stroke();
     x.fillStyle='#18181c';x.fillRect(px+TW+4.5,dy-8,5,1.2);x.fillStyle='#fff3c8';x.fillRect(px+TW+5,dy-6.8,4,5);x.strokeStyle='#18181c';x.lineWidth=.8;x.strokeRect(px+TW+5,dy-6.8,4,5)}}
+// A patch of fallen plaster showing the red brick underneath.
+function brick(bx,by,r,sd){x.save();x.beginPath();for(let k=0;k<8;k++){const a=k/8*6.283,rr=r*(.6+hash(sd+k)*.6);x.lineTo(bx+Math.cos(a)*rr,by+Math.sin(a)*rr*.75)}x.closePath();
+  x.fillStyle='#b5643e';x.fill();x.clip();x.strokeStyle='#8a4428';x.lineWidth=.45;x.beginPath();
+  for(let yy=by-r,row=0;yy<by+r;yy+=2.4,row++){x.moveTo(bx-r,yy);x.lineTo(bx+r,yy);for(let xx=bx-r+(row%2)*2.5;xx<bx+r;xx+=5){x.moveTo(xx,yy);x.lineTo(xx,yy+2.4)}}x.stroke();x.restore()}
+// The famous flag door in Old San Juan: vertical red and white stripes, blue triangle pointing down, white star,
+// blue louvered fanlight in the arch, set in a white frame with an arch of bare brick around it.
+function flagDoor(px,cx){const L=px+9,R=px+31,top=GROUND-40;
+  x.fillStyle='#a85b37';x.beginPath();x.moveTo(px+4,GROUND);x.lineTo(px+4,top);x.arc(cx,top,16,Math.PI,0);x.lineTo(px+36,GROUND);x.fill();
+  x.strokeStyle='#7d3f24';x.lineWidth=.5;x.beginPath();for(let k=0;k<=10;k++){const a=Math.PI+k/10*Math.PI;x.moveTo(cx+Math.cos(a)*13,top+Math.sin(a)*13);x.lineTo(cx+Math.cos(a)*16,top+Math.sin(a)*16)}x.stroke();
+  x.fillStyle='#fbf8f2';x.beginPath();x.moveTo(px+6.5,GROUND);x.lineTo(px+6.5,top);x.arc(cx,top,13.5,Math.PI,0);x.lineTo(px+33.5,GROUND);x.fill();
+  x.save();x.beginPath();x.moveTo(L,GROUND);x.lineTo(L,top);x.arc(cx,top,11,Math.PI,0);x.lineTo(R,GROUND);x.closePath();x.clip();
+  x.fillStyle='#2f6fbf';x.fillRect(L,top-12,22,12);x.strokeStyle='#1d4f8f';x.lineWidth=.6;x.beginPath();for(let ly=top-10;ly<top;ly+=1.7){x.moveTo(L,ly);x.lineTo(R,ly)}x.stroke();
+  for(let k=0;k<5;k++){x.fillStyle=k%2?'#fbf8f2':'#d8323a';x.fillRect(L+k*4.4,top,4.4,40)}
+  x.fillStyle='#2f7fd6';x.beginPath();x.moveTo(L,top);x.lineTo(R,top);x.lineTo(cx,top+17);x.closePath();x.fill();
+  x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?1.4:3.6,a=-Math.PI/2+k*Math.PI/5;x.lineTo(cx+Math.cos(a)*r,top+1+Math.sin(a)*r)}x.fill();
+  x.strokeStyle='#00000030';x.lineWidth=.5;x.beginPath();x.moveTo(cx,top);x.lineTo(cx,GROUND);x.stroke();
+  x.fillStyle='#3a2a20';x.fillRect(cx-2.5,top+22,1.4,2.4);x.restore()}
+// Street names on little white tiles with blue letters, on a few corners.
+const SIGNS=['Calle del Cristo','Calle Fortaleza','Calle San Sebastián','Calle de la Luna','Calle del Sol','Calle San Francisco','Calle Tetuán','Calle Norzagaray'];
+function streetSign(cx,y,txt){const nm=txt.replace(/^Calle /,'');x.font='700 4.4px Fredoka,sans-serif';const w=Math.max(18,x.measureText(nm).width+5);y-=3;
+  x.fillStyle='#00000030';x.fillRect(cx-w/2+.8,y+.8,w,10);x.fillStyle='#fbfbf7';x.fillRect(cx-w/2,y,w,10);
+  x.strokeStyle='#2b5d9e';x.lineWidth=.7;x.strokeRect(cx-w/2+.9,y+.9,w-1.8,8.2);
+  x.fillStyle='#24508c';x.textAlign='center';x.textBaseline='middle';x.font='700 2.8px Fredoka,sans-serif';x.fillText('CALLE',cx,y+3);x.font='700 4.4px Fredoka,sans-serif';x.fillText(nm,cx,y+6.6)}
 // The street: sidewalk, blue adoquines, streetlamps, a piragua cart, a cat and pigeons.
 function streetX(){return t*(st==='play'?speed():.6)}
 function sjFront(){const so=streetX();
@@ -591,7 +633,9 @@ function pigeon(px,py,i){const pk=Math.max(0,Math.sin(t/12+i*2))*2.5;x.fillStyle
   x.fillStyle='#7b8094';x.beginPath();x.arc(px+4,py-7+pk,2.3,0,7);x.fill();x.fillStyle='#4f9a8a';x.beginPath();x.arc(px+3,py-5+pk*.5,1.5,0,7);x.fill();
   x.fillStyle='#e0a070';x.fillRect(px+6,py-7+pk,1.6,.9);x.fillStyle='#c05050';x.fillRect(px-1,py-1,1,1.5);x.fillRect(px+1.5,py-1,1,1.5)}
 // Night in the city: lit windows, glowing streetlamps and El Morro's light.
-function sjLights(nw,off){if(nw<.05)return;x.save();x.globalAlpha=nw*.85;skyline(off*1.2,true);for(const tr of trees)sjObstacle(tr,true);
+function sjLights(nw,off){if(nw<.05)return;x.save();
+  x.globalCompositeOperation='lighter';for(const r of rockets){x.globalAlpha=nw;x.fillStyle='#ffe6a0';x.fillRect(r.x-.6,r.y,1.2,5)}
+  for(const p of fw){x.globalAlpha=Math.min(1,p.l*1.5)*nw;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.4,0,7);x.fill()}x.globalCompositeOperation='source-over';x.globalAlpha=nw*.85;skyline(off*1.2,true);for(const tr of trees)sjObstacle(tr,true);
   for(const tr of trees){if(GROUND-tr.g-tr.gp<=44)continue;const wx=tr.x+TW+7,wy=GROUND-38;x.globalAlpha=nw;const g=x.createRadialGradient(wx,wy,1,wx,wy,18);g.addColorStop(0,'#ffe6a0cc');g.addColorStop(1,'#ffe6a000');x.fillStyle=g;x.beginPath();x.arc(wx,wy,18,0,7);x.fill()}
   const so=streetX();for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx<-30||lx>W+30)continue;x.globalAlpha=nw*.35;const rg=x.createRadialGradient(lx,GROUND+30,2,lx,GROUND+30,40);rg.addColorStop(0,'#ffd98a');rg.addColorStop(1,'#ffd98a00');x.fillStyle=rg;x.fillRect(lx-40,GROUND+10,80,50);x.globalAlpha=nw;const g=x.createRadialGradient(lx,GROUND-50,1,lx,GROUND-50,30);g.addColorStop(0,'#ffe6a0cc');g.addColorStop(1,'#ffe6a000');x.fillStyle=g;x.beginPath();x.arc(lx,GROUND-50,30,0,7);x.fill();x.fillStyle='#fff3c8';x.fillRect(lx-3,GROUND-53,6,7)}
   {const cx=wrap(W+40-t*.12,W+240)-120;x.globalAlpha=nw;x.fillStyle='#ffe6a0';for(let k=0;k<10;k++)x.fillRect(cx+10+k*4,301-3.5,2,1.5);for(let k=0;k<7;k++)x.fillRect(cx+16+k*4,301-7.5,2,1.3)}
