@@ -1871,7 +1871,11 @@ function cbBack(off){
   for(let i=0;i<5;i++){const px=wrap(i*23+2200-off*.5,2900)-120;if(px>-20&&px<W+20){const h=26+hash(i*7)*16,tl=(hash(i*3)-.5)*.2;x.save();x.translate(px,440);x.rotate(tl);x.fillStyle='#4a3626';x.fillRect(-3.5,-h,7,h);x.fillStyle='rgba(196,98,40,.7)';x.fillRect(-1,-h+4,2,h*.6);x.fillStyle='#ffffff88';x.fillRect(-6,-1,12,1.4);if(i%2===0)tern(1,-h,i*.3);x.restore()}}
   cbOn.hector=false;{const hx=wrap(1700-off*.55,3000)-100;if(hx>-90&&hx<W+40){hector(hx,418);cbOn.hector=hx>30&&hx<W-80}}
   cbOn.dinghy=false;dkVis=false;{const dx=wrap(350-off*.55,3000)-130,t0=wrap(2600-streetX()*.85,4200)-900;if(dx>-150&&dx<W+20&&(dx+150<t0||dx>t0+960)){dkVis=true;x.save();x.translate(dx-62,404);x.scale(.62,.62);puenteDewey(0,10);x.restore();dinghyDock(dx,404);dockDinghies(dx,404);cbOn.dinghy=dx>0&&dx<W-140}}
-  cbOn.turtle=false;{const tx=wrap(W+80-t*.32,1700)-60;if(tx>-40&&tx<W+40&&mode!=='hurricane'){tortuga(tx,438+Math.sin(t/50)*3);snorkel(tx+34,428+Math.sin(t/40)*1.5);cbOn.turtle=tx>40&&tx<W-60}}
+  cbOn.turtle=false;{const tx=wrap(W+80-t*.32,1700)-60;if(tx>-40&&tx<W+40&&mode!=='hurricane'){
+    // the turtle and the snorkeler swim farther out while they pass behind a tank, so the tanks never cover them
+    const s5=streetX()*.85,near=(a,b)=>{const lo=tx-22,hi=tx+52;return Math.max(0,Math.min(1,(Math.min(hi-a,b-lo)+25)/25))},
+      lift=Math.max(near(wrap(900-s5,2400)-130,wrap(900-s5,2400)-10),near(wrap(2000-s5,2400)-130,wrap(2000-s5,2400)-50))*24;
+    tortuga(tx,438-lift+Math.sin(t/50)*3);snorkel(tx+34,428-lift+Math.sin(t/40)*1.5);cbOn.turtle=tx>40&&tx<W-60}}
   cbOn.terribles=false;{const mx=wrap(1300-off*.55,3000)-100,dx=wrap(350-off*.55,3000)-130;if(mx>-60&&mx<W+20&&mode!=='hurricane'&&!(dx<mx+60&&dx+150>mx-10)){mako(mx,446+Math.sin(t/35)*.8);cbOn.terribles=mx>30&&mx<W-60}}
   {const px=wrap(W+60-t*.5,1600)-60,py=262+Math.sin(t/40)*4;if(px<W+40&&mode!=='hurricane'&&rainA<.5)pelican(px,py)}
   cbOn.plane=false;{const ax=wrap(W+60-t*.9,3200)-80;if(ax>-60&&ax<W+40&&mode!=='hurricane'){avioneta(ax,120+Math.sin(t/60)*5);cbOn.plane=ax>40&&ax<W-60}}
