@@ -51,7 +51,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 button{-webkit-tap-highlight-color:transparent}
 #lv,#pl{display:flex;gap:2px;padding:3px;background:#00000040;border-radius:999px}
 #lv button,#pl button{flex:1 1 auto;font:500 .82em Fredoka,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;padding:0 .55em;min-height:2.7em;cursor:pointer;white-space:nowrap}
-#pl button{font-size:.74em;padding:0 .3em}
+#pl button{font-size:.68em;padding:0 .22em}
 @media (max-width:380px){#pl button{font-size:.64em;padding:0 .2em}}
 #lv button[aria-pressed=true],#pl button[aria-pressed=true]{background:var(--sun);color:#0c3b2c;font-weight:700}
 #of{display:flex;align-items:center;justify-content:center;gap:.6em;flex-wrap:wrap}
@@ -87,7 +87,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <header><h1>¡Vuela, <span>Guayaba</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
 <div id="ov"><div id="card"><h2 id="t">¡Vuela, Guayaba!</h2><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p class="hint" id="hint">✦ tap to start ✦</p><p id="s" class="fact"></p>
-<div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque">Yunque</button><button type="button" data-p="sanjuan">VSJ</button><button type="button" data-p="caguas">Caguas</button><button type="button" data-p="culebra">Culebra</button><button type="button" data-p="camuy">Camuy</button><button type="button" data-p="biobay">Bio Bay</button></div>
+<div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque">Yunque</button><button type="button" data-p="sanjuan">VSJ</button><button type="button" data-p="caguas">Caguas</button><button type="button" data-p="culebra">Culebra</button><button type="button" data-p="camuy">Camuy</button><button type="button" data-p="biobay">Bio Bay</button><button type="button" data-p="ponce">Ponce</button></div>
 <div id="lv" role="group" aria-label="Level"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button><button type="button" data-m="hurricane">Huracán</button></div>
 <div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button></div>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
@@ -103,8 +103,8 @@ const MODES={easy:{label:'Easy',gap:200,speed:1.8,dGap:15,dSpeed:.4,calm:25,ramp
   hard:{label:'Hard',gap:132,speed:2.7,dGap:22,dSpeed:.9,calm:0,ramp:30,field:'bHard'},
   hurricane:{label:'Huracán',gap:155,speed:2.4,dGap:20,dSpeed:.7,calm:5,ramp:35,field:'bHurr'}};
 let mode='medium';try{const m=localStorage.getItem('cotorraMode');if(MODES[m])mode=m}catch(e){}
-let place='yunque';try{const sp=localStorage.getItem('cotorraPlace');if(sp==='sanjuan'||sp==='caguas'||sp==='culebra'||sp==='camuy'||sp==='biobay')place=sp}catch(e){}
-const msg=()=>mode==='hurricane'?'Huracán! Hold on tight, the wind pushes Guayaba around.':place==='sanjuan'?'Help Guayaba, a cotorra puertorriqueña, fly over Viejo San Juan.':place==='caguas'?'Help Guayaba, a cotorra puertorriqueña, fly over Caguas, la Ciudad Criolla.':place==='culebra'?'Help Guayaba, a cotorra puertorriqueña, fly over Playa Flamenco in Culebra.':place==='camuy'?'Help Guayaba, a cotorra puertorriqueña, fly through las Cavernas del Río Camuy.':place==='biobay'?'Help Guayaba, a cotorra puertorriqueña, fly over Puerto Rico’s glowing bio bays.':'Help Guayaba, a cotorra puertorriqueña, fly through El Yunque.';
+let place='yunque';try{const sp=localStorage.getItem('cotorraPlace');if(sp==='sanjuan'||sp==='caguas'||sp==='culebra'||sp==='camuy'||sp==='biobay'||sp==='ponce')place=sp}catch(e){}
+const msg=()=>mode==='hurricane'?'Huracán! Hold on tight, the wind pushes Guayaba around.':place==='sanjuan'?'Help Guayaba, a cotorra puertorriqueña, fly over Viejo San Juan.':place==='caguas'?'Help Guayaba, a cotorra puertorriqueña, fly over Caguas, la Ciudad Criolla.':place==='culebra'?'Help Guayaba, a cotorra puertorriqueña, fly over Playa Flamenco in Culebra.':place==='camuy'?'Help Guayaba, a cotorra puertorriqueña, fly through las Cavernas del Río Camuy.':place==='biobay'?'Help Guayaba, a cotorra puertorriqueña, fly over Puerto Rico’s glowing bio bays.':place==='ponce'?'Help Guayaba, a cotorra puertorriqueña, fly over Ponce, la Perla del Sur.':'Help Guayaba, a cotorra puertorriqueña, fly through El Yunque.';
 const bestKey=()=>mode==='medium'?'cotorraBest':'cotorraBest_'+mode;
 let best=0;function loadBest(){best=0;try{best=+localStorage.getItem(bestKey())||0}catch(e){}}loadBest();
 B.textContent=best;
@@ -133,6 +133,9 @@ const crashCY=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Me di con una e
   braggyCY=braggy.map(s=>s.replace('de El Yunque','de las cavernas')).concat(['¡La reina de las cavernas!','¡Más rápida que un murciélago! 🦇','¡Ni en la oscuridad me paran!']);
 const crashCB=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Coño, el pilote!','¡Me comí la arena!','¡Ay, me picó un aguaviva!','¡Se me mojaron las plumas!','¡Ay, la nasa!','¡Salitre en los ojos!']),
   braggyCB=braggy.map(s=>s.replace('de El Yunque','de Culebra')).concat(['¡La reina de Playa Flamenco!','¡Arena blanca, agua azul, wepa!','¡Más fresca que una Medalla en el Dinghy!']);
+const crashPC=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Ay, me di con el Parque de Bombas! 🚒','¡Llamen a los bomberos! 🚒😵','¡Ay bendito, me mordió un león! 🦁','¡Se me cayó el helado de coco! 🥥😭','¡Este calor del sur me mareó! 🥵','¡Me fui de boca en la plaza!']),
+  braggyPC=braggy.map(s=>s.replace('de El Yunque','de Ponce')).concat(['¡Ponce es Ponce y lo demás es parking! 🅿️','¡Soy una leona del sur! 🦁','¡Más señorial que la Ciudad Señorial! 🎩','¡Rugido de león! 🦁','¡La Perla del Sur soy yo! ✨','¡Wepa, Leones! 🦁⚾']),
+  singPC=['🎵 Una danza en la plaza, qué elegancia 🎩🎵','🎶 ¡Ponce es Ponce, le lo lai! 🎶','🎵 Bailando danza en la Perla del Sur 🎵'],singPCn=['🎶 ¡Esta salsa va pa\' Héctor Lavoe! 🎤🦁','🎵 ¡Wepa, salsa en Ponce! 🎵','🎶 ¡Que viva la salsa del sur! 🎶'];
 const singSJ=['🎵 Volando por mi islaaa, ay ay aaay 🎵','🎵 ¡Azúcaaar! 🎵','🎵 Esta cotorra baila salsaaa… 🎵','🎶 ¡Que viva la salsa, wepa! 🎶'];
 let lastCrash='';
 let talkEnd=-999;function quiet(){return !(talk&&talk.l>0)&&t>talkEnd+75}
@@ -157,6 +160,7 @@ const FACTS={yunque:['The Ta\u00edno believed the good spirit Yuk\u00edy\u00fa l
   caguas:['Caguas calls itself "Centro y Coraz\u00f3n de Puerto Rico": it sits near the middle of the island, where the highways meet.','At Christmas the old Casa Alcald\u00eda and Plaza Palmer get covered in lights, with a giant light tree, arches and stars.','Caguas is named after Caguax, the Ta\u00edno cacique of the Turabo valley when the Spanish arrived.','Caguas sits in the Valle del Turabo, a valley ringed by mountains in the middle of the island.','Caguas is called La Ciudad Criolla and La Cuna de los Trovadores.','Caguas was founded in 1775 as San Sebasti\u00e1n del Pi\u00f1al de Caguax.','The pineapples on the Caguas coat of arms stand for El Pi\u00f1al, the town\u2019s old name.','The flower clock in Plaza Palmer has 12 faces of famous cag\u00fce\u00f1os around its edge.','La India, the Monumento a la Herencia Ta\u00edna, is a bronze Ta\u00edna woman with open arms.','The Catedral Dulce Nombre de Jes\u00fas looks out over Plaza Palmer.','The old Casa Alcald\u00eda on Plaza Palmer now houses the Museo de Historia de Caguas.','Caguas got its title of city in 1894.','The Criollos de Caguas are one of Puerto Rico\u2019s winter baseball teams.','For Christmas, the old Casa Alcald\u00eda in Caguas lights up with poinsettias and \u201cLe Lo Lai\u201d.','Puerto Rico\u2019s Christmas season is one of the longest anywhere, running past Three Kings Day into the Octavitas.','The Museo de Arte de Caguas sits in the old town, a short walk from Plaza Palmer.','The Caguas trolley gives free rides around the old town.','Paseo Gautier Ben\u00edtez is named after Caguas-born Jos\u00e9 Gautier Ben\u00edtez, the great poet of Puerto Rican Romanticism.','Abelardo D\u00edaz Alfaro, author of Terrazo (1947), was born in Caguas.','The Centro Musical Criollo Jos\u00e9 Ignacio Quint\u00f3n plays only Puerto Rican folk music, inside a church built in 1909.','Composer Jos\u00e9 Ignacio Quint\u00f3n, famous for his danzas, was born in Caguas in 1881.','The Criollos de Caguas have won five Caribbean Series: 1954, 1974, 1987, 2017 and 2018.','Boxing champ Miguel Cotto was born in Caguas in 1980.','Francisco Lindor and Alex Cora were both born in Caguas.','Caguas tobacco was so prized that Cuba reportedly imported it for its cigars. The Museo del Tabaco tells the story.','The Centro de Bellas Artes de Caguas was built where the General Cigar Company used to be.','CIMATEC opened in 2008, the first school in Puerto Rico sponsored by a municipality.','The Ritmo monument honors bomba: two bronze dancers and a giant drummer on his barril.','The Jard\u00edn Bot\u00e1nico y Cultural William Miranda Mar\u00edn opened in Caguas in 2007.','Caguas turned 250 in 2025.','Caguas opened its new Casa Alcald\u00eda in 2010, named after longtime mayor William Miranda Mar\u00edn.','At Christmas, the Estrella de la Paz lights up on a hilltop in La Mesa, above the Caguas valley. It grew from 20 feet to 105 feet tall.','Caguas tobacco was dried in wooden ranchos de tabaco out in the hills.','Every Christmas season, Caguas holds a Promesa a los Tres Santos Reyes on the cathedral steps.','Las Catalinas Mall opened in Caguas on December 4, 1997, and was renamed Shops at Caguas in 2023.','Plaza Centro Mall started as an open-air center, and in 2000 it was joined to its newer enclosed half.','Inside the Centro de Bellas Artes de Caguas, a wall of bright stained glass glows under a skylight.','The Criollos de Caguas play at the Estadio Yldefonso Sol\u00e1 Morales.','The Autopista Luis A. Ferr\u00e9, PR-52, runs through Caguas on its way between San Juan and Ponce.','Lots of Puerto Rican houses keep a tinaco, a water tank, on the roof for when the water goes out.','Rebar sticking up from a roof in Puerto Rico usually means a second floor is coming\u2026 someday.','Puerto Rican houses are built in concrete to stand up to hurricanes, with rejas on the windows and doors.','Limbers are frozen juice in a cup, often sold from home freezers. Legend says the name comes from aviator Charles Lindbergh, who visited Puerto Rico in 1928.'],
   culebra:['Playa Flamenco in Culebra is often ranked among the best beaches in the world.','The rusting Sherman tanks on Playa Flamenco were left by the U.S. Navy, which used Culebra for target practice until 1975.','Culebrenses protested for years until the Navy left Culebra in 1975 and moved its training to Vieques.','H\u00e9ctor el Protector, a giant troll of scrap wood by Danish artist Thomas Dambo, was first built on Culebra in 2014; after Hurricane Mar\u00eda he was rebuilt holding a lantern.','The Culebrita lighthouse was finished in 1886, one of the oldest in the Caribbean until it closed in 1975.','Culebra National Wildlife Refuge was set up in 1909, one of the oldest wildlife refuges in the United States.','Sea turtles nest on Culebra: the tinglar (leatherback), the carey (hawksbill) and the peje blanco (green turtle).','The ferry to Culebra leaves from Ceiba, on the east coast of Puerto Rico.','Culebra\u2019s only town is Dewey, around the bay called Ensenada Honda.','The Museo Hist\u00f3rico de Culebra is in El Polvor\u00edn, a stone powder house built in 1905.','Culebra\u2019s small airport is named after Benjam\u00edn Rivera Noriega.','A red-and-white drawbridge crosses the canal in Dewey.','Bah\u00eda D\u00e1kiti is a shallow bay of clear water off Culebra, sheltered by a little cay and a reef.','Tarpon, called s\u00e1balos in Puerto Rico, can grow over 2 meters long and leap out of the water.','The cactus with the red cap is the mel\u00f3n de costa (Turk\u2019s cap cactus). It grows on dry coasts like Culebra\u2019s.'],
   camuy:['Cave pearls are little round stones that grow in shallow pools, layer by layer, as dripping water rolls them around.','Soda straws are thin, hollow stalactites: each drop leaves a tiny ring of calcite at the tip, so they grow very, very slowly.','The Río Camuy cave system was explored in 1958 and written up in the 1973 book Discovery at the Río Camuy.','Cueva Clara, the park\u2019s show cave, is about 700 feet long and more than 200 feet high.','The Río Camuy is often called the third-largest underground river in the world.','More than 220 caves and 16 entrances have been mapped in the Camuy cave system.','Sumidero Tres Pueblos is about 400 feet deep, and its rim touches three towns: Camuy, Hatillo and Lares.','About 13 species of bats live in the Camuy caves, and they eat tons of insects every night.','Stalactites hang from the ceiling and stalagmites grow up from the floor, one drip of limestone water at a time.','Cueva Clara opened to visitors in 1986. Everybody gets a hard hat!','Camuy is called la Ciudad del Sol Taíno. The wavy white band on its green flag stands for the Río Camuy, which disappears underground.','A sign on the way to Cueva Clara says: take only photos and leave only your footprints.','Pinky, a lone flamingo, showed up at a pond in Camuy in 2009 and became famous. Nobody has seen Pinky in years.','On Camuy’s beach there’s a giant green CAMUY chair with the Taíno sun, perfect for photos.','Every year Camuy holds la Balseada del Río Camuy: thousands of people float down the river on homemade rafts and kayaks, some built out of soda cans!','Artist Tom Otterness made bronze animals for the park in 2004, like a big-eyed coquí, a gongolí and a little spider holding a coin.','Golondrinas de cuevas (cave swallows) build mud nests in cave mouths and under ledges, and nest in colonies from March to July.','Tiny cave shrimp and other crustaceans live in the dark water of the Camuy caves. Some have no color at all!'],
+  ponce:['Ponce goes by many names: La Perla del Sur, la Ciudad Señorial, la Ciudad de los Leones and la Ciudad de las Quenepas. Its motto is simply “Ponce es Ponce.”','Ponceños like to say “Ponce es Ponce y lo demás es parking.”','The Parque de Bombas was built in 1882 as the main pavilion of a trade fair, then became Puerto Rico’s first fire station.','The Parque de Bombas worked as a firehouse for 108 years. It became a museum in 1990.','Plaza Las Delicias is Ponce’s main square. The Catedral de Nuestra Señora de Guadalupe and the Parque de Bombas both stand in it.','The Fuente de los Leones, with its lions lying around the basin, is the centerpiece of Plaza Las Delicias. At night its jets light up in colors.','La Cruceta del Vigía is a concrete cross about 100 feet tall on Cerro del Vigía, opened in 1984. Its arms are a sky bridge with views of the city and the Caribbean.','Castillo Serrallés, across from the Cruceta on El Vigía, was the home of a family of rum makers. Today it’s a museum with terraced gardens.','The Carnaval Ponceño is one of the oldest in Puerto Rico. The 2026 carnival was the 168th.','Ponce’s vejigante masks are made of papier-mâché and covered in horns. The carnival ends with the Entierro de la Sardina, right before Ash Wednesday.','Mask maker Juan Alindato, from La Playa de Ponce, started making carnival masks in the early 1950s.','Juan Morel Campos, born in Ponce, wrote more than 300 danzas. He’s called the most important Puerto Rican musician of the 19th century.','Salsa singer Héctor Lavoe grew up in Machuelo, in Ponce. Since 2014 a bronze statue of him stands at La Guancha.','La Guancha is Ponce’s boardwalk by the sea, lined with kiosks, restaurants and bars, with an observation tower painted like the flag.','An ice cream shop across from Plaza Las Delicias has been scooping since 1964. Locals call it Los Chinos, and coconut is the favorite.','In Ponce you cook in an olla, not a caldero: there, calderos are for soup.','The Centro Ceremonial Indígena de Tibes, in Ponce, has Taíno bateyes and plazas lined with stones.','Painted lion statues stand all around Ponce’s plazas. The lion is the symbol of the city.','The Leones de Ponce play in Puerto Rico’s pro baseball league.','The chu-chu train gives rides around Ponce’s historic center, starting by the Parque de Bombas.','Isla Caja de Muertos, a nature reserve, lies off the coast of Ponce.'],
   biobay:['Legend says Puerto Mosquito in Vieques is named after El Mosquito, a ship of the pirate Roberto Cofresí, not after the bugs.','Isla Magueyes, off La Parguera, once held a zoo and is now home to big Cuban iguanas; it\'s a University of Puerto Rico marine lab.','Puerto Rico has three of the world’s few year-round bioluminescent bays: Mosquito Bay in Vieques, Laguna Grande in Fajardo and La Parguera in Lajas.','In 2006 Guinness named Mosquito Bay in Vieques the brightest bioluminescent bay in the world, with about 700,000 glowing organisms in every gallon of water.','The glow comes from a tiny one-celled creature, Pyrodinium bahamense. When the water moves, it flashes blue-green light.','The bays glow best on a new moon, on warm, calm nights with no rain.','Red mangroves surround the bays. Their leaves feed the water, and the narrow mouths of the bays keep the glowing organisms inside.','You can’t swim in Mosquito Bay or Laguna Grande. La Parguera is the only one that allows swimming and motorboats.','In Laguna Grande you paddle a kayak through a mangrove channel to reach the lagoon, near El Faro de Las Cabezas de San Juan.','No sunscreen or bug spray in the bio bays: chemicals hurt the tiny organisms that make the glow.','Fish, rays and young sea creatures grow up hiding among the mangrove roots. At night they light up the water as they swim.','Frigatebirds (fragatas), pelicans and herons live around the bio bays. The yaboa, a night heron, hunts in the mangroves after dark.','Put your hand in the water at a bio bay and it lights up with thousands of tiny blue sparks!'],
   night:['On winter evenings, Ori\u00f3n rises in the east after sunset.','Ori\u00f3n\u2019s red shoulder star is Betelgeuse, and his blue-white foot is Rigel.','The three stars of Ori\u00f3n\u2019s belt are Alnitak, Alnilam and Mintaka.','Sirius, the brightest star in the night sky, follows Ori\u00f3n across the sky.','From Puerto Rico, the Pleiades pass almost straight overhead.','From Puerto Rico you can spot the Southern Cross low in the south on spring nights. Most of the mainland U.S. can\u2019t.']};
 const fIdx={};
@@ -195,7 +199,7 @@ const LAT=18.3*Math.PI/180;
 function skyXY(ra,dec,lst){let h=(lst-ra)*15;h=((h+180)%360+360)%360-180;const H=h*Math.PI/180,d=dec*Math.PI/180;
   const alt=Math.asin(Math.sin(LAT)*Math.sin(d)+Math.cos(LAT)*Math.cos(d)*Math.cos(H))*180/Math.PI;return[W/2+h*2.6,262-alt*2.3,alt]}
 let neneX=null,anX=null,anOn=false,anSaid=false,anNight=false,gyOn=false,gySaid=false,gyGone=false,cyOn={},rlOn=false,inOn=false,rlSaid=false,lbOn=false,lbSaid=false,dkVis=false,cartLX=-999,cbSaid={},cbOn={},apagon=0,apgDone=false,cmX=null,pzStart=0,afOn=false,afSaid=false,mjOn=false,mjSaid=false,pinkDay=false,pkSaid=false,ppX=null,ppSaid=false,wiOn=false,wiSaid=false,pgOn=false,pgSaid=false,arSaid=false,gjSaid=false,vcOn=false,vcSaid=false,lauSaid=false,singSaid=false,rainSaid=false,nightSaid=false,dust=0,kiteDay=false,fw=[],rockets=[],gameN=0,regLeft=0,sanse=false,sanseOn=false,sanseSaid=false,gdOn=false,gdSaid=false,avOn=false,avSaid=false,cgPlaza='',cmOn=false,esOn=false,esSaid=false,cmSaid=false,rtSaid=false,cgPlazaX=0,cgSignX=230,homeSaid=false,xmSaid=false,inSaid=false,trOn=false,trSaid=false,mlOn=false,mlSaid=false,stOn=false,stSaid=false,zbOn=false,zbSaid=false,mcOn=false,mcSaid=false,boaOn=false,boaSaid=false;
-function reset(){talkEnd=-999;items=[];pw={caf:0,coq:0,pit:0};pops=[];bs=1;blk=0;blkV=0;blkDone=place==='biobay'||Math.random()>=.25;eyeS=0;eyeT=0;eyeV=0;chRun=null;chDone=place!=='camuy'||Math.random()<.35;anSaid=false;anNight=sanse||Math.random()<.3;gySaid=false;gyGone=Math.random()<.4;cbSaid={};rodSaid=false;rlSaid=false;lbSaid=false;apagon=0;apgDone=Math.random()<.35;afSaid=false;mjSaid=false;pzStart=(gameN*5)%9;pinkDay=Math.random()<.35;pkSaid=false;ppSaid=false;wiSaid=false;pgSaid=false;arSaid=false;gjSaid=false;vcSaid=false;lauSaid=false;singSaid=false;rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?0:1800;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;avSaid=false;inSaid=false;cgSignX=230;esSaid=false;cmSaid=false;rtSaid=false;homeSaid=false;xmSaid=false;trSaid=false;mlSaid=false;stSaid=false;zbSaid=false;mcSaid=false;boaSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=place==='biobay'?.64:0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
+function reset(){talkEnd=-999;items=[];pw={caf:0,coq:0,pit:0};pops=[];bs=1;blk=0;blkV=0;blkDone=place==='biobay'||Math.random()>=.25;eyeS=0;eyeT=0;eyeV=0;chRun=null;chDone=place!=='camuy'||Math.random()<.35;vjRun=null;vjDone=place!=='ponce'||Math.random()<.35;anSaid=false;anNight=sanse||Math.random()<.3;gySaid=false;gyGone=Math.random()<.4;cbSaid={};rodSaid=false;rlSaid=false;lbSaid=false;apagon=0;apgDone=Math.random()<.35;afSaid=false;mjSaid=false;pzStart=(gameN*5)%9;pinkDay=Math.random()<.35;pkSaid=false;ppSaid=false;wiSaid=false;pgSaid=false;arSaid=false;gjSaid=false;vcSaid=false;lauSaid=false;singSaid=false;rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?0:1800;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;avSaid=false;inSaid=false;cgSignX=230;esSaid=false;cmSaid=false;rtSaid=false;homeSaid=false;xmSaid=false;trSaid=false;mlSaid=false;stSaid=false;zbSaid=false;mcSaid=false;boaSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=place==='biobay'?.64:0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
 // Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
 function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
 function speed(){const M=MODES[mode];return M.speed+M.dSpeed*level()}
@@ -294,13 +298,24 @@ function bomba(){steps(60/124/4,16,(k,bar,s,e)=>{
   for(let q=0;q<2;q++)sn(5200+Math.random()*800,s+q*.012,.015,k%4?.006:.012,'square');
   if(hash(salsaBar*31+k)>(bar===3?.5:.78))dh(460,330,s,.06,.08,.03);
   const m=CALL[bar%2];if(bar<2||bar===3){const i=m[k];if(i>=0){const f=SC[i]*(bar===3?1:2);sn(f,s,e*2.2,.03,'triangle');sn(f*1.003,s+.01,e*2,.015,'sine')}}})}
+// Ponce: an original danza, the music of Juan Morel Campos' city. A slow 2/4 with the habanera bass (dotted eighth,
+// sixteenth, two eighths), the cinquillo in the piano, a bombardino-like countermelody and a soft güiro, in E-flat.
+function danza(){steps(60/92/4,8,(k,bar,s,e)=>{
+  const CH=[[311.1,392,466.2],[233.1,293.7,349.2],[233.1,293.7,415.3],[311.1,392,466.2]],RT=[77.8,58.3,58.3,77.8],
+    MEL=[[4,-1,3,2,-1,3,4,-1],[1,-1,2,3,-1,2,1,-1],[3,-1,2,1,-1,0,1,-1],[2,-1,-1,0,-1,-1,-1,-1]],
+    MEL2=[[5,-1,4,3,-1,4,5,-1],[3,-1,2,1,-1,2,3,-1],[4,-1,3,2,-1,1,2,-1],[0,-1,-1,-1,-1,-1,-1,-1]];
+  const c=CH[bar],m=(salsaBar>>2)%2?MEL2[bar]:MEL[bar],sc=[c[0],c[1],c[2],c[0]*2,c[1]*2,c[2]*2];
+  if(k===0)sn(RT[bar],s,e*3,.1,'triangle');if(k===3)sn(RT[bar]*1.5,s,e*1.2,.07,'triangle');if(k===4||k===6)sn(k===4?RT[bar]*2:RT[bar]*1.5,s,e*1.8,.08,'triangle');
+  if([0,2,3,5,6].includes(k))for(const f of c)sn(f,s,e*1.4,.014,'triangle');
+  const i=m[k];if(i>=0){const f=sc[i]*2;sn(f,s,e*2.6,.034,'triangle');sn(f*1.003,s,e*2.4,.016,'sine');sn(f/2,s+.01,e*2,.012,'sawtooth')}
+  if(k%2===0)for(let q=0;q<(k%4?2:4);q++)sn(3100+q*90,s+q*.02,.012,.006,'square')})}
 function sn(f,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02)}
-function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas',on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&!cgNightReg()&&(always||(dayC%1>.28&&gameN%2===1));
+function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas'||place==='ponce',on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&!cgNightReg()&&(always||(dayC%1>.28&&gameN%2===1));
   if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
   if(t%10===0)salsaG.gain.setTargetAtTime(on?.32*(always?1:Math.min(1,(dayC%1-.28)*25))*(1-rainA*.7):0,ac.currentTime,.8);
   if(!on){salsaT=0;return}
-  if(!singSaid&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:singSJ,170)}
-  if(place==='sanjuan'){plena();return}if(place==='caguas'){bomba();return}
+  if(!singSaid&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:place==='ponce'?(nightW()>.5?singPCn:singPC):singSJ,170)}
+  if(place==='sanjuan'){plena();return}if(place==='caguas'){bomba();return}if(place==='ponce'&&nightW()<.5){danza();return}
   steps(60/190/2,8,(k,bar,s,e)=>{const CH=[[261.6,329.6,392],[349.2,440,523.3],[392,493.9,587.3],[349.2,440,523.3]],RT=[65.4,87.3,98,87.3],c=CH[bar];
     if((bar%2?[0,3,6]:[2,4]).includes(k))sn(2400,s,.05,.06,'sine');
     if(k===3)sn(RT[bar],s,e*2.6,.1,'triangle');if(k===6)sn(RT[(bar+1)%4],s,e*1.8,.1,'triangle');
@@ -312,7 +327,7 @@ function rn(f1,f2,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o
 // In Caguas the bomba hands over to reggaeton once it gets dark, and it plays all night.
 function cgNightReg(){return place==='caguas'&&nightW()>.55}
 function reggaeton(){if(!ac||ac.state!=='running')return;const dark=nightW()>.4,cgn=cgNightReg();if(dark&&regLeft>0&&st==='play'&&!cgn)regLeft--;
-  const on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&(cgn||dark&&regLeft>0&&gameN%2===0);
+  const on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&place!=='ponce'&&st!=='over'&&mode!=='hurricane'&&(cgn||dark&&regLeft>0&&gameN%2===0);
   if(!regG){if(!on)return;try{regG=ac.createGain();regG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;regG.connect(lp).connect(ac.destination);
     const n=ac.sampleRate*.25;noiseB=ac.createBuffer(1,n,ac.sampleRate);const d=noiseB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){return}}
   if(t%10===0)regG.gain.setTargetAtTime(on?(cgn?.4*Math.min(1,(nightW()-.55)*6):.32*Math.min(1,(nightW()-.4)*3,regLeft/240))*(1-rainA*.7):0,ac.currentTime,.8);
@@ -526,7 +541,7 @@ for(const ev of['pointerup','touchend','click','keydown'])addEventListener(ev,un
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,button'))return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();unlock();flap()}});
 
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
-function die(){takeSnap();st='over';t=0;shake=14;flash=1;squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:crashYQ,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
+function die(){takeSnap();st='over';t=0;shake=14;flash=1;squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:place==='ponce'?crashPC:crashYQ,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best;try{paintOf()}catch(e){}}
   submitScore(score);
   ov.classList.remove('off');show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?'¡Ay, bendito!':'Doña Guayaba se jodió'),'Score '+score+'  ·  Récord '+best,fact())}
@@ -539,7 +554,7 @@ function step(){
     bird.v+=GRAV;bird.y+=bird.v;bird.a=Math.max(-.5,Math.min(1.1,bird.v/9));
     if(t%4===0)parts.push({x:BX-14,y:bird.y+4,vx:-speed()*.6,vy:(Math.random()-.5)*.6,l:1,c:t%8?'#ffe08a':'#ff7ab0',r:Math.random()*1.6+1});
     const sp=speed();for(const tr of trees){tr.x-=sp;
-      if(!tr.done&&tr.x+TW<BX){tr.done=true;score+=pw.pit?2:1;pop=1;plink();if(nightW()>.5&&!nightSaid){nightSaid=true;say(['¡Soy una gárgola!'],110)}else if(score%5<(pw.pit?2:1)){const B=place==='sanjuan'?braggySJ:place==='culebra'?braggyCB:place==='caguas'?braggyCG:place==='camuy'?braggyCY:place==='biobay'?braggyBB:braggyYQ;brag(score===100&&place!=='camuy'&&place!=='biobay'?['¡Diablo, si sigo así ya mismo nos dan la estadidad! 😂']:mode==='hurricane'?B.concat(['¡Ni el huracán me para!','¡El miedo lo dejamos en la gaveta!','¡Compré pan, agua y Spam! Estoy lista 🥫','¡Hasta el gato de la vecina pasó volando! 🐈💨']):B)}burst(tr.x+TW,tr.g+tr.gp/2,10,flowers,2)}
+      if(!tr.done&&tr.x+TW<BX){tr.done=true;score+=pw.pit?2:1;pop=1;plink();if(nightW()>.5&&!nightSaid){nightSaid=true;say(['¡Soy una gárgola!'],110)}else if(score%5<(pw.pit?2:1)){const B=place==='sanjuan'?braggySJ:place==='culebra'?braggyCB:place==='caguas'?braggyCG:place==='camuy'?braggyCY:place==='biobay'?braggyBB:place==='ponce'?braggyPC:braggyYQ;brag(score===100&&place!=='camuy'&&place!=='biobay'?['¡Diablo, si sigo así ya mismo nos dan la estadidad! 😂']:mode==='hurricane'?B.concat(['¡Ni el huracán me para!','¡El miedo lo dejamos en la gaveta!','¡Compré pan, agua y Spam! Estoy lista 🥫','¡Hasta el gato de la vecina pasó volando! 🐈💨']):B)}burst(tr.x+TW,tr.g+tr.gp/2,10,flowers,2)}
       if(place==='camuy'?cyHit(tr):BX+12*bs>tr.x&&BX-12*bs<tr.x+TW&&(bird.y-10*bs<tr.g||bird.y+10*bs>tr.g+tr.gp)){if(pw.caf>0)pw.caf=Math.max(pw.caf,2);else{die();break}}}
     if(trees[0].x<-TW-60){trees.shift();addTree(trees[trees.length-1].x+SPACING)}
     if(st==='play')itemStep(sp);
@@ -572,6 +587,12 @@ function step(){
     if(!cbSaid.bbhome&&t>60){cbSaid.bbhome=1;say(['¡Las bahías bioluminiscentes! 💙✨','¡Wepa, a ver el agua brillar! ✨'],150)}else for(const k in bbOn)if(bbOn[k]&&!cbSaid['bb'+k]&&L[k]&&(k!=='skim'||bbGlow()>.3)){cbSaid['bb'+k]=1;say(L[k],140);break}}
   if(st==='play'&&place==='camuy'&&quiet()){const L={chupa:['¿Eso es el chupacabras?! 😱','¡Unos ojos rojos en el hoyo! Chupacabras, yo no tengo cabras 😳'],perlas:['¡Perlitas de cueva en la pocita! 🤍','¡Mira las perlas de cueva! Se hacen gota a gota 💧'],popotes:['¡Mira esas pajillas de piedra con su gotita! 💧','Cada gotita hace crecer la estalactita 💧'],mouth:['¡La boca de Cueva Clara! 🌿☀️','¡Mira cómo entra la luz por la cueva! ✨'],beam:['¡Qué rayo de luz más lindo! ☀️','¡Un hueco en el techo! Se ve el cielo 🌤️'],mound:['¡Qué estalagmita más grandota! 😮','¡Esa tiene miles de años creciendo! 💧'],drape:['¡Parecen cortinas de piedra! 🪨'],bats:['¡Murciélagos! 🦇 Se comen los mosquitos','¡Hola, murciélagos! 🦇'],hats:['¡Todos con su casco verde! ⛑️','¡Saludos a los del tour! 👋'],trolley:['¡El trolley anaranjado! 🚋','¡Ahí baja el trolley pa la cueva! 🚋'],river:['¡El Río Camuy corriendo bajo tierra! 🌊','¡Tubing en el Río Camuy! 🛟'],sign:['¡Las Cavernas de Camuy! Qué fresquito aquí adentro 🦇'],bridge:['¡El puente de piedra con musgo! 🌿🌉','¡El trolley pasa por debajo del puentecito! 🚋'],kayak:['¡Kayak con casco y linterna! 🛶🔦','¡Remen, remen! 🛶'],taino:['¡Mira, la cara del taíno en la piedra! 🪶','¿Tú ves la cara del cacique? 👀'],bruja:['¡Ay, la bruja de piedra! 🧙‍♀️😂','¡Esa formación parece una bruja! 🧙‍♀️'],pueblos:['¡El Sumidero Tres Pueblos! Camuy, Hatillo y Lares 🕳️','¡400 pies pa abajo! 😱'],guaba:['¡Un guabá! Tranqui, no hace na 🕷️'],golondrinas:['¡Las golondrinas tienen sus nidos de fango en la cueva! 🐦','¡Mira las golondrinas entrando y saliendo! 🐦'],bronce:['¡El gongolí y la arañita de bronce! 🐛🕷️','¡Esculturas de bronce! Qué cute 🥹'],bronzecoqui:['¡El coquí de bronce con sus ojotes! 🐸✨'],coqui:['¡Coquí, coquí! 🐸']};
     if(!cbSaid.cyhome&&t>60){cbSaid.cyhome=1;say(['¡Las Cavernas del Río Camuy! 🦇','¡Wepa, a la cueva! Qué fresquito 🦇'],150)}else for(const k in cyOn)if(cyOn[k]&&!cbSaid['cy'+k]&&L[k]){cbSaid['cy'+k]=1;say(L[k],140);break}}
+  if(place==='ponce'&&st==='play'){if(!vjRun&&!vjDone&&score>=5&&Math.random()<.003){vjDone=true;vjRun={x:W+60,said:0,c:[['#f0d020','#e8343a','#3a6ad0'],['#ff4fa0','#f0d020','#3ab060'],['#3a6ad0','#f4f4f0','#e8343a'],['#e8343a','#f4f4f0','#f0d020']][Math.random()*4|0]}}
+    if(vjRun){vjRun.x-=speed()+1.6;if(!vjRun.said&&vjRun.x<W-70){vjRun.said=1;say(['¡Un vejigante! ¡Vejigante a la boya, pan y cebolla! 🎭','¡Llegó el Carnaval Ponceño! 🎭','¡Cuidao con la vejiga, que pega! 🎈😂','¡Mira esos cuernos! ¡Wepa, vejigante! 🎭'],170)}if(vjRun.x<-70)vjRun=null}}
+  if(st==='play'&&place==='ponce'&&quiet()){const L={letras:['¡Las letras de PONCE! Foto obligatoria 📸'],vigia:['¡La Cruceta del Vigía y el Castillo Serrallés allá en la loma! 🏰','¡Mira la Cruceta allá arriba! Desde ahí se ve todo Ponce'],catedral:['¡La Catedral de Guadalupe con sus dos torres! ⛪','¡Qué linda la catedral! ⛪'],bombas:['¡El Parque de Bombas, rojo y negro desde 1882! 🚒','¡El Parque de Bombas! Lo más retratado de Ponce 📸🚒'],fuente:['¡La Fuente de los Leones! 🦁⛲','¡Los leones de la fuente! Grrr 🦁'],leones:['¡Los leones pintados! Ponce es la Ciudad de los Leones 🦁🎨','¡Wepa, ese león está más pintao que yo! 🦁'],tren:['¡Chu-chu! ¡Ahí va el trencito de la plaza! 🚂','¡Súbanse al chu-chu tren! 🚂'],helado:['¡Helado de coco frente a la plaza! 🥥🍦','Un helado de coco pa\' este calor del sur 🥥🥵'],wiechers:['¡La casa rosada con su glorieta! 💗'],armstrong:['¡Qué casona más señorial! Por algo es la Ciudad Señorial 🎩'],azul:['¡Los flamencos rosados! 🦩💙'],mural:['¡Ponce es Ley! 🖤🇵🇷'],guancha:['¡La Guancha! Vamos pa\'l tablado 🌴','¡Al malecón de La Guancha! 🌊'],torre:['¡La torre de la bandera en La Guancha! 🇵🇷'],tibes:['¡El batey taíno de Tibes! 🪨','Aquí jugaban batey los taínos 🪨']},
+    X=[['calor','¡Qué calor hace en el sur! 🥵','Aquí no llueve como en El Yunque 😂☀️'],['olla','¿Olla o caldero? En Ponce es olla, mija 🍲'],['quenepa','Ponce, la Ciudad de las Quenepas 💚']];
+    if(!cbSaid.pchome&&t>60){cbSaid.pchome=1;say(['¡Ponce es Ponce y lo demás es parking! 🦁🅿️'],170)}else{let did=false;for(const k in pcOn)if(pcOn[k]&&!cbSaid['pc'+k]&&L[k]){cbSaid['pc'+k]=1;say(L[k],140);did=true;break}
+      if(!did&&score>=6&&Math.random()<.004){const q=X.find(a=>!cbSaid['pc'+a[0]]&&(a[0]!=='calor'||nightW()<.3&&!raining));if(q){cbSaid['pc'+q[0]]=1;say(q.slice(1),140)}}}}
   if(st==='play'&&place==='yunque'&&avOn&&!avSaid){avSaid=true;say(['¡Ahí nací yo! 🥹'],130)}
   if(st==='play'&&place==='yunque'&&quiet()){if(zbOn&&!zbSaid){zbSaid=true;say(['¡Hola, zumbadorcito! 💚'],110)}else if(mcOn&&!mcSaid){mcSaid=true;say(['¡Un múcaro! Buenas noches 🦉'],120)}else if(boaOn&&!boaSaid){boaSaid=true;say(['¡Ay bendito, una boa! 😱'],120)}}
   if(st==='play'&&place==='sanjuan'){if(pinkDay&&!pkSaid&&t>200){pkSaid=true;say(['¡Hoy no hay sombrillas, pusieron las mariposas rosadas! 🦋💗','¿Mariposas rosadas en vez de sombrillas? Bueno, ok 🦋'],140)}if(ppX!==null&&ppX>90&&ppX<W-90&&!ppSaid){ppSaid=true;say(['¡El Paseo de la Princesa! La Puerta de San Juan 🌅','¡Mira la muralla! Por ahí entraban a San Juan 🧱'],130)}if(gdOn&&!gdSaid&&nightW()>.5){gdSaid=true;say(['¡La Garita del Diablo! Que no me lleve a mí 😳'],130)}if(sanseOn&&!sanseSaid){sanseSaid=true;say(['¡Wepa, llegó la SanSe!'],120)}if(anOn&&!anSaid&&quiet()){anSaid=true;say(['¡Mira, el del vasito rojo en la SanSe! 🥤😂','Si saben cómo se pone, ¿pa\' qué lo invitan? 🥤😂','¡Aníbal con su vasito rojo! Wepa 🥤'],150)}if(gyOn&&!gySaid&&quiet()){gySaid=true;say(gyGone?['¡Se robaron a Gingy otra vez! Yo no fui… 👀🍪','¿Gingy? ¿Dónde está Gingy? 😭🍪','¡Devuelvan a Gingy, que es Navidad! 🍪']:['¡Gingy! El muñeco de jengibre más famoso de PR 🍪','¡Gingy apareció! Que nadie se lo lleve 👀🍪','Gingy, ¿te puedo dar una mordidita? 🍪😋'],160)}if(rodOn&&!rodSaid&&quiet()){rodSaid=true;say(['¿Susan? ¿Eres tú? 😂','¿Susan? ¿Eres tú? ¡Rodando por el Morro EN VIVO! 📺😂'],140)}}
@@ -586,7 +607,7 @@ function step(){
     if(quiet()&&XMAS&&cgPlaza==='laurelCG'&&pzIn&&!lauSaid&&nightW()>.5){lauSaid=true;say(['¡Los árboles parecen cascadas de luces! ✨'],120)}
     if(quiet()&&pgOn&&!pgSaid&&score>=2){pgSaid=true;say(['¡Ojo con las palomas, que en Caguas te cagan! 🕊️😂','¡Las palomas de la plaza! 🕊️'],130)}}if(cgPlaza==='arbolCG'&&!xmSaid&&cgPlazaX>40&&cgPlazaX<W-40&&quiet()){xmSaid=true;say(['¡Qué lindo el arbolito! 🎄'],110)}if(inOn&&!inSaid&&quiet()){inSaid=true;say(['¡Saludos a la India! 🙌 Pa Catalinas por aquí','¡La rotonda de la India! 🙌'],120)}if(cgPlaza==='reloj'&&cgPlazaX>40&&cgPlazaX<W-40&&!rlSaid&&quiet()){rlSaid=true;say(['¡El reloj de flores! 🌺🕰️','¡Mira la hora en el reloj de flores! 🌼'],120)}if(esOn&&!esSaid&&nightW()>.6&&quiet()){esSaid=true;say(['¡La estrella de La Mesa! ⭐'],130)}if(cmOn&&!cmSaid&&quiet()){cmSaid=true;say([outfit==='corbata'?'🎓👔 ¡Qué orgullo, qué alegría, qué ilusión, formar parte de esta gran institucióóóón! 🎶':'🎓 ¡Qué orgullo, qué alegría, qué ilusión, formar parte de esta gran institucióóóón! 🎶'],230)}if(cgPlaza==='ritmo'&&!rtSaid&&cgPlazaX>40&&cgPlazaX<W-40&&quiet()){rtSaid=true;say(['¡Wepa, que suene la bomba! 🥁'],110)}if(trOn&&!trSaid){trSaid=true;say(['¡Espérame, trolley!'],110)}if(stOn&&!stSaid&&nightW()>.6&&quiet()){stSaid=true;say(['¡Están prendidas las luces del estadio! ¡Vamos Criollos! ⚾'],140)}if(mlOn&&!mlSaid&&quiet()){mlSaid=true;say(['¡Pa\' Catalinas después de clase! 🛍️😂','¡Vamos pa\' Catalinas! 🛍️'],120)}}
   // fireworks over the bay on some nights in San Juan
-  if((place==='sanjuan'||place==='culebra')&&st!=='over'&&mode!=='hurricane'&&nightW()>.6&&rainA<.3&&rockets.length<(place==='culebra'?3:2)&&Math.random()<(place==='culebra'?.008:.004))rockets.push({x:40+Math.random()*(W-80),y:place==='culebra'?318:330,ty:80+Math.random()*110});
+  if((place==='sanjuan'||place==='culebra'||place==='ponce')&&st!=='over'&&mode!=='hurricane'&&nightW()>.6&&rainA<.3&&rockets.length<(place==='culebra'?3:2)&&Math.random()<(place==='culebra'?.008:place==='ponce'?.003:.004))rockets.push({x:40+Math.random()*(W-80),y:place==='culebra'?318:place==='ponce'?380:330,ty:80+Math.random()*110});
   for(const r of rockets){r.y-=3.2;if(r.y<=r.ty){r.done=true;const c=['#ff5a5f','#ffffff','#5aa9ff','#ffd56a','#6dff9a','#ff8ad8'][Math.random()*(place==='culebra'?6:4)|0];if(place==='culebra'&&st==='play'&&!cbSaid.fw&&quiet()){cbSaid.fw=true;say(['¡Fuegos artificiales! ¡Qué despedida! 🎆','¡Wepa, la despedida de Culebra! 🎇'],130)}const nP=place==='culebra'?56:38;for(let k=0;k<nP;k++){const a=k/nP*6.283,v=(place==='culebra'?1.5:1)+Math.random()*.6;fw.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}try{tone(120,45,.35,.045,'sine');tone(90,40,.25,.03,'triangle',.05)}catch(e){}}}
   rockets=rockets.filter(r=>!r.done);for(const p of fw){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.02;p.l-=.013}fw=fw.filter(p=>p.l>0);
   if(place!=='yunque'&&place!=='culebra'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&nightW()<.3&&t%480===0&&Math.random()<.5)coo();
@@ -608,7 +629,7 @@ function draw(){
   const dim=rainA*.25,nw=nightW(),SP=sunPos();
     for(const c of clouds)cloud(c.x,c.y,c.s);
   const off=t*(st==='play'?.35:.12);
-  if(place==='sanjuan'){sjBack(off);for(const tr of trees)sjObstacle(tr,false);sjFront()}else if(place==='caguas'){cgBack(off);for(const tr of trees)cgObstacle(tr,false);cmOverlay();cgCables();cgFront()}else if(place==='culebra'){cbBack(off);for(const tr of trees)cbObstacle(tr);cbFront()}else if(place==='camuy'){cyBack(off);for(const tr of trees)cyObstacle(tr);cyFront()}else if(place==='biobay'){bbBack(off);for(const tr of trees)bbObstacle(tr);bbFront()}else{
+  if(place==='sanjuan'){sjBack(off);for(const tr of trees)sjObstacle(tr,false);sjFront()}else if(place==='caguas'){cgBack(off);for(const tr of trees)cgObstacle(tr,false);cmOverlay();cgCables();cgFront()}else if(place==='culebra'){cbBack(off);for(const tr of trees)cbObstacle(tr);cbFront()}else if(place==='camuy'){cyBack(off);for(const tr of trees)cyObstacle(tr);cyFront()}else if(place==='biobay'){bbBack(off);for(const tr of trees)bbObstacle(tr);bbFront()}else if(place==='ponce'){pcBack(off);for(const tr of trees)pcObstacle(tr);pcFront()}else{
   // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
   {const sg=x.createLinearGradient(0,226,0,252);sg.addColorStop(0,'#9cc8d4');sg.addColorStop(1,'#6fa8bc');x.fillStyle=sg;x.fillRect(-20,228,W+40,24);x.fillStyle='#ffffff70';x.fillRect(-20,228,W+40,1)}
   x.fillStyle='#8fbcb0';peaks(off*.3,250,[[0,0],[40,-25],[80,-70],[95,-96],[112,-104],[130,-100],[150,-108],[170,-112],[188,-106],[205,-110],[222,-98],[240,-72],[290,-40],[330,-20],[360,0]]);
@@ -664,7 +685,7 @@ function draw(){
     x.strokeStyle='rgba(230,240,245,.35)';x.lineWidth=1;x.beginPath();for(let i=0;i<14;i++){const sx=(W+40)-((t*9+i*53)%(W+80)),sy=(i*43)%H;x.moveTo(sx,sy);x.lineTo(sx-26,sy+wind*60)}x.stroke()}
   landLight(SP);skyBehind(SP,nw);
   if(dust&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&mode!=='hurricane'){const a=.14*(1-nw)*(1-rainA);if(a>.005){x.fillStyle='rgba(228,198,150,'+a+')';x.fillRect(-30,-30,W+60,H+60)}}
-  if(place==='sanjuan')sjLights(nw,off);else if(place==='culebra')cbLights(nw,off);else if(place==='camuy')cyLights(nw,off);else if(place==='biobay')bbLights(nw,off);else if(place==='caguas'){if(!apagon||(apagon<45&&apagon%10<4))cgLights(nw,off);if(apagon&&nw>.05){x.fillStyle='rgba(4,6,18,'+(.3*nw)+')';x.fillRect(-20,-20,W+40,H+40)}}else if(nw>.1)for(let i=0;i<10;i++){const fx=(i*73+t*.15*(i%3+1))%(W+20)-10,fy=140+(i*61)%340+Math.sin(t/60+i)*12,a=nw*(.65+.35*Math.sin(t/90+i*1.7));
+  if(place==='sanjuan')sjLights(nw,off);else if(place==='culebra')cbLights(nw,off);else if(place==='camuy')cyLights(nw,off);else if(place==='biobay')bbLights(nw,off);else if(place==='ponce')pcLights(nw,off);else if(place==='caguas'){if(!apagon||(apagon<45&&apagon%10<4))cgLights(nw,off);if(apagon&&nw>.05){x.fillStyle='rgba(4,6,18,'+(.3*nw)+')';x.fillRect(-20,-20,W+40,H+40)}}else if(nw>.1)for(let i=0;i<10;i++){const fx=(i*73+t*.15*(i%3+1))%(W+20)-10,fy=140+(i*61)%340+Math.sin(t/60+i)*12,a=nw*(.65+.35*Math.sin(t/90+i*1.7));
     x.globalAlpha=a*.35;x.fillStyle='#d8ff7a';x.beginPath();x.arc(fx,fy,6,0,7);x.fill();x.globalAlpha=a;x.beginPath();x.arc(fx,fy,1.7,0,7);x.fill()}x.globalAlpha=1;
   hurricaneEye();drawItems();
   for(const m of motes){x.globalAlpha=.5+.4*Math.sin(t/25+m.p);x.fillStyle=m.c;x.beginPath();x.arc(m.x,m.y+Math.sin(t/30+m.p)*6,1.4,0,7);x.fill()}x.globalAlpha=1;
@@ -677,7 +698,7 @@ function draw(){
     for(const d of drops){x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+d.l)}x.stroke()}
   // low foreground mist drifting
   const fm=x.createLinearGradient(0,GROUND-40,0,GROUND+10);fm.addColorStop(0,'#ffffff00');fm.addColorStop(1,'rgba(235,248,240,'+(.35+.15*Math.sin(t/90))+')');x.fillStyle=fm;x.fillRect(-20,GROUND-40,W+40,50);
-  if(chRun&&place==='camuy')chupacabras(chRun.x,GROUND+42);
+  if(chRun&&place==='camuy')chupacabras(chRun.x,GROUND+42);if(vjRun&&place==='ponce')vejigante(vjRun.x,GROUND+40,vjRun.c);
   blackout();if(talk&&talk.l>0&&blkV>=.01)bubble(talk.s);
   if(st==='play'||st==='over'&&score>0){const s=1+pop*.5;x.save();x.translate(W/2,62);x.scale(s,s);x.font='700 46px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='#0c3b2c';x.strokeText(score,0,0);x.fillStyle=pop>.3?'#fff6e0':'#ffc23d';x.fillText(score,0,0);x.restore()}
   if(st==='play')pwHud();
@@ -2319,6 +2340,282 @@ function cyLights(nw,off){if(nw<.05)return;x.save();x.globalAlpha=nw;x.globalCom
   for(let i=0;i<3;i++){const gx=wrap(i*520+200-wo+t*.12,1560)-100;if(gx<-60||gx>W+60)continue;for(let k=0;k<4;k++){const hx=gx+k*13+3,hy=474-17.4,g=x.createLinearGradient(hx,hy,hx+30,hy+10);g.addColorStop(0,'#fff6b066');g.addColorStop(1,'#fff6b000');x.fillStyle=g;x.beginPath();x.moveTo(hx,hy-1);x.lineTo(hx+30,hy+4);x.lineTo(hx+30,hy+14);x.lineTo(hx,hy+1);x.fill()}}
   x.restore()}
 // ===== Bahías Bioluminiscentes: Mosquito Bay (Vieques), Laguna Grande (Fajardo) and La Parguera (Lajas), one after the other
+// ---------- Ponce, la Perla del Sur ----------
+// Far: the dry green hills of the south with El Vigía (the Cruceta and Castillo Serrallés). Middle: the rooftops of the city.
+// Near: Plaza Las Delicias (Catedral, Parque de Bombas, Fuente de los Leones), the señorial houses of the centro, then La Guancha.
+// Obstacles are striped red and black like the Parque de Bombas, or pastel criollo houses. Lights are collected while drawing
+// (pcL) and switched on after dark in pcLights.
+const PCP=3400,PCR='#d42a2e',PCK='#1c1517';let pcOn={},pcL=[],pcR=[],vjRun=null,vjDone=true;
+const pcLt=(px,py,r,c)=>pcL.push([px,py,r,c]),pcWin=(px,py,w,h)=>pcR.push([px,py,w,h]);
+// horizontal red/black boards
+function pcStripes(x0,y0,w,h,s){x.fillStyle=PCR;x.fillRect(x0,y0,w,h);x.fillStyle=PCK;for(let y=y0+s;y<y0+h;y+=s*2)x.fillRect(x0,y,w,Math.min(s,y0+h-y))}
+// corner pilasters checkered red/black
+function pcCheck(x0,y0,w,h,s){for(let y=y0,k=0;y<y0+h;y+=s,k++){x.fillStyle=k%2?PCK:PCR;x.fillRect(x0,y,w/2,Math.min(s,y0+h-y));x.fillStyle=k%2?PCR:PCK;x.fillRect(x0+w/2,y,w/2,Math.min(s,y0+h-y))}}
+// the black scalloped eave with a white bulb under each scallop
+function pcScallop(x0,x1,y,d,up){x.fillStyle=PCK;x.fillRect(x0,up?y-d*.6:y,x1-x0,d*.6);const n=Math.max(2,Math.round((x1-x0)/(d*1.6))),w=(x1-x0)/n;
+  x.beginPath();for(let k=0;k<n;k++){const sx=x0+k*w;if(up){x.moveTo(sx,y-d*.6);x.arc(sx+w/2,y-d*.6,w/2,Math.PI,0)}else{x.moveTo(sx,y+d*.6);x.arc(sx+w/2,y+d*.6,w/2,0,Math.PI)}}x.fill();
+  for(let k=0;k<n;k++){const bx=x0+k*w+w/2,by=up?y-d*.6-w/2-1:y+d*.6+w/2+1;x.fillStyle='#f4f0e4';x.beginPath();x.arc(bx,by,Math.max(.7,d*.16),0,7);x.fill();pcLt(bx,by,d*.9,'#fff2c8')}}
+// a fan window: half-round red frame with white spokes
+function pcFan(cx,cy,r){x.fillStyle=PCK;x.beginPath();x.arc(cx,cy,r+1,Math.PI,0);x.fill();x.fillStyle='#e9e4d8';x.beginPath();x.arc(cx,cy,r,Math.PI,0);x.fill();x.strokeStyle=PCR;x.lineWidth=Math.max(.6,r*.16);x.beginPath();for(let k=0;k<=6;k++){const a=Math.PI+k*Math.PI/6;x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.stroke();
+  x.beginPath();x.arc(cx,cy,r*.35,Math.PI,0);x.stroke();x.fillStyle=PCR;x.fillRect(cx-r,cy,r*2,Math.max(1,r*.25))}
+
+// --- far: El Vigía with the Cruceta and Castillo Serrallés, and the hills of the south ---
+function pcHills(off){const o=off*.25;
+  x.fillStyle='#a8b78e';peaks(o*.6,412,[[0,0],[40,-30],[90,-58],[140,-44],[190,-74],[240,-60],[290,-38],[330,-22],[360,0]]);
+  mist(392,.28);
+  {const vx=wrap(260-o,1500)-200;if(vx>-200&&vx<W+200){// Cerro del Vigía
+    x.fillStyle='#7a9866';x.beginPath();x.moveTo(vx-170,446);x.bezierCurveTo(vx-110,404,vx-60,378,vx,376);x.bezierCurveTo(vx+60,378,vx+120,404,vx+180,446);x.fill();
+    x.fillStyle='#5f8a52';for(let k=0;k<16;k++){const tx=vx-130+k*17,ty=432-Math.max(0,50-Math.abs(tx-vx)*.42)+hash(k*3.1)*8;x.beginPath();x.arc(tx,ty,5,0,7);x.fill()}
+    pcCruceta(vx-34,380);pcCastillo(vx+44,392);if(vx>20&&vx<W-20)pcOn.vigia=true}}
+  x.fillStyle='#86a070';peaks(o,446,[[0,0],[50,-24],[100,-36],[160,-20],[210,-40],[270,-26],[320,-14],[360,0]]);
+  // the city's rooftops between the hills and the plaza
+  const so=off*.55;for(let k=-1;k<2;k++){const sh=k*360-wrap(so,360);for(let i=0;i<18;i++){const hx=sh+i*20,hh=10+hash(i*3.3)*14|0,c=['#f2e6d0','#f4c8b8','#bfe0e8','#f6e2a0','#d8e8c8','#e8d0e8'][i%6];
+    if(i%5===2){x.fillStyle='#5f8f4e';x.beginPath();x.arc(hx+10,470-hh,9,0,7);x.arc(hx+4,474-hh,7,0,7);x.fill();continue}
+    x.fillStyle=c;x.fillRect(hx,472-hh,19,hh+20);x.fillStyle='#ffffff90';x.fillRect(hx-.5,472-hh,20,1.4);x.fillStyle='#00000030';for(let q=0;q<3;q++)x.fillRect(hx+3+q*5.4,476-hh,2,3);if(hash(i*7.1)>.6){x.fillStyle='#4a5560';x.fillRect(hx+13,468-hh,4,4)}}}}
+function pcCruceta(cx,by){const C='#c9c4b4',D='#a8a294';// the cross with its sky-bridge arms
+  x.fillStyle=D;x.fillRect(cx-16,by-3,32,4);x.fillStyle=C;x.fillRect(cx-3,by-52,6,50);x.fillStyle=D;x.fillRect(cx+1.6,by-52,1.4,50);
+  x.fillStyle=C;x.fillRect(cx-19,by-40,38,5);x.fillStyle='#4a5058';x.fillRect(cx-17,by-38.6,13,1.8);x.fillRect(cx+4,by-38.6,13,1.8);x.fillStyle='#8a3a2a';x.fillRect(cx-1.2,by-41,2.4,7);
+  x.fillStyle='#f4f2ea';x.font='700 4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PONCE',cx+2,by+5)}
+function pcCastillo(cx,by){// Castillo Serrallés: cream walls, red tile roofs, gardens in swirls of red and orange
+  x.strokeStyle='#d8502a';x.lineWidth=1.2;x.beginPath();for(let k=0;k<4;k++){const sx=cx-32+k*18;x.moveTo(sx,by+16);x.quadraticCurveTo(sx+5,by+9,sx+10,by+16)}x.stroke();x.strokeStyle='#f0a030';x.beginPath();x.moveTo(cx-38,by+20);x.quadraticCurveTo(cx,by+12,cx+38,by+20);x.stroke();
+  x.fillStyle='#e8c8b0';x.fillRect(cx-2,by+4,4,18);
+  x.fillStyle='#f2e6cc';x.fillRect(cx-26,by-10,52,14);x.fillRect(cx+6,by-22,12,14);x.fillRect(cx-20,by-17,10,8);
+  x.fillStyle='#c4502e';x.fillRect(cx-28,by-11,56,2);x.beginPath();x.moveTo(cx+4,by-22);x.lineTo(cx+12,by-27);x.lineTo(cx+20,by-22);x.fill();x.beginPath();x.moveTo(cx-21,by-17);x.lineTo(cx-15,by-21);x.lineTo(cx-9,by-17);x.fill();
+  x.fillStyle='#7a5a4a';for(let k=0;k<6;k++)x.fillRect(cx-22+k*7.6,by-6,2.4,3.4);x.fillRect(cx+9,by-18,2,3);x.fillRect(cx+13,by-18,2,3);
+  x.fillStyle='#e85a8a';x.fillRect(cx+28,by-4,14,3);x.fillStyle='#f2e6cc';x.fillRect(cx+29,by-1,12,5)}
+
+// --- near: the plaza, the centro and La Guancha (one long strip that scrolls past) ---
+function pcCatedral(cx,by){const Wh='#eeeef2',Sh='#c8c8d4',G='#9aa0ac';
+  // the red domes behind
+  x.fillStyle='#c0503e';for(const[dx,r]of[[-30,13],[22,16]]){x.beginPath();x.arc(cx+dx,by-70,r,Math.PI,0);x.fill()}x.fillStyle=Wh;x.fillRect(cx+20,by-90,4,6);
+  x.fillStyle=Wh;x.fillRect(cx-46,by-70,92,70);x.fillStyle=Sh;x.fillRect(cx+30,by-70,16,70);
+  // pediment with the cross
+  x.fillStyle=Wh;x.beginPath();x.moveTo(cx-24,by-70);x.lineTo(cx,by-88);x.lineTo(cx+24,by-70);x.fill();x.strokeStyle=G;x.lineWidth=.8;x.stroke();x.fillStyle=Wh;x.fillRect(cx-1,by-98,2,10);x.fillRect(cx-4,by-95,8,2);
+  // the two bell towers with silver-gray domes and little red-and-white oval windows
+  for(const d of[-1,1]){const tx=cx+d*36;x.fillStyle=Wh;x.fillRect(tx-11,by-118,22,118);x.fillStyle=Sh;x.fillRect(tx+5,by-118,6,118);
+    for(const ty of[by-118,by-90,by-62])x.fillStyle=G,x.fillRect(tx-12,ty,24,2);
+    x.fillStyle='#2a2a34';x.beginPath();x.roundRect(tx-4,by-112,8,16,[4,4,0,0]);x.fill();x.fillRect(tx-3,by-84,6,10);
+    x.fillStyle=Wh;x.fillRect(tx-8,by-126,16,8);x.fillStyle='#b8bcc8';x.beginPath();x.moveTo(tx-8,by-126);x.quadraticCurveTo(tx-8,by-144,tx,by-148);x.quadraticCurveTo(tx+8,by-144,tx+8,by-126);x.fill();
+    x.fillStyle='#e8eaf0';x.beginPath();x.ellipse(tx-2.4,by-134,1.2,2,0,0,7);x.ellipse(tx+2.4,by-134,1.2,2,0,0,7);x.fill();x.fillStyle='#c0303a';x.beginPath();x.arc(tx-2.4,by-134,.7,0,7);x.arc(tx+2.4,by-134,.7,0,7);x.fill();
+    x.fillStyle=Wh;x.fillRect(tx-1.4,by-154,2.8,7);x.fillRect(tx-.6,by-160,1.2,6);x.fillRect(tx-2.4,by-158,4.8,1.2);
+    pcLt(tx,by-104,16,'#ffe6b0')}
+  // arched doors and windows
+  x.fillStyle='#24242c';for(const dx of[-14,0,14]){x.beginPath();x.roundRect(cx+dx-4,by-(dx?22:28),8,dx?22:28,[4,4,0,0]);x.fill()}
+  for(const dx of[-14,14]){x.beginPath();x.roundRect(cx+dx-3,by-56,6,12,[3,3,0,0]);x.fill()}x.beginPath();x.arc(cx,by-60,4,0,7);x.fill();
+  x.fillStyle=G;x.fillRect(cx-48,by-2,96,2);pcLt(cx,by-40,46,'#fff0d0');if(cx>40&&cx<W-40)pcOn.catedral=true}
+function pcBombas(cx,by){// the Parque de Bombas, 1882: red and black boards, black scallops with white bulbs, fan windows
+  const w=150,l=cx-w/2;
+  // red lantern dome in the middle and pyramid roofs on the corner towers
+  x.fillStyle=PCR;x.beginPath();x.arc(cx,by-76,9,Math.PI,0);x.fill();x.fillStyle='#e8e8ec';x.fillRect(cx-3,by-92,6,7);x.fillStyle=PCR;x.beginPath();x.moveTo(cx-4,by-92);x.lineTo(cx,by-96);x.lineTo(cx+4,by-92);x.fill();
+  for(const tx of[l+14,l+w-14]){x.fillStyle=PCR;x.beginPath();x.moveTo(tx-17,by-74);x.lineTo(tx,by-88);x.lineTo(tx+17,by-74);x.fill();x.fillStyle=PCK;x.beginPath();x.moveTo(tx-9,by-80.5);x.lineTo(tx,by-88);x.lineTo(tx+9,by-80.5);x.fill()}
+  pcStripes(l+28,by-62,w-56,62,2.6);
+  for(const tx of[l+14,l+w-14]){pcStripes(tx-14,by-74,28,74,2.6);pcCheck(tx-14,by-74,3,74,2.6);pcCheck(tx+11,by-74,3,74,2.6);pcScallop(tx-17,tx+17,by-74,5);pcFan(tx,by-46,6);x.fillStyle='#8a1a1e';x.fillRect(tx-5,by-46,10,14);x.fillStyle=PCK;x.beginPath();x.roundRect(tx-7,by-20,14,20,[7,7,0,0]);x.fill();x.fillStyle=PCR;x.beginPath();x.roundRect(tx-5,by-18,10,18,[5,5,0,0]);x.fill()}
+  pcScallop(l+28,l+w-28,by-62,4.4);
+  x.fillStyle='#f4ecd8';x.font='700 6.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PARQUE DE BOMBAS',cx,by-50);x.font='700 4.4px Fredoka,sans-serif';x.fillText('1883',cx,by-44);
+  pcFan(cx,by-30,9);for(const dx of[-26,26])pcFan(cx+dx,by-34,5.6);
+  // the open front with its iron fringe, and the old red fire truck inside
+  x.fillStyle='#3a1416';x.fillRect(l+30,by-24,w-60,24);x.fillStyle='#e8e0d0';for(let q=l+30;q<l+w-30;q+=3)x.fillRect(q,by-25,1.6,2.4);
+  x.fillStyle='#c8242a';x.fillRect(cx-16,by-11,28,8);x.fillRect(cx+6,by-16,8,6);x.fillStyle='#ffe08a';x.fillRect(cx+8,by-15,4,3);x.fillStyle='#f0c040';x.fillRect(cx-16,by-12,20,1.2);
+  x.fillStyle='#1a1a1e';for(const wx of[cx-10,cx+8]){x.beginPath();x.arc(wx,by-3,3,0,7);x.fill()}
+  for(const px of[l+40,cx-4,cx+4,l+w-40]){x.fillStyle='#d8d8dc';x.fillRect(px,by-24,1.4,24)}
+  pcWin(l+32,by-22,w-64,18);if(XMAS){x.fillStyle='#ff4a4a';const xl=(a,b2,c,d)=>{for(let q=0;q<=1;q+=.08){const px=a+(c-a)*q,py=b2+(d-b2)*q;x.beginPath();x.arc(px,py,.8,0,7);x.fill();pcLt(px,py,3.4,'#ff3030')}};xl(l+28,by-62,l+w-28,by-62);for(const tx of[l+14,l+w-14]){xl(tx-14,by-74,tx-14,by);xl(tx+14,by-74,tx+14,by);xl(tx-17,by-74,tx,by-88);xl(tx,by-88,tx+17,by-74)}}if(cx>50&&cx<W-50)pcOn.bombas=true}
+function pcLion(lx,ly,s,c,d){// a lion lying down on its ledge, from the fountain
+  x.save();x.translate(lx,ly);x.scale(d*s,s);x.fillStyle=c;x.beginPath();x.ellipse(0,-5,12,5,0,0,7);x.fill();x.fillRect(-12,-3,26,3);x.beginPath();x.arc(10,-9,6.4,0,7);x.fill();
+  x.fillStyle='#00000030';x.beginPath();x.arc(11,-9,4,0,7);x.fill();x.fillStyle=c;x.beginPath();x.arc(13,-8.6,3,0,7);x.fill();x.fillStyle='#1a1410';x.fillRect(13,-10,1,1);x.strokeStyle=c;x.lineWidth=1.4;x.beginPath();x.moveTo(-12,-5);x.quadraticCurveTo(-18,-6,-17,-1);x.stroke();x.restore()}
+function pcFuente(cx,by){// Fuente de los Leones: white-and-blue bowl with gold dolphins, lions on the ledges, tall jets
+  x.fillStyle='#b8a888';x.fillRect(cx-58,by-10,116,10);x.fillStyle='#cfc2a2';x.fillRect(cx-60,by-12,120,3);x.fillStyle='#6aa8c0';x.fillRect(cx-54,by-9,108,4);
+  for(const d of[-1,1])x.fillStyle='#b8a888',x.fillRect(cx+d*50-7,by-18,14,8),pcLion(cx+d*50,by-18,.55,'#c89a6a',-d);
+  x.fillStyle='#f2f2f4';x.fillRect(cx-9,by-38,18,28);x.fillStyle='#3a8ad0';for(const dx of[-6,0,6])x.fillRect(cx+dx-2,by-34,4,18);x.fillStyle='#d8a840';for(const dx of[-6,0,6]){x.beginPath();x.ellipse(cx+dx,by-26,1.2,5,0,0,7);x.fill()}
+  x.fillStyle='#f4f4f6';x.beginPath();x.moveTo(cx-26,by-44);x.lineTo(cx+26,by-44);x.lineTo(cx+18,by-36);x.lineTo(cx-18,by-36);x.fill();x.fillStyle='#d0a050';x.fillRect(cx-22,by-40,44,2.6);x.fillStyle='#fafafa';x.fillRect(cx-27,by-46,54,2.6);
+  // the water: a tall middle jet, four around it, and spray
+  const jt=(jx,h,wd)=>{const g=x.createLinearGradient(0,by-12-h,0,by-12);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.25,'rgba(240,250,255,.7)');g.addColorStop(1,'rgba(220,240,250,.55)');x.fillStyle=g;x.beginPath();x.moveTo(jx-wd,by-12);x.quadraticCurveTo(jx-wd*.3,by-12-h*.7,jx+Math.sin(t/20+jx)*1,by-12-h);x.quadraticCurveTo(jx+wd*.3,by-12-h*.7,jx+wd,by-12);x.fill()};
+  jt(cx,86+Math.sin(t/14)*4,5);for(const[dx,h]of[[-40,50],[-22,64],[22,64],[40,50]])jt(cx+dx,h+Math.sin(t/12+dx)*3,3.4);
+  x.fillStyle='rgba(240,250,255,.5)';for(let k=0;k<14;k++){const a=hash(k*3.1)*6.28,r=10+hash(k*5.3)*40,sy=by-14-((t*.6+k*13)%26);x.beginPath();x.arc(cx+Math.cos(a)*r,sy,1,0,7);x.fill()}
+  for(const[dx,c]of[[-40,'#ff5aa0'],[-22,'#ffb040'],[0,'#60ffb0'],[22,'#ffb040'],[40,'#ff5aa0']])pcLt(cx+dx,by-30-(dx?20:34),dx?20:28,c);
+  if(cx>40&&cx<W-40)pcOn.fuente=true}
+function pcPlazaTree(tx,by,s){x.fillStyle='#5a4632';x.fillRect(tx-2,by-26*s,4,26*s);x.fillStyle='#2f7a3e';for(const[dx,dy,r]of[[0,-40,18],[-14,-32,13],[14,-33,14],[-6,-48,12],[8,-46,12]]){x.beginPath();x.arc(tx+dx*s,by+dy*s,r*s,0,7);x.fill()}x.fillStyle='#4a9a4a';for(const[dx,dy,r]of[[-8,-46,7],[6,-50,6],[12,-38,6]]){x.beginPath();x.arc(tx+dx*s,by+dy*s,r*s,0,7);x.fill()}}
+function pcHouse(hx,by,w,h,c,tr,sd,shut){// a criollo house of the centro: pastel walls, white trim, tall shuttered doors, iron balcony
+  x.fillStyle=c;x.fillRect(hx,by-h,w,h);x.fillStyle=tr;x.fillRect(hx-1,by-h-3,w+2,4);x.fillRect(hx,by-h/2-1,w,2);x.fillRect(hx,by-6,w,6);x.fillStyle='#00000018';x.fillRect(hx,by-h+1,w,2);
+  if(hash(sd*3.3)>.5)for(let q=hx+3;q<hx+w-2;q+=w/3){x.fillStyle=tr;x.fillRect(q,by-h-6,2.4,3);x.beginPath();x.arc(q+1.2,by-h-6.6,1.4,0,7);x.fill()}
+  const n=Math.max(1,Math.round(w/12)),sp=w/n;for(let k=0;k<n;k++){const wx=hx+k*sp+sp/2;for(const fy of[by-h+8,by-h/2+5]){x.fillStyle=tr;x.beginPath();x.roundRect(wx-4,fy-1,8,h/2-10,[4,4,0,0]);x.fill();x.fillStyle=shut;x.beginPath();x.roundRect(wx-3,fy,6,h/2-12,[3,3,0,0]);x.fill();x.fillStyle='#00000030';x.fillRect(wx-.3,fy+2,.6,h/2-14);pcWin(wx-3,fy+3,6,h/2-15)}
+    x.strokeStyle='#1a1a1e';x.lineWidth=.6;x.beginPath();const ry=by-h/2+h/2-14;x.moveTo(wx-5,ry);x.lineTo(wx+5,ry);for(let q=wx-4.5;q<=wx+5;q+=1.6){x.moveTo(q,ry);x.lineTo(q,ry+4)}x.stroke()}}
+function pcWiechers(cx,by){// the pink corner house with the round white glorieta and statues on top
+  pcHouse(cx-34,by,68,58,'#f0a8b0','#fbf4ee',9,'#c8d0d0');
+  x.strokeStyle='#fbf4ee';x.lineWidth=1.4;x.beginPath();for(let k=0;k<6;k++){const sx=cx-32+k*11;x.moveTo(sx,by-50);x.quadraticCurveTo(sx+5.5,by-45,sx+11,by-50)}x.stroke();
+  x.fillStyle='#fbf4ee';x.beginPath();x.ellipse(cx,by-60,22,4,0,0,7);x.fill();x.fillStyle='#f0a8b0';x.fillRect(cx-20,by-66,40,6);
+  x.fillStyle='#fbf4ee';for(let k=0;k<6;k++)x.fillRect(cx-18+k*7,by-86,2.6,20);x.fillStyle='#e8d8c8';x.fillRect(cx-17,by-74,34,1.4);
+  x.fillStyle='#fbf4ee';x.beginPath();x.ellipse(cx,by-87,22,4,0,0,7);x.fill();x.fillRect(cx-22,by-91,44,4);
+  for(let k=0;k<5;k++){const sx=cx-18+k*9;x.beginPath();x.arc(sx,by-94,2,0,7);x.fill();x.fillRect(sx-1,by-93,2,3)}
+  if(cx>40&&cx<W-40)pcOn.wiechers=true}
+function pcArmstrong(cx,by){// a cream stone casona with red trim around the arches, balconies and caryatids
+  const l=cx-40,Cr='#ece2cc',R='#d0463a';x.fillStyle=Cr;x.fillRect(l,by-74,80,74);x.fillStyle=R;x.fillRect(l-2,by-78,84,5);x.fillRect(l,by-40,80,3);
+  for(let q=l+4;q<l+80;q+=12){x.fillStyle='#fff';x.beginPath();x.arc(q,by-82,2,0,7);x.fill()}
+  for(const px of[l,l+26,l+52,l+76]){x.fillStyle=R;x.fillRect(px,by-74,4,74)}
+  for(const[k,fy,big]of[[0,-70,0],[1,-70,0],[2,-70,0],[0,-34,1],[1,-34,1],[2,-34,1]]){const wx=l+15+k*26;x.fillStyle=R;x.beginPath();x.roundRect(wx-8,by+fy,16,big?32:26,[8,8,0,0]);x.fill();x.fillStyle='#2a2422';x.beginPath();x.roundRect(wx-6,by+fy+2,12,big?30:24,[6,6,0,0]);x.fill();pcWin(wx-6,by+fy+8,12,big?16:14);
+    if(!big){x.strokeStyle='#1a1a1e';x.lineWidth=.6;x.beginPath();x.moveTo(wx-8,by+fy+20);x.lineTo(wx+8,by+fy+20);for(let q=wx-7;q<=wx+8;q+=1.8){x.moveTo(q,by+fy+20);x.lineTo(q,by+fy+25)}x.stroke()}}
+  x.fillStyle='#f4f0e8';for(const px of[l+24,l+54]){x.beginPath();x.arc(px+2,by-34,1.8,0,7);x.fill();x.fillRect(px+.6,by-32,2.8,8)}
+  if(cx>40&&cx<W-40)pcOn.armstrong=true}
+function pcAzul(cx,by){// the blue art-deco building with pink flamingos in its fountain
+  const B='#3a5ad0',Bl='#5a7ae8';x.fillStyle=B;x.fillRect(cx-44,by-50,88,50);
+  for(const[dx,h]of[[-16,72],[16,72],[-30,62],[30,62],[0,66]]){x.fillStyle=dx?B:Bl;x.fillRect(cx+dx-5,by-h,10,h);x.fillStyle='#f4f0f0';x.fillRect(cx+dx-5,by-h,10,2)}
+  x.fillStyle='#e8703a';for(const dx of[-40,-24,24,40]){x.beginPath();x.moveTo(cx+dx-8,by-50);x.lineTo(cx+dx,by-56);x.lineTo(cx+dx+8,by-50);x.fill()}
+  x.fillStyle='#f4f0f0';x.fillRect(cx-12,by-30,24,20);x.fillStyle='#2a3a6a';for(let k=0;k<4;k++)x.fillRect(cx-10+k*5.6,by-28,4,16);pcWin(cx-10,by-28,21,16);
+  x.fillStyle='#6a9a8a';x.beginPath();x.arc(cx,by-46,5,0,7);x.fill();x.fillStyle='#e8a030';x.beginPath();x.arc(cx,by-46,2.4,0,7);x.fill();
+  x.fillStyle='#4a6ae0';x.beginPath();x.ellipse(cx,by-3,30,4,0,0,7);x.fill();x.fillStyle='#8ad0f0';x.beginPath();x.ellipse(cx,by-4,26,2.6,0,0,7);x.fill();
+  for(const[dx,d]of[[-8,1],[6,-1]]){const fx=cx+dx;x.strokeStyle='#ff4fa0';x.lineWidth=.8;x.beginPath();x.moveTo(fx,by-4);x.lineTo(fx,by-14);x.stroke();x.fillStyle='#ff4fa0';x.beginPath();x.ellipse(fx,by-16,5,3,d*.3,0,7);x.fill();x.lineWidth=1.4;x.beginPath();x.moveTo(fx+d*3,by-17);x.quadraticCurveTo(fx+d*6,by-26,fx+d*3,by-28);x.stroke();x.beginPath();x.arc(fx+d*3,by-29,1.8,0,7);x.fill();x.fillStyle='#1a1a1e';x.fillRect(fx+d*4.4-.5,by-29,1.4,1.2)}
+  if(cx>40&&cx<W-40)pcOn.azul=true}
+function pcMural(cx,by){// the yellow "Ponce es Ley" mural: black and red block-print houses, a black flag on the door, a rooster
+  const l=cx-60;x.fillStyle='#f0c020';x.fillRect(l,by-46,120,46);x.fillStyle='#e8b818';x.fillRect(l-2,by-48,124,3);
+  x.fillStyle=PCK;for(let k=0;k<7;k++){const hx=l+4+k*16,hh=10+hash(k*2.1)*12;x.fillRect(hx,by-14-hh,12,hh);x.beginPath();x.moveTo(hx-1,by-14-hh);x.lineTo(hx+6,by-20-hh);x.lineTo(hx+13,by-14-hh);x.fill()}
+  x.fillStyle='#d03a2a';x.fillRect(l+70,by-42,34,26);x.beginPath();x.moveTo(l+68,by-42);x.lineTo(l+87,by-48);x.lineTo(l+106,by-42);x.fill();x.fillStyle='#f0c020';for(let k=0;k<4;k++)x.fillRect(l+73+k*8,by-36,4,6);
+  x.fillStyle='#1a1416';x.fillRect(l+10,by-24,14,24);x.fillStyle='#f4f4f0';x.fillRect(l+10,by-19,14,3);x.fillRect(l+10,by-12,14,3);x.fillStyle='#1a1416';x.beginPath();x.moveTo(l+10,by-24);x.lineTo(l+19,by-12);x.lineTo(l+10,by);x.fill();
+  x.fillStyle='#f4f4f0';x.beginPath();x.arc(l+14,by-12,1.4,0,7);x.fill();
+  x.strokeStyle=PCK;x.lineWidth=1;x.beginPath();x.moveTo(l+96,by-4);x.quadraticCurveTo(l+100,by-12,l+104,by-8);x.stroke();x.fillStyle=PCK;x.beginPath();x.arc(l+104,by-10,2,0,7);x.fill();x.fillStyle='#d03a2a';x.fillRect(l+104,by-13,1.4,2);
+  x.fillStyle=PCK;x.font='700 6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PONCE ES LEY',l+56,by-6);
+  if(cx>40&&cx<W-40)pcOn.mural=true}
+function pcKiosko(kx,by,ci){// a kiosko of La Guancha: green metal roof, pastel walls, string lights
+  x.fillStyle=['#f2c8b8','#c8e0a0','#f4e0a0','#c8d0f0'][ci%4];x.fillRect(kx-24,by-24,48,24);x.fillStyle='#3a2a20';x.fillRect(kx-18,by-18,36,12);pcWin(kx-18,by-18,36,12);
+  x.fillStyle='#2f7a5a';x.beginPath();x.moveTo(kx-32,by-24);x.lineTo(kx-20,by-38);x.lineTo(kx+20,by-38);x.lineTo(kx+32,by-24);x.fill();x.fillStyle='#246248';x.fillRect(kx-32,by-25,64,2);
+  for(let k=0;k<8;k++){const lx=kx-28+k*8;x.fillStyle='#fff4c0';x.beginPath();x.arc(lx,by-21.6,.8,0,7);x.fill();pcLt(lx,by-21.6,5,'#ffd890')}}
+function pcTorre(tx,by){// the observation tower painted like the flag, open deck on top with a green roof
+  x.fillStyle='#d8d0c0';x.beginPath();x.moveTo(tx-15,by);x.lineTo(tx-12,by-24);x.lineTo(tx+12,by-24);x.lineTo(tx+15,by);x.fill();x.fillStyle='#2a2420';x.beginPath();x.roundRect(tx-4,by-14,8,14,[4,4,0,0]);x.fill();
+  for(let k=0;k<5;k++){x.fillStyle=k%2?'#f4f4f0':'#d8242a';x.fillRect(tx-11+k*4.4,by-82,4.4,58)}
+  x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(tx-11,by-82);x.lineTo(tx+11,by-82);x.lineTo(tx,by-60);x.fill();x.fillStyle='#fff';star5(tx,by-75,3.6);
+  x.fillStyle='#f0d860';x.fillRect(tx-13,by-86,26,4);x.strokeStyle='#4a4a4a';x.lineWidth=.6;x.beginPath();for(let q=tx-13;q<=tx+13;q+=3){x.moveTo(q,by-86);x.lineTo(q,by-94)}x.moveTo(tx-13,by-94);x.lineTo(tx+13,by-94);x.stroke();
+  x.fillStyle='#e8e0d0';x.fillRect(tx-12,by-102,2,8);x.fillRect(tx+10,by-102,2,8);x.fillStyle='#2f7a5a';x.beginPath();x.moveTo(tx-17,by-100);x.lineTo(tx,by-108);x.lineTo(tx+17,by-100);x.fill();
+  pcLt(tx,by-98,10,'#ffe0a0');if(tx>30&&tx<W-30)pcOn.torre=true}
+function star5(cx,cy,r){x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.42:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
+function pcPalm(px,by,h,s){x.strokeStyle='#7a6248';x.lineWidth=2.4*s;x.beginPath();x.moveTo(px,by);x.quadraticCurveTo(px+6*s,by-h*.6,px+3*s,by-h);x.stroke();
+  const sw=Math.sin(t/40+px*.05)*.08;x.strokeStyle='#3f8a3e';x.lineWidth=2*s;for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.5+sw,ex=px+3*s+Math.cos(a)*22*s,ey=by-h+Math.sin(a)*10*s+8*s;x.beginPath();x.moveTo(px+3*s,by-h);x.quadraticCurveTo(px+3*s+Math.cos(a)*14*s,by-h-8*s,ex,ey);x.stroke()}}
+function pcBoat(bx,by,c){x.fillStyle='#f4f4f0';x.beginPath();x.moveTo(bx-16,by-4);x.lineTo(bx+16,by-4);x.lineTo(bx+12,by+2);x.lineTo(bx-14,by+2);x.fill();x.fillStyle=c;x.fillRect(bx-15,by-2,29,1.2);x.fillStyle='#e8e8e4';x.fillRect(bx-6,by-9,12,5);x.fillStyle='#3a4a5a';x.fillRect(bx-4,by-8,8,2)}
+function pcGuancha(gx,by){// La Guancha: the sea, the marina, the boardwalk with its kioskos, palms and teal lamps
+  const l=gx,r=gx+1100;x.save();x.beginPath();x.rect(Math.max(-20,l),380,Math.min(W+20,r)-Math.max(-20,l),130);x.clip();
+  const wg=x.createLinearGradient(0,446,0,500);wg.addColorStop(0,'#4aa4c4');wg.addColorStop(1,'#2a7a9a');x.fillStyle=wg;x.fillRect(l,446,1100,60);
+  x.strokeStyle='#ffffff30';x.lineWidth=1;x.beginPath();for(let i=0;i<30;i++){const yy=452+(i*7)%40,xx=l+(i*137+t*.2)%1100;x.moveTo(xx,yy);x.lineTo(xx+8+yy/30,yy)}x.stroke();
+  // Caja de Muertos far out on the horizon
+  x.fillStyle='#8aa490';x.beginPath();x.ellipse(l+520,447,60,4,0,Math.PI,0);x.fill();
+  // marina piers with boats
+  x.fillStyle='#8a6a48';for(let k=0;k<3;k++)x.fillRect(l+780+k*80,470,4,20),x.fillRect(l+760+k*80,470,60,2.4);
+  for(let k=0;k<5;k++)pcBoat(l+790+k*44+(k%2)*10,466+(k%2)*14,['#2b6fd8','#e8343a','#2a9a6a'][k%3]);
+  // the boardwalk
+  x.fillStyle='#9a7050';x.fillRect(l+40,486,700,14);x.strokeStyle='#7a5638';x.lineWidth=.5;x.beginPath();for(let q=l+40;q<l+740;q+=4){x.moveTo(q,486);x.lineTo(q,500)}x.stroke();
+  x.fillStyle='#6a4a30';for(let q=l+40;q<l+740;q+=10)x.fillRect(q,480,1.2,6);x.fillRect(l+40,480,700,1.4);
+  for(let k=0;k<5;k++)pcKiosko(l+120+k*96,486,k);
+  pcTorre(l+640,488);
+  for(let k=0;k<6;k++)pcPalm(l+70+k*110,486,48+(k%2)*10,1);
+  for(let k=0;k<7;k++){const lx=l+100+k*96;x.fillStyle='#2aa89a';x.fillRect(lx-1,446,2,40);x.fillRect(lx-5,446,10,1.4);x.fillStyle='#fff4d0';for(const d of[-5,5]){x.beginPath();x.arc(lx+d,448,1.6,0,7);x.fill();pcLt(lx+d,448,12,'#ffd27a')}}
+  x.restore();if(l<W-60&&r>60)pcOn.guancha=true}
+function pcStrip(off){const o=off*1.6;pcR.length=0;
+  for(let k=-1;k<2;k++){const base=k*PCP-wrap(o,PCP);if(base>W+20||base+PCP<-20)continue;
+    // the ground along the strip: plaza paving, then street, then the boardwalk area
+    {const a=Math.max(-20,base),b2=Math.min(W+20,base+2200);if(b2>a){x.fillStyle='#c4a49a';x.fillRect(a,488,b2-a,14);x.fillStyle='#e8e2d8';x.fillRect(a,488,b2-a,2)}}
+    const at=(lx,fn,w)=>{const px=base+lx;if(px>-w&&px<W+w)fn(px)};
+    // Plaza Las Delicias
+    at(40,px=>pcPlazaTree(px,490,1.1),60);at(150,px=>pcCatedral(px,490),120);at(390,px=>pcBombas(px,490),100);
+    at(530,px=>pcPlazaTree(px,490,1),60);at(660,px=>{x.save();x.translate(px,490);x.scale(1.3,1.3);x.translate(-px,-490);pcFuente(px,490);x.restore()},90);at(800,px=>pcPlazaTree(px,490,1.15),60);
+    // the centro: rows of criollo houses with the special ones in between
+    for(let i=0;i<34;i++){const hx=900+i*38;if([4,5,11,12,18,19,26,27,28].includes(i))continue;const sd=hash(i*5.7),c=['#f2b8c2','#a8d8ea','#f4dd8e','#bfe3c0','#f6c7a0','#e2d4f0','#fbe8d8'][i%7];
+      at(hx,px=>pcHouse(px,490,36,40+(sd*18|0),c,'#fbf8f0',sd,['#2f6a5a','#3a5a8a','#fbf8f0','#8a4a3a'][i%4]),40)}
+    at(1092,px=>pcWiechers(px,490),80);at(1352,px=>pcArmstrong(px,490),70);at(1616,px=>pcAzul(px,490),70);at(1940,px=>pcMural(px,490),90);
+    {const gl=base+2240;if(gl<W+20&&gl+1100>-20)pcGuancha(gl,490)}}}
+
+// --- obstacles: Parque de Bombas towers, or criollo houses with balconies ---
+const PCHC=[['#f2b8c2','#fbf4ee','#c8d0d0'],['#a8d8ea','#fbf8f0','#2f6a5a'],['#f4dd8e','#fbf8f0','#3a5a8a'],['#bfe3c0','#fbf8f0','#8a4a3a'],['#f6c7a0','#fbf8f0','#2f6a5a'],['#e2d4f0','#fbf8f0','#3a5a8a'],['#ece2cc','#d0463a','#2a2422']];
+function pcObstacle(tr){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
+  if(sd<.55){// striped tower, hanging from the top and standing from the ground
+    pcStripes(px,-20,TW,g-8+20,3.4);pcCheck(px,-20,4,g-8+20,3.4);pcCheck(px+TW-4,-20,4,g-8+20,3.4);
+    for(let y=g-44;y>-30;y-=52){pcFan(cx,y,8);x.fillStyle='#8a1a1e';x.fillRect(cx-6,y,12,14)}
+    pcScallop(px-3,px+TW+3,g-8,5.6);
+    x.fillStyle=PCR;x.beginPath();x.moveTo(px-5,b+14);x.lineTo(cx,b);x.lineTo(px+TW+5,b+14);x.fill();x.fillStyle=PCK;x.beginPath();x.moveTo(px+5,b+9);x.lineTo(cx,b);x.lineTo(px+TW-5,b+9);x.fill();x.fillStyle='#f0ece0';x.fillRect(cx-.8,b-5,1.6,6);
+    pcStripes(px,b+14,TW,GROUND-b-14,3.4);pcCheck(px,b+14,4,GROUND-b-14,3.4);pcCheck(px+TW-4,b+14,4,GROUND-b-14,3.4);pcScallop(px-3,px+TW+3,b+14,5.6);
+    for(let y=b+40;y<GROUND-46;y+=52){pcFan(cx,y,8);x.fillStyle='#8a1a1e';x.fillRect(cx-6,y,12,14);pcWin(cx-6,y,12,14)}
+    if(GROUND-b>48){x.fillStyle=PCK;x.beginPath();x.roundRect(cx-10,GROUND-30,20,30,[10,10,0,0]);x.fill();x.fillStyle=PCR;x.beginPath();x.roundRect(cx-8,GROUND-28,16,28,[8,8,0,0]);x.fill();x.fillStyle=PCK;x.fillRect(cx-.5,GROUND-28,1,28)}
+    if(XMAS){x.fillStyle='#ff5050';for(let y=b+20;y<GROUND;y+=7){for(const ex of[px+1,px+TW-1]){x.beginPath();x.arc(ex,y,.9,0,7);x.fill();pcLt(ex,y,4,'#ff3030')}}}
+    return}
+  // criollo house
+  const [c,trm,sh]=PCHC[(sd*71|0)%PCHC.length],dark=trm==='#d0463a';
+  const facade=(y0,y1,down)=>{x.fillStyle=c;x.fillRect(px,y0,TW,y1-y0);x.fillStyle=trm;x.fillRect(px,y0,3,y1-y0);x.fillRect(px+TW-3,y0,3,y1-y0);
+    for(let y=down?y1-44:y0+12,f=0;down?y>y0-40:y<y1-20;y+=down?-40:40,f++){x.fillStyle=trm;x.beginPath();x.roundRect(cx-9,y-2,18,30,[9,9,0,0]);x.fill();x.fillStyle=sh;x.beginPath();x.roundRect(cx-7,y,14,27,[7,7,0,0]);x.fill();
+      x.strokeStyle='#00000040';x.lineWidth=.5;x.beginPath();for(let ly=y+8;ly<y+27;ly+=2.2){x.moveTo(cx-7,ly);x.lineTo(cx+7,ly)}x.moveTo(cx,y);x.lineTo(cx,y+27);x.stroke();
+      if(hash(sd*40+f)<.45)pcWin(cx-7,y+6,14,20);
+      x.strokeStyle='#1a1a1e';x.lineWidth=.8;x.beginPath();x.moveTo(px+2,y+20);x.lineTo(px+TW-2,y+20);for(let q=px+3;q<px+TW-2;q+=2.6){x.moveTo(q,y+20);x.lineTo(q,y+27)}x.stroke();x.fillStyle=trm;x.fillRect(px+1,y+27,TW-2,2.4);
+      if(hash(sd*9+f)>.7){x.fillStyle='#e8343a';for(let k=0;k<4;k++){x.beginPath();x.arc(px+5+k*3,y+18+(k%2),1.4,0,7);x.fill()}x.fillStyle='#3f8a4e';x.fillRect(px+3,y+19,12,1.4)}}};
+  facade(-20,g-6,true);x.fillStyle=trm;x.fillRect(px-3,g-8,TW+6,5);x.fillStyle=c;x.fillRect(px-2,g-4,TW+4,2);
+  {const lx=cx,ly=g-3;x.strokeStyle='#1a1a1e';x.lineWidth=.8;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx,ly+5);x.stroke();x.fillStyle='#1a1a1e';x.fillRect(lx-3,ly+5,6,2);x.fillStyle='#fff6d8';x.beginPath();x.moveTo(lx-2.4,ly+7);x.lineTo(lx+2.4,ly+7);x.lineTo(lx+1.6,ly+12);x.lineTo(lx-1.6,ly+12);x.fill();pcLt(lx,ly+10,14,'#ffd890')}
+  // the bottom house: cornice with little urns on top
+  x.fillStyle=trm;x.fillRect(px-3,b,TW+6,5);x.fillRect(px-1,b-3,TW+2,3);for(let q=px+2;q<px+TW;q+=12){x.beginPath();x.arc(q+3,b-5,2,0,7);x.fill();x.fillRect(q+2,b-4,2,2)}
+  facade(b+5,GROUND,false);
+  if(GROUND-b>50){x.fillStyle=dark?'#2a2422':trm;x.beginPath();x.roundRect(cx-9,GROUND-32,18,32,[9,9,0,0]);x.fill();x.fillStyle=dark?'#5a3a2a':'#6a4a32';x.beginPath();x.roundRect(cx-7,GROUND-30,14,30,[7,7,0,0]);x.fill();x.fillStyle='#00000040';x.fillRect(cx-.4,GROUND-30,.8,30);x.fillStyle='#b8a8a0';x.fillRect(px-2,GROUND-6,TW+4,6)}}
+
+// --- the front: plaza paving with its black-and-white stone band, faroles, painted lions, the helado cart, the chu-chu train ---
+const PCLION=[['#d82a2a','#f0c020'],['#f4f4f0','#3a6ad0'],['#e0b040','#e0b040'],['#3ab060','#f0d040'],['#ff6aa0','#f4f4f0'],['#2a2a30','#d82a2a']];
+function pcFront(){const so=streetX();
+  x.fillStyle='#b98a7e';x.fillRect(-20,GROUND,W+40,H-GROUND);
+  x.strokeStyle='#a07468';x.lineWidth=.6;x.beginPath();for(let i=-1;i<26;i++){const px=i*16-wrap(so,16);x.moveTo(px,GROUND);x.lineTo(px-6,GROUND+12)}x.moveTo(-20,GROUND+6);x.lineTo(W+20,GROUND+6);x.stroke();
+  x.fillStyle='#1e1e22';x.fillRect(-20,GROUND+12,W+40,2);x.fillStyle='#ece8e0';x.fillRect(-20,GROUND+14,W+40,10);x.fillStyle='#1e1e22';x.fillRect(-20,GROUND+24,W+40,2);
+  x.fillStyle='#c8c2b8';for(let i=0;i<60;i++){const px=wrap(i*29-so,W+40)-20;x.beginPath();x.arc(px,GROUND+16+(i*7)%7,.9,0,7);x.fill()}
+  const fg=x.createLinearGradient(0,GROUND+26,0,H);fg.addColorStop(0,'#c89888');fg.addColorStop(1,'#9a6a5e');x.fillStyle=fg;x.fillRect(-20,GROUND+26,W+40,H-GROUND-26);
+  x.strokeStyle='#8a5e52';x.lineWidth=.5;x.beginPath();for(let i=-1;i<20;i++){const px=i*24-wrap(so*1.1,24);x.moveTo(px,GROUND+26);x.lineTo(px-12,H)}for(let yy=GROUND+34;yy<H;yy+=9){x.moveTo(-20,yy);x.lineTo(W+20,yy)}x.stroke();
+  // Tibes, the Taíno ceremonial ground, now and then: a batey lined with stones
+  {const tx=wrap(3100-so,4800)-160;if(tx>-160&&tx<W+60){x.fillStyle='#5f9a4a';x.beginPath();x.ellipse(tx+50,GROUND+38,96,16,0,0,7);x.fill();x.fillStyle='#b87a4a';x.beginPath();x.ellipse(tx+50,GROUND+38,74,10,0,0,7);x.fill();
+    for(let k=0;k<24;k++){const a=k/24*6.283,sx=tx+50+Math.cos(a)*74,sy=GROUND+38+Math.sin(a)*10,h=k%6===0?8:4;x.fillStyle=k%2?'#6a6050':'#8a7e68';x.beginPath();x.roundRect(sx-2.4,sy-h,4.8,h+1,[2,2,0,0]);x.fill()}
+    x.fillStyle='#e8e4d4';x.beginPath();x.roundRect(tx+108,GROUND+8,40,15,3);x.fill();x.fillStyle='#4a3a2a';x.font='700 4.2px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('BATEY · TIBES',tx+128,GROUND+15.5);x.fillRect(tx+126,GROUND+23,2,10);
+    if(tx>10&&tx<W-120)pcOn.tibes=true}}
+  // faroles: black posts with white globes
+  for(let i=-1;i<4;i++){const lx=i*150-wrap(so,150)+60;x.fillStyle='#1e1e22';x.fillRect(lx-1.6,GROUND-40,3.2,62);x.fillRect(lx-4,GROUND+18,8,5);x.fillRect(lx-9,GROUND-40,18,1.6);
+    for(const gx of[lx-9,lx+9]){x.fillStyle='#f6f3ea';x.beginPath();x.arc(gx,GROUND-45,4,0,7);x.fill();x.fillStyle='#1e1e22';x.fillRect(gx-1.6,GROUND-41.6,3.2,1.6);pcLt(gx,GROUND-45,22,'#fff0c0')}}
+  // painted lions on their black pedestals
+  for(let i=-1;i<3;i++){const n=Math.floor((so+40)/260)+i,lx=n*260-so+150;if(lx<-40||lx>W+40)continue;const[mn,bd]=PCLION[((n%6)+6)%6];
+    x.fillStyle='#1e1e22';x.fillRect(lx-16,GROUND+10,32,16);x.fillStyle='#3a3a40';x.fillRect(lx-16,GROUND+10,32,1.6);
+    x.save();x.translate(lx,GROUND+10);x.fillStyle=bd;x.beginPath();x.ellipse(-2,-10,11,5,0,0,7);x.fill();for(const lx2 of[-10,-6,4,8])x.fillRect(lx2,-8,3,8);
+    x.strokeStyle=bd;x.lineWidth=1.4;x.beginPath();x.moveTo(-12,-11);x.quadraticCurveTo(-18,-18,-15,-20);x.stroke();
+    x.fillStyle=mn;x.beginPath();x.arc(9,-16,7,0,7);x.fill();x.fillStyle=bd;x.beginPath();x.arc(11,-15,3.6,0,7);x.fill();x.fillStyle='#1a1410';x.fillRect(11,-17,1.2,1.2);
+    x.fillStyle='#ffffff60';x.fillRect(-6,-12,4,1.4);x.restore();if(lx>30&&lx<W-30)pcOn.leones=true}
+  // the coconut ice cream cart
+  {const hx=wrap(1500-so,2300)-80;if(hx>-60&&hx<W+60){x.fillStyle='#d8d8d0';x.fillRect(hx-1,GROUND-28,1.6,30);x.fillStyle='#f4f4f0';x.beginPath();x.moveTo(hx-22,GROUND-26);x.quadraticCurveTo(hx,GROUND-40,hx+22,GROUND-26);x.fill();x.fillStyle='#e8343a';for(let k=0;k<4;k++){x.beginPath();x.moveTo(hx-22+k*11,GROUND-26);x.quadraticCurveTo(hx-16.5+k*11,GROUND-34+Math.abs(k-1.5)*2,hx-11+k*11,GROUND-26);x.fill();k++}
+      x.fillStyle='#f8f6f0';x.beginPath();x.roundRect(hx-16,GROUND-4,32,18,3);x.fill();x.fillStyle='#6a4a2a';x.beginPath();x.arc(hx-8,GROUND+5,4,0,7);x.fill();x.fillStyle='#f8f6f0';x.beginPath();x.arc(hx-8,GROUND+5,2.4,0,7);x.fill();
+      x.fillStyle='#3a6ad0';x.font='700 3.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('HELADO',hx+6,GROUND+2);x.fillText('DE COCO',hx+6,GROUND+7);
+      x.fillStyle='#2a2a30';for(const wx of[hx-10,hx+10]){x.beginPath();x.arc(wx,GROUND+16,3,0,7);x.fill()}if(hx>30&&hx<W-30)pcOn.helado=true}}
+  // the chu-chu train giving its tour of the plaza
+  {const tx=wrap(2400-so+t*1.1,3400)-300;if(tx>-180&&tx<W+60){pcTren(tx,GROUND+36);if(tx>-60&&tx<W-60)pcOn.tren=true}}
+  // Letras de PONCE at the start, on the barrier painted light blue and white
+  if(cgSignX>-180&&cgSignX<W+40){const sx=cgSignX-60,fy=GROUND+30;x.fillStyle='#f4f4f0';x.fillRect(sx-14,fy-6,176,10);x.fillStyle='#6cc0ee';for(let k=0;k<8;k++)x.fillRect(sx-14+k*22,fy-6,11,10);
+    x.font='900 28px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';[...'PONCE'].forEach((ch,k)=>{const lx=sx+k*34,ly=fy-6-(k%2?0:2);x.fillStyle='#8a1418';x.fillText(ch,lx+2.4,ly+1);x.fillStyle='#d8242a';x.fillText(ch,lx,ly);x.fillStyle='#ff6a6a40';x.fillText(ch,lx-.6,ly-.6)});
+    pcOn.letras=cgSignX>40&&cgSignX<W-40}}
+function pcTren(tx,ty){// red, black and yellow like a toy steam engine, with three open cars behind it
+  for(let k=0;k<3;k++){const cx=tx+k*42;x.fillStyle='#c8242a';x.fillRect(cx,ty-22,36,14);x.fillStyle='#e8b818';x.fillRect(cx,ty-24,36,3);x.fillRect(cx,ty-10,36,2);x.fillStyle='#2a2422';x.fillRect(cx+2,ty-40,32,3);x.fillStyle='#e8b818';for(const p of[cx+3,cx+17,cx+31])x.fillRect(p,ty-38,2,14);
+    x.fillStyle='#e8b818';for(const p of[cx+8,cx+26]){x.beginPath();x.arc(p,ty-15,2.4,0,7);x.fill()}x.fillStyle='#1a1a1e';for(const wx of[cx+7,cx+29]){x.beginPath();x.arc(wx,ty-5,4,0,7);x.fill();x.fillStyle='#e8b818';x.beginPath();x.arc(wx,ty-5,1.6,0,7);x.fill();x.fillStyle='#1a1a1e'}
+    x.fillStyle='#2a2422';x.fillRect(cx-6,ty-12,6,1.6)}
+  const ex=tx+126;x.fillStyle='#1c1517';x.fillRect(ex,ty-32,16,24);x.fillStyle='#e8b818';x.fillRect(ex+1,ty-36,14,4);x.fillStyle='#ffe8a0';x.fillRect(ex+3,ty-30,10,8);
+  x.fillStyle='#c8242a';x.beginPath();x.roundRect(ex+16,ty-24,26,15,[0,8,8,0]);x.fill();x.fillStyle='#1c1517';x.fillRect(ex+20,ty-24,3,15);x.fillRect(ex+30,ty-24,3,15);
+  x.fillStyle='#e8b818';x.fillRect(ex+33,ty-38,5,14);x.beginPath();x.ellipse(ex+35.5,ty-39,5,2,0,0,7);x.fill();x.fillStyle='#c8242a';x.beginPath();x.arc(ex+42,ty-17,5,-Math.PI/2,Math.PI/2);x.fill();x.fillStyle='#f4f0e0';x.beginPath();x.arc(ex+43,ty-17,2,0,7);x.fill();pcLt(ex+44,ty-17,16,'#fff2c0');
+  x.fillStyle='#c8242a';x.beginPath();x.moveTo(ex+38,ty-9);x.lineTo(ex+48,ty-1);x.lineTo(ex+38,ty-1);x.fill();
+  x.fillStyle='#e8b818';for(const[wx,r]of[[ex+6,6],[ex+22,4.4],[ex+34,4.4]]){x.beginPath();x.arc(wx,ty-6,r,0,7);x.fill();x.strokeStyle='#c8242a';x.lineWidth=.8;x.beginPath();for(let a=0;a<6.28;a+=1.05){x.moveTo(wx,ty-6);x.lineTo(wx+Math.cos(a+t*.2)*r,ty-6+Math.sin(a+t*.2)*r)}x.stroke()}
+  const pf=(t*.08)%1;x.fillStyle='rgba(240,240,240,'+(.5*(1-pf))+')';x.beginPath();x.arc(ex+35-pf*14,ty-44-pf*14,3+pf*6,0,7);x.fill()}
+// a vejigante of the Carnaval Ponceño: papier-mâché mask with many horns, ruffled bat-wing cape, a vejiga in hand
+function vejigante(vx,fy,c){const ph=t*.3,bob=Math.abs(Math.sin(ph))*3,fl=Math.sin(ph*2)*.25;x.save();x.translate(vx,fy-bob);x.scale(1.4,1.4);
+  const [c1,c2,c3]=c;
+  x.fillStyle=c1;x.beginPath();x.moveTo(0,-26);x.quadraticCurveTo(-26,-30-fl*20,-30,-8+fl*10);x.quadraticCurveTo(-20,-6,-14,0);x.lineTo(14,0);x.quadraticCurveTo(20,-6,30,-8-fl*10);x.quadraticCurveTo(26,-30+fl*20,0,-26);x.fill();
+  x.strokeStyle=c2;x.lineWidth=2;x.beginPath();x.moveTo(-28,-10+fl*10);x.quadraticCurveTo(-20,-24-fl*16,0,-24);x.quadraticCurveTo(20,-24+fl*16,28,-10-fl*10);x.stroke();
+  x.strokeStyle=c3;x.lineWidth=1;x.setLineDash([1.6,1.4]);x.beginPath();x.moveTo(-26,-12+fl*10);x.quadraticCurveTo(-18,-22-fl*16,0,-22);x.quadraticCurveTo(18,-22+fl*16,26,-12-fl*10);x.stroke();x.setLineDash([]);
+  x.fillStyle='#f4f4f0';x.fillRect(-6,0,4,6);x.fillRect(2,0,4,6);
+  // the mask
+  x.save();x.translate(0,-32);const hc=['#f0d020','#3ab060','#3a6ad0','#ff6aa0','#e8343a','#f08a20'];
+  for(let k=0;k<7;k++){const a=-Math.PI+.2+k*(Math.PI-.4)/6,L=10+(k%2)*5;x.strokeStyle=hc[k%6];x.lineWidth=2.4-(k%2)*.6;x.lineCap='round';x.beginPath();x.moveTo(Math.cos(a)*5,Math.sin(a)*5);x.quadraticCurveTo(Math.cos(a)*L*.8+Math.cos(a+1)*3,Math.sin(a)*L*.8,Math.cos(a)*L+Math.cos(a-1.2)*3,Math.sin(a)*L-2);x.stroke()}x.lineCap='butt';
+  x.fillStyle=c2;x.beginPath();x.ellipse(0,0,7,8,0,0,7);x.fill();x.fillStyle=c3;for(let k=0;k<7;k++){x.beginPath();x.arc(hash(k*3.3)*10-5,hash(k*4.1)*10-6,.9,0,7);x.fill()}
+  x.fillStyle='#1a1416';x.beginPath();x.ellipse(-2.6,-2,1.8,1.2,-.3,0,7);x.ellipse(2.6,-2,1.8,1.2,.3,0,7);x.fill();x.beginPath();x.ellipse(0,4,4,2.4,0,0,7);x.fill();
+  x.fillStyle='#f4f4f0';for(let k=0;k<4;k++){x.beginPath();x.moveTo(-3+k*2,2.4);x.lineTo(-2+k*2,4.6);x.lineTo(-1+k*2,2.4);x.fill()}x.restore();
+  // the vejiga on its stick
+  const sw=Math.sin(ph)*6;x.strokeStyle='#8a6a4a';x.lineWidth=.8;x.beginPath();x.moveTo(22,-12);x.lineTo(30+sw*.3,-24);x.stroke();x.fillStyle='#f0e8c8';x.beginPath();x.ellipse(32+sw*.4,-28,4,5.4,.3,0,7);x.fill();
+  x.restore()}
+function pcLights(nw,off){if(nw<.05){pcL.length=0;return}x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw*.85;
+  for(const[rx,ry,w,h]of pcR){if(hash(rx*.13+ry*.7)<.55){x.fillStyle='#ffcf7a';x.fillRect(rx,ry,w,h)}}
+  x.globalAlpha=nw;for(const[lx,ly,r,c]of pcL){glow(lx,ly,0,r,c+'aa',c+'00');x.fillStyle='#fff8e8';x.beginPath();x.arc(lx,ly,Math.min(1.4,r*.1),0,7);x.fill()}
+  x.restore();pcL.length=0;pcFireworks(nw)}
+function pcFireworks(nw){x.save();x.globalCompositeOperation='lighter';for(const r of rockets){x.globalAlpha=nw;x.fillStyle='#ffe6a0';x.fillRect(r.x-.6,r.y,1.2,5)}
+  for(const p of fw){const al=Math.min(1,p.l*1.5)*nw;x.fillStyle=p.c;x.globalAlpha=al*.25;x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill();x.globalAlpha=al;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();x.strokeStyle=p.c;x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*5,p.y-p.vy*5);x.stroke()}x.restore()}
+function pcBack(off){pcOn={};pcHills(off);pcStrip(off)}
+
 const BBP=3600;let bbOn={},bbSp=[];
 const bbGlow=()=>Math.max(nightW(),duskW()*.35);
 function bbBack(off){const o=off*.5;bbOn={};
@@ -2828,7 +3125,7 @@ function chupacabras(cx,fy){const ph=t*.45,lg=Math.sin(ph)*7;x.save();x.globalAl
   x.fillStyle='#fff';x.beginPath();x.moveTo(-22,-33);x.lineTo(-21,-31);x.lineTo(-20,-33);x.fill();x.restore()}
 
 // ── Compartir: tarjeta con la foto y "foto de Guayaba" ──
-const PLACE_N={yunque:'El Yunque',sanjuan:'el Viejo San Juan',caguas:'Caguas',culebra:'Culebra',camuy:'las Cavernas de Camuy',biobay:'la Bahía Bioluminiscente'};
+const PLACE_N={yunque:'El Yunque',sanjuan:'el Viejo San Juan',caguas:'Caguas',culebra:'Culebra',camuy:'las Cavernas de Camuy',biobay:'la Bahía Bioluminiscente',ponce:'Ponce'};
 function takeSnap(){try{snap=document.createElement('canvas');snap.width=cv.width;snap.height=cv.height;snap.getContext('2d').drawImage(cv,0,0)}catch(e){snap=null}}
 function rr(g,a,b,w,h,r){g.beginPath();g.moveTo(a+r,b);g.arcTo(a+w,b,a+w,b+h,r);g.arcTo(a+w,b+h,a,b+h,r);g.arcTo(a,b+h,a,b,r);g.arcTo(a,b,a+w,b,r);g.closePath()}
 function shareURL(){const m=document.querySelector('meta[property="og:url"]');return (m&&m.content)||location.href}
