@@ -704,7 +704,7 @@ function draw(){
     for(const d of drops){x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+d.l)}x.stroke()}
   // low foreground mist drifting
   const fm=x.createLinearGradient(0,GROUND-40,0,GROUND+10);fm.addColorStop(0,'#ffffff00');fm.addColorStop(1,'rgba(235,248,240,'+(.35+.15*Math.sin(t/90))+')');x.fillStyle=fm;x.fillRect(-20,GROUND-40,W+40,50);
-  if(chRun&&place==='camuy')chupacabras(chRun.x,GROUND+42);if(vjRun&&place==='ponce')vejigante(vjRun.x,GROUND+40,vjRun.c);
+  if(chRun&&place==='camuy')chupacabras(chRun.x,GROUND+42);if(vjRun&&place==='ponce')pcVejigante(vjRun.x,GROUND+40,vjRun.c);
   blackout();if(talk&&talk.l>0&&blkV>=.01&&st!=='over')bubble(talk.s);
   if(st==='play'||st==='over'&&score>0){const s=1+pop*.5;x.save();x.translate(W/2,62);x.scale(s,s);x.font='700 46px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='#0c3b2c';x.strokeText(score,0,0);x.fillStyle=pop>.3?'#fff6e0':'#ffc23d';x.fillText(score,0,0);x.restore()}
   if(st==='play')pwHud();
@@ -2668,7 +2668,7 @@ function pcTren(tx,ty){// red, black and yellow like a toy steam engine, with th
   x.fillStyle='#e8b818';for(const[wx,r]of[[ex+6,6],[ex+22,4.4],[ex+34,4.4]]){x.beginPath();x.arc(wx,ty-6,r,0,7);x.fill();x.strokeStyle='#c8242a';x.lineWidth=.8;x.beginPath();for(let a=0;a<6.28;a+=1.05){x.moveTo(wx,ty-6);x.lineTo(wx+Math.cos(a+t*.2)*r,ty-6+Math.sin(a+t*.2)*r)}x.stroke()}
   const pf=(t*.08)%1;x.fillStyle='rgba(240,240,240,'+(.5*(1-pf))+')';x.beginPath();x.arc(ex+35-pf*14,ty-44-pf*14,3+pf*6,0,7);x.fill()}
 // a vejigante of the Carnaval Ponceño: papier-mâché mask with many horns, ruffled bat-wing cape, a vejiga in hand
-function vejigante(vx,fy,c){const ph=t*.3,bob=Math.abs(Math.sin(ph))*3,fl=Math.sin(ph*2)*.25;x.save();x.translate(vx,fy-bob);x.scale(1.4,1.4);
+function pcVejigante(vx,fy,c){const ph=t*.3,bob=Math.abs(Math.sin(ph))*3,fl=Math.sin(ph*2)*.25;x.save();x.translate(vx,fy-bob);x.scale(1.4,1.4);
   const [c1,c2,c3]=c;
   x.fillStyle=c1;x.beginPath();x.moveTo(0,-26);x.quadraticCurveTo(-26,-30-fl*20,-30,-8+fl*10);x.quadraticCurveTo(-20,-6,-14,0);x.lineTo(14,0);x.quadraticCurveTo(20,-6,30,-8-fl*10);x.quadraticCurveTo(26,-30+fl*20,0,-26);x.fill();
   x.strokeStyle=c2;x.lineWidth=2;x.beginPath();x.moveTo(-28,-10+fl*10);x.quadraticCurveTo(-20,-24-fl*16,0,-24);x.quadraticCurveTo(20,-24+fl*16,28,-10-fl*10);x.stroke();
