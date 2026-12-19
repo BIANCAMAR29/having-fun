@@ -2682,8 +2682,10 @@ function drawBird(){
 
 // Fixed 60 steps per second, so the game plays the same on 60 Hz and 120 Hz screens.
 let last=0,acc=0;const STEP=1000/60;
-function loop(ts){if(!last)last=ts;acc+=Math.min(ts-last,100);last=ts;
-  let n=0;while(acc>=STEP&&n<5){step();acc-=STEP;n++}if(n===5)acc=0;
+// Frame times jitter by a millisecond or so around the screen's refresh; snapping them to whole half-steps
+// keeps exactly one step per frame on 60 Hz (no skipped or doubled frames, which look like a little stutter).
+function loop(ts){let dt=last?Math.min(ts-last,100):STEP;last=ts;const hs=STEP/2,k=Math.round(dt/hs);if(k>0&&Math.abs(dt-k*hs)<2)dt=k*hs;acc+=dt;
+  let n=0;while(acc>=STEP-1&&n<5){step();acc-=STEP;n++}if(n===5)acc=0;
   draw();requestAnimationFrame(loop)}
 reset();fit();S.textContent=fact();M.textContent=msg();requestAnimationFrame(loop);
 
