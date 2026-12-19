@@ -606,7 +606,7 @@ function step(){
     X=[['calor','¡Qué calor hace en el sur! 🥵','Aquí no llueve como en El Yunque 😂☀️'],['olla','¿Olla o caldero? En Ponce es olla, mija 🍲'],['quenepa','Ponce, la Ciudad de las Quenepas 💚']];
     if(!cbSaid.pchome&&t>60){cbSaid.pchome=1;say(['¡Ponce es Ponce y lo demás es parking! 🦁🅿️'],170)}else{let did=false;for(const k in pcOn)if(pcOn[k]&&!cbSaid['pc'+k]&&L[k]){cbSaid['pc'+k]=1;say(L[k],140);did=true;break}
       if(!did&&score>=6&&Math.random()<.004){const q=X.find(a=>!cbSaid['pc'+a[0]]&&(a[0]!=='calor'||nightW()<.3&&!raining));if(q){cbSaid['pc'+q[0]]=1;say(q.slice(1),140)}}}}
-  if(st==='play'&&place==='rincon'&&quiet()){const L={estatua:['¡Bienvenidos a Rincón, Capital del Surfing! 🏄‍♀️','¡Mira el surfer de bronce en la fuente! 🏄‍♂️'],arco:['¡Rincón, el mejor lugar para vivir! 💛❤️','¡El arco amarillo del pueblo! 📸'],bar:['¡Un chinchorro con banquitos de madera frente al mar! 🍹','¡Unos tostones y un burrito frente a la playa! 🤤'],faro:['¡El Faro de Punta Higüero! 🗼','¡El faro de Rincón! De aquí se ven las ballenas 🐋'],domes:['¡El domo de Domes! Por eso la playa se llama así','¡Ese domo era una planta nuclear! 😳'],surf:['¡Mira los surfers! 🏄‍♀️','¡Esa ola está brutal! 🌊','¡Cowabunga! 🏄‍♂️'],ballena:['¡UNA BALLENA JOROBADA! 🐋😱','¡Mira, la ballena saltó! 🐋💦'],tortuga:['¡Una tortuga en el arrecife! 🐢'],steps:['¡Los escalones de Steps Beach! Una escalera pa\' ningún lado 😂'],desecheo:['¡Allá se ve la Isla de Desecheo! 🏝️'],sunset:['¡Los atardeceres de Rincón son los más lindos! 🌅','¡Qué atardecer, Dios mío! 🌅🥹'],chancletas:['¡Alguien dejó las chancletas! 🩴']};
+  if(st==='play'&&place==='rincon'&&quiet()){const L={estatua:['¡Bienvenidos a Rincón, Capital del Surfing! 🏄‍♀️','¡Mira el surfer de bronce en la fuente! 🏄‍♂️'],arco:['¡Rincón, el mejor lugar para vivir! 💛❤️','¡El arco amarillo del pueblo! 📸'],bar:['¡Un chinchorro con banquitos de madera frente al mar! 🍹','¡Unos tostones y un burrito frente a la playa! 🤤'],faro:['¡El Faro de Punta Higüero! 🗼','¡El faro de Rincón! De aquí se ven las ballenas 🐋'],domes:['¡El domo de Domes! Por eso la playa se llama así','¡Ese domo era una planta nuclear! 😳'],surf:['¡Mira los surfers! 🏄‍♀️','¡Esa ola está brutal! 🌊','¡Cowabunga! 🏄‍♂️'],ballena:['¡UNA BALLENA JOROBADA! 🐋😱','¡Mira, la ballena saltó! 🐋💦'],tortuga:['¡Una tortuga en el arrecife! 🐢'],steps:['¡Los escalones de Steps Beach! Una escalera pa\' ningún lado 😂'],desecheo:['¡Allá se ve la Isla de Desecheo! 🏝️'],sunset:['¡Los atardeceres de Rincón son los más lindos! 🌅','¡Qué atardecer, Dios mío! 🌅🥹'],chancletas:['¡Alguien dejó las chancletas! 🩴'],casa:['¡Una casa bien boricua, pintá de colores con su verja! 🏠','¡Esa casa tiene más colores que una piragua! 🍧'],villa:['¡La casita blanca con su torrecita frente a la playa! 🏖️'],tablas:['¡Mira todas las tablas paradas en la arena! 🏄‍♀️','¡Hay campeonato de surfing hoy! 🏆🏄‍♂️'],navidad:['¡Rincón está decorao pa\' Navidad! 🎄✨','¡Qué lindas las luces de Navidad en el pueblo! 🎄']};
     if(!cbSaid.rnhome&&t>60){cbSaid.rnhome=1;say(['¡Rincón, el pueblo de los bellos atardeceres! 🌅'],170)}else{for(const k in rnOn)if(rnOn[k]&&!cbSaid['rn'+k]&&L[k]){cbSaid['rn'+k]=1;say(L[k],140);break}}}
   if(st==='play'&&place==='yunque'&&avOn&&!avSaid){avSaid=true;say(['¡Ahí nací yo! 🥹'],130)}
   if(st==='play'&&place==='yunque'&&quiet()){if(zbOn&&!zbSaid){zbSaid=true;say(['¡Hola, zumbadorcito! 💚'],110)}else if(mcOn&&!mcSaid){mcSaid=true;say(['¡Un múcaro! Buenas noches 🦉'],120)}else if(boaOn&&!boaSaid){boaSaid=true;say(['¡Ay bendito, una boa! 😱'],120)}}
@@ -2901,6 +2901,29 @@ let rnFaroX=-999,rnFaroY=0;
 function rnSteps(sx,sy){x.fillStyle='#2a6a7a66';for(let k=0;k<6;k++){x.beginPath();x.ellipse(sx-60+k*28,sy-14+hash(k*4.4)*8,14,4,0,0,7);x.fill()}
   for(let k=0;k<4;k++){x.fillStyle=k%2?'#b8b0a0':'#c8c0b0';x.fillRect(sx+k*7,sy-6-k*4,9,6+k*4);x.fillStyle='#ffffff50';x.fillRect(sx+k*7,sy-6-k*4,9,1)}
   x.fillStyle='#ffffffaa';x.beginPath();x.ellipse(sx+14,sy+1,22,2.2,0,0,7);x.fill();if(sx>20&&sx<W-60)rnOn.steps=true}
+
+// a concrete house like the ones all over the west: red arches downstairs, pink upstairs, green trim, a white balcony and an iron fence
+function rnCasaPR(hx,by){x.fillStyle='#e8402a';x.fillRect(hx,by-30,96,30);x.fillStyle='#3a9a5a';x.fillRect(hx-4,by-33,104,4);x.fillStyle='#e8d84a';x.fillRect(hx+4,by-58,20,25);x.fillStyle='#e8408a';x.fillRect(hx+24,by-60,52,27);x.fillStyle='#3a9a5a';x.fillRect(hx+20,by-63,60,3);x.fillRect(hx+2,by-61,24,3);
+  for(let k=0;k<3;k++){const ax=hx+8+k*30;x.fillStyle='#c8301e';x.beginPath();x.roundRect(ax,by-24,20,24,[10,10,0,0]);x.fill();x.fillStyle='#f4f4f0';x.fillRect(ax+6,by-18,8,9);rnW(ax+6,by-18,8,9)}
+  for(const wx of[hx+32,hx+56]){x.fillStyle='#f4f4f0';x.fillRect(wx,by-55,14,10);x.strokeStyle='#9aa4ae';x.lineWidth=.5;x.beginPath();for(let q=by-54;q<by-45;q+=1.8){x.moveTo(wx,q);x.lineTo(wx+14,q)}x.stroke();rnW(wx,by-55,14,10)}
+  x.strokeStyle='#f4f4f0';x.lineWidth=.8;x.beginPath();x.moveTo(hx-2,by-40);x.lineTo(hx+98,by-40);for(let q=hx;q<hx+98;q+=2.4){x.moveTo(q,by-40);x.lineTo(q,by-33)}x.stroke();
+  // the white iron fence with its pointy tops and the gate pillar
+  x.strokeStyle='#e8e8e4';x.lineWidth=.7;x.beginPath();for(let q=hx-20;q<hx+120;q+=3){x.moveTo(q,by);x.lineTo(q,by-16);x.moveTo(q-1,by-15);x.lineTo(q,by-17);x.lineTo(q+1,by-15)}x.moveTo(hx-20,by-12);x.lineTo(hx+120,by-12);x.moveTo(hx-20,by-4);x.lineTo(hx+120,by-4);x.stroke();
+  x.fillStyle='#d83a2a';x.fillRect(hx+50,by-20,7,20);x.fillStyle='#5f9a4a';x.fillRect(hx-20,by-1,140,2);if(hx>0&&hx<W-80)rnOn.casa=true}
+// a white beach house with a red roof and a little lookout tower, behind the palms
+function rnVilla(vx,by){x.fillStyle='#f4f2ec';x.fillRect(vx,by-34,90,34);x.fillStyle='#d8402a';x.beginPath();x.moveTo(vx-5,by-34);x.lineTo(vx+95,by-34);x.lineTo(vx+86,by-42);x.lineTo(vx+4,by-42);x.fill();
+  x.fillStyle='#f4f2ec';x.fillRect(vx+16,by-62,20,28);x.fillStyle='#d8402a';x.beginPath();x.moveTo(vx+12,by-62);x.lineTo(vx+26,by-72);x.lineTo(vx+40,by-62);x.fill();x.fillStyle='#3a5a6a';x.fillRect(vx+21,by-57,10,7);rnW(vx+21,by-57,10,7);
+  for(let k=0;k<5;k++){x.fillStyle='#3a5a6a';x.fillRect(vx+6+k*17,by-26,9,9);rnW(vx+6+k*17,by-26,9,9)}x.fillStyle='#e8e4dc';x.fillRect(vx-30,by-8,150,8);
+  if(vx>0&&vx<W-60)rnOn.villa=true}
+// boards stuck in the sand in a long row, like at a surf contest, and the people walking by
+function rnTablas(tx,by){for(let k=0;k<16;k++){const bx=tx+k*9,c=RNB[(k*5)%RNB.length],h=22+hash(k*2.2)*6;x.fillStyle=c;x.beginPath();x.ellipse(bx,by-h/2,3.6,h/2,(hash(k)-.5)*.12,0,7);x.fill();x.strokeStyle='#00000030';x.lineWidth=.5;x.beginPath();x.moveTo(bx,by-h+2);x.lineTo(bx,by-2);x.stroke()}
+  for(let k=0;k<5;k++){const px=tx+10+k*28+Math.sin(t/40+k)*4;x.fillStyle=['#7a4a2a','#c8946a','#e2b48c'][k%3];x.beginPath();x.arc(px,by-17,2,0,7);x.fill();x.fillStyle=['#2b6fd8','#e8343a','#f4c21a','#2fa84a','#ff7ab0'][k];x.fillRect(px-2,by-15,4,7);x.fillStyle='#3a3a40';x.fillRect(px-1.6,by-8,1.4,8);x.fillRect(px+.4,by-8,1.4,8)}
+  x.fillStyle='#2b6fd8';x.beginPath();x.moveTo(tx-20,by-30);x.lineTo(tx-6,by-36);x.lineTo(tx+8,by-30);x.fill();x.fillStyle='#e8e4dc';x.fillRect(tx-7,by-30,1.4,30);
+  if(tx>0&&tx<W-100)rnOn.tablas=true}
+// at Christmas the lamp posts downtown wear neon parranda diamonds, green and red
+function rnNeon(lx,by,k){x.fillStyle='#2a2a2e';x.fillRect(lx-1,by-44,2,44);x.fillRect(lx-3,by-4,6,4);x.fillStyle='#f4f4ee';x.beginPath();x.moveTo(lx-3,by-44);x.lineTo(lx+3,by-44);x.lineTo(lx+2,by-50);x.lineTo(lx-2,by-50);x.fill();rnLt(lx,by-47,14,'#fff0c0');
+  if(!XMAS)return;const c=k%2?'#ff3a3a':'#3aff6a';x.strokeStyle=c;x.lineWidth=1.2;x.beginPath();x.moveTo(lx,by-66);x.lineTo(lx-9,by-46);x.lineTo(lx,by-26);x.lineTo(lx+9,by-46);x.closePath();x.stroke();
+  x.beginPath();x.arc(lx,by-68,2,0,7);x.arc(lx-11,by-46,1.6,0,7);x.arc(lx+11,by-46,1.6,0,7);x.stroke();rnLt(lx,by-50,22,c.slice(0,7));rnOn.navidad=true}
 function rnStrip(off){const o=off*1.3;rnR.length=0;rnFaroX=-999;
   for(let k=-1;k<2;k++){const base=k*RNP-wrap(o,RNP);if(base>W+20||base+RNP<-20)continue;const at=(lx,fn,w)=>{const px=base+lx;if(px>-w&&px<W+w)fn(px)};
     const sc=(lx,by,k,fn,w)=>at(lx,px=>{x.save();x.translate(px,by);x.scale(k,k);x.translate(-px,-by);rnS=[px,by,k];fn(px);rnS=null;x.restore()},w*k);
@@ -2912,6 +2935,7 @@ function rnStrip(off){const o=off*1.3;rnR.length=0;rnFaroX=-999;
     {const a=Math.max(-20,base-30),b2=Math.min(W+20,base+640);if(b2>a){x.fillStyle='#5a5a62';x.fillRect(a,484,b2-a,8);x.fillStyle='#f2c232';x.fillRect(a,483,b2-a,1.4);x.fillStyle='#d8d0c0';x.fillRect(a,488,b2-a,4)}}
     const C=[['#f4dd8e','#d8302a'],['#f2f0ea','#2f6aa8'],['#f6c7a0','#8a4a3a'],['#a8d8ea','#f2f0ea'],['#e8343a','#f2f0ea'],['#bfe3c0','#3a7a4a']];
     for(let i=0;i<10;i++){if(i===4||i===5)continue;const[c,tr]=C[i%6],sd=hash(i*3.9);sc(i*68,486,1.35,px=>rnCasa(px,486,50,54+(sd*16|0),c,tr,sd),60)}
+    for(let i=0;i<9;i++)at(34+i*68,px=>rnNeon(px,488,i),20);
     sc(300,486,1.45,px=>{rnArco(px,486);if(px>40&&px<W-40)rnOn.arco=true},90);
     // the beach bars on the road down to the sea
     sc(860,488,1.45,px=>rnBar(px,488),130);
@@ -2920,8 +2944,8 @@ function rnStrip(off){const o=off*1.3;rnR.length=0;rnFaroX=-999;
     sc(1420,492,1.45,px=>rnFaro(px,492),240);
     // Steps Beach with the sea grapes and palms
     sc(1840,478,1.4,px=>rnSteps(px,478),80);at(1700,px=>rnUva(px,488,16),30);at(1950,px=>{coco(px,488,2);rnUva(px+24,488,12)},60);
-    at(2300,px=>{coco(px,488,0);coco(px+60,488,1)},120);at(2450,px=>{sombrillaPlaya(px,488,0);sombrillaPlaya(px+70,488,2)},120);
-    at(2700,px=>rnUva(px,488,18),30);at(2900,px=>{coco(px,488,1);sombrillaPlaya(px+50,488,3)},100);at(3150,px=>{rnUva(px,488,14);coco(px+40,488,2)},80)}}
+    sc(2120,488,1.3,px=>rnCasaPR(px,488),140);at(2300,px=>{coco(px,488,0);coco(px+60,488,1)},120);sc(2440,490,1.3,px=>rnTablas(px,490),160);at(2660,px=>{sombrillaPlaya(px,488,0);sombrillaPlaya(px+70,488,2)},120);
+    at(2700,px=>rnUva(px,488,18),30);sc(2900,488,1.3,px=>rnVilla(px,488),130);at(2880,px=>{coco(px,488,1);coco(px+150,488,2)},170);at(3150,px=>{rnUva(px,488,14);coco(px+40,488,2)},80)}}
 // surfers riding the waves in the lane in front of the sea
 function rnSurf(off){const o=off*.9;rnOn.surf=false;for(let i=0;i<3;i++){const wx=wrap(i*420+120-o,1260)-120,wy=462+(i%2)*6;if(wx<-80||wx>W+80)continue;x.save();x.translate(wx,wy);x.scale(1.7,1.7);x.translate(-wx,-wy);rnWave(wx,wy,46,t/16+i);rnSurfer(wx+6+Math.sin(t/30+i)*6,wy-10,['#1a1a22','#2b4a8a','#1a1a22'][i],['#f4f4f0','#ff8a3a','#3ad0c8'][i],t/14+i);x.restore();if(wx>30&&wx<W-60)rnOn.surf=true}
   // the sea turtle grazing near the reef
