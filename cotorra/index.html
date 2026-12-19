@@ -125,7 +125,7 @@ function rainSound(){if(!ac||ac.state!=='running')return;
     const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;
     const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5000;
     rainG=ac.createGain();rainG.gain.value=0;src.connect(hp).connect(lp).connect(rainG).connect(ac.destination);src.start()}catch(e){return}}
-  if(t%10===0)rainG.gain.setTargetAtTime(sound?rainA*.035:0,ac.currentTime,.4)}
+  if(t%10===0)rainG.gain.setTargetAtTime(sound?rainA*.018:0,ac.currentTime,.4)}
 function plink(){try{tone(784,770,.09,.06,'triangle');tone(1175,1160,.12,.045,'triangle',.07)}catch(e){}}
 function whoosh(){try{tone(380,700,.08,.12,'triangle')}catch(e){}}
 // Coquí call, from published descriptions: a ~100 ms constant-pitch "co", then a longer "quí" that sweeps upward.
