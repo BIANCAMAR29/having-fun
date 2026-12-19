@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>¡Vuela, cotorra!</title>
+<title>¡Vuela, Guayaba!</title>
+<link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:search" content="¡Vuela, Guayaba! A one-button arcade game where you guide Guayaba, a cute Puerto Rican parrot (cotorra puertorriqueña), through gaps between sierra palm trunks in the misty El Yunque rainforest, with waterfalls, tree ferns, rain showers and singing coquís. Tap, click or press space to flap; gravity pulls you down. Each gap passed scores a point with a coquí chirp, and your best score is remembered. A side-scrolling endless flyer in the tap-to-flap genre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
@@ -61,7 +62,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 {
 const cv=document.getElementById('c'),x=cv.getContext('2d'),ov=document.getElementById('ov'),
 T=document.getElementById('t'),M=document.getElementById('m'),S=document.getElementById('s'),B=document.getElementById('best'),HI=document.getElementById('hint');
-const W=360,H=560,GROUND=500,GAP=150,TW=40,SPACING=210,SPEED=2.3,GRAV=0.38,FLAP=-6.6,BX=80;
+const W=360,H=560,GROUND=500,GAP=150,TW=40,SPACING=210,SPEED=2.3,EASY=10,RAMP=30,GRAV=0.38,FLAP=-6.6,BX=80;
 let best=0;try{best=+localStorage.getItem('cotorraBest')||0}catch(e){}
 B.textContent=best;
 let st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
@@ -83,7 +84,10 @@ let fi=Math.random()*facts.length|0;const fact=()=>facts[fi++%facts.length];
 const flowers=['#e8343a','#ff7ab0','#ffc23d','#ff8a3d'];
 
 function reset(){st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;for(let i=0;i<3;i++)addTree(W+40+i*SPACING)}
-function addTree(px){trees.push({x:px,g:90+Math.random()*(GROUND-GAP-170),done:false,seed:Math.random()})}
+// Difficulty: the first EASY points play exactly as before, then speed rises and gaps narrow gently over the next RAMP points.
+function level(){return Math.max(0,Math.min(1,(score-EASY)/RAMP))}
+function speed(){return SPEED+0.9*level()}
+function addTree(px){const gp=Math.round(GAP-25*level());trees.push({x:px,gp,g:90+Math.random()*(GROUND-gp-170),done:false,seed:Math.random()})}
 
 function flap(){
   if(st==='ready'){st='play';ov.classList.add('off')}
@@ -139,10 +143,10 @@ function step(){
   if(st==='ready'){bird.y=H*.42+Math.sin(t/14)*8}
   if(st==='play'){
     bird.v+=GRAV;bird.y+=bird.v;bird.a=Math.max(-.5,Math.min(1.1,bird.v/9));
-    if(t%4===0)parts.push({x:BX-14,y:bird.y+4,vx:-SPEED*.6,vy:(Math.random()-.5)*.6,l:1,c:t%8?'#ffe08a':'#ff7ab0',r:Math.random()*1.6+1});
-    for(const tr of trees){tr.x-=SPEED;
-      if(!tr.done&&tr.x+TW<BX){tr.done=true;score++;pop=1;coqui();if(score%5===0)say(braggy,90);burst(tr.x+TW,tr.g+GAP/2,10,flowers,2)}
-      if(BX+12>tr.x&&BX-12<tr.x+TW&&(bird.y-10<tr.g||bird.y+10>tr.g+GAP)){die();break}}
+    if(t%4===0)parts.push({x:BX-14,y:bird.y+4,vx:-speed()*.6,vy:(Math.random()-.5)*.6,l:1,c:t%8?'#ffe08a':'#ff7ab0',r:Math.random()*1.6+1});
+    const sp=speed();for(const tr of trees){tr.x-=sp;
+      if(!tr.done&&tr.x+TW<BX){tr.done=true;score++;pop=1;coqui();if(score%5===0)say(braggy,90);burst(tr.x+TW,tr.g+tr.gp/2,10,flowers,2)}
+      if(BX+12>tr.x&&BX-12<tr.x+TW&&(bird.y-10<tr.g||bird.y+10>tr.g+tr.gp)){die();break}}
     if(trees[0].x<-TW-60){trees.shift();addTree(trees[trees.length-1].x+SPACING)}
     if(st==='play'&&(bird.y+10>GROUND||bird.y<-30))die();
   }
@@ -155,7 +159,7 @@ function step(){
   for(const r of ripples){r.l-=.03;if(r.l<0){r.l=1;r.x=Math.random()*W;r.y=GROUND+12+Math.random()*45}}
   if(st!=='over'&&t%150===0&&Math.random()<.55)chorus();
   // a frog on screen calls out loud when its speech bubble pops up
-  for(const tr of trees){if(tr.x>-TW&&tr.x<W&&tr.g+GAP+60<GROUND&&(t+Math.floor(tr.seed*400))%220===0)coquiCall(.045,.95+tr.seed*.12,(tr.x/W)*1.4-.7)}
+  for(const tr of trees){if(tr.x>-TW&&tr.x<W&&tr.g+tr.gp+60<GROUND&&(t+Math.floor(tr.seed*400))%220===0)coquiCall(.045,.95+tr.seed*.12,(tr.x/W)*1.4-.7)}
   for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.022}
   parts=parts.filter(p=>p.l>0);
   if(talk&&st==='play')talk.l--;
@@ -194,13 +198,13 @@ function draw(){
   for(const tr of trees)palm(tr);
   // forest floor: big leaves + heliconias
   x.fillStyle='#1d5238';x.fillRect(-20,GROUND,W+40,H-GROUND+20);
-  const fo=(t*(st==='play'?SPEED:.6))%48;
+  const fo=(t*(st==='play'?speed():.6))%48;
   for(let i=-1;i<10;i++){const px=i*48-fo;
     bigLeaf(px+10,GROUND+6,i%2?'#2f8a4e':'#3fa85c',i%2?-.5:.4,22);
     if(i%2===0)heliconia(px+34,GROUND-2);
     bigLeaf(px+30,GROUND+8,'#46b066',.1,16)}
   const fg=x.createLinearGradient(0,GROUND,0,H);fg.addColorStop(0,'#1d5238');fg.addColorStop(1,'#0f3324');x.fillStyle=fg;x.fillRect(-20,GROUND+6,W+40,H-GROUND);
-  const fo2=(t*(st==='play'?SPEED*1.15:.7))%72;
+  const fo2=(t*(st==='play'?speed()*1.15:.7))%72;
   for(let i=-1;i<7;i++){const px=i*72-fo2;
     x.fillStyle='#4d6b5a';x.beginPath();x.ellipse(px+20,GROUND+34,14,8,0,0,7);x.fill();x.fillStyle='#5aa84a';x.beginPath();x.ellipse(px+18,GROUND+28,11,4,0,Math.PI,0);x.fill();
     bigLeaf(px+48,H+4,'#2a7a48',-.3,24);bigLeaf(px+58,H+4,'#36945a',.35,20);bigLeaf(px+4,H+6,'#2f8a4e',.15,18);
@@ -261,7 +265,7 @@ function bubble(txt){x.save();x.font='700 15px Fredoka,sans-serif';const w=Math.
   x.fillStyle='#e8343a';x.textAlign='left';x.textBaseline='middle';x.fillText(txt,bx+10,by-4,W-40);x.restore()}
 function star4(px,py,r){x.beginPath();x.moveTo(px,py-r*2);x.quadraticCurveTo(px,py,px+r*2,py);x.quadraticCurveTo(px,py,px,py+r*2);x.quadraticCurveTo(px,py,px-r*2,py);x.quadraticCurveTo(px,py,px,py-r*2);x.fill()}
 function palm(tr){
-  const {x:px,g}=tr,b=g+GAP,cx=px+TW/2;
+  const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2;
   const bark=x.createLinearGradient(px,0,px+TW,0);bark.addColorStop(0,'#8d8a7a');bark.addColorStop(.4,'#c9c3ad');bark.addColorStop(1,'#6e6a5c');
   x.fillStyle=bark;x.fillRect(px,-20,TW,g+20-14);x.fillRect(px,b+14,TW,GROUND-b);
   // trunk rings
