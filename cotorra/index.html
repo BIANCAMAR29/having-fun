@@ -24,6 +24,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #card h2{margin:0 0 6px;font-size:30px;line-height:1.05;color:var(--sun);animation:bob 2s ease-in-out infinite}
 #card p{margin:4px 0;font-size:17px}
 #ov.off{display:none}
+.fact{font-size:15px;opacity:.9;margin-top:10px!important}
 .hint{color:var(--sun);animation:bob 1.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.hint,#card h2{animation:none}}
@@ -33,7 +34,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <body>
 <header><h1>¡Vuela, <span>cotorra</span>!</h1><p>Récord: <b id="best">0</b></p></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
-<div id="ov"><div id="card"><h2 id="t">¡Vuela, cotorra!</h2><p id="m">Tap, click or press space to flap through El Yunque.</p><p id="s"></p><p class="hint" id="hint">✦ tap to start ✦</p></div></div></div></main>
+<div id="ov"><div id="card"><h2 id="t">¡Vuela, cotorra!</h2><p id="m">Tap, click or press space to flap through El Yunque.</p><p id="s" class="fact"></p><p class="hint" id="hint">✦ tap to start ✦</p></div></div></div></main>
 <footer>Fly through El Yunque, rain or shine. Dodge the palms and the ferns.</footer>
 <script>
 {
@@ -49,9 +50,11 @@ new ResizeObserver(fit).observe(cv);
 
 const clouds=Array.from({length:5},(_,i)=>({x:i*90+Math.random()*40,y:40+Math.random()*120,s:.6+Math.random()*.6}));
 const motes=Array.from({length:14},()=>({x:Math.random()*W,y:Math.random()*GROUND,v:Math.random()*.4+.2,p:Math.random()*6,c:Math.random()<.5?'#ffffff':'#e8fff0'}));
-let rainA=0,raining=false,rainT=600;
+let rainA=0,raining=false,rainT=300;
 const drops=Array.from({length:70},()=>({x:Math.random()*(W+40),y:Math.random()*H,l:8+Math.random()*8,v:7+Math.random()*3}));
 const ripples=Array.from({length:10},()=>({x:Math.random()*W,y:GROUND+10+Math.random()*50,l:Math.random()}));
+const facts=['El Yunque gets over 200 inches of rain a year.','The cotorra\u2019s favourite food is sierra palm fruit.','13 of Puerto Rico\u2019s 17 native coquí species live in El Yunque.','The name may come from the Taíno word Yuké, for its cloud-covered peaks.','The cotorra is Puerto Rico\u2019s only native parrot, and it\u2019s endangered.','The little green bird with a red throat is the San Pedrito.','La Coca Falls drops 85 feet onto huge rocks beside the road.','Yokahú Tower is 69 feet tall.'];
+let fi=Math.random()*facts.length|0;const fact=()=>facts[fi++%facts.length];
 const flowers=['#e8343a','#ff7ab0','#ffc23d','#ff8a3d'];
 
 function reset(){st='ready';parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;for(let i=0;i<3;i++)addTree(W+40+i*SPACING)}
@@ -60,7 +63,7 @@ function addTree(px){trees.push({x:px,g:90+Math.random()*(GROUND-GAP-170),done:f
 function flap(){
   if(st==='ready'){st='play';ov.classList.add('off')}
   if(st==='play'){bird.v=FLAP;whoosh()}
-  else if(st==='over'&&t>30){reset();ov.classList.remove('off');show('¡Vuela, cotorra!','Tap, click or press space to flap through El Yunque.','Récord: '+best)}
+  else if(st==='over'&&t>30){reset();ov.classList.remove('off');show('¡Vuela, cotorra!','Tap, click or press space to flap through El Yunque.',fact())}
 }
 function show(a,b,c){T.textContent=a;M.textContent=b;S.textContent=c;HI.hidden=st==='over'}
 
@@ -77,7 +80,7 @@ addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preven
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
 function die(){st='over';t=0;shake=14;flash=1;squawk();burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem('cotorraBest',best)}catch(e){}B.textContent=best}
-  ov.classList.remove('off');show(nb&&score>0?'¡Wepa! New record':'¡Ay, bendito!','Score '+score+'  ·  Récord '+best,'Tap to fly again')}
+  ov.classList.remove('off');show(nb&&score>0?'¡Wepa! New record':'¡Ay, bendito!','Score '+score+'  ·  Récord '+best,fact())}
 
 function step(){
   t++;
@@ -94,7 +97,7 @@ function step(){
   if(st==='over'&&bird.y<GROUND-12){bird.v+=GRAV;bird.y=Math.min(GROUND-12,bird.y+bird.v);bird.a=1.2}
   for(const m of motes){m.x-=m.v*(st==='play'?2:1);if(m.x<-5)m.x=W+5}
   for(const c of clouds){c.x-=.15*c.s;if(c.x<-80)c.x=W+60}
-  if(--rainT<0){raining=!raining;rainT=raining?500+Math.random()*400:700+Math.random()*600}
+  if(--rainT<0){raining=!raining;rainT=raining?700+Math.random()*500:400+Math.random()*400}
   rainA+=((raining?1:0)-rainA)*.01;
   if(rainA>.02)for(const d of drops){d.y+=d.v;d.x-=1.5;if(d.y>H){d.y=-20;d.x=Math.random()*(W+40)}}
   for(const r of ripples){r.l-=.03;if(r.l<0){r.l=1;r.x=Math.random()*W;r.y=GROUND+12+Math.random()*45}}
@@ -116,16 +119,17 @@ function draw(){
   for(let k=0;k<5;k++){const a=.35+k*.13+Math.sin(t/200+k)*.02;x.beginPath();x.moveTo(290,70);x.lineTo(290-Math.sin(a)*700-30,70+Math.cos(a)*700);x.lineTo(290-Math.sin(a+.05)*700+30,70+Math.cos(a+.05)*700);x.fill()}x.restore();
   for(const c of clouds)cloud(c.x,c.y,c.s);
   const off=t*(st==='play'?.35:.12);
-  // far jagged peaks wrapped in cloud
-  x.fillStyle='#8fbcb0';peaks(off*.3,250,[[0,0],[30,-30],[55,-20],[90,-85],[104,-100],[120,-78],[150,-60],[175,-90],[188,-104],[205,-70],[250,-40],[300,-62],[330,-20],[360,0]]);
+  // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
+  x.fillStyle='#8fbcb0';peaks(off*.3,250,[[0,0],[40,-25],[80,-70],[95,-96],[112,-104],[130,-100],[150,-108],[170,-112],[188,-106],[205,-110],[222,-98],[240,-72],[290,-40],[330,-20],[360,0]]);
+  capCloud(off*.3,140);
   mist(200,.7);mist(250,.55);
   // ridge with waterfall and lookout tower
   const ro=off*.55;
   x.fillStyle='#5f9e86';peaks(ro,330,[[0,0],[40,-30],[90,-55],[130,-40],[170,-75],[210,-50],[260,-65],[310,-30],[360,0]]);
-  for(let k=-1;k<2;k++){const sx=k*360-(ro%360);waterfall(sx+150,262,330);tower(sx+260,262)}
-  mist(320,.55);
+  for(let k=-1;k<2;k++){const sx=k*360-(ro%360);elfin(sx,[[40,300],[90,275],[130,290],[170,255],[210,280],[260,265],[310,300]]);waterfall(sx+150,268,334);tower(sx+260,265)}
+  mist(352,.5);
   // canopy layer with tree ferns
-  x.fillStyle='#3f8a66';canopy(off*1.1,380,'#3f8a66');
+  tabonuco(off*1.1,380);x.fillStyle='#3f8a66';canopy(off*1.1,380,'#3f8a66');
   for(let i=0;i<7;i++){const px=((i*62-off*1.6)%434+434)%434-37;treeFern(px,440+(i%3)*6,.7+(i%3)*.15)}
   mist(400,.35);
   x.fillStyle='#2c6e50';x.fillRect(-20,435,W+40,80);
@@ -164,14 +168,21 @@ function draw(){
 function cloud(cx,cy,s){x.fillStyle='#ffffffb0';x.beginPath();x.arc(cx,cy,14*s,0,7);x.arc(cx+16*s,cy-8*s,18*s,0,7);x.arc(cx+36*s,cy,14*s,0,7);x.rect(cx,cy,36*s,14*s);x.fill()}
 function peaks(o,base,pts){const w=360;x.beginPath();x.moveTo(-20,H);for(let k=-1;k<2;k++){const sh=k*w-(o%w);for(const[px,py]of pts)x.lineTo(px+sh,base+py)}x.lineTo(W+20,H);x.fill()}
 function mist(y,a){const m=x.createLinearGradient(0,y-30,0,y+20);m.addColorStop(0,'#ffffff00');m.addColorStop(.6,'rgba(240,250,245,'+a+')');m.addColorStop(1,'#ffffff00');x.fillStyle=m;x.fillRect(-20,y-30,W+40,50)}
+function capCloud(o,y){const w=360;x.fillStyle='rgba(250,253,252,.85)';for(let k=-1;k<2;k++){const sh=k*w-(o%w);for(let i=0;i<7;i++){x.beginPath();x.ellipse(sh+90+i*26,y+Math.sin(t/60+i)*2,22,12,0,0,7);x.fill()}}}
+function elfin(sx,pts){x.fillStyle='#5f9e86';for(const[px,py]of pts){for(let j=-2;j<=2;j++){x.beginPath();x.arc(sx+px+j*6,py+2+Math.abs(j)*2,4.5,0,7);x.fill()}}x.fillStyle='#7fb48a88';for(const[px,py]of pts){x.beginPath();x.arc(sx+px-3,py-5,2.5,0,7);x.fill()}}
+function tabonuco(o,y){const w=360;x.strokeStyle='#d8d4c4';x.lineWidth=4;for(let k=-1;k<2;k++){const sh=k*w-(o%w);for(let i=0;i<9;i+=2){const tx=sh+i*42+10;x.beginPath();x.moveTo(tx,y+60);x.lineTo(tx,y-10);x.moveTo(tx,y+5);x.lineTo(tx-12,y-12);x.moveTo(tx,y);x.lineTo(tx+12,y-14);x.stroke()}}}
 function waterfall(wx,top,bot){
   x.fillStyle='#4f8a74';x.beginPath();x.moveTo(wx-16,top+10);x.lineTo(wx-8,top+2);x.lineTo(wx+9,top+3);x.lineTo(wx+17,top+12);x.fill();
   x.fillStyle='#e8f6f6';x.beginPath();x.moveTo(wx-5,top+4);x.lineTo(wx+5,top+4);x.lineTo(wx+8,bot);x.lineTo(wx-8,bot);x.fill();
+  x.fillStyle='#6f7f78';x.beginPath();x.ellipse(wx-10,bot+2,10,6,0,0,7);x.ellipse(wx+11,bot+3,9,5,0,0,7);x.fill();x.fillStyle='#5aa84a88';x.beginPath();x.ellipse(wx-12,bot-2,6,2,0,0,7);x.fill();
   x.fillStyle='#ffffff66';x.beginPath();x.arc(wx-6,bot-4,7+Math.sin(t/8)*1.5,0,7);x.arc(wx+7,bot-5,6+Math.cos(t/9)*1.5,0,7);x.fill();
   x.strokeStyle='#bfe3e8';x.lineWidth=1;for(let k=0;k<3;k++){const yy=top+8+((t*1.5+k*20)%(bot-top-8));x.beginPath();x.moveTo(wx-3,yy);x.lineTo(wx-3,yy+8);x.moveTo(wx+2,yy+6);x.lineTo(wx+2,yy+14);x.stroke()}
   x.fillStyle='#ffffffaa';x.beginPath();x.ellipse(wx,bot,14,5,0,0,7);x.fill()}
-function tower(tx,ty){x.fillStyle='#7d8f86';x.fillRect(tx-5,ty-2,10,26);x.fillStyle='#6c7d74';x.fillRect(tx-8,ty-6,16,5);
-  x.fillStyle='#7d8f86';for(let k=0;k<4;k++)x.fillRect(tx-8+k*5,ty-10,3,4);x.fillStyle='#55665e';x.fillRect(tx-1,ty+6,2,4)}
+function tower(tx,ty){x.fillStyle='#8e9a92';x.fillRect(tx-4,ty-4,8,30);
+  x.fillStyle='#a3ada6';x.fillRect(tx-3,ty-4,3,30);
+  x.fillStyle='#7d8a82';x.fillRect(tx-8,ty-12,16,8);
+  x.fillStyle='#55665e';for(let k=0;k<3;k++)x.fillRect(tx-6+k*5,ty-10,2.5,4);
+  x.fillStyle='#6c7a72';x.fillRect(tx-9,ty-14,18,2.5);x.fillRect(tx-1,ty+4,2,4);x.fillRect(tx-1,ty+13,2,4)}
 function canopy(o,y,c){x.fillStyle=c;const w=360;for(let k=-1;k<2;k++){const sh=k*w-(o%w);for(let i=0;i<9;i++){x.beginPath();x.arc(sh+i*42+10,y-(i%3)*8,26+(i%2)*6,0,7);x.fill()}}}
 function treeFern(px,py,s){x.strokeStyle='#3a5a3e';x.lineWidth=3*s;x.beginPath();x.moveTo(px,py);x.lineTo(px+1,py-58*s);x.stroke();
   x.strokeStyle='#245c44';x.lineWidth=1.4*s;
@@ -197,7 +208,10 @@ function palm(tr){
   for(let yy=(tr.seed*14)|0;yy<g-16;yy+=14){x.beginPath();x.moveTo(px+2,yy);x.quadraticCurveTo(cx,yy+4,px+TW-2,yy);x.stroke()}
   for(let yy=b+24;yy<GROUND;yy+=14){x.beginPath();x.moveTo(px+2,yy);x.quadraticCurveTo(cx,yy+4,px+TW-2,yy);x.stroke()}
   // green crownshaft
-  x.fillStyle='#5aa84a';x.beginPath();x.roundRect(px-3,g-26,TW+6,14,6);x.fill();x.beginPath();x.roundRect(px-3,b+12,TW+6,14,6);x.fill();
+  const cs=tr.seed>.5?'#5aa84a':'#7a6a8e';x.fillStyle=cs;x.beginPath();x.roundRect(px-3,g-26,TW+6,14,6);x.fill();x.beginPath();x.roundRect(px-3,b+12,TW+6,14,6);x.fill();
+  // sierra palm fruit clusters hanging below the crown (the cotorra's favourite food)
+  x.strokeStyle='#c9a24a';x.lineWidth=1;x.fillStyle='#3a2448';
+  for(const fx of[px+4,px+TW-4]){x.beginPath();x.moveTo(fx,b+26);x.lineTo(fx+(fx<cx?-4:4),b+44);x.stroke();for(let j=0;j<6;j++){x.beginPath();x.arc(fx+(fx<cx?-1:1)*(j*.6)+(j%2?2:-2),b+30+j*2.6,1.9,0,7);x.fill()}}
   // fronds at gap
   const sw=Math.sin(t/30+tr.seed*6)*.08;
   fronds(cx,g-14,1,sw);fronds(cx,b+14,-1,sw);
@@ -205,6 +219,7 @@ function palm(tr){
   x.fillStyle='#5aa84a99';for(let k=0;k<4;k++){const my=(tr.seed*90+k*110)%Math.max(1,g-40);x.beginPath();x.ellipse(px+(k%2?TW-4:4),my,6,10,0,0,7);x.fill()}
   x.strokeStyle='#3d6b3a';x.lineWidth=1.5;for(const vx of[px+6,px+TW-8]){const vl=18+tr.seed*14,sw=Math.sin(t/40+vx)*3;x.beginPath();x.moveTo(vx,g-14);x.quadraticCurveTo(vx+sw,g-14+vl/2,vx+sw*1.5,g-14+vl);x.stroke();x.fillStyle='#56c06a';x.beginPath();x.ellipse(vx+sw*1.5,g-14+vl,3,1.6,.5,0,7);x.fill()}
   if(b+110<GROUND){const oy=b+95;x.fillStyle='#e7a6e0';for(let k=0;k<5;k++){const a=k*1.256;x.beginPath();x.ellipse(px+5+Math.cos(a)*3.5,oy+Math.sin(a)*3.5,3,1.8,a,0,7);x.fill()}x.fillStyle='#b04aa8';x.beginPath();x.arc(px+5,oy,1.6,0,7);x.fill()}
+  if(tr.seed>.55)tody(cx+14,b+6);
   // coquí on lower trunk
   if(b+60<GROUND)coquiFrog(px+TW-6,b+50+tr.seed*30,(t+tr.seed*400)%160<20);
   // bromeliad on upper trunk
@@ -216,6 +231,10 @@ function fronds(cx,cy,d,sw){
     x.strokeStyle='#2f7a3c';x.lineWidth=3;x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+Math.sin(a)*len*.5,cy-d*6,ex,ey);x.stroke();
     x.fillStyle=k%2?'#3fa85c':'#56c06a';x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+Math.sin(a)*len*.5,cy-d*14,ex,ey);x.quadraticCurveTo(cx+Math.sin(a)*len*.6,cy+d*4,cx,cy);x.fill()}
 }
+function tody(tx,ty){x.fillStyle='#3fbf4a';x.beginPath();x.ellipse(tx,ty,5,4,0,0,7);x.fill();x.beginPath();x.arc(tx+3,ty-3,3.4,0,7);x.fill();
+  x.fillStyle='#e8343a';x.beginPath();x.ellipse(tx+4,ty+.5,1.8,2,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(tx,ty+2,3,1.5,0,0,7);x.fill();
+  x.fillStyle='#e87a3a';x.beginPath();x.moveTo(tx+5.5,ty-3.5);x.lineTo(tx+11,ty-2.5);x.lineTo(tx+5.5,ty-1.8);x.fill();
+  x.fillStyle='#1a1a1a';x.beginPath();x.arc(tx+4,ty-4,.9,0,7);x.fill();x.fillStyle='#3fbf4a';x.fillRect(tx-7,ty-1,3,2)}
 function coquiFrog(fx,fy,sing){
   x.fillStyle='#c8874a';x.beginPath();x.ellipse(fx,fy,6,5,0,0,7);x.fill();
   x.beginPath();x.arc(fx+3,fy-4,4,0,7);x.fill();
@@ -261,7 +280,7 @@ function drawBird(){
 }
 
 function loop(){step();draw();requestAnimationFrame(loop)}
-reset();fit();loop();
+reset();fit();S.textContent=fact();loop();
 window.claude?.hot?.snapshot?.(()=>({best}));
 }
 </script>
