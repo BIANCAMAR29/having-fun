@@ -135,7 +135,7 @@ const msg=()=>mode==='hurricane'?'Huracán! Hold on tight, the wind pushes Guaya
 const bestKey=()=>mode==='medium'?'cotorraBest':'cotorraBest_'+mode;
 let best=0;function loadBest(){best=0;try{best=+localStorage.getItem(bestKey())||0}catch(e){}}loadBest();
 B.textContent=best;
-let wind=0,st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
+let sX=0,oX=0,wind=0,st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
 let items=[],pw={caf:0,coq:0,pit:0},pops=[],bs=1,blk=0,blkDone=true,blkV=0,eyeS=0,eyeT=0,eyeV=0,chRun=null,chDone=true,snap=null,snapY=0;
 const FRUITS=['guayaba','quenepa','pastelillo'],POWERS=['cafe','coqui','pitorro'];
 
@@ -628,13 +628,13 @@ for(const ev of['pointerup','touchend','click','keydown'])addEventListener(ev,un
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,button'))return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();unlock();flap()}});
 
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
-function die(){takeSnap();st='over';t=0;shake=14;flash=1;squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:place==='ponce'?crashPC:place==='rincon'?crashRN:crashYQ,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
+function die(){takeSnap();st='over';t=0;sX=0;oX=0;shake=14;flash=1;squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:place==='ponce'?crashPC:place==='rincon'?crashRN:crashYQ,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best;try{paintOf()}catch(e){}}
   submitScore(score);progDie();
   ov.classList.remove('off');show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?'¡Ay, bendito!':'Doña Guayaba se jodió'),'Score '+score+'  ·  Récord '+best,fact())}
 
 function step(){
-  t++;if(st==='play')cgSignX-=speed();
+  t++;if(st==='play'){const v=speed();cgSignX-=v;sX+=v;oX+=.35}else{sX+=.6;oX+=.12}
   if(st==='ready'){bird.y=H*.42+Math.sin(t/14)*8}
   if(st==='play'){progStep();
     if(mode==='hurricane'){const k=(.1+.08*level())*(eyeS===1?1-eyeV:eyeS===2?1.6:1);wind=(Math.sin(t/90)*.65+Math.sin(t/37+1)*.35)*k;bird.v+=wind}else wind=0;
@@ -719,7 +719,7 @@ function draw(){
   x.clearRect(-30,-30,W+60,H+60);
   const dim=rainA*.25,nw=nightW(),SP=sunPos();
     for(const c of clouds)cloud(c.x,c.y,c.s);
-  const off=t*(st==='play'?.35:.12);
+  const off=oX;
   if(place==='sanjuan'){sjBack(off);for(const tr of trees)sjObstacle(tr,false);sjFront()}else if(place==='caguas'){cgBack(off);for(const tr of trees)cgObstacle(tr,false);cmOverlay();cgCables();cgFront()}else if(place==='culebra'){cbBack(off);for(const tr of trees)cbObstacle(tr);cbFront()}else if(place==='camuy'){cyBack(off);for(const tr of trees)cyObstacle(tr);cyFront()}else if(place==='biobay'){bbBack(off);for(const tr of trees)bbObstacle(tr);bbFront()}else if(place==='ponce'){pcBack(off);for(const tr of trees)pcObstacle(tr);pcFront()}else if(place==='rincon'){rnBack(off);for(const tr of trees)rnObstacle(tr);rnFront()}else{
   // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
   {const sg=x.createLinearGradient(0,226,0,252);sg.addColorStop(0,'#9cc8d4');sg.addColorStop(1,'#6fa8bc');x.fillStyle=sg;x.fillRect(-20,228,W+40,24);x.fillStyle='#ffffff70';x.fillRect(-20,228,W+40,1)}
@@ -747,14 +747,14 @@ function draw(){
   for(const tr of trees)palm(tr);
   // forest floor: big leaves + heliconias
   x.fillStyle='#1d5238';x.fillRect(-20,GROUND,W+40,H-GROUND+20);
-  const fo=(t*(st==='play'?speed():.6))%48;
-  const fn0=Math.floor((t*(st==='play'?speed():.6))/48);
+  const fo=sX%48;
+  const fn0=Math.floor(sX/48);
   for(let i=-1;i<10;i++){const px=i*48-fo,n=i+fn0,m=((n%6)+6)%6;
     bigLeaf(px+10,GROUND+6,i%2?'#2f8a4e':'#3fa85c',i%2?-.5:.4,22);
     if(m===0||m===3)heliconia(px+34,GROUND-2);else if(m===1)torchGinger(px+34,GROUND-2,hash(n));else if(m===4)redGinger(px+30,GROUND-2);else miramelinda(px+32,GROUND+2,n);
     bigLeaf(px+30,GROUND+8,'#46b066',.1,16)}
   const fg=x.createLinearGradient(0,GROUND,0,H);fg.addColorStop(0,'#1d5238');fg.addColorStop(1,'#0f3324');x.fillStyle=fg;x.fillRect(-20,GROUND+6,W+40,H-GROUND);
-  const fo2=(t*(st==='play'?speed()*1.15:.7))%72;
+  const fo2=(sX*1.15)%72;
   for(let i=-1;i<7;i++){const px=i*72-fo2;
     x.fillStyle='#4d6b5a';x.beginPath();x.ellipse(px+20,GROUND+34,14,8,0,0,7);x.fill();x.fillStyle='#5aa84a';x.beginPath();x.ellipse(px+18,GROUND+28,11,4,0,Math.PI,0);x.fill();
     bigLeaf(px+48,H+4,'#2a7a48',-.3,24);bigLeaf(px+58,H+4,'#36945a',.35,20);bigLeaf(px+4,H+6,'#2f8a4e',.15,18);
@@ -1219,7 +1219,7 @@ function streetSign(cx,y,txt){const nm=txt.replace(/^Calle /,'');x.font='700 4.4
   x.strokeStyle='#2b5d9e';x.lineWidth=.7;x.strokeRect(cx-w/2+.9,y+.9,w-1.8,8.2);
   x.fillStyle='#24508c';x.textAlign='center';x.textBaseline='middle';x.font='700 2.8px Fredoka,sans-serif';x.fillText('CALLE',cx,y+3);x.font='700 4.4px Fredoka,sans-serif';x.fillText(nm,cx,y+6.6)}
 // The street: sidewalk, blue adoquines, streetlamps, a piragua cart, a cat and pigeons.
-function streetX(){return t*(st==='play'?speed():.6)}
+function streetX(){return sX}
 function sjFront(){const so=streetX();
   x.fillStyle='#cfc8bb';x.fillRect(-20,GROUND,W+40,9);x.fillStyle='#e2bf2a';x.fillRect(-20,GROUND+7,W+40,4);x.fillStyle='#b8961c';x.fillRect(-20,GROUND+10,W+40,1);
   x.fillStyle='#3e5670';x.fillRect(-20,GROUND+11,W+40,H-GROUND);
@@ -2360,7 +2360,7 @@ function cyBack(off){const o=off*.5,[wp,H2]=cyHoles(o);cyOn={};
   // the cave wall, with its openings cut out
   // the rock (its colour gradient, limestone layers, cracks and streaks) is painted once into a seamless strip and slid along
   x.save();x.clip(wp,'evenodd');
-  {const tl=cyTex(),sc=cv.width/W;x.drawImage(tl,wrap(o,CYTP)*sc,0,W*sc,(GROUND+30)*sc,0,-20,W,GROUND+30)}
+  {const tl=cyTex(),sc=cv.width/W;x.drawImage(tl,-wrap(o,CYTP),-20,tl.width/sc,tl.height/sc)}
   for(let k=-1;k<2;k++){const base=k*CYP-wrap(o,CYP);
     // floodlit golden glows
     for(const[gx,gy,gr]of[[base+700,410,130],[base+940,220,110],[base+1330,360,110],[base+60,300,90]]){if(gx<-gr||gx>W+gr)continue;const g=x.createRadialGradient(gx,gy,4,gx,gy,gr);g.addColorStop(0,'#ffc86a55');g.addColorStop(1,'#ffc86a00');x.fillStyle=g;x.fillRect(gx-gr,gy-gr,gr*2,gr*2)}
