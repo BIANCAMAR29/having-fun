@@ -47,7 +47,11 @@ T=document.getElementById('t'),M=document.getElementById('m'),S=document.getElem
 const W=360,H=560,GROUND=500,GAP=150,TW=40,SPACING=210,SPEED=2.3,GRAV=0.38,FLAP=-6.6,BX=80;
 let best=0;try{best=+localStorage.getItem('cotorraBest')||0}catch(e){}
 B.textContent=best;
-let st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0;
+let st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
+const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Fo! ¿Quién puso eso ahí?','¡Diablo, mano!','¡Me lleva el diablo!','¡Esa palma me tiene coraje!','¡Mano, se me fue la guagua!'];
+const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Ni el huracán me para!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Qué chulería!'];
+let lastCrash=-1;
+function say(arr,life){let i;do{i=Math.random()*arr.length|0}while(arr===crashLines&&i===lastCrash&&arr.length>1);if(arr===crashLines)lastCrash=i;talk={s:arr[i],l:life}}
 
 function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;x.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
 new ResizeObserver(fit).observe(cv);
@@ -61,7 +65,7 @@ const facts=['El Yunque gets over 200 inches of rain a year.','The cotorra\u2019
 let fi=Math.random()*facts.length|0;const fact=()=>facts[fi++%facts.length];
 const flowers=['#e8343a','#ff7ab0','#ffc23d','#ff8a3d'];
 
-function reset(){st='ready';parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;for(let i=0;i<3;i++)addTree(W+40+i*SPACING)}
+function reset(){st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;for(let i=0;i<3;i++)addTree(W+40+i*SPACING)}
 function addTree(px){trees.push({x:px,g:90+Math.random()*(GROUND-GAP-170),done:false,seed:Math.random()})}
 
 function flap(){
@@ -90,7 +94,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();unlock();flap()});
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();unlock();flap()}});
 
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
-function die(){st='over';t=0;shake=14;flash=1;squawk();burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
+function die(){st='over';t=0;shake=14;flash=1;squawk();say(crashLines,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem('cotorraBest',best)}catch(e){}B.textContent=best}
   ov.classList.remove('off');show(nb&&score>0?'¡Wepa! New record':'¡Ay, bendito!','Score '+score+'  ·  Récord '+best,fact())}
 
@@ -101,7 +105,7 @@ function step(){
     bird.v+=GRAV;bird.y+=bird.v;bird.a=Math.max(-.5,Math.min(1.1,bird.v/9));
     if(t%4===0)parts.push({x:BX-14,y:bird.y+4,vx:-SPEED*.6,vy:(Math.random()-.5)*.6,l:1,c:t%8?'#ffe08a':'#ff7ab0',r:Math.random()*1.6+1});
     for(const tr of trees){tr.x-=SPEED;
-      if(!tr.done&&tr.x+TW<BX){tr.done=true;score++;pop=1;coqui();burst(tr.x+TW,tr.g+GAP/2,10,flowers,2)}
+      if(!tr.done&&tr.x+TW<BX){tr.done=true;score++;pop=1;coqui();if(score%5===0)say(braggy,90);burst(tr.x+TW,tr.g+GAP/2,10,flowers,2)}
       if(BX+12>tr.x&&BX-12<tr.x+TW&&(bird.y-10<tr.g||bird.y+10>tr.g+GAP)){die();break}}
     if(trees[0].x<-TW-60){trees.shift();addTree(trees[trees.length-1].x+SPACING)}
     if(st==='play'&&(bird.y+10>GROUND||bird.y<-30))die();
@@ -116,6 +120,7 @@ function step(){
   if(st==='play'&&t%90===0&&Math.random()<.6)chorus();
   for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.022}
   parts=parts.filter(p=>p.l>0);
+  if(talk&&st==='play')talk.l--;
   pop*=.88;shake*=.85;flash*=.85;
 }
 
@@ -167,6 +172,7 @@ function draw(){
   for(const m of motes){x.globalAlpha=.5+.4*Math.sin(t/25+m.p);x.fillStyle=m.c;x.beginPath();x.arc(m.x,m.y+Math.sin(t/30+m.p)*6,1.4,0,7);x.fill()}x.globalAlpha=1;
   for(const p of parts){x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;if(p.f){x.save();x.translate(p.x,p.y);x.rotate(p.l*6);x.beginPath();x.ellipse(0,0,p.r*1.6,p.r*.8,0,0,7);x.fill();x.restore()}else star4(p.x,p.y,p.r*(.6+p.l*.6))}x.globalAlpha=1;
   drawBird();
+  if(talk&&talk.l>0)bubble(talk.s);
   // rain + rain dimming
   if(rainA>.02){x.fillStyle='rgba(40,70,80,'+dim+')';x.fillRect(-20,-20,W+40,H+40);
     x.strokeStyle='rgba(225,240,245,'+(.55*rainA)+')';x.lineWidth=1.2;x.beginPath();
@@ -210,6 +216,11 @@ function bigLeaf(lx,ly,c,a,s){x.save();x.translate(lx,ly);x.rotate(a);x.fillStyl
 function heliconia(hx,hy){x.strokeStyle='#2f7a3c';x.lineWidth=2;x.beginPath();x.moveTo(hx,hy+8);x.lineTo(hx,hy-26);x.stroke();
   for(let k=0;k<4;k++){const yy=hy-24+k*7,d=k%2?1:-1;x.fillStyle='#e8343a';x.beginPath();x.moveTo(hx,yy);x.lineTo(hx+d*9,yy+2);x.lineTo(hx,yy+5);x.fill();x.fillStyle='#ffc23d';x.fillRect(hx+d*7-1,yy+1,2,2)}}
 function flower(fx,fy,r){for(let k=0;k<5;k++){const a=k*1.256;x.beginPath();x.arc(fx+Math.cos(a)*r,fy+Math.sin(a)*r,r*.8,0,7);x.fill()}x.fillStyle='#fff3a0';x.beginPath();x.arc(fx,fy,r*.6,0,7);x.fill()}
+function bubble(txt){x.save();x.font='700 15px Fredoka,sans-serif';const w=Math.min(x.measureText(txt).width,W-40);
+  let bx=BX-10,by=bird.y-46;if(by<14)by=bird.y+30;if(bx+w+20>W-6)bx=W-26-w;
+  x.fillStyle='#fffdf5';x.strokeStyle='#0c3b2c';x.lineWidth=2.5;x.beginPath();x.roundRect(bx,by-18,w+20,28,12);x.fill();x.stroke();
+  const up=by<bird.y;x.beginPath();x.moveTo(BX+4,up?by+10:by-18);x.lineTo(BX+12,up?by+20:by-28);x.lineTo(BX+16,up?by+10:by-18);x.fill();
+  x.fillStyle='#e8343a';x.textAlign='left';x.textBaseline='middle';x.fillText(txt,bx+10,by-4,W-40);x.restore()}
 function star4(px,py,r){x.beginPath();x.moveTo(px,py-r*2);x.quadraticCurveTo(px,py,px+r*2,py);x.quadraticCurveTo(px,py,px,py+r*2);x.quadraticCurveTo(px,py,px-r*2,py);x.quadraticCurveTo(px,py,px,py-r*2);x.fill()}
 function palm(tr){
   const {x:px,g}=tr,b=g+GAP,cx=px+TW/2;
