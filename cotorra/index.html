@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¡Vuela, Guayaba!</title>
-<meta name="description" content="Fly Guayaba, a cotorra puertorriqueña, across Puerto Rico: El Yunque, Viejo San Juan, Caguas, Culebra, las Cavernas de Camuy and the bio bays. One tap to flap.">
+<meta name="description" content="Fly Guayaba, a cotorra puertorriqueña, across Puerto Rico. One tap to flap.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="¡Vuela, Guayaba!">
-<meta property="og:description" content="Fly Guayaba, a cotorra puertorriqueña, across Puerto Rico: El Yunque, Viejo San Juan, Caguas, Culebra, las Cavernas de Camuy and the bio bays. One tap to flap.">
+<meta property="og:description" content="Fly Guayaba, a cotorra puertorriqueña, across Puerto Rico. One tap to flap.">
 <meta property="og:url" content="https://biancamar29.github.io/having-fun/">
 <meta property="og:image" content="https://biancamar29.github.io/having-fun/cotorra/thumb.png">
 <meta property="og:image:width" content="1200">
@@ -81,7 +81,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <header><h1>¡Vuela, <span>Guayaba</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
 <div id="ov"><div id="card"><h2 id="t">¡Vuela, Guayaba!</h2><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p class="hint" id="hint">✦ tap to start ✦</p><p id="s" class="fact"></p>
-<div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque">Yunque</button><button type="button" data-p="sanjuan">San Juan</button><button type="button" data-p="caguas">Caguas</button><button type="button" data-p="culebra">Culebra</button><button type="button" data-p="camuy">Camuy</button><button type="button" data-p="biobay">Bio Bay</button></div>
+<div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque">Yunque</button><button type="button" data-p="sanjuan">VSJ</button><button type="button" data-p="caguas">Caguas</button><button type="button" data-p="culebra">Culebra</button><button type="button" data-p="camuy">Camuy</button><button type="button" data-p="biobay">Bio Bay</button></div>
 <div id="lv" role="group" aria-label="Level"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button><button type="button" data-m="hurricane">Huracán</button></div>
 <div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span></div>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
@@ -283,7 +283,7 @@ function bomba(){const e=60/124/4;if(salsaT<ac.currentTime)salsaT=ac.currentTime
     const m=CALL[bar%2];if(bar<2||bar===3)for(let k=0;k<16;k++){const i=m[k];if(i<0)continue;const f=SC[i]*(bar===3?1:2);sn(f,s+k*e,e*2.2,.03,'triangle');sn(f*1.003,s+k*e+.01,e*2,.015,'sine')}
     salsaT+=16*e}}
 function sn(f,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02)}
-function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas',on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&(always||(dayC%1>.28&&gameN%2===1));
+function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas',on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&!cgNightReg()&&(always||(dayC%1>.28&&gameN%2===1));
   if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
   if(t%10===0)salsaG.gain.setTargetAtTime(on?.32*(always?1:Math.min(1,(dayC%1-.28)*25))*(1-rainA*.7):0,ac.currentTime,.8);
   if(!on){salsaT=0;return}
@@ -300,11 +300,13 @@ function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanju
 // dembow (kick on every beat, snare on the 3-3-2), a deep bass and a few soft stabs, muffled by distance.
 let regG=null,regT=0,regBar=0,noiseB=null;
 function rn(f1,f2,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,at);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(regG);o.start(at);o.stop(at+d+.02)}
-function reggaeton(){if(!ac||ac.state!=='running')return;const dark=nightW()>.4;if(dark&&regLeft>0&&st==='play')regLeft--;
-  const on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&dark&&regLeft>0&&gameN%2===0;
+// In Caguas the bomba hands over to reggaeton once it gets dark, and it plays all night.
+function cgNightReg(){return place==='caguas'&&nightW()>.55}
+function reggaeton(){if(!ac||ac.state!=='running')return;const dark=nightW()>.4,cgn=cgNightReg();if(dark&&regLeft>0&&st==='play'&&!cgn)regLeft--;
+  const on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&(cgn||dark&&regLeft>0&&gameN%2===0);
   if(!regG){if(!on)return;try{regG=ac.createGain();regG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;regG.connect(lp).connect(ac.destination);
     const n=ac.sampleRate*.25;noiseB=ac.createBuffer(1,n,ac.sampleRate);const d=noiseB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){return}}
-  if(t%10===0)regG.gain.setTargetAtTime(on?.32*Math.min(1,(nightW()-.4)*3,regLeft/240)*(1-rainA*.7):0,ac.currentTime,.8);
+  if(t%10===0)regG.gain.setTargetAtTime(on?(cgn?.4*Math.min(1,(nightW()-.55)*6):.32*Math.min(1,(nightW()-.4)*3,regLeft/240))*(1-rainA*.7):0,ac.currentTime,.8);
   if(!on){regT=0;return}
   const e=60/94/4;if(regT<ac.currentTime)regT=ac.currentTime+.1;const R=[55,43.65,65.41,49],CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
   while(regT<ac.currentTime+.6){const bar=regBar++%4,s0=regT;
@@ -326,7 +328,7 @@ function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.cu
     o.connect(bp).connect(g).connect(lp);o.start(s+t0);v.start(s+t0);o.stop(s+t0+d+.02);v.stop(s+t0+d+.02)};
   seg(0,.12,520,560,540);seg(.17,.12,560,600,580);seg(.34,.16,620,700,680);seg(.56,.75,720,860,600)}catch(e){}}
 // ---- outfits, unlocked by the best score on any level
-const OUTFITS=[{id:'none',label:'none',need:0},{id:'pava',label:'Pava',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:35},{id:'maga',label:'Flor de maga',need:40},{id:'gorra',label:'Gorra',need:50},{id:'dubi',label:'Dubi',need:60},{id:'anyo',label:'Diadema Happy New Year',need:70},{id:'pina',label:'Piña colada',need:80}];
+const OUTFITS=[{id:'none',label:'none',need:0},{id:'pava',label:'Pava',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:35},{id:'maga',label:'Flor de maga',need:40},{id:'gorra',label:'Gorra',need:50},{id:'dubi',label:'Dubi',need:60},{id:'anyo',label:'Diadema Happy New Year',need:70},{id:'pina',label:'Piña colada',need:80},{id:'corona',label:'Corona de Miss Universe',need:100}];
 let outfit='none';try{const o=localStorage.getItem('cotorraOutfit');if(OUTFITS.some(x=>x.id===o))outfit=o}catch(e){}
 function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard','cotorraBest_hurricane'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
 function drawOutfit(dead){const o=outfit;x.lineJoin='round';
@@ -359,6 +361,29 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
     for(let k=0;k<9;k++){const u=.18+k*.08,[px,py]=LP(u);blade(px,py-.9,(px/15)*.35,1,1.8+rnd(k+70)*1.3,(rnd(k+80)-.5)*1,.45,SC[k%4])}
     x.restore()}
   if(o==='corbata')corbata();
+  if(o==='corona'){ // a tall, lacy silver Miss Universe style crown: diamond band, openwork scrolls fanning out to a star, a big oval stone in the middle
+    x.save();x.translate(10,-16.5);x.rotate(-.12);
+    // the fan-shaped outline: narrow at the band, flaring wide and peaked on top
+    const E=[];for(let k=0;k<=40;k++){const u=k/40,a=Math.PI*(1-u),r=1-.12*Math.abs(Math.cos(a*3));E.push([Math.cos(a)*15*r,-3-Math.sin(a)*15*r-(1-Math.abs(u-.5)*2)**3*6])}
+    const sil=()=>{x.beginPath();x.moveTo(-11,0);E.forEach(([a,b])=>x.lineTo(a,b));x.lineTo(11,0);x.closePath()};
+    x.fillStyle='rgba(236,240,250,.55)';sil();x.fill();
+    // openwork scrolls and leaves
+    x.save();sil();x.clip();x.strokeStyle='#e8ecf6';x.lineWidth=1.1;x.beginPath();
+    for(const d of[-1,1]){x.moveTo(d*1.5,-2);x.bezierCurveTo(d*4,-9,d*11,-9,d*10,-3.5);x.moveTo(d*2.5,-11);x.bezierCurveTo(d*5,-17,d*11,-15,d*11.5,-10);x.moveTo(d*7.6,-5.8);x.arc(d*8.6,-6.6,1.8,0,7);x.moveTo(d*5,-14);x.arc(d*6.2,-13.4,1.4,0,7)}
+    x.moveTo(0,-2);x.lineTo(0,-19);x.stroke();x.strokeStyle='#8a90a8';x.lineWidth=.35;x.stroke();x.restore();
+    // scalloped diamond edge
+    for(let k=0;k<=40;k+=2){const[a,b]=E[k];x.fillStyle='#ffffff';x.beginPath();x.arc(a,b,.9,0,7);x.fill();x.strokeStyle='#8a90a8';x.lineWidth=.3;x.stroke()}
+    // the band with a row of diamonds
+    x.fillStyle='#eef2fa';x.beginPath();x.moveTo(-12.6,-1.6);x.quadraticCurveTo(0,2.4,12.6,-1.6);x.lineTo(12.6,1);x.quadraticCurveTo(0,5,-12.6,1);x.closePath();x.fill();x.strokeStyle='#6a7088';x.lineWidth=.6;x.stroke();
+    x.fillStyle='#ffffff';for(let k=-5;k<=5;k++){x.beginPath();x.arc(k*2.3,.9+(1-Math.abs(k/5)**2)*1.6-.8,.55,0,7);x.fill()}
+    // the big oval stone and the side medallions
+    x.fillStyle='#d4e8ff';x.beginPath();x.ellipse(0,-9,2.6,3.4,0,0,7);x.fill();x.strokeStyle='#5a6a90';x.lineWidth=.6;x.stroke();x.fillStyle='#ffffffdd';x.beginPath();x.ellipse(-.8,-10.2,.8,1.2,-.4,0,7);x.fill();
+    for(const d of[-1,1]){x.fillStyle='#eef4ff';x.beginPath();x.arc(d*8.6,-6.6,1.2,0,7);x.fill();x.strokeStyle='#7a84a0';x.lineWidth=.35;x.stroke()}
+    // the star on top
+    x.fillStyle='#ffffff';x.beginPath();for(let k=0;k<8;k++){const r=k%2?.8:2.8,a=-Math.PI/2+k*Math.PI/4;x.lineTo(Math.cos(a)*r,-25+Math.sin(a)*r)}x.closePath();x.fill();x.strokeStyle='#8a90a8';x.lineWidth=.4;x.stroke();
+    // sparkles
+    for(let k=0;k<6;k++){const tw=Math.max(0,Math.sin(t*.18+k*1.7));if(tw<.4)continue;const[sx,sy]=[[-9,-10],[7,-15],[0,-20],[11,-4],[-5,-3],[-12,-14]][k];x.fillStyle='rgba(255,255,255,'+tw+')';x.beginPath();x.moveTo(sx,sy-2.6*tw);x.lineTo(sx+.5,sy);x.lineTo(sx,sy+2.6*tw);x.lineTo(sx-.5,sy);x.fill();x.beginPath();x.moveTo(sx-2.6*tw,sy);x.lineTo(sx,sy+.5);x.lineTo(sx+2.6*tw,sy);x.lineTo(sx,sy-.5);x.fill()}
+    x.restore()}
   if(o==='casco'){ // the green caving hard hat from the Camuy tours, with a headlamp that throws a beam ahead
     const lamp=place==='camuy'||nightW()>.4;
     if(lamp&&!dead){x.save();x.globalCompositeOperation='lighter';const bg=x.createLinearGradient(23,-20,80,-20);bg.addColorStop(0,'#fff6c088');bg.addColorStop(1,'#fff6c000');x.fillStyle=bg;x.beginPath();x.moveTo(23,-23);x.lineTo(80,-40);x.lineTo(80,-4);x.lineTo(23,-18);x.fill();x.restore()}
@@ -503,6 +528,7 @@ function step(){
   if(st==='play'&&place==='yunque'&&quiet()){if(zbOn&&!zbSaid){zbSaid=true;say(['¡Hola, zumbadorcito! 💚'],110)}else if(mcOn&&!mcSaid){mcSaid=true;say(['¡Un múcaro! Buenas noches 🦉'],120)}else if(boaOn&&!boaSaid){boaSaid=true;say(['¡Ay bendito, una boa! 😱'],120)}}
   if(st==='play'&&place==='sanjuan'){if(pinkDay&&!pkSaid&&t>200){pkSaid=true;say(['¡Hoy no hay sombrillas, pusieron las mariposas rosadas! 🦋💗','¿Mariposas rosadas en vez de sombrillas? Bueno, ok 🦋'],140)}if(ppX!==null&&ppX>90&&ppX<W-90&&!ppSaid){ppSaid=true;say(['¡El Paseo de la Princesa! La Puerta de San Juan 🌅','¡Mira la muralla! Por ahí entraban a San Juan 🧱'],130)}if(gdOn&&!gdSaid&&nightW()>.5){gdSaid=true;say(['¡La Garita del Diablo! Que no me lleve a mí 😳'],130)}if(sanseOn&&!sanseSaid){sanseSaid=true;say(['¡Wepa, llegó la SanSe!'],120)}if(anOn&&!anSaid&&quiet()){anSaid=true;say(['¡Mira, el del vasito rojo en la SanSe! 🥤😂','Si saben cómo se pone, ¿pa\' qué lo invitan? 🥤😂','¡Aníbal con su vasito rojo! Wepa 🥤'],150)}if(gyOn&&!gySaid&&quiet()){gySaid=true;say(gyGone?['¡Se robaron a Gingy otra vez! Yo no fui… 👀🍪','¿Gingy? ¿Dónde está Gingy? 😭🍪','¡Devuelvan a Gingy, que es Navidad! 🍪']:['¡Gingy! El muñeco de jengibre más famoso de PR 🍪','¡Gingy apareció! Que nadie se lo lleve 👀🍪','Gingy, ¿te puedo dar una mordidita? 🍪😋'],160)}if(rodOn&&!rodSaid&&quiet()){rodSaid=true;say(['¿Susan? ¿Eres tú? 😂','¿Susan? ¿Eres tú? ¡Rodando por el Morro EN VIVO! 📺😂'],140)}}
   if(st==='play'&&place==='caguas'&&lbOn&&!lbSaid&&quiet()&&homeSaid){lbSaid=true;say(['¡Limbers a peso! Dame uno de coco 🥥','¡Se venden limbers! Uno de parcha, porfa 🧡'],140)}
+  if(st==='play'&&place==='caguas'&&cgNightReg()&&!cbSaid.cgreg&&quiet()){cbSaid.cgreg=1;say(['¡Wepa, se prendió el perreo en Caguas! 🔥','¡Llegó la noche y llegó el reggaetón! 🔥🔊','¡Dale, que esto se puso bueno! 🔥'],140)}
   if(st==='play'&&place==='caguas'){if(!homeSaid){homeSaid=true;say(['¡Caguas, Centro y Corazón de Puerto Rico! ❤️','¡Ay, mi Caguas! 🥹 ¡Centro y Corazón de Puerto Rico! ❤️'],140)}
     {const pzIn=cgPlazaX>40&&cgPlazaX<W-40;
     if(quiet()&&wiOn&&!wiSaid){wiSaid=true;say(XMAS?['¡Mira cuántas lucecitas en el Centro de Gobierno! 🎄✨','¡Ese edificio gris también se viste de Navidad! 🎄','¿Cuánto vendrá la luz con tanta lucecita? 😂💡']:['¡Qué grandote el Centro de Gobierno! 🏢','¡Mira las banderas en el Centro de Gobierno! 🇵🇷'],150)}
