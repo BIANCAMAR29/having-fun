@@ -486,19 +486,20 @@ function palm(tr){
   // bromeliad on upper trunk
   if(g>120){const by=g-70;x.fillStyle='#e8343a';for(let k=-2;k<=2;k++){x.beginPath();x.ellipse(px+4+k*3,by-4,2.5,9,k*.35,0,7);x.fill()}x.fillStyle='#3fa85c';x.beginPath();x.ellipse(px+4,by+4,9,4,0,0,7);x.fill()}
 }
-// Sierra palm fronds: long arching midribs lined with narrow leaflets that droop at the tips.
-const FA=[-1.5,-1.0,-.5,0,.5,1.0,1.5];
-function fronds(cx,cy,d,sw){const gy=-d;
-  for(let k=0;k<FA.length;k++){const a=FA[k]+sw*(1+(k%2)*.3),len=48+(k%3)*6,dx=Math.sin(a),up=Math.cos(a);
-    const x1=cx+dx*len*.55,y1=cy-d*(-(up*len*.6+7)),x2=cx+dx*len,y2=cy-d*(-(up*len*.3-len*.34));
-    const P=s=>{const u=1-s;return[u*u*cx+2*u*s*x1+s*s*x2,u*u*cy+2*u*s*y1+s*s*y2]},Tg=s=>{const tx=2*(1-s)*(x1-cx)+2*s*(x2-x1),ty=2*(1-s)*(y1-cy)+2*s*(y2-y1),l=Math.hypot(tx,ty)||1;return[tx/l,ty/l]};
-    x.lineCap='round';
-    for(const pass of[0,1]){x.strokeStyle=pass?(k%2?'#4caa5c':'#5dbb68'):'#2f7a3c';x.lineWidth=pass?1.5:2.4;x.beginPath();
-      for(let s=.1;s<=1.001;s+=.07){const[pxx,pyy]=P(s),[tx,ty]=Tg(s),L=13*(1-.55*s)+2;
-        for(const sg of[-1,1]){const nx=-ty*sg,ny=tx*sg;x.moveTo(pxx,pyy);x.lineTo(pxx+(tx*.35+nx*.8)*L,pyy+(ty*.35+ny*.8)*L+gy*L*.55)}}
-      x.stroke()}
-    x.strokeStyle='#2a6a34';x.lineWidth=1.6;x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(x1,y1,x2,y2);x.stroke()}
-  x.lineCap='butt'}
+// Sierra palm fronds, cartoon style: each frond is one smooth arching leaf with feathery notched edges (its leaflets) and a midrib.
+const FA=[-1.55,-1.1,-.5,.5,1.1,1.55];
+function frond(cx,cy,a,len,d,col,dark){const dx=Math.sin(a),up=Math.cos(a);
+  const x1=cx+dx*len*.6,y1=cy+d*(up*len*.4+len*.22),x2=cx+dx*len,y2=cy+d*(up*len*.1-len*.42);
+  const P=s=>{const u=1-s;return[u*u*cx+2*u*s*x1+s*s*x2,u*u*cy+2*u*s*y1+s*s*y2]},N=s=>{const tx=2*(1-s)*(x1-cx)+2*s*(x2-x1),ty=2*(1-s)*(y1-cy)+2*s*(y2-y1),l=Math.hypot(tx,ty)||1;return[-ty/l,tx/l,tx/l,ty/l]};
+  const wd=s=>len*.22*Math.sin(Math.PI*Math.pow(s,.75))+.6,n=9,top=[],bot=[];
+  for(let i=0;i<=n;i++){const s0=i/n,[nx,ny,tx,ty]=N(s0),[px,py]=P(s0),w=wd(s0),o=len*.035;
+    top.push([px+nx*w*.45,py+ny*w*.45],[px+nx*w+tx*o,py+ny*w+ty*o]);bot.push([px-nx*w*.45,py-ny*w*.45],[px-nx*w+tx*o,py-ny*w+ty*o])}
+  x.fillStyle=col;x.beginPath();x.moveTo(cx,cy);for(const[q,r]of top)x.lineTo(q,r);x.lineTo(x2,y2);for(let i=bot.length-1;i>=0;i--)x.lineTo(bot[i][0],bot[i][1]);x.closePath();x.fill();
+  x.strokeStyle=dark;x.lineWidth=1.3;x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(x1,y1,x2,y2);x.stroke()}
+function fronds(cx,cy,d,sw){d=-d; // d=1: crown on top of a trunk (fronds arch up), -1: hanging crown
+  x.lineJoin='round';
+  for(const k of[2,3,0,5,1,4]){const back=k===2||k===3;const a=FA[k]+sw*(1+(k%2)*.3),len=(back?46:58)+(k%2)*4;
+    frond(cx,cy,a,len,-d,back?'#2f8443':(k%2?'#4cae5a':'#5cbf66'),back?'#24603a':'#2f7a3c')}}
 function tody(tx,ty){x.fillStyle='#3fbf4a';x.beginPath();x.ellipse(tx,ty,5,4,0,0,7);x.fill();x.beginPath();x.arc(tx+3,ty-3,3.4,0,7);x.fill();
   x.fillStyle='#e8343a';x.beginPath();x.ellipse(tx+4,ty+.5,1.8,2,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(tx,ty+2,3,1.5,0,0,7);x.fill();
   x.fillStyle='#e87a3a';x.beginPath();x.moveTo(tx+5.5,ty-3.5);x.lineTo(tx+11,ty-2.5);x.lineTo(tx+5.5,ty-1.8);x.fill();
