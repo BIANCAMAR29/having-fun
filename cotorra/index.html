@@ -40,7 +40,11 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #card h2{margin:0 0 6px;font-size:30px;line-height:1.05;color:var(--sun);animation:bob 2s ease-in-out infinite}
 #card p{margin:4px 0;font-size:17px}
 #ov.off{display:none}
-#nf,#lb button{pointer-events:auto}
+#nf,#lb button,#lv{pointer-events:auto}
+#lv{display:flex;gap:6px;justify-content:center;margin-top:12px}
+#lv button{font:500 15px Fredoka,sans-serif;color:var(--ink);background:#ffffff14;border:2px solid #ffffff40;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
+#lv button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0c3b2c;font-weight:700}
+#lv button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #nf{margin-top:12px;display:grid;gap:6px;font-size:15px}
 #nf[hidden],#lb[hidden],#rename[hidden]{display:none}
 #nf div{display:flex;gap:6px;justify-content:center}
@@ -66,15 +70,21 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <header><h1>¡Vuela, <span>Guayaba</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
 <div id="ov"><div id="card"><h2 id="t">¡Vuela, Guayaba!</h2><p id="m">Guayaba is a cotorra puertorriqueña. Tap, click or press space to help her flap through El Yunque.</p><p id="s" class="fact"></p><p class="hint" id="hint">✦ tap to start ✦</p>
+<div id="lv" role="group" aria-label="Difficulty"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button></div>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
-<div id="lb" hidden><h3>Leaderboard</h3><ol id="lbl"></ol><p id="lbn"></p><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
+<div id="lb" hidden><h3 id="lbt">Leaderboard</h3><ol id="lbl"></ol><p id="lbn"></p><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
 <footer>Fly through El Yunque, rain or shine. Dodge the palms and the ferns.</footer>
 <script>
 {
 const cv=document.getElementById('c'),x=cv.getContext('2d'),ov=document.getElementById('ov'),
 T=document.getElementById('t'),M=document.getElementById('m'),S=document.getElementById('s'),B=document.getElementById('best'),HI=document.getElementById('hint');
-const W=360,H=560,GROUND=500,GAP=150,TW=40,SPACING=210,SPEED=2.3,EASY=10,RAMP=30,GRAV=0.38,FLAP=-6.6,BX=80;
-let best=0;try{best=+localStorage.getItem('cotorraBest')||0}catch(e){}
+const W=360,H=560,GROUND=500,GAP=150,TW=40,SPACING=210,SPEED=2.3,GRAV=0.38,FLAP=-6.6,BX=80;
+const MODES={easy:{label:'Easy',gap:175,speed:2.0,dGap:20,dSpeed:.6,calm:15,ramp:40,field:'bEasy'},
+  medium:{label:'Medium',gap:150,speed:2.3,dGap:25,dSpeed:.9,calm:10,ramp:30,field:'best'},
+  hard:{label:'Hard',gap:132,speed:2.7,dGap:22,dSpeed:.9,calm:0,ramp:30,field:'bHard'}};
+let mode='medium';try{const m=localStorage.getItem('cotorraMode');if(MODES[m])mode=m}catch(e){}
+const bestKey=()=>mode==='medium'?'cotorraBest':'cotorraBest_'+mode;
+let best=0;function loadBest(){best=0;try{best=+localStorage.getItem(bestKey())||0}catch(e){}}loadBest();
 B.textContent=best;
 let st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
 const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Ni Benito me revive de esta!','¡Mano, se me fue la guagua!'];
@@ -95,10 +105,10 @@ let fi=Math.random()*facts.length|0;const fact=()=>facts[fi++%facts.length];
 const flowers=['#e8343a','#ff7ab0','#ffc23d','#ff8a3d'];
 
 function reset(){st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;for(let i=0;i<3;i++)addTree(W+40+i*SPACING)}
-// Difficulty: the first EASY points play exactly as before, then speed rises and gaps narrow gently over the next RAMP points.
-function level(){return Math.max(0,Math.min(1,(score-EASY)/RAMP))}
-function speed(){return SPEED+0.9*level()}
-function addTree(px){const gp=Math.round(GAP-25*level());trees.push({x:px,gp,g:90+Math.random()*(GROUND-gp-170),done:false,seed:Math.random()})}
+// Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
+function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
+function speed(){const M=MODES[mode];return M.speed+M.dSpeed*level()}
+function addTree(px){const M=MODES[mode],gp=Math.round(M.gap-M.dGap*level());trees.push({x:px,gp,g:90+Math.random()*(GROUND-gp-170),done:false,seed:Math.random()})}
 
 function flap(){
   if(st==='ready'){st='play';ov.classList.add('off')}
@@ -155,7 +165,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,butt
 
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
 function die(){st='over';t=0;shake=14;flash=1;squawk();say(crashLines,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
-  const nb=score>best;if(nb){best=score;try{localStorage.setItem('cotorraBest',best)}catch(e){}B.textContent=best}
+  const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best}
   submitScore(score);
   ov.classList.remove('off');show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?'¡Ay, bendito!':'Doña Guayaba se jodió'),'Score '+score+'  ·  Récord '+best,fact())}
 
@@ -385,14 +395,15 @@ reset();fit();S.textContent=fact();requestAnimationFrame(loop);
 
 // ---- leaderboard (shared through the artifact's database; only for people signed in to Claude) ----
 const NF=document.getElementById('nf'),NI=document.getElementById('nick'),LB=document.getElementById('lb'),LBL=document.getElementById('lbl'),LBN=document.getElementById('lbn'),RN=document.getElementById('rename');
-let db=null,me=null,nick='',myBest=0,rows=[],sb=false;
+let db=null,me=null,nick='',myBest=0,rows=[],sb=false,myDoc={},unsub=null;
 // Outside Claude (e.g. GitHub Pages) scores go to Supabase. This publishable key is meant to be public;
 // the database only lets it read names/scores and call submit_score.
 const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_gMxlQkH6AFIbGC3nQ4OdVQ_SUbX9LqU';
 let pid='';try{pid=localStorage.getItem('cotorraPlayer')||''}catch(e){}
 if(!pid){pid=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));try{localStorage.setItem('cotorraPlayer',pid)}catch(e){}}
 const sbH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
-async function sbLoad(){try{const r=await fetch(SB_URL+'/rest/v1/scores?select=name,best&order=best.desc,updated_at.asc&limit=10',{headers:sbH});if(!r.ok)throw 0;
+async function sbLoad(){try{const q='/rest/v1/scores?select=name,best&order=best.desc,updated_at.asc&limit=10';
+  let r=await fetch(SB_URL+q+'&mode=eq.'+mode,{headers:sbH});if(!r.ok&&mode==='medium')r=await fetch(SB_URL+q,{headers:sbH});if(!r.ok)throw 0;
   let mine=false;rows=(await r.json()).map(x=>{const m=!mine&&nick&&x.name===nick&&+x.best===myBest;if(m)mine=true;return{id:m?me:'',name:x.name,best:x.best}});renderBoard()}
   catch(e){if(!rows.length)LBN.textContent='The leaderboard could not load.'}}
 try{nick=localStorage.getItem('cotorraName')||''}catch(e){}
@@ -403,9 +414,9 @@ function renderBoard(){LBL.replaceChildren(...rows.slice(0,5).map((r,i)=>{const 
   else if(LBN.dataset.err!=='1')LBN.textContent='';}
 function askName(){NF.hidden=false;NI.value=nick;}
 async function save(sc){if((!db&&!sb)||!me||!nick)return;const v=Math.max(sc|0,myBest);if(v<1)return;
-  if(sb){try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:sbH,body:JSON.stringify({p_player:pid,p_name:nick,p_best:v})});if(!r.ok)throw 0;myBest=v;LBN.dataset.err=''}
+  if(sb){try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:sbH,body:JSON.stringify(mode==='medium'?{p_player:pid,p_name:nick,p_best:v}:{p_player:pid,p_name:nick,p_best:v,p_mode:mode})});if(!r.ok)throw 0;myBest=v;LBN.dataset.err=''}
     catch(e){LBN.dataset.err='1';LBN.textContent='Your score could not be saved right now.'}sbLoad();return}
-  try{await db.doc('scores/'+me).set({name:nick,best:v,at:Date.now()});myBest=v}
+  try{myDoc={...myDoc,name:nick,[MODES[mode].field]:v,at:Date.now()};await db.doc('scores/'+me).set(myDoc);myBest=v}
   catch(e){LBN.dataset.err='1';LBN.textContent='Your score could not be saved. Ask the person who shared the game to let you contribute.'}}
 function submitScore(sc){if((!db&&!sb)||!me)return;if(!nick){if(sc>0)askName();return}if(sc>myBest)save(sc)}
 NF.addEventListener('submit',e=>{e.preventDefault();const v=NI.value.trim().slice(0,16);if(!v)return;nick=v;try{localStorage.setItem('cotorraName',nick)}catch(e){}
@@ -417,10 +428,22 @@ RN.addEventListener('click',()=>{RN.hidden=true;askName();NI.focus()});
   db=await window.claude.use('db');if(!db)return;const u=await window.claude.use('user');me=u?await u.id():null;
   LB.hidden=false;LBN.textContent='Loading leaderboard…';
   const tm=setTimeout(()=>{if(!rows.length)LBN.textContent='The leaderboard is taking a while to load.'},10000);
-  if(me){try{const d=await db.doc('scores/'+me).get();if(d.exists){const v=d.data();myBest=+v.best||0;if(!nick&&v.name){nick=String(v.name).slice(0,16)}}}catch(e){}}
+  if(me){try{const d=await db.doc('scores/'+me).get();if(d.exists){const v=d.data();myDoc={...v};myBest=+v[MODES[mode].field]||0;if(!nick&&v.name){nick=String(v.name).slice(0,16)}}}catch(e){}}
   if(me&&!nick)askName();else if(me)RN.hidden=false;
-  db.collection('scores').orderBy('best','desc').limit(10).onSnapshot(sn=>{clearTimeout(tm);rows=sn.docs.map(d=>({id:d.id,...d.data()}));renderBoard()},
-    ()=>{clearTimeout(tm);LBN.textContent='The leaderboard could not load.'})}catch(e){}})();
+  clearTimeout(tm);watchDb()}catch(e){}})();
+function watchDb(){if(!db)return;try{if(typeof unsub==='function')unsub()}catch(e){}const f=MODES[mode].field;
+  unsub=db.collection('scores').orderBy(f,'desc').limit(10).onSnapshot(sn=>{rows=sn.docs.map(d=>{const v=d.data();return{id:d.id,name:v.name,best:+v[f]||0}}).filter(r=>r.best>0);renderBoard()},
+    ()=>{LBN.textContent='The leaderboard could not load.'})}
+// --- level picker
+const LV=document.getElementById('lv'),LBT=document.getElementById('lbt');
+function paintLv(){for(const b of LV.children)b.setAttribute('aria-pressed',b.dataset.m===mode);LBT.textContent='Leaderboard · '+MODES[mode].label}
+paintLv();
+LV.addEventListener('pointerdown',e=>e.stopPropagation());
+LV.addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(!m||m===mode||st==='play')return;
+  mode=m;try{localStorage.setItem('cotorraMode',mode)}catch(e){}loadBest();B.textContent=best;
+  myBest=sb?best:(+myDoc[MODES[mode].field]||0);rows=[];LBN.dataset.err='';LBN.textContent='Loading leaderboard…';renderBoard();paintLv();
+  reset();ov.classList.remove('off');show('¡Vuela, Guayaba!',MODES[mode].label+' mode. Tap, click or press space to help Guayaba flap through El Yunque.',fact());
+  if(sb)sbLoad();else watchDb();e.target.blur()});
 window.claude?.hot?.snapshot?.(()=>({best}));
 }
 </script>
