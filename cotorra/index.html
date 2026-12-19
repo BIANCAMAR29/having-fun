@@ -2806,24 +2806,13 @@ function rnFlag(fx,fy,w,h,wv){for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e834
 let rnS=null;const rnM=(a,b)=>rnS?[rnS[0]+(a-rnS[0])*rnS[2],rnS[1]+(b-rnS[1])*rnS[2]]:[a,b],rnLt=(lx,ly,r,c)=>{const[a,b]=rnM(lx,ly);rnL.push([a,b,r*(rnS?rnS[2]:1),c])},rnW=(a,b,w,h)=>{const[p,q]=rnM(a,b),k=rnS?rnS[2]:1;rnR.push([p,q,w*k,h*k])};
 // the sea out to the horizon, with Isla Desecheo far out and the sun's path on the water at sunset
 let rnSun=null,rnVerde=false,rnFlashT=-1;
-const row0=v=>Math.floor(v/97)*.37;
-function rnSwell(x0,y,len,h,u,sc,nw,rider){const a=Math.sin(Math.PI*u),pp=x0+u*len,xb=pp+len*.45+20*sc,hh=h*(.4+.6*Math.min(1,u*3));x.save();x.globalAlpha=Math.min(1,a*1.6);
-  // the unbroken face ahead of the peel: a smooth green-blue wall tapering to the shoulder
-  const g=x.createLinearGradient(0,y-hh,0,y);g.addColorStop(0,nw>.5?'#1a4a5a':'#2a9a9a');g.addColorStop(.55,nw>.5?'#143a4a':'#1a7890');g.addColorStop(1,nw>.5?'#10303e':'#186a86');x.fillStyle=g;x.beginPath();x.moveTo(pp-2,y);
-  for(let q=0;q<=12;q++){const xx=pp+(xb-pp)*q/12,e=Math.pow(1-q/12,1.6);x.lineTo(xx,y-hh*e)}x.lineTo(xb+14*sc,y);x.closePath();x.fill();x.strokeStyle=nw>.5?'#ffffff30':'#ffffff70';x.lineWidth=.8;x.beginPath();for(let q=0;q<=12;q++){const xx=pp+(xb-pp)*q/12,e=Math.pow(1-q/12,1.6);q?x.lineTo(xx,y-hh*e):x.moveTo(xx,y-hh*e)}x.stroke();
-  // light glowing through the thin top of the face
-  x.fillStyle=nw>.5?'#3a6a7a55':'#6ad8c866';x.beginPath();for(let q=0;q<=8;q++){const xx=pp+(xb-pp)*q/8*.7,e=Math.pow(1-q*.7/8,1.6);x.lineTo(xx,y-hh*e+1);}for(let q=8;q>=0;q--){const xx=pp+(xb-pp)*q/8*.7,e=Math.pow(1-q*.7/8,1.6);x.lineTo(xx,y-hh*e+hh*.35)}x.fill();
-  // the lip pitching over at the peel
-  x.fillStyle=nw>.5?'#c8d8e0aa':'#ffffff';x.beginPath();x.moveTo(pp+4*sc,y-hh);x.quadraticCurveTo(pp-hh*.5,y-hh*1.15,pp-hh*.75,y-hh*.35);x.quadraticCurveTo(pp-hh*.45,y-hh*.75,pp-1,y-hh*.7);x.closePath();x.fill();
-  x.fillStyle=nw>.5?'#0e2a36':'#145a70';x.beginPath();x.moveTo(pp-1,y-hh*.7);x.quadraticCurveTo(pp-hh*.45,y-hh*.75,pp-hh*.7,y-hh*.38);x.quadraticCurveTo(pp-hh*.3,y-hh*.2,pp-1,y-hh*.3);x.fill();
-  // whitewater rolling behind
-  const fw=pp-x0;x.fillStyle=nw>.5?'#b8c8d0aa':'#ffffffe0';x.beginPath();x.moveTo(x0-4,y+1);for(let k=0;k<=24;k++){const q=k/24,fx=x0+fw*q,fh=hh*(.15+.6*q*q)*(.75+.25*Math.sin(t/7+k*1.7))+hash(k*3.1+x0*.01)*3*sc;x.lineTo(fx,y-fh)}x.lineTo(pp,y+1);x.closePath();x.fill();for(let k=0;k<9;k++){const q=hash(k*5.7+row0(x0)),fx=x0+fw*(.2+.8*q),r=(1.5+hash(k*2.3)*3)*sc+1;x.beginPath();x.arc(fx,y-hh*(.15+.55*q*q)-r*.3+Math.sin(t/8+k)*1,r,0,7);x.fill()}
-  x.fillStyle=nw>.5?'#b8c8d055':'#ffffff88';x.beginPath();x.ellipse(x0+fw*.5,y+1,fw*.55+4,2.4*sc+1,0,0,7);x.fill();
-  // spray off the lip
-  x.fillStyle='#ffffffcc';for(let k=0;k<5;k++){const r2=(t*1.3+k*7)%14;x.beginPath();x.arc(pp-hh*.3-r2*.6*sc,y-hh*1.05-Math.sin(r2/14*Math.PI)*5*sc,.9*sc+.3,0,7);x.fill()}
-  // a surfer locked in at the peel on the inside wave
-  if(rider&&u>.2&&u<.85){const sx=pp+hh*.9,sy=y-hh*.55;x.save();x.translate(sx,sy);x.rotate(-.25);x.fillStyle='#f4f4f0';x.beginPath();x.ellipse(0,3,7,1.4,0,0,7);x.fill();x.fillStyle='#1a1a22';x.fillRect(-1.6,-7,3.2,8);x.fillRect(-6,-5,12,1.4);x.beginPath();x.arc(0,-9,1.8,0,7);x.fill();x.restore()}
-  x.restore()}
+// a wave out at sea, like Tres Palmas: a right-hander, so from the beach it peels to the LEFT,
+// the lip curling left and the whitewater spreading out behind it to the right
+function rnSwell(x0,y,sc,u,nw,sd,rider){const a=Math.sin(Math.PI*u);if(a<.02)return;const pp=x0-u*70*sc,fw=(20+u*110)*sc;x.save();x.globalAlpha=Math.min(1,a*1.5);
+  x.fillStyle=nw>.5?'#b8c8d0aa':'#ffffffe0';x.beginPath();x.moveTo(pp,y+1);for(let k=0;k<=20;k++){const q=k/20,fx=pp+fw*q,fh=(9*(1-q)*(1-q)+1.5)*sc*(.75+.25*Math.sin(t/7+k*1.7))+hash(k*3.1+sd)*2*sc;x.lineTo(fx,y-fh)}x.lineTo(pp+fw+4,y+1);x.closePath();x.fill();
+  for(let k=0;k<7;k++){const q=hash(k*5.7+sd),r=(1.5+hash(k*2.3+sd)*2.6)*sc+.8;x.beginPath();x.arc(pp+fw*q*.8,y-(8*(1-q)*(1-q)+1)*sc-r*.3+Math.sin(t/8+k),r,0,7);x.fill()}
+  x.fillStyle=nw>.5?'#b8c8d055':'#ffffff88';x.beginPath();x.ellipse(pp+fw*.5,y+1.4,fw*.55+4,2.2*sc+1,0,0,7);x.fill();
+  x.translate(pp,y);x.scale(-sc,sc);rnWave(0,0,46,t/16+sd);if(rider&&u>.15&&u<.85)rnSurfer(4+Math.sin(t/30)*4,-10,'#1a1a22','#f4f4f0',t/14);x.restore()}
 function rnSea(off){const HZ=352,dw=duskW(),nw=nightW();
   // THE west-coast sunset: sky on fire, cloud banks lit from below, the sun squashing into the sea, pelicans heading home, and some days el rayo verde
   {const p=dayC%1,sv=Math.max(0,Math.min(1,(p-.52)/.04,(.715-p)/.05));if(sv>0&&mode!=='hurricane'&&rainA<.5){x.save();x.globalAlpha=sv*.94;const sk=x.createLinearGradient(0,0,0,HZ);sk.addColorStop(0,'#1a0a3a');sk.addColorStop(.22,'#5a1a6a');sk.addColorStop(.45,'#c0286a');sk.addColorStop(.68,'#ff4a2a');sk.addColorStop(.86,'#ff9a1a');sk.addColorStop(1,'#ffe070');x.fillStyle=sk;x.fillRect(-20,0,W+40,HZ+1);
@@ -2853,8 +2842,8 @@ function rnSea(off){const HZ=352,dw=duskW(),nw=nightW();
   // the sun path at sunset
   if(dw>.1){const px0=rnSun?rnSun[0]:250;x.save();x.globalAlpha=dw*.85*(rnSun?Math.max(.4,rnSun[1]):1);for(let k=0;k<40;k++){const yy=HZ+1+k*3.3,w=(14+k*3.6)*(.7+.3*Math.sin(t/15+k*1.7));x.fillStyle=k<8?'#fff0b0':'#ffc060';x.globalAlpha=dw*.85*(rnSun?Math.max(.4,rnSun[1]):1)*(.55+.45*Math.sin(t/9+k*2.3));x.fillRect(px0-w/2+Math.sin(t/20+k)*3,yy,w,1.6+k*.05);if(k%3===0){x.fillStyle='#ffffffcc';x.fillRect(px0-w*.3+Math.sin(t/9+k*2)*w*.3,yy,2,1.2)}}x.restore();rnOn.sunset=true}
   x.strokeStyle='#ffffff40';x.lineWidth=1;x.beginPath();for(let i=0;i<30;i++){const yy=HZ+4+(i*9)%110,xx=wrap(i*67-off*(.3+yy/900),W+80)-40,l=8+yy/20;x.moveTo(xx,yy);x.lineTo(xx+l,yy)}x.stroke();
-  // real surf: each wave lifts up, peels left to right with the lip pitching over, and leaves whitewater behind
-  if(mode!=='hurricane'){for(const[row,yy,sc,par,L]of[[0,372,.45,.18,190],[1,394,.7,.26,240],[2,420,1,.36,300]]){for(let i=0;i<3;i++){const sd=row*3.7+i*1.3,x0=wrap(i*290+row*130-off*par,870)-180,u=((t/(260+row*40))+hash(sd))%1;if(x0>W+20||x0+L*sc<-60)continue;rnSwell(x0,yy,L*sc,(18+hash(sd*2)*9)*sc,u,sc,nw,row===2&&i===1)}}rnOn.olas=true}
+  // fewer waves, out at the reef: two sets, each wave rising, peeling left and washing out
+  if(mode!=='hurricane'){for(const[row,yy,sc,par]of[[0,382,.45,.2],[1,410,.75,.3]]){for(let i=0;i<2;i++){const sd=row*3.7+i*1.3,x0=wrap(i*450+row*200-off*par,900)-120,u=((t/(300+row*60))+hash(sd))%1;if(x0>W+120||x0<-160)continue;rnSwell(x0,yy,sc,u,nw,sd,row===1&&i===0)}}rnOn.olas=true}
   // humpback whales come by in winter: now and then one breaches out at sea
   if(rnWhale&&mode!=='hurricane'){const P=900,ph=t%P,cyc=(t/P)|0;const calf=hash(cyc*4.1)<.65,big=hash(cyc*5.3)<.7?1.6:1.1;if(ph<150){const wx=70+hash(cyc*2.3)*200,wy=384+hash(cyc*1.7)*14;if(ph<110){x.save();x.translate(wx,wy);x.scale(big,big);x.translate(-wx,-wy);rnBallena(wx,wy,ph/110);x.restore()}
     if(calf&&ph>30&&ph<140){const cx2=wx+34,cy2=wy+6;x.save();x.translate(cx2,cy2);x.scale(.75,.75);x.translate(-cx2,-cy2);rnBallena(cx2,cy2,(ph-30)/110);x.restore();rnOn.ballenato=ph>50&&ph<130}
@@ -2862,7 +2851,7 @@ function rnSea(off){const HZ=352,dw=duskW(),nw=nightW();
 function rnBallena(wx,wy,p){x.save();x.translate(wx,wy);const up=Math.sin(p*Math.PI),a=-1.1+p*2.2;
   // splash ring
   x.fillStyle='#ffffffcc';x.beginPath();x.ellipse(0,2,12+p*16,2.6,0,0,7);x.fill();
-  if(up>.05){x.save();x.translate(-p*22,-up*20);x.rotate(-a*.6);x.fillStyle='#2a3440';x.beginPath();x.ellipse(0,0,17,6,0,0,7);x.fill();
+  if(up>.05){x.save();x.translate(-p*12,-up*30);x.rotate(1.3-p*1.45);x.fillStyle='#2a3440';x.beginPath();x.ellipse(0,0,17,6,0,0,7);x.fill();
     x.fillStyle='#d8dce0';x.beginPath();x.ellipse(-2,3,12,2.6,0,0,Math.PI);x.fill();x.strokeStyle='#9aa4ae';x.lineWidth=.4;x.beginPath();for(let k=-8;k<8;k+=2.4){x.moveTo(k-6,3);x.lineTo(k-6,5.2)}x.stroke();
     // the long white pectoral fins of a humpback
     x.fillStyle='#e8ecf0';x.beginPath();x.moveTo(-4,1);x.quadraticCurveTo(-8,12,-16,14);x.quadraticCurveTo(-10,8,-6,0);x.fill();x.beginPath();x.moveTo(2,-2);x.quadraticCurveTo(4,-12,12,-15);x.quadraticCurveTo(8,-8,5,-2);x.fill();
@@ -3092,7 +3081,7 @@ function rnStrip(off){const o=off*1.3;rnR.length=0;rnFaroX=-999;
     sc(1290,490,1.3,px=>rnRotulos(px,490,['DOMES','MARÍA\'S','STEPS','TRES PALMAS']),70);sc(2600,490,1.3,px=>rnRotulos(px,490,['SANDY BEACH','POOLS','PUNTAS','CÓRCEGA']),70);
     sc(3568,486,1.1,px=>rnArtWalk(px,486),130)}}
 // surfers riding the waves in the lane in front of the sea
-function rnSurf(off){const o=off*.9;rnOn.surf=false;for(let i=0;i<3;i++){const wx=wrap(i*420+120-o,1260)-120,wy=462+(i%2)*6;if(wx<-80||wx>W+80)continue;x.save();x.translate(wx,wy);x.scale(1.7,1.7);x.translate(-wx,-wy);rnWave(wx,wy,46,t/16+i);rnSurfer(wx+6+Math.sin(t/30+i)*6,wy-10,['#1a1a22','#2b4a8a','#1a1a22'][i],['#f4f4f0','#ff8a3a','#3ad0c8'][i],t/14+i);x.restore();if(wx>30&&wx<W-60)rnOn.surf=true}
+function rnSurf(off){const o=off*.9;rnOn.surf=false;for(let i=0;i<3;i++){const wx=wrap(i*420+120-o,1260)-120,wy=462+(i%2)*6;if(wx<-80||wx>W+80)continue;x.save();x.translate(wx,wy);x.scale(-1.7,1.7);x.translate(-wx,-wy);rnWave(wx,wy,46,t/16+i);rnSurfer(wx+6+Math.sin(t/30+i)*6,wy-10,['#1a1a22','#2b4a8a','#1a1a22'][i],['#f4f4f0','#ff8a3a','#3ad0c8'][i],t/14+i);x.restore();if(wx>30&&wx<W-60)rnOn.surf=true}
   // the sea turtle grazing near the reef
   {const tx=wrap(W+80-t*.28,1900)-60;if(tx>-40&&tx<W+40&&mode!=='hurricane'){tortuga(tx,446+Math.sin(t/50)*3);rnOn.tortuga=tx>40&&tx<W-60}}}
 function rnBack(off){rnOn={};rnSea(off);rnSurf(off);rnStrip(off);
