@@ -3296,12 +3296,13 @@ const sbH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'applicat
 let period='all';
 // Weeks start Monday, Puerto Rico time (UTC-4, no daylight saving).
 function weekStart(){const d=new Date(Date.now()-4*3600e3);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
-async function sbLoad(){try{const tbl=period==='week'?'weekly_scores':'scores',q='/rest/v1/'+tbl+'?select=name,best&order=best.desc,updated_at.asc&limit=10'+(period==='week'?'&week=eq.'+weekStart():'');
+async function sbLoad(){try{const tbl=period==='week'?'weekly_scores':'scores',q='/rest/v1/'+tbl+'?select=name,best&order=best.desc,updated_at.asc&limit=40'+(period==='week'?'&week=eq.'+weekStart():'');
   let r=await fetch(SB_URL+q+'&mode=eq.'+mode,{headers:sbH});if(!r.ok&&mode==='medium'&&period==='all')r=await fetch(SB_URL+q,{headers:sbH});if(!r.ok)throw 0;
   let mine=false;rows=(await r.json()).map(x=>{const m=!mine&&nick&&x.name===nick&&+x.best===myBest;if(m)mine=true;return{id:m?me:'',name:x.name,best:x.best}});renderBoard()}
   catch(e){if(!rows.length)LBN.textContent='The leaderboard could not load.'}}
 try{nick=localStorage.getItem('cotorraName')||''}catch(e){}
-function renderBoard(){LBL.classList.toggle('one',rows.length<=5);LBL.replaceChildren(...rows.slice(0,10).map((r,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+function dedupe(list){const seen=new Map(),out=[];for(const r of list){const k=String(r.name||'').trim().toLowerCase();if(!k){out.push(r);continue}const prev=seen.get(k);if(prev){if(r.id===me&&me)prev.id=me;continue}const c={...r};seen.set(k,c);out.push(c)}return out}
+function renderBoard(){rows=dedupe(rows);LBL.classList.toggle('one',rows.length<=5);LBL.replaceChildren(...rows.slice(0,10).map((r,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
   a.textContent=(['🥇','🥈','🥉'][i]||(i+1)+'.')+' '+(String(r.name||'').slice(0,16)||'Cotorra');b.textContent=String(+r.best||0);li.append(a,b);if(r.id===me)li.className='me';return li}));
   if(!rows.length)LBN.textContent='No scores yet. Be the first!';
   else if(me&&!rows.slice(0,10).some(r=>r.id===me)&&myBest)LBN.textContent='Your best: '+myBest;
@@ -3326,7 +3327,7 @@ RN.addEventListener('click',()=>{RN.hidden=true;askName();NI.focus()});
   if(me&&!nick)askName();else if(me)RN.hidden=false;
   clearTimeout(tm);watchDb()}catch(e){}})();
 function watchDb(){if(!db)return;try{if(typeof unsub==='function')unsub()}catch(e){}const f=MODES[mode].field;
-  unsub=db.collection('scores').orderBy(f,'desc').limit(10).onSnapshot(sn=>{rows=sn.docs.map(d=>{const v=d.data();return{id:d.id,name:v.name,best:+v[f]||0}}).filter(r=>r.best>0);renderBoard()},
+  unsub=db.collection('scores').orderBy(f,'desc').limit(40).onSnapshot(sn=>{rows=sn.docs.map(d=>{const v=d.data();return{id:d.id,name:v.name,best:+v[f]||0}}).filter(r=>r.best>0);renderBoard()},
     ()=>{LBN.textContent='The leaderboard could not load.'})}
 // --- level picker
 const OFB=document.getElementById('ofb'),OFN=document.getElementById('ofn');
