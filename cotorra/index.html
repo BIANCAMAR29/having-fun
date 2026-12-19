@@ -104,11 +104,16 @@ const facts=['El Yunque averages about 120 inches of rain a year.','El Yunque is
 let fi=Math.random()*facts.length|0;const fact=()=>facts[fi++%facts.length];
 const flowers=['#e8343a','#ff7ab0','#ffc23d','#ff8a3d'];
 
-function reset(){st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;for(let i=0;i<3;i++)addTree(W+40+i*SPACING)}
+function reset(){st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
 // Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
 function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
 function speed(){const M=MODES[mode];return M.speed+M.dSpeed*level()}
-function addTree(px){const M=MODES[mode],gp=Math.round(M.gap-M.dGap*level());trees.push({x:px,gp,g:90+Math.random()*(GROUND-gp-170),done:false,seed:Math.random()})}
+// Warm-up: the first palm arrives later with its gap near Guayaba's start height, and the first three gaps are a bit wider.
+let spawned=0;
+function addTree(px){const M=MODES[mode],warm=Math.max(0,3-spawned)*10,gp=Math.round(M.gap-M.dGap*level())+warm;
+  const lo=90,hi=GROUND-gp-80;let g=lo+Math.random()*(hi-lo);
+  if(spawned===0)g=Math.max(lo,Math.min(hi,H*.42-gp/2+(Math.random()*30-15)));
+  spawned++;trees.push({x:px,gp,g,done:false,seed:Math.random()})}
 
 function flap(){
   if(st==='ready'){st='play';ov.classList.add('off')}
