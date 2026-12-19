@@ -236,9 +236,9 @@ function trova(){const e=60/138/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime
     sn(RT[bar],s,e*1.8,.09,'triangle');sn(RT[bar]*1.5,s+2*e,e*1.4,.07,'triangle');sn(RT[bar],s+4*e,e*1.8,.09,'triangle');sn(RT[bar]*1.5,s+6*e,e*1.4,.07,'triangle');
     salsaT+=8*e}}
 function sn(f,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02)}
-function salsa(){if(!ac||ac.state!=='running')return;const on=sound&&place!=='yunque'&&st!=='over'&&mode!=='hurricane'&&dayC%1>.28&&gameN%2===1;
+function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas',on=sound&&place!=='yunque'&&st!=='over'&&mode!=='hurricane'&&(always||(dayC%1>.28&&gameN%2===1));
   if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
-  if(t%10===0)salsaG.gain.setTargetAtTime(on?.32*Math.min(1,(dayC%1-.28)*25)*(1-rainA*.7):0,ac.currentTime,.8);
+  if(t%10===0)salsaG.gain.setTargetAtTime(on?.32*(always?1:Math.min(1,(dayC%1-.28)*25))*(1-rainA*.7):0,ac.currentTime,.8);
   if(!on){salsaT=0;return}
   if(!singSaid&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:singSJ,170)}
   if(place==='caguas'){trova();return}
@@ -446,7 +446,7 @@ function draw(){
   const dim=rainA*.25,nw=nightW(),SP=sunPos();
     for(const c of clouds)cloud(c.x,c.y,c.s);
   const off=t*(st==='play'?.35:.12);
-  if(place==='sanjuan'){sjBack(off);for(const tr of trees)sjObstacle(tr,false);sjFront()}else if(place==='caguas'){cgBack(off);for(const tr of trees)cgObstacle(tr,false);cgCables();cgFront()}else if(place==='culebra'){cbBack(off);for(const tr of trees)cbObstacle(tr);cbFront()}else{
+  if(place==='sanjuan'){sjBack(off);for(const tr of trees)sjObstacle(tr,false);sjFront()}else if(place==='caguas'){cgBack(off);for(const tr of trees)cgObstacle(tr,false);cmOverlay();cgCables();cgFront()}else if(place==='culebra'){cbBack(off);for(const tr of trees)cbObstacle(tr);cbFront()}else{
   // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
   {const sg=x.createLinearGradient(0,226,0,252);sg.addColorStop(0,'#9cc8d4');sg.addColorStop(1,'#6fa8bc');x.fillStyle=sg;x.fillRect(-20,228,W+40,24);x.fillStyle='#ffffff70';x.fillRect(-20,228,W+40,1)}
   x.fillStyle='#8fbcb0';peaks(off*.3,250,[[0,0],[40,-25],[80,-70],[95,-96],[112,-104],[130,-100],[150,-108],[170,-112],[188,-106],[205,-110],[222,-98],[240,-72],[290,-40],[330,-20],[360,0]]);
@@ -978,7 +978,7 @@ function sjLights(nw,off){if(nw<.05)return;x.save();
   x.restore()}
 // ---- Caguas: the Valle del Turabo, Plaza Palmer and the paseo ----
 const XMAS=(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();return m===11||(m===10&&dd>=20)||(m===0&&dd<=15)})();
-const CGLM={1:90,4:96,7:120,10:110,16:86,19:100,22:84,27:76,32:80},CGB=['#9fcfe8','#cdbde3','#f4dd8e','#f4efe4','#b9e0c8','#f2b8a0','#c4402f'];
+const CGLM={1:90,4:96,7:120,10:110,16:86,19:100,22:84,27:96,32:80},CGB=['#9fcfe8','#cdbde3','#f4dd8e','#f4efe4','#b9e0c8','#f2b8a0','#c4402f'];
 const SAIL=['#2b6fc4','#4fa3e0','#1f4f9a','#3fb7c4','#2b6fc4'],SAIL2=['#eaf3fb','#bfe3f2','#ffffff','#d6ecf7'];
 const CGS=['Calle Padial','Calle Ruiz Belvis','Calle Acosta','Calle Muñoz Rivera','Calle Gautier Benítez'];
 const CGBIZ=['PANADERÍA','FARMACIA','BARBERÍA','COLMADO','REPOSTERÍA','FERRETERÍA','LAVANDERÍA','FRITURAS','RAMEN'];
@@ -1005,7 +1005,7 @@ function cgBack(off){
   cgSkyline(off*1.2,false);
   // Plaza Palmer: one of its landmarks at a time
   {const o=off*1.6,raw=520-o,cyc=Math.floor(raw/640),gx=wrap(raw,640)-160;cgPlaza='';
-    if(gx>-160&&gx<W+100){const PZ=XMAS?[india,kiosco,fuenteCG,reloj,arbolCG,carrusel,laurelCG,ritmo,arcoCG,glorieta,granjita]:[india,kiosco,fuenteCG,reloj,carrusel,laurelCG,ritmo,glorieta],n=PZ.length,k=(((pzStart-cyc)%n)+n)%n;cgPlaza=PZ[k].name;cgPlazaX=gx+60;x.save();cmClip();PZ[k](gx+60,GROUND);x.restore()}}
+    if(gx>-160&&gx<W+100){const O=XMAS?[india,kiosco,fuenteCG,arbolCG,carrusel,laurelCG,ritmo,arcoCG,glorieta,granjita]:[india,kiosco,fuenteCG,carrusel,laurelCG,ritmo,glorieta],m=O.length,j=Math.max(0,-cyc),PZ=[O[(pzStart+j-Math.ceil((j-1)/8))%m]],k=0;if(j%8===1)PZ[0]=reloj;cgPlaza=PZ[k].name;cgPlazaX=gx+60;x.save();cmClip();PZ[k](gx+60,GROUND);x.restore()}}
   if(mode!=='hurricane'&&nightW()<.5){const fx=wrap(900-off*2.2,1500)-100;if(fx>-70&&fx<W+20)for(let k=0;k<5;k++)palomaVuela(fx+k*13+(k%2)*5,206+(k*7%15)+Math.sin(t/24+k)*3,k)}}
 const CGP2=[[0,0],[40,-36],[80,-60],[130,-42],[170,-68],[220,-50],[270,-74],[320,-40],[360,0]],cgSurf=xl=>{for(let i=0;i<CGP2.length-1;i++){const[a,ay]=CGP2[i],[b,by]=CGP2[i+1];if(xl>=a&&xl<=b)return 400+ay+(by-ay)*(xl-a)/(b-a)}return 400};
 const CGHC=['#f4efe4','#f6c7a0','#bfe3d0','#a8d8e8','#f4dd8e','#e8a3a0','#cdbde3'],CGHS=[24,34,52,62,90,126,140,158,184,206,232,246,258,284,318,330,344].map((h,i)=>[h,Math.min(398,cgSurf(h)+10+hash(i*7)*16|0),CGHC[i%CGHC.length]]),CGTW=[[150,258],[232,250]];
@@ -1033,7 +1033,7 @@ function rancho(rx,ry){x.fillStyle='#7a5a3a';x.fillRect(rx-9,ry-8,18,8);x.fillSt
 function estrellaPts(sx,sy,r){const P=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.42:r;P.push([sx+Math.cos(a)*rr,sy+Math.sin(a)*rr])}return P}
 function estrellaX(off){return wrap(260-off*.45,1080)-120}
 // keep plaza decorations (light arches, trees) from covering CIMATEC: cut them out where the school is
-function cmClip(){if(cmX===null)return;x.beginPath();x.rect(-50,-50,W+100,H+100);x.rect(cmX-47,GROUND-70,94,70);x.clip('evenodd')}
+function cmClip(){if(cmX===null)return;x.beginPath();x.rect(-50,-50,W+100,H+100);x.rect(cmX-48,GROUND-74,96,74);x.clip('evenodd')}
 function cgSkyline(o,lit){const P=CGP;if(!lit){cmOn=false;mlOn=false;wiOn=false;cmX=null}for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);let px=x0;for(let i=0;i<CGN;i++){const lm=CGLM[i],tree=!lm&&i%4===2,w=cgW(i),h=34+hash(i+60)*48|0,top=500-h;
     if(px+w>-30&&px<W+30){
       if(lm){if(!lit){(i===1?bellasArtes:i===4?catedralCG:i===7?catalinas:i===10?alcaldia:i===16?museoArte:i===19?plazaCentro:i===27?cimatec:i===32?criollo:gobierno)(px+w/2,500);if(i===27){cmX=px+w/2;if(px+w/2>60&&px+w/2<W-60)cmOn=true}if((i===10||i===22)&&px+w/2>70&&px+w/2<W-70)wiOn=true;if((i===7||i===19)&&px+w/2>70&&px+w/2<W-70)mlOn=true}else cgLmLit(i,px+w/2)}
@@ -1261,17 +1261,23 @@ function frutas(px){const y=GROUND-3;x.fillStyle='#f2c12e';x.fillRect(px,y-18,46
   fr(px+26,y-21,4,2.6,'#ffb347');fr(px+32,y-20,3.4,2.4,'#7ac043');
   for(const fx of[px+38,px+43]){fr(fx,y-23,2.6,4,'#c98a2a');x.strokeStyle='#8a5a1a';x.lineWidth=.4;x.beginPath();x.moveTo(fx-2,y-25);x.lineTo(fx+2,y-21);x.moveTo(fx+2,y-25);x.lineTo(fx-2,y-21);x.stroke();x.fillStyle='#4f9a3a';for(const a of[-.5,0,.5]){x.beginPath();x.moveTo(fx-.8,y-26.5);x.lineTo(fx+Math.sin(a)*4,y-32);x.lineTo(fx+.8,y-26.5);x.fill()}}}
 // CIMATEC: the specialized science, math and technology high school, grey and white with a big arched window and red balcony.
-function cimatec(cx,base){const L=cx-38,T=base-64,C='#efe4c8',Fr='#f8f6f0';
-  x.fillStyle='#e0782a';x.fillRect(L-7,T+8,8,56);x.fillStyle='#c8641e';x.fillRect(L-7,T+8,2,56);
-  x.fillStyle=C;x.fillRect(L,T,76,64);x.fillStyle='#e2d6b8';x.fillRect(L+70,T,6,64);x.fillStyle=Fr;x.fillRect(L-1,T-1.5,78,2);
-  for(let k=0;k<3;k++){const wx=L+8+k*21,ww=14,top=T+14;
-    x.fillStyle=Fr;x.beginPath();x.roundRect(wx-1,top-1,ww+2,base-4-top+1,[8,8,0,0]);x.fill();
-    x.fillStyle='#55677a';x.beginPath();x.roundRect(wx,top,ww,14,[7,7,0,0]);x.fill();
-    x.fillStyle='#9c9e9f';x.fillRect(wx,top+15,ww,6);x.fillRect(wx,top+22,ww,6);
-    x.fillStyle='#cfd8dc';x.fillRect(wx,top+29,ww,base-5-top-29);
-    x.strokeStyle=Fr;x.lineWidth=.6;x.beginPath();x.moveTo(wx+ww/2,top+3);x.lineTo(wx+ww/2,top+14);x.moveTo(wx,top+8);x.lineTo(wx+ww,top+8);x.moveTo(wx+ww/3,top+29);x.lineTo(wx+ww/3,base-5);x.moveTo(wx+2*ww/3,top+29);x.lineTo(wx+2*ww/3,base-5);x.moveTo(wx,top+40);x.lineTo(wx+ww,top+40);x.stroke();
-    x.strokeStyle='#00000030';x.beginPath();x.moveTo(wx,top+21.5);x.lineTo(wx+ww,top+21.5);x.stroke()}
-  x.fillStyle='#2a2f4a';x.textAlign='center';x.textBaseline='middle';x.font='700 2.3px Fredoka,sans-serif';x.fillText('ESCUELA SECUNDARIA ESPECIALIZADA',L+37,T+5);x.font='700 3px Fredoka,sans-serif';x.fillText('CIENCIAS, MATEMÁTICAS Y TECNOLOGÍA',L+37,T+9.5,72)}
+function cimatec(cx,base){const L=cx-46,O='#e8542a',Od='#b83c1c',Wt='#f4f3ee',G='#55677a',T=base-64;
+  // left wing
+  x.fillStyle=Wt;x.fillRect(L,base-40,30,40);x.fillStyle='#e4e2dc';x.fillRect(L,base-40,30,2);
+  x.fillStyle=O;x.fillRect(L,base-38,30,4);x.fillRect(L,base-22,30,4);x.fillStyle=G;x.fillRect(L+2,base-33,26,9);x.fillStyle='#8a9aaa';for(let k=1;k<4;k++)x.fillRect(L+2+k*6.5,base-33,.8,9);
+  x.fillStyle='#cfd8dc';x.fillRect(L+2,base-17,26,17);x.strokeStyle=Wt;x.lineWidth=.6;x.beginPath();for(let k=1;k<4;k++){x.moveTo(L+2+k*6.5,base-17);x.lineTo(L+2+k*6.5,base)}x.stroke();
+  // main block
+  x.fillStyle='#efeee9';x.fillRect(L+46,T,46,64);x.fillStyle='#dcdad4';x.fillRect(L+88,T,4,64);x.fillStyle=Wt;x.fillRect(L+45,T-1.5,48,2);
+  for(let k=0;k<3;k++){const wx=L+51+k*12.5,ww=8,top=T+16;x.fillStyle=Wt;x.beginPath();x.roundRect(wx-1,top-1,ww+2,base-5-top+1,[5,5,0,0]);x.fill();
+    x.fillStyle=G;x.beginPath();x.roundRect(wx,top,ww,12,[4,4,0,0]);x.fill();x.fillStyle='#9fb0bc';x.fillRect(wx,top+13,ww,16);x.fillStyle='#cfd8dc';x.fillRect(wx,top+30,ww,base-6-top-30);
+    x.strokeStyle=Wt;x.lineWidth=.5;x.beginPath();x.moveTo(wx+ww/2,top+2);x.lineTo(wx+ww/2,base-6);x.moveTo(wx,top+21);x.lineTo(wx+ww,top+21);x.stroke()}
+  x.fillStyle='#2a2f4a';x.textAlign='center';x.textBaseline='middle';x.font='700 1.9px Fredoka,sans-serif';x.fillText('ESCUELA SECUNDARIA ESPECIALIZADA',L+68,T+5,42);x.font='700 2.5px Fredoka,sans-serif';x.fillText('CIENCIAS, MATEMÁTICAS Y TECNOLOGÍA',L+68,T+9.5,44);
+  // entry tower with the big arched window, the little cross on top and the orange balcony
+  x.fillStyle=Wt;x.fillRect(L+28,base-58,19,58);x.beginPath();x.arc(L+37.5,base-58,9.5,Math.PI,0);x.fill();x.fillStyle='#e0ded8';x.fillRect(L+28,base-58,1.4,58);
+  x.fillStyle='#c8c8c8';x.fillRect(L+37,base-71,1,4);x.fillRect(L+35.6,base-70,3.8,1);
+  x.fillStyle=G;x.beginPath();x.roundRect(L+31,base-58,13,18,[6.5,6.5,0,0]);x.fill();x.strokeStyle=Wt;x.lineWidth=.5;x.beginPath();x.moveTo(L+37.5,base-58);x.lineTo(L+37.5,base-40);x.moveTo(L+31,base-49);x.lineTo(L+44,base-49);x.moveTo(L+34,base-56);x.lineTo(L+34,base-40);x.moveTo(L+41,base-56);x.lineTo(L+41,base-40);x.stroke();
+  x.fillStyle=O;x.beginPath();x.moveTo(L+22,base-38);x.lineTo(L+52,base-38);x.lineTo(L+50,base-31);x.lineTo(L+24,base-31);x.fill();x.fillStyle=Od;x.fillRect(L+24,base-31,26,1.6);x.fillStyle='#d8e8ee99';x.fillRect(L+25,base-43,24,5);x.fillStyle=O;x.fillRect(L+22,base-44,2,7);x.fillRect(L+50,base-44,2,7);
+  x.fillStyle='#3a4450';x.fillRect(L+32,base-24,11,24);x.fillStyle='#8fa4b4';x.fillRect(L+33,base-23,4,22);x.fillRect(L+38,base-23,4,22);x.fillStyle='#e0ded8';x.fillRect(L+30,base-2,15,2)}
 // Centro Musical Criollo José Ignacio Quintón: the yellow 1909 church with a square tower and a tiled porch.
 function criollo(cx,base){const Y='#f2d77a',W2='#fff8e4',Rt='#b85a3a';const L=cx-36;
   x.fillStyle='#d84a8a';x.fillRect(L,base-3,72,3);
@@ -1390,13 +1396,13 @@ function cgCondo(tr,lit){const {x:px}=tr,b=tr.g+tr.gp,sd=tr.seed;if(hash(sd*53)<
   if(lit)return;const dy=GROUND-28;x.fillStyle='#dcd9cf';x.fillRect(px-3,dy-6,TW+6,6);x.fillStyle=ac;x.font='800 4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CONDOMINIO',px+TW/2,dy-3);
   x.fillStyle='#3d4a54';x.fillRect(px+6,dy+2,28,26);x.strokeStyle='#cfd6d8';x.lineWidth=.6;x.beginPath();x.moveTo(px+20,dy+2);x.lineTo(px+20,GROUND);x.stroke();x.strokeStyle='#fafaf5';x.lineWidth=.8;x.strokeRect(px+6,dy+2,28,26);x.beginPath();for(let q=px+10;q<px+34;q+=4){x.moveTo(q,dy+2);x.lineTo(q,GROUND)}x.stroke()}
 // A tall building with a rooftop bar on top: railing, people and string lights up on the azotea, the name on a band below.
-function roofBar(tr,lit,az){const {x:px}=tr,b=tr.g+tr.gp,sd=tr.seed,cx=px+TW/2,C=az?['#e9e2d0','#4fb7ad']:['#d6d2ca','#d8362e'];
+function roofBar(tr,lit,az){const {x:px}=tr,b=tr.g+tr.gp,sd=tr.seed,cx=px+TW/2,C=az?['#6cc08a','#1f7a44']:['#f0862a','#1f4a9a'];
   if(lit){x.fillStyle='#fff0b0';for(let k=0;k<9;k++){const q=k/8;x.beginPath();x.arc(px-3+(TW+6)*q,b-9+5*4*q*(1-q),1.3,0,7);x.fill()}
-    x.fillStyle=az?'#7ff0e4':'#ff6a5a';x.font='800 5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(az?'LA AZOTEA':'LA VERGÜENZA',cx,b+12,TW+4);
+    x.fillStyle=az?'#8affb0':'#ffb060';x.font='800 5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(az?'LA AZOTEA':'LA VERGÜENZA',cx,b+12,TW+4);
     x.fillStyle='#ffd98a';let fl=0;for(let y=b+22;y+16<GROUND-26;y+=18,fl++)for(let c=0;c<3;c++)if(hash(sd*71+fl*3+c)<.45)x.fillRect(px+3+c*12,y,8,9);return}
   x.fillStyle=C[0];x.fillRect(px-3,b+4,TW+6,GROUND-b-4);x.fillStyle='#00000020';x.fillRect(px+TW-4,b+6,7,GROUND-b-6);
   x.fillStyle=C[1];x.fillRect(px-4,b+7,TW+8,9);x.fillStyle='#fff';x.font='800 5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(az?'LA AZOTEA':'LA VERGÜENZA',cx,b+11.8,TW+4);
-  let fl=0;for(let y=b+22;y+16<GROUND-26;y+=18,fl++)for(let c=0;c<3;c++){x.fillStyle=az?'#5d7a86':'#4a5560';x.fillRect(px+3+c*12,y,8,9);x.fillStyle='#ffffff30';x.fillRect(px+4+c*12,y+1,1.6,7);x.fillStyle=az?'#c8c0ae':'#a8a298';x.fillRect(px+2+c*12,y+9,10,1.2)}
+  let fl=0;for(let y=b+22;y+16<GROUND-26;y+=18,fl++)for(let c=0;c<3;c++){if(!az){x.fillStyle='#fbf6ec';x.beginPath();x.roundRect(px+2+c*12,y-1.4,10,11,[5,5,0,0]);x.fill()}x.fillStyle=az?'#2f5a46':'#3a4a5a';x.beginPath();x.roundRect(px+3+c*12,y,8,9,az?0:[4,4,0,0]);x.fill();x.fillStyle='#ffffff30';x.fillRect(px+4+c*12,y+1,1.6,7);x.fillStyle=az?'#c8c0ae':'#a8a298';x.fillRect(px+2+c*12,y+9,10,1.2)}
   // roof deck: railing, two poles with string lights and a few people
   x.fillStyle='#dcd9cf';x.fillRect(px-5,b,TW+10,5);x.strokeStyle='#f4f4f0';x.lineWidth=.6;x.beginPath();x.moveTo(px-5,b-4);x.lineTo(px+TW+5,b-4);for(let q=px-5;q<=px+TW+5;q+=3){x.moveTo(q,b-4);x.lineTo(q,b)}x.stroke();
   x.fillStyle='#9a9a9a';x.fillRect(px-3.5,b-10,1,10);x.fillRect(px+TW+2.5,b-10,1,10);x.strokeStyle='#3a3a3a';x.lineWidth=.4;x.beginPath();x.moveTo(px-3,b-9);x.quadraticCurveTo(cx,b-1,px+TW+3,b-9);x.stroke();
@@ -1404,7 +1410,11 @@ function roofBar(tr,lit,az){const {x:px}=tr,b=tr.g+tr.gp,sd=tr.seed,cx=px+TW/2,C
   for(const[dx,c]of[[8,'#c0392b'],[17,'#2b6fc4'],[29,'#f2c12e']]){x.fillStyle='#4a3428';x.beginPath();x.arc(px+dx,b-6.2,1.3,0,7);x.fill();x.fillStyle=c;x.fillRect(px+dx-1.2,b-5,2.4,1.4)}
   // street level: open front with stools
   const dy=GROUND-26;x.fillStyle='#22262a';x.fillRect(px+2,dy,TW-4,26);x.fillStyle='#ffd98a55';x.fillRect(px+4,dy+3,TW-8,10);x.fillStyle='#8a5a3a';x.fillRect(px+4,dy+14,TW-8,3);x.fillStyle='#c0c0c0';for(let k=0;k<4;k++)x.fillRect(px+7+k*8,dy+17,1,8)}
-function cgCables(){const T=trees.slice().sort((a,b)=>a.x-b.x);x.save();x.globalAlpha=.75;x.strokeStyle='#2a2a30';x.lineWidth=.7;
+// a building in front of CIMATEC goes see-through (outlined so it still reads as an obstacle)
+function cmOverlay(){if(cmX===null||cmX<-60||cmX>W+60)return;const R0=cmX-46,R1=cmX+46,RT=GROUND-72;for(const tr of trees){const b=tr.g+tr.gp,ox=tr.x-4,ox2=tr.x+TW+4;if(ox2<R0||ox>R1)continue;
+    const top=Math.max(b-16,RT);x.save();x.beginPath();x.rect(Math.max(ox,R0-4),top,Math.min(ox2,R1+4)-Math.max(ox,R0-4),GROUND-top);x.clip();x.globalAlpha=.8;cimatec(cmX,GROUND);x.restore();
+    x.strokeStyle='#2a2f3a';x.lineWidth=1.4;x.setLineDash([3,2]);x.strokeRect(tr.x-2.3,b+1,TW+4.6,GROUND-b-1);x.setLineDash([])}}
+function cgCables(){const T=trees.slice().sort((a,b)=>a.x-b.x);x.save();cmClip();x.globalAlpha=.75;x.strokeStyle='#2a2a30';x.lineWidth=.7;
   for(let i=0;i<T.length-1;i++){const a=T[i],n=T[i+1],ax=a.x+TW+3,ay=a.g+a.gp+4,nx=n.x-3,ny=n.g+n.gp+4;if(nx<-10||ax>W+10)continue;
     for(const[d,sg]of[[0,12],[3,16]]){x.beginPath();x.moveTo(ax,ay+d);x.quadraticCurveTo((ax+nx)/2,Math.max(ay,ny)+d+sg,nx,ny+d);x.stroke()}
     if(hash(a.seed*77)<.3){const mx=(ax+nx)/2,my=(ay+ny)/4+Math.max(ay,ny)/2+6+3;x.globalAlpha=1;x.strokeStyle='#2a2a30';x.lineWidth=.5;x.beginPath();x.moveTo(mx,my);x.lineTo(mx-2,my+6);x.moveTo(mx,my);x.lineTo(mx+2,my+7);x.stroke();
@@ -1527,7 +1537,7 @@ function cgFront(){const so=streetX();
   for(let r=0;r<8;r++){const y=GROUND+4+r*7.5;for(let c=-2;c<26;c++){const cxx=c*16-o,band=r===3||((c+c0)%6+6)%6===0;x.fillStyle=band?'#6b6e70':hash(c+c0+r*41)>.5?'#ece5d3':'#e4dcc8';x.fillRect(cxx+.5,y+.5,15,6.5)}}
   x.fillStyle='#b8b0a0';x.fillRect(-20,GROUND,W+40,4);
   for(let i=0;i<3;i++){const bx=wrap(i*220+40-so,660)-60;if(bx>-60&&bx<W+20){x.fillStyle='#8a3a28';x.fillRect(bx,GROUND+1,46,4);for(let k=0;k<6;k++){x.fillStyle=k%2?'#3f8a4e':'#4f9a58';x.beginPath();x.arc(bx+4+k*7.6,GROUND,4,Math.PI,0);x.fill()}x.fillStyle='#ffd23d';x.beginPath();x.arc(bx+10,GROUND-2,1.2,0,7);x.arc(bx+33,GROUND-1,1.2,0,7);x.fill()}}
-  for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx>-20&&lx<W+20)cgLamp(lx)}
+  for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx>-20&&lx<W+20&&!(cmX!==null&&Math.abs(lx-cmX)<52))cgLamp(lx)}
   for(let i=0;i<2;i++){const bx=wrap(i*320+170-so,640)-40;if(bx>-30&&bx<W+10)bench(bx,GROUND+24)}
   {const bx=wrap(760-so,1300)-120;if(bx>-80&&bx<W+10)baranda(bx,GROUND+26)}
   {const cx=wrap(1380-so,2300)-120;if(cx>-60&&cx<W+60){x.save();x.translate(cx,GROUND+32);x.scale(.72,.72);clasico(0,0,hash(Math.floor((1380-so)/2300)+3)<.5?'#a8243e':'#e8b23a');x.restore()}}
