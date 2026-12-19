@@ -47,7 +47,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #q[hidden]{display:none}
 #q .gi{flex:none;width:2.4em;height:1.6em}
 #m{font-size:.95em;line-height:1.3}
-.hint{color:var(--sun);font-size:.9em;animation:bob 1.2s ease-in-out infinite}
+.hint{justify-self:center;margin:.1em 0;color:#3a2600;background:var(--sun);font-weight:700;font-size:1.05em;letter-spacing:.02em;padding:.3em 1.2em;border-radius:999px;box-shadow:0 0 0 .25em #ffc23d44,0 .2em .6em #0006;animation:bob 1.2s ease-in-out infinite}
+.hint[hidden]{display:none}
 .fact{font-size:.8em;line-height:1.3;opacity:.92;background:#ffffff12;border-radius:.8em;padding:.35em .7em;text-wrap:pretty}
 #ov.off{display:none}
 #nf,#lb button,#lv,#pl,#ofb,.sh{pointer-events:auto}
@@ -62,11 +63,12 @@ button{-webkit-tap-highlight-color:transparent}
 #of{display:flex;align-items:center;justify-content:center;gap:.6em;flex-wrap:wrap}
 #ofb{font:700 .85em Fredoka,sans-serif;color:#0c3b2c;background:#9ff0c0;border:0;border-radius:999px;padding:0 1em;min-height:2.5em;cursor:pointer}
 #ofn{font-size:.75em;opacity:.75}
-#nf{display:grid;gap:.35em;font-size:.85em}
+#nf{display:grid;gap:.3em;font-size:.8em}
+#nf label{font-size:.9em;opacity:.85}
 #nf.warn label{color:#ffd27a;line-height:1.3}
 #nf div{display:flex;gap:.4em;justify-content:center}
-#nf input{font:16px Fredoka,sans-serif;padding:0 .8em;border-radius:.7em;border:2px solid var(--sun);background:#fff6e0;color:#0c3b2c;width:10em;min-height:2.1em}
-#nf button{font:700 1em Fredoka,sans-serif;border:0;border-radius:.7em;background:var(--sun);color:#0c3b2c;padding:0 1em;min-height:2.6em;cursor:pointer}
+#nf input{font:16px Fredoka,sans-serif;padding:0 .8em;border-radius:.7em;border:2px solid var(--sun);background:#fff6e0;color:#0c3b2c;width:9em;min-height:1.75em;line-height:1.2}
+#nf button{font:700 1em Fredoka,sans-serif;border:0;border-radius:.7em;background:var(--sun);color:#0c3b2c;padding:0 .9em;min-height:2.2em;cursor:pointer;white-space:nowrap}
 #nf[hidden],#lb[hidden],#rename[hidden],#per[hidden]{display:none}
 #lb{border-top:1px solid #ffffff2e;padding-top:.5em;display:grid;gap:.3em}
 #lbh{display:flex;justify-content:space-between;align-items:center;gap:.5em}
@@ -86,17 +88,18 @@ button{-webkit-tap-highlight-color:transparent}
 #lv button:focus-visible,#pl button:focus-visible,#ofb:focus-visible,.sh:focus-visible,#nf input:focus-visible,#nf button:focus-visible,#lb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.hint,#card h2{animation:none}}
-footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
+footer{text-align:center;font-size:clamp(11px,3.1vw,14px);opacity:.75;padding:6px 10px 10px;white-space:nowrap}
 footer a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowrap}
 </style>
 </head>
 <body>
 <header><h1>¡Vuela, <span>Guayaba</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
-<div id="ov"><div id="card"><h2 id="t">¡Vuela, <span>Guayaba</span>!</h2><p id="q" hidden></p><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p class="hint" id="hint">✦ tap to start ✦</p><p id="s" class="fact"></p>
+<div id="ov"><div id="card"><h2 id="t">¡Vuela, <span>Guayaba</span>!</h2><p id="q" hidden></p><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p id="s" class="fact"></p>
 <div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque">Yunque</button><button type="button" data-p="sanjuan">VSJ</button><button type="button" data-p="caguas">Caguas</button><button type="button" data-p="culebra">Culebra</button><button type="button" data-p="camuy">Camuy</button><button type="button" data-p="biobay">Bio Bay</button><button type="button" data-p="ponce">Ponce</button><button type="button" data-p="rincon">Rincón</button></div>
 <div id="lv" role="group" aria-label="Level"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button><button type="button" data-m="hurricane">Huracán</button></div>
 <div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button></div>
+<p class="hint" id="hint">✦ tap to start ✦</p>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
 <div id="lb" hidden><div id="lbh"><h3 id="lbt">Leaderboard</h3><div id="per" hidden><button type="button" data-p="all" aria-pressed="true">All time</button><button type="button" data-p="week" aria-pressed="false">This week</button></div></div><ol id="lbl"></ol><div id="lbf"><span id="lbn"></span><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
 <footer>Fly Guayaba across Puerto Rico, rain or shine. · <a href="https://biancamar29.github.io/having-fun/cotorra/pedidos.html" target="_blank" rel="noopener">📍 Pide tu pueblo</a></footer>
@@ -364,9 +367,9 @@ function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.cu
     o.connect(bp).connect(g).connect(lp);o.start(s+t0);v.start(s+t0);o.stop(s+t0+d+.02);v.stop(s+t0+d+.02)};
   seg(0,.12,520,560,540);seg(.17,.12,560,600,580);seg(.34,.16,620,700,680);seg(.56,.75,720,860,600)}catch(e){}}
 // ---- outfits, unlocked by the best score on any level
-const OUTFITS=[{id:'none',label:'none',need:0},{id:'jibaro',label:'Jíbaro',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'santa',label:'Gorrito de Santa boricua',need:20},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:35},{id:'maga',label:'Flor de maga',need:40},{id:'gorra',label:'Gorra',need:50},{id:'dubi',label:'Dubi',need:60},{id:'vejigante',label:'Careta de vejigante',need:65},{id:'anyo',label:'Diadema Happy New Year',need:70},{id:'pina',label:'Piña colada',need:80},{id:'corona',label:'Corona de Miss Universe',need:100}];
+const OUTFITS=[{id:'none',label:'none',need:0},{id:'jibaro',label:'Jíbaro',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'santa',label:'Gorrito de Santa boricua',need:20},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:35},{id:'maga',label:'Flor de maga',need:40},{id:'surf',label:'Tabla de surf',need:45},{id:'gorra',label:'Gorra',need:50},{id:'dubi',label:'Dubi',need:60},{id:'vejigante',label:'Careta de vejigante',need:65},{id:'anyo',label:'Diadema Happy New Year',need:70},{id:'pina',label:'Piña colada',need:80},{id:'corona',label:'Corona de Miss Universe',need:100}];
 let outfit='none';try{let o=localStorage.getItem('cotorraOutfit');if(o==='pava')o='jibaro';if(OUTFITS.some(x=>x.id===o))outfit=o}catch(e){}
-function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard','cotorraBest_hurricane'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
+function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard','cotorraBest_hurricane','cotorraBoardBest'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
 function drawOutfit(dead){const o=outfit;x.lineJoin='round';
   if(o==='jibaro'){ // el jíbaro: the pava, a red pañuelo tied at the neck, and a little toy machete held in the foot
     outfit='pava';drawOutfit(dead);outfit='jibaro';
@@ -520,6 +523,19 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
       x.restore()}
     x.lineCap='butt';
     x.restore()}
+  if(o==='surf'){ // a surfboard for Rincón, carried in her feet: white with a red stringer, the sky-blue nose with the white star, a fin underneath
+    x.save();x.translate(3,17.5);x.rotate(-.07);
+    const bd=()=>{x.beginPath();x.moveTo(-21,0);x.bezierCurveTo(-21,-4,-8,-4.4,6,-4.2);x.bezierCurveTo(16,-4,23,-2,25,0);x.bezierCurveTo(23,2,16,4,6,4.2);x.bezierCurveTo(-8,4.4,-21,4,-21,0);x.closePath()};
+    x.fillStyle='#e8343a';x.beginPath();x.moveTo(-17,3);x.lineTo(-13,3.4);x.lineTo(-16,8);x.closePath();x.fill(); // fin
+    x.fillStyle='#fffdf6';bd();x.fill();
+    x.save();bd();x.clip();x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(11,-6);x.lineTo(27,0);x.lineTo(11,6);x.closePath();x.fill();
+    x.fillStyle='#e8343a';x.fillRect(-22,-.55,33,1.1); // stringer
+    x.fillStyle='#6cc0ee';x.fillRect(-12,-5,2.2,10);x.fillRect(-8.5,-5,1.1,10);x.restore(); // tail stripes
+    x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?1.1:2.6;x.lineTo(17+Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill(); // star
+    x.strokeStyle='#7a8a96';x.lineWidth=.9;bd();x.stroke();
+    x.restore();
+    x.fillStyle='#e9b58e';x.strokeStyle='#b07a56';x.lineWidth=.6;for(const fx of[1,5]){x.beginPath();x.ellipse(fx,14.6,2.2,1.5,0,0,7);x.fill();x.stroke()} // toes gripping the rail
+  }
   if(o==='pina'){ // a tiny piña colada held in her feet
     x.save();x.translate(3,19);x.fillStyle='#ffffffcc';x.strokeStyle='#9fb8c0';x.lineWidth=.8;
     x.beginPath();x.moveTo(-4.5,-6);x.lineTo(4.5,-6);x.lineTo(2.5,3);x.lineTo(-2.5,3);x.closePath();x.fill();x.stroke();
@@ -607,7 +623,7 @@ function step(){
     X=[['calor','¡Qué calor hace en el sur! 🥵','Aquí no llueve como en El Yunque 😂☀️'],['olla','¿Olla o caldero? En Ponce es olla, mija 🍲'],['quenepa','Ponce, la Ciudad de las Quenepas 💚']];
     if(!cbSaid.pchome&&t>60){cbSaid.pchome=1;say(['¡Ponce es Ponce y lo demás es parking! 🦁🅿️'],170)}else{let did=false;for(const k in pcOn)if(pcOn[k]&&!cbSaid['pc'+k]&&L[k]){cbSaid['pc'+k]=1;say(L[k],140);did=true;break}
       if(!did&&score>=6&&Math.random()<.004){const q=X.find(a=>!cbSaid['pc'+a[0]]&&(a[0]!=='calor'||nightW()<.3&&!raining));if(q){cbSaid['pc'+q[0]]=1;say(q.slice(1),140)}}}}
-  if(st==='play'&&place==='rincon'&&quiet()){const L={estatua:['¡Bienvenidos a Rincón, Capital del Surfing! 🏄‍♀️','¡Mira el surfer de bronce en la fuente! 🏄‍♂️'],arco:['¡Rincón, el mejor lugar para vivir! 💛❤️','¡El arco amarillo del pueblo! 📸'],bar:['¡Un chinchorro con banquitos de madera frente al mar! 🍹','¡Unos tostones y un burrito frente a la playa! 🤤'],faro:['¡El Faro de Punta Higüero! 🗼','¡El faro de Rincón! De aquí se ven las ballenas 🐋'],domes:['¡El domo de Domes! Por eso la playa se llama así','¡Ese domo era una planta nuclear! 😳'],surf:['¡Mira los surfers! 🏄‍♀️','¡Esa ola está brutal! 🌊','¡Cowabunga! 🏄‍♂️'],ballena:['¡UNA BALLENA JOROBADA! 🐋😱','¡Mira, la ballena saltó! 🐋💦'],tortuga:['¡Una tortuga en el arrecife! 🐢'],steps:['¡Los escalones de Steps Beach! Una escalera pa\' ningún lado 😂'],desecheo:['¡Allá se ve la Isla de Desecheo! 🏝️'],verde:['¡¡EL RAYO VERDE!! ¿Lo viste? 💚😱','¡El rayo verde! Eso casi nadie lo ve 💚'],sunset:['¡Los atardeceres de Rincón son los más lindos! 🌅','¡Qué atardecer, Dios mío! 🌅🥹','¡El cielo está en fuego! 🔥🌅','¡El Pueblo de los Bellos Atardeceres! 🌅💛','¡Mira el sol metiéndose en el mar! 🌅🌊'],chancletas:['¡Alguien dejó las chancletas! 🩴'],casa:['¡Una casa bien boricua, pintá de colores con su verja! 🏠','¡Esa casa tiene más colores que una piragua! 🍧'],villa:['¡La casita blanca con su torrecita frente a la playa! 🏖️'],tablas:['¡Mira todas las tablas paradas en la arena! 🏄‍♀️','¡Hay campeonato de surfing hoy! 🏆🏄‍♂️'],navidad:['¡Rincón está decorao pa\' Navidad! 🎄✨','¡Qué lindas las luces de Navidad en el pueblo! 🎄'],iglesia:['¡La Parroquia Santa Rosa de Lima en la plaza! ⛪','¡Mira las escaleritas de la iglesia del pueblo! ⛪'],fuente:['¡La fuente de la plaza! ⛲'],parada:['¡La parada pintá con la bandera! 🇵🇷','¡Ruta 413, Road to Happiness! 🛣️💛'],yola:['¡Las yolas de los pescadores en la arena! 🚣','¡Mira, una yola que se llama GUAYABA! 😍🚣'],castillo:['¡Hay un castillo allá arriba en la loma! 🏰','¡Un castillo con domos verdes en Rincón! 🏰'],coral:['¡Mira el coral cuerno de alce! 🪸','¡Hay gente haciendo snorkel con los sargentos! 🐠🤿','¡Un pez loro! Ese es el que hace la arena blanca 🐟','¡Mira el abanico de mar morao! 🪸💜'],ballenato:['¡Y viene con su ballenato! 🐋🐳🥹','¡La mamá ballena con su bebé! 🥹'],frituras:['¡Un bacalaíto bien crujiente pa\' mí! 🤤','¡Pastelillos y alcapurrias! Dame dos 🥟','¡Huele a frituras! 🤤'],mariscos:['¡Mira la langosta pintá en el kiosko! 🦞','¡Una empanadilla de langosta, por favor! 🦞🤤','¡Un chillo frito frente al mar! 🐟'],olas:['¡Mira esas olas rompiendo! 🌊','¡Hoy hay swell! 🌊🏄‍♂️'],rotulos:['¡Los letreritos de las playas! Domes, María\'s, Steps… 🏄‍♀️','¡Pa\' Sandy Beach es por ahí! 👉','¡Pools pa\' nadar, Puntas pa\' surfear! 🏊‍♀️🏄‍♂️'],balneario:['¡El Balneario de Rincón con todas las yolas! 🚣🚣🚣','¡Mira el pelícano trepao en la yola! 🐦','¡Una yola que se llama MI NIETA! 🥹'],artwalk:['¡Es jueves de Art Walk en la plaza! 🎨','¡Ese barril de bomba suena brutal! 🥁','¡Mira los santos tallaos a mano! 🎨'],aplausos:['¡Todo el mundo en la arena viendo el atardecer! 🌅','¡Aquí aplauden cuando se esconde el sol! 👏🌅'],rosadas:['¡Las sombrillas rosadas en la playa! 💗🏖️','¡Qué lindas las lucecitas en la baranda! ✨'],trespalmas:['¡Tres Palmas! Aquí rompen las olas más grandes 🌊😱','¡Las tres palmas de Tres Palmas! 🌴🌴🌴']};
+  if(st==='play'&&place==='rincon'&&quiet()){const L={estatua:['¡Bienvenidos a Rincón, Capital del Surfing! 🏄‍♀️','¡Mira el surfer de bronce en la fuente! 🏄‍♂️'],arco:['¡Rincón, el mejor lugar para vivir! 💛❤️','¡El arco amarillo del pueblo! 📸'],bar:['¡Un chinchorro con banquitos de madera frente al mar! 🍹','¡Unos tostones y un burrito frente a la playa! 🤤'],faro:['¡El Faro de Punta Higüero! 🗼','¡El faro de Rincón! De aquí se ven las ballenas 🐋'],domes:['¡El domo de Domes! Por eso la playa se llama así','¡Ese domo era una planta nuclear! 😳'],surf:['¡Mira los surfers! 🏄‍♀️','¡Esa ola está brutal! 🌊','¡Cowabunga! 🏄‍♂️'],ballena:['¡UNA BALLENA JOROBADA! 🐋😱','¡Mira, la ballena saltó! 🐋💦'],tortuga:['¡Una tortuga en el arrecife! 🐢'],steps:['¡Los escalones de Steps Beach! Una escalera pa\' ningún lado 😂'],desecheo:['¡Allá se ve la Isla de Desecheo! 🏝️'],verde:['¡¡EL RAYO VERDE!! ¿Lo viste? 💚😱','¡El rayo verde! Eso casi nadie lo ve 💚'],sunset:['¡Los atardeceres de Rincón son los más lindos! 🌅','¡Qué atardecer, Dios mío! 🌅🥹','¡El cielo está en fuego! 🔥🌅','¡El Pueblo de los Bellos Atardeceres! 🌅💛','¡Mira el sol metiéndose en el mar! 🌅🌊'],chancletas:['¡Alguien dejó las chancletas! 🩴'],casa:['¡Una casa bien boricua, pintá de colores con su verja! 🏠','¡Esa casa tiene más colores que una piragua! 🍧'],villa:['¡La casita blanca con su torrecita frente a la playa! 🏖️'],tablas:['¡Mira todas las tablas paradas en la arena! 🏄‍♀️','¡Hay campeonato de surfing hoy! 🏆🏄‍♂️'],navidad:['¡Rincón está decorao pa\' Navidad! 🎄✨','¡Qué lindas las luces de Navidad en el pueblo! 🎄'],iglesia:['¡La Parroquia Santa Rosa de Lima en la plaza! ⛪','¡Mira las escaleritas de la iglesia del pueblo! ⛪'],fuente:['¡La fuente de la plaza! ⛲'],parada:['¡La parada pintá con la bandera! 🇵🇷','¡Ruta 413, Road to Happiness! 🛣️💛'],yola:['¡Las yolas de los pescadores en la arena! 🚣','¡Mira, una yola que se llama GUAYABA! 😍🚣'],castillo:['¡Hay un castillo allá arriba en la loma! 🏰','¡Un castillo con domos verdes en Rincón! 🏰'],coral:['¡Mira el coral cuerno de alce! 🪸','¡Hay gente haciendo snorkel con los sargentos! 🐠🤿','¡Un pez loro! Ese es el que hace la arena blanca 🐟','¡Mira el abanico de mar morao! 🪸💜'],ballenato:['¡Y viene con su ballenato! 🐋🐳🥹','¡La mamá ballena con su bebé! 🥹'],frituras:['¡Un bacalaíto bien crujiente pa\' mí! 🤤','¡Pastelillos y alcapurrias! Dame dos 🥟','¡Huele a frituras! 🤤'],mariscos:['¡Mira la langosta pintá en el kiosko! 🦞','¡Una empanadilla de langosta, por favor! 🦞🤤','¡Un chillo frito frente al mar! 🐟'],olas:outfit==='surf'?['¡Tabla lista, hoy hay swell! 🏄‍♀️🌊','¡Espérenme, que traje mi tabla! 🏄‍♀️']:['¡Mira esas olas rompiendo! 🌊','¡Hoy hay swell! 🌊🏄‍♂️'],rotulos:['¡Los letreritos de las playas! Domes, María\'s, Steps… 🏄‍♀️','¡Pa\' Sandy Beach es por ahí! 👉','¡Pools pa\' nadar, Puntas pa\' surfear! 🏊‍♀️🏄‍♂️'],balneario:['¡El Balneario de Rincón con todas las yolas! 🚣🚣🚣','¡Mira el pelícano trepao en la yola! 🐦','¡Una yola que se llama MI NIETA! 🥹'],artwalk:['¡Es jueves de Art Walk en la plaza! 🎨','¡Ese barril de bomba suena brutal! 🥁','¡Mira los santos tallaos a mano! 🎨'],aplausos:['¡Todo el mundo en la arena viendo el atardecer! 🌅','¡Aquí aplauden cuando se esconde el sol! 👏🌅'],rosadas:['¡Las sombrillas rosadas en la playa! 💗🏖️','¡Qué lindas las lucecitas en la baranda! ✨'],trespalmas:[outfit==='surf'?'¡Tres Palmas! Con esta tablita no me atrevo 😅🏄‍♀️':'¡Tres Palmas! Aquí rompen las olas más grandes 🌊😱','¡Las tres palmas de Tres Palmas! 🌴🌴🌴']};
     if(!cbSaid.rnhome&&t>60){cbSaid.rnhome=1;say(['¡Rincón, el pueblo de los bellos atardeceres! 🌅'],170)}else{for(const k in rnOn)if(rnOn[k]&&!cbSaid['rn'+k]&&L[k]){cbSaid['rn'+k]=1;say(L[k],140);break}}}
   if(st==='play'&&place==='yunque'&&avOn&&!avSaid){avSaid=true;say(['¡Ahí nací yo! 🥹'],130)}
   if(st==='play'&&place==='yunque'&&quiet()){if(zbOn&&!zbSaid){zbSaid=true;say(['¡Hola, zumbadorcito! 💚'],110)}else if(mcOn&&!mcSaid){mcSaid=true;say(['¡Un múcaro! Buenas noches 🦉'],120)}else if(boaOn&&!boaSaid){boaSaid=true;say(['¡Ay bendito, una boa! 😱'],120)}}
@@ -3789,7 +3805,7 @@ let period='all';
 function weekStart(){const d=new Date(Date.now()-4*3600e3);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
 async function sbLoad(){try{const tbl=period==='week'?'weekly_scores':'scores',q='/rest/v1/'+tbl+'?select=name,best&order=best.desc,updated_at.asc&limit=40'+(period==='week'?'&week=eq.'+weekStart():'');
   let r=await fetch(SB_URL+q+'&mode=eq.'+mode,{headers:sbH});if(!r.ok&&mode==='medium'&&period==='all')r=await fetch(SB_URL+q,{headers:sbH});if(!r.ok)throw 0;
-  let mine=false;rows=(await r.json()).map(x=>{const m=!mine&&nick&&x.name===nick&&+x.best===myBest;if(m)mine=true;return{id:m?me:'',name:x.name,best:x.best}});renderBoard()}
+  let mine=false;rows=(await r.json()).map(x=>{const m=!mine&&nick&&String(x.name||'').trim().toLowerCase()===nick.trim().toLowerCase();if(m){mine=true;try{if(+x.best>(+localStorage.getItem('cotorraBoardBest')||0)){localStorage.setItem('cotorraBoardBest',+x.best);paintOf()}}catch(e){}}return{id:m?me:'',name:x.name,best:x.best}});renderBoard()}
   catch(e){if(!rows.length)LBN.textContent='The leaderboard could not load.'}}
 try{nick=localStorage.getItem('cotorraName')||''}catch(e){}
 function dedupe(list){const seen=new Map(),out=[];for(const r of list){const k=String(r.name||'').trim().toLowerCase();if(!k){out.push(r);continue}const prev=seen.get(k);if(prev){if(r.id===me&&me)prev.id=me;continue}const c={...r};seen.set(k,c);out.push(c)}return out}
@@ -3808,13 +3824,14 @@ function submitScore(sc){if((!db&&!sb)||!me)return;if(!nick){if(sc>0)askName();r
 // a name someone already has on the leaderboard can't be taken: the player is asked to add their last name
 async function nameTaken(v){const k=v.toLowerCase();if(rows.some(r=>String(r.name||'').trim().toLowerCase()===k&&r.id!==me))return true;
   if(sb){try{const q=v.replace(/[*%_\\,()]/g,'');if(!q)return false;const r=await fetch(SB_URL+'/rest/v1/scores?select=name&limit=1&name=ilike.'+encodeURIComponent(q),{headers:sbH});if(r.ok)return (await r.json()).length>0}catch(e){}}return false}
-const NFL=NF.querySelector('label'),NFT=NFL.textContent;
+const NFL=NF.querySelector('label'),NFT=NFL.textContent,NFB=NF.querySelector('button');
+NI.addEventListener('input',()=>{if(NF.dataset.claim&&NI.value.trim().toLowerCase()!==NF.dataset.claim){delete NF.dataset.claim;NF.classList.remove('warn');NFL.textContent=NFT;NFB.textContent='Save'}});
 NF.addEventListener('submit',async e=>{e.preventDefault();const v=NI.value.trim().slice(0,16);if(!v)return;
   // the same person on a new browser or phone: saving the same name a second time means "sí, soy yo"
-  if(v.toLowerCase()!==nick.toLowerCase()&&NF.dataset.claim!==v.toLowerCase()&&await nameTaken(v)){{const f=v.split(' ')[0],F=f.charAt(0).toUpperCase()+f.slice(1);NFL.textContent='¡Tu tocayo/a “'+v+'” ya está jugando! 👀 Add una inicial, like “'+F+' R.” ¿Eres tú? Dale Save otra vez.';}NF.dataset.claim=v.toLowerCase();NF.classList.add('warn');NI.focus();return}
-  delete NF.dataset.claim;
+  if(v.toLowerCase()!==nick.toLowerCase()&&NF.dataset.claim!==v.toLowerCase()&&await nameTaken(v)){{const f=v.split(' ')[0],F=f.charAt(0).toUpperCase()+f.slice(1);NFL.textContent='Ya hay un/a “'+v+'” en el leaderboard 👀 ¿Eres tú desde otro browser? Dale “Soy yo”. Si no, añade una inicial, like “'+F+' R.”';}NF.dataset.claim=v.toLowerCase();NFB.textContent='Soy yo ✓';NF.classList.add('warn');NI.focus();return}
+  delete NF.dataset.claim;NFB.textContent='Save';
   NF.classList.remove('warn');NFL.textContent=NFT;nick=v;try{localStorage.setItem('cotorraName',nick)}catch(e){}
-  NF.hidden=true;RN.hidden=false;NI.blur();save(Math.max(best,myBest))});
+  NF.hidden=true;RN.hidden=false;NI.blur();if(sb&&Math.max(best,myBest)<1)sbLoad();save(Math.max(best,myBest))});
 NF.addEventListener('pointerdown',e=>e.stopPropagation());
 // the start card shrinks its text a little when it would not fit (small phones, Safari bars, a full top 10)
 {const CD=document.getElementById('card');let qd=0;const fitCard=()=>{qd=0;if(ov.classList.contains('off'))return;CD.style.fontSize='';let fs=parseFloat(getComputedStyle(CD).fontSize);const room=ov.clientHeight*.92-16;while(CD.scrollHeight>room&&fs>7){fs-=.5;CD.style.fontSize=fs+'px'}};
