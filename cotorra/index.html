@@ -125,7 +125,7 @@ let rainA=0,raining=false,rainT=300;
 const drops=Array.from({length:70},()=>({x:Math.random()*(W+40),y:Math.random()*H,l:8+Math.random()*8,v:7+Math.random()*3}));
 const ripples=Array.from({length:10},()=>({x:Math.random()*W,y:GROUND+10+Math.random()*50,l:Math.random()}));
 // Facts follow the setting: El Yunque on the forest levels, storms on Huracán, and the sky at night.
-const FACTS={yunque:['El Yunque averages about 120 inches of rain a year.','El Yunque is the only tropical rainforest in the U.S. National Forest System.','It\u2019s the smallest forest in that system, and one of the most diverse.','El Yunque has been a protected forest since 1903.','El Toro is the highest peak in the Sierra de Luquillo.','El Yunque has four kinds of forest: tabonuco, palo colorado, sierra palm and dwarf forest.','Cotorras nest in tree hollows, like old palo colorado trees, but can\u2019t dig their own.','Hurricane María wiped out El Yunque\u2019s wild cotorras in 2017. Aviary-raised birds are bringing them back.','A 2026 estimate puts El Yunque\u2019s wild cotorras at about 100.','Coquís sing mostly from dusk until dawn.','Puerto Rico\u2019s cucubano fireflies glow from lights near their heads instead of flashing their tails.','Only male coquís sing. The co warns other males and the quí calls to females.','97 kinds of birds live in El Yunque, and 45 of them are migratory.','People often mistake the tiny San Pedrito for a hummingbird.','Sierra palms can grow about 45 feet tall.','Yokahú Tower was built in the early 1960s.','Crested, giant and emerald anoles all live in El Yunque.','The cotorra\u2019s favourite food is sierra palm fruit.','13 of Puerto Rico\u2019s 17 native coquí species live in El Yunque.','The name may come from the Taíno word Yuké, for its cloud-covered peaks.','The cotorra is Puerto Rico\u2019s only native parrot, and it\u2019s endangered.','The little green bird with a red throat is the San Pedrito.','La Coca Falls drops 85 feet onto huge rocks beside the road.','Yokahú Tower is 69 feet tall.'],
+const FACTS={yunque:['The Ta\u00edno believed the good spirit Yuk\u00edy\u00fa lived on top of El Yunque and protected them from Jurac\u00e1n, the spirit of storms.','The Iguaca Aviary in El Yunque breeds Puerto Rican parrots to help bring them back. Captive-bred parrots were first released in El Yunque in 2000.','Ta\u00edno petroglyphs, faces and figures carved into stone, can be found on boulders along El Yunque\u2019s rivers.','La Mina Falls is one of El Yunque\u2019s most popular waterfalls. People swim in the pool below it.','The little stone tower on Mt. Britton was built in the 1930s by the Civilian Conservation Corps.','The San Pedrito, or Puerto Rican tody, is a tiny green bird with a red throat found only in Puerto Rico.','Lagartijos (anoles) bob up and down and flash a colorful throat fan to show off.','El Yunque averages about 120 inches of rain a year.','El Yunque is the only tropical rainforest in the U.S. National Forest System.','It\u2019s the smallest forest in that system, and one of the most diverse.','El Yunque has been a protected forest since 1903.','El Toro is the highest peak in the Sierra de Luquillo.','El Yunque has four kinds of forest: tabonuco, palo colorado, sierra palm and dwarf forest.','Cotorras nest in tree hollows, like old palo colorado trees, but can\u2019t dig their own.','Hurricane María wiped out El Yunque\u2019s wild cotorras in 2017. Aviary-raised birds are bringing them back.','A 2026 estimate puts El Yunque\u2019s wild cotorras at about 100.','Coquís sing mostly from dusk until dawn.','Puerto Rico\u2019s cucubano fireflies glow from lights near their heads instead of flashing their tails.','Only male coquís sing. The co warns other males and the quí calls to females.','97 kinds of birds live in El Yunque, and 45 of them are migratory.','People often mistake the tiny San Pedrito for a hummingbird.','Sierra palms can grow about 45 feet tall.','Yokahú Tower was built in the early 1960s.','Crested, giant and emerald anoles all live in El Yunque.','The cotorra\u2019s favourite food is sierra palm fruit.','13 of Puerto Rico\u2019s 17 native coquí species live in El Yunque.','The name may come from the Taíno word Yuké, for its cloud-covered peaks.','The cotorra is Puerto Rico\u2019s only native parrot, and it\u2019s endangered.','The little green bird with a red throat is the San Pedrito.','La Coca Falls drops 85 feet onto huge rocks beside the road.','Yokahú Tower is 69 feet tall.'],
   hurricane:['The word hurricane comes from the Spanish hurac\u00e1n, likely from Jurac\u00e1n, a Ta\u00edno storm spirit.','Guabancex was the Ta\u00edno spirit of storms, often shown with arms curling in a spiral.','The Atlantic hurricane season runs from June 1 to November 30.','Hurricane Mar\u00eda hit Puerto Rico near Yabucoa on September 20, 2017, as a Category 4 storm.','Puerto Ricans used to name hurricanes after the saint\u2019s day they hit, like San Ciriaco in 1899 and San Felipe in 1928.','San Felipe II, in 1928, is the only Category 5 hurricane on record to hit Puerto Rico.','In the Northern Hemisphere, hurricanes spin counter-clockwise.','A tropical storm becomes a hurricane when its winds reach 74 mph.','Hurricane Hugo hit El Yunque hard in 1989, and the forest grew back.','The busiest stretch of hurricane season is usually August to October.'],
   sanjuan:['Construction on El Morro began in 1539.','El Morro and Castillo San Crist\u00f3bal became part of the National Park Service in 1949.','The big lawn in front of El Morro is a favourite spot for flying chiringas.','The garita, a Spanish sentry box on the old city walls, is a symbol of Puerto Rico.','Old San Juan\u2019s blue cobblestones are called adoquines. The story goes that they came over as ship ballast.','Piraguas are named for their pyramid shape. Pirag\u00fceros sell them from colorful pushcarts.','Favourite piragua flavours include frambuesa, tamarindo, coco, pi\u00f1a and ajonjol\u00ed.','In Puerto Rico, mantecado is the word for vanilla-style ice cream. Coco and parcha (passion fruit) are favourites too.','La Fortaleza is the oldest executive mansion still in use in the Western Hemisphere.','Calle de la Fortaleza is nicknamed Umbrella Street for the colorful umbrellas hung above it.','Old San Juan\u2019s forts and La Fortaleza are a UNESCO World Heritage Site.','Castillo San Crist\u00f3bal is the largest fort Spain built in the Americas.','The top of El Morro\u2019s lighthouse was destroyed in the 1898 bombardment of San Juan.','A colony of street cats lives along the Paseo del Morro, looked after by volunteers.','The flag door in Old San Juan was painted in 2012 by a group of printmakers. In 2016 it was repainted in black and white as a protest against the federal oversight board, and it\u2019s still black and white.','Capilla del Cristo sits at the end of Calle del Cristo. Legend says it was built where a young rider went over the wall during a horse race in the 1750s.','The Ra\u00edces fountain on Paseo de la Princesa, by sculptor Luis Sanguino (1992), celebrates Puerto Rico\u2019s Ta\u00edno, Spanish and African roots.','Juan Ponce de Le\u00f3n is buried in the Catedral de San Juan Bautista.','La Fortaleza\u2019s blue facade sits at the end of Calle de la Fortaleza.','La Garita del Diablo, on the walls by Castillo San Crist\u00f3bal, is named for a legend about soldiers who vanished from it at night.','Every January the Fiestas de la Calle San Sebasti\u00e1n (la SanSe) fill Old San Juan with music and cabezudos, dancers in giant painted heads.','The T\u00f3tem Tel\u00farico in Plaza del Quinto Centenario is a ceramic column by Jaime Su\u00e1rez, made in 1992 with clay and granite from across the Americas.','Some summer days, dust from the Sahara Desert drifts across the Atlantic and turns Puerto Rico\u2019s sky hazy.'],
   night:['On winter evenings, Ori\u00f3n rises in the east after sunset.','Ori\u00f3n\u2019s red shoulder star is Betelgeuse, and his blue-white foot is Rigel.','The three stars of Ori\u00f3n\u2019s belt are Alnitak, Alnilam and Mintaka.','Sirius, the brightest star in the night sky, follows Ori\u00f3n across the sky.','From Puerto Rico, the Pleiades pass almost straight overhead.','From Puerto Rico you can spot the Southern Cross low in the south on spring nights. Most of the mainland U.S. can\u2019t.']};
@@ -164,8 +164,8 @@ const FAINT=(()=>{let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;retu
 const LAT=18.3*Math.PI/180;
 function skyXY(ra,dec,lst){let h=(lst-ra)*15;h=((h+180)%360+360)%360-180;const H=h*Math.PI/180,d=dec*Math.PI/180;
   const alt=Math.asin(Math.sin(LAT)*Math.sin(d)+Math.cos(LAT)*Math.cos(d)*Math.cos(H))*180/Math.PI;return[W/2+h*2.6,262-alt*2.3,alt]}
-let singSaid=false,rainSaid=false,nightSaid=false,dust=0,kiteDay=false,fw=[],rockets=[],gameN=0,regLeft=0,sanse=false,sanseOn=false,sanseSaid=false,gdOn=false,gdSaid=false;
-function reset(){singSaid=false;rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?0:1800;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
+let singSaid=false,rainSaid=false,nightSaid=false,dust=0,kiteDay=false,fw=[],rockets=[],gameN=0,regLeft=0,sanse=false,sanseOn=false,sanseSaid=false,gdOn=false,gdSaid=false,avOn=false,avSaid=false;
+function reset(){singSaid=false;rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?0:1800;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;avSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
 // Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
 function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
 function speed(){const M=MODES[mode];return M.speed+M.dSpeed*level()}
@@ -388,6 +388,7 @@ function step(){
   rainA+=((raining?1:0)-rainA)*.01;
   dayC+=(score/DAY-dayC)*.02;if(st==='play'&&Math.floor(dayC)>dayN){dayN=Math.floor(dayC);rooster()}
   rainSound();waveSound();salsa();reggaeton();
+  if(st==='play'&&place!=='sanjuan'&&avOn&&!avSaid){avSaid=true;say(['¡Ahí nací yo! 🥹'],130)}
   if(st==='play'&&place==='sanjuan'){if(gdOn&&!gdSaid&&nightW()>.5){gdSaid=true;say(['¡La Garita del Diablo! Que no me lleve a mí 😳'],130)}if(sanseOn&&!sanseSaid){sanseSaid=true;say(['¡Wepa, llegó la SanSe!'],120)}}
   // fireworks over the bay on some nights in San Juan
   if(place==='sanjuan'&&st!=='over'&&mode!=='hurricane'&&nightW()>.6&&rainA<.3&&rockets.length<2&&Math.random()<.004)rockets.push({x:40+Math.random()*(W-80),y:330,ty:80+Math.random()*110});
@@ -414,6 +415,7 @@ function draw(){
   if(place==='sanjuan'){sjBack(off);for(const tr of trees)sjObstacle(tr,false);sjFront()}else{
   // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
   x.fillStyle='#8fbcb0';peaks(off*.3,250,[[0,0],[40,-25],[80,-70],[95,-96],[112,-104],[130,-100],[150,-108],[170,-112],[188,-106],[205,-110],[222,-98],[240,-72],[290,-40],[330,-20],[360,0]]);
+  {const o=off*.3;for(let k=-1;k<2;k++)britton(k*360-(o%360)+95,156)}
   capCloud(off*.3,140);
   mist(200,.7);mist(250,.55);
   // ridge with waterfall and lookout tower
@@ -423,10 +425,12 @@ function draw(){
   mist(352,.5);
   // canopy layer with tree ferns
   tabonuco(off*1.1,380);x.fillStyle='#3f8a66';canopy(off*1.1,380,'#3f8a66');
+  avOn=false;{const ax=wrap(900-off*1.1,2400)-120;if(ax>-120&&ax<W+40){aviary(ax,394);avOn=ax>20&&ax<W-110}}
   for(let i=0;i<7;i++){const px=((i*62-off*1.6)%434+434)%434-37;treeFern(px,440+(i%3)*6,.7+(i%3)*.15)}
   mist(400,.35);
   x.fillStyle='#2c6e50';x.fillRect(-20,435,W+40,80);
   canopy(off*1.6,440,'#2f7656');
+  {const mx=wrap(1500-off*1.6,2800)-140;if(mx>-140&&mx<W+40)laMina(mx)}
   // hanging lianas from the top
   for(let i=0;i<5;i++){const lx=((i*95-off*2.4)%475+475)%475-40;liana(lx,40+(i%3)*30,i)}
   for(const tr of trees)palm(tr);
@@ -443,6 +447,10 @@ function draw(){
     x.fillStyle='#4d6b5a';x.beginPath();x.ellipse(px+20,GROUND+34,14,8,0,0,7);x.fill();x.fillStyle='#5aa84a';x.beginPath();x.ellipse(px+18,GROUND+28,11,4,0,Math.PI,0);x.fill();
     bigLeaf(px+48,H+4,'#2a7a48',-.3,24);bigLeaf(px+58,H+4,'#36945a',.35,20);bigLeaf(px+4,H+6,'#2f8a4e',.15,18);
     x.fillStyle='#ff7ab0';flower(px+40,GROUND+42,2.4)}
+  {const so=streetX();
+    {const px=wrap(1100-so*1.15,2300)-60;if(px>-60&&px<W+60)petroglyph(px,GROUND+31)}
+    if(nw>.3){const cx=wrap(600-so*1.15,1300)-30;if(cx>-20&&cx<W+20){bigLeaf(cx,GROUND+36,'#2a7a48',-.2,16);coquiFrog(cx+1,GROUND+14,(t%140)<24)}}
+    {const jx=wrap(2000-so*1.05,3400)-60;if(jx>-40&&jx<W+40&&mode!=='hurricane')jibaro(jx,GROUND+44)}}
   }
   // ripples while raining
   if(rainA>.2)for(const r of ripples){x.strokeStyle='rgba(220,240,240,'+(r.l*rainA*.7)+')';x.lineWidth=1;x.beginPath();x.ellipse(r.x,r.y,(1-r.l)*8+1,(1-r.l)*2+.5,0,0,7);x.stroke()}
@@ -851,6 +859,7 @@ function palm(tr){
   x.strokeStyle='#3d6b3a';x.lineWidth=1.5;for(const vx of[px+6,px+TW-8]){const vl=18+tr.seed*14,sw=Math.sin(t/40+vx)*3;x.beginPath();x.moveTo(vx,g-14);x.quadraticCurveTo(vx+sw,g-14+vl/2,vx+sw*1.5,g-14+vl);x.stroke();x.fillStyle='#56c06a';x.beginPath();x.ellipse(vx+sw*1.5,g-14+vl,3,1.6,.5,0,7);x.fill()}
   if(b+110<GROUND){const oy=b+95;x.fillStyle='#e7a6e0';for(let k=0;k<5;k++){const a=k*1.256;x.beginPath();x.ellipse(px+5+Math.cos(a)*3.5,oy+Math.sin(a)*3.5,3,1.8,a,0,7);x.fill()}x.fillStyle='#b04aa8';x.beginPath();x.arc(px+5,oy,1.6,0,7);x.fill()}
   if(tr.seed>.55)tody(cx+14,b+6);
+  if(tr.seed>.2&&tr.seed<.38&&b+90<GROUND)lagartijo(px+9,b+62);
   // coquí on lower trunk
   if(b+60<GROUND)coquiFrog(px+TW-6,b+50+tr.seed*30,(t+Math.floor(tr.seed*400))%220<20);
   // bromeliad on upper trunk
@@ -870,6 +879,37 @@ function fronds(cx,cy,d,sw){d=-d; // d=1: crown on top of a trunk (fronds arch u
   x.lineJoin='round';
   for(const k of[2,3,0,5,1,4]){const back=k===2||k===3;const a=FA[k]+sw*(1+(k%2)*.3),len=(back?46:58)+(k%2)*4;
     frond(cx,cy,a,len,-d,back?'#2f8443':(k%2?'#4cae5a':'#5cbf66'),back?'#24603a':'#2f7a3c')}}
+// Mt. Britton's little stone lookout tower, peeking out of the clouds on the far peaks.
+function britton(bx,by){x.fillStyle='#9aa39c';x.fillRect(bx-3,by-12,6,12);x.fillStyle='#8a938c';for(let k=0;k<3;k++)x.fillRect(bx-3.5+k*2.6,by-14,1.6,2.4);x.fillStyle='#5f6862';x.fillRect(bx-.7,by-9,1.4,2.4)}
+// The Iguaca Aviary, where Puerto Rican parrots are bred: a wooden building and a big mesh flight cage with parrots inside.
+function aviary(ax,base){x.fillStyle='#8a6a48';x.fillRect(ax,base-20,34,20);x.fillStyle='#3f7a4a';x.beginPath();x.moveTo(ax-3,base-20);x.lineTo(ax+17,base-30);x.lineTo(ax+37,base-20);x.fill();
+  x.fillStyle='#5a4430';x.fillRect(ax+13,base-12,8,12);x.fillStyle='#f4efe2';x.fillRect(ax+4,base-17,9,4);x.fillStyle='#3f7a4a';x.font='700 2.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('IGUACA',ax+8.5,base-15);
+  x.fillStyle='#dfe8e2aa';x.fillRect(ax+36,base-28,64,28);x.strokeStyle='#8f9a94';x.lineWidth=.4;x.beginPath();for(let k=0;k<=64;k+=3){x.moveTo(ax+36+k,base-28);x.lineTo(ax+36+k,base)}for(let k=0;k<=28;k+=3){x.moveTo(ax+36,base-28+k);x.lineTo(ax+100,base-28+k)}x.stroke();
+  x.strokeStyle='#6a5a48';x.lineWidth=1.2;x.strokeRect(ax+36,base-28,64,28);x.beginPath();x.moveTo(ax+44,base-12);x.lineTo(ax+92,base-14);x.stroke();
+  for(const[px,py,f]of[[ax+52,base-15,0],[ax+76,base-16,1],[ax+64,base-24+Math.sin(t/9)*2,2]]){x.fillStyle='#3fbf4a';x.beginPath();x.ellipse(px,py,3.2,2.2,0,0,7);x.fill();x.beginPath();x.arc(px+2.6,py-1.6,1.7,0,7);x.fill();x.fillStyle='#e8343a';x.fillRect(px+2,py-3.2,1.6,.9);x.fillStyle='#3a7de0';x.fillRect(px-3,py-.6,2.6,1.4)}}
+// La Mina falls: water pouring over big rocks into a pool, with swimmers.
+function laMina(mx){x.fillStyle='#6a6f66';x.beginPath();x.moveTo(mx,486);x.quadraticCurveTo(mx+4,420,mx+30,404);x.lineTo(mx+70,402);x.quadraticCurveTo(mx+98,420,mx+104,486);x.fill();
+  x.fillStyle='#7d8378';for(const[rx,ry,r]of[[mx+18,452,12],[mx+86,448,13],[mx+28,426,9],[mx+76,424,10]]){x.beginPath();x.ellipse(rx,ry,r,r*.7,0,0,7);x.fill()}
+  x.fillStyle='#e9f6f8';x.beginPath();x.moveTo(mx+40,404);x.lineTo(mx+62,404);x.lineTo(mx+66,474);x.lineTo(mx+36,474);x.fill();
+  x.strokeStyle='#b9dde6';x.lineWidth=1;x.beginPath();for(let k=0;k<6;k++){const sx=mx+42+k*4,o=(t*2+k*13)%60;x.moveTo(sx,406+o);x.lineTo(sx+.5,416+o)}x.stroke();
+  x.fillStyle='#4fb0c0';x.beginPath();x.ellipse(mx+52,480,50,9,0,0,7);x.fill();x.fillStyle='#ffffffcc';for(let k=0;k<5;k++){x.beginPath();x.ellipse(mx+40+k*6,474+Math.sin(t/5+k)*1,4,1.6,0,0,7);x.fill()}
+  for(const[sx,c]of[[mx+22,'#b9835a'],[mx+84,'#e2b48c']]){const bob=Math.sin(t/12+sx)*1;x.fillStyle=c;x.beginPath();x.arc(sx,477+bob,3,0,7);x.fill();x.fillStyle='#1d1d22';x.beginPath();x.arc(sx,476+bob,3,Math.PI,0);x.fill();x.strokeStyle='#ffffffaa';x.lineWidth=.8;x.beginPath();x.ellipse(sx,480,6,1.6,0,0,7);x.stroke()}}
+// A Taíno petroglyph: a round face carved into a river boulder.
+function petroglyph(px,py){x.fillStyle='#767b74';x.beginPath();x.ellipse(px,py,20,13,0,0,7);x.fill();x.fillStyle='#8a8f88';x.beginPath();x.ellipse(px-4,py-4,14,7,0,0,7);x.fill();
+  x.strokeStyle='#4a4f4a';x.lineWidth=1.1;x.beginPath();x.arc(px,py-1,6.5,0,7);x.stroke();x.beginPath();x.arc(px-2.4,py-2.5,1.1,0,7);x.arc(px+2.4,py-2.5,1.1,0,7);x.stroke();x.beginPath();x.ellipse(px,py+2,2.2,1.1,0,0,7);x.stroke();
+  x.beginPath();for(let k=0;k<7;k++){const a=-Math.PI*.95+k*Math.PI*.15;x.moveTo(px+Math.cos(a)*8,py-1+Math.sin(a)*8);x.lineTo(px+Math.cos(a)*10.5,py-1+Math.sin(a)*10.5)}x.stroke()}
+// A jíbaro out on the trail: pava, white shirt, walking stick.
+function jibaro(jx,fy){const ph=t/9,bob=Math.abs(Math.sin(ph))*1.2;
+  x.strokeStyle='#4a3a2a';x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(jx-1.5,fy-12);x.lineTo(jx-1.5+Math.sin(ph)*3.5,fy);x.moveTo(jx+1.5,fy-12);x.lineTo(jx+1.5-Math.sin(ph)*3.5,fy);x.stroke();
+  x.fillStyle='#f4f2ea';x.beginPath();x.roundRect(jx-4.5,fy-24-bob,9,13,2);x.fill();x.strokeStyle='#a0714a';x.lineWidth=1.6;x.beginPath();x.moveTo(jx+4,fy-20-bob);x.lineTo(jx+8,fy-15-bob);x.stroke();
+  x.strokeStyle='#6a4a2a';x.lineWidth=1.1;x.beginPath();x.moveTo(jx+8,fy-17-bob);x.lineTo(jx+10,fy+1);x.stroke();x.lineCap='butt';
+  x.fillStyle='#a0714a';x.beginPath();x.arc(jx,fy-28-bob,3.6,0,7);x.fill();x.fillStyle='#1d1d22';x.fillRect(jx+1.2,fy-29-bob,.9,.9);
+  x.fillStyle='#e9b04a';x.beginPath();x.ellipse(jx,fy-31-bob,8,2,0,0,7);x.fill();x.beginPath();x.arc(jx,fy-31.5-bob,3.8,Math.PI,0);x.fill();x.strokeStyle='#8a5a1a';x.lineWidth=.5;x.beginPath();x.ellipse(jx,fy-31-bob,8,2,0,0,7);x.stroke()}
+// A lagartijo (anole) on the trunk, doing push-ups and flashing its throat fan.
+function lagartijo(lx,ly){const pu=Math.max(0,Math.sin(t/6))*1.5,fan=(t%160)<40;x.save();x.translate(lx+pu,ly);
+  x.fillStyle='#8a9a5a';x.beginPath();x.ellipse(0,0,2,6,0,0,7);x.fill();x.beginPath();x.ellipse(0,-7.5,1.6,2.6,0,0,7);x.fill();
+  x.strokeStyle='#8a9a5a';x.lineWidth=1;x.beginPath();x.moveTo(0,6);x.quadraticCurveTo(-2,11,1,15);x.moveTo(-1.5,-3);x.lineTo(-4,-5);x.moveTo(1.5,-3);x.lineTo(4,-5);x.moveTo(-1.5,3);x.lineTo(-4,5);x.moveTo(1.5,3);x.lineTo(4,5);x.stroke();
+  if(fan){x.fillStyle='#ff9a3d';x.beginPath();x.ellipse(1.6,-6,1.8,2.4,0,0,7);x.fill()}x.fillStyle='#1d1d22';x.fillRect(.4,-9,.8,.8);x.restore()}
 function tody(tx,ty){x.fillStyle='#3fbf4a';x.beginPath();x.ellipse(tx,ty,5,4,0,0,7);x.fill();x.beginPath();x.arc(tx+3,ty-3,3.4,0,7);x.fill();
   x.fillStyle='#e8343a';x.beginPath();x.ellipse(tx+4,ty+.5,1.8,2,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(tx,ty+2,3,1.5,0,0,7);x.fill();
   x.fillStyle='#e87a3a';x.beginPath();x.moveTo(tx+5.5,ty-3.5);x.lineTo(tx+11,ty-2.5);x.lineTo(tx+5.5,ty-1.8);x.fill();
