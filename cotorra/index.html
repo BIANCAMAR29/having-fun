@@ -16,6 +16,10 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
 h1{font-size:clamp(26px,6vw,40px);line-height:1.05;margin:0;font-weight:700;color:var(--sun)}
 h1 span{color:var(--red)}
 header p{margin:0;font-size:15px;opacity:.85}
+.hr{display:flex;align-items:center;gap:12px}
+#snd{font:500 14px Fredoka,sans-serif;color:var(--ink);background:#1d5a43;border:2px solid var(--sun);border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer}
+#snd[aria-pressed=false]{border-color:#ffffff55;opacity:.8}
+#snd:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 main{display:grid;place-items:center;padding:0 12px;min-height:0}
 #wrap{position:relative;height:100%;max-height:760px;aspect-ratio:9/14;max-width:100%;border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px #1d5a43,0 20px 60px #0008}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
@@ -32,7 +36,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 </style>
 </head>
 <body>
-<header><h1>¡Vuela, <span>cotorra</span>!</h1><p>Récord: <b id="best">0</b></p></header>
+<header><h1>¡Vuela, <span>cotorra</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
 <div id="ov"><div id="card"><h2 id="t">¡Vuela, cotorra!</h2><p id="m">Tap, click or press space to flap through El Yunque.</p><p id="s" class="fact"></p><p class="hint" id="hint">✦ tap to start ✦</p></div></div></div></main>
 <footer>Fly through El Yunque, rain or shine. Dodge the palms and the ferns.</footer>
@@ -67,15 +71,23 @@ function flap(){
 }
 function show(a,b,c){T.textContent=a;M.textContent=b;S.textContent=c;HI.hidden=st==='over'}
 
-let ac;
-function tone(f1,f2,d,v,type,at){const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(at||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d+.05);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.06)}
-function whoosh(){try{ac=ac||new AudioContext();tone(380,700,.08,.04,'triangle')}catch(e){}}
-function coqui(){try{ac=ac||new AudioContext();tone(1150,1100,.08,.05,'sine');tone(1900,2300,.12,.05,'sine',.13)}catch(e){}}
-function chorus(){try{ac=ac||new AudioContext();const p=.9+Math.random()*.25;tone(1100*p,1050*p,.07,.012,'sine');tone(1800*p,2200*p,.1,.012,'sine',.11)}catch(e){}}
-function squawk(){try{ac=ac||new AudioContext();tone(900,500,.18,.05,'sawtooth')}catch(e){}}
+let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
+// Wake audio inside a tap: create/resume the context, and ask iOS to play even with the silent switch on.
+function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
+    const b=ac.createBuffer(1,1,22050),n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start(0)}catch(e){}}
+function tone(f1,f2,d,v,type,at){if(!sound||!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(at||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d+.05);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.06)}
+function whoosh(){try{tone(380,700,.08,.12,'triangle')}catch(e){}}
+function coqui(){try{tone(1150,1100,.08,.18,'sine');tone(1900,2300,.12,.18,'sine',.13)}catch(e){}}
+function chorus(){try{const p=.9+Math.random()*.25;tone(1100*p,1050*p,.07,.04,'sine');tone(1800*p,2200*p,.1,.04,'sine',.11)}catch(e){}}
+function squawk(){try{tone(900,450,.22,.12,'sawtooth')}catch(e){}}
+const SB=document.getElementById('snd');
+function paintSnd(){SB.textContent=sound?'Sound on':'Sound off';SB.setAttribute('aria-pressed',sound)}
+paintSnd();
+SB.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('cotorraSound',sound?'on':'off')}catch(e){}paintSnd();if(sound){unlock();setTimeout(coqui,60)}SB.blur()});
 
-cv.addEventListener('pointerdown',e=>{e.preventDefault();flap()});
-addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();flap()}});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();unlock();flap()});
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();unlock();flap()}});
 
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
 function die(){st='over';t=0;shake=14;flash=1;squawk();burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
