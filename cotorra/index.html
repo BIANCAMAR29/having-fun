@@ -3320,7 +3320,7 @@ async function nameTaken(v){const k=v.toLowerCase();if(rows.some(r=>String(r.nam
   if(sb){try{const q=v.replace(/[*%_\\,()]/g,'');if(!q)return false;const r=await fetch(SB_URL+'/rest/v1/scores?select=name&limit=1&name=ilike.'+encodeURIComponent(q),{headers:sbH});if(r.ok)return (await r.json()).length>0}catch(e){}}return false}
 const NFL=NF.querySelector('label'),NFT=NFL.textContent;
 NF.addEventListener('submit',async e=>{e.preventDefault();const v=NI.value.trim().slice(0,16);if(!v)return;
-  if(v.toLowerCase()!==nick.toLowerCase()&&await nameTaken(v)){NFL.textContent='“'+v+'” is already on the leaderboard. Add your last name, like “'+(v.split(' ')[0].charAt(0).toUpperCase()+v.split(' ')[0].slice(1))+' Rivera”.';NF.classList.add('warn');NI.focus();return}
+  if(v.toLowerCase()!==nick.toLowerCase()&&await nameTaken(v)){{const f=v.split(' ')[0],F=f.charAt(0).toUpperCase()+f.slice(1);NFL.textContent='¡Tu tocayo/a “'+v+'” ya está jugando! 👀 Please add una inicial o tu apellido, like “'+F+' R.”';}NF.classList.add('warn');NI.focus();return}
   NF.classList.remove('warn');NFL.textContent=NFT;nick=v;try{localStorage.setItem('cotorraName',nick)}catch(e){}
   NF.hidden=true;RN.hidden=false;NI.blur();save(Math.max(best,myBest))});
 NF.addEventListener('pointerdown',e=>e.stopPropagation());
