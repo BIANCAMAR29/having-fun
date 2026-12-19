@@ -40,7 +40,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #card h2{margin:0 0 6px;font-size:30px;line-height:1.05;color:var(--sun);animation:bob 2s ease-in-out infinite}
 #card p{margin:4px 0;font-size:17px}
 #ov.off{display:none}
-#nf,#lb button,#lv{pointer-events:auto}
+#nf,#lb button,#lv,#ofb{pointer-events:auto}
+#of{margin-top:10px}#of p{margin:2px 0 0;font-size:13px;opacity:.8}
+#ofb{font:700 15px Fredoka,sans-serif;color:#0c3b2c;background:#9ff0c0;border:0;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+#ofb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #lv{display:flex;gap:6px;justify-content:center;margin-top:12px}
 #lv button{font:500 15px Fredoka,sans-serif;color:var(--ink);background:#ffffff14;border:2px solid #ffffff40;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
 #lv button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0c3b2c;font-weight:700}
@@ -70,6 +73,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <header><h1>¡Vuela, <span>Guayaba</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
 <div id="ov"><div id="card"><h2 id="t">¡Vuela, Guayaba!</h2><p id="m">Guayaba is a cotorra puertorriqueña. Tap, click or press space to help her flap through El Yunque.</p><p id="s" class="fact"></p><p class="hint" id="hint">✦ tap to start ✦</p>
+<div id="of"><button id="ofb" type="button">Outfit: none</button><p id="ofn"></p></div>
 <div id="lv" role="group" aria-label="Difficulty"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button></div>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
 <div id="lb" hidden><h3 id="lbt">Leaderboard</h3><ol id="lbl"></ol><p id="lbn"></p><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
@@ -172,6 +176,40 @@ function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.cu
     g.gain.setValueAtTime(0,s+t0);g.gain.linearRampToValueAtTime(1,s+t0+.03);g.gain.setValueAtTime(1,s+t0+d-.06);g.gain.linearRampToValueAtTime(0,s+t0+d);
     o.connect(bp).connect(g).connect(lp);o.start(s+t0);v.start(s+t0);o.stop(s+t0+d+.02);v.stop(s+t0+d+.02)};
   seg(0,.12,520,560,540);seg(.17,.12,560,600,580);seg(.34,.16,620,700,680);seg(.56,.75,720,860,600)}catch(e){}}
+// ---- outfits, unlocked by the best score on any level
+const OUTFITS=[{id:'none',label:'none',need:0},{id:'pava',label:'Pava',need:10},{id:'flag',label:'Bandera',need:25},{id:'maga',label:'Flor de maga',need:40},{id:'shades',label:'Gafas',need:60},{id:'pina',label:'Piña colada',need:80}];
+let outfit='none';try{const o=localStorage.getItem('cotorraOutfit');if(OUTFITS.some(x=>x.id===o))outfit=o}catch(e){}
+function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
+function drawOutfit(dead){const o=outfit;x.lineJoin='round';
+  if(o==='pava'){ // straw jíbaro hat: wide brim, low rounded crown, dark band
+    x.fillStyle='#e9c77b';x.strokeStyle='#9c7a3a';x.lineWidth=1;x.beginPath();x.ellipse(10,-16,17,4,-.12,0,7);x.fill();x.stroke();
+    x.beginPath();x.moveTo(2,-16.5);x.quadraticCurveTo(3,-27,10,-27.5);x.quadraticCurveTo(17,-27,18,-18);x.closePath();x.fill();x.stroke();
+    x.fillStyle='#6b4a2a';x.beginPath();x.moveTo(2.4,-19);x.quadraticCurveTo(10,-21.5,17.6,-20.2);x.lineTo(17.8,-18.2);x.quadraticCurveTo(10,-19.5,2.2,-17);x.fill();
+    x.strokeStyle='#c9a55a';x.lineWidth=.6;for(let i=-12;i<=12;i+=4){x.beginPath();x.moveTo(10+i*.9,-15);x.lineTo(10+i*1.2,-13.5);x.stroke()}}
+  if(o==='flag'){ // tiny Puerto Rico flag on a stick: 5 red/white stripes, blue triangle, white star
+    const w=Math.sin(t*.25)*1.5;x.strokeStyle='#8a6a40';x.lineWidth=1.4;x.beginPath();x.moveTo(-6,0);x.lineTo(-12,-26);x.stroke();
+    x.save();x.translate(-12,-26);x.rotate(-.08);
+    for(let i=0;i<5;i++){x.fillStyle=i%2?'#ffffff':'#e8343a';x.beginPath();x.moveTo(0,i*2);x.lineTo(-16,i*2+w);x.lineTo(-16,i*2+2+w);x.lineTo(0,i*2+2);x.fill()}
+    x.fillStyle='#2b6fd6';x.beginPath();x.moveTo(0,0);x.lineTo(-7,5+w*.5);x.lineTo(0,10);x.fill();
+    x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?.9:2.1,a=-Math.PI/2+k*Math.PI/5;x.lineTo(-2.6+Math.cos(a)*r,5+Math.sin(a)*r)}x.fill();x.restore()}
+  if(o==='maga'){ // flor de maga behind the eye: pink-red petals, dark heart, yellow stamen column
+    x.save();x.translate(4,-16);for(let k=0;k<5;k++){x.rotate(1.2566);x.fillStyle='#e0456a';x.beginPath();x.ellipse(0,-4.2,2.8,4.4,0,0,7);x.fill()}
+    x.fillStyle='#8a1530';x.beginPath();x.arc(0,0,1.8,0,7);x.fill();x.strokeStyle='#ffd23d';x.lineWidth=1.2;x.beginPath();x.moveTo(0,0);x.lineTo(3,-3);x.stroke();x.restore()}
+  if(o==='shades'&&!dead){ // sunglasses
+    x.strokeStyle='#1b1b22';x.lineWidth=1.4;x.beginPath();x.moveTo(9,-11.5);x.lineTo(1,-12.5);x.stroke(); // arm
+    x.fillStyle='#2a2440';x.beginPath();x.moveTo(21.5,-12);x.lineTo(24,-12);x.lineTo(23.5,-8);x.lineTo(21.5,-8.5);x.fill(); // far lens peeking
+    x.beginPath();x.moveTo(18.5,-11.5);x.lineTo(22,-11.8);x.stroke(); // bridge
+    const lg=x.createLinearGradient(9,-13,19,-4);lg.addColorStop(0,'#3a2f6e');lg.addColorStop(1,'#14121e');x.fillStyle=lg;
+    x.beginPath();x.moveTo(8.5,-12.5);x.lineTo(19.5,-12.5);x.quadraticCurveTo(20,-6,16.5,-4.5);x.lineTo(12,-4.5);x.quadraticCurveTo(8.5,-5.5,8.5,-12.5);x.fill();
+    x.strokeStyle='#0d0c12';x.lineWidth=1.2;x.stroke();
+    x.strokeStyle='#ffffffaa';x.lineWidth=1.3;x.beginPath();x.moveTo(11,-11);x.lineTo(13.5,-7);x.moveTo(14,-11.2);x.lineTo(15.2,-9.2);x.stroke()}
+  if(o==='pina'){ // a tiny piña colada held in her feet
+    x.save();x.translate(3,19);x.fillStyle='#ffffffcc';x.strokeStyle='#9fb8c0';x.lineWidth=.8;
+    x.beginPath();x.moveTo(-4.5,-6);x.lineTo(4.5,-6);x.lineTo(2.5,3);x.lineTo(-2.5,3);x.closePath();x.fill();x.stroke();
+    x.fillStyle='#fff6dc';x.beginPath();x.moveTo(-4.3,-5);x.lineTo(4.3,-5);x.lineTo(2.6,2.5);x.lineTo(-2.6,2.5);x.fill();
+    x.fillStyle='#ffd23d';x.beginPath();x.moveTo(3.5,-6);x.lineTo(7.5,-9);x.lineTo(6,-4.5);x.fill();x.fillStyle='#e8343a';x.beginPath();x.arc(-1,-7,1.4,0,7);x.fill();
+    x.strokeStyle='#e8343a';x.lineWidth=.9;x.beginPath();x.moveTo(1,-5);x.lineTo(-2,-11);x.stroke();x.restore()}
+}
 // Coquí call, from published descriptions: a ~100 ms constant-pitch "co", then a longer "quí" that sweeps upward.
 // Clean whistled tones: no vibrato, no overtone. Calls repeat every ~1-3 s.
 function note(f1,f2,at,d,v,pan,peakLate){if(!sound||!ac||ac.state!=='running')return;const s=ac.currentTime+at,g=ac.createGain(),o=ac.createOscillator();
@@ -199,7 +237,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,butt
 
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
 function die(){st='over';t=0;shake=14;flash=1;squawk();say(crashLines,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
-  const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best}
+  const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best;try{paintOf()}catch(e){}}
   submitScore(score);
   ov.classList.remove('off');show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?'¡Ay, bendito!':'Doña Guayaba se jodió'),'Score '+score+'  ·  Récord '+best,fact())}
 
@@ -423,6 +461,7 @@ function drawBird(){
   else{x.fillStyle='#3a2414';x.beginPath();x.arc(14.8,-8,3.1,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16,-9.4,1.15,0,7);x.arc(13.8,-6.6,.55,0,7);x.fill()}
   // blush
   x.fillStyle='#ff7ab080';x.beginPath();x.ellipse(12,-1,3,1.8,0,0,7);x.fill();
+  drawOutfit(dead);
   x.restore();
 }
 
@@ -475,6 +514,13 @@ function watchDb(){if(!db)return;try{if(typeof unsub==='function')unsub()}catch(
   unsub=db.collection('scores').orderBy(f,'desc').limit(10).onSnapshot(sn=>{rows=sn.docs.map(d=>{const v=d.data();return{id:d.id,name:v.name,best:+v[f]||0}}).filter(r=>r.best>0);renderBoard()},
     ()=>{LBN.textContent='The leaderboard could not load.'})}
 // --- level picker
+const OFB=document.getElementById('ofb'),OFN=document.getElementById('ofn');
+function paintOf(){const tb=topBest(),cur=OUTFITS.find(o=>o.id===outfit);if(cur.need>tb){outfit='none'}
+  OFB.textContent='Outfit: '+OUTFITS.find(o=>o.id===outfit).label;const nx=OUTFITS.find(o=>o.need>tb);OFN.textContent=nx?('Next outfit at '+nx.need+' points'):'All outfits unlocked!'}
+paintOf();
+OFB.addEventListener('pointerdown',e=>e.stopPropagation());
+OFB.addEventListener('click',()=>{const un=OUTFITS.filter(o=>o.need<=topBest());const i=un.findIndex(o=>o.id===outfit);outfit=un[(i+1)%un.length].id;
+  try{localStorage.setItem('cotorraOutfit',outfit)}catch(e){}paintOf();OFB.blur()});
 const LV=document.getElementById('lv'),LBT=document.getElementById('lbt');
 function paintLv(){for(const b of LV.children)b.setAttribute('aria-pressed',b.dataset.m===mode);LBT.textContent='Leaderboard · '+MODES[mode].label}
 paintLv();
