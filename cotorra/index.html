@@ -393,10 +393,11 @@ let PG={alb:{},med:{},maps:{},streak:{last:'',n:0,total:0},reto:{day:'',done:fal
 const pgSave=()=>{try{localStorage.setItem('cotorraProg',JSON.stringify(PG))}catch(e){}};
 // days run on Puerto Rico time (UTC-4)
 const prDay=(o=0)=>new Date(Date.now()-4*3600e3+o*864e5).toISOString().slice(0,10);
-function retoHoy(){const d=Math.floor((Date.now()-4*3600e3)/864e5),hs=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)},m=MAPS[(d*3+(hs(d*1.37)*8|0))%8],ty=d%3;
-  if(ty===1){const n=4+(hs(d*2.1)*4|0);return{m,ty,n,txt:'Come '+n+' frutas en '+MAPN[m]}}
-  if(ty===2){const n=15+(hs(d*3.3)*3|0)*5;return{m,ty,n,txt:'Llega a '+n+' pts en '+MAPN[m]+' en Huracán'}}
-  const n=20+(hs(d*4.7)*4|0)*5;return{m,ty,n,txt:'Llega a '+n+' pts en '+MAPN[m]+' (Medium o más)'}}
+function retoHoy(){const d=Math.floor((Date.now()-4*3600e3)/864e5),hs=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)},m=MAPS[(d*3+(hs(d*1.37)*8|0))%8],ty=d%4;
+  if(ty===1){const n=10+(hs(d*2.1)*5|0);return{m,ty,n,txt:'Come '+n+' frutas en '+MAPN[m]+' (Medium o más)'}}
+  if(ty===3){const n=6+(hs(d*5.9)*3|0);return{m,ty,n,txt:'Come '+n+' frutas en '+MAPN[m]+' en Hard'}}
+  if(ty===2){const n=20+(hs(d*3.3)*3|0)*5;return{m,ty,n,txt:'Llega a '+n+' pts en '+MAPN[m]+' en Huracán'}}
+  const n=30+(hs(d*4.7)*4|0)*5;return{m,ty,n,txt:'Llega a '+n+' pts en '+MAPN[m]+' (Medium o más)'}}
 function racha(){const s=PG.streak;return s.last===prDay()||s.last===prDay(-1)?s.n:0}
 function retoState(){if(PG.reto.day!==prDay())PG.reto={day:prDay(),done:false,best:0};return PG.reto}
 // the album: five things to spot on each map, found when Guayaba notices them
@@ -420,7 +421,7 @@ function gotAlb(id,e,n){if(PG.alb[id])return;PG.alb[id]=1;pgSave();banner(e+' ¡
 function medCheck(){for(const[id,e,n,,f]of MEDALS)if(!PG.med[id]){let ok=false;try{ok=f()}catch(er){}if(ok){PG.med[id]=1;pgSave();banner(e+' ¡Medalla! '+n)}}}
 function progStart(){frCount=0;dorDone=false;dorGame=Math.random()<1/25;if(!PG.maps[place]){PG.maps[place]=1;pgSave()}}
 function progStep(){if(st!=='play')return;const R=retoState(),r=retoHoy();
-  if(!R.done&&place===r.m){const v=r.ty===1?frCount:score,ok=r.ty===1||(r.ty===2?mode==='hurricane':mode!=='easy');if(ok&&v>R.best){R.best=v}
+  if(!R.done&&place===r.m){const v=r.ty===1||r.ty===3?frCount:score,ok=r.ty===3?mode==='hard':r.ty===2?mode==='hurricane':mode!=='easy';if(ok&&v>R.best){R.best=v}
     if(ok&&v>=r.n){R.done=true;const S=PG.streak,yd=prDay(-1);S.n=S.last===yd?S.n+1:S.last===prDay()?S.n:1;S.last=prDay();S.total=(S.total||0)+1;pgSave();banner('🔥 ¡Reto del día cumplido! Racha: '+S.n);
       say(['¡Reto del día, check! 🔥 Nos vemos mañana','¡Cumplí el reto! Racha de '+S.n+' 🔥'],140)}}
   if(t%12===0){for(const[id,e,n,f]of ALB[place]||[]){if(!PG.alb[id]){let ok=false;try{ok=f()}catch(er){}if(ok)gotAlb(id,e,n)}}}
@@ -4022,7 +4023,7 @@ function paintReto(){const r=retoHoy(),R=retoState(),n=racha();RT.classList.togg
 paintReto();setInterval(()=>{if(!ov.classList.contains('off'))paintReto()},1500);
 for(const el of[RT,AB])el.addEventListener('pointerdown',e=>e.stopPropagation());
 RT.addEventListener('click',()=>{if(st==='play')return;const r=retoHoy();if(place!==r.m)PL.querySelector('[data-p="'+r.m+'"]')?.click();
-  const want=r.ty===2?'hurricane':r.ty===0&&mode==='easy'?'medium':null;if(want&&mode!==want)LV.querySelector('[data-m="'+want+'"]')?.click();paintReto();RT.blur()});
+  const want=r.ty===2?'hurricane':r.ty===3?'hard':(r.ty===0||r.ty===1)&&mode==='easy'?'medium':null;if(want&&mode!==want)LV.querySelector('[data-m="'+want+'"]')?.click();paintReto();RT.blur()});
 function chip(e,n,sub,ok){const d=document.createElement('div');d.className='chip'+(ok?'':' no');const b=document.createElement('b');b.textContent=ok?e:'❓';const s=document.createElement('span');s.textContent=ok?n:'???';if(sub){const m=document.createElement('small');m.textContent=sub;s.append(m)}d.append(b,s);return d}
 function openAlb(){const S=PG.streak,M=document.getElementById('albm'),L=document.getElementById('albl');
   document.getElementById('albs').textContent=albCount()+' de '+ALBN+' cositas · 🔥 racha de '+racha()+' · '+(S.total||0)+' retos cumplidos';
