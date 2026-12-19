@@ -108,19 +108,45 @@ const motes=Array.from({length:14},()=>({x:Math.random()*W,y:Math.random()*GROUN
 let rainA=0,raining=false,rainT=300;
 const drops=Array.from({length:70},()=>({x:Math.random()*(W+40),y:Math.random()*H,l:8+Math.random()*8,v:7+Math.random()*3}));
 const ripples=Array.from({length:10},()=>({x:Math.random()*W,y:GROUND+10+Math.random()*50,l:Math.random()}));
-const facts=['El Yunque averages about 120 inches of rain a year.','El Yunque is the only tropical rainforest in the U.S. National Forest System.','It\u2019s the smallest forest in that system, and one of the most diverse.','El Yunque has been a protected forest since 1903.','El Toro is the highest peak in the Sierra de Luquillo.','El Yunque has four kinds of forest: tabonuco, palo colorado, sierra palm and dwarf forest.','Cotorras nest in tree hollows, like old palo colorado trees, but can\u2019t dig their own.','Hurricane María wiped out El Yunque\u2019s wild cotorras in 2017. Aviary-raised birds are bringing them back.','A 2026 estimate puts El Yunque\u2019s wild cotorras at about 100.','Coquís sing mostly from dusk until dawn.','Puerto Rico\u2019s cucubano fireflies glow from lights near their heads instead of flashing their tails.','Only male coquís sing. The co warns other males and the quí calls to females.','97 kinds of birds live in El Yunque, and 45 of them are migratory.','People often mistake the tiny San Pedrito for a hummingbird.','Sierra palms can grow about 45 feet tall.','Yokahú Tower was built in the early 1960s.','Crested, giant and emerald anoles all live in El Yunque.','The cotorra\u2019s favourite food is sierra palm fruit.','13 of Puerto Rico\u2019s 17 native coquí species live in El Yunque.','The name may come from the Taíno word Yuké, for its cloud-covered peaks.','The cotorra is Puerto Rico\u2019s only native parrot, and it\u2019s endangered.','The little green bird with a red throat is the San Pedrito.','La Coca Falls drops 85 feet onto huge rocks beside the road.','Yokahú Tower is 69 feet tall.'];
-let fi=Math.random()*facts.length|0;const fact=()=>facts[fi++%facts.length];
+// Facts follow the setting: El Yunque on the forest levels, storms on Huracán, and the sky at night.
+const FACTS={yunque:['El Yunque averages about 120 inches of rain a year.','El Yunque is the only tropical rainforest in the U.S. National Forest System.','It\u2019s the smallest forest in that system, and one of the most diverse.','El Yunque has been a protected forest since 1903.','El Toro is the highest peak in the Sierra de Luquillo.','El Yunque has four kinds of forest: tabonuco, palo colorado, sierra palm and dwarf forest.','Cotorras nest in tree hollows, like old palo colorado trees, but can\u2019t dig their own.','Hurricane María wiped out El Yunque\u2019s wild cotorras in 2017. Aviary-raised birds are bringing them back.','A 2026 estimate puts El Yunque\u2019s wild cotorras at about 100.','Coquís sing mostly from dusk until dawn.','Puerto Rico\u2019s cucubano fireflies glow from lights near their heads instead of flashing their tails.','Only male coquís sing. The co warns other males and the quí calls to females.','97 kinds of birds live in El Yunque, and 45 of them are migratory.','People often mistake the tiny San Pedrito for a hummingbird.','Sierra palms can grow about 45 feet tall.','Yokahú Tower was built in the early 1960s.','Crested, giant and emerald anoles all live in El Yunque.','The cotorra\u2019s favourite food is sierra palm fruit.','13 of Puerto Rico\u2019s 17 native coquí species live in El Yunque.','The name may come from the Taíno word Yuké, for its cloud-covered peaks.','The cotorra is Puerto Rico\u2019s only native parrot, and it\u2019s endangered.','The little green bird with a red throat is the San Pedrito.','La Coca Falls drops 85 feet onto huge rocks beside the road.','Yokahú Tower is 69 feet tall.'],
+  hurricane:['The word hurricane comes from the Spanish hurac\u00e1n, likely from Jurac\u00e1n, a Ta\u00edno storm spirit.','Guabancex was the Ta\u00edno spirit of storms, often shown with arms curling in a spiral.','The Atlantic hurricane season runs from June 1 to November 30.','Hurricane Mar\u00eda hit Puerto Rico near Yabucoa on September 20, 2017, as a Category 4 storm.','Puerto Ricans used to name hurricanes after the saint\u2019s day they hit, like San Ciriaco in 1899 and San Felipe in 1928.','San Felipe II, in 1928, is the only Category 5 hurricane on record to hit Puerto Rico.','In the Northern Hemisphere, hurricanes spin counter-clockwise.','A tropical storm becomes a hurricane when its winds reach 74 mph.','Hurricane Hugo hit El Yunque hard in 1989, and the forest grew back.','The busiest stretch of hurricane season is usually August to October.'],
+  night:['On winter evenings, Ori\u00f3n rises in the east after sunset.','Ori\u00f3n\u2019s red shoulder star is Betelgeuse, and his blue-white foot is Rigel.','The three stars of Ori\u00f3n\u2019s belt are Alnitak, Alnilam and Mintaka.','Sirius, the brightest star in the night sky, follows Ori\u00f3n across the sky.','From Puerto Rico, the Pleiades pass almost straight overhead.','From Puerto Rico you can spot the Southern Cross low in the south on spring nights. Most of the mainland U.S. can\u2019t.']};
+const fIdx={};
+function fact(){let k=mode==='hurricane'?'hurricane':'yunque';if(nightW()>.5&&Math.random()<.6)k='night';const L=FACTS[k];if(fIdx[k]==null)fIdx[k]=Math.random()*L.length|0;return L[fIdx[k]++%L.length]}
 const flowers=['#e8343a','#ff7ab0','#ffc23d','#ff8a3d'];
 
-// Day cycle: one full day (morning, midday, sunset, night) every DAY points.
-const DAY=50;let dayC=0,dayN=0;
-const KEYS=[[0,[255,215,200],.22],[.12,[255,240,220],.06],[.3,[255,255,255],0],[.5,[255,215,150],.2],[.58,[255,130,65],.5],[.64,[160,95,150],.62],[.7,[28,40,108],.82],[.9,[28,40,108],.82],[.96,[120,90,140],.5],[1,[255,215,200],.22]];
-function tint(){const p=dayC%1;let i=0;while(i<KEYS.length-2&&p>KEYS[i+1][0])i++;const[a,ca,aa]=KEYS[i],[b,cb,ab]=KEYS[i+1],k=(p-a)/(b-a);
-  const s=aa+(ab-aa)*k,c=ca.map((v,j)=>v+(cb[j]-v)*k);return c.map(v=>Math.round(255+(v-255)*s))}
+// Day cycle: one full day (sunrise, midday, sunset, night) every DAY points.
+const DAY=100;let dayC=0,dayN=0;
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+// Sky colours by time of day: [top, upper, horizon, low].
+const SKY=[[0,['#3d4f8f','#b98aa6','#ffb38a','#ffd6a0']],[.12,['#7fb9d6','#bfe0dc','#e6efd6','#cfe8c0']],[.3,['#8cc4c0','#c2e2d4','#c9e6d6','#a6d4ae']],
+  [.47,['#86b6cc','#cfe0d0','#f4e4bc','#ffd9a0']],[.55,['#4f68a8','#c58fa8','#ff9f70','#ffc061']],[.61,['#262c66','#6a4a8a','#e07a78','#f8a060']],
+  [.68,['#070b26','#0e1540','#1a2352','#243060']],[.9,['#070b26','#0e1540','#1a2352','#243060']],[.96,['#1a2258','#4a3f7e','#b0708a','#e89a7c']],
+  [1,['#3d4f8f','#b98aa6','#ffb38a','#ffd6a0']]].map(([p,c])=>[p,c.map(hx)]);
+// Shade over the land: [time, colour, strength]. Light, never brown: the colour comes from the sun and sky.
+const LAND=[[0,[255,160,140],.14],[.12,[255,225,190],.05],[.3,[255,255,255],0],[.47,[255,220,160],.05],[.55,[110,80,150],.16],[.61,[50,45,115],.4],
+  [.68,[10,16,52],.66],[.9,[10,16,52],.66],[.96,[60,45,100],.42],[1,[255,160,140],.14]];
+function seg(K,p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;return[K[i],K[i+1],(p-K[i][0])/(K[i+1][0]-K[i][0])]}
+const mix=(a,b,k)=>a.map((v,j)=>Math.round(v+(b[j]-v)*k));
 // Tropical dusk is short: sun drops fast after ~.5, dark by ~.68; dawn returns near 1.
 function nightW(){const p=dayC%1;return p<.62?0:p<.68?(p-.62)/.06:p<.92?1:p<.97?(.97-p)/.05:0}
 function duskW(){const p=dayC%1;return p<.56?0:p<.62?(p-.56)/.06:nightW()>0?1:0}
-function sunPos(){const p=dayC%1;if(p<.15)return{y:250-p/.15*180,v:p/.15};if(p<.5)return{y:70,v:1};if(p<.66)return{y:70+(p-.5)/.16*260,v:1-(p-.5)/.16*.6};return{y:400,v:0}}
+// The sun rises on the left (east), arcs over and sets on the right (west), behind the Sierra.
+function sunPos(){const p=dayC%1;if(p>.64)return{x:40,y:340,v:0};const q=p/.64;return{x:40+q*270,y:330-Math.pow(Math.sin(Math.PI*q),.55)*262,v:1}}
+// Warm golden light on the land when the sun is low.
+function goldW(){const p=dayC%1;if(p<.1)return .6*(1-p/.1);if(p>.95)return .5*(p-.95)/.05;if(p<.46)return 0;if(p<.56)return (p-.46)/.1;if(p<.6)return 1;if(p<.66)return 1-(p-.6)/.06;return 0}
+// Real stars, placed for Puerto Rico (18.3° N) as the night goes on. [RA hours, Dec degrees, magnitude, colour]
+const STARS=[[5.919,7.41,.5,'#ffb27a'],[5.242,-8.2,.1,'#d6e4ff'],[5.419,6.35,1.6,'#dfe8ff'],[5.796,-9.67,2.1,'#dfe8ff'],[5.679,-1.94,1.8,'#e6eeff'],[5.604,-1.2,1.7,'#e6eeff'],[5.533,-.3,2.2,'#e6eeff'],[5.585,9.93,3.4,'#e6eeff'],[5.59,-5.91,2.8,'#e6eeff'],
+  [6.752,-16.72,-1.4,'#eef4ff'],[4.599,16.51,.85,'#ffc489'],[4.478,15.87,3.4,'#fff2dc'],[4.33,15.63,3.6,'#fff2dc'],[4.382,17.54,3.8,'#fff2dc'],[4.477,19.18,3.5,'#fff2dc'],[5.438,28.61,1.65,'#e8eeff'],[5.627,21.14,3,'#e8eeff'],
+  [3.791,24.1,2.9,'#dfe8ff'],[3.819,24.05,3.6,'#dfe8ff'],[3.747,24.11,3.7,'#dfe8ff'],[3.763,24.37,3.9,'#dfe8ff'],[3.772,23.95,4.2,'#dfe8ff'],[3.754,24.47,4.3,'#dfe8ff'],
+  [7.577,31.89,1.6,'#f2f5ff'],[7.755,28.03,1.1,'#ffd9a8'],[7.655,5.22,.35,'#fff8ec'],[6.628,16.4,1.9,'#f2f5ff'],[6.383,-17.96,2,'#e6eeff'],[7.14,-26.39,1.8,'#fff2dc'],[7.401,-29.3,2.4,'#e6eeff'],[7.05,-23.83,3,'#e6eeff']];
+// Orión's stick figure and the face and horns of Taurus.
+const LINES=[[7,0],[7,2],[0,4],[2,6],[4,5],[5,6],[4,3],[6,1],[10,11],[11,12],[12,13],[13,14],[14,15],[10,16]];
+const FAINT=(()=>{let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;return Array.from({length:90},()=>[rnd()*24,-35+rnd()*85,3.6+rnd()*1.8,rnd()<.2?'#ffe6c8':'#e8eeff'])})();
+const LAT=18.3*Math.PI/180;
+function skyXY(ra,dec,lst){let h=(lst-ra)*15;h=((h+180)%360+360)%360-180;const H=h*Math.PI/180,d=dec*Math.PI/180;
+  const alt=Math.asin(Math.sin(LAT)*Math.sin(d)+Math.cos(LAT)*Math.cos(d)*Math.cos(H))*180/Math.PI;return[W/2+h*2.6,262-alt*2.3,alt]}
 function reset(){dayC=0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
 // Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
 function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
@@ -163,13 +189,7 @@ function rainSound(){if(!ac||ac.state!=='running')return;
     rainG=ac.createGain();rainG.gain.value=0;src.connect(hp).connect(lp).connect(rainG).connect(ac.destination);src.start()}catch(e){return}}
   if(t%10===0)rainG.gain.setTargetAtTime(sound?rainA*.018:0,ac.currentTime,.4)}
 function plink(){try{tone(784,770,.09,.06,'triangle');tone(1175,1160,.12,.045,'triangle',.07)}catch(e){}}
-let noiseB=null;
-function noise(){if(!noiseB){const n=ac.sampleRate,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;noiseB=b}return noiseB}
-// Flap: a soft leaf rustle (a short burst of filtered noise).
-function whoosh(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.currentTime,src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();
-  src.buffer=noise();src.playbackRate.value=.8+Math.random()*.4;bp.type='bandpass';bp.frequency.value=2600+Math.random()*1200;bp.Q.value=.9;
-  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.06,s+.015);g.gain.exponentialRampToValueAtTime(.001,s+.14);
-  src.connect(bp).connect(g).connect(ac.destination);src.start(s,Math.random()*.5);src.stop(s+.16)}catch(e){}}
+function whoosh(){try{tone(380,700,.08,.12,'triangle')}catch(e){}}
 // Morning: a faint, far-off rooster "co-co-ro-cóóó" (buzzy tone through a soft filter so it sounds distant).
 function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.currentTime+.1,lp=ac.createBiquadFilter(),out=ac.createGain();
   lp.type='lowpass';lp.frequency.value=1800;out.gain.value=.05;lp.connect(out).connect(ac.destination);
@@ -183,18 +203,30 @@ function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.cu
 // ---- outfits, unlocked by the best score on any level
 const OUTFITS=[{id:'none',label:'none',need:0},{id:'pava',label:'Pava',need:10},{id:'flag',label:'Bandera',need:25},{id:'maga',label:'Flor de maga',need:40},{id:'shades',label:'Gafas',need:60},{id:'pina',label:'Piña colada',need:80}];
 let outfit='none';try{const o=localStorage.getItem('cotorraOutfit');if(OUTFITS.some(x=>x.id===o))outfit=o}catch(e){}
-function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
+function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard','cotorraBest_hurricane'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
 function drawOutfit(dead){const o=outfit;x.lineJoin='round';
-  if(o==='pava'){ // straw jíbaro hat: wide brim, low rounded crown, dark band
-    x.fillStyle='#e9c77b';x.strokeStyle='#9c7a3a';x.lineWidth=1;x.beginPath();x.ellipse(10,-16,17,4,-.12,0,7);x.fill();x.stroke();
-    x.beginPath();x.moveTo(2,-16.5);x.quadraticCurveTo(3,-27,10,-27.5);x.quadraticCurveTo(17,-27,18,-18);x.closePath();x.fill();x.stroke();
-    x.fillStyle='#6b4a2a';x.beginPath();x.moveTo(2.4,-19);x.quadraticCurveTo(10,-21.5,17.6,-20.2);x.lineTo(17.8,-18.2);x.quadraticCurveTo(10,-19.5,2.2,-17);x.fill();
-    x.strokeStyle='#c9a55a';x.lineWidth=.6;for(let i=-12;i<=12;i+=4){x.beginPath();x.moveTo(10+i*.9,-15);x.lineTo(10+i*1.2,-13.5);x.stroke()}}
+  if(o==='pava'){ // pava: jíbaro hat woven from yarey palm straw, wide brim, rounded crown with a soft peak
+    x.save();x.translate(10,-15);x.rotate(-.12);
+    const brim=(a0,a1)=>{x.beginPath();x.ellipse(0,0,20,4.4,0,a0,a1);x.fill()};
+    x.fillStyle='#b8924a';x.beginPath();x.ellipse(0,1.2,20,4.6,0,0,7);x.fill(); // brim underside shadow
+    const bg=x.createLinearGradient(0,-4.4,0,4.4);bg.addColorStop(0,'#f2dc9e');bg.addColorStop(1,'#d8b56a');x.fillStyle=bg;brim(0,7);
+    x.strokeStyle='#b8924a99';x.lineWidth=.5;for(const r of[.5,.68,.86]){x.beginPath();x.ellipse(0,0,20*r,4.4*r,0,0,7);x.stroke()}
+    const crown=()=>{x.beginPath();x.moveTo(-8.2,-.6);x.bezierCurveTo(-8.8,-7.5,-3.8,-13,0,-13.4);x.bezierCurveTo(3.8,-13,8.8,-7.5,8.2,-.6);x.quadraticCurveTo(0,1.6,-8.2,-.6)};
+    const cg=x.createLinearGradient(-9,0,9,0);cg.addColorStop(0,'#d2ad62');cg.addColorStop(.42,'#f6e3ab');cg.addColorStop(1,'#bf9a52');
+    x.fillStyle=cg;crown();x.fill();
+    x.save();crown();x.clip();x.strokeStyle='#b0893f77';x.lineWidth=.5;x.beginPath();for(let i=-16;i<12;i+=2.2){x.moveTo(i,-15);x.lineTo(i+9,2);x.moveTo(i+9,-15);x.lineTo(i,2)}x.stroke();x.restore();
+    x.strokeStyle='#a07a36';x.lineWidth=.8;crown();x.stroke();
+    x.fillStyle=bg;brim(0,Math.PI); // front of the brim over the crown's base
+    x.strokeStyle='#8a6a32';x.lineWidth=1.3;x.beginPath();x.moveTo(-8.3,-2);x.quadraticCurveTo(0,.4,8.3,-2);x.stroke(); // braided straw cord
+    x.strokeStyle='#e9cf8a';x.lineWidth=.5;for(let k=-7;k<=7;k+=2){x.beginPath();x.moveTo(k,-1.6+Math.abs(k)*.02);x.lineTo(k+1,-.6);x.stroke()}
+    x.strokeStyle='#a07a36';x.lineWidth=.8;x.beginPath();x.ellipse(0,0,20,4.4,0,0,7);x.stroke();
+    x.strokeStyle='#e8d08e';x.lineWidth=.6;for(let k=0;k<18;k++){const a=k/18*6.283,ex=Math.cos(a)*20,ey=Math.sin(a)*4.4;x.beginPath();x.moveTo(ex,ey);x.lineTo(ex*1.07,ey*1.07+.4);x.stroke()} // frayed straw edge
+    x.restore()}
   if(o==='flag'){ // tiny Puerto Rico flag on a stick: 5 red/white stripes, blue triangle, white star
     const w=Math.sin(t*.25)*1.5;x.strokeStyle='#8a6a40';x.lineWidth=1.4;x.beginPath();x.moveTo(-6,0);x.lineTo(-12,-26);x.stroke();
     x.save();x.translate(-12,-26);x.rotate(-.08);
     for(let i=0;i<5;i++){x.fillStyle=i%2?'#ffffff':'#e8343a';x.beginPath();x.moveTo(0,i*2);x.lineTo(-16,i*2+w);x.lineTo(-16,i*2+2+w);x.lineTo(0,i*2+2);x.fill()}
-    x.fillStyle='#2b6fd6';x.beginPath();x.moveTo(0,0);x.lineTo(-7,5+w*.5);x.lineTo(0,10);x.fill();
+    x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(0,0);x.lineTo(-7,5+w*.5);x.lineTo(0,10);x.fill();
     x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?.9:2.1,a=-Math.PI/2+k*Math.PI/5;x.lineTo(-2.6+Math.cos(a)*r,5+Math.sin(a)*r)}x.fill();x.restore()}
   if(o==='maga'){ // flor de maga behind the eye: pink-red petals, dark heart, yellow stamen column
     x.save();x.translate(4,-16);for(let k=0;k<5;k++){x.rotate(1.2566);x.fillStyle='#e0456a';x.beginPath();x.ellipse(0,-4.2,2.8,4.4,0,0,7);x.fill()}
@@ -279,17 +311,9 @@ function step(){
 
 function draw(){
   x.save();if(shake>.5)x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
-  const dim=rainA*.25;
-  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8cc4c0');g.addColorStop(.35,'#c9e6d6');g.addColorStop(.7,'#a6d4ae');g.addColorStop(1,'#6fb07e');
-  x.fillStyle=g;x.fillRect(-20,-20,W+40,H+40);
-  const nw=nightW();if(nw>.05){x.fillStyle='#fff';for(let i=0;i<40;i++){const sx=(i*97)%W,sy=(i*53)%170+6;x.globalAlpha=nw*(.5+.5*Math.sin(t/30+i));x.fillRect(sx,sy,1.6,1.6)}x.globalAlpha=1}
-  // soft sun behind the mist + god rays
-  const SP=sunPos(),sy=SP.y;x.globalAlpha=SP.v;const sg=x.createRadialGradient(290,sy,5,290,sy,110);sg.addColorStop(0,'#fffbe6');sg.addColorStop(.3,'#fff3c4aa');sg.addColorStop(1,'#fff3c400');
-  x.fillStyle=sg;x.beginPath();x.arc(290,sy,110,0,7);x.fill();x.globalAlpha=1;
-  {const mw=nightW();if(mw>.05){x.globalAlpha=mw;const mg=x.createRadialGradient(80,70,2,80,70,60);mg.addColorStop(0,'#f4f1ff');mg.addColorStop(.2,'#e6e9ff88');mg.addColorStop(1,'#e6e9ff00');x.fillStyle=mg;x.beginPath();x.arc(80,70,60,0,7);x.fill();x.fillStyle='#f7f5ec';x.beginPath();x.arc(80,70,11,0,7);x.fill();x.fillStyle='#dcd8c8';x.beginPath();x.arc(76,67,2.4,0,7);x.fill();x.beginPath();x.arc(84,74,1.6,0,7);x.fill();x.globalAlpha=1}}
-  x.save();x.globalAlpha=(.16*(1-rainA)+.04)*Math.max(0,SP.v*(sy<120?1:0));x.fillStyle='#fffbe6';
-  for(let k=0;k<5;k++){const a=.35+k*.13+Math.sin(t/200+k)*.02;x.beginPath();x.moveTo(290,sy);x.lineTo(290-Math.sin(a)*700-30,sy+Math.cos(a)*700);x.lineTo(290-Math.sin(a+.05)*700+30,sy+Math.cos(a+.05)*700);x.fill()}x.restore();
-  for(const c of clouds)cloud(c.x,c.y,c.s);
+  x.clearRect(-30,-30,W+60,H+60);
+  const dim=rainA*.25,nw=nightW(),SP=sunPos();
+    for(const c of clouds)cloud(c.x,c.y,c.s);
   const off=t*(st==='play'?.35:.12);
   // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
   x.fillStyle='#8fbcb0';peaks(off*.3,250,[[0,0],[40,-25],[80,-70],[95,-96],[112,-104],[130,-100],[150,-108],[170,-112],[188,-106],[205,-110],[222,-98],[240,-72],[290,-40],[330,-20],[360,0]]);
@@ -328,7 +352,7 @@ function draw(){
     for(let i=0;i<22;i++){const lx=W+20-((t*(5+i%4)+i*97)%(W+60)),ly=(i*71+t*wind*40*(1+i%3))%H;x.save();x.translate(lx,ly<0?ly+H:ly);x.rotate(t*.1+i);
       x.fillStyle=i%3?'#3f8a4e':'#6b8a3a';x.beginPath();x.ellipse(0,0,4,1.8,0,0,7);x.fill();x.restore()}
     x.strokeStyle='rgba(230,240,245,.35)';x.lineWidth=1;x.beginPath();for(let i=0;i<14;i++){const sx=(W+40)-((t*9+i*53)%(W+80)),sy=(i*43)%H;x.moveTo(sx,sy);x.lineTo(sx-26,sy+wind*60)}x.stroke()}
-  {const c=tint();if(c.some(v=>v<254)){x.save();x.globalCompositeOperation='multiply';x.fillStyle='rgb('+c+')';x.fillRect(-20,-20,W+40,H+40);x.restore()}}
+  landLight(SP);skyBehind(SP,nw);
   if(nw>.1)for(let i=0;i<10;i++){const fx=(i*73+t*.15*(i%3+1))%(W+20)-10,fy=140+(i*61)%340+Math.sin(t/60+i)*12,a=nw*(.65+.35*Math.sin(t/90+i*1.7));
     x.globalAlpha=a*.35;x.fillStyle='#d8ff7a';x.beginPath();x.arc(fx,fy,6,0,7);x.fill();x.globalAlpha=a;x.beginPath();x.arc(fx,fy,1.7,0,7);x.fill()}x.globalAlpha=1;
   for(const m of motes){x.globalAlpha=.5+.4*Math.sin(t/25+m.p);x.fillStyle=m.c;x.beginPath();x.arc(m.x,m.y+Math.sin(t/30+m.p)*6,1.4,0,7);x.fill()}x.globalAlpha=1;
@@ -345,6 +369,35 @@ function draw(){
   x.restore();
   if(flash>.05){x.fillStyle='rgba(255,246,224,'+flash*.5+')';x.fillRect(0,0,W,H)}
 }
+// Tint only what's been drawn (land, trees, clouds): a cool shade by night, warm sunlight from the sun's side at sunrise and sunset.
+function landLight(SP){const p=dayC%1,[A,B,k]=seg(LAND,p),a=A[2]+(B[2]-A[2])*k,c=mix(A[1],B[1],k);
+  x.save();x.globalCompositeOperation='source-atop';
+  if(a>.005){x.fillStyle='rgba('+c+','+a+')';x.fillRect(-30,-30,W+60,H+60)}
+  const gw=goldW();if(gw>.01){const r=x.createRadialGradient(SP.x,Math.min(SP.y,300),10,SP.x,Math.min(SP.y,300),440);
+    r.addColorStop(0,'rgba(255,170,90,'+(.34*gw)+')');r.addColorStop(.45,'rgba(255,120,90,'+(.14*gw)+')');r.addColorStop(1,'rgba(255,120,80,0)');x.fillStyle=r;x.fillRect(-30,-30,W+60,H+60)}
+  x.restore()}
+// Everything here is drawn *behind* the scene (destination-over), front-most first: rays, moon, sun, stars, then the sky itself.
+function skyBehind(SP,nw){const p=dayC%1,gk=mode==='hurricane'?.8:rainA*.35;x.save();x.globalCompositeOperation='destination-over';
+  const sx=SP.x,sy=SP.y,low=Math.max(0,Math.min(1,(sy-110)/170));
+  if(SP.v&&sy<125&&gk<.5){x.globalAlpha=(.16*(1-rainA)+.04);x.fillStyle='#fffbe6';const sg=sx<W/2?-1:1;
+    for(let k=0;k<5;k++){const a=.35+k*.13+Math.sin(t/200+k)*.02;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-sg*(Math.sin(a)*700+30),sy+Math.cos(a)*700);x.lineTo(sx-sg*(Math.sin(a+.05)*700-30),sy+Math.cos(a+.05)*700);x.fill()}x.globalAlpha=1}
+  if(nw>.05){x.globalAlpha=nw;x.fillStyle='#dcd8c8';x.beginPath();x.arc(76,67,2.4,0,7);x.fill();x.beginPath();x.arc(84,74,1.6,0,7);x.fill();
+    x.fillStyle='#f7f5ec';x.beginPath();x.arc(80,70,11,0,7);x.fill();
+    const mg=x.createRadialGradient(80,70,2,80,70,60);mg.addColorStop(0,'#f4f1ff');mg.addColorStop(.2,'#e6e9ff66');mg.addColorStop(1,'#e6e9ff00');x.fillStyle=mg;x.beginPath();x.arc(80,70,60,0,7);x.fill();x.globalAlpha=1}
+  if(SP.v&&gk<.6){x.globalAlpha=1-gk;const core=mix([255,251,230],[255,120,50],low),r=13+low*9;
+    x.fillStyle='rgb('+core+')';x.beginPath();x.arc(sx,sy,r,0,7);x.fill();
+    const hg=x.createRadialGradient(sx,sy,r*.8,sx,sy,90+low*110),hc=mix([255,243,196],[255,110,60],low);
+    hg.addColorStop(0,'rgba('+hc+','+(.75)+')');hg.addColorStop(.35,'rgba('+hc+','+(.3+low*.2)+')');hg.addColorStop(1,'rgba('+hc+',0)');x.fillStyle=hg;x.beginPath();x.arc(sx,sy,90+low*110,0,7);x.fill();x.globalAlpha=1}
+  if(nw>.05&&gk<.6){const lst=1.5+Math.max(0,Math.min(1,(p-.6)/.38))*10.5,pos=STARS.map(s=>skyXY(s[0],s[1],lst));
+    for(const [ra,dec,m,c] of FAINT){const[px,py,alt]=skyXY(ra,dec,lst);if(alt<3||px<-5||px>W+5)continue;x.globalAlpha=nw*(.35+.3*(5.4-m)/1.8)*(.8+.2*Math.sin(t/25+ra*9));x.fillStyle=c;x.fillRect(px,py,1.1,1.1)}
+    STARS.forEach((s,i)=>{const[px,py,alt]=pos[i];if(alt<2)return;const r=Math.max(.7,2.3-.42*s[2]),tw=.85+.15*Math.sin(t/18+i*2.3);
+      x.globalAlpha=nw*tw;x.fillStyle=s[3];x.beginPath();x.arc(px,py,r,0,7);x.fill();
+      if(s[2]<1.2){x.globalAlpha=nw*.22*tw;x.beginPath();x.arc(px,py,r*3.2,0,7);x.fill()}});
+    // the Orion Nebula, a soft smudge in his sword
+    {const[px,py,alt]=skyXY(5.588,-5.39,lst);if(alt>2){x.globalAlpha=nw*.4;const ng=x.createRadialGradient(px,py,0,px,py,4);ng.addColorStop(0,'#f6d6ef');ng.addColorStop(1,'#f6d6ef00');x.fillStyle=ng;x.beginPath();x.arc(px,py,4,0,7);x.fill()}}
+    x.globalAlpha=nw*.22;x.strokeStyle='#bcd0ff';x.lineWidth=.7;x.beginPath();for(const[a,b]of LINES){if(pos[a][2]<2||pos[b][2]<2)continue;x.moveTo(pos[a][0],pos[a][1]);x.lineTo(pos[b][0],pos[b][1])}x.stroke();x.globalAlpha=1}
+  const[A,B,k]=seg(SKY,p),g=x.createLinearGradient(0,0,0,H);[0,.25,.45,1].forEach((o,i)=>g.addColorStop(o,'rgb('+mix(mix(A[1][i],B[1][i],k),[120-96*nw,130-100*nw,138-90*nw],gk)+')'));
+  x.fillStyle=g;x.fillRect(-30,-30,W+60,H+60);x.restore()}
 function cloud(cx,cy,s){x.fillStyle='#ffffffb0';x.beginPath();x.arc(cx,cy,14*s,0,7);x.arc(cx+16*s,cy-8*s,18*s,0,7);x.arc(cx+36*s,cy,14*s,0,7);x.rect(cx,cy,36*s,14*s);x.fill()}
 function peaks(o,base,pts){const w=360;x.beginPath();x.moveTo(-20,H);for(let k=-1;k<2;k++){const sh=k*w-(o%w);for(const[px,py]of pts)x.lineTo(px+sh,base+py)}x.lineTo(W+20,H);x.fill()}
 function mist(y,a){const m=x.createLinearGradient(0,y-30,0,y+20);m.addColorStop(0,'#ffffff00');m.addColorStop(.6,'rgba(240,250,245,'+a+')');m.addColorStop(1,'#ffffff00');x.fillStyle=m;x.fillRect(-20,y-30,W+40,50)}
@@ -386,10 +439,10 @@ function bubble(txt){x.save();x.font='700 15px Fredoka,sans-serif';const w=Math.
 function star4(px,py,r){x.beginPath();x.moveTo(px,py-r*2);x.quadraticCurveTo(px,py,px+r*2,py);x.quadraticCurveTo(px,py,px,py+r*2);x.quadraticCurveTo(px,py,px-r*2,py);x.quadraticCurveTo(px,py,px,py-r*2);x.fill()}
 function palm(tr){
   const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2;
-  const bark=x.createLinearGradient(px,0,px+TW,0);bark.addColorStop(0,'#8d8a7a');bark.addColorStop(.4,'#c9c3ad');bark.addColorStop(1,'#6e6a5c');
+  const bark=x.createLinearGradient(px,0,px+TW,0);bark.addColorStop(0,'#7c8274');bark.addColorStop(.35,'#c4c7b3');bark.addColorStop(.6,'#a9ad99');bark.addColorStop(1,'#5f6457');
   x.fillStyle=bark;x.fillRect(px,-20,TW,g+20-14);x.fillRect(px,b+14,TW,GROUND-b);
   // trunk rings
-  x.strokeStyle='#6e6a5c99';x.lineWidth=1.5;
+  x.strokeStyle='#5f645766';x.lineWidth=1.2;
   for(let yy=(tr.seed*14)|0;yy<g-16;yy+=14){x.beginPath();x.moveTo(px+2,yy);x.quadraticCurveTo(cx,yy+4,px+TW-2,yy);x.stroke()}
   for(let yy=b+24;yy<GROUND;yy+=14){x.beginPath();x.moveTo(px+2,yy);x.quadraticCurveTo(cx,yy+4,px+TW-2,yy);x.stroke()}
   // green crownshaft
@@ -410,12 +463,19 @@ function palm(tr){
   // bromeliad on upper trunk
   if(g>120){const by=g-70;x.fillStyle='#e8343a';for(let k=-2;k<=2;k++){x.beginPath();x.ellipse(px+4+k*3,by-4,2.5,9,k*.35,0,7);x.fill()}x.fillStyle='#3fa85c';x.beginPath();x.ellipse(px+4,by+4,9,4,0,0,7);x.fill()}
 }
-function fronds(cx,cy,d,sw){
-  for(let k=0;k<7;k++){const a=(-1.25+k*.42)+sw;const len=40+(k%2)*8;
-    const ex=cx+Math.sin(a)*len,ey=cy+d*Math.cos(a)*len*.55;
-    x.strokeStyle='#2f7a3c';x.lineWidth=3;x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+Math.sin(a)*len*.5,cy-d*6,ex,ey);x.stroke();
-    x.fillStyle=k%2?'#3fa85c':'#56c06a';x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+Math.sin(a)*len*.5,cy-d*14,ex,ey);x.quadraticCurveTo(cx+Math.sin(a)*len*.6,cy+d*4,cx,cy);x.fill()}
-}
+// Sierra palm fronds: long arching midribs lined with narrow leaflets that droop at the tips.
+const FA=[-1.5,-1.0,-.5,0,.5,1.0,1.5];
+function fronds(cx,cy,d,sw){const gy=-d;
+  for(let k=0;k<FA.length;k++){const a=FA[k]+sw*(1+(k%2)*.3),len=48+(k%3)*6,dx=Math.sin(a),up=Math.cos(a);
+    const x1=cx+dx*len*.55,y1=cy-d*(-(up*len*.6+7)),x2=cx+dx*len,y2=cy-d*(-(up*len*.3-len*.34));
+    const P=s=>{const u=1-s;return[u*u*cx+2*u*s*x1+s*s*x2,u*u*cy+2*u*s*y1+s*s*y2]},Tg=s=>{const tx=2*(1-s)*(x1-cx)+2*s*(x2-x1),ty=2*(1-s)*(y1-cy)+2*s*(y2-y1),l=Math.hypot(tx,ty)||1;return[tx/l,ty/l]};
+    x.lineCap='round';
+    for(const pass of[0,1]){x.strokeStyle=pass?(k%2?'#4caa5c':'#5dbb68'):'#2f7a3c';x.lineWidth=pass?1.5:2.4;x.beginPath();
+      for(let s=.1;s<=1.001;s+=.07){const[pxx,pyy]=P(s),[tx,ty]=Tg(s),L=13*(1-.55*s)+2;
+        for(const sg of[-1,1]){const nx=-ty*sg,ny=tx*sg;x.moveTo(pxx,pyy);x.lineTo(pxx+(tx*.35+nx*.8)*L,pyy+(ty*.35+ny*.8)*L+gy*L*.55)}}
+      x.stroke()}
+    x.strokeStyle='#2a6a34';x.lineWidth=1.6;x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(x1,y1,x2,y2);x.stroke()}
+  x.lineCap='butt'}
 function tody(tx,ty){x.fillStyle='#3fbf4a';x.beginPath();x.ellipse(tx,ty,5,4,0,0,7);x.fill();x.beginPath();x.arc(tx+3,ty-3,3.4,0,7);x.fill();
   x.fillStyle='#e8343a';x.beginPath();x.ellipse(tx+4,ty+.5,1.8,2,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(tx,ty+2,3,1.5,0,0,7);x.fill();
   x.fillStyle='#e87a3a';x.beginPath();x.moveTo(tx+5.5,ty-3.5);x.lineTo(tx+11,ty-2.5);x.lineTo(tx+5.5,ty-1.8);x.fill();
