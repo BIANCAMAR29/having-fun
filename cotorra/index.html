@@ -43,8 +43,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #card h2{margin:0;font-size:1.75em;line-height:1.05;color:var(--sun);animation:bob 2s ease-in-out infinite}
 #card p{margin:0}
 #card h2 span{color:var(--red)}
-#q{align-self:center;max-width:100%;background:#fffdf5;color:#e8343a;font-weight:700;font-size:.95em;line-height:1.25;border:2px solid #9ff0c0;border-radius:1em;padding:.3em .85em;text-wrap:balance}
+#q{align-self:center;max-width:100%;background:#fffdf5;color:#e8343a;font-weight:700;font-size:.95em;line-height:1.25;border:2px solid #9ff0c0;border-radius:1em;padding:.3em .85em .3em .5em;display:flex;align-items:center;gap:.3em;text-align:left;text-wrap:pretty}
 #q[hidden]{display:none}
+#q .gi{flex:none;width:2.4em;height:1.6em}
 #m{font-size:.95em;line-height:1.3}
 .hint{color:var(--sun);font-size:.9em;animation:bob 1.2s ease-in-out infinite}
 .fact{font-size:.8em;line-height:1.35;opacity:.92;background:#ffffff12;border-radius:.8em;padding:.45em .75em;text-wrap:pretty}
@@ -219,7 +220,7 @@ function flap(){
   if(st==='play'){bird.v=FLAP;whoosh()}
   else if(st==='over'&&t>30){reset();ov.classList.remove('off');show('¡Vuela, Guayaba!',msg(),fact())}
 }
-function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.textContent='🦜 '+talk.s}M.textContent=b;S.textContent=c;HI.hidden=st==='over';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh}
+function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),talk.s)}M.textContent=b;S.textContent=c;HI.hidden=st==='over';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh}
 
 let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
 // Wake audio inside a tap: create/resume the context, and ask iOS to play even with the silent switch on.
@@ -3145,7 +3146,7 @@ function makeCard(photo){const c=document.createElement('canvas'),g=c.getContext
   g.strokeStyle='#ffc23d';g.lineWidth=6;rr(g,px,py,pw2,ph,26);g.stroke();
   g.fillStyle='#fff6e0';g.font='700 40px '+F;g.fillText('Guayaba llegó a '+score+' pts',360,py+ph+66);g.font='500 30px '+F;g.fillStyle='#bfe8cf';g.fillText('en '+pn+(mode==='hurricane'?' · ¡en pleno huracán! 🌀':''),360,py+ph+108);
   if(outfitName()){g.fillText('con '+outfitName(),360,py+ph+146)}g.font='500 24px '+F;g.fillStyle='#ffc23d';g.fillText(shareURL().replace(/^https?:\/\//,''),360,1150);return c}
-async function shareCard(photo){const c=makeCard(photo),pn=PLACE_N[place]||place,url=shareURL(),text=photo?'Guayaba en '+pn+' 📸🦜':'¡Guayaba llegó a '+score+' pts en '+pn+'! ¿Me ganas? 🦜🇵🇷';
+async function shareCard(photo){const c=makeCard(photo),pn=PLACE_N[place]||place,url=shareURL(),text=photo?'Guayaba en '+pn+' 📸💚🇵🇷':'¡Guayaba llegó a '+score+' pts en '+pn+'! ¿Me ganas? 💚🇵🇷';
   const blob=await new Promise(r=>{try{c.toBlob(r,'image/png')}catch(e){r(null)}});
   if(blob){const f=new File([blob],photo?'guayaba-foto.png':'guayaba-'+score+'.png',{type:'image/png'});
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:text+' '+url,title:'¡Vuela, Guayaba!'});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -3153,6 +3154,9 @@ async function shareCard(photo){const c=makeCard(photo),pn=PLACE_N[place]||place
   try{if(navigator.share){await navigator.share({text,url,title:'¡Vuela, Guayaba!'});return}}catch(e){}
   try{await navigator.clipboard.writeText(text+' '+url)}catch(e){}}
 
+// a little Guayaba (the real cotorra puertorriqueña, not a generic parrot emoji) for the game-over card
+function guayIcon(){const c=document.createElement('canvas'),S=3;c.width=60*S;c.height=40*S;c.className='gi';c.setAttribute('aria-hidden','true');const sx=x,sa=bird.a,sb=bs;
+  try{x=c.getContext('2d');x.scale(S,S);x.translate(31-BX,22-bird.y);bird.a=0;bs=1;drawBird()}catch(e){}finally{x=sx;bird.a=sa;bs=sb}return c}
 function drawBird(){
   const y=bird.y,f=Math.sin(t*(st==='play'?.8:.3)),dead=st==='over';
   x.save();x.translate(BX,y);x.rotate(bird.a*.5);x.scale(bs,bs);
