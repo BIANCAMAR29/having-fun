@@ -33,7 +33,7 @@ header p{margin:0;font-size:15px;opacity:.85}
 #snd[aria-pressed=false]{border-color:#ffffff55;opacity:.8}
 #snd:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 main{display:grid;place-items:center;padding:0 12px;min-height:0}
-#wrap{position:relative;height:100%;max-height:760px;aspect-ratio:9/14;max-width:100%;border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px #1d5a43,0 20px 60px #0008;container-type:size}
+#wrap{position:relative;height:min(100%,calc((100vw - 24px)*14/9),760px);aspect-ratio:9/14;max-width:100%;border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px #1d5a43,0 20px 60px #0008;container-type:size}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:8px}
 #card{font-size:clamp(10px,2.7cqh,16px);width:min(90%,21em);max-height:100%;background:#0c3b2cec;border:2px solid var(--sun);border-radius:1.2em;padding:1em 1.1em 1.05em;box-shadow:0 0 30px #ffc23d44;display:flex;flex-direction:column;gap:.55em}
@@ -410,7 +410,7 @@ function step(){
   if(apagon>0){apagon--;if(apagon===0&&st==='play')say(['¡Wow, era verdad que tenían planta entonces! 😂🔌'],240)}
   else if(st==='play'&&place==='caguas'&&!apgDone&&nightW()>.85&&score>=3&&Math.random()<.004){apgDone=true;apagon=600;say(['¡Se fue la luz! ¡LUMA, me cago en tu madre! 🤬🔌','¡Puñeta, LUMA! ¿Otra vez sin luz? 🤬','¡LUMA del carajo! ¡Se fue la luz otra vez! 🕯️🤬','¡Coño, LUMA! ¡Me quedé a oscuras! 🤬'],260)}
   if(st==='play'&&place==='caguas'&&!(talk&&talk.l>0)){if(afOn&&!afSaid){afSaid=true;say(['¡Al Fresco en el Paseo de las Artes! 🍹🎶','¡Último viernes, Al Fresco! Comida, tragos y música 🎶'],140)}else if(mjOn&&!mjSaid){mjSaid=true;say([new Date().getDay()===3?'¡Hoy es miércoles de mojito! 🍃🍹':'¡Miércoles de mojito! 🍃🍹'],130)}}
-  if(st==='play'&&place==='culebra'&&!(talk&&talk.l>0)){const L={home:['¡Culebra! 🏝️ Playa Flamenco, la más linda','¡Llegamos a Culebra! Arena blanca y agua azul 😍'],arch:['¡Welcome to Culebra! 🌞'],tank:['¡El tanque de Flamenco! 🎨','Ese tanque lo dejó la Marina. ¡Fuera la Marina! ✊'],hector:['¡Saludos, Héctor el Protector! 🏮','Héctor cuida la isla con su farol 🏮'],dinghy:['¡Una Medalla en el Dinghy Dock! 🍺'],ferry:['¡Ahí viene la lancha de Ceiba! ⛴️'],plane:['¡La avionetita pa\' Culebra! ✈️'],faro:['¡El faro de Culebrita! 🗼'],puente:['¡El puente levadizo de Dewey! 🌉'],alcaldia:['¡La alcaldía de Culebra, rosita y amarilla! 💗'],museo:['¡El Polvorín, el museo de Culebra!'],aero:['¡El aeropuerto más chiquitito! ✈️'],tacos:['¡Zaco\'s Tacos! Guárdame uno 🌮'],carts:['En Culebra todo el mundo anda en carrito de golf 😂'],dakiti:['¡Bahía Dákiti! Agua clarita, clarita 💎','¡El barcito flotante de Dákiti! 🍹'],kite:['¡Mira ese kitesurfer volando! 🪁'],sabalo:['¡Un sábalo! ¡Mira ese brinco! 🐟','¡Sábalo a la vista! 🐟'],horses:['¡Caballos en la playa! 🐴'],sign:['¡El Faro pa\' allá! 15 minutitos 🗼'],papi:['¡Mira, el Escapa! El bote de papi 🛥️🌅','¡Wepa, ahí va el Escapa! 🛥️💙'],turtle:['¡Una tortuga y un snorkeler! 🐢🤿','¡Hola, carey! 🐢'],raft:['¡Los botes amarrados en fila! 🛥️🛥️🛥️','¡Raft-up! Todos los botes juntitos 🛥️🍹']};
+  if(st==='play'&&place==='culebra'&&!(talk&&talk.l>0)){const L={home:['¡Culebra! 🏝️ Playa Flamenco, la más linda','¡Llegamos a Culebra! Arena blanca y agua azul 😍'],arch:['¡Welcome to Culebra! 🌞'],tank:['¡El tanque de Flamenco! 🎨','Ese tanque lo dejó la Marina. ¡Fuera la Marina! ✊'],hector:['¡Saludos, Héctor el Protector! 🏮','Héctor cuida la isla con su farol 🏮'],dinghy:['¡Una Medalla en el Dinghy Dock! 🍺'],ferry:['¡Ahí viene la lancha de Ceiba! ⛴️'],plane:['¡La avionetita pa\' Culebra! ✈️'],faro:['¡El faro de Culebrita! 🗼'],puente:['¡El puente levadizo de Dewey! 🌉'],alcaldia:['¡La alcaldía de Culebra, rosita y amarilla! 💗'],museo:['¡El Polvorín, el museo de Culebra!'],aero:['¡El aeropuerto más chiquitito! ✈️'],tacos:['¡Zaco\'s Tacos! Guárdame uno 🌮'],carts:['En Culebra todo el mundo anda en carrito de golf 😂'],dakiti:['¡Bahía Dákiti! Agua clarita, clarita 💎','¡El barcito flotante de Dákiti! 🍹'],kite:['¡Mira ese kitesurfer volando! 🪁'],sabalo:['¡Un sábalo! ¡Mira ese brinco! 🐟','¡Sábalo a la vista! 🐟'],horses:['¡Caballos en la playa! 🐴'],sign:['¡El Faro pa\' allá! 15 minutitos 🗼'],papi:['¡Mira, el Escape anclado en Dákiti! 🛥️🌅','¡Wepa, ahí está el Escape! 🛥️💙'],terribles:['¡Los Terribles anclado en la orilla! 🎣','¡Mira el Mako, Los Terribles! 🚤'],turtle:['¡Una tortuga y un snorkeler! 🐢🤿','¡Hola, carey! 🐢'],raft:['¡Los botes amarrados en fila! 🛥️🛥️🛥️','¡Raft-up! Todos los botes juntitos 🛥️🍹']};
     if(!cbSaid.home&&t>60){cbSaid.home=1;say(L.home,150)}else for(const k in cbOn)if(cbOn[k]&&!cbSaid[k]&&L[k]){cbSaid[k]=1;say(L[k],140);break}}
   if(st==='play'&&place==='yunque'&&avOn&&!avSaid){avSaid=true;say(['¡Ahí nací yo! 🥹'],130)}
   if(st==='play'&&place==='yunque'&&!(talk&&talk.l>0)){if(zbOn&&!zbSaid){zbSaid=true;say(['¡Hola, zumbadorcito! 💚'],110)}else if(mcOn&&!mcSaid){mcSaid=true;say(['¡Un múcaro! Buenas noches 🦉'],120)}else if(boaOn&&!boaSaid){boaSaid=true;say(['¡Ay bendito, una boa! 😱'],120)}}
@@ -423,7 +423,7 @@ function step(){
     if(fr&&cgPlaza==='granjita'&&pzIn&&!gjSaid){gjSaid=true;say(['¡Pollitas sedosas! 🐔 ¡Quiero una!','¡Mira, la granjita de la plaza! 🐔'],120)}
     if(fr&&vcOn&&!vcSaid){vcSaid=true;say(['¡Mira el vocho navideño! 🚗🎄','¡Ese vocho tiene más luces que la plaza! 🚗✨'],120)}
     if(fr&&XMAS&&cgPlaza==='laurelCG'&&pzIn&&!lauSaid&&nightW()>.5){lauSaid=true;say(['¡Los árboles parecen cascadas de luces! ✨'],120)}
-    if(fr&&pgOn&&!pgSaid&&score>=2){pgSaid=true;say(['¡Ojo con las palomas, que en Caguas te cagan! 🕊️😂','¡Las palomas de la plaza! 🕊️'],130)}}if(cgPlaza==='arbolCG'&&!xmSaid&&cgPlazaX>40&&cgPlazaX<W-40&&!(talk&&talk.l>0)){xmSaid=true;say(['¡Qué lindo el arbolito! 🎄'],110)}if(inOn&&!inSaid&&!(talk&&talk.l>0)){inSaid=true;say(['¡Saludos a la India! 🙌 Pa Catalinas por aquí','¡La rotonda de la India! 🙌'],120)}if(rlOn&&!rlSaid&&!(talk&&talk.l>0)){rlSaid=true;say(['¡El reloj de flores! 🌺🕰️','¡Mira la hora en el reloj de flores! 🌼'],120)}if(esOn&&!esSaid&&nightW()>.6&&!(talk&&talk.l>0)){esSaid=true;say(['¡La estrella de La Mesa! ⭐'],130)}if(cmOn&&!cmSaid&&!(talk&&talk.l>0)){cmSaid=true;say([outfit==='corbata'?'🎓👔 ¡Qué orgullo, qué alegría, qué ilusión, formar parte de esta gran institucióóóón! 🎶':'🎓 ¡Qué orgullo, qué alegría, qué ilusión, formar parte de esta gran institucióóóón! 🎶'],230)}if(cgPlaza==='ritmo'&&!rtSaid&&cgPlazaX>40&&cgPlazaX<W-40&&!(talk&&talk.l>0)){rtSaid=true;say(['¡Wepa, que suene la bomba! 🥁'],110)}if(trOn&&!trSaid){trSaid=true;say(['¡Espérame, trolley!'],110)}if(stOn&&!stSaid&&nightW()>.6&&!(talk&&talk.l>0)){stSaid=true;say(['¡Están prendidas las luces del estadio! ¡Vamos Criollos! ⚾'],140)}if(mlOn&&!mlSaid&&!(talk&&talk.l>0)){mlSaid=true;say(['¡Pa\' Catalinas después de clase! 🛍️😂','¡Vamos pa\' Catalinas! 🛍️'],120)}}
+    if(fr&&pgOn&&!pgSaid&&score>=2){pgSaid=true;say(['¡Ojo con las palomas, que en Caguas te cagan! 🕊️😂','¡Las palomas de la plaza! 🕊️'],130)}}if(cgPlaza==='arbolCG'&&!xmSaid&&cgPlazaX>40&&cgPlazaX<W-40&&!(talk&&talk.l>0)){xmSaid=true;say(['¡Qué lindo el arbolito! 🎄'],110)}if(inOn&&!inSaid&&!(talk&&talk.l>0)){inSaid=true;say(['¡Saludos a la India! 🙌 Pa Catalinas por aquí','¡La rotonda de la India! 🙌'],120)}if(cgPlaza==='reloj'&&cgPlazaX>40&&cgPlazaX<W-40&&!rlSaid&&!(talk&&talk.l>0)){rlSaid=true;say(['¡El reloj de flores! 🌺🕰️','¡Mira la hora en el reloj de flores! 🌼'],120)}if(esOn&&!esSaid&&nightW()>.6&&!(talk&&talk.l>0)){esSaid=true;say(['¡La estrella de La Mesa! ⭐'],130)}if(cmOn&&!cmSaid&&!(talk&&talk.l>0)){cmSaid=true;say([outfit==='corbata'?'🎓👔 ¡Qué orgullo, qué alegría, qué ilusión, formar parte de esta gran institucióóóón! 🎶':'🎓 ¡Qué orgullo, qué alegría, qué ilusión, formar parte de esta gran institucióóóón! 🎶'],230)}if(cgPlaza==='ritmo'&&!rtSaid&&cgPlazaX>40&&cgPlazaX<W-40&&!(talk&&talk.l>0)){rtSaid=true;say(['¡Wepa, que suene la bomba! 🥁'],110)}if(trOn&&!trSaid){trSaid=true;say(['¡Espérame, trolley!'],110)}if(stOn&&!stSaid&&nightW()>.6&&!(talk&&talk.l>0)){stSaid=true;say(['¡Están prendidas las luces del estadio! ¡Vamos Criollos! ⚾'],140)}if(mlOn&&!mlSaid&&!(talk&&talk.l>0)){mlSaid=true;say(['¡Pa\' Catalinas después de clase! 🛍️😂','¡Vamos pa\' Catalinas! 🛍️'],120)}}
   // fireworks over the bay on some nights in San Juan
   if((place==='sanjuan'||place==='culebra')&&st!=='over'&&mode!=='hurricane'&&nightW()>.6&&rainA<.3&&rockets.length<(place==='culebra'?3:2)&&Math.random()<(place==='culebra'?.008:.004))rockets.push({x:40+Math.random()*(W-80),y:place==='culebra'?318:330,ty:80+Math.random()*110});
   for(const r of rockets){r.y-=3.2;if(r.y<=r.ty){r.done=true;const c=['#ff5a5f','#ffffff','#5aa9ff','#ffd56a','#6dff9a','#ff8ad8'][Math.random()*(place==='culebra'?6:4)|0];if(place==='culebra'&&st==='play'&&!cbSaid.fw&&!(talk&&talk.l>0)){cbSaid.fw=true;say(['¡Fuegos artificiales! ¡Qué despedida! 🎆','¡Wepa, la despedida de Culebra! 🎇'],130)}const nP=place==='culebra'?56:38;for(let k=0;k<nP;k++){const a=k/nP*6.283,v=(place==='culebra'?1.5:1)+Math.random()*.6;fw.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}try{tone(120,45,.35,.045,'sine');tone(90,40,.25,.03,'triangle',.05)}catch(e){}}}
@@ -538,6 +538,8 @@ function skyBehind(SP,nw){const p=dayC%1,gk=mode==='hurricane'?.8:rainA*.35;x.sa
     const hg=x.createRadialGradient(sx,sy,r*.8,sx,sy,90+low*110),hc=mix([255,243,196],[255,110,60],low);
     hg.addColorStop(0,'rgba('+hc+','+(.75)+')');hg.addColorStop(.35,'rgba('+hc+','+(.3+low*.2)+')');hg.addColorStop(1,'rgba('+hc+',0)');x.fillStyle=hg;x.beginPath();x.arc(sx,sy,90+low*110,0,7);x.fill();x.globalAlpha=1}
   if(nw>.05&&gk<.6){const lst=1.5+Math.max(0,Math.min(1,(p-.6)/.38))*10.5,pos=STARS.map(s=>skyXY(s[0],s[1],lst));
+    if(place==='culebra'){for(let i=0;i<520;i++){const u=hash(i*1.37+.2),v=hash(i*2.91+.7),inB=i<220,sx=inB?40+v*300+(hash(i*4.7)-.5)*70:u*W,sy=inB?v*290*.95:v*292;if(sy>292)continue;
+        const b=hash(i*5.3),r=b>.94?1.3:b>.7?.85:.55;x.globalAlpha=nw*(inB?.35+.4*b:.5+.5*b)*(.75+.25*Math.sin(t/(12+i%9)+i));x.fillStyle=i%11===0?'#ffd8b0':i%7===0?'#cfe0ff':'#ffffff';x.beginPath();x.arc(sx,sy,r,0,7);x.fill()}}
     for(const [ra,dec,m,c] of FAINT){const[px,py,alt]=skyXY(ra,dec,lst);if(alt<3||px<-5||px>W+5)continue;x.globalAlpha=nw*(.35+.3*(5.4-m)/1.8)*(.8+.2*Math.sin(t/25+ra*9));x.fillStyle=c;x.fillRect(px,py,1.1,1.1)}
     STARS.forEach((s,i)=>{const[px,py,alt]=pos[i];if(alt<2)return;const r=Math.max(.7,2.3-.42*s[2]),tw=.85+.15*Math.sin(t/18+i*2.3);
       x.globalAlpha=nw*tw;x.fillStyle=s[3];x.beginPath();x.arc(px,py,r,0,7);x.fill();
@@ -752,7 +754,7 @@ function cathedral(cx,base){const Wt='#f7f3ea',Sh='#ddd5c4';
   x.fillStyle=Wt;x.fillRect(cx-19,base-74.5,38,3);x.beginPath();x.moveTo(cx-19,base-74.5);x.lineTo(cx,base-84);x.lineTo(cx+19,base-74.5);x.fill();x.strokeStyle=Sh;x.lineWidth=.7;x.stroke();
   x.fillStyle='#d8d1c2';x.fillRect(cx-.7,base-94,1.4,10);x.fillRect(cx-3,base-91,6,1.4)}
 // La Fortaleza seen from the end of Calle Fortaleza: blue facade, white columns and windows, flags and an iron fence.
-function pflag(fx,fy){const w=Math.sin(t/14+fx)*.8;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(fx,fy+k*1.6+w*k*.1,11,1.6)}x.fillStyle='#3a8de0';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+5.5,fy+4);x.lineTo(fx,fy+8);x.fill();x.fillStyle='#fff';x.fillRect(fx+1.4,fy+3.4,1.4,1.4)}
+function pflag(fx,fy){const w=Math.sin(t/14+fx)*.8;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(fx,fy+k*1.6+w*k*.1,11,1.6)}x.fillStyle='#5ab4f0';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+5.5,fy+4);x.lineTo(fx,fy+8);x.fill();x.fillStyle='#fff';x.fillRect(fx+1.4,fy+3.4,1.4,1.4)}
 function usflag(fx,fy){for(let k=0;k<7;k++){x.fillStyle=k%2?'#fff':'#c8283a';x.fillRect(fx,fy+k*1.15,11,1.15)}x.fillStyle='#2b3f7e';x.fillRect(fx,fy,4.6,4.6)}
 function fortaleza(cx,base){const B='#3f7cc4',Wt='#f4f6f8',GL='#dfe8f2';x.save();x.translate(cx,base);x.scale(1.25,1.25);x.translate(-cx,-base);
   x.fillStyle='#e8762f';x.beginPath();x.arc(cx-38,base-66,11,Math.PI,0);x.fill();
@@ -990,7 +992,7 @@ function sjLights(nw,off){if(nw<.05)return;x.save();
   x.restore()}
 // ---- Caguas: the Valle del Turabo, Plaza Palmer and the paseo ----
 const XMAS=(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();return m===11||(m===10&&dd>=20)||(m===0&&dd<=15)})();
-const CGLM={1:90,4:96,7:120,10:110,16:86,19:100,22:84,27:96,32:80},CGB=['#9fcfe8','#cdbde3','#f4dd8e','#f4efe4','#b9e0c8','#f2b8a0','#c4402f'];
+const CGLM={1:90,4:96,7:170,10:110,16:86,19:100,22:84,27:96,32:80},CGB=['#9fcfe8','#cdbde3','#f4dd8e','#f4efe4','#b9e0c8','#f2b8a0','#c4402f'];
 const SAIL=['#2b6fc4','#4fa3e0','#1f4f9a','#3fb7c4','#2b6fc4'],SAIL2=['#eaf3fb','#bfe3f2','#ffffff','#d6ecf7'];
 const CGS=['Calle Padial','Calle Ruiz Belvis','Calle Acosta','Calle Muñoz Rivera','Calle Gautier Benítez'];
 const CGBIZ=['PANADERÍA','FARMACIA','BARBERÍA','COLMADO','REPOSTERÍA','FERRETERÍA','LAVANDERÍA','FRITURAS','RAMEN'];
@@ -1017,7 +1019,7 @@ function cgBack(off){
   cgSkyline(off*1.2,false);
   // Plaza Palmer: one of its landmarks at a time
   {const o=off*1.6,raw=520-o,cyc=Math.floor(raw/640),gx=wrap(raw,640)-160;cgPlaza='';
-    if(gx>-160&&gx<W+100){const O=XMAS?[fuenteCG,kiosco,arbolCG,carrusel,laurelCG,ritmo,arcoCG,glorieta,granjita]:[fuenteCG,kiosco,carrusel,laurelCG,ritmo,glorieta],m=O.length,j=Math.max(0,-cyc),PZ=[O[(pzStart+j)%m]],k=0;cgPlaza=PZ[k].name;cgPlazaX=gx+60;x.save();cmClip();PZ[k](gx+60,GROUND);x.restore()}}
+    if(gx>-160&&gx<W+100){const O=XMAS?[fuenteCG,kiosco,arbolCG,carrusel,laurelCG,ritmo,arcoCG,glorieta,granjita]:[fuenteCG,kiosco,carrusel,laurelCG,ritmo,glorieta],m=O.length,j=Math.max(0,-cyc),PZ=[O[(pzStart+j-Math.floor(j/4)-1+m*9)%m]],k=0;if(j%4===0)PZ[0]=reloj;cgPlaza=PZ[k].name;cgPlazaX=gx+60;x.save();cmClip();PZ[k](gx+60,GROUND);x.restore()}}
   if(mode!=='hurricane'&&nightW()<.5){const fx=wrap(900-off*2.2,1500)-100;if(fx>-70&&fx<W+20)for(let k=0;k<5;k++)palomaVuela(fx+k*13+(k%2)*5,206+(k*7%15)+Math.sin(t/24+k)*3,k)}}
 const CGP2=[[0,0],[40,-36],[80,-60],[130,-42],[170,-68],[220,-50],[270,-74],[320,-40],[360,0]],cgSurf=xl=>{for(let i=0;i<CGP2.length-1;i++){const[a,ay]=CGP2[i],[b,by]=CGP2[i+1];if(xl>=a&&xl<=b)return 400+ay+(by-ay)*(xl-a)/(b-a)}return 400};
 const CGHC=['#f4efe4','#f6c7a0','#bfe3d0','#a8d8e8','#f4dd8e','#e8a3a0','#cdbde3'],CGHS=[24,34,52,62,90,126,140,158,184,206,232,246,258,284,318,330,344].map((h,i)=>[h,Math.min(398,cgSurf(h)+10+hash(i*7)*16|0),CGHC[i%CGHC.length]]),CGTW=[[150,258],[232,250]];
@@ -1046,9 +1048,9 @@ function estrellaPts(sx,sy,r){const P=[];for(let k=0;k<10;k++){const a=-Math.PI/
 function estrellaX(off){return wrap(260-off*.45,1080)-120}
 // keep plaza decorations (light arches, trees) from covering CIMATEC: cut them out where the school is
 function cmClip(){if(cmX===null)return;x.beginPath();x.rect(-50,-50,W+100,H+100);x.rect(cmX-48,GROUND-74,96,74);x.clip('evenodd')}
-function cgSkyline(o,lit){const P=CGP;if(!lit){cmOn=false;mlOn=false;wiOn=false;cmX=null}for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);let px=x0;for(let i=0;i<CGN;i++){const lm=CGLM[i],tree=!lm&&i%4===2,w=cgW(i),h=34+hash(i+60)*48|0,top=500-h;
+function cgSkyline(o,lit){const P=CGP;if(!lit){cmOn=false;mlOn=false;wiOn=false;cmX=null;inOn=false}for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);let px=x0;for(let i=0;i<CGN;i++){const lm=CGLM[i],tree=!lm&&i%4===2,w=cgW(i),h=34+hash(i+60)*48|0,top=500-h;
     if(px+w>-30&&px<W+30){
-      if(lm){if(!lit){(i===1?bellasArtes:i===4?catedralCG:i===7?catalinas:i===10?alcaldia:i===16?museoArte:i===19?plazaCentro:i===27?cimatec:i===32?criollo:gobierno)(px+w/2,500);if(i===27){cmX=px+w/2;if(px+w/2>60&&px+w/2<W-60)cmOn=true}if((i===10||i===22)&&px+w/2>70&&px+w/2<W-70)wiOn=true;if((i===7||i===19)&&px+w/2>70&&px+w/2<W-70)mlOn=true}else cgLmLit(i,px+w/2)}
+      if(lm){if(!lit){(i===1?bellasArtes:i===4?catedralCG:i===7?((a,b)=>{catalinas(a+25,b);const ix=a-56;x.save();x.translate(ix,b);x.scale(.6,.6);x.translate(-ix,-b);x.fillStyle='#7aa84a';x.beginPath();x.ellipse(ix,b-1,52,7,0,0,7);x.fill();india(ix,b);x.restore();if(ix>50&&ix<W-50)inOn=true}):i===10?alcaldia:i===16?museoArte:i===19?plazaCentro:i===27?cimatec:i===32?criollo:gobierno)(px+w/2,500);if(i===27){cmX=px+w/2;if(px+w/2>60&&px+w/2<W-60)cmOn=true}if((i===10||i===22)&&px+w/2>70&&px+w/2<W-70)wiOn=true;if((i===7||i===19)&&px+w/2>70&&px+w/2<W-70)mlOn=true}else cgLmLit(i,px+w/2)}
       else if(tree){if(!lit)shadeTree(px+w/2,500,20+hash(i)*6)}
       else{const c=CGB[i%CGB.length];
         if(!lit){x.fillStyle=c;x.fillRect(px,top,w,h);x.fillStyle='#fbf6ec';x.fillRect(px-1,top,w+2,3.5);for(let q=px+1;q<px+w-1;q+=3)x.fillRect(q,top-3,1.4,3);x.fillRect(px-1,top-4,w+2,1.2);x.fillStyle='#00000018';x.fillRect(px+w-4,top+4,4,h-4)}
@@ -1194,7 +1196,7 @@ function cgLmLit(i,cx){x.fillStyle='#ffd98a';if(i===4){x.beginPath();x.arc(cx,43
   else if(i===10){const L=cx-55,bw=110/8;for(let k=0;k<8;k++)if(hash(k+11)<.6)x.fillRect(L+k*bw+bw/2-3.5,445,7,14);if(XMAS)alcXmas(cx)}
   else if(i===16){for(let k=0;k<4;k++)if(hash(k+5)<.6){x.beginPath();x.roundRect(cx-35+k*21,453,12,17,[6,6,0,0]);x.fill()}}
   else if(i===1){x.save();x.shadowColor='#ffd98a';x.shadowBlur=6;for(let r=0;r<3;r++)for(let k=0;k<3;k++)vitral(cx+1+k*13,451+r*16,10,12,r*3+k,1);x.restore()}
-  else if(i===7){x.save();x.translate(cx,500);x.scale(1.35,1.35);x.translate(-cx,-500);x.fillRect(cx-10,483,22,17);x.fillStyle='#9fb4ff';for(const sx of[cx-20,cx+20]){x.beginPath();x.arc(sx,458,2.4,0,7);x.fill()}x.restore()}
+  else if(i===7){cx+=25;x.save();x.translate(cx,500);x.scale(1.35,1.35);x.translate(-cx,-500);x.fillRect(cx-10,483,22,17);x.fillStyle='#9fb4ff';for(const sx of[cx-20,cx+20]){x.beginPath();x.arc(sx,458,2.4,0,7);x.fill()}x.restore()}
   else if(i===19){x.fillRect(cx-11,485,22,15);x.save();x.globalAlpha*=.55;x.fillStyle='#bff0e6';x.fillRect(cx-36,448,22,22);x.fillRect(cx+14,448,22,22);x.restore();x.save();x.fillStyle='#ff4a52';x.shadowColor='#ff3040';x.shadowBlur=8;x.font='italic 700 8px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Plaza',cx+1,440);x.fillText('Centro',cx-1,454);x.restore()}
   else if(i===27){const L=cx-38;for(let k=0;k<3;k++){const wx=L+8+k*21;if(hash(k+40)<.7){x.beginPath();x.roundRect(wx,450,14,14,[7,7,0,0]);x.fill()}if(hash(k+44)<.6)x.fillRect(wx,479,14,16)}}
   else if(i===32){x.fillRect(cx-5,484,10,16)}
@@ -1219,7 +1221,7 @@ function india(cx,base){x.fillStyle='#b9b2a2';x.beginPath();x.ellipse(cx,base-3,
 function pina(px,py){x.fillStyle='#7a5a2e';x.beginPath();x.ellipse(px,py-4.5,3.6,5,0,0,7);x.fill();x.strokeStyle='#5a4220';x.lineWidth=.5;x.beginPath();x.moveTo(px-3,py-7);x.lineTo(px+3,py-2);x.moveTo(px+3,py-7);x.lineTo(px-3,py-2);x.stroke();
   x.fillStyle='#4d6a3a';for(const a of[-.6,0,.6]){x.beginPath();x.moveTo(px-1,py-9);x.lineTo(px+Math.sin(a)*5,py-15);x.lineTo(px+1,py-9);x.fill()}}
 // Reloj de flores: a big tilted disc with a cream rim, a ring of planted flowers, bronze relief faces and big red hands.
-function reloj(cx,base){x.save();x.translate(cx,base);x.scale(.62,.62);x.translate(-cx,-base);relojB(cx,base);x.restore()}
+function reloj(cx,base){x.save();x.translate(cx,base);x.scale(.7,.7);x.translate(-cx,-base);relojB(cx,base);x.restore()}
 function relojB(cx,base){const cy=base-30,rx=36,ry=24,tl=-.12;
   x.fillStyle='#bfb59f';x.fillRect(cx-6,base-12,12,12);x.fillStyle='#d8cdb4';x.beginPath();x.moveTo(cx-16,base);x.lineTo(cx-8,base-14);x.lineTo(cx+8,base-14);x.lineTo(cx+16,base);x.fill();
   x.save();x.translate(cx,cy);x.rotate(tl);
@@ -1561,16 +1563,15 @@ function cgFront(){const so=streetX();
   for(let r=0;r<8;r++){const y=GROUND+4+r*7.5;for(let c=-2;c<26;c++){const cxx=c*16-o,band=r===3||((c+c0)%6+6)%6===0;x.fillStyle=band?'#6b6e70':hash(c+c0+r*41)>.5?'#ece5d3':'#e4dcc8';x.fillRect(cxx+.5,y+.5,15,6.5)}}
   x.fillStyle='#b8b0a0';x.fillRect(-20,GROUND,W+40,4);
   for(let i=0;i<3;i++){const bx=wrap(i*220+40-so,660)-60;if(bx>-60&&bx<W+20){x.fillStyle='#8a3a28';x.fillRect(bx,GROUND+1,46,4);for(let k=0;k<6;k++){x.fillStyle=k%2?'#3f8a4e':'#4f9a58';x.beginPath();x.arc(bx+4+k*7.6,GROUND,4,Math.PI,0);x.fill()}x.fillStyle='#ffd23d';x.beginPath();x.arc(bx+10,GROUND-2,1.2,0,7);x.arc(bx+33,GROUND-1,1.2,0,7);x.fill()}}
-  for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx>-20&&lx<W+20&&!(cmX!==null&&Math.abs(lx-cmX)<52))cgLamp(lx)}
+  for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx>-20&&lx<W+20&&!(cmX!==null&&Math.abs(lx-cmX)<52)&&!(cgPlaza==='reloj'&&Math.abs(lx-cgPlazaX)<34))cgLamp(lx)}
   for(let i=0;i<2;i++){const bx=wrap(i*320+170-so,640)-40;if(bx>-30&&bx<W+10)bench(bx,GROUND+24)}
   {const bx=wrap(760-so,1300)-120;if(bx>-80&&bx<W+10)baranda(bx,GROUND+26)}
   {const cx=wrap(1380-so,2300)-120;if(cx>-60&&cx<W+60){x.save();x.translate(cx,GROUND+32);x.scale(.72,.72);clasico(0,0,hash(Math.floor((1380-so)/2300)+3)<.5?'#a8243e':'#e8b23a');x.restore()}}
   {const cx=wrap(1020-so,1500)-120;if(cx>-60&&cx<W+60){x.save();x.translate(cx,GROUND+30);x.scale(.72,.72);x.translate(-cx,-(GROUND-3));frutas(cx);x.restore()}}
-  rlOn=false;{const rx=wrap(130-so,1000)-90;if(rx>-50&&rx<W+50){x.save();x.translate(rx,GROUND+30);x.scale(.72,.72);x.translate(-rx,-GROUND);relojB(rx,GROUND);x.restore();rlOn=rx>40&&rx<W-40}}
   lbOn=false;{const cx=wrap(520-so,1000)-120;if(cx>-60&&cx<W+60){x.save();x.translate(cx,GROUND+34);x.scale(1,1);x.translate(-cx,-(GROUND-3));limberStand(cx);x.restore();lbOn=cx>30&&cx<W-70}}
   {const kx=wrap(300-so,1700)-60;if(kx>-20&&kx<W+20)kmPost(kx,GROUND+22)}
   mjOn=false;for(const tr of trees){if(CGST[(tr.seed*97|0)%CGST.length][4]!=='bar'||GROUND-tr.g-tr.gp<44)continue;const bx=tr.x+TW+6;if(bx<-20||bx>W+20)continue;mojitoBoard(bx,GROUND+16);if(bx>60&&bx<W-60)mjOn=true}
-  afOn=false;inOn=false;{const ax=wrap(2000-so,2600)-120;if(ax>-120&&ax<W+20){alFresco(ax);afOn=ax>20&&ax<W-130}const ix=ax+210;if(ix>-60&&ix<W+60){x.save();x.translate(ix,GROUND+4);x.scale(.72,.72);x.translate(-ix,-GROUND);x.fillStyle='#7aa84a';x.beginPath();x.ellipse(ix,GROUND-1,56,8,0,0,7);x.fill();india(ix,GROUND);x.restore();inOn=ix>50&&ix<W-50}}
+  afOn=false;{const ax=wrap(2000-so,2600)-120;if(ax>-120&&ax<W+20){alFresco(ax);afOn=ax>20&&ax<W-130}}
   pgOn=false;for(let i=0;i<5;i++){const cx=wrap(120+i*19-so,560)-30;if(cx>-20&&cx<W+20)pigeon(cx,GROUND+(i%2?14:5),i);if(i===2&&cx>120&&cx<W-40)pgOn=true}
   vcOn=false;if(XMAS&&mode!=='hurricane'){const vx=vochoX(so);if(vx>-60&&vx<W+60){x.save();x.translate(vx,GROUND+34);x.scale(.72,.72);vocho();x.restore();vcOn=vx>40&&vx<W-60}}
   trOn=false;if(mode!=='hurricane'){const tx=wrap(1300-so*1.4,1700)-140;if(tx>-110&&tx<W+10){x.save();x.translate(tx,GROUND+44);x.scale(.8,.8);trolley(0,0);x.restore();trOn=tx>0&&tx<W-100}}}
@@ -1613,16 +1614,16 @@ function cbBack(off){
   cbOn.ferry=false;{const fx=wrap(W+60-t*.14,1500)-80;if(fx>-70&&fx<W+20){cbFerry(fx,303);cbOn.ferry=fx>30&&fx<W-80}}
   for(let k=0;k<4;k++){const bx=cbBoatX(k);if(bx>-30&&bx<W+30)sailboat(bx,322+k*9+(k%2)*6,.7+k*.12)}
   {const cx=wrap(1200-off*.5,2600)-120;if(cx>-120&&cx<W+40)catamaran(cx,392)}
-  cbOn.dakiti=false;{const bx=wrap(700-off*.4,2300)-100;if(bx>-90&&bx<W+20){dakitiBar(bx,372);cbOn.dakiti=bx>30&&bx<W-90}}
+  cbOn.dakiti=false;cbOn.papi=false;{const bx=wrap(700-off*.4,2300)-100;if(bx>-90&&bx<W+20){dakitiBar(bx,372);cbOn.dakiti=bx>30&&bx<W-90}const ex=bx+96,dx=wrap(350-off*.55,3000)-130;if(ex>-70&&ex<W+20&&mode!=='hurricane'&&!(dx<ex+70&&dx+150>ex-20)){x.save();x.translate(ex,384);x.scale(1.15,1.15);papiBoat(0,0,true);x.restore();cbOn.papi=ex>30&&ex<W-70}}
   cbOn.raft=false;{const rx=wrap(1150-off*.4,2300)-110,kx=wrap(900-streetX()*.85,2400)-120,hx=wrap(1700-off*.55,3000)-100;if(rx>-130&&rx<W+20&&!(kx>-110&&kx<W+20)&&!(hx>-90&&hx<W+40)){raftUp(rx,366);cbOn.raft=rx>20&&rx<W-110}}
   {const yx=wrap(1700-off*.4,2300)-100;if(yx>-60&&yx<W+20)yate(yx,352)}
   cbOn.kite=false;{const kx=wrap(W+140-t*.42,2900)-100;if(kx>-40&&kx<W+40&&mode!=='hurricane'&&nightW()<.5){kite(kx,420);cbOn.kite=kx>40&&kx<W-40}}
   cbOn.sabalo=false;{const P=520,ph=t%P,cyc=(t/P)|0;if(ph<70&&mode!=='hurricane'){const sx=40+hash(cyc*3.7)*220;sabalo(sx,430+hash(cyc*1.9)*16,ph/70);cbOn.sabalo=ph>20}}
   for(let i=0;i<5;i++){const px=wrap(i*23+2200-off*.5,2900)-120;if(px>-20&&px<W+20){const h=26+hash(i*7)*16,tl=(hash(i*3)-.5)*.2;x.save();x.translate(px,440);x.rotate(tl);x.fillStyle='#4a3626';x.fillRect(-3.5,-h,7,h);x.fillStyle='rgba(196,98,40,.7)';x.fillRect(-1,-h+4,2,h*.6);x.fillStyle='#ffffff88';x.fillRect(-6,-1,12,1.4);if(i%2===0)tern(1,-h,i*.3);x.restore()}}
   cbOn.hector=false;{const hx=wrap(1700-off*.55,3000)-100;if(hx>-90&&hx<W+40){hector(hx,418);cbOn.hector=hx>30&&hx<W-80}}
-  cbOn.dinghy=false;dkVis=false;{const dx=wrap(350-off*.55,3000)-130,t0=wrap(2600-streetX()*.85,4200)-900;if(dx>-150&&dx<W+20&&(dx+150<t0||dx>t0+960)){dkVis=true;x.save();x.translate(dx-62,404);x.scale(.62,.62);puenteDewey(0,10);x.restore();dinghyDock(dx,404);cbOn.dinghy=dx>0&&dx<W-140}}
+  cbOn.dinghy=false;dkVis=false;{const dx=wrap(350-off*.55,3000)-130,t0=wrap(2600-streetX()*.85,4200)-900;if(dx>-150&&dx<W+20&&(dx+150<t0||dx>t0+960)){dkVis=true;x.save();x.translate(dx-62,404);x.scale(.62,.62);puenteDewey(0,10);x.restore();dinghyDock(dx,404);dockDinghies(dx,404);cbOn.dinghy=dx>0&&dx<W-140}}
   cbOn.turtle=false;{const tx=wrap(W+80-t*.32,1700)-60;if(tx>-40&&tx<W+40&&mode!=='hurricane'){tortuga(tx,438+Math.sin(t/50)*3);snorkel(tx+34,428+Math.sin(t/40)*1.5);cbOn.turtle=tx>40&&tx<W-60}}
-  cbOn.papi=false;{const P=2200,ph=(t+700)%P,bx=W+30-ph*.9;if(bx>-110&&bx<W+30&&mode!=='hurricane'&&nightW()<.6){papiBoat(bx,436);cbOn.papi=bx>40&&bx<W-60}}
+  cbOn.terribles=false;{const mx=wrap(1300-off*.55,3000)-100,dx=wrap(350-off*.55,3000)-130;if(mx>-60&&mx<W+20&&mode!=='hurricane'&&!(dx<mx+60&&dx+150>mx-10)){mako(mx,446+Math.sin(t/35)*.8);cbOn.terribles=mx>30&&mx<W-60}}
   {const px=wrap(W+60-t*.5,1600)-60,py=262+Math.sin(t/40)*4;if(px<W+40&&mode!=='hurricane'&&rainA<.5)pelican(px,py)}
   cbOn.plane=false;{const ax=wrap(W+60-t*.9,3200)-80;if(ax>-60&&ax<W+40&&mode!=='hurricane'){avioneta(ax,120+Math.sin(t/60)*5);cbOn.plane=ax>40&&ax<W-60}}
   // the beach: wet sand, foam that runs up and back
@@ -1722,6 +1723,20 @@ function raftUp(rx,ry){const n=7;for(let k=0;k<n;k++){const bx=rx+k*15,by=ry+k*2
   x.strokeStyle='#ffffffaa';x.lineWidth=.4;x.beginPath();x.moveTo(rx-6,ry+2);x.lineTo(rx-16,ry+8);x.stroke();
   x.fillStyle='#ff9a3d';x.beginPath();x.ellipse(rx+40,ry+13,5,1.6,0,0,7);x.fill();x.fillStyle='#e8508a';x.beginPath();x.ellipse(rx+80,ry+17,2.4,1.2,0,0,7);x.fill();
   x.fillStyle='#7a4a2e';for(const[a,b]of[[rx+28,ry+12],[rx+62,ry+15],[rx+95,ry+19]]){x.beginPath();x.arc(a,b+Math.sin(t/20+a)*.5,1,0,7);x.fill()}}
+// Los Terribles: a Mako center console (about 24 ft), anchored: white hull, console with a black T-top, one outboard, the name on the side
+function mako(mx,my){x.fillStyle='#ffffff55';x.fillRect(mx-6,my+3,52,1);x.strokeStyle='#ffffffa0';x.lineWidth=.5;x.beginPath();x.moveTo(mx-3,my-3);x.lineTo(mx-12,my+6);x.stroke();
+  x.fillStyle='#f6f8fa';x.beginPath();x.moveTo(mx-4,my-6);x.lineTo(mx+40,my-5);x.lineTo(mx+40,my+1);x.quadraticCurveTo(mx+16,my+3.4,mx+3,my+2);x.quadraticCurveTo(mx-2,my-1,mx-4,my-6);x.fill();
+  x.fillStyle='#1f3a5a';x.beginPath();x.moveTo(mx+3,my+.6);x.quadraticCurveTo(mx+16,my+2,mx+40,my-.4);x.lineTo(mx+40,my+.6);x.quadraticCurveTo(mx+16,my+3.2,mx+3.4,my+1.6);x.fill();
+  x.strokeStyle='#c8d0d8';x.lineWidth=.5;x.beginPath();x.moveTo(mx-3,my-7);x.lineTo(mx+38,my-6.4);x.stroke();
+  x.fillStyle='#e8ecf0';x.fillRect(mx+16,my-11,8,6);x.fillStyle='#2a3440';x.fillRect(mx+17,my-11,3,2.4);
+  x.strokeStyle='#c8ccd2';x.lineWidth=.6;x.beginPath();x.moveTo(mx+15,my-6);x.lineTo(mx+15,my-17);x.moveTo(mx+26,my-6);x.lineTo(mx+26,my-17);x.stroke();x.fillStyle='#1a1a1e';x.fillRect(mx+13,my-18.4,15,2);
+  x.fillStyle='#1a1a1e';x.fillRect(mx+40,my-7,3,7);x.fillStyle='#2a2a30';x.fillRect(mx+41,my,1.4,3);x.fillStyle='#f6f8fa';x.fillRect(mx+40.4,my-6,2.2,.8);
+  x.fillStyle='#1f3a5a';x.font='700 2.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LOS TERRIBLES',mx+20,my-2)}
+// inflatable dinghies with outboards tied along the dock, and big silver sábalos hanging around under it
+function dockDinghies(dx,dy){const C=['#9aa4ac','#e8e4da','#7a8a96','#d8d0c0','#8a96a0'];for(let k=0;k<5;k++){const bx=dx+8+k*27,by=dy+15+(k%2)*2.5,bob=Math.sin(t/22+k)*.6;
+    x.strokeStyle='#e8dcc0';x.lineWidth=.4;x.beginPath();x.moveTo(bx+4,by-2+bob);x.lineTo(bx+2,dy+1);x.stroke();
+    x.fillStyle=C[k];x.beginPath();x.roundRect(bx-1,by-2.4+bob,15,4,2);x.fill();x.fillStyle='#00000025';x.fillRect(bx+1,by+.6+bob,11,.8);x.fillStyle='#2a2a30';x.fillRect(bx+13,by-4+bob,2,4);x.fillRect(bx+13.6,by+bob,.8,2)}
+  for(let k=0;k<3;k++){const fx=dx+20+k*44+Math.sin(t/40+k*2)*6,fy=dy+24+(k%2)*3;x.fillStyle='rgba(190,200,210,.55)';x.beginPath();x.ellipse(fx,fy,8,1.8,0,0,7);x.fill();x.beginPath();x.moveTo(fx+7,fy);x.lineTo(fx+11,fy-2);x.lineTo(fx+11,fy+2);x.fill();if((t/30+k*7|0)%9===0){x.fillStyle='rgba(220,230,236,.8)';x.beginPath();x.moveTo(fx-2,fy-1);x.lineTo(fx,fy-4);x.lineTo(fx+2,fy-1);x.fill()}}}
 function dakitiBar(bx,by){x.fillStyle='#ffffff55';x.fillRect(bx-8,by+3,78,1.2);x.fillStyle='#7a7a82';x.fillRect(bx,by,62,4);x.fillStyle='#c8c0b0';x.fillRect(bx-2,by-2,66,3);
   x.fillStyle='#f2d64a';x.fillRect(bx+20,by-20,22,18);x.fillStyle='#2b6fd8';x.fillRect(bx+33,by-15,5,9);x.fillStyle='#2a2a2a';x.fillRect(bx+24,by-14,6,5);x.fillStyle='#e8508a';x.beginPath();x.moveTo(bx+12,by-21);x.lineTo(bx+46,by-24);x.lineTo(bx+46,by-20);x.lineTo(bx+12,by-17);x.fill();
   x.fillStyle='#2ec49a';x.fillRect(bx+8,by-17,12,5);x.strokeStyle='#d8dce0';x.lineWidth=.6;x.beginPath();x.rect(bx+44,by-22,16,20);x.moveTo(bx+44,by-22);x.lineTo(bx+60,by-2);x.moveTo(bx+60,by-22);x.lineTo(bx+44,by-2);x.stroke();x.fillStyle='#f4f1eacc';x.beginPath();x.moveTo(bx+46,by-21);x.quadraticCurveTo(bx+52,by-12,bx+58,by-21);x.fill();
@@ -1745,8 +1760,8 @@ function caballo(hx,hy,c,rc,ph){const l=Math.sin(ph)*2.4;x.strokeStyle=c;x.lineW
   x.strokeStyle=c==='#f0e8dc'?'#b8a890':'#2a1a12';x.lineWidth=1.4;x.beginPath();x.moveTo(hx-7,hy-8);x.quadraticCurveTo(hx-11,hy-5,hx-10,hy);x.moveTo(hx+7,hy-10);x.lineTo(hx+11,hy-16);x.stroke();
   x.fillStyle=rc;x.fillRect(hx-1,hy-17,4.4,8);x.fillStyle='#c8946a';x.beginPath();x.arc(hx+1.2,hy-19,2,0,7);x.fill();x.fillStyle='#2a1a12';x.fillRect(hx-1,hy-21.6,4.4,1.4);x.fillStyle='#3a2a1a';x.fillRect(hx,hy-10,2,5)}
 // easter egg: Stassi's dad's boat, the Escapa, cruising the bay (white flybridge cruiser)
-function papiBoat(bx,by){for(let k=0;k<14;k++){const q=k/13,wx=bx+46+q*70,sp=2+q*7,al=(1-q)*.8;x.fillStyle='rgba(255,255,255,'+al.toFixed(2)+')';x.beginPath();x.ellipse(wx,by+2-sp,3+q*2,1,0,0,7);x.ellipse(wx,by+3+sp*.6,3+q*2,1,0,0,7);x.ellipse(wx+2,by+2.5+Math.sin(t/4+k)*sp*.3,2.4,1.4,0,0,7);x.fill()}
-  x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1;x.beginPath();x.moveTo(bx-4,by+2);x.quadraticCurveTo(bx-9,by+5,bx-6,by+8);x.stroke();
+function papiBoat(bx,by,anc){if(anc){x.fillStyle='#ffffff55';x.fillRect(bx-10,by+3,66,1);x.strokeStyle='#ffffff99';x.lineWidth=.5;x.beginPath();x.moveTo(bx-7,by-4);x.lineTo(bx-16,by+6);x.stroke()}else for(let k=0;k<14;k++){const q=k/13,wx=bx+46+q*70,sp=2+q*7,al=(1-q)*.8;x.fillStyle='rgba(255,255,255,'+al.toFixed(2)+')';x.beginPath();x.ellipse(wx,by+2-sp,3+q*2,1,0,0,7);x.ellipse(wx,by+3+sp*.6,3+q*2,1,0,0,7);x.ellipse(wx+2,by+2.5+Math.sin(t/4+k)*sp*.3,2.4,1.4,0,0,7);x.fill()}
+  if(!anc){x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1;x.beginPath();x.moveTo(bx-4,by+2);x.quadraticCurveTo(bx-9,by+5,bx-6,by+8);x.stroke()}
   // hull: raked bow, rounded stern with a swim platform
   x.fillStyle='#f6f8fa';x.beginPath();x.moveTo(bx-8,by-7);x.lineTo(bx+44,by-9);x.quadraticCurveTo(bx+50,by-6,bx+48,by-1);x.lineTo(bx+52,by-1);x.lineTo(bx+52,by+1);x.lineTo(bx+46,by+2);x.quadraticCurveTo(bx+20,by+5,bx+4,by+3);x.quadraticCurveTo(bx-4,by,bx-8,by-7);x.fill();
   x.fillStyle='#2a2a30';x.beginPath();x.moveTo(bx+4,by+2.2);x.quadraticCurveTo(bx+20,by+4.4,bx+46,by+1.4);x.lineTo(bx+46,by+2.4);x.quadraticCurveTo(bx+20,by+5.6,bx+4,by+3.2);x.fill();
@@ -1757,15 +1772,18 @@ function papiBoat(bx,by){for(let k=0;k<14;k++){const q=k/13,wx=bx+46+q*70,sp=2+q
   x.fillStyle='#1a2230';x.beginPath();x.moveTo(bx+11,by-10);x.quadraticCurveTo(bx+15,by-14.4,bx+24,by-14);x.lineTo(bx+33,by-14);x.quadraticCurveTo(bx+28,by-11,bx+24,by-10);x.fill();x.fillRect(bx+34,by-15,5,6);
   x.fillStyle='#e8ecf0';x.fillRect(bx+16,by-12.4,9,1);
   // flybridge with a beige, clear-sided enclosure and the swooping arch
-  x.fillStyle='#eef2f6';x.fillRect(bx+20,by-19,20,2.4);x.fillStyle='rgba(200,216,224,.7)';x.fillRect(bx+20,by-25,15,6);x.strokeStyle='#a8a090';x.lineWidth=.5;x.strokeRect(bx+20,by-25,15,6);x.beginPath();x.moveTo(bx+25,by-25);x.lineTo(bx+25,by-19);x.moveTo(bx+30,by-25);x.lineTo(bx+30,by-19);x.stroke();
-  x.fillStyle='#d8d0bc';x.beginPath();x.moveTo(bx+18,by-24.4);x.quadraticCurveTo(bx+27,by-28,bx+37,by-25.6);x.lineTo(bx+36,by-24.4);x.fill();
+  x.fillStyle='#eef2f6';x.fillRect(bx+20,by-19,20,2.4);x.fillStyle='rgba(200,216,224,.7)';x.fillRect(bx+20,by-25,15,6);x.strokeStyle='#26262a';x.lineWidth=.6;x.strokeRect(bx+20,by-25,15,6);x.beginPath();x.moveTo(bx+25,by-25);x.lineTo(bx+25,by-19);x.moveTo(bx+30,by-25);x.lineTo(bx+30,by-19);x.stroke();
+  x.fillStyle='#1c1c20';x.beginPath();x.moveTo(bx+18,by-24.4);x.quadraticCurveTo(bx+27,by-28.4,bx+37,by-25.6);x.lineTo(bx+36,by-23.8);x.quadraticCurveTo(bx+27,by-26.4,bx+18.6,by-23.6);x.fill();
   x.strokeStyle='#f6f8fa';x.lineWidth=1.6;x.beginPath();x.moveTo(bx+35,by-19);x.quadraticCurveTo(bx+40,by-28,bx+48,by-24);x.stroke();
   x.strokeStyle='#c8d0d8';x.lineWidth=.6;x.beginPath();x.moveTo(bx+40,by-17);x.lineTo(bx+41,by-19);x.moveTo(bx+42,by-9);x.quadraticCurveTo(bx+45,by-13,bx+44,by-17);x.stroke();
-  // tiny Puerto Rico flag at the stern
-  x.fillStyle='#c8c8c8';x.fillRect(bx+48.6,by-30,.7,8);{const fx=bx+49.3,fy=by-30;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#d8282a';x.fillRect(fx,fy+k*.8,5,.8)}x.fillStyle='#2b5bc4';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+2.4,fy+2);x.lineTo(fx,fy+4);x.fill()}
-  // the name, ESCAPA, with its little sunset
+  // radar dome and antennas on the arch, portholes, stern ladder
+  x.fillStyle='#f6f8fa';x.beginPath();x.ellipse(bx+42,by-26.4,2.6,1.4,0,Math.PI,0);x.fill();x.strokeStyle='#d0d6dc';x.lineWidth=.5;x.beginPath();x.moveTo(bx+46,by-25);x.lineTo(bx+49,by-34);x.moveTo(bx+44.4,by-26);x.lineTo(bx+46,by-33);x.stroke();
+  x.fillStyle='#1a2230';for(const q of[2,6,10])x.beginPath(),x.ellipse(bx+q,by-5,.9,.6,0,0,7),x.fill();x.strokeStyle='#c8d0d8';x.lineWidth=.4;x.beginPath();for(let k=0;k<3;k++){x.moveTo(bx+50,by-1+k*.8);x.lineTo(bx+52,by-1+k*.8)}x.stroke();
+  // tiny Puerto Rico flag at the bow
+  x.fillStyle='#c8c8c8';x.fillRect(bx-6.4,by-17,.7,8);{const fx=bx-6.4,fy=by-17,fl=Math.sin(t/9)*.3;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#d8282a';x.fillRect(fx-5,fy+k*.8+fl*k*.2,5,.8)}x.fillStyle='#5ab4f0';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx-2.4,fy+2);x.lineTo(fx,fy+4);x.fill()}
+  // the name, ESCAPE, with its little sunset
   {const nx=bx+30,ny=by-3.6;x.fillStyle='#f28a2a';x.beginPath();x.arc(nx+8,ny+.8,2,Math.PI,0);x.fill();x.fillStyle='#e8508a';x.fillRect(nx+5.6,ny+.6,4.8,.5);x.fillStyle='#2b6fd8';x.fillRect(nx+5.6,ny+1.2,4.8,.5);
-    x.fillStyle='#1d2a44';x.font='italic 700 3.2px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Escapa',nx,ny+.4)}}
+    x.fillStyle='#1d2a44';x.font='italic 700 3.2px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Escape',nx,ny+.4)}}
 function snorkel(sx,sy){const k=Math.sin(t/6)*2;x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(sx,sy+1,16,2,0,0,7);x.fill();
   x.fillStyle='#e8343a';x.beginPath();x.ellipse(sx,sy,8,2.6,0,0,7);x.fill();x.fillStyle='#c8946a';x.beginPath();x.arc(sx-9,sy-.5,2.4,0,7);x.fill();x.fillStyle='#2ec4e0';x.fillRect(sx-11.5,sy-1.8,3,1.6);
   x.strokeStyle='#ffd23d';x.lineWidth=.9;x.beginPath();x.moveTo(sx-8,sy-2);x.lineTo(sx-7.4,sy-6);x.stroke();x.strokeStyle='#c8946a';x.lineWidth=1.4;x.beginPath();x.moveTo(sx+7,sy);x.lineTo(sx+13,sy-1+k*.4);x.moveTo(sx+7,sy+1);x.lineTo(sx+13,sy+1-k*.4);x.stroke();
@@ -1937,8 +1955,8 @@ function waterfall(wx,top,bot){
 function tower(tx,ty){const S='#a8968c',D='#8a7a70';x.fillStyle=S;x.beginPath();x.moveTo(tx-5,ty+30);x.lineTo(tx-4.2,ty-14);x.lineTo(tx+4.2,ty-14);x.lineTo(tx+5,ty+30);x.fill();
   x.fillStyle=D;x.fillRect(tx+2,ty-14,2.4,44);x.fillStyle='#b8a89c';x.fillRect(tx-5.4,ty-17,10.8,3);for(let k=0;k<4;k++)x.fillRect(tx-5.4+k*3,ty-19.4,1.8,2.6);
   x.fillStyle='#3a3230';for(const[dy,dx]of[[2,-1.4],[2,1],[10,-1.4],[10,1],[18,-1.4],[18,1]])x.fillRect(tx+dx,ty+dy,1,3);
-  x.save();x.translate(tx-3.2,ty-14);const fw=6.2,fh=16,sw=Math.sin(t/40)*.4;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fafafa':'#e8343a';x.fillRect(sw*k*.2,k*fh/5,fw,fh/5+.3)}
-  x.fillStyle='#2a5bb8';x.beginPath();x.moveTo(0,0);x.lineTo(fw,0);x.lineTo(fw/2,fh*.55);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(fw/2,fh*.18,.9,0,7);x.fill();x.restore()}
+  x.save();x.translate(tx-3.2,ty-14);const fw=6.2,fh=16,sw=Math.sin(t/40)*.4;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fafafa':'#e8343a';x.fillRect(k*fw/5,0,fw/5+.2,fh+sw*(k-2))}
+  x.fillStyle='#5ab4f0';x.beginPath();x.moveTo(0,0);x.lineTo(fw,0);x.lineTo(fw/2,fh*.55);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(fw/2,fh*.18,.9,0,7);x.fill();x.restore()}
 function canopy(o,y,c){x.fillStyle=c;const w=360;for(let k=-1;k<2;k++){const sh=k*w-(o%w);for(let i=0;i<9;i++){x.beginPath();x.arc(sh+i*42+10,y-(i%3)*8,26+(i%2)*6,0,7);x.fill()}}}
 function treeFern(px,py,s){x.strokeStyle='#3a5a3e';x.lineWidth=3*s;x.beginPath();x.moveTo(px,py);x.lineTo(px+1,py-58*s);x.stroke();
   x.strokeStyle='#245c44';x.lineWidth=1.4*s;
