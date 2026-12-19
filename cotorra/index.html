@@ -28,6 +28,21 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #card h2{margin:0 0 6px;font-size:30px;line-height:1.05;color:var(--sun);animation:bob 2s ease-in-out infinite}
 #card p{margin:4px 0;font-size:17px}
 #ov.off{display:none}
+#nf,#lb button{pointer-events:auto}
+#nf{margin-top:12px;display:grid;gap:6px;font-size:15px}
+#nf[hidden],#lb[hidden],#rename[hidden]{display:none}
+#nf div{display:flex;gap:6px;justify-content:center}
+#nf input{font:16px Fredoka,sans-serif;padding:8px 12px;border-radius:12px;border:2px solid var(--sun);background:#fff6e0;color:#0c3b2c;width:11em;min-height:44px}
+#nf button,#lb button{font:700 16px Fredoka,sans-serif;border:0;border-radius:12px;background:var(--sun);color:#0c3b2c;padding:0 16px;min-height:44px;cursor:pointer}
+#lb button{background:none;color:var(--ink);text-decoration:underline;min-height:36px;font-weight:500;font-size:14px}
+#nf input:focus-visible,#nf button:focus-visible,#lb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#lb{margin-top:12px;border-top:1px solid #ffffff33;padding-top:8px}
+#lb h3{margin:0 0 4px;font-size:16px;color:var(--sun)}
+#lbl{list-style:none;margin:0;padding:0;font-size:15px;text-align:left}
+#lbl li{display:flex;justify-content:space-between;gap:12px;padding:2px 6px;border-radius:8px}
+#lbl li.me{background:#ffc23d33;color:var(--sun)}
+#lbl li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbn{margin:4px 0 0;font-size:13px;opacity:.8}
 .fact{font-size:15px;opacity:.9;margin-top:10px!important}
 .hint{color:var(--sun);animation:bob 1.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
@@ -38,7 +53,9 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <body>
 <header><h1>¡Vuela, <span>cotorra</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
-<div id="ov"><div id="card"><h2 id="t">¡Vuela, cotorra!</h2><p id="m">Tap, click or press space to flap through El Yunque.</p><p id="s" class="fact"></p><p class="hint" id="hint">✦ tap to start ✦</p></div></div></div></main>
+<div id="ov"><div id="card"><h2 id="t">¡Vuela, cotorra!</h2><p id="m">Tap, click or press space to flap through El Yunque.</p><p id="s" class="fact"></p><p class="hint" id="hint">✦ tap to start ✦</p>
+<form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
+<div id="lb" hidden><h3>Leaderboard</h3><ol id="lbl"></ol><p id="lbn"></p><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
 <footer>Fly through El Yunque, rain or shine. Dodge the palms and the ferns.</footer>
 <script>
 {
@@ -91,11 +108,12 @@ paintSnd();
 SB.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('cotorraSound',sound?'on':'off')}catch(e){}paintSnd();if(sound){unlock();setTimeout(coqui,60)}SB.blur()});
 
 cv.addEventListener('pointerdown',e=>{e.preventDefault();unlock();flap()});
-addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();unlock();flap()}});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,button'))return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();unlock();flap()}});
 
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
 function die(){st='over';t=0;shake=14;flash=1;squawk();say(crashLines,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem('cotorraBest',best)}catch(e){}B.textContent=best}
+  submitScore(score);
   ov.classList.remove('off');show(nb&&score>0?'¡Wepa! New record':'¡Ay, bendito!','Score '+score+'  ·  Récord '+best,fact())}
 
 function step(){
@@ -304,6 +322,32 @@ function drawBird(){
 
 function loop(){step();draw();requestAnimationFrame(loop)}
 reset();fit();S.textContent=fact();loop();
+
+// ---- leaderboard (shared through the artifact's database; only for people signed in to Claude) ----
+const NF=document.getElementById('nf'),NI=document.getElementById('nick'),LB=document.getElementById('lb'),LBL=document.getElementById('lbl'),LBN=document.getElementById('lbn'),RN=document.getElementById('rename');
+let db=null,me=null,nick='',myBest=0,rows=[];
+try{nick=localStorage.getItem('cotorraName')||''}catch(e){}
+function renderBoard(){LBL.replaceChildren(...rows.slice(0,5).map((r,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+  a.textContent=(i+1)+'. '+(String(r.name||'').slice(0,16)||'Cotorra');b.textContent=String(+r.best||0);li.append(a,b);if(r.id===me)li.className='me';return li}));
+  if(!rows.length)LBN.textContent='No scores yet. Be the first!';
+  else if(me&&!rows.slice(0,5).some(r=>r.id===me)&&myBest)LBN.textContent='Your best: '+myBest;
+  else if(LBN.dataset.err!=='1')LBN.textContent='';}
+function askName(){NF.hidden=false;NI.value=nick;}
+async function save(sc){if(!db||!me||!nick)return;const v=Math.max(sc|0,myBest);if(v<1)return;
+  try{await db.doc('scores/'+me).set({name:nick,best:v,at:Date.now()});myBest=v}
+  catch(e){LBN.dataset.err='1';LBN.textContent='Your score could not be saved. Ask the person who shared the game to let you contribute.'}}
+function submitScore(sc){if(!db||!me)return;if(!nick){if(sc>0)askName();return}if(sc>myBest)save(sc)}
+NF.addEventListener('submit',e=>{e.preventDefault();const v=NI.value.trim().slice(0,16);if(!v)return;nick=v;try{localStorage.setItem('cotorraName',nick)}catch(e){}
+  NF.hidden=true;RN.hidden=false;NI.blur();save(Math.max(best,myBest))});
+NF.addEventListener('pointerdown',e=>e.stopPropagation());
+RN.addEventListener('click',()=>{RN.hidden=true;askName();NI.focus()});
+(async()=>{try{db=await window.claude?.use?.('db');if(!db)return;const u=await window.claude.use('user');me=u?await u.id():null;
+  LB.hidden=false;LBN.textContent='Loading leaderboard…';
+  const tm=setTimeout(()=>{if(!rows.length)LBN.textContent='The leaderboard is taking a while to load.'},10000);
+  if(me){try{const d=await db.doc('scores/'+me).get();if(d.exists){const v=d.data();myBest=+v.best||0;if(!nick&&v.name){nick=String(v.name).slice(0,16)}}}catch(e){}}
+  if(me&&!nick)askName();else if(me)RN.hidden=false;
+  db.collection('scores').orderBy('best','desc').limit(10).onSnapshot(sn=>{clearTimeout(tm);rows=sn.docs.map(d=>({id:d.id,...d.data()}));renderBoard()},
+    ()=>{clearTimeout(tm);LBN.textContent='The leaderboard could not load.'})}catch(e){}})();
 window.claude?.hot?.snapshot?.(()=>({best}));
 }
 </script>
