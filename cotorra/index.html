@@ -23,6 +23,9 @@
 :root{color-scheme:dark;--bg:#0c3b2c;--ink:#fff6e0;--sun:#ffc23d;--red:#e8343a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+/* Taps must never select the page (iOS paints it blue, as if copying) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input{-webkit-user-select:text;user-select:text}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px 6px;max-width:560px;width:100%;margin:0 auto}
 h1{font-size:clamp(26px,6vw,40px);line-height:1.05;margin:0;font-weight:700;color:var(--sun)}
@@ -1643,7 +1646,8 @@ function roofBar(tr,lit,az){const {x:px}=tr,b=tr.g+tr.gp,sd=tr.seed,cx=px+TW/2,C
   // street level: open front with stools
   const dy=GROUND-26;x.fillStyle='#22262a';x.fillRect(px+2,dy,TW-4,26);x.fillStyle='#ffd98a55';x.fillRect(px+4,dy+3,TW-8,10);x.fillStyle='#8a5a3a';x.fillRect(px+4,dy+14,TW-8,3);x.fillStyle='#c0c0c0';for(let k=0;k<4;k++)x.fillRect(px+7+k*8,dy+17,1,8)}
 // a building in front of CIMATEC goes see-through (outlined so it still reads as an obstacle)
-function cmOverlay(){if(cmX===null||cmX<-60||cmX>W+60)return;const R0=cmX-46,R1=cmX+46,RT=GROUND-72;for(const tr of trees){const b=tr.g+tr.gp,ox=tr.x-4,ox2=tr.x+TW+4;if(ox2<R0||ox>R1)continue;
+const CM_SEE=false;// true: CIMATEC shows through obstacles passing in front of it
+function cmOverlay(){if(!CM_SEE||cmX===null||cmX<-60||cmX>W+60)return;const R0=cmX-46,R1=cmX+46,RT=GROUND-72;for(const tr of trees){const b=tr.g+tr.gp,ox=tr.x-4,ox2=tr.x+TW+4;if(ox2<R0||ox>R1)continue;
     const top=Math.max(b-16,RT);x.save();x.beginPath();x.rect(Math.max(ox,R0-4),top,Math.min(ox2,R1+4)-Math.max(ox,R0-4),GROUND-top);x.clip();x.globalAlpha=.8;cimatec(cmX,GROUND);x.restore();
     x.strokeStyle='#2a2f3a';x.lineWidth=1.4;x.setLineDash([3,2]);x.strokeRect(tr.x-2.3,b+1,TW+4.6,GROUND-b-1);x.setLineDash([])}}
 function cgCables(){const T=trees.slice().sort((a,b)=>a.x-b.x);x.save();cmClip();x.globalAlpha=.75;x.strokeStyle='#2a2a30';x.lineWidth=.7;
