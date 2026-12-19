@@ -119,7 +119,7 @@ const bestKey=()=>mode==='medium'?'cotorraBest':'cotorraBest_'+mode;
 let best=0;function loadBest(){best=0;try{best=+localStorage.getItem(bestKey())||0}catch(e){}}loadBest();
 B.textContent=best;
 let wind=0,st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
-let items=[],pw={caf:0,coq:0,pit:0},pops=[],bs=1,blk=0,blkDone=true,blkV=0,eyeS=0,eyeT=0,eyeV=0,chRun=null,chDone=true,snap=null;
+let items=[],pw={caf:0,coq:0,pit:0},pops=[],bs=1,blk=0,blkDone=true,blkV=0,eyeS=0,eyeT=0,eyeV=0,chRun=null,chDone=true,snap=null,snapY=0;
 const FRUITS=['guayaba','quenepa','pastelillo'],POWERS=['cafe','coqui','pitorro'];
 
 const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Mano, se me fue la guagua!','Sentí el boom, pero no del perreo intenso 😔','¡Por gente como tú es que ando en peligro de extinción! 😤','¡Me escocoté! 🤕','¡Me fui de jocico!','¡Acho, qué vergüenza, y yo janguiando!','¡Fuácata! Directo al piso','¡Esto seguro es culpa de LUMA!','¡Ay bendito, llamen a mami!','¡Me espetaté, puñeta!','¡Se formó el revolú!','¡Ay, que me dio el patatú!','¡Mano, me jodí la nota!','¡Ni el mofongo me revive!','¡Pásenme el pitorro pa\' bregar con este dolor! 🥃','¡Necesito un palo de pitorro, puñeta! 🥃','¡Esto no se arregla ni con pitorro de coco! 🥥🥃','¡Ay, mi madre, tráiganme Vicks y pitorro!'];
@@ -3712,13 +3712,16 @@ function chupacabras(cx,fy){const ph=t*.45,lg=Math.sin(ph)*7;x.save();x.globalAl
 
 // ── Compartir: tarjeta con la foto y "foto de Guayaba" ──
 const PLACE_N={yunque:'El Yunque',sanjuan:'el Viejo San Juan',caguas:'Caguas',culebra:'Culebra',camuy:'las Cavernas de Camuy',biobay:'la Bahía Bioluminiscente',ponce:'Ponce',rincon:'Rincón'};
-function takeSnap(){try{snap=document.createElement('canvas');snap.width=cv.width;snap.height=cv.height;snap.getContext('2d').drawImage(cv,0,0)}catch(e){snap=null}}
+function takeSnap(){snapY=bird.y;try{snap=document.createElement('canvas');snap.width=cv.width;snap.height=cv.height;snap.getContext('2d').drawImage(cv,0,0)}catch(e){snap=null}}
 function rr(g,a,b,w,h,r){g.beginPath();g.moveTo(a+r,b);g.arcTo(a+w,b,a+w,b+h,r);g.arcTo(a+w,b+h,a,b+h,r);g.arcTo(a,b+h,a,b,r);g.arcTo(a,b,a+w,b,r);g.closePath()}
 function shareURL(){const m=document.querySelector('meta[property="og:url"]');return (m&&m.content)||location.href}
 function outfitName(){const o=OUTFITS.find(o=>o.id===outfit);return o&&o.id!=='none'?o.label:''}
 function makeCard(photo){const c=document.createElement('canvas'),g=c.getContext('2d'),F='Fredoka,sans-serif',pn=PLACE_N[place]||place;
   if(photo){c.width=720;c.height=860;g.fillStyle='#fffdf6';g.fillRect(0,0,720,860);g.save();g.shadowColor='#0003';g.shadowBlur=30;g.fillStyle='#fffdf6';g.fillRect(40,40,640,780);g.restore();
-    if(snap){const s=snap.width/W,by=Math.max(0,Math.min(H-300,bird.y-150));g.drawImage(snap,0,by*s,300*s,300*s,70,70,580,580)}
+    if(snap){const s=snap.width/W,by=Math.max(0,Math.min(H-300,bird.y-150));g.drawImage(snap,0,by*s,300*s,300*s,70,70,580,580);
+      // she flew off the top of the screen: bring her back into the picture, peeking in from the top
+      if(snapY<-14){const k=580/300,sx=x,sy=bird.y,sa=bird.a;g.save();g.beginPath();g.rect(70,70,580,580);g.clip();g.translate(70,70);g.scale(k,k);g.translate(0,-by);
+        try{x=g;bird.y=by+34;bird.a=.15;drawBird()}catch(e){}finally{x=sx;bird.y=sy;bird.a=sa;g.restore()}}}
     g.strokeStyle='#0002';g.lineWidth=2;g.strokeRect(70,70,580,580);g.fillStyle='#2f5e3e';g.font='600 46px '+F;g.textAlign='center';g.fillText('Guayaba en '+pn.replace(/^el |^la |^las /,''),360,716);
     g.font='500 30px '+F;g.fillStyle='#7a6a50';g.fillText(score+' pts'+(outfitName()?' · '+outfitName():'')+' · ¡Vuela, Guayaba!',360,772);return c}
   c.width=720;c.height=1180;const bg=g.createLinearGradient(0,0,0,1180);bg.addColorStop(0,'#0c3b2c');bg.addColorStop(1,'#14593f');g.fillStyle=bg;g.fillRect(0,0,720,1180);
