@@ -42,6 +42,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #card{font-size:clamp(10px,2.7cqh,16px);width:min(90%,21em);max-height:100%;background:#0c3b2cec;border:2px solid var(--sun);border-radius:1.2em;padding:1em 1.1em 1.05em;box-shadow:0 0 30px #ffc23d44;display:flex;flex-direction:column;gap:.55em}
 #card h2{margin:0;font-size:1.75em;line-height:1.05;color:var(--sun);animation:bob 2s ease-in-out infinite}
 #card p{margin:0}
+#card h2 span{color:var(--red)}
+#q{align-self:center;max-width:100%;background:#fffdf5;color:#e8343a;font-weight:700;font-size:.95em;line-height:1.25;border:2px solid #9ff0c0;border-radius:1em;padding:.3em .85em;text-wrap:balance}
+#q[hidden]{display:none}
 #m{font-size:.95em;line-height:1.3}
 .hint{color:var(--sun);font-size:.9em;animation:bob 1.2s ease-in-out infinite}
 .fact{font-size:.8em;line-height:1.35;opacity:.92;background:#ffffff12;border-radius:.8em;padding:.45em .75em;text-wrap:pretty}
@@ -86,7 +89,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <body>
 <header><h1>¡Vuela, <span>Guayaba</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
-<div id="ov"><div id="card"><h2 id="t">¡Vuela, Guayaba!</h2><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p class="hint" id="hint">✦ tap to start ✦</p><p id="s" class="fact"></p>
+<div id="ov"><div id="card"><h2 id="t">¡Vuela, <span>Guayaba</span>!</h2><p id="q" hidden></p><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p class="hint" id="hint">✦ tap to start ✦</p><p id="s" class="fact"></p>
 <div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque">Yunque</button><button type="button" data-p="sanjuan">VSJ</button><button type="button" data-p="caguas">Caguas</button><button type="button" data-p="culebra">Culebra</button><button type="button" data-p="camuy">Camuy</button><button type="button" data-p="biobay">Bio Bay</button><button type="button" data-p="ponce">Ponce</button></div>
 <div id="lv" role="group" aria-label="Level"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button><button type="button" data-m="hurricane">Huracán</button></div>
 <div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button></div>
@@ -111,6 +114,7 @@ B.textContent=best;
 let wind=0,st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
 let items=[],pw={caf:0,coq:0,pit:0},pops=[],bs=1,blk=0,blkDone=true,blkV=0,eyeS=0,eyeT=0,eyeV=0,chRun=null,chDone=true,snap=null;
 const FRUITS=['guayaba','quenepa','pastelillo'],POWERS=['cafe','coqui','pitorro'];
+const DEMI=['¡Like a skyscraper! 🏙️🎤 Demi Lovato estaría orgullosa','Sorry not sorry, soy la mejor cotorra 💅🎤'];
 const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Mano, se me fue la guagua!','Sentí el boom, pero no del perreo intenso 😔','¡Por gente como tú es que ando en peligro de extinción! 😤','¡Me escocoté! 🤕','¡Me fui de jocico!','¡Acho, qué vergüenza, y yo janguiando!','¡Fuácata! Directo al piso','¡Esto seguro es culpa de LUMA!','¡Ay bendito, llamen a mami!','¡Me espetaté, puñeta!','¡Se formó el revolú!','¡Ay, que me dio el patatú!','¡Mano, me jodí la nota!','¡Ni el mofongo me revive!','¡Pásenme el pitorro pa\' bregar con este dolor! 🥃','¡Necesito un palo de pitorro, puñeta! 🥃','¡Esto no se arregla ni con pitorro de coco! 🥥🥃','¡Ay, mi madre, tráiganme Vicks y pitorro!'];
 const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Eso es, puñeta!','¡Qué chulería!','¡Acho, qué nítido!','¡Esto está más bueno que un mofongo!','¡Más rápida que el tapón de la Baldorioty… mentira, eso no se mueve!','¡Volando sin Waze, puñeta!','¡Ni el corillo me alcanza!','¡Estoy más prendía que arbolito en Navidad!','¡Chacho, qué talento tengo!','¡Ay, que no me quiten la corona!'];
 const braggyYQ=braggy.concat(['¡Esta neblina está más espesa que el asopao de abuela!','¡Coquí, cállate que son las 3 de la mañana! 🐸','¡Aquí llueve más que en novela de Telemundo!','¡Ni la boa me alcanza, y eso que es largota!']),
@@ -215,7 +219,7 @@ function flap(){
   if(st==='play'){bird.v=FLAP;whoosh()}
   else if(st==='over'&&t>30){reset();ov.classList.remove('off');show('¡Vuela, Guayaba!',msg(),fact())}
 }
-function show(a,b,c){T.textContent=a;M.textContent=b;S.textContent=c;HI.hidden=st==='over';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh}
+function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.textContent='🦜 '+talk.s}M.textContent=b;S.textContent=c;HI.hidden=st==='over';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh}
 
 let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
 // Wake audio inside a tap: create/resume the context, and ask iOS to play even with the silent switch on.
@@ -541,7 +545,7 @@ for(const ev of['pointerup','touchend','click','keydown'])addEventListener(ev,un
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,button'))return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();unlock();flap()}});
 
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
-function die(){takeSnap();st='over';t=0;shake=14;flash=1;squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:place==='ponce'?crashPC:crashYQ,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
+function die(){takeSnap();st='over';t=0;shake=14;flash=1;squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(Math.random()<.06?['¡Me dio un Heart Attack! 💔 Demi Lovato, cántamela 🎤']:place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:place==='ponce'?crashPC:crashYQ,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best;try{paintOf()}catch(e){}}
   submitScore(score);
   ov.classList.remove('off');show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?'¡Ay, bendito!':'Doña Guayaba se jodió'),'Score '+score+'  ·  Récord '+best,fact())}
@@ -554,7 +558,7 @@ function step(){
     bird.v+=GRAV;bird.y+=bird.v;bird.a=Math.max(-.5,Math.min(1.1,bird.v/9));
     if(t%4===0)parts.push({x:BX-14,y:bird.y+4,vx:-speed()*.6,vy:(Math.random()-.5)*.6,l:1,c:t%8?'#ffe08a':'#ff7ab0',r:Math.random()*1.6+1});
     const sp=speed();for(const tr of trees){tr.x-=sp;
-      if(!tr.done&&tr.x+TW<BX){tr.done=true;score+=pw.pit?2:1;pop=1;plink();if(nightW()>.5&&!nightSaid){nightSaid=true;say(['¡Soy una gárgola!'],110)}else if(score%5<(pw.pit?2:1)){const B=place==='sanjuan'?braggySJ:place==='culebra'?braggyCB:place==='caguas'?braggyCG:place==='camuy'?braggyCY:place==='biobay'?braggyBB:place==='ponce'?braggyPC:braggyYQ;brag(score===100&&place!=='camuy'&&place!=='biobay'?['¡Diablo, si sigo así ya mismo nos dan la estadidad! 😂']:mode==='hurricane'?B.concat(['¡Ni el huracán me para!','¡El miedo lo dejamos en la gaveta!','¡Compré pan, agua y Spam! Estoy lista 🥫','¡Hasta el gato de la vecina pasó volando! 🐈💨']):B)}burst(tr.x+TW,tr.g+tr.gp/2,10,flowers,2)}
+      if(!tr.done&&tr.x+TW<BX){tr.done=true;score+=pw.pit?2:1;pop=1;plink();if(nightW()>.5&&!nightSaid){nightSaid=true;say(['¡Soy una gárgola!'],110)}else if(score%5<(pw.pit?2:1)){const B=place==='sanjuan'?braggySJ:place==='culebra'?braggyCB:place==='caguas'?braggyCG:place==='camuy'?braggyCY:place==='biobay'?braggyBB:place==='ponce'?braggyPC:braggyYQ;brag(score===100&&place!=='camuy'&&place!=='biobay'?['¡Diablo, si sigo así ya mismo nos dan la estadidad! 😂']:mode==='hurricane'?B.concat(DEMI,['¡Ni el huracán me para!','¡El miedo lo dejamos en la gaveta!','¡Compré pan, agua y Spam! Estoy lista 🥫','¡Hasta el gato de la vecina pasó volando! 🐈💨']):B.concat(DEMI))}burst(tr.x+TW,tr.g+tr.gp/2,10,flowers,2)}
       if(place==='camuy'?cyHit(tr):BX+12*bs>tr.x&&BX-12*bs<tr.x+TW&&(bird.y-10*bs<tr.g||bird.y+10*bs>tr.g+tr.gp)){if(pw.caf>0)pw.caf=Math.max(pw.caf,2);else{die();break}}}
     if(trees[0].x<-TW-60){trees.shift();addTree(trees[trees.length-1].x+SPACING)}
     if(st==='play')itemStep(sp);
@@ -691,7 +695,7 @@ function draw(){
   for(const m of motes){x.globalAlpha=.5+.4*Math.sin(t/25+m.p);x.fillStyle=m.c;x.beginPath();x.arc(m.x,m.y+Math.sin(t/30+m.p)*6,1.4,0,7);x.fill()}x.globalAlpha=1;
   for(const p of parts){x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;if(p.f){x.save();x.translate(p.x,p.y);x.rotate(p.l*6);x.beginPath();x.ellipse(0,0,p.r*1.6,p.r*.8,0,0,7);x.fill();x.restore()}else star4(p.x,p.y,p.r*(.6+p.l*.6))}x.globalAlpha=1;
   drawBird();
-  if(talk&&talk.l>0&&blkV<.01)bubble(talk.s);
+  if(talk&&talk.l>0&&blkV<.01&&st!=='over')bubble(talk.s);
   // rain + rain dimming
   if(rainA>.02){x.fillStyle='rgba(40,70,80,'+dim+')';x.fillRect(-20,-20,W+40,H+40);
     x.strokeStyle='rgba(225,240,245,'+(.55*rainA)+')';x.lineWidth=1.2;x.beginPath();
@@ -699,7 +703,7 @@ function draw(){
   // low foreground mist drifting
   const fm=x.createLinearGradient(0,GROUND-40,0,GROUND+10);fm.addColorStop(0,'#ffffff00');fm.addColorStop(1,'rgba(235,248,240,'+(.35+.15*Math.sin(t/90))+')');x.fillStyle=fm;x.fillRect(-20,GROUND-40,W+40,50);
   if(chRun&&place==='camuy')chupacabras(chRun.x,GROUND+42);if(vjRun&&place==='ponce')vejigante(vjRun.x,GROUND+40,vjRun.c);
-  blackout();if(talk&&talk.l>0&&blkV>=.01)bubble(talk.s);
+  blackout();if(talk&&talk.l>0&&blkV>=.01&&st!=='over')bubble(talk.s);
   if(st==='play'||st==='over'&&score>0){const s=1+pop*.5;x.save();x.translate(W/2,62);x.scale(s,s);x.font='700 46px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='#0c3b2c';x.strokeText(score,0,0);x.fillStyle=pop>.3?'#fff6e0':'#ffc23d';x.fillText(score,0,0);x.restore()}
   if(st==='play')pwHud();
   x.restore();
