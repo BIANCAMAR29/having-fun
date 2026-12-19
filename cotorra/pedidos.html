@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pide tu pueblo · ¡Vuela, Guayaba!</title>
+<meta name="description" content="¿Qué pueblo quieres ver en ¡Vuela, Guayaba!? Pídelo aquí.">
+<meta property="og:title" content="Pide tu pueblo · ¡Vuela, Guayaba!">
+<meta property="og:description" content="¿Qué pueblo quieres ver en ¡Vuela, Guayaba!? Pídelo aquí.">
+<meta property="og:image" content="https://biancamar29.github.io/having-fun/cotorra/thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c3b2c;--ink:#fff6e0;--sun:#ffc23d;--red:#e8343a;--cielo:#6cc0ee;--card:#134a37}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+main{width:100%;max-width:520px;padding:18px 16px 28px;display:grid;gap:16px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.05;margin:0;color:var(--sun)}
+h1 span{color:var(--red)}
+.sub{margin:4px 0 0;opacity:.85}
+a{color:var(--sun)}
+.box{background:var(--card);border:2px solid #ffffff22;border-radius:18px;padding:16px}
+.box h2{margin:0 0 10px;font-size:19px;color:var(--sun)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+label:first-of-type{margin-top:0}
+label small{font-weight:500;opacity:.7}
+select,textarea,input{width:100%;font:16px Fredoka,system-ui,sans-serif;color:var(--ink);background:#0c3b2c;border:2px solid #ffffff33;border-radius:12px;padding:10px 12px}
+select:focus,textarea:focus,input:focus{outline:none;border-color:var(--sun)}
+textarea{min-height:96px;resize:vertical}
+#otro{margin-top:8px}
+.ct{font-size:12px;opacity:.6;text-align:right}
+button{margin-top:14px;width:100%;font:700 18px Fredoka,sans-serif;color:#3a2600;background:var(--sun);border:0;border-radius:999px;min-height:48px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#msg{margin:10px 0 0;min-height:1.5em;font-weight:700}
+#msg.ok{color:#9ff0b8}#msg.err{color:#ffb3a8}
+.ya{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.ya li{background:#0c3b2c;border:1.5px solid var(--cielo);border-radius:999px;padding:2px 10px;font-size:14px}
+#top{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+#top li{display:grid;grid-template-columns:1.6em 1fr auto;gap:8px;align-items:center}
+#top .bar{height:10px;border-radius:999px;background:var(--cielo);margin-top:2px}
+#top b{color:var(--sun)}
+.back{text-align:center}
+.back a{display:inline-block;font-weight:700;text-decoration:none;border:2px solid var(--sun);border-radius:999px;padding:8px 18px}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Pide tu <span>pueblo</span> 💚🇵🇷</h1>
+  <p class="sub">Guayaba quiere volar por toda la isla. ¿Pa’ dónde la mandamos ahora? Dinos tu pueblo y qué cosas no pueden faltar.</p>
+</header>
+
+<section class="box">
+  <h2>Ya Guayaba vuela por:</h2>
+  <ul class="ya">
+    <li>El Yunque</li><li>Viejo San Juan</li><li>Caguas</li><li>Culebra</li><li>Camuy</li><li>Bio Bay</li><li>Ponce</li><li>Rincón</li>
+  </ul>
+</section>
+
+<form class="box" id="f" novalidate>
+  <h2>Tu pedido</h2>
+  <label for="pueblo">Pueblo</label>
+  <select id="pueblo" required><option value="">Escoge tu pueblo…</option></select>
+  <input id="otro" maxlength="40" placeholder="¿Qué lugar? (isla, barrio…)" hidden>
+  <label for="det">¿Qué no puede faltar? <small>(opcional)</small></label>
+  <textarea id="det" maxlength="500" placeholder="La plaza, el chinchorro de la esquina, la playa, el festival, el coquí que no se calla…"></textarea>
+  <div class="ct"><span id="n">0</span>/500</div>
+  <label for="nom">Tu nombre <small>(opcional)</small></label>
+  <input id="nom" maxlength="30" autocomplete="nickname" placeholder="Como sale en el leaderboard">
+  <input class="hp" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button id="go" type="submit">¡Envíalo! ✈️</button>
+  <p id="msg" role="status"></p>
+</form>
+
+<section class="box" id="tb" hidden>
+  <h2>Los más pedidos 🔥</h2>
+  <ol id="top"></ol>
+</section>
+
+<p class="back"><a href="./">← Volver a jugar</a></p>
+</main>
+<script>
+const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_gMxlQkH6AFIbGC3nQ4OdVQ_SUbX9LqU';
+const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+// The 78 municipios; the ones Guayaba already flies over are left out
+const YA=['San Juan','Caguas','Culebra','Camuy','Ponce','Rincón'];
+const PUEBLOS=['Adjuntas','Aguada','Aguadilla','Aguas Buenas','Aibonito','Añasco','Arecibo','Arroyo','Barceloneta','Barranquitas','Bayamón','Cabo Rojo','Caguas','Camuy','Canóvanas','Carolina','Cataño','Cayey','Ceiba','Ciales','Cidra','Coamo','Comerío','Corozal','Culebra','Dorado','Fajardo','Florida','Guánica','Guayama','Guayanilla','Guaynabo','Gurabo','Hatillo','Hormigueros','Humacao','Isabela','Jayuya','Juana Díaz','Juncos','Lajas','Lares','Las Marías','Las Piedras','Loíza','Luquillo','Manatí','Maricao','Maunabo','Mayagüez','Moca','Morovis','Naguabo','Naranjito','Orocovis','Patillas','Peñuelas','Ponce','Quebradillas','Rincón','Río Grande','Sabana Grande','Salinas','San Germán','San Juan','San Lorenzo','San Sebastián','Santa Isabel','Toa Alta','Toa Baja','Trujillo Alto','Utuado','Vega Alta','Vega Baja','Vieques','Villalba','Yabucoa','Yauco'];
+const S=document.getElementById('pueblo'),O=document.getElementById('otro'),D=document.getElementById('det'),N=document.getElementById('nom'),M=document.getElementById('msg'),B=document.getElementById('go');
+for(const p of PUEBLOS)if(!YA.includes(p))S.add(new Option(p,p));
+S.add(new Option('Otro lugar…','__otro'));
+S.onchange=()=>{O.hidden=S.value!=='__otro';if(!O.hidden)O.focus()};
+D.oninput=()=>{document.getElementById('n').textContent=D.value.length};
+try{N.value=localStorage.getItem('cotorraName')||''}catch(e){}
+const say=(t,c)=>{M.textContent=t;M.className=c||''};
+const sent=()=>{try{return JSON.parse(localStorage.getItem('cotorraPedidos')||'[]')}catch(e){return[]}};
+
+document.getElementById('f').onsubmit=async e=>{
+  e.preventDefault();
+  if(document.getElementById('web').value)return; // bots fill the hidden field
+  let p=S.value==='__otro'?O.value.trim():S.value;
+  if(!p){say('Escoge un pueblo primero 👆','err');(S.value==='__otro'?O:S).focus();return}
+  const mine=sent();
+  if(mine.includes(p.toLowerCase())){say('¡Ya pediste '+p+' desde aquí! Pide otro pueblo 😉','err');return}
+  B.disabled=true;say('Enviando…');
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/pedidos',{method:'POST',headers:{...H,Prefer:'return=minimal'},
+      body:JSON.stringify({pueblo:p.slice(0,40),detalles:D.value.trim().slice(0,500)||null,nombre:N.value.trim().slice(0,30)||null})});
+    if(!r.ok)throw 0;
+    mine.push(p.toLowerCase());try{localStorage.setItem('cotorraPedidos',JSON.stringify(mine))}catch(e){}
+    say('¡Wepa! Guayaba ya sabe que quieres '+p+'. 💚🇵🇷','ok');
+    S.value='';O.value='';O.hidden=true;D.value='';D.oninput();
+    loadTop();
+  }catch(e){say('Ay, no se pudo enviar. Trata otra vez en un ratito.','err')}
+  B.disabled=false;
+};
+
+async function loadTop(){
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/pedidos_conteo?select=pueblo,votos&order=votos.desc&limit=8',{headers:H});
+    if(!r.ok)return;const d=await r.json();if(!d.length)return;
+    const mx=d[0].votos,ol=document.getElementById('top');ol.textContent='';
+    d.forEach((x,i)=>{const li=document.createElement('li');
+      const a=document.createElement('b');a.textContent=(i+1)+'.';
+      const m=document.createElement('div');m.textContent=x.pueblo;const bar=document.createElement('div');bar.className='bar';bar.style.width=Math.max(8,x.votos/mx*100)+'%';m.append(bar);
+      const v=document.createElement('span');v.textContent=x.votos;
+      li.append(a,m,v);ol.append(li)});
+    document.getElementById('tb').hidden=false;
+  }catch(e){}
+}
+loadTop();
+</script>
+</body>
+</html>

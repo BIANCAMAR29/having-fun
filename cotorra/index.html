@@ -87,6 +87,7 @@ button{-webkit-tap-highlight-color:transparent}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.hint,#card h2{animation:none}}
 footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
+footer a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button></div>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
 <div id="lb" hidden><div id="lbh"><h3 id="lbt">Leaderboard</h3><div id="per" hidden><button type="button" data-p="all" aria-pressed="true">All time</button><button type="button" data-p="week" aria-pressed="false">This week</button></div></div><ol id="lbl"></ol><div id="lbf"><span id="lbn"></span><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
-<footer>Fly Guayaba across Puerto Rico, rain or shine.</footer>
+<footer>Fly Guayaba across Puerto Rico, rain or shine. · <a href="https://biancamar29.github.io/having-fun/cotorra/pedidos.html" target="_blank" rel="noopener">📍 Pide tu pueblo</a></footer>
 <script>
 {
 const cv=document.getElementById('c');let x=cv.getContext('2d');const ov=document.getElementById('ov'),
