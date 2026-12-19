@@ -235,12 +235,40 @@ function trova(){const e=60/138/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime
     for(const[k,f]of[[1,440],[3,330],[5,440],[6,330],[7,300]])sn(f,s+k*e,.09,.05,'sine');
     sn(RT[bar],s,e*1.8,.09,'triangle');sn(RT[bar]*1.5,s+2*e,e*1.4,.07,'triangle');sn(RT[bar],s+4*e,e*1.8,.09,'triangle');sn(RT[bar]*1.5,s+6*e,e*1.4,.07,'triangle');
     salsaT+=8*e}}
+// a hand drum hit for plena and bomba: a pitch-dropping thump, with a short noisy slap on top for the high hits
+function dh(f1,f2,at,d,v,slap){v*=.55;slap=slap&&slap*.6;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f1,at);o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02);
+  if(slap)for(let q=0;q<3;q++)sn(1800+q*700+Math.random()*300,at+q*.004,.03,slap,'square')}
+// San Juan: an original plena. Three panderos (low seguidor on the beat, punteador on the offbeats, requinto
+// improvising high slaps), a güiro, a bouncy bass and an accordion-like tune over I-V7 in G.
+function plena(){const e=60/116/4;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
+  const CH=[[392,493.9,587.3],[293.7,370,440],[293.7,370,523.3],[392,493.9,587.3]],RT=[98,73.4,73.4,98],
+    MEL=[[4,-1,2,0,2,-1,4,-1,5,4,2,-1,0,-1,-1,-1],[3,-1,1,0,1,-1,3,-1,4,3,1,-1,0,-1,-1,-1],[1,-1,3,4,5,-1,4,3,1,-1,0,-1,1,-1,3,-1],[4,2,0,-1,2,-1,4,-1,0,-1,-1,-1,-1,-1,-1,-1]];
+  while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT,c=CH[bar],m=MEL[bar],sc=[c[0],c[1],c[2],c[0]*2,c[1]*2,c[2]*2];
+    for(const k of[0,8])dh(120,70,s+k*e,.22,.22);for(const k of[4,12])dh(150,95,s+k*e,.12,.1,.012);
+    for(const k of[2,6,10,14])dh(260,180,s+k*e,.07,.08,.02);
+    for(let k=0;k<16;k++)if(hash(salsaBar*16+k)>.72&&k%2)dh(420,300,s+k*e,.05,.06,.03);
+    for(const k of[0,2,4,6,8,10,12,14])for(let q=0;q<(k%4?2:5);q++)sn(3000+q*110,s+k*e+q*.016,.012,.01,'square');
+    sn(RT[bar],s,e*3,.1,'triangle');sn(RT[bar]*1.5,s+4*e,e*2,.08,'triangle');sn(RT[bar],s+8*e,e*3,.1,'triangle');sn(RT[bar]*1.5,s+12*e,e*2,.08,'triangle');
+    for(let k=0;k<16;k++){const i=m[k];if(i<0)continue;const f=sc[i]*2;sn(f,s+k*e,e*1.8,.03,'sawtooth');sn(f*1.006,s+k*e,e*1.8,.018,'square')}
+    salsaT+=16*e}}
+// Caguas: an original bomba in a sicá feel. The buleador barrel holds the pattern, the subidor answers with high slaps,
+// the cuá sticks click on the side of a barrel, a maraca shakes, and a hummed call-and-response line in A minor.
+function bomba(){const e=60/124/4;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
+  const CALL=[[0,-1,2,-1,4,-1,2,0,-1,-1,4,-1,5,4,2,-1],[4,-1,2,-1,0,-1,-1,-1,2,-1,0,-1,-1,-1,-1,-1]],SC=[220,261.6,293.7,329.6,392,440];
+  while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT;
+    for(const[k,lo]of[[0,1],[3,0],[6,0],[8,1],[11,0],[14,0]])lo?dh(95,60,s+k*e,.3,.24):dh(170,120,s+k*e,.1,.12,.014);
+    for(const k of[0,2,3,5,6,8,10,11,13,14])sn(2600,s+k*e,.025,.03,'square'),sn(1300,s+k*e,.03,.03,'triangle');
+    for(let k=0;k<16;k++)for(let q=0;q<2;q++)sn(5200+Math.random()*800,s+k*e+q*.012,.015,k%4?.006:.012,'square');
+    for(let k=0;k<16;k++)if(hash(salsaBar*31+k)>(bar===3?.5:.78))dh(460,330,s+k*e,.06,.08,.03);
+    const m=CALL[bar%2];if(bar<2||bar===3)for(let k=0;k<16;k++){const i=m[k];if(i<0)continue;const f=SC[i]*(bar===3?1:2);sn(f,s+k*e,e*2.2,.03,'triangle');sn(f*1.003,s+k*e+.01,e*2,.015,'sine')}
+    salsaT+=16*e}}
 function sn(f,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02)}
 function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas',on=sound&&place!=='yunque'&&st!=='over'&&mode!=='hurricane'&&(always||(dayC%1>.28&&gameN%2===1));
   if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
   if(t%10===0)salsaG.gain.setTargetAtTime(on?.32*(always?1:Math.min(1,(dayC%1-.28)*25))*(1-rainA*.7):0,ac.currentTime,.8);
   if(!on){salsaT=0;return}
   if(!singSaid&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:singSJ,170)}
+  if(place==='sanjuan'){plena();return}if(place==='caguas'){bomba();return}
   const e=60/190/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
   const CH=[[261.6,329.6,392],[349.2,440,523.3],[392,493.9,587.3],[349.2,440,523.3]],RT=[65.4,87.3,98,87.3];
   while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT,c=CH[bar];
@@ -467,7 +495,7 @@ function draw(){
   canopy(off*1.6,440,'#2f7656');
   {const mx=wrap(1500-off*1.6,2800)-140;if(mx>-140&&mx<W+40)laMina(mx)}
   mcOn=false;if(nw>.3){const ox=wrap(700-off*1.6,1500)-60;if(ox>-30&&ox<W+30){x.save();x.translate(ox,432);x.scale(1.4,1.4);rama(0,0);mucaro(12,-6+6/1.4*0,nw);x.restore();mcOn=ox>30&&ox<W-40}}
-  boaOn=false;{const bx2=wrap(2600-off*1.6,4300)-80;if(bx2>-60&&bx2<W+40){x.save();x.translate(bx2,438);x.scale(1.5,1.5);rama(0,0);boa(16,-2);x.restore();boaOn=bx2>20&&bx2<W-60}}
+  boaOn=false;{const bx2=wrap(2600-off*1.6,4300)-80;if(bx2>-60&&bx2<W+40){x.save();x.translate(bx2,438);x.scale(1.5,1.5);rama(0,0);x.save();x.translate(16,-2);x.scale(.6,.6);boa(0,0);x.restore();x.restore();boaOn=bx2>20&&bx2<W-60}}
   // hanging lianas from the top
   for(let i=0;i<5;i++){const lx=((i*95-off*2.4)%475+475)%475-40;liana(lx,40+(i%3)*30,i)}
   for(const tr of trees)palm(tr);
