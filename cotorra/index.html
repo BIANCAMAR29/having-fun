@@ -783,6 +783,8 @@ function sjBack(off){
   // a brown pelican gliding over the water now and then
   {const px=wrap(W+60-t*.5,1400)-60,py=270+Math.sin(t/40)*4;if(px<W+40&&mode!=='hurricane'&&rainA<.5)pelican(px,py)}
   // the old Asilo de Beneficencia, the long yellow building at the edge of the explanada
+  // behind it, the Cuartel de Ballajá: three floors of arcades around a big courtyard; the top two rows of arches show over the Asilo
+  bjX=null;{const bx=mx-160;if(bx>-150&&bx<W+20){bjX=bx;ballaja(bx)}}
   {const ax=mx-150;if(ax>-120&&ax<W+20){x.fillStyle='#f0d89a';x.fillRect(ax,322,112,34);x.fillStyle='#fbf6ec';x.fillRect(ax-2,320,116,3);x.fillRect(ax,337,112,1.5);x.fillStyle='#e2c482';x.fillRect(ax+46,314,22,8);x.fillStyle='#fbf6ec';x.fillRect(ax+45,313,24,2);
     for(let k=0;k<10;k++){x.fillStyle='#8a7a5a';x.fillRect(ax+5+k*11,326,4,7);x.fillRect(ax+5+k*11,341,4,8)}}}
   // the lawn (la explanada) with chiringas
@@ -803,6 +805,17 @@ function sjBack(off){
   {const raw=320-off*.2+330,cyc=Math.floor(raw/760),gx=wrap(raw,760)-220;if(gx>-70&&gx<W+70)totem(gx,394)}
   rodOn=false;if(kv>.05){const rx=wrap(980-lo,1700)-160;if(rx>-120&&rx<W+80){x.globalAlpha=kv;x.save();x.translate(rx,392);x.scale(1.7,1.7);x.translate(-rx,-392);roller(rx,t);x.restore();x.globalAlpha=1;rodOn=rx>40&&rx<W-80}}
   skyline(off*1.2,false)}
+let bjX=null;const BJ=[132,9]; // width, arches per row
+function ballaja(bx){const w=BJ[0],n=BJ[1],p=w/n;x.fillStyle='#e9dcc0';x.fillRect(bx,280,w,54);x.fillStyle='#fbf6ec';x.fillRect(bx-2,278,w+4,3);x.fillRect(bx,294.5,w,1.6);x.fillRect(bx,308.5,w,1.6);
+  x.fillStyle='#d8c8a4';x.fillRect(bx+w-5,281,5,52);
+  for(let r=0;r<2;r++)for(let k=0;k<n;k++){const ax=bx+p*k+p/2,ay=r?297:283;x.fillStyle='#fbf6ec';x.beginPath();x.moveTo(ax-4.6,ay+11);x.lineTo(ax-4.6,ay+4);x.arc(ax,ay+4,4.6,Math.PI,0);x.lineTo(ax+4.6,ay+11);x.fill();
+    x.fillStyle='#8a7656';x.beginPath();x.moveTo(ax-3.4,ay+11);x.lineTo(ax-3.4,ay+4.4);x.arc(ax,ay+4.4,3.4,Math.PI,0);x.lineTo(ax+3.4,ay+11);x.fill();x.fillStyle='#1d1d22';x.fillRect(ax-3.4,ay+8.6,6.8,.7)}
+  x.fillStyle='#fbf6ec';for(let k=0;k<=n;k++)x.fillRect(bx+p*k-1,281,2,3)}
+// at night the arches light up in colours (red and green at Christmas, like the photos)
+function ballajaLit(bx,nw){const w=BJ[0],n=BJ[1],p=w/n,C=XMAS?['#ff3030','#30e060']:['#ff4fd8','#4fa8ff','#ffe04f','#50e080','#b060ff','#ff8a3a'];x.save();x.globalCompositeOperation='lighter';
+  for(let r=0;r<2;r++)for(let k=0;k<n;k++){const ax=bx+p*k+p/2,ay=r?297:283,c=C[(k+r)%C.length];x.globalAlpha=nw*.9;const g=x.createRadialGradient(ax,ay+8,1,ax,ay+6,10);g.addColorStop(0,c);g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(ax-p/2,ay-3,p,15);
+    x.globalAlpha=nw*.8;x.fillStyle='#ffd98a';x.beginPath();x.moveTo(ax-2.6,ay+11);x.lineTo(ax-2.6,ay+5);x.arc(ax,ay+5,2.6,Math.PI,0);x.lineTo(ax+2.6,ay+11);x.fill()}
+  x.restore()}
 function elMorro(mx,base){
   x.fillStyle='#4f4a42';x.beginPath();x.moveTo(mx-20,base+8);x.lineTo(mx-6,base-6);x.lineTo(mx+236,base-6);x.lineTo(mx+250,base+8);x.fill(); // rocks
   const lvl=(l,r,yb,yt,c,sd)=>{x.fillStyle=c;x.beginPath();x.moveTo(l,yb);x.lineTo(l+6,yt);x.lineTo(r-6,yt);x.lineTo(r,yb);x.fill();
@@ -1288,7 +1301,8 @@ function sjLights(nw,off){if(nw<.05)return;
   for(const p of fw){x.globalAlpha=Math.min(1,p.l*1.5)*nw;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.4,0,7);x.fill()}x.globalCompositeOperation='source-over';x.globalAlpha=nw*.85;x.save();litClip([]);skyline(off*1.2,true);
   // the warm amber of the street lamps on the old facades
   x.globalCompositeOperation='lighter';x.globalAlpha=nw*.45;{const wg=x.createLinearGradient(0,GROUND,0,GROUND-110);wg.addColorStop(0,'#ff9a3a');wg.addColorStop(.5,'#c8601a66');wg.addColorStop(1,'#c8601a00');x.fillStyle=wg;x.fillRect(-20,GROUND-110,W+40,110)}x.globalCompositeOperation='source-over';x.globalAlpha=nw*.85;x.restore();for(const tr of trees)sjObstacle(tr,true);
-  if(!pinkDay)for(const tr of trees){if(tr.x<-40||tr.x>W+40)continue;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw*.5;const cx=tr.x+TW/2;for(let yi=tr.g-24;yi>-30;yi-=40){const g2=x.createRadialGradient(cx,yi,2,cx,yi,30);g2.addColorStop(0,'#fff0c8');g2.addColorStop(1,'#fff0c800');x.fillStyle=g2;x.fillRect(cx-30,yi-30,60,60)}x.restore();x.save();x.globalAlpha=nw*.55;sjUmbrellas(tr);x.restore()}
+  if(bjX!==null)ballajaLit(bjX,nw);
+  for(const tr of trees){if(tr.x<-40||tr.x>W+40)continue;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw*.5;const cx=tr.x+TW/2;for(let yi=tr.g-24;yi>-30;yi-=40){const g2=x.createRadialGradient(cx,yi,2,cx,yi,30);g2.addColorStop(0,'#fff0c8');g2.addColorStop(1,'#fff0c800');x.fillStyle=g2;x.fillRect(cx-30,yi-30,60,60)}x.restore();x.save();x.globalAlpha=nw*.55;sjUmbrellas(tr);x.restore()}
   for(const tr of trees){if(GROUND-tr.g-tr.gp<=44)continue;const flag=GROUND-tr.g-tr.gp>66&&hash(tr.seed*77)>.8,wood=!flag&&hash(tr.seed*61)<.35,L=wood?[[tr.x+3,GROUND-39],[tr.x+TW-3,GROUND-39]]:[[tr.x+TW+7,GROUND-38]];
     for(const[wx,wy]of L){x.globalAlpha=nw;glow(wx,wy,1,18,'#ffe6a0cc','#ffe6a000')}}
   const so=streetX();for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx<-30||lx>W+30)continue;x.globalAlpha=nw*.35;const rg=x.createRadialGradient(lx,GROUND+30,2,lx,GROUND+30,40);rg.addColorStop(0,'#ffd98a');rg.addColorStop(1,'#ffd98a00');x.fillStyle=rg;x.fillRect(lx-40,GROUND+10,80,50);x.globalAlpha=nw;glow(lx,GROUND-50,1,30,'#ffe6a0cc','#ffe6a000');x.fillStyle='#fff3c8';x.fillRect(lx-3,GROUND-53,6,7)}
