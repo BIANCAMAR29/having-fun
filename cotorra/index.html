@@ -223,29 +223,26 @@ const OUTFITS=[{id:'none',label:'none',need:0},{id:'pava',label:'Pava',need:10},
 let outfit='none';try{const o=localStorage.getItem('cotorraOutfit');if(OUTFITS.some(x=>x.id===o))outfit=o}catch(e){}
 function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard','cotorraBest_hurricane'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
 function drawOutfit(dead){const o=outfit;x.lineJoin='round';
-  if(o==='pava'){ // pava: small round woven crown; the brim dips down around it, then curves back up into loose yarey straw
-    x.save();x.translate(10,-17.5);x.rotate(-.14);
-    const rnd=k=>{const v=Math.sin(k*12.9898)*43758.5453;return v-Math.floor(v)};
-    const rimPt=a=>[Math.cos(a)*14,-2.6-Math.abs(Math.cos(a))*1.6+Math.sin(a)*3.4]; // rim edge: sides rise, front dips toward the viewer
-    const fringe=back=>{for(let k=0;k<40;k++){const a=k/40*Math.PI*2+rnd(k+7)*.07,sy=Math.sin(a);if(back?sy>0:sy<=0)continue;
-      const c=Math.cos(a),[ex,ey]=rimPt(a),side=Math.abs(c),len=(4+rnd(k)*6)*(sy>0?.7:1),rise=(1.5+rnd(k+90)*3)*(.4+side);
-      const tx=ex+c*len,ty=ey-rise+sy*len*.15;
-      x.strokeStyle=['#d9b562','#c49a45','#e8cc84','#b88d3c'][k%4];x.lineWidth=1.1+rnd(k+20)*.5;x.lineCap='butt';
-      x.beginPath();x.moveTo(ex,ey);x.quadraticCurveTo(ex+c*len*.55,ey-rise*.2,tx,ty);x.stroke()}};
-    fringe(true);
-    // brim: back edge, then the front edge dipping down; darker in the dip around the crown, lighter where it curls up
-    const brim=()=>{x.beginPath();x.moveTo(-14,-4.2);x.bezierCurveTo(-8,-6.2,8,-6.2,14,-4.2);x.bezierCurveTo(10,2.6,-10,2.6,-14,-4.2);x.closePath()};
-    const bg=x.createRadialGradient(0,-1,2,0,-1,15);bg.addColorStop(0,'#9a7434');bg.addColorStop(.45,'#c79f52');bg.addColorStop(1,'#e6c97e');
-    x.fillStyle=bg;brim();x.fill();
-    x.save();brim();x.clip();x.strokeStyle='#8f6c2c77';x.lineWidth=.4;x.beginPath();for(let xx=-15;xx<15;xx+=1.4){x.moveTo(xx,-7);x.lineTo(xx+1.4,3);x.moveTo(xx+1.4,-7);x.lineTo(xx,3)}x.stroke();x.restore();
-    x.strokeStyle='#9a7434';x.lineWidth=.6;brim();x.stroke();
-    // small round crown
-    const crown=()=>{x.beginPath();x.moveTo(-6,-.8);x.bezierCurveTo(-6.6,-6.5,-3.4,-9.4,0,-9.4);x.bezierCurveTo(3.4,-9.4,6.6,-6.5,6,-.8);x.quadraticCurveTo(0,.8,-6,-.8)};
-    const cg=x.createRadialGradient(-2,-6,.5,0,-3,8);cg.addColorStop(0,'#f2da98');cg.addColorStop(.6,'#d6b062');cg.addColorStop(1,'#a98440');
-    x.fillStyle=cg;crown();x.fill();
-    x.save();crown();x.clip();x.lineWidth=.45;for(let r=0;r<6;r++){const yy=-10+r*1.7;for(let xx=-7+(r%2)*1.1;xx<7;xx+=2.2){x.strokeStyle='#9c7a3a88';x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+1.1,yy+1.7);x.moveTo(xx+1.1,yy);x.lineTo(xx+2.2,yy+1.7);x.stroke()}}x.restore();
-    x.strokeStyle='#8f6c2c';x.lineWidth=.6;crown();x.stroke();
-    fringe(false);
+  if(o==='pava'){ // pava, cartoon style: the brim curls up into a bowl around a soft dented dome, spiky straw fanning out behind
+    x.save();x.translate(10,-18.5);x.rotate(-.12);x.lineJoin='round';
+    const OLn='#3a230c',rnd=k=>{const v=Math.sin(k*12.9898)*43758.5453;return v-Math.floor(v)};
+    // spiky loose straw behind the back rim
+    for(let k=0;k<15;k++){const a=Math.PI*(1.02+k*.96/14),rx=Math.cos(a)*15,ry=-1+Math.sin(a)*5,dx=Math.cos(a),dy=Math.sin(a)*.8-.45,l=Math.hypot(dx,dy),L=5.5+rnd(k)*4.5,ux=dx/l,uy=dy/l,nx=-uy,ny=ux;
+      x.fillStyle=k%2?'#e9a93a':'#f4c04e';x.beginPath();x.moveTo(rx+nx*1.1,ry+ny*1.1);x.lineTo(rx+ux*L,ry+uy*L);x.lineTo(rx-nx*1.1,ry-ny*1.1);x.closePath();x.fill();x.strokeStyle=OLn;x.lineWidth=.6;x.stroke()}
+    // inside of the bowl
+    x.fillStyle='#c27f25';x.beginPath();x.ellipse(0,-1,15,5,0,0,7);x.fill();x.strokeStyle=OLn;x.lineWidth=.9;x.stroke();
+    // the soft dome crown with a dent on top
+    const crown=()=>{x.beginPath();x.moveTo(-7,1.5);x.bezierCurveTo(-7.6,-6.5,-4.2,-10.8,-1.6,-10.2);x.quadraticCurveTo(0,-8.6,1.6,-10.2);x.bezierCurveTo(4.2,-10.8,7.6,-6.5,7,1.5);x.closePath()};
+    const cg=x.createLinearGradient(-7,-10,6,1);cg.addColorStop(0,'#ffd36a');cg.addColorStop(1,'#d9952e');x.fillStyle=cg;crown();x.fill();
+    x.save();crown();x.clip();x.strokeStyle='#7a4a1a66';x.lineWidth=.45;x.beginPath();for(let xx=-10;xx<10;xx+=1.6){x.moveTo(xx,-12);x.lineTo(xx+5,2);x.moveTo(xx+5,-12);x.lineTo(xx,2)}x.stroke();x.restore();
+    x.strokeStyle=OLn;x.lineWidth=.9;crown();x.stroke();
+    // front of the brim curling up like a bowl
+    const lip=()=>{x.beginPath();x.ellipse(0,-1,15,5,0,Math.PI,0,true);x.bezierCurveTo(12.5,9.5,-12.5,9.5,-15,-1);x.closePath()};
+    const lg=x.createLinearGradient(0,-1,0,8);lg.addColorStop(0,'#f6c456');lg.addColorStop(1,'#d48f2a');x.fillStyle=lg;lip();x.fill();
+    x.save();lip();x.clip();x.strokeStyle='#7a4a1a77';x.lineWidth=.6;x.beginPath();for(let xx=-16;xx<16;xx+=2.6){x.moveTo(xx,1);x.lineTo(xx+3,8)}x.stroke();x.restore();
+    x.strokeStyle=OLn;x.lineWidth=1;lip();x.stroke();
+    // a few loose straws poking out at the sides
+    for(const sg of[-1,1])for(let k=0;k<3;k++){const bx=sg*14.6,by=-1+k*1.4,L=4+k*1.5;x.fillStyle='#f4c04e';x.beginPath();x.moveTo(bx,by-.8);x.lineTo(bx+sg*L,by-1-k*.4);x.lineTo(bx,by+.8);x.closePath();x.fill();x.strokeStyle=OLn;x.lineWidth=.5;x.stroke()}
     x.restore()}
   if(o==='flag'){ // tiny Puerto Rico flag on a stick: 5 red/white stripes, blue triangle, white star
     const w=Math.sin(t*.25)*1.5;x.strokeStyle='#8a6a40';x.lineWidth=1.4;x.beginPath();x.moveTo(-6,0);x.lineTo(-12,-26);x.stroke();
