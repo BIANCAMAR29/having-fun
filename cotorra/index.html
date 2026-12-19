@@ -104,7 +104,7 @@ let wind=0,st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
 const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Mano, se me fue la guagua!','Sentí el boom, pero no del perreo intenso 😔'];
 const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Eso es, puñeta!','¡Qué chulería!'];
 const crashSJ=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Coño, la sombrilla!','¡Ay, mi madre, el balcón!','¡Se me cayó la piragua!']);
-const braggySJ=braggy.map(s=>s.replace('de El Yunque','del Viejo San Juan'));
+const braggySJ=braggy.map(s=>s.replace('de El Yunque','del Viejo San Juan')).concat(['¡Voy subiendo, voy bajando!','¡Voy subiendo, voy bajando!']);
 let lastCrash='';
 function say(arr,life){let i;do{i=Math.random()*arr.length|0}while(life>999&&arr[i]===lastCrash&&arr.length>1);if(life>999)lastCrash=arr[i];talk={s:arr[i],l:life}}
 
@@ -247,8 +247,10 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
     x.save();lip();x.clip();x.strokeStyle='#7a4a1a77';x.lineWidth=.6;x.beginPath();for(let xx=-16;xx<16;xx+=2.6){x.moveTo(xx,1);x.lineTo(xx+3,8)}x.stroke();x.restore();
     x.strokeStyle=OLn;x.lineWidth=1;lip();x.stroke();
     // frayed straw poking out at the sides and along the front edge
-    for(const sg of[-1,1])for(let k=0;k<5;k++){const by=-1.5+k*1.3;blade(sg*14.4,by,sg,(k-1.5)*.12-.15,3.5+rnd(k+sg*9+20)*3,(rnd(k+sg*5)-.5)*2,.5,SC[(k+1)%4])}
-    for(let k=0;k<9;k++){const px=-11+k*2.75,py=6.2-Math.abs(px)*.18;blade(px,py,(px/14)*.4,1,1.6+rnd(k+70)*1.4,(rnd(k+80)-.5)*1.2,.45,SC[k%4])}
+    // every fray starts a little inside the brim's front edge, so none of them float
+    const LP=u=>{const v=1-u;return[15*v*v*v+37.5*u*v*v-37.5*u*u*v-15*u*u*u,-v*v*v+28.5*u*v*v+28.5*u*u*v-u*u*u]};
+    for(const sg of[-1,1])for(let k=0;k<4;k++){const u=.015+k*.035,[px,py]=LP(sg>0?u:1-u);blade(px-sg*.9,py-.3,sg,-.25+k*.17,3+rnd(k+sg*9+20)*2.5,(rnd(k+sg*5)-.5)*1.6,.5,SC[(k+1)%4])}
+    for(let k=0;k<9;k++){const u=.18+k*.08,[px,py]=LP(u);blade(px,py-.9,(px/15)*.35,1,1.8+rnd(k+70)*1.3,(rnd(k+80)-.5)*1,.45,SC[k%4])}
     x.restore()}
   if(o==='flag'){ // tiny Puerto Rico flag on a stick: 5 red/white stripes, blue triangle, white star
     const w=Math.sin(t*.25)*1.5;x.strokeStyle='#8a6a40';x.lineWidth=1.4;x.beginPath();x.moveTo(-6,0);x.lineTo(-12,-26);x.stroke();
@@ -341,7 +343,7 @@ function step(){
   for(const m of motes){m.x-=m.v*(st==='play'?2:1);if(m.x<-5)m.x=W+5}
   for(const c of clouds){c.x-=.15*c.s;if(c.x<-80)c.x=W+60}
   if(mode==='hurricane'){raining=true;rainT=60}
-  if(--rainT<0){raining=!raining;rainT=raining?700+Math.random()*500:400+Math.random()*400;if(raining&&st==='play'&&mode!=='hurricane'&&!rainSaid){rainSaid=true;say(['¡Qué aguacero!'],120)}}
+  if(--rainT<0){raining=!raining;rainT=place==='sanjuan'?(raining?300+Math.random()*200:1600+Math.random()*1200):(raining?700+Math.random()*500:400+Math.random()*400);if(raining&&st==='play'&&mode!=='hurricane'&&!rainSaid){rainSaid=true;say(['¡Qué aguacero!'],120)}}
   if(nightW()<.1)nightSaid=false;
   rainA+=((raining?1:0)-rainA)*.01;
   dayC+=(score/DAY-dayC)*.02;if(st==='play'&&Math.floor(dayC)>dayN){dayN=Math.floor(dayC);rooster()}
