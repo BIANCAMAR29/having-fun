@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Vuela, cotorra!</title>
+<meta name="claude:search" content="A one-button arcade game where you guide a cute Puerto Rican parrot, the cotorra puertorriqueña, through gaps between sierra palm trunks in the El Yunque rainforest at golden hour. Tap, click or press space to flap; gravity pulls you down. Each gap passed scores a point with a coquí chirp, and your best score is remembered. A side-scrolling endless flyer in the tap-to-flap genre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c3b2c;--ink:#fff6e0;--sun:#ffc23d;--red:#e8343a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px 6px;max-width:560px;width:100%;margin:0 auto}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.05;margin:0;font-weight:700;color:var(--sun)}
+h1 span{color:var(--red)}
+header p{margin:0;font-size:15px;opacity:.85}
+main{display:grid;place-items:center;padding:0 12px;min-height:0}
+#wrap{position:relative;height:100%;max-height:760px;aspect-ratio:9/14;max-width:100%;border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px #1d5a43,0 20px 60px #0008}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+#ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+#card{background:#0c3b2ce8;border:2px solid var(--sun);border-radius:18px;padding:20px 26px;max-width:84%;box-shadow:0 0 30px #ffc23d55}
+#card h2{margin:0 0 6px;font-size:30px;line-height:1.05;color:var(--sun);animation:bob 2s ease-in-out infinite}
+#card p{margin:4px 0;font-size:17px}
+#ov.off{display:none}
+.hint{color:var(--sun);animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.hint,#card h2{animation:none}}
+footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
+</style>
+</head>
+<body>
+<header><h1>¡Vuela, <span>cotorra</span>!</h1><p>Récord: <b id="best">0</b></p></header>
+<main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
+<div id="ov"><div id="card"><h2 id="t">¡Vuela, cotorra!</h2><p id="m">Tap, click or press space to flap through El Yunque.</p><p id="s"></p><p class="hint" id="hint">✦ tap to start ✦</p></div></div></div></main>
+<footer>Fly over El Yunque. Dodge the palm trunks and the ferns.</footer>
+<script>
+{
+const cv=document.getElementById('c'),x=cv.getContext('2d'),ov=document.getElementById('ov'),
+T=document.getElementById('t'),M=document.getElementById('m'),S=document.getElementById('s'),B=document.getElementById('best'),HI=document.getElementById('hint');
+const W=360,H=560,GROUND=500,GAP=150,TW=40,SPACING=210,SPEED=2.3,GRAV=0.38,FLAP=-6.6,BX=80;
+let best=0;try{best=+localStorage.getItem('cotorraBest')||0}catch(e){}
+B.textContent=best;
+let st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0;
+
+function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;x.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
+new ResizeObserver(fit).observe(cv);
+
+const clouds=Array.from({length:5},(_,i)=>({x:i*90+Math.random()*40,y:40+Math.random()*120,s:.6+Math.random()*.6}));
+const motes=Array.from({length:14},()=>({x:Math.random()*W,y:Math.random()*GROUND,v:Math.random()*.4+.2,p:Math.random()*6,c:Math.random()<.5?'#fff6e0':'#ffe08a'}));
+const flowers=['#e8343a','#ff7ab0','#ffc23d','#ff8a3d'];
+
+function reset(){st='ready';parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;for(let i=0;i<3;i++)addTree(W+40+i*SPACING)}
+function addTree(px){trees.push({x:px,g:90+Math.random()*(GROUND-GAP-170),done:false,seed:Math.random()})}
+
+function flap(){
+  if(st==='ready'){st='play';ov.classList.add('off')}
+  if(st==='play'){bird.v=FLAP;whoosh()}
+  else if(st==='over'&&t>30){reset();ov.classList.remove('off');show('¡Vuela, cotorra!','Tap, click or press space to flap through El Yunque.','Récord: '+best)}
+}
+function show(a,b,c){T.textContent=a;M.textContent=b;S.textContent=c;HI.hidden=st==='over'}
+
+let ac;
+function tone(f1,f2,d,v,type,at){const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(at||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d+.05);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.06)}
+function whoosh(){try{ac=ac||new AudioContext();tone(380,700,.08,.04,'triangle')}catch(e){}}
+function coqui(){try{ac=ac||new AudioContext();tone(1150,1100,.08,.05,'sine');tone(1900,2300,.12,.05,'sine',.13)}catch(e){}}
+function squawk(){try{ac=ac||new AudioContext();tone(900,500,.18,.05,'sawtooth')}catch(e){}}
+
+cv.addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();flap()}});
+
+function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
+function die(){st='over';t=0;shake=14;flash=1;squawk();burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
+  const nb=score>best;if(nb){best=score;try{localStorage.setItem('cotorraBest',best)}catch(e){}B.textContent=best}
+  ov.classList.remove('off');show(nb&&score>0?'¡Wepa! New record':'¡Ay, bendito!','Score '+score+'  ·  Récord '+best,'Tap to fly again')}
+
+function step(){
+  t++;
+  if(st==='ready'){bird.y=H*.42+Math.sin(t/14)*8}
+  if(st==='play'){
+    bird.v+=GRAV;bird.y+=bird.v;bird.a=Math.max(-.5,Math.min(1.1,bird.v/9));
+    if(t%4===0)parts.push({x:BX-14,y:bird.y+4,vx:-SPEED*.6,vy:(Math.random()-.5)*.6,l:1,c:t%8?'#ffe08a':'#ff7ab0',r:Math.random()*1.6+1});
+    for(const tr of trees){tr.x-=SPEED;
+      if(!tr.done&&tr.x+TW<BX){tr.done=true;score++;pop=1;coqui();burst(tr.x+TW,tr.g+GAP/2,10,flowers,2)}
+      if(BX+12>tr.x&&BX-12<tr.x+TW&&(bird.y-10<tr.g||bird.y+10>tr.g+GAP)){die();break}}
+    if(trees[0].x<-TW-60){trees.shift();addTree(trees[trees.length-1].x+SPACING)}
+    if(st==='play'&&(bird.y+10>GROUND||bird.y<-30))die();
+  }
+  if(st==='over'&&bird.y<GROUND-12){bird.v+=GRAV;bird.y=Math.min(GROUND-12,bird.y+bird.v);bird.a=1.2}
+  for(const m of motes){m.x-=m.v*(st==='play'?2:1);if(m.x<-5)m.x=W+5}
+  for(const c of clouds){c.x-=.15*c.s;if(c.x<-80)c.x=W+60}
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.022}
+  parts=parts.filter(p=>p.l>0);
+  pop*=.88;shake*=.85;flash*=.85;
+}
+
+function draw(){
+  x.save();if(shake>.5)x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a8fd6');g.addColorStop(.45,'#9fd3e8');g.addColorStop(.7,'#ffd9a0');g.addColorStop(1,'#ffb36b');
+  x.fillStyle=g;x.fillRect(-20,-20,W+40,H+40);
+  // sun
+  const sg=x.createRadialGradient(250,250,10,250,250,120);sg.addColorStop(0,'#fff8d8');sg.addColorStop(.25,'#ffe08a');sg.addColorStop(.3,'#ffe08a66');sg.addColorStop(1,'#ffe08a00');
+  x.fillStyle=sg;x.beginPath();x.arc(250,250,120,0,7);x.fill();
+  for(const c of clouds)cloud(c.x,c.y,c.s);
+  const off=t*(st==='play'?.35:.12);
+  // El Yunque peaks with mist
+  x.fillStyle='#6fa8a0';peaks(off*.5,330,[[0,0],[40,-40],[70,-25],[110,-95],[128,-110],[150,-80],[190,-50],[240,-70],[290,-30],[360,0]]);
+  mist(300,.5);
+  x.fillStyle='#3f8a6c';peaks(off,380,[[0,0],[30,-35],[80,-20],[140,-60],[200,-30],[250,-50],[310,-15],[360,0]]);
+  mist(360,.45);
+  // distant palms
+  for(let i=0;i<6;i++){const px=((i*70-off*1.6)%420+420)%420-30;farPalm(px,420+(i%2)*8,.6+(i%3)*.12)}
+  x.fillStyle='#2c6e50';x.fillRect(-20,420,W+40,90);
+  for(const tr of trees)palm(tr);
+  // ground
+  x.fillStyle='#1f5a3e';x.fillRect(-20,GROUND,W+40,H-GROUND+20);
+  const fo=(t*(st==='play'?SPEED:.6))%24;
+  for(let i=-1;i<17;i++){const px=i*24-fo;x.fillStyle=i%2?'#2f8a4e':'#3fa85c';x.beginPath();x.moveTo(px,GROUND+4);x.quadraticCurveTo(px+6,GROUND-16,px+12,GROUND-20-(i%3)*3);x.quadraticCurveTo(px+10,GROUND-6,px+24,GROUND+4);x.fill();
+    if(i%3===0){x.fillStyle=flowers[(i/3|0)%4];flower(px+12,GROUND-18-(i%3)*3,3)}}
+  x.fillStyle='#174a33';x.fillRect(-20,GROUND+4,W+40,3);
+  for(const m of motes){x.globalAlpha=.5+.4*Math.sin(t/25+m.p);x.fillStyle=m.c;x.beginPath();x.arc(m.x,m.y+Math.sin(t/30+m.p)*6,1.4,0,7);x.fill()}x.globalAlpha=1;
+  for(const p of parts){x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;if(p.f){x.save();x.translate(p.x,p.y);x.rotate(p.l*6);x.beginPath();x.ellipse(0,0,p.r*1.6,p.r*.8,0,0,7);x.fill();x.restore()}else star4(p.x,p.y,p.r*(.6+p.l*.6))}x.globalAlpha=1;
+  drawBird();
+  if(st==='play'||st==='over'&&score>0){const s=1+pop*.5;x.save();x.translate(W/2,62);x.scale(s,s);x.font='700 46px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='#0c3b2c';x.strokeText(score,0,0);x.fillStyle=pop>.3?'#fff6e0':'#ffc23d';x.fillText(score,0,0);x.restore()}
+  x.restore();
+  if(flash>.05){x.fillStyle='rgba(255,246,224,'+flash*.5+')';x.fillRect(0,0,W,H)}
+}
+function cloud(cx,cy,s){x.fillStyle='#ffffffcc';x.beginPath();x.arc(cx,cy,14*s,0,7);x.arc(cx+16*s,cy-8*s,18*s,0,7);x.arc(cx+36*s,cy,14*s,0,7);x.rect(cx,cy,36*s,14*s);x.fill()}
+function peaks(o,base,pts){const w=360;x.beginPath();x.moveTo(-20,H);for(let k=-1;k<2;k++){const sh=k*w-(o%w);for(const[px,py]of pts)x.lineTo(px+sh,base+py)}x.lineTo(W+20,H);x.fill()}
+function mist(y,a){const m=x.createLinearGradient(0,y-30,0,y+20);m.addColorStop(0,'#ffffff00');m.addColorStop(.6,'rgba(255,255,255,'+a+')');m.addColorStop(1,'#ffffff00');x.fillStyle=m;x.fillRect(-20,y-30,W+40,50)}
+function farPalm(px,py,s){x.strokeStyle='#245c44';x.fillStyle='#245c44';x.lineWidth=3*s;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+4*s,py-30*s,px+2*s,py-60*s);x.stroke();
+  for(let k=0;k<6;k++){const a=-2.9+k*.55;x.beginPath();x.ellipse(px+2*s+Math.cos(a)*14*s,py-60*s+Math.sin(a)*8*s+6*s,16*s,3.5*s,a,0,7);x.fill()}}
+function flower(fx,fy,r){for(let k=0;k<5;k++){const a=k*1.256;x.beginPath();x.arc(fx+Math.cos(a)*r,fy+Math.sin(a)*r,r*.8,0,7);x.fill()}x.fillStyle='#fff3a0';x.beginPath();x.arc(fx,fy,r*.6,0,7);x.fill()}
+function star4(px,py,r){x.beginPath();x.moveTo(px,py-r*2);x.quadraticCurveTo(px,py,px+r*2,py);x.quadraticCurveTo(px,py,px,py+r*2);x.quadraticCurveTo(px,py,px-r*2,py);x.quadraticCurveTo(px,py,px,py-r*2);x.fill()}
+function palm(tr){
+  const {x:px,g}=tr,b=g+GAP,cx=px+TW/2;
+  const bark=x.createLinearGradient(px,0,px+TW,0);bark.addColorStop(0,'#8d8a7a');bark.addColorStop(.4,'#c9c3ad');bark.addColorStop(1,'#6e6a5c');
+  x.fillStyle=bark;x.fillRect(px,-20,TW,g+20-14);x.fillRect(px,b+14,TW,GROUND-b);
+  // trunk rings
+  x.strokeStyle='#6e6a5c99';x.lineWidth=1.5;
+  for(let yy=(tr.seed*14)|0;yy<g-16;yy+=14){x.beginPath();x.moveTo(px+2,yy);x.quadraticCurveTo(cx,yy+4,px+TW-2,yy);x.stroke()}
+  for(let yy=b+24;yy<GROUND;yy+=14){x.beginPath();x.moveTo(px+2,yy);x.quadraticCurveTo(cx,yy+4,px+TW-2,yy);x.stroke()}
+  // green crownshaft
+  x.fillStyle='#5aa84a';x.beginPath();x.roundRect(px-3,g-26,TW+6,14,6);x.fill();x.beginPath();x.roundRect(px-3,b+12,TW+6,14,6);x.fill();
+  // fronds at gap
+  const sw=Math.sin(t/30+tr.seed*6)*.08;
+  fronds(cx,g-14,1,sw);fronds(cx,b+14,-1,sw);
+  // coquí on lower trunk
+  if(b+60<GROUND)coquiFrog(px+TW-6,b+50+tr.seed*30,(t+tr.seed*400)%160<20);
+  // bromeliad on upper trunk
+  if(g>120){const by=g-70;x.fillStyle='#e8343a';for(let k=-2;k<=2;k++){x.beginPath();x.ellipse(px+4+k*3,by-4,2.5,9,k*.35,0,7);x.fill()}x.fillStyle='#3fa85c';x.beginPath();x.ellipse(px+4,by+4,9,4,0,0,7);x.fill()}
+}
+function fronds(cx,cy,d,sw){
+  for(let k=0;k<7;k++){const a=(-1.25+k*.42)+sw;const len=40+(k%2)*8;
+    const ex=cx+Math.sin(a)*len,ey=cy+d*Math.cos(a)*len*.55;
+    x.strokeStyle='#2f7a3c';x.lineWidth=3;x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+Math.sin(a)*len*.5,cy-d*6,ex,ey);x.stroke();
+    x.fillStyle=k%2?'#3fa85c':'#56c06a';x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+Math.sin(a)*len*.5,cy-d*14,ex,ey);x.quadraticCurveTo(cx+Math.sin(a)*len*.6,cy+d*4,cx,cy);x.fill()}
+}
+function coquiFrog(fx,fy,sing){
+  x.fillStyle='#c8874a';x.beginPath();x.ellipse(fx,fy,6,5,0,0,7);x.fill();
+  x.beginPath();x.arc(fx+3,fy-4,4,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(fx+4,fy-6,2,0,7);x.fill();x.fillStyle='#222';x.beginPath();x.arc(fx+4.5,fy-6,1,0,7);x.fill();
+  x.fillStyle='#a86a36';x.beginPath();x.arc(fx-5,fy+4,2,0,7);x.arc(fx+5,fy+4,2,0,7);x.fill();
+  if(sing){x.fillStyle='#ffe0b8';x.beginPath();x.arc(fx+6,fy,3.5,0,7);x.fill();
+    x.font='700 9px Fredoka,sans-serif';x.fillStyle='#fff6e0';x.textAlign='left';x.fillText('co-quí!',fx+9,fy-10)}
+}
+function drawBird(){
+  const y=bird.y,f=Math.sin(t*(st==='play'?.8:.3)),dead=st==='over';
+  x.save();x.translate(BX,y);x.rotate(bird.a*.5);
+  const gl=x.createRadialGradient(0,0,2,0,0,36);gl.addColorStop(0,'#ffffff55');gl.addColorStop(1,'#ffffff00');x.fillStyle=gl;x.beginPath();x.arc(0,0,36,0,7);x.fill();
+  x.lineWidth=1.8;x.strokeStyle='#1d5a2c';
+  // tail
+  x.fillStyle='#3fae4a';x.beginPath();x.moveTo(-10,2);x.lineTo(-26,-2);x.lineTo(-27,6);x.lineTo(-24,10);x.lineTo(-10,8);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#e8343a';x.fillRect(-26,1,4,3);x.fillStyle='#2b7de0';x.fillRect(-26,5,4,3);
+  // body
+  x.fillStyle='#4cc256';x.beginPath();x.ellipse(-1,3,14,11,0,0,7);x.fill();x.stroke();
+  x.fillStyle='#8fe08a';x.beginPath();x.ellipse(3,8,8,5,-.2,0,7);x.fill();
+  // feet
+  x.fillStyle='#e6b48a';x.beginPath();x.arc(-1,14,2.4,0,7);x.arc(4,14,2.4,0,7);x.fill();
+  // wing (flapping)
+  x.save();x.translate(-3,-1);x.scale(1,.35+.65*Math.abs(f)*(f<0?-1:1));
+  x.fillStyle='#2f9e44';x.beginPath();x.ellipse(-4,-6,12,9,-.3,0,7);x.fill();x.stroke();
+  x.fillStyle='#2b7de0';x.beginPath();x.ellipse(-12,-8,6,6,-.3,0,7);x.fill();
+  x.strokeStyle='#1d5a9e';x.lineWidth=1;for(let k=0;k<3;k++){x.beginPath();x.moveTo(-8-k*3,-4);x.lineTo(-14-k*3,-11);x.stroke()}
+  x.restore();
+  // head
+  x.lineWidth=1.8;x.strokeStyle='#1d5a2c';
+  x.fillStyle='#4cc256';x.beginPath();x.arc(12,-7,10,0,7);x.fill();x.stroke();
+  // red forehead band
+  x.fillStyle='#e8343a';x.beginPath();x.ellipse(19,-12,4,2.6,.6,0,7);x.fill();
+  // beak
+  x.fillStyle='#f3e6c8';x.strokeStyle='#a8957a';x.lineWidth=1.2;
+  x.beginPath();x.moveTo(20,-9);x.quadraticCurveTo(29,-9,27,-1);x.quadraticCurveTo(24,-4,20,-3);x.closePath();x.fill();x.stroke();
+  // eye with white ring
+  x.fillStyle='#fff';x.beginPath();x.arc(14,-8,4.6,0,7);x.fill();
+  if(dead){x.strokeStyle='#1a1a1a';x.lineWidth=1.6;x.beginPath();x.moveTo(12,-10);x.lineTo(16,-6);x.moveTo(16,-10);x.lineTo(12,-6);x.stroke()}
+  else{x.fillStyle='#2a1a10';x.beginPath();x.arc(14.6,-8,2.8,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(15.6,-9.2,1,0,7);x.fill()}
+  // blush
+  x.fillStyle='#ff7ab099';x.beginPath();x.ellipse(13,-1.5,2.8,1.7,0,0,7);x.fill();
+  x.restore();
+}
+
+function loop(){step();draw();requestAnimationFrame(loop)}
+reset();fit();loop();
+window.claude?.hot?.snapshot?.(()=>({best}));
+}
+</script>
+</body>
+</html>
