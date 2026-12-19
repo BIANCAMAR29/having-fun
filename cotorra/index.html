@@ -627,7 +627,7 @@ function step(){
     if(!cbSaid.rnhome&&t>60){cbSaid.rnhome=1;say(['¡Rincón, el pueblo de los bellos atardeceres! 🌅'],170)}else{for(const k in rnOn)if(rnOn[k]&&!cbSaid['rn'+k]&&L[k]){cbSaid['rn'+k]=1;say(L[k],140);break}}}
   if(st==='play'&&place==='yunque'&&avOn&&!avSaid){avSaid=true;say(['¡Ahí nací yo! 🥹'],130)}
   if(st==='play'&&place==='yunque'&&quiet()){if(zbOn&&!zbSaid){zbSaid=true;say(['¡Hola, zumbadorcito! 💚'],110)}else if(mcOn&&!mcSaid){mcSaid=true;say(['¡Un múcaro! Buenas noches 🦉'],120)}else if(boaOn&&!boaSaid){boaSaid=true;say(['¡Ay bendito, una boa! 😱'],120)}}
-  if(st==='play'&&place==='sanjuan'){if(pinkDay&&!pkSaid&&t>200){pkSaid=true;say(['¡Hoy no hay sombrillas, pusieron las mariposas rosadas! 🦋💗','¿Mariposas rosadas en vez de sombrillas? Bueno, ok 🦋'],140)}if(ppX!==null&&ppX>90&&ppX<W-90&&!ppSaid){ppSaid=true;say(['¡El Paseo de la Princesa! La Puerta de San Juan 🌅','¡Mira la muralla! Por ahí entraban a San Juan 🧱'],130)}if(gdOn&&!gdSaid&&nightW()>.5){gdSaid=true;say(['¡La Garita del Diablo! Que no me lleve a mí 😳'],130)}if(sanseOn&&!sanseSaid){sanseSaid=true;say(['¡Wepa, llegó la SanSe!'],120)}if(anOn&&!anSaid&&quiet()){anSaid=true;say(['¡Mira, el del vasito rojo en la SanSe! 🥤😂','Si saben cómo se pone, ¿pa\' qué lo invitan? 🥤😂','¡Aníbal con su vasito rojo! Wepa 🥤'],150)}if(gyOn&&!gySaid&&quiet()){gySaid=true;say(gyGone?['¡Se robaron a Gingy otra vez! Yo no fui… 👀🍪','¿Gingy? ¿Dónde está Gingy? 😭🍪','¡Devuelvan a Gingy, que es Navidad! 🍪']:['¡Gingy! El muñeco de jengibre más famoso de PR 🍪','¡Gingy apareció! Que nadie se lo lleve 👀🍪','Gingy, ¿te puedo dar una mordidita? 🍪😋'],160)}if(rodOn&&!rodSaid&&quiet()){rodSaid=true;say(['¿Susan? ¿Eres tú? 😂','¿Susan? ¿Eres tú? ¡Rodando por el Morro EN VIVO! 📺😂'],140)}}
+  if(st==='play'&&place==='sanjuan'){if(pinkDay&&!pkSaid&&t>200){pkSaid=true;say(['¡Hoy no hay sombrillas, pusieron las mariposas rosadas! 🦋💗','¿Mariposas rosadas en vez de sombrillas? Bueno, ok 🦋'],140)}if(ppX!==null&&ppX>90&&ppX<W-90&&!ppSaid){ppSaid=true;say(['¡El Paseo de la Princesa! La Puerta de San Juan 🌅','¡Mira la muralla! Por ahí entraban a San Juan 🧱'],130)}if(cfOn&&!cbSaid.cafetin&&quiet()){cbSaid.cafetin=1;say(nightW()>.5?['¡El Cafetín está prendío! 🔥🇵🇷','¡Pa\'l Cafetín, que la noche es joven! 🍻','¡Mira cuánta gente en la San Sebastián! 🎶']:['¡El Cafetín! Esta noche nos vemos aquí 🍻','¡El Cafetín de la San Sebastián! 🇵🇷'],140)}if(gdOn&&!gdSaid&&nightW()>.5){gdSaid=true;say(['¡La Garita del Diablo! Que no me lleve a mí 😳'],130)}if(sanseOn&&!sanseSaid){sanseSaid=true;say(['¡Wepa, llegó la SanSe!'],120)}if(anOn&&!anSaid&&quiet()){anSaid=true;say(['¡Mira, el del vasito rojo en la SanSe! 🥤😂','Si saben cómo se pone, ¿pa\' qué lo invitan? 🥤😂','¡Aníbal con su vasito rojo! Wepa 🥤'],150)}if(gyOn&&!gySaid&&quiet()){gySaid=true;say(gyGone?['¡Se robaron a Gingy otra vez! Yo no fui… 👀🍪','¿Gingy? ¿Dónde está Gingy? 😭🍪','¡Devuelvan a Gingy, que es Navidad! 🍪']:['¡Gingy! El muñeco de jengibre más famoso de PR 🍪','¡Gingy apareció! Que nadie se lo lleve 👀🍪','Gingy, ¿te puedo dar una mordidita? 🍪😋'],160)}if(rodOn&&!rodSaid&&quiet()){rodSaid=true;say(['¿Susan? ¿Eres tú? 😂','¿Susan? ¿Eres tú? ¡Rodando por el Morro EN VIVO! 📺😂'],140)}}
   if(st==='play'&&place==='caguas'&&lbOn&&!lbSaid&&quiet()&&homeSaid){lbSaid=true;say(['¡Limbers a peso! Dame uno de coco 🥥','¡Se venden limbers! Uno de parcha, porfa 🧡'],140)}
   if(st==='play'&&place==='caguas'&&cgNightReg()&&!cbSaid.cgreg&&quiet()){cbSaid.cgreg=1;say(['¡Wepa, se prendió el perreo en Caguas! 🔥','¡Llegó la noche y llegó el reggaetón! 🔥🔊','¡Dale, que esto se puso bueno! 🔥'],140)}
   if(st==='play'&&place==='caguas'){if(!homeSaid){homeSaid=true;say(['¡Caguas, Centro y Corazón de Puerto Rico! ❤️','¡Ay, mi Caguas! 🥹 ¡Centro y Corazón de Puerto Rico! ❤️'],140)}
@@ -953,7 +953,37 @@ function kite(ax,ay,kx,ky,i){x.strokeStyle='#ffffffaa';x.lineWidth=.6;x.beginPat
   for(let k=1;k<4;k++){const by=12+k*8,bx=Math.sin(t/8+k*3.1+i)*3;x.fillStyle=k%2?a:b;x.beginPath();x.moveTo(bx,by);x.lineTo(bx-3,by-2);x.lineTo(bx-3,by+2);x.closePath();x.moveTo(bx,by);x.lineTo(bx+3,by-2);x.lineTo(bx+3,by+2);x.closePath();x.fill()}
   x.restore()}
 // Colourful colonial houses along the street behind, with the cathedral's dome now and then. lit=true draws only the lit windows at night.
-const LM={2:60,5:66,7:56,9:56,12:116,16:54,19:58},LMF={2:elConvento,7:laTortuga,9:museoNino,16:greenPub};
+const LM={2:60,5:66,7:56,9:56,12:116,16:54,18:54,19:58},LMF={2:elConvento,7:laTortuga,9:museoNino,16:greenPub,18:cafetin};
+// El Cafetín on Calle San Sebastián (from photos): a pink two-storey house, CAFETÍN painted big over the door, a Puerto Rico flag
+// painted on the wall, and a string of big coloured bulbs across the front. At night the bulbs glow and the street fills up.
+let cfOn=false;
+function cafetin(cx,base,lit){const w=54,h=72,l=cx-w/2,top=base-h,BC=['#ff3b3b','#ff9a2a','#ffd23d','#3fd06a','#a050ff','#3a9dff'];
+  const bulbs=f=>{for(let k=0;k<9;k++){const q=k/8,bx=l-2+q*(w+4),by=base-37+Math.sin(q*Math.PI)*5;f(bx,by,BC[k%BC.length],k)}};
+  if(lit){x.save();x.globalCompositeOperation='lighter';x.fillStyle='#8a40ff30';x.fillRect(l,top+30,w,h-30);
+      bulbs((bx,by,c,k)=>{const g=x.createRadialGradient(bx,by+2,.5,bx,by+2,11);g.addColorStop(0,c+'cc');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(bx-11,by-9,22,22)});
+      {const g=x.createRadialGradient(cx,base-28,1,cx,base-28,22);g.addColorStop(0,'#c070ff99');g.addColorStop(1,'#c070ff00');x.fillStyle=g;x.fillRect(cx-24,base-48,48,40)}x.restore();
+    bulbs((bx,by,c)=>{x.fillStyle='#fff6e0';x.beginPath();x.arc(bx,by+2,1.5,0,7);x.fill()});
+    x.fillStyle='#ffd98a';x.fillRect(l+7,base-21,9,20);for(const dx of[10,30])x.fillRect(l+dx,top+13,6,11);
+    x.fillStyle='#e8d0ff';x.font='700 7.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CAFETÍN',cx+2,base-29);
+    // the crowd out on the street
+    x.fillStyle='#1a1426';for(let k=0;k<7;k++){const px=l-4+k*9+hash(k*7)*4,hy=base-10-hash(k*3)*3,bob=Math.sin(t/12+k)*.6;x.beginPath();x.arc(px,hy-3+bob,2,0,7);x.fill();x.beginPath();x.roundRect(px-2.6,hy-1+bob,5.2,base-hy+1,1.5);x.fill()}
+    return}
+  cfOn=cx>40&&cx<W-40;
+  x.fillStyle='#ee9fbf';x.fillRect(l,top,w,h);x.fillStyle='#fbf6ec';x.fillRect(l-1,top,w+2,4);x.fillRect(l,top+4,w,1.5);x.fillStyle='#00000018';x.fillRect(l+w-4,top+5,4,h-5);
+  // upstairs: two shuttered windows on a little iron balcony
+  for(const dx of[10,30]){const wx=l+dx;x.fillStyle='#fbf6ec';x.fillRect(wx-1,top+12,8,13);x.fillStyle='#2b5d9e';x.fillRect(wx,top+13,6,11)}
+  x.fillStyle='#1d1d22';x.fillRect(l+6,top+25,w-12,1.2);for(let b=l+7;b<l+w-6;b+=2.2)x.fillRect(b,top+21,.6,4);x.fillRect(l+6,top+21,w-12,.7);
+  x.fillStyle='#fbf6ec';x.fillRect(l,base-36,w,2);
+  // CAFETÍN painted over the door, in purple
+  x.fillStyle='#6a2aa0';x.font='700 7.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CAFETÍN',cx+2,base-29);
+  // the door, and the flag painted on the wall: hanging down, stripes running down, the sky-blue triangle at the top with its white star
+  x.fillStyle='#fbf6ec';x.fillRect(l+5,base-23,13,23);x.fillStyle='#3a2420';x.fillRect(l+7,base-21,9,21);
+  {const fx=cx+4,fy=base-23,fw=12,fh=19;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(fx+k*fw/5,fy,fw/5+.2,fh)}
+    x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+fw,fy);x.lineTo(fx+fw/2,fy+fh*.55);x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?.9:2.1;x.lineTo(fx+fw/2+Math.cos(a)*r,fy+fh*.2+Math.sin(a)*r)}x.closePath();x.fill()}
+  x.fillStyle='#fbf6ec';x.fillRect(l+w-14,base-20,9,12);x.fillStyle='#24302a';x.fillRect(l+w-13,base-19,7,10);
+  // the string of big bulbs
+  x.strokeStyle='#222';x.lineWidth=.6;x.beginPath();bulbs((bx,by,c,k)=>{k?x.lineTo(bx,by):x.moveTo(bx,by)});x.stroke();
+  bulbs((bx,by,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(bx,by+2.2,1.5,2,0,0,7);x.fill();x.fillStyle='#333';x.fillRect(bx-.7,by,1.4,1)})}
 // little things from the real streets: iron-bracket wall lanterns, wooden balconies with a roof and brackets, green awnings, climbing pothos and bougainvillea
 function sjHouseExtras(px,w,top,h,i,lit){if(i===14){if(lit){x.fillStyle='#8a50ff40';x.fillRect(px,top,w,h);x.globalCompositeOperation='lighter';for(const ux of[px+6,px+w/2,px+w-6]){const g=x.createRadialGradient(ux,470,1,ux,470,26);g.addColorStop(0,'#c070ffff');g.addColorStop(1,'#a050ff00');x.fillStyle=g;x.fillRect(ux-26,440,52,60)}x.globalCompositeOperation='source-over';x.fillStyle='#e0b0ff';x.fillRect(px+w/2-6,462,12,1.4)}else{x.fillStyle='#1a1a22';x.fillRect(px+w-13,472,8,10);x.fillStyle='#f2d64a';x.font='italic 700 2.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Café',px+w-9,475.4);x.fillText('Culebra',px+w-9,478.6)}}const lan=hash(i*71)<.45,bal=h>66&&hash(i*89)<.3,awn=!bal&&(SJC[i%SJC.length]==='#ffc928'||hash(i*97)<.18),vine=hash(i*83)<.35,lx=px+5,ly=474;
   if(lit){if(lan){glow(lx,ly-3,1,14,'#ffe6a0dd','#ffe6a000');x.fillStyle='#fff3c8';x.fillRect(lx-2,ly-6,4,6)}return}
@@ -965,14 +995,17 @@ function sjHouseExtras(px,w,top,h,i,lit){if(i===14){if(lit){x.fillStyle='#8a50ff
   if(vine){const vx=px+w-6,vt=Math.max(top+14,500-40-hash(i*5)*40);x.strokeStyle='#5a7a3a';x.lineWidth=1;x.beginPath();x.moveTo(vx,500);x.quadraticCurveTo(vx-4,(500+vt)/2,vx-1,vt);x.stroke();
     for(let k=0;k<9;k++){const ly2=500-4-k*(500-vt)/9,lx2=vx-2+Math.sin(k*2.1)*3;x.fillStyle=k%2?'#3f8a3a':'#c9d96a';x.beginPath();x.ellipse(lx2,ly2,2.6,1.8,k,0,7);x.fill();x.fillStyle=k%2?'#c9d96a':'#3f8a3a';x.beginPath();x.ellipse(lx2+.6,ly2+.2,1.1,.7,k,0,7);x.fill()}
     if(hash(i*101)<.5){x.fillStyle='#e8399a';for(let k=0;k<6;k++){x.beginPath();x.arc(vx-5+hash(i+k*3)*8,vt+4+hash(i*2+k)*14,1.4,0,7);x.fill()}}}}
-function skyline(o,lit){const P=1120;for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);let px=x0;for(let i=0;px<x0+P;i++){const w=LM[i]||34+hash(i)*22|0,h=46+hash(i+40)*62|0,top=500-h;
+// night uplights washing a facade from the sidewalk, magenta, violet or warm white, like the bars along San Sebastián and Fortaleza
+function sjUplight(px,w,top,i){const c=['#ff3ad0','#9a50ff','#ff9a3a','#3ad0ff'][(hash(i*17)*4)|0];x.save();x.globalCompositeOperation='lighter';
+  for(const ux of w>44?[px+w*.25,px+w*.75]:[px+w/2]){const g=x.createRadialGradient(ux,500,1,ux,478,52);g.addColorStop(0,c+'ee');g.addColorStop(.45,c+'66');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(ux-28,Math.max(top,426),56,74)}x.restore()}
+function skyline(o,lit){const P=1120;if(!lit)cfOn=false;for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);let px=x0;for(let i=0;px<x0+P;i++){const w=LM[i]||34+hash(i)*22|0,h=46+hash(i+40)*62|0,top=500-h;
     if(px+w>-20&&px<W+20){
       if(LM[i]){if(LMF[i])LMF[i](px+w/2,500,lit);else if(!lit)(i===5?cathedral:i===12?fortaleza:capilla)(px+w/2,500)}
       else{if(!lit){x.fillStyle=i===14?'#3b2fb0':SJC[i%SJC.length];x.fillRect(px,top,w,h);x.fillStyle='#fbf6ec';x.fillRect(px-1,top,w+2,4);x.fillRect(px,top+4,w,1.5);x.fillStyle='#00000018';x.fillRect(px+w-4,top+5,4,h-5)}
       for(let r=10;top+r<488;r+=18)for(let c=5;c<w-7;c+=11){const n=hash(i*31+r*7+c),wx=px+c,wy=top+r;
         if(lit){if(n<.45){x.fillStyle='#ffd98a';x.fillRect(wx,wy,5,10)}}
         else if(!(top+r>470&&Math.abs(wx+2.5-px-w/2)<9)){x.fillStyle='#fbf6ec';x.fillRect(wx-1,wy-1,7,12);x.fillRect(wx-2,wy-3,9,1.6);x.fillStyle=SHUT[(i+((c/11)|0))%SHUT.length];x.fillRect(wx,wy,5,10);if((r/18|0)%2){x.fillStyle='#1d1d22';x.fillRect(wx-1.5,wy+10,8,1.2);for(let b=0;b<4;b++)x.fillRect(wx-1+b*2.2,wy+7,.5,3);x.fillStyle='#fbf6ec';x.fillRect(wx-1,wy+11.2,1.6,1.8);x.fillRect(wx+4.4,wy+11.2,1.6,1.8)}}}
-      if(!lit){const dc=px+w/2,dk=['#2a3a2a','#5a3a24','#1d2a40','#3a2422'][i%4];x.fillStyle='#00000022';x.fillRect(px,494,w,6);x.fillStyle='#fbf6ec';x.fillRect(dc-6,481,12,19);x.fillStyle=dk;x.fillRect(dc-4.6,482,9.2,18);fan(dc,482,4.6,'#fbf6ec','#1e1e22');x.fillStyle='#ffffff30';x.fillRect(dc-.3,482,.6,18)}sjHouseExtras(px,w,top,h,i,lit)}}
+      if(!lit){const dc=px+w/2,dk=['#2a3a2a','#5a3a24','#1d2a40','#3a2422'][i%4];x.fillStyle='#00000022';x.fillRect(px,494,w,6);x.fillStyle='#fbf6ec';x.fillRect(dc-6,481,12,19);x.fillStyle=dk;x.fillRect(dc-4.6,482,9.2,18);fan(dc,482,4.6,'#fbf6ec','#1e1e22');x.fillStyle='#ffffff30';x.fillRect(dc-.3,482,.6,18)}if(lit&&i!==14&&hash(i*13+5)<.4)sjUplight(px,w,top,i);sjHouseExtras(px,w,top,h,i,lit)}}
     // string lights draped between rooftops
     if(i%3===1){const sx=px+w-2,ex=sx+60,y0=top+6;if(ex>-20&&sx<W+20){const bulb=(q)=>[sx+(ex-sx)*q,y0+Math.sin(q*Math.PI)*14];
       if(!lit){x.strokeStyle='#2a2a2a';x.lineWidth=.6;x.beginPath();for(let q=0;q<=1.001;q+=.1){const[bx,by]=bulb(q);q?x.lineTo(bx,by):x.moveTo(bx,by)}x.stroke()}
@@ -1042,8 +1075,7 @@ function mariposa(bx,by,k){const f=.75+.25*Math.abs(Math.sin(t/14+k)),pk=hash(k*
   x.globalAlpha/=.88;x.fillStyle='#b8466e';x.fillRect(bx-.6,by-3,1.2,9)}
 // Obstacles: a column of colourful umbrellas (Calle de la Fortaleza) above the gap, and a colonial house below it.
 const UMB=['#e83e9c','#3fbf4a','#ffd23d','#8b5cd6','#2b7de0','#ffffff','#ff7ab0','#2ec4b6'];
-function sjObstacle(tr,lit){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
-  if(!lit){const sw=Math.sin(t/30+sd*6)*(mode==='hurricane'?.25:.04)+(mode==='hurricane'?wind*1.5:0);
+function sjUmbrellas(tr){const g=tr.g,cx=tr.x+TW/2,sd=tr.seed;{const sw=Math.sin(t/30+sd*6)*(mode==='hurricane'?.25:.04)+(mode==='hurricane'?wind*1.5:0);
     let n=0;for(let yi=g-4;yi>-30;yi-=20,n++){const ox=(n%2?3:-3)+Math.sin(n*1.7+sd*5)*1.5;x.save();x.translate(cx+ox,yi-20);x.rotate(sw*(.6+.4*Math.sin(n))+Math.sin(n*2.3)*.06);
       x.strokeStyle='#3a3a40';x.lineWidth=.7;x.beginPath();x.moveTo(-26,0);x.lineTo(26,0);x.stroke(); // the wire
       x.strokeStyle='#4a3020';x.lineWidth=1.3;x.beginPath();x.arc(1.6,1.8,1.8,Math.PI,0,true);x.moveTo(0,2);x.lineTo(0,9);x.stroke(); // hook on the wire
@@ -1051,7 +1083,9 @@ function sjObstacle(tr,lit){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
       const c=UMB[(n+(sd*7|0))%UMB.length];x.fillStyle=c;x.beginPath();x.moveTo(-23,18);x.quadraticCurveTo(-20,8,0,7);x.quadraticCurveTo(20,8,23,18);
       for(let k=5;k>=0;k--)x.quadraticCurveTo(-23+k*7.67+3.8,15.5,-23+k*7.67,18);x.fill();
       x.strokeStyle='#00000026';x.lineWidth=.7;x.beginPath();for(const ex of[-15,-7.5,0,7.5,15]){x.moveTo(0,7);x.lineTo(ex,17)}x.stroke();
-      x.fillStyle='#ffffff38';x.beginPath();x.ellipse(-8,11,6,2,-.2,0,7);x.fill();x.restore()}}
+      x.fillStyle='#ffffff38';x.beginPath();x.ellipse(-8,11,6,2,-.2,0,7);x.fill();x.restore()}}}
+function sjObstacle(tr,lit){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
+  if(!lit)sjUmbrellas(tr);
   const flag=GROUND-b>66&&hash(sd*77)>.8,orange=flag&&hash(sd*91)<.5,wood=!flag&&hash(sd*61)<.35,sign=GROUND-b>70&&(flag?!orange:hash(sd*31)<.3),col=orange?'#f28a2a':flag?'#f4f1ea':SJC[(sd*97|0)%SJC.length],sh=SHUT[(sd*53|0)%SHUT.length],TR='#fbf6ec';
   if(!lit){x.fillStyle=col;x.fillRect(px-3,b+4,TW+6,GROUND-b-4);x.fillStyle='#00000020';x.fillRect(px+TW-4,b+8,7,GROUND-b-8);
     x.fillStyle=TR;x.fillRect(px-5,b,TW+10,5);x.fillStyle='#e9e0cf';x.fillRect(px-4,b+5,TW+8,2.5);x.fillStyle=TR;x.fillRect(px-3,b+9,TW+6,1.5);
@@ -1251,7 +1285,10 @@ function sjLights(nw,off){if(nw<.05)return;
     for(let k=0;k<9;k++){x.fillStyle=['#ff5a5a','#ffd23d','#5ac8ff','#7aff8a'][k%4];x.globalAlpha=nw*(.6+.4*Math.sin(t/8+k));x.beginPath();x.arc(anX-36+k*9,GROUND-18+Math.sin(k*1.3)*3,1.6,0,7);x.fill()}x.restore();x.save();x.globalAlpha=nw*.85;anibal(anX,GROUND+38);x.restore()}
   x.save();
   x.globalCompositeOperation='lighter';for(const r of rockets){x.globalAlpha=nw;x.fillStyle='#ffe6a0';x.fillRect(r.x-.6,r.y,1.2,5)}
-  for(const p of fw){x.globalAlpha=Math.min(1,p.l*1.5)*nw;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.4,0,7);x.fill()}x.globalCompositeOperation='source-over';x.globalAlpha=nw*.85;x.save();litClip([]);skyline(off*1.2,true);x.restore();for(const tr of trees)sjObstacle(tr,true);
+  for(const p of fw){x.globalAlpha=Math.min(1,p.l*1.5)*nw;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.4,0,7);x.fill()}x.globalCompositeOperation='source-over';x.globalAlpha=nw*.85;x.save();litClip([]);skyline(off*1.2,true);
+  // the warm amber of the street lamps on the old facades
+  x.globalCompositeOperation='lighter';x.globalAlpha=nw*.45;{const wg=x.createLinearGradient(0,GROUND,0,GROUND-110);wg.addColorStop(0,'#ff9a3a');wg.addColorStop(.5,'#c8601a66');wg.addColorStop(1,'#c8601a00');x.fillStyle=wg;x.fillRect(-20,GROUND-110,W+40,110)}x.globalCompositeOperation='source-over';x.globalAlpha=nw*.85;x.restore();for(const tr of trees)sjObstacle(tr,true);
+  if(!pinkDay)for(const tr of trees){if(tr.x<-40||tr.x>W+40)continue;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw*.5;const cx=tr.x+TW/2;for(let yi=tr.g-24;yi>-30;yi-=40){const g2=x.createRadialGradient(cx,yi,2,cx,yi,30);g2.addColorStop(0,'#fff0c8');g2.addColorStop(1,'#fff0c800');x.fillStyle=g2;x.fillRect(cx-30,yi-30,60,60)}x.restore();x.save();x.globalAlpha=nw*.55;sjUmbrellas(tr);x.restore()}
   for(const tr of trees){if(GROUND-tr.g-tr.gp<=44)continue;const flag=GROUND-tr.g-tr.gp>66&&hash(tr.seed*77)>.8,wood=!flag&&hash(tr.seed*61)<.35,L=wood?[[tr.x+3,GROUND-39],[tr.x+TW-3,GROUND-39]]:[[tr.x+TW+7,GROUND-38]];
     for(const[wx,wy]of L){x.globalAlpha=nw;glow(wx,wy,1,18,'#ffe6a0cc','#ffe6a000')}}
   const so=streetX();for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx<-30||lx>W+30)continue;x.globalAlpha=nw*.35;const rg=x.createRadialGradient(lx,GROUND+30,2,lx,GROUND+30,40);rg.addColorStop(0,'#ffd98a');rg.addColorStop(1,'#ffd98a00');x.fillStyle=rg;x.fillRect(lx-40,GROUND+10,80,50);x.globalAlpha=nw;glow(lx,GROUND-50,1,30,'#ffe6a0cc','#ffe6a000');x.fillStyle='#fff3c8';x.fillRect(lx-3,GROUND-53,6,7)}
