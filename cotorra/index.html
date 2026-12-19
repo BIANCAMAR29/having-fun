@@ -103,8 +103,18 @@ function unlock(){silentClip();try{if(navigator.audioSession)navigator.audioSess
     const b=ac.createBuffer(1,1,22050),n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start(0)}catch(e){}}
 function tone(f1,f2,d,v,type,at){if(!sound||!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(at||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d+.05);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.06)}
 function whoosh(){try{tone(380,700,.08,.12,'triangle')}catch(e){}}
-function coqui(){try{tone(1150,1100,.08,.18,'sine');tone(1900,2300,.12,.18,'sine',.13)}catch(e){}}
-function chorus(){try{const p=.9+Math.random()*.25;tone(1100*p,1050*p,.07,.04,'sine');tone(1800*p,2200*p,.1,.04,'sine',.11)}catch(e){}}
+// One frog note: quick soft attack, a touch of vibrato and a faint overtone so it sounds like a throat, not a beep.
+function note(f1,f2,at,d,v,pan){if(!sound||!ac||ac.state!=='running')return;const s=ac.currentTime+at,g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d*.8);
+  o2.type='sine';o2.frequency.setValueAtTime(f1*2,s);o2.frequency.exponentialRampToValueAtTime(f2*2,s+d*.8);g2.gain.value=.12;
+  lfo.frequency.value=38;lg.gain.value=f1*.012;lfo.connect(lg);lg.connect(o.frequency);
+  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.012);g.gain.setValueAtTime(v,s+d*.6);g.gain.exponentialRampToValueAtTime(.001,s+d);
+  let out=g;if(ac.createStereoPanner&&pan){const pn=ac.createStereoPanner();pn.pan.value=pan;g.connect(pn);out=pn}
+  o.connect(g);o2.connect(g2).connect(g);out.connect(ac.destination);for(const n of[o,o2,lfo]){n.start(s);n.stop(s+d+.02)}}
+// The call: a short, flat low "co" then a higher "quí" that slides up.
+function coquiCall(v,p,pan,at){at=at||0;note(1180*p,1120*p,at,.11,v,pan);note(1900*p,2250*p,at+.15,.17,v,pan)}
+function coqui(){try{coquiCall(.22,1,0);coquiCall(.08,.93,.6,.38)}catch(e){}}
+function chorus(){try{const n=1+(Math.random()*3|0);for(let i=0;i<n;i++)coquiCall(.05+Math.random()*.04,.86+Math.random()*.24,Math.random()*1.6-.8,i*.45+Math.random()*.2)}catch(e){}}
 function squawk(){try{tone(900,450,.22,.12,'sawtooth')}catch(e){}}
 const SB=document.getElementById('snd');
 function paintSnd(){SB.textContent=sound?'Sound on':'Sound off';SB.setAttribute('aria-pressed',sound)}
@@ -140,7 +150,9 @@ function step(){
   rainA+=((raining?1:0)-rainA)*.01;
   if(rainA>.02)for(const d of drops){d.y+=d.v;d.x-=1.5;if(d.y>H){d.y=-20;d.x=Math.random()*(W+40)}}
   for(const r of ripples){r.l-=.03;if(r.l<0){r.l=1;r.x=Math.random()*W;r.y=GROUND+12+Math.random()*45}}
-  if(st==='play'&&t%90===0&&Math.random()<.6)chorus();
+  if(st!=='over'&&t%100===0&&Math.random()<.7)chorus();
+  // a frog on screen calls out loud when its speech bubble pops up
+  for(const tr of trees){if(tr.x>-TW&&tr.x<W&&tr.g+GAP+60<GROUND&&(t+Math.floor(tr.seed*400))%160===0)coquiCall(.14,.95+tr.seed*.12,(tr.x/W)*1.4-.7)}
   for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.022}
   parts=parts.filter(p=>p.l>0);
   if(talk&&st==='play')talk.l--;
@@ -267,7 +279,7 @@ function palm(tr){
   if(b+110<GROUND){const oy=b+95;x.fillStyle='#e7a6e0';for(let k=0;k<5;k++){const a=k*1.256;x.beginPath();x.ellipse(px+5+Math.cos(a)*3.5,oy+Math.sin(a)*3.5,3,1.8,a,0,7);x.fill()}x.fillStyle='#b04aa8';x.beginPath();x.arc(px+5,oy,1.6,0,7);x.fill()}
   if(tr.seed>.55)tody(cx+14,b+6);
   // coquí on lower trunk
-  if(b+60<GROUND)coquiFrog(px+TW-6,b+50+tr.seed*30,(t+tr.seed*400)%160<20);
+  if(b+60<GROUND)coquiFrog(px+TW-6,b+50+tr.seed*30,(t+Math.floor(tr.seed*400))%160<20);
   // bromeliad on upper trunk
   if(g>120){const by=g-70;x.fillStyle='#e8343a';for(let k=-2;k<=2;k++){x.beginPath();x.ellipse(px+4+k*3,by-4,2.5,9,k*.35,0,7);x.fill()}x.fillStyle='#3fa85c';x.beginPath();x.ellipse(px+4,by+4,9,4,0,0,7);x.fill()}
 }
