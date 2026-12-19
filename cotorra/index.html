@@ -66,7 +66,7 @@ let best=0;try{best=+localStorage.getItem('cotorraBest')||0}catch(e){}
 B.textContent=best;
 let st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
 const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Ni Benito me revive de esta!','¡Mano, se me fue la guagua!'];
-const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Ni el huracán me para!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Eso es, puñeta!','¡Estoy volando más que los papeles toalla de Trump!','¡Más arriba que Benito en el Super Bowl!','¡No me quiero ir de El Yunque!','¡Tengo más flow que Benito!','¡Qué chulería!'];
+const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Ni el huracán me para!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Eso es, puñeta!','¡Estoy volando más que los papeles toalla de Trump!','¡Qué chulería!'];
 let lastCrash=-1;
 function say(arr,life){let i;do{i=Math.random()*arr.length|0}while(arr===crashLines&&i===lastCrash&&arr.length>1);if(arr===crashLines)lastCrash=i;talk={s:arr[i],l:life}}
 
