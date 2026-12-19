@@ -223,28 +223,28 @@ const OUTFITS=[{id:'none',label:'none',need:0},{id:'pava',label:'Pava',need:10},
 let outfit='none';try{const o=localStorage.getItem('cotorraOutfit');if(OUTFITS.some(x=>x.id===o))outfit=o}catch(e){}
 function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard','cotorraBest_hurricane'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
 function drawOutfit(dead){const o=outfit;x.lineJoin='round';
-  if(o==='pava'){ // pava: round woven crown, woven brim, and a thick fringe of loose flat yarey strips all the way around
-    x.save();x.translate(9,-17);x.rotate(-.16);x.lineCap='butt';
-    const rnd=k=>{const v=Math.sin(k*12.9898)*43758.5453;return v-Math.floor(v)},R=15,Ry=4.2;
-    const fringe=back=>{for(let k=0;k<44;k++){const a=k/44*Math.PI*2+rnd(k+7)*.08,sy=Math.sin(a);if(back?sy>0:sy<=0)continue;
-      const c=Math.cos(a),ex=c*R*.92,ey=sy*Ry*.92,len=(6+rnd(k)*8)*(sy>0?1-.45*sy:1),tw=(rnd(k+50)-.5)*.5,lift=(rnd(k+90))*2.5;
-      const tx=ex+c*len+Math.cos(a+tw)*1.5,ty=ey+sy*len*(sy>0?.2:.45)-lift;
-      x.strokeStyle=['#d9b562','#c49a45','#e8cc84','#b88d3c'][k%4];x.lineWidth=1.5+rnd(k+20)*.6;
-      x.beginPath();x.moveTo(ex,ey);x.quadraticCurveTo((ex+tx)/2,(ey+ty)/2-lift*.4,tx,ty);x.stroke();
-      x.strokeStyle='#8f6c2c66';x.lineWidth=.35;x.beginPath();x.moveTo(ex,ey);x.lineTo(tx,ty);x.stroke()}};
+  if(o==='pava'){ // pava: small round woven crown; the brim dips down around it, then curves back up into loose yarey straw
+    x.save();x.translate(10,-17.5);x.rotate(-.14);
+    const rnd=k=>{const v=Math.sin(k*12.9898)*43758.5453;return v-Math.floor(v)};
+    const rimPt=a=>[Math.cos(a)*14,-2.6-Math.abs(Math.cos(a))*1.6+Math.sin(a)*3.4]; // rim edge: sides rise, front dips toward the viewer
+    const fringe=back=>{for(let k=0;k<40;k++){const a=k/40*Math.PI*2+rnd(k+7)*.07,sy=Math.sin(a);if(back?sy>0:sy<=0)continue;
+      const c=Math.cos(a),[ex,ey]=rimPt(a),side=Math.abs(c),len=(4+rnd(k)*6)*(sy>0?.7:1),rise=(1.5+rnd(k+90)*3)*(.4+side);
+      const tx=ex+c*len,ty=ey-rise+sy*len*.15;
+      x.strokeStyle=['#d9b562','#c49a45','#e8cc84','#b88d3c'][k%4];x.lineWidth=1.1+rnd(k+20)*.5;x.lineCap='butt';
+      x.beginPath();x.moveTo(ex,ey);x.quadraticCurveTo(ex+c*len*.55,ey-rise*.2,tx,ty);x.stroke()}};
     fringe(true);
-    // woven brim
-    const bg=x.createRadialGradient(0,-1,3,0,0,R);bg.addColorStop(0,'#a8823c');bg.addColorStop(.5,'#cfa856');bg.addColorStop(1,'#dcb866');
-    x.fillStyle=bg;x.beginPath();x.ellipse(0,0,R,Ry,0,0,7);x.fill();
-    x.save();x.beginPath();x.ellipse(0,0,R,Ry,0,0,7);x.clip();x.strokeStyle='#8f6c2c88';x.lineWidth=.45;x.beginPath();
-    for(let xx=-16;xx<16;xx+=1.5){x.moveTo(xx,-5);x.lineTo(xx+1.5,5);x.moveTo(xx+1.5,-5);x.lineTo(xx,5)}x.stroke();x.restore();
-    // round dome crown with a basket weave
-    const crown=()=>{x.beginPath();x.moveTo(-8.6,.6);x.bezierCurveTo(-9.4,-8,-5,-12.6,0,-12.6);x.bezierCurveTo(5,-12.6,9.4,-8,8.6,.6);x.quadraticCurveTo(0,2.6,-8.6,.6)};
-    const cg=x.createRadialGradient(-3,-8,1,0,-4,12);cg.addColorStop(0,'#f0d792');cg.addColorStop(.6,'#d4ae5e');cg.addColorStop(1,'#a98440');
+    // brim: back edge, then the front edge dipping down; darker in the dip around the crown, lighter where it curls up
+    const brim=()=>{x.beginPath();x.moveTo(-14,-4.2);x.bezierCurveTo(-8,-6.2,8,-6.2,14,-4.2);x.bezierCurveTo(10,2.6,-10,2.6,-14,-4.2);x.closePath()};
+    const bg=x.createRadialGradient(0,-1,2,0,-1,15);bg.addColorStop(0,'#9a7434');bg.addColorStop(.45,'#c79f52');bg.addColorStop(1,'#e6c97e');
+    x.fillStyle=bg;brim();x.fill();
+    x.save();brim();x.clip();x.strokeStyle='#8f6c2c77';x.lineWidth=.4;x.beginPath();for(let xx=-15;xx<15;xx+=1.4){x.moveTo(xx,-7);x.lineTo(xx+1.4,3);x.moveTo(xx+1.4,-7);x.lineTo(xx,3)}x.stroke();x.restore();
+    x.strokeStyle='#9a7434';x.lineWidth=.6;brim();x.stroke();
+    // small round crown
+    const crown=()=>{x.beginPath();x.moveTo(-6,-.8);x.bezierCurveTo(-6.6,-6.5,-3.4,-9.4,0,-9.4);x.bezierCurveTo(3.4,-9.4,6.6,-6.5,6,-.8);x.quadraticCurveTo(0,.8,-6,-.8)};
+    const cg=x.createRadialGradient(-2,-6,.5,0,-3,8);cg.addColorStop(0,'#f2da98');cg.addColorStop(.6,'#d6b062');cg.addColorStop(1,'#a98440');
     x.fillStyle=cg;crown();x.fill();
-    x.save();crown();x.clip();x.lineWidth=.5;
-    for(let r=0;r<8;r++){const yy=-13+r*1.8;for(let xx=-10+(r%2)*1.2;xx<10;xx+=2.4){x.strokeStyle=(r+xx|0)%2?'#9c7a3a99':'#fff1c055';x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+1.2,yy+1.8);x.stroke();x.strokeStyle='#9c7a3a77';x.beginPath();x.moveTo(xx+1.2,yy);x.lineTo(xx+2.4,yy+1.8);x.stroke()}}
-    x.restore();x.strokeStyle='#8f6c2c';x.lineWidth=.7;crown();x.stroke();
+    x.save();crown();x.clip();x.lineWidth=.45;for(let r=0;r<6;r++){const yy=-10+r*1.7;for(let xx=-7+(r%2)*1.1;xx<7;xx+=2.2){x.strokeStyle='#9c7a3a88';x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+1.1,yy+1.7);x.moveTo(xx+1.1,yy);x.lineTo(xx+2.2,yy+1.7);x.stroke()}}x.restore();
+    x.strokeStyle='#8f6c2c';x.lineWidth=.6;crown();x.stroke();
     fringe(false);
     x.restore()}
   if(o==='flag'){ // tiny Puerto Rico flag on a stick: 5 red/white stripes, blue triangle, white star
