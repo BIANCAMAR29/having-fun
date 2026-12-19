@@ -381,7 +381,16 @@ reset();fit();S.textContent=fact();loop();
 
 // ---- leaderboard (shared through the artifact's database; only for people signed in to Claude) ----
 const NF=document.getElementById('nf'),NI=document.getElementById('nick'),LB=document.getElementById('lb'),LBL=document.getElementById('lbl'),LBN=document.getElementById('lbn'),RN=document.getElementById('rename');
-let db=null,me=null,nick='',myBest=0,rows=[];
+let db=null,me=null,nick='',myBest=0,rows=[],sb=false;
+// Outside Claude (e.g. GitHub Pages) scores go to Supabase. This publishable key is meant to be public;
+// the database only lets it read names/scores and call submit_score.
+const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_gMxlQkH6AFIbGC3nQ4OdVQ_SUbX9LqU';
+let pid='';try{pid=localStorage.getItem('cotorraPlayer')||''}catch(e){}
+if(!pid){pid=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));try{localStorage.setItem('cotorraPlayer',pid)}catch(e){}}
+const sbH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+async function sbLoad(){try{const r=await fetch(SB_URL+'/rest/v1/scores?select=name,best&order=best.desc,updated_at.asc&limit=10',{headers:sbH});if(!r.ok)throw 0;
+  let mine=false;rows=(await r.json()).map(x=>{const m=!mine&&nick&&x.name===nick&&+x.best===myBest;if(m)mine=true;return{id:m?me:'',name:x.name,best:x.best}});renderBoard()}
+  catch(e){if(!rows.length)LBN.textContent='The leaderboard could not load.'}}
 try{nick=localStorage.getItem('cotorraName')||''}catch(e){}
 function renderBoard(){LBL.replaceChildren(...rows.slice(0,5).map((r,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
   a.textContent=(i+1)+'. '+(String(r.name||'').slice(0,16)||'Cotorra');b.textContent=String(+r.best||0);li.append(a,b);if(r.id===me)li.className='me';return li}));
@@ -389,15 +398,19 @@ function renderBoard(){LBL.replaceChildren(...rows.slice(0,5).map((r,i)=>{const 
   else if(me&&!rows.slice(0,5).some(r=>r.id===me)&&myBest)LBN.textContent='Your best: '+myBest;
   else if(LBN.dataset.err!=='1')LBN.textContent='';}
 function askName(){NF.hidden=false;NI.value=nick;}
-async function save(sc){if(!db||!me||!nick)return;const v=Math.max(sc|0,myBest);if(v<1)return;
+async function save(sc){if((!db&&!sb)||!me||!nick)return;const v=Math.max(sc|0,myBest);if(v<1)return;
+  if(sb){try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:sbH,body:JSON.stringify({p_player:pid,p_name:nick,p_best:v})});if(!r.ok)throw 0;myBest=v;LBN.dataset.err=''}
+    catch(e){LBN.dataset.err='1';LBN.textContent='Your score could not be saved right now.'}sbLoad();return}
   try{await db.doc('scores/'+me).set({name:nick,best:v,at:Date.now()});myBest=v}
   catch(e){LBN.dataset.err='1';LBN.textContent='Your score could not be saved. Ask the person who shared the game to let you contribute.'}}
-function submitScore(sc){if(!db||!me)return;if(!nick){if(sc>0)askName();return}if(sc>myBest)save(sc)}
+function submitScore(sc){if((!db&&!sb)||!me)return;if(!nick){if(sc>0)askName();return}if(sc>myBest)save(sc)}
 NF.addEventListener('submit',e=>{e.preventDefault();const v=NI.value.trim().slice(0,16);if(!v)return;nick=v;try{localStorage.setItem('cotorraName',nick)}catch(e){}
   NF.hidden=true;RN.hidden=false;NI.blur();save(Math.max(best,myBest))});
 NF.addEventListener('pointerdown',e=>e.stopPropagation());
 RN.addEventListener('click',()=>{RN.hidden=true;askName();NI.focus()});
-(async()=>{try{db=await window.claude?.use?.('db');if(!db)return;const u=await window.claude.use('user');me=u?await u.id():null;
+(async()=>{try{
+  if(!window.claude?.use){sb=true;me='self';myBest=best;LB.hidden=false;LBN.textContent='Loading leaderboard…';if(!nick)askName();else{RN.hidden=false;if(best>0){myBest=0;save(best);return}}sbLoad();return}
+  db=await window.claude.use('db');if(!db)return;const u=await window.claude.use('user');me=u?await u.id():null;
   LB.hidden=false;LBN.textContent='Loading leaderboard…';
   const tm=setTimeout(()=>{if(!rows.length)LBN.textContent='The leaderboard is taking a while to load.'},10000);
   if(me){try{const d=await db.doc('scores/'+me).get();if(d.exists){const v=d.data();myBest=+v.best||0;if(!nick&&v.name){nick=String(v.name).slice(0,16)}}}catch(e){}}
