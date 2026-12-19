@@ -806,8 +806,8 @@ function sjBack(off){
   rodOn=false;if(kv>.05){const rx=wrap(980-lo,1700)-160;if(rx>-120&&rx<W+80){x.globalAlpha=kv;x.save();x.translate(rx,392);x.scale(1.7,1.7);x.translate(-rx,-392);roller(rx,t);x.restore();x.globalAlpha=1;rodOn=rx>40&&rx<W-80}}
   skyline(off*1.2,false)}
 let bjX=null;const BJ=[132,9]; // width, arches per row
-function ballaja(bx){const w=BJ[0],n=BJ[1],p=w/n;x.fillStyle='#e9dcc0';x.fillRect(bx,280,w,54);x.fillStyle='#fbf6ec';x.fillRect(bx-2,278,w+4,3);x.fillRect(bx,294.5,w,1.6);x.fillRect(bx,308.5,w,1.6);
-  x.fillStyle='#d8c8a4';x.fillRect(bx+w-5,281,5,52);
+function ballaja(bx){const w=BJ[0],n=BJ[1],p=w/n;x.fillStyle='#f2c75a';x.fillRect(bx,280,w,54);x.fillStyle='#fbf6ec';x.fillRect(bx-2,278,w+4,3);x.fillRect(bx,294.5,w,1.6);x.fillRect(bx,308.5,w,1.6);
+  x.fillStyle='#d9ab3e';x.fillRect(bx+w-5,281,5,52);
   for(let r=0;r<2;r++)for(let k=0;k<n;k++){const ax=bx+p*k+p/2,ay=r?297:283;x.fillStyle='#fbf6ec';x.beginPath();x.moveTo(ax-4.6,ay+11);x.lineTo(ax-4.6,ay+4);x.arc(ax,ay+4,4.6,Math.PI,0);x.lineTo(ax+4.6,ay+11);x.fill();
     x.fillStyle='#8a7656';x.beginPath();x.moveTo(ax-3.4,ay+11);x.lineTo(ax-3.4,ay+4.4);x.arc(ax,ay+4.4,3.4,Math.PI,0);x.lineTo(ax+3.4,ay+11);x.fill();x.fillStyle='#1d1d22';x.fillRect(ax-3.4,ay+8.6,6.8,.7)}
   x.fillStyle='#fbf6ec';for(let k=0;k<=n;k++)x.fillRect(bx+p*k-1,281,2,3)}
