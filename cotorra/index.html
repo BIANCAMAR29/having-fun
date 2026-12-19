@@ -114,8 +114,8 @@ function note(f1,f2,at,d,v,pan,peakLate){if(!sound||!ac||ac.state!=='running')re
   let out=g;if(ac.createStereoPanner&&pan){const pn=ac.createStereoPanner();pn.pan.value=pan;g.connect(pn);out=pn}
   o.connect(g);out.connect(ac.destination);o.start(s);o.stop(s+d+.01)}
 function coquiCall(v,p,pan,at){at=at||0;
-  note(1100*p,1100*p,at,.09,v,pan,false);            // "co": flat, short
-  note(1800*p,2150*p,at+.11,.085,v,pan,true)}        // "quí": quick upward flick that cuts off
+  note(1100*p,1100*p,at,.10,v,pan,false);            // "co": flat, 100 ms
+  note(1850*p,2250*p,at+.13,.12,v,pan,true)}         // "quí": upward sweep, 120 ms
 function coqui(){try{coquiCall(.07,1,0);if(Math.random()<.4)coquiCall(.025,.94,.6,1.1)}catch(e){}}
 function chorus(){try{const n=1+(Math.random()*3|0);for(let i=0;i<n;i++)coquiCall(.015+Math.random()*.015,.9+Math.random()*.16,Math.random()*1.6-.8,i*(.8+Math.random()*.9))}catch(e){}}
 function squawk(){try{tone(900,450,.22,.12,'sawtooth')}catch(e){}}
