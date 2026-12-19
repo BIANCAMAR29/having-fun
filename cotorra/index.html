@@ -394,10 +394,10 @@ const pgSave=()=>{try{localStorage.setItem('cotorraProg',JSON.stringify(PG))}cat
 // days run on Puerto Rico time (UTC-4)
 const prDay=(o=0)=>new Date(Date.now()-4*3600e3+o*864e5).toISOString().slice(0,10);
 function retoHoy(){const d=Math.floor((Date.now()-4*3600e3)/864e5),hs=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)},m=MAPS[(d*3+(hs(d*1.37)*8|0))%8],ty=d%4;
-  if(ty===1){const n=10+(hs(d*2.1)*5|0);return{m,ty,n,txt:'Come '+n+' frutas en '+MAPN[m]+' (Medium o más)'}}
+  if(ty===1){const n=10+(hs(d*2.1)*5|0);return{m,ty,n,txt:'Come '+n+' frutas en '+MAPN[m]+' en Medium+'}}
   if(ty===3){const n=6+(hs(d*5.9)*3|0);return{m,ty,n,txt:'Come '+n+' frutas en '+MAPN[m]+' en Hard'}}
   if(ty===2){const n=20+(hs(d*3.3)*3|0)*5;return{m,ty,n,txt:'Llega a '+n+' pts en '+MAPN[m]+' en Huracán'}}
-  const n=30+(hs(d*4.7)*4|0)*5;return{m,ty,n,txt:'Llega a '+n+' pts en '+MAPN[m]+' (Medium o más)'}}
+  const n=30+(hs(d*4.7)*4|0)*5;return{m,ty,n,txt:'Llega a '+n+' pts en '+MAPN[m]+' en Medium+'}}
 function racha(){const s=PG.streak;return s.last===prDay()||s.last===prDay(-1)?s.n:0}
 function retoState(){if(PG.reto.day!==prDay())PG.reto={day:prDay(),done:false,best:0};return PG.reto}
 // the album: five things to spot on each map, found when Guayaba notices them
