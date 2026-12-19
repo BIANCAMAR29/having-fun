@@ -3315,13 +3315,13 @@ async function save(sc){if((!db&&!sb)||!me||!nick)return;const v=Math.max(sc|0,m
   try{myDoc={...myDoc,name:nick,[MODES[mode].field]:v,at:Date.now()};await db.doc('scores/'+me).set(myDoc);myBest=v}
   catch(e){LBN.dataset.err='1';LBN.textContent='Your score could not be saved. Ask the person who shared the game to let you contribute.'}}
 function submitScore(sc){if((!db&&!sb)||!me)return;if(!nick){if(sc>0)askName();return}if(sc>myBest)save(sc)}
-// warn before taking a name someone already has on the leaderboard; tapping Save again keeps it (it may be you on another phone)
+// a name someone already has on the leaderboard can't be taken: the player is asked to add their last name
 async function nameTaken(v){const k=v.toLowerCase();if(rows.some(r=>String(r.name||'').trim().toLowerCase()===k&&r.id!==me))return true;
   if(sb){try{const q=v.replace(/[*%_\\,()]/g,'');if(!q)return false;const r=await fetch(SB_URL+'/rest/v1/scores?select=name&limit=1&name=ilike.'+encodeURIComponent(q),{headers:sbH});if(r.ok)return (await r.json()).length>0}catch(e){}}return false}
 const NFL=NF.querySelector('label'),NFT=NFL.textContent;
 NF.addEventListener('submit',async e=>{e.preventDefault();const v=NI.value.trim().slice(0,16);if(!v)return;
-  if(v.toLowerCase()!==nick.toLowerCase()&&NF.dataset.ok!==v.toLowerCase()&&await nameTaken(v)){NF.dataset.ok=v.toLowerCase();NFL.textContent='Someone on the leaderboard is already “'+v+'”. If that’s you on another phone, tap Save again. If not, add something, like an initial.';NF.classList.add('warn');NI.focus();return}
-  NF.dataset.ok='';NF.classList.remove('warn');NFL.textContent=NFT;nick=v;try{localStorage.setItem('cotorraName',nick)}catch(e){}
+  if(v.toLowerCase()!==nick.toLowerCase()&&await nameTaken(v)){NFL.textContent='“'+v+'” is already on the leaderboard. Add your last name, like “'+(v.split(' ')[0].charAt(0).toUpperCase()+v.split(' ')[0].slice(1))+' Rivera”.';NF.classList.add('warn');NI.focus();return}
+  NF.classList.remove('warn');NFL.textContent=NFT;nick=v;try{localStorage.setItem('cotorraName',nick)}catch(e){}
   NF.hidden=true;RN.hidden=false;NI.blur();save(Math.max(best,myBest))});
 NF.addEventListener('pointerdown',e=>e.stopPropagation());
 RN.addEventListener('click',()=>{RN.hidden=true;askName();NI.focus()});
