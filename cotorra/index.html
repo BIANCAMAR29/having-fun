@@ -41,10 +41,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #card p{margin:4px 0;font-size:17px}
 #ov.off{display:none}
 #nf,#lb button,#lv,#ofb{pointer-events:auto}
+#per{display:flex;gap:6px;justify-content:center;margin:2px 0 6px}
+#lb #per button{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid #ffffff40;text-decoration:none;font-size:13px}
+#lb #per button[aria-pressed=true]{background:#ffffff26;border-color:var(--sun);color:var(--sun)}
 #of{margin-top:10px}#of p{margin:2px 0 0;font-size:13px;opacity:.8}
 #ofb{font:700 15px Fredoka,sans-serif;color:#0c3b2c;background:#9ff0c0;border:0;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
 #ofb:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#lv{display:flex;gap:6px;justify-content:center;margin-top:12px}
+#lv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
 #lv button{font:500 15px Fredoka,sans-serif;color:var(--ink);background:#ffffff14;border:2px solid #ffffff40;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
 #lv button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0c3b2c;font-weight:700}
 #lv button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -74,9 +77,9 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
 <div id="ov"><div id="card"><h2 id="t">¡Vuela, Guayaba!</h2><p id="m">Guayaba is a cotorra puertorriqueña. Tap, click or press space to help her flap through El Yunque.</p><p id="s" class="fact"></p><p class="hint" id="hint">✦ tap to start ✦</p>
 <div id="of"><button id="ofb" type="button">Outfit: none</button><p id="ofn"></p></div>
-<div id="lv" role="group" aria-label="Difficulty"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button></div>
+<div id="lv" role="group" aria-label="Difficulty"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button><button type="button" data-m="hurricane">Huracán</button></div>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
-<div id="lb" hidden><h3 id="lbt">Leaderboard</h3><ol id="lbl"></ol><p id="lbn"></p><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
+<div id="lb" hidden><h3 id="lbt">Leaderboard</h3><div id="per" hidden><button type="button" data-p="all" aria-pressed="true">All time</button><button type="button" data-p="week" aria-pressed="false">This week</button></div><ol id="lbl"></ol><p id="lbn"></p><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
 <footer>Fly through El Yunque, rain or shine. Dodge the palms and the ferns.</footer>
 <script>
 {
@@ -85,12 +88,13 @@ T=document.getElementById('t'),M=document.getElementById('m'),S=document.getElem
 const W=360,H=560,GROUND=500,GAP=150,TW=40,SPACING=210,SPEED=2.3,GRAV=0.38,FLAP=-6.6,BX=80;
 const MODES={easy:{label:'Easy',gap:175,speed:2.0,dGap:20,dSpeed:.6,calm:15,ramp:40,field:'bEasy'},
   medium:{label:'Medium',gap:150,speed:2.3,dGap:25,dSpeed:.9,calm:10,ramp:30,field:'best'},
-  hard:{label:'Hard',gap:132,speed:2.7,dGap:22,dSpeed:.9,calm:0,ramp:30,field:'bHard'}};
+  hard:{label:'Hard',gap:132,speed:2.7,dGap:22,dSpeed:.9,calm:0,ramp:30,field:'bHard'},
+  hurricane:{label:'Huracán',gap:155,speed:2.4,dGap:20,dSpeed:.7,calm:5,ramp:35,field:'bHurr'}};
 let mode='medium';try{const m=localStorage.getItem('cotorraMode');if(MODES[m])mode=m}catch(e){}
 const bestKey=()=>mode==='medium'?'cotorraBest':'cotorraBest_'+mode;
 let best=0;function loadBest(){best=0;try{best=+localStorage.getItem(bestKey())||0}catch(e){}}loadBest();
 B.textContent=best;
-let st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
+let wind=0,st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
 const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Ni Benito me revive de esta!','¡Mano, se me fue la guagua!'];
 const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Ni el huracán me para!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Eso es, puñeta!','¡Qué chulería!'];
 let lastCrash=-1;
@@ -245,6 +249,7 @@ function step(){
   t++;
   if(st==='ready'){bird.y=H*.42+Math.sin(t/14)*8}
   if(st==='play'){
+    if(mode==='hurricane'){const k=.1+.08*level();wind=(Math.sin(t/90)*.65+Math.sin(t/37+1)*.35)*k;bird.v+=wind}else wind=0;
     bird.v+=GRAV;bird.y+=bird.v;bird.a=Math.max(-.5,Math.min(1.1,bird.v/9));
     if(t%4===0)parts.push({x:BX-14,y:bird.y+4,vx:-speed()*.6,vy:(Math.random()-.5)*.6,l:1,c:t%8?'#ffe08a':'#ff7ab0',r:Math.random()*1.6+1});
     const sp=speed();for(const tr of trees){tr.x-=sp;
@@ -256,6 +261,7 @@ function step(){
   if(st==='over'&&bird.y<GROUND-12){bird.v+=GRAV;bird.y=Math.min(GROUND-12,bird.y+bird.v);bird.a=1.2}
   for(const m of motes){m.x-=m.v*(st==='play'?2:1);if(m.x<-5)m.x=W+5}
   for(const c of clouds){c.x-=.15*c.s;if(c.x<-80)c.x=W+60}
+  if(mode==='hurricane'){raining=true;rainT=60}
   if(--rainT<0){raining=!raining;rainT=raining?700+Math.random()*500:400+Math.random()*400}
   rainA+=((raining?1:0)-rainA)*.01;
   dayC+=(score/DAY-dayC)*.02;if(st==='play'&&Math.floor(dayC)>dayN){dayN=Math.floor(dayC);rooster()}
@@ -318,6 +324,10 @@ function draw(){
     x.fillStyle='#ff7ab0';flower(px+40,GROUND+42,2.4)}
   // ripples while raining
   if(rainA>.2)for(const r of ripples){x.strokeStyle='rgba(220,240,240,'+(r.l*rainA*.7)+')';x.lineWidth=1;x.beginPath();x.ellipse(r.x,r.y,(1-r.l)*8+1,(1-r.l)*2+.5,0,0,7);x.stroke()}
+  if(mode==='hurricane'){x.fillStyle='rgba(30,40,50,.28)';x.fillRect(-20,-20,W+40,H+40);
+    for(let i=0;i<22;i++){const lx=W+20-((t*(5+i%4)+i*97)%(W+60)),ly=(i*71+t*wind*40*(1+i%3))%H;x.save();x.translate(lx,ly<0?ly+H:ly);x.rotate(t*.1+i);
+      x.fillStyle=i%3?'#3f8a4e':'#6b8a3a';x.beginPath();x.ellipse(0,0,4,1.8,0,0,7);x.fill();x.restore()}
+    x.strokeStyle='rgba(230,240,245,.35)';x.lineWidth=1;x.beginPath();for(let i=0;i<14;i++){const sx=(W+40)-((t*9+i*53)%(W+80)),sy=(i*43)%H;x.moveTo(sx,sy);x.lineTo(sx-26,sy+wind*60)}x.stroke()}
   {const c=tint();if(c.some(v=>v<254)){x.save();x.globalCompositeOperation='multiply';x.fillStyle='rgb('+c+')';x.fillRect(-20,-20,W+40,H+40);x.restore()}}
   if(nw>.1)for(let i=0;i<10;i++){const fx=(i*73+t*.15*(i%3+1))%(W+20)-10,fy=140+(i*61)%340+Math.sin(t/60+i)*12,a=nw*(.65+.35*Math.sin(t/90+i*1.7));
     x.globalAlpha=a*.35;x.fillStyle='#d8ff7a';x.beginPath();x.arc(fx,fy,6,0,7);x.fill();x.globalAlpha=a;x.beginPath();x.arc(fx,fy,1.7,0,7);x.fill()}x.globalAlpha=1;
@@ -388,7 +398,7 @@ function palm(tr){
   x.strokeStyle='#c9a24a';x.lineWidth=1;x.fillStyle='#3a2448';
   for(const fx of[px+4,px+TW-4]){x.beginPath();x.moveTo(fx,b+26);x.lineTo(fx+(fx<cx?-4:4),b+44);x.stroke();for(let j=0;j<6;j++){x.beginPath();x.arc(fx+(fx<cx?-1:1)*(j*.6)+(j%2?2:-2),b+30+j*2.6,1.9,0,7);x.fill()}}
   // fronds at gap
-  const sw=Math.sin(t/30+tr.seed*6)*.08;
+  const sw=Math.sin(t/30+tr.seed*6)*(mode==='hurricane'?.25:.08)+(mode==='hurricane'?wind*1.5:0);
   fronds(cx,g-14,1,sw);fronds(cx,b+14,-1,sw);
   // moss patches + vines dangling into the gap
   x.fillStyle='#5aa84a99';for(let k=0;k<4;k++){const my=(tr.seed*90+k*110)%Math.max(1,g-40);x.beginPath();x.ellipse(px+(k%2?TW-4:4),my,6,10,0,0,7);x.fill()}
@@ -481,8 +491,11 @@ const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_g
 let pid='';try{pid=localStorage.getItem('cotorraPlayer')||''}catch(e){}
 if(!pid){pid=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));try{localStorage.setItem('cotorraPlayer',pid)}catch(e){}}
 const sbH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
-async function sbLoad(){try{const q='/rest/v1/scores?select=name,best&order=best.desc,updated_at.asc&limit=10';
-  let r=await fetch(SB_URL+q+'&mode=eq.'+mode,{headers:sbH});if(!r.ok&&mode==='medium')r=await fetch(SB_URL+q,{headers:sbH});if(!r.ok)throw 0;
+let period='all';
+// Weeks start Monday, Puerto Rico time (UTC-4, no daylight saving).
+function weekStart(){const d=new Date(Date.now()-4*3600e3);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
+async function sbLoad(){try{const tbl=period==='week'?'weekly_scores':'scores',q='/rest/v1/'+tbl+'?select=name,best&order=best.desc,updated_at.asc&limit=10'+(period==='week'?'&week=eq.'+weekStart():'');
+  let r=await fetch(SB_URL+q+'&mode=eq.'+mode,{headers:sbH});if(!r.ok&&mode==='medium'&&period==='all')r=await fetch(SB_URL+q,{headers:sbH});if(!r.ok)throw 0;
   let mine=false;rows=(await r.json()).map(x=>{const m=!mine&&nick&&x.name===nick&&+x.best===myBest;if(m)mine=true;return{id:m?me:'',name:x.name,best:x.best}});renderBoard()}
   catch(e){if(!rows.length)LBN.textContent='The leaderboard could not load.'}}
 try{nick=localStorage.getItem('cotorraName')||''}catch(e){}
@@ -503,7 +516,7 @@ NF.addEventListener('submit',e=>{e.preventDefault();const v=NI.value.trim().slic
 NF.addEventListener('pointerdown',e=>e.stopPropagation());
 RN.addEventListener('click',()=>{RN.hidden=true;askName();NI.focus()});
 (async()=>{try{
-  if(!window.claude?.use){sb=true;me='self';myBest=best;LB.hidden=false;LBN.textContent='Loading leaderboard…';if(!nick)askName();else{RN.hidden=false;if(best>0){myBest=0;save(best);return}}sbLoad();return}
+  if(!window.claude?.use){sb=true;document.getElementById('per').hidden=false;me='self';myBest=best;LB.hidden=false;LBN.textContent='Loading leaderboard…';if(!nick)askName();else{RN.hidden=false;if(best>0){myBest=0;save(best);return}}sbLoad();return}
   db=await window.claude.use('db');if(!db)return;const u=await window.claude.use('user');me=u?await u.id():null;
   LB.hidden=false;LBN.textContent='Loading leaderboard…';
   const tm=setTimeout(()=>{if(!rows.length)LBN.textContent='The leaderboard is taking a while to load.'},10000);
@@ -521,6 +534,10 @@ paintOf();
 OFB.addEventListener('pointerdown',e=>e.stopPropagation());
 OFB.addEventListener('click',()=>{const un=OUTFITS.filter(o=>o.need<=topBest());const i=un.findIndex(o=>o.id===outfit);outfit=un[(i+1)%un.length].id;
   try{localStorage.setItem('cotorraOutfit',outfit)}catch(e){}paintOf();OFB.blur()});
+const PER=document.getElementById('per');
+PER.addEventListener('pointerdown',e=>e.stopPropagation());
+PER.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.p;if(!v||v===period)return;period=v;for(const b of PER.children)b.setAttribute('aria-pressed',b.dataset.p===period);
+  rows=[];LBN.textContent='Loading leaderboard…';renderBoard();sbLoad();e.target.blur()});
 const LV=document.getElementById('lv'),LBT=document.getElementById('lbt');
 function paintLv(){for(const b of LV.children)b.setAttribute('aria-pressed',b.dataset.m===mode);LBT.textContent='Leaderboard · '+MODES[mode].label}
 paintLv();
