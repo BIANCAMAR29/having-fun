@@ -133,6 +133,10 @@ function unlock(){silentClip();try{if(navigator.audioSession)navigator.audioSess
     const b=ac.createBuffer(1,1,22050),n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start(0)}catch(e){}}
 function tone(f1,f2,d,v,type,at){if(!sound||!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(at||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d+.05);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.06)}
 let rainG=null;
+// Pause all sound when the page is hidden (app switched, tab changed, phone locked); resume when it's back.
+function quiet(){try{if(rainG)rainG.gain.cancelScheduledValues(0),rainG.gain.value=0;if(ac&&ac.state==='running')ac.suspend()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();else{try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}}});
+addEventListener('pagehide',quiet);addEventListener('blur',()=>{if(document.hidden)quiet()});
 function rainSound(){if(!ac||ac.state!=='running')return;
   if(!rainG){try{const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;
     for(let i=0;i<n;i++){l=(l+.04*(Math.random()*2-1))/1.04;d[i]=(Math.random()*2-1)*.6+l*3}
