@@ -103,8 +103,10 @@ B.textContent=best;
 let wind=0,st,bird,trees,score,t=0,parts=[],pop=0,shake=0,flash=0,talk=null;
 const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Mano, se me fue la guagua!','Sentí el boom, pero no del perreo intenso 😔'];
 const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Eso es, puñeta!','¡Qué chulería!'];
-const crashSJ=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Coño, la sombrilla!','¡Ay, mi madre, el balcón!','¡Se me cayó la piragua!']);
-const braggySJ=braggy.map(s=>s.replace('de El Yunque','del Viejo San Juan')).concat(['¡Voy subiendo, voy bajando!','¡Voy subiendo, voy bajando!']);
+const crashSJ=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Coño, la sombrilla!','¡Ay, mi madre, el balcón!','¡Se me cayó la piragua!','¡Mal rayo la palta!','¡Ay, carajo!','¡Me cago en diez!']);
+const braggySJ=braggy.map(s=>s.replace('de El Yunque','del Viejo San Juan')).concat(['¡Voy subiendo, voy bajando!','¡Voy subiendo, voy bajando!','¡Soy la hostia!','¡Soy la hostia!']);
+// Guayaba sings along once when the balcony salsa is playing.
+const singSJ=['🎵 Los coloreees de mi tierraaa 🎵','🎵 ¡Azúcaaar! 🎵','🎵 Yo no sé mañanaaa… 🎵','🎶 ¡Que viva la salsa, wepa! 🎶'];
 let lastCrash='';
 function say(arr,life){let i;do{i=Math.random()*arr.length|0}while(life>999&&arr[i]===lastCrash&&arr.length>1);if(life>999)lastCrash=arr[i];talk={s:arr[i],l:life}}
 
@@ -156,8 +158,8 @@ const FAINT=(()=>{let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;retu
 const LAT=18.3*Math.PI/180;
 function skyXY(ra,dec,lst){let h=(lst-ra)*15;h=((h+180)%360+360)%360-180;const H=h*Math.PI/180,d=dec*Math.PI/180;
   const alt=Math.asin(Math.sin(LAT)*Math.sin(d)+Math.cos(LAT)*Math.cos(d)*Math.cos(H))*180/Math.PI;return[W/2+h*2.6,262-alt*2.3,alt]}
-let rainSaid=false,nightSaid=false,dust=0,kiteDay=false,fw=[],rockets=[],gameN=0,regLeft=0,sanse=false,sanseOn=false,sanseSaid=false,gdOn=false,gdSaid=false;
-function reset(){rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?1800:0;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
+let singSaid=false,rainSaid=false,nightSaid=false,dust=0,kiteDay=false,fw=[],rockets=[],gameN=0,regLeft=0,sanse=false,sanseOn=false,sanseSaid=false,gdOn=false,gdSaid=false;
+function reset(){singSaid=false;rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?1800:0;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
 // Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
 function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
 function speed(){const M=MODES[mode];return M.speed+M.dSpeed*level()}
@@ -214,6 +216,7 @@ function salsa(){if(!ac||ac.state!=='running')return;const on=sound&&place==='sa
   if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
   if(t%10===0)salsaG.gain.setTargetAtTime(on?.32*Math.min(1,(nightW()-.4)*3)*(1-rainA*.7):0,ac.currentTime,.8);
   if(!on){salsaT=0;return}
+  if(!singSaid&&st==='play'&&nightW()>.6&&Math.random()<.004){singSaid=true;say(singSJ,170)}
   const e=60/190/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
   const CH=[[261.6,329.6,392],[349.2,440,523.3],[392,493.9,587.3],[349.2,440,523.3]],RT=[65.4,87.3,98,87.3];
   while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT,c=CH[bar];
