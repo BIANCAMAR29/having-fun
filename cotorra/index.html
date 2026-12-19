@@ -94,7 +94,11 @@ function show(a,b,c){T.textContent=a;M.textContent=b;S.textContent=c;HI.hidden=s
 
 let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
 // Wake audio inside a tap: create/resume the context, and ask iOS to play even with the silent switch on.
-function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+let silentDone=false;
+function silentClip(){if(silentDone)return;silentDone=true;try{const h=new Uint8Array(44+800),v=new DataView(h.buffer),w=(o,t)=>[...t].forEach((c,i)=>h[o+i]=c.charCodeAt(0));
+  w(0,'RIFF');v.setUint32(4,36+800,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,800,true);h.fill(128,44);
+  const a=new Audio(URL.createObjectURL(new Blob([h],{type:'audio/wav'})));a.setAttribute('playsinline','');a.play().catch(()=>{silentDone=false})}catch(e){}}
+function unlock(){silentClip();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
     const b=ac.createBuffer(1,1,22050),n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start(0)}catch(e){}}
 function tone(f1,f2,d,v,type,at){if(!sound||!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(at||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d+.05);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.06)}
@@ -108,6 +112,7 @@ paintSnd();
 SB.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('cotorraSound',sound?'on':'off')}catch(e){}paintSnd();if(sound){unlock();setTimeout(coqui,60)}SB.blur()});
 
 cv.addEventListener('pointerdown',e=>{e.preventDefault();unlock();flap()});
+for(const ev of['pointerup','touchend','click','keydown'])addEventListener(ev,unlock,{capture:true,passive:true});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,button'))return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();unlock();flap()}});
 
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
@@ -288,35 +293,45 @@ function drawBird(){
   const y=bird.y,f=Math.sin(t*(st==='play'?.8:.3)),dead=st==='over';
   x.save();x.translate(BX,y);x.rotate(bird.a*.5);
   const gl=x.createRadialGradient(0,0,2,0,0,36);gl.addColorStop(0,'#ffffff55');gl.addColorStop(1,'#ffffff00');x.fillStyle=gl;x.beginPath();x.arc(0,0,36,0,7);x.fill();
-  x.lineWidth=1.8;x.strokeStyle='#1d5a2c';
-  // tail
-  x.fillStyle='#3fae4a';x.beginPath();x.moveTo(-10,2);x.lineTo(-26,-2);x.lineTo(-27,6);x.lineTo(-24,10);x.lineTo(-10,8);x.closePath();x.fill();x.stroke();
-  x.fillStyle='#e8343a';x.fillRect(-26,1,4,3);x.fillStyle='#2b7de0';x.fillRect(-26,5,4,3);
-  // body
-  x.fillStyle='#4cc256';x.beginPath();x.ellipse(-1,3,14,11,0,0,7);x.fill();x.stroke();
-  x.fillStyle='#8fe08a';x.beginPath();x.ellipse(3,8,8,5,-.2,0,7);x.fill();
-  // feet
-  x.fillStyle='#e6b48a';x.beginPath();x.arc(-1,14,2.4,0,7);x.arc(4,14,2.4,0,7);x.fill();
-  // wing (flapping)
-  x.save();x.translate(-3,-1);x.scale(1,.35+.65*Math.abs(f)*(f<0?-1:1));
-  x.fillStyle='#2f9e44';x.beginPath();x.ellipse(-4,-6,12,9,-.3,0,7);x.fill();x.stroke();
-  x.fillStyle='#2b7de0';x.beginPath();x.ellipse(-12,-8,6,6,-.3,0,7);x.fill();
-  x.strokeStyle='#1d5a9e';x.lineWidth=1;for(let k=0;k<3;k++){x.beginPath();x.moveTo(-8-k*3,-4);x.lineTo(-14-k*3,-11);x.stroke()}
+  const OL='#1f6b34';x.lineJoin='round';x.lineCap='round';
+  // tail: three rounded feathers, green with blue edges and a hint of red at the base
+  for(const[a,l]of[[.15,17],[-.05,19],[-.25,16]]){x.save();x.translate(-10,4);x.rotate(Math.PI+a);
+    x.fillStyle='#2f9e44';x.beginPath();x.ellipse(l/2,0,l/2,3.6,0,0,7);x.fill();
+    x.fillStyle='#2b7de0';x.beginPath();x.ellipse(l-3,0,3.2,3,0,0,7);x.fill();
+    x.strokeStyle=OL;x.lineWidth=1.2;x.beginPath();x.ellipse(l/2,0,l/2,3.6,0,0,7);x.stroke();x.restore()}
+  x.fillStyle='#e8343a';x.beginPath();x.ellipse(-11,5,2.5,2,0,0,7);x.fill();
+  // far wing (behind body)
+  const up=f>0,wa=f*0.9;
+  x.save();x.translate(-2,-2);x.rotate(-wa*.6-.2);x.fillStyle='#22843a';x.beginPath();x.ellipse(-8,0,11,5,0,0,7);x.fill();x.restore();
+  // body: round, yellow-green belly, scalloped feather texture
+  x.fillStyle='#46b852';x.beginPath();x.ellipse(-1,3,13,10.5,0,0,7);x.fill();
+  x.fillStyle='#a7e07a';x.beginPath();x.ellipse(4,7,8,6,-.3,0,7);x.fill();
+  x.strokeStyle='#2f8f40';x.lineWidth=.9;for(const[sx,sy]of[[-8,0],[-3,-2],[-6,5],[-1,3],[-10,6]]){x.beginPath();x.arc(sx,sy,2.6,.2,2.9);x.stroke()}
+  x.strokeStyle=OL;x.lineWidth=1.4;x.beginPath();x.ellipse(-1,3,13,10.5,0,0,7);x.stroke();
+  // tucked feet
+  x.fillStyle='#e9b58e';x.beginPath();x.ellipse(1,13,2.2,1.6,0,0,7);x.ellipse(5,12.6,2.2,1.6,0,0,7);x.fill();
+  // near wing: green coverts + fanned blue flight feathers, flapping
+  x.save();x.translate(-3,0);x.rotate(-wa-.1);
+  for(let k=0;k<4;k++){x.save();x.rotate(-.1+k*.13);x.fillStyle=k%2?'#2b7de0':'#3a8df0';x.beginPath();x.ellipse(-13,0,9,3,0,0,7);x.fill();x.strokeStyle='#1d4f9e';x.lineWidth=.9;x.stroke();x.restore()}
+  x.fillStyle='#3aa64a';x.beginPath();x.ellipse(-6,1,9,5.5,.1,0,7);x.fill();x.strokeStyle=OL;x.lineWidth=1.2;x.stroke();
+  x.strokeStyle='#2f8f40';x.lineWidth=.8;x.beginPath();x.arc(-6,0,2.2,.2,2.9);x.arc(-2,1,2,.2,2.9);x.stroke();
   x.restore();
-  // head
-  x.lineWidth=1.8;x.strokeStyle='#1d5a2c';
-  x.fillStyle='#4cc256';x.beginPath();x.arc(12,-7,10,0,7);x.fill();x.stroke();
-  // red forehead band
-  x.fillStyle='#e8343a';x.beginPath();x.ellipse(19,-12,4,2.6,.6,0,7);x.fill();
-  // beak
-  x.fillStyle='#f3e6c8';x.strokeStyle='#a8957a';x.lineWidth=1.2;
-  x.beginPath();x.moveTo(20,-9);x.quadraticCurveTo(29,-9,27,-1);x.quadraticCurveTo(24,-4,20,-3);x.closePath();x.fill();x.stroke();
-  // eye with white ring
-  x.fillStyle='#fff';x.beginPath();x.arc(14,-8,4.6,0,7);x.fill();
+  // big round head
+  x.fillStyle='#4cc256';x.beginPath();x.arc(11,-7,11.5,0,7);x.fill();x.strokeStyle=OL;x.lineWidth=1.4;x.stroke();
+  x.fillStyle='#6fd06a';x.beginPath();x.ellipse(8,-12,5,3,-.4,0,7);x.fill();
+  // thin red forehead band just above the beak
+  x.strokeStyle='#e8343a';x.lineWidth=4;x.beginPath();x.arc(11,-7,9.4,-.78,-.12);x.stroke();
+  // beak: horn-coloured, hooked, darker tip
+  x.fillStyle='#f1e2c2';x.strokeStyle='#9c8668';x.lineWidth=1;
+  x.beginPath();x.moveTo(20.5,-9);x.quadraticCurveTo(29,-10,28,-2);x.quadraticCurveTo(27,1,25,0);x.quadraticCurveTo(24,-3,20.5,-2.5);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#c9b48e';x.beginPath();x.moveTo(27.6,-4);x.quadraticCurveTo(28,-1,25.5,0);x.lineTo(26,-3);x.fill();
+  x.fillStyle='#e6d3ae';x.beginPath();x.moveTo(21,-2);x.quadraticCurveTo(24,1,22,2.5);x.quadraticCurveTo(20,1,21,-2);x.fill();
+  // eye: big white ring, shiny pupil
+  x.fillStyle='#fff';x.beginPath();x.arc(14,-8,5,0,7);x.fill();x.strokeStyle='#d9e8dd';x.lineWidth=.8;x.stroke();
   if(dead){x.strokeStyle='#1a1a1a';x.lineWidth=1.6;x.beginPath();x.moveTo(12,-10);x.lineTo(16,-6);x.moveTo(16,-10);x.lineTo(12,-6);x.stroke()}
-  else{x.fillStyle='#2a1a10';x.beginPath();x.arc(14.6,-8,2.8,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(15.6,-9.2,1,0,7);x.fill()}
+  else{x.fillStyle='#3a2414';x.beginPath();x.arc(14.8,-8,3.1,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16,-9.4,1.15,0,7);x.arc(13.8,-6.6,.55,0,7);x.fill()}
   // blush
-  x.fillStyle='#ff7ab099';x.beginPath();x.ellipse(13,-1.5,2.8,1.7,0,0,7);x.fill();
+  x.fillStyle='#ff7ab080';x.beginPath();x.ellipse(12,-1,3,1.8,0,0,7);x.fill();
   x.restore();
 }
 
