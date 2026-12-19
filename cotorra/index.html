@@ -114,6 +114,7 @@ function brag(list){const key=list.join('|');if(key!==bragKey||!bragBag.length){
 // Guayaba sings along once when the balcony salsa is playing.
 const crashCG=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Ay, la vela!','¡Se me cayó el mantecado!','¡Ay, carajo!','¡Me cago en diez!','¡Mal rayo la palta!','¡Ay bendito, el balcón!']);
 const braggyCG=braggy.map(s=>s.replace('de El Yunque','de Caguas')).concat(['¡Criolla de pura cepa!','¡Wepa, Criollos!','¡Soy la hostia!','¡Campeona como Cotto! 🥊']);
+const singCG=['🎵 Le lo lai, le lo lai, desde Caguas vengo yo 🎵','🎶 ¡Abran la puerta, que llegó la parranda! 🎶','🎵 Cuatro y güiro pa\' mi Caguas, le lo lai 🎵','🎶 ¡Ay, le lo lai! 🎶'];
 const singSJ=['🎵 Volando por mi islaaa, ay ay aaay 🎵','🎵 ¡Azúcaaar! 🎵','🎵 Esta cotorra baila salsaaa… 🎵','🎶 ¡Que viva la salsa, wepa! 🎶'];
 let lastCrash='';
 function say(arr,life){let i;do{i=Math.random()*arr.length|0}while(life>999&&arr[i]===lastCrash&&arr.length>1);if(life>999)lastCrash=arr[i];talk={s:arr[i],l:life}}
@@ -220,12 +221,24 @@ function waveSound(){if(!ac||ac.state!=='running')return;
 function coo(){try{tone(330,360,.16,.03,'sine');tone(400,350,.3,.04,'sine',.2);tone(340,300,.22,.025,'sine',.55)}catch(e){}}
 // Salsa drifting down from a balcony at night: 2-3 son clave, tumbao bass and a piano montuno, soft and far away.
 let salsaG=null,salsaT=0,salsaBar=0;
+// Caguas, la Cuna de los Trovadores: an original aguinaldo-style tune. The cuatro plays double-course plucks
+// over a I-IV-V-I in D, with a güiro scraping long-short-short, a bongó and a soft guitar bass.
+function trova(){const e=60/138/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
+  const CH=[[293.7,370,440],[392,493.9,587.3],[440,554.4,659.3],[293.7,370,440]],RT=[73.4,98,110,73.4],
+    MEL=[[2,1,0,1,2,2,1,0],[0,1,2,2,1,0,2,1],[2,2,1,0,1,2,0,1],[1,0,1,2,0,0,-1,0]];
+  while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT,c=CH[bar],m=MEL[(salsaBar>>2)%2?(bar+2)%4:bar];
+    for(let k=0;k<8;k++){const i=m[k];if(i<0)continue;const f=c[i]*2;sn(f,s+k*e,e*1.3,.035,'triangle');sn(f*1.004,s+k*e+.008,e*1.2,.02,'sawtooth');if(k%4===3)sn(c[(i+1)%3]*2,s+k*e+e/2,e*.7,.025,'triangle')}
+    for(const[k,d]of[[0,.14],[2,.05],[3,.05],[4,.14],[6,.05],[7,.05]])for(let q=0;q<(d>.1?7:3);q++)sn(3200+q*90,s+k*e+q*.018,.012,.012,'square');
+    for(const[k,f]of[[1,440],[3,330],[5,440],[6,330],[7,300]])sn(f,s+k*e,.09,.05,'sine');
+    sn(RT[bar],s,e*1.8,.09,'triangle');sn(RT[bar]*1.5,s+2*e,e*1.4,.07,'triangle');sn(RT[bar],s+4*e,e*1.8,.09,'triangle');sn(RT[bar]*1.5,s+6*e,e*1.4,.07,'triangle');
+    salsaT+=8*e}}
 function sn(f,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02)}
 function salsa(){if(!ac||ac.state!=='running')return;const on=sound&&place!=='yunque'&&st!=='over'&&mode!=='hurricane'&&dayC%1>.28&&gameN%2===1;
   if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
   if(t%10===0)salsaG.gain.setTargetAtTime(on?.32*Math.min(1,(dayC%1-.28)*25)*(1-rainA*.7):0,ac.currentTime,.8);
   if(!on){salsaT=0;return}
-  if(!singSaid&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(singSJ,170)}
+  if(!singSaid&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:singSJ,170)}
+  if(place==='caguas'){trova();return}
   const e=60/190/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
   const CH=[[261.6,329.6,392],[349.2,440,523.3],[392,493.9,587.3],[349.2,440,523.3]],RT=[65.4,87.3,98,87.3];
   while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT,c=CH[bar];
@@ -821,7 +834,7 @@ function sjLights(nw,off){if(nw<.05)return;x.save();
   x.restore()}
 // ---- Caguas: the Valle del Turabo, Plaza Palmer and the paseo ----
 const XMAS=(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();return m===11||(m===10&&dd>=20)||(m===0&&dd<=15)})();
-const CGLM={1:90,4:96,7:88,10:110,16:86,19:100,22:84,27:76,32:80},CGB=['#9fcfe8','#cdbde3','#f4dd8e','#f4efe4','#b9e0c8','#f2b8a0','#c4402f'];
+const CGLM={1:90,4:96,7:120,10:110,16:86,19:100,22:84,27:76,32:80},CGB=['#9fcfe8','#cdbde3','#f4dd8e','#f4efe4','#b9e0c8','#f2b8a0','#c4402f'];
 const SAIL=['#2b6fc4','#4fa3e0','#1f4f9a','#3fb7c4','#2b6fc4'],SAIL2=['#eaf3fb','#bfe3f2','#ffffff','#d6ecf7'];
 const CGS=['Calle Padial','Calle Ruiz Belvis','Calle Acosta','Calle Muñoz Rivera','Calle Gautier Benítez'];
 const CGBIZ=['PANADERÍA','FARMACIA','BARBERÍA','COLMADO','REPOSTERÍA','FERRETERÍA','LAVANDERÍA','FRITURAS','RAMEN'];
@@ -842,8 +855,10 @@ function cgBack(off){
   if(XMAS){const ex=estrellaX(off);if(ex>-60&&ex<W+60){x.strokeStyle='#8a948e';x.lineWidth=.8;x.beginPath();x.moveTo(ex-3,346);x.lineTo(ex,300);x.lineTo(ex+3,346);x.moveTo(ex-2.4,336);x.lineTo(ex+2.4,326);x.moveTo(ex-1.8,322);x.lineTo(ex+1.8,312);x.stroke();x.globalAlpha=.85;x.strokeStyle='#d8dcd6';x.lineWidth=1.1;x.beginPath();estrellaPts(ex,282,30).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.stroke();x.globalAlpha=1}}
   mist(400,.3);
   cgValley(off);
+  // the two welcome signs stand out by the autopista, far apart: the Caguas monument and the green highway sign
+  {const o=off*.7,mx=wrap(240-o,2600)-80,bx=wrap(1540-o,2600)-80;if(mx>-40&&mx<W+40){x.save();x.translate(mx,412);x.scale(.5,.5);x.translate(-mx,-GROUND);monumentoCG(mx,GROUND);x.restore()}
+    if(bx>-40&&bx<W+40){x.save();x.translate(bx,412);x.scale(.42,.42);x.translate(-bx,-(GROUND+30));bienvenidos(bx-25);x.restore()}}
   cgSkyline(off*1.2,false);
-  {const mx=150+(cgSignX-230)*.6;if(mx>-50&&mx<W+50)monumentoCG(mx,GROUND)}
   // Plaza Palmer: one of its landmarks at a time
   {const o=off*1.6,raw=520-o,cyc=Math.floor(raw/820),gx=wrap(raw,820)-160;cgPlaza='';
     if(gx>-160&&gx<W+100){const PZ=[india,kiosco,reloj,carrusel,ritmo,glorieta,fuenteCG,laurelCG].concat(XMAS?[arbolCG,arcoCG,granjita]:[]),n=PZ.length,k=((cyc%n)+n)%n;cgPlaza=PZ[k].name;cgPlazaX=gx+60;PZ[k](gx+60,GROUND)}}
@@ -984,7 +999,8 @@ function vitral(L,T,w,h,sd,a){const V=['#7b4fd0','#3fbf6a','#ffd23d','#ff8a3d','
   for(let r=0;r<4;r++)for(let c=0;c<3;c++){x.fillStyle=V[(sd+r*2+c+(r>1?1:0))%V.length];x.fillRect(L+.6+c*w/3,T+.6+r*h/4,w/3-1.1,h/4-1.1)}x.restore()}
 // Las Catalinas Mall (Shops at Caguas since 2023): a sand-yellow box with an entrance pavilion under a red hip roof,
 // blue sconces, glass doors, potted plants and a PARE sign.
-function catalinas(cx,base){const Y='#f0d48a',Wt='#f7f0de',R='#c8483a',Bl='#3a4f9a';const L=cx-44;
+function catalinas(cx,base){x.save();x.translate(cx,base);x.scale(1.35,1.35);x.translate(-cx,-base);catalinasB(cx,base);x.restore()}
+function catalinasB(cx,base){const Y='#f0d48a',Wt='#f7f0de',R='#c8483a',Bl='#3a4f9a';const L=cx-44;
   x.fillStyle=Y;x.fillRect(L,base-34,88,34);x.fillStyle='#e2c27a';x.fillRect(L,base-34,88,3);x.fillStyle='#d9d2c0';x.fillRect(L,base-5,88,5);
   x.fillStyle='#bfe0d8';x.fillRect(L+70,base-24,16,10);x.strokeStyle='#8aa';x.lineWidth=.5;x.beginPath();x.moveTo(L+70,base-19);x.lineTo(L+86,base-19);x.stroke();
   const pL=cx-21;x.fillStyle=Y;x.fillRect(pL,base-48,42,48);x.fillStyle=Wt;x.fillRect(pL-3,base-48,6,48);x.fillRect(pL+39,base-48,6,48);
@@ -1020,7 +1036,7 @@ function cgLmLit(i,cx){x.fillStyle='#ffd98a';if(i===4){x.beginPath();x.arc(cx,43
   else if(i===10){const L=cx-55,bw=110/8;for(let k=0;k<8;k++)if(hash(k+11)<.6)x.fillRect(L+k*bw+bw/2-3.5,445,7,14);if(XMAS)alcXmas(cx)}
   else if(i===16){for(let k=0;k<4;k++)if(hash(k+5)<.6){x.beginPath();x.roundRect(cx-35+k*21,453,12,17,[6,6,0,0]);x.fill()}}
   else if(i===1){x.save();x.shadowColor='#ffd98a';x.shadowBlur=6;for(let r=0;r<3;r++)for(let k=0;k<3;k++)vitral(cx+1+k*13,451+r*16,10,12,r*3+k,1);x.restore()}
-  else if(i===7){x.fillRect(cx-10,483,22,17);x.fillStyle='#9fb4ff';for(const sx of[cx-20,cx+20]){x.beginPath();x.arc(sx,458,2.4,0,7);x.fill()}}
+  else if(i===7){x.save();x.translate(cx,500);x.scale(1.35,1.35);x.translate(-cx,-500);x.fillRect(cx-10,483,22,17);x.fillStyle='#9fb4ff';for(const sx of[cx-20,cx+20]){x.beginPath();x.arc(sx,458,2.4,0,7);x.fill()}x.restore()}
   else if(i===19){x.fillRect(cx-11,485,22,15);x.save();x.globalAlpha*=.55;x.fillStyle='#bff0e6';x.fillRect(cx-36,448,22,22);x.fillRect(cx+14,448,22,22);x.restore();x.save();x.fillStyle='#ff4a52';x.shadowColor='#ff3040';x.shadowBlur=8;x.font='italic 700 8px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Plaza',cx+1,440);x.fillText('Centro',cx-1,454);x.restore()}
   else if(i===27){const L=cx-38;for(let k=0;k<3;k++){const wx=L+8+k*21;if(hash(k+40)<.7){x.beginPath();x.roundRect(wx,450,14,14,[7,7,0,0]);x.fill()}if(hash(k+44)<.6)x.fillRect(wx,479,14,16)}}
   else if(i===32){x.fillRect(cx-5,484,10,16)}
@@ -1045,7 +1061,8 @@ function india(cx,base){x.fillStyle='#b9b2a2';x.beginPath();x.ellipse(cx,base-3,
 function pina(px,py){x.fillStyle='#7a5a2e';x.beginPath();x.ellipse(px,py-4.5,3.6,5,0,0,7);x.fill();x.strokeStyle='#5a4220';x.lineWidth=.5;x.beginPath();x.moveTo(px-3,py-7);x.lineTo(px+3,py-2);x.moveTo(px+3,py-7);x.lineTo(px-3,py-2);x.stroke();
   x.fillStyle='#4d6a3a';for(const a of[-.6,0,.6]){x.beginPath();x.moveTo(px-1,py-9);x.lineTo(px+Math.sin(a)*5,py-15);x.lineTo(px+1,py-9);x.fill()}}
 // Reloj de flores: a big tilted disc with a cream rim, a ring of planted flowers, bronze relief faces and big red hands.
-function reloj(cx,base){const cy=base-30,rx=36,ry=24,tl=-.12;
+function reloj(cx,base){x.save();x.translate(cx,base);x.scale(.62,.62);x.translate(-cx,-base);relojB(cx,base);x.restore()}
+function relojB(cx,base){const cy=base-30,rx=36,ry=24,tl=-.12;
   x.fillStyle='#bfb59f';x.fillRect(cx-6,base-12,12,12);x.fillStyle='#d8cdb4';x.beginPath();x.moveTo(cx-16,base);x.lineTo(cx-8,base-14);x.lineTo(cx+8,base-14);x.lineTo(cx+16,base);x.fill();
   x.save();x.translate(cx,cy);x.rotate(tl);
   x.fillStyle='#d9c7a2';x.beginPath();x.ellipse(0,3,rx+3,ry+3,0,0,7);x.fill(); // rim's thickness
@@ -1166,8 +1183,8 @@ function cgObstacle(tr,lit){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
     x.fillStyle=TR;x.fillRect(px-3,b+6,3,GROUND-b-6);x.fillRect(px+TW,b+6,3,GROUND-b-6);
     x.fillRect(px-5,b,TW+10,5);x.fillStyle='#00000018';x.fillRect(px-4,b+5,TW+8,2);
     if(kind==='wave'){x.save();x.beginPath();x.rect(px-3,b+6,TW+6,GROUND-b-6);x.clip();x.strokeStyle='#2f6fc8';x.lineWidth=3;for(let y0=b+30;y0<GROUND;y0+=56){x.beginPath();for(let q=-4;q<=TW+4;q+=2)x.lineTo(px+q,y0+Math.sin((q+sd*80)/9)*7+q*.3);x.stroke()}x.restore()}
-    if(bar){x.fillStyle='#4fb7ad';x.fillRect(px-4,b+5,TW+8,8);x.fillStyle='#fff';x.font='700 5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LA AZOTEA',cx,b+9.3);
-      for(const ux of[px+9,px+31]){x.fillStyle='#d8d8d8';x.fillRect(ux-.5,b-7,1,7);x.fillStyle='#b8282e';x.beginPath();x.moveTo(ux-9,b-6);x.quadraticCurveTo(ux,b-13,ux+9,b-6);x.fill()}
+    if(bar){x.fillStyle='#4fb7ad';x.fillRect(px-4,b+5,TW+8,8);x.fillStyle='#fff';x.font='700 5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('BAR',cx,b+9.3);
+      x.fillStyle='#d8d8d8';x.fillRect(px-2,b-9,1,9);x.fillRect(px+TW+1,b-9,1,9);x.strokeStyle='#3a3a3a';x.lineWidth=.4;x.beginPath();x.moveTo(px-1.5,b-8);x.quadraticCurveTo(cx,b-3,px+TW+1.5,b-8);x.stroke();x.fillStyle='#f4e6a0';for(let k=1;k<7;k++){const q=k/7;x.beginPath();x.arc(px-1.5+(TW+3)*q,b-8+5*4*q*(1-q),.9,0,7);x.fill()}
       x.fillStyle=TR;x.fillRect(px-5,b-2,TW+10,1.2);for(let q=px-3;q<px+TW+4;q+=4)x.fillRect(q,b-2,1,2)}
     else if(nar){x.fillStyle='#1f2a4a';x.fillRect(px-4,b+5,TW+8,8);x.fillStyle='#fff';x.font='700 4.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CHINCHORRO',cx,b+9.3);x.fillStyle=TR;x.fillRect(px-5,b-3,TW+10,1.2);for(let q=px-3;q<px+TW+4;q+=4)x.fillRect(q,b-3,1,3)}
     else if(conc){x.fillStyle=TR;x.fillRect(px-5,b-2,TW+10,2.4);const h1=hash(sd*19);
@@ -1215,7 +1232,7 @@ function cgObstacle(tr,lit){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
 // Power lines strung from roof to roof, the way they run in every Puerto Rican town; sometimes a pair of tenis hangs off one.
 // Condo tower for the tall columns: white concrete, aluminum-and-glass balconies, sliding doors, AC units,
 // a towel or a flag on a rail now and then, water tanks and antennas on the roof.
-function cgCondo(tr,lit){const {x:px}=tr,b=tr.g+tr.gp,sd=tr.seed,ac=['#2b6fc4','#c0392b','#2f8a6a','#d4a020'][(sd*31|0)%4];
+function cgCondo(tr,lit){const {x:px}=tr,b=tr.g+tr.gp,sd=tr.seed;if(hash(sd*53)<.5){roofBar(tr,lit,hash(sd*59)<.5);return}const ac=['#2b6fc4','#c0392b','#2f8a6a','#d4a020'][(sd*31|0)%4];
   if(!lit){x.fillStyle='#efede6';x.fillRect(px-3,b+4,TW+6,GROUND-b-4);x.fillStyle='#00000018';x.fillRect(px+TW-3,b+6,6,GROUND-b-6);x.fillStyle=ac;x.fillRect(px+TW-9,b+4,4,GROUND-b-40);
     x.fillStyle='#dcd9cf';x.fillRect(px-5,b,TW+10,5);x.fillStyle='#22262a';x.beginPath();x.roundRect(px+2,b-10,10,10,[2,2,0,0]);x.fill();x.beginPath();x.roundRect(px+14,b-9,9,9,[2,2,0,0]);x.fill();x.strokeStyle='#9aa0a6';x.lineWidth=.8;x.beginPath();x.moveTo(px+32,b);x.lineTo(px+32,b-14);x.moveTo(px+29,b-11);x.lineTo(px+35,b-11);x.moveTo(px+30,b-7);x.lineTo(px+34,b-7);x.stroke()}
   let fl=0;for(let y=b+10;y+22<GROUND-30;y+=22,fl++){const h=hash(sd*71+fl);
@@ -1226,6 +1243,21 @@ function cgCondo(tr,lit){const {x:px}=tr,b=tr.g+tr.gp,sd=tr.seed,ac=['#2b6fc4','
     if(h>.82){x.fillStyle=['#ff7ab0','#ffd23d','#3fa8e0'][fl%3];x.fillRect(px+6,y+8,7,7)}else if(h<.08){pflag(px+5,y+8)}}
   if(lit)return;const dy=GROUND-28;x.fillStyle='#dcd9cf';x.fillRect(px-3,dy-6,TW+6,6);x.fillStyle=ac;x.font='800 4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CONDOMINIO',px+TW/2,dy-3);
   x.fillStyle='#3d4a54';x.fillRect(px+6,dy+2,28,26);x.strokeStyle='#cfd6d8';x.lineWidth=.6;x.beginPath();x.moveTo(px+20,dy+2);x.lineTo(px+20,GROUND);x.stroke();x.strokeStyle='#fafaf5';x.lineWidth=.8;x.strokeRect(px+6,dy+2,28,26);x.beginPath();for(let q=px+10;q<px+34;q+=4){x.moveTo(q,dy+2);x.lineTo(q,GROUND)}x.stroke()}
+// A tall building with a rooftop bar on top: railing, people and string lights up on the azotea, the name on a band below.
+function roofBar(tr,lit,az){const {x:px}=tr,b=tr.g+tr.gp,sd=tr.seed,cx=px+TW/2,C=az?['#e9e2d0','#4fb7ad']:['#d6d2ca','#d8362e'];
+  if(lit){x.fillStyle='#fff0b0';for(let k=0;k<9;k++){const q=k/8;x.beginPath();x.arc(px-3+(TW+6)*q,b-9+5*4*q*(1-q),1.3,0,7);x.fill()}
+    x.fillStyle=az?'#7ff0e4':'#ff6a5a';x.font='800 5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(az?'LA AZOTEA':'LA VERGÜENZA',cx,b+12,TW+4);
+    x.fillStyle='#ffd98a';let fl=0;for(let y=b+22;y+16<GROUND-26;y+=18,fl++)for(let c=0;c<3;c++)if(hash(sd*71+fl*3+c)<.45)x.fillRect(px+3+c*12,y,8,9);return}
+  x.fillStyle=C[0];x.fillRect(px-3,b+4,TW+6,GROUND-b-4);x.fillStyle='#00000020';x.fillRect(px+TW-4,b+6,7,GROUND-b-6);
+  x.fillStyle=C[1];x.fillRect(px-4,b+7,TW+8,9);x.fillStyle='#fff';x.font='800 5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(az?'LA AZOTEA':'LA VERGÜENZA',cx,b+11.8,TW+4);
+  let fl=0;for(let y=b+22;y+16<GROUND-26;y+=18,fl++)for(let c=0;c<3;c++){x.fillStyle=az?'#5d7a86':'#4a5560';x.fillRect(px+3+c*12,y,8,9);x.fillStyle='#ffffff30';x.fillRect(px+4+c*12,y+1,1.6,7);x.fillStyle=az?'#c8c0ae':'#a8a298';x.fillRect(px+2+c*12,y+9,10,1.2)}
+  // roof deck: railing, two poles with string lights and a few people
+  x.fillStyle='#dcd9cf';x.fillRect(px-5,b,TW+10,5);x.strokeStyle='#f4f4f0';x.lineWidth=.6;x.beginPath();x.moveTo(px-5,b-4);x.lineTo(px+TW+5,b-4);for(let q=px-5;q<=px+TW+5;q+=3){x.moveTo(q,b-4);x.lineTo(q,b)}x.stroke();
+  x.fillStyle='#9a9a9a';x.fillRect(px-3.5,b-10,1,10);x.fillRect(px+TW+2.5,b-10,1,10);x.strokeStyle='#3a3a3a';x.lineWidth=.4;x.beginPath();x.moveTo(px-3,b-9);x.quadraticCurveTo(cx,b-1,px+TW+3,b-9);x.stroke();
+  x.fillStyle='#f4e6a0';for(let k=1;k<8;k++){const q=k/8;x.beginPath();x.arc(px-3+(TW+6)*q,b-9+5*4*q*(1-q),.9,0,7);x.fill()}
+  for(const[dx,c]of[[8,'#c0392b'],[17,'#2b6fc4'],[29,'#f2c12e']]){x.fillStyle='#4a3428';x.beginPath();x.arc(px+dx,b-6.2,1.3,0,7);x.fill();x.fillStyle=c;x.fillRect(px+dx-1.2,b-5,2.4,1.4)}
+  // street level: open front with stools
+  const dy=GROUND-26;x.fillStyle='#22262a';x.fillRect(px+2,dy,TW-4,26);x.fillStyle='#ffd98a55';x.fillRect(px+4,dy+3,TW-8,10);x.fillStyle='#8a5a3a';x.fillRect(px+4,dy+14,TW-8,3);x.fillStyle='#c0c0c0';for(let k=0;k<4;k++)x.fillRect(px+7+k*8,dy+17,1,8)}
 function cgCables(){const T=trees.slice().sort((a,b)=>a.x-b.x);x.save();x.globalAlpha=.75;x.strokeStyle='#2a2a30';x.lineWidth=.7;
   for(let i=0;i<T.length-1;i++){const a=T[i],n=T[i+1],ax=a.x+TW+3,ay=a.g+a.gp+4,nx=n.x-3,ny=n.g+n.gp+4;if(nx<-10||ax>W+10)continue;
     for(const[d,sg]of[[0,12],[3,16]]){x.beginPath();x.moveTo(ax,ay+d);x.quadraticCurveTo((ax+nx)/2,Math.max(ay,ny)+d+sg,nx,ny+d);x.stroke()}
@@ -1319,15 +1351,23 @@ function palomaVuela(px,py,i){const f=Math.sin(t/4+i*1.3);x.strokeStyle='#7a7f8e
 // The green kilometer marker on the street by the plaza.
 function kmPost(kx,ky){x.fillStyle='#8a8f92';x.fillRect(kx-.6,ky-6,1.2,8);x.fillStyle='#1f6a4a';x.beginPath();x.roundRect(kx-4,ky-22,8,17,1.2);x.fill();x.strokeStyle='#fff';x.lineWidth=.4;x.strokeRect(kx-3.4,ky-21.4,6.8,15.8);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='700 2.2px Fredoka,sans-serif';x.fillText('km',kx,ky-19);x.font='700 3.6px Fredoka,sans-serif';x.fillText('34',kx,ky-15);x.fillText('9',kx,ky-9.5);x.fillRect(kx-2.5,ky-12.4,5,.4)}
 // The Caguas trolley: yellow on top with arched black windows, red below with a cream swoosh.
-function trolley(tx,ty){x.save();x.translate(tx,ty);
-  x.fillStyle='#d8362e';x.beginPath();x.roundRect(0,-22,80,18,[0,0,3,3]);x.fill();
-  x.fillStyle='#f4e6c8';x.beginPath();x.moveTo(6,-8);x.quadraticCurveTo(40,-20,80,-15);x.lineTo(80,-12);x.quadraticCurveTo(40,-15,12,-6);x.fill();
-  x.fillStyle='#f2c12e';x.beginPath();x.roundRect(-1,-44,82,23,[7,7,0,0]);x.fill();x.fillStyle='#d8362e';x.fillRect(-1,-46,82,2.4);x.fillStyle='#e0ab1e';x.fillRect(-1,-23,82,2);
-  x.fillStyle='#1d1f24';for(let k=0;k<8;k++){x.beginPath();x.roundRect(3+k*9.6,-40,7,14,[3.5,3.5,1,1]);x.fill()}
-  x.fillStyle='#ffffff30';for(let k=0;k<8;k++)x.fillRect(4+k*9.6,-36,2,8);
-  x.fillStyle='#f4f1ea';x.beginPath();x.arc(10,-13,3,0,7);x.fill();x.fillStyle='#d8362e';x.beginPath();x.arc(10,-13,1.4,0,7);x.fill();
-  x.fillStyle='#2a2a2e';for(const w of[14,64]){x.beginPath();x.arc(w,-2,6,0,7);x.fill()}x.fillStyle='#b8b8b8';for(const w of[14,64]){x.beginPath();x.arc(w,-2,2.2,0,7);x.fill()}
-  x.fillStyle='#fff3c8';x.fillRect(-1,-14,3,3);x.restore()}
+function trolley(tx,ty){x.save();x.translate(tx,ty);const Lg=124;
+  x.fillStyle='#00000025';x.beginPath();x.ellipse(Lg/2,1,Lg/2+4,2.4,0,0,7);x.fill();
+  x.fillStyle='#d8362e';x.beginPath();x.roundRect(0,-22,Lg,19,[0,0,4,4]);x.fill();
+  x.fillStyle='#f4e6c8';x.beginPath();x.moveTo(8,-8);x.quadraticCurveTo(60,-19,Lg,-15);x.lineTo(Lg,-12);x.quadraticCurveTo(60,-15,14,-6);x.fill();
+  x.fillStyle='#f2c12e';x.beginPath();x.roundRect(-1,-46,Lg+2,25,[9,7,0,0]);x.fill();x.fillStyle='#d8362e';x.fillRect(4,-49,Lg-8,3);x.fillStyle='#e0ab1e';x.fillRect(-1,-23,Lg+2,2);
+  // front: big windshield with the driver, destination sign
+  x.fillStyle='#1d1f24';x.beginPath();x.roundRect(1,-42,13,17,[6,2,1,1]);x.fill();x.fillStyle='#ffffff30';x.fillRect(2.5,-40,2,12);
+  x.fillStyle='#6a4a3a';x.beginPath();x.arc(9,-33,2.4,0,7);x.fill();x.fillStyle='#2b6fc4';x.fillRect(6.6,-31,4.8,5);x.fillStyle='#22262a';x.fillRect(5.5,-36,7,1.4);
+  x.fillStyle='#1d1f24';x.fillRect(3,-48.6,26,5);x.fillStyle='#ffb52e';x.font='700 3.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CAGUAS',16,-46.1);
+  // passenger windows and the door
+  x.fillStyle='#1d1f24';for(let k=0;k<9;k++){x.beginPath();x.roundRect(20+k*11.4,-41,8,14,[4,4,1,1]);x.fill()}
+  x.fillStyle='#ffffff30';for(let k=0;k<9;k++)x.fillRect(21+k*11.4,-37,2,8);
+  x.fillStyle='#b82a24';x.fillRect(16,-24,2,20);
+  x.fillStyle='#f4f1ea';x.beginPath();x.arc(48,-12,3,0,7);x.fill();x.fillStyle='#d8362e';x.beginPath();x.arc(48,-12,1.4,0,7);x.fill();
+  x.fillStyle='#fff3c8';x.fillRect(-1,-15,3,4);x.fillStyle='#c9ced2';x.fillRect(-2,-6,6,2);
+  const sp=-t*.25;for(const w of[20,Lg-20]){x.fillStyle='#2a2a2e';x.beginPath();x.arc(w,-3,6.5,0,7);x.fill();x.fillStyle='#b8b8b8';x.beginPath();x.arc(w,-3,3,0,7);x.fill();x.strokeStyle='#6a6a6e';x.lineWidth=.8;x.beginPath();for(let k=0;k<3;k++){const a=sp+k*2.094;x.moveTo(w,-3);x.lineTo(w+Math.cos(a)*3,-3+Math.sin(a)*3)}x.stroke()}
+  x.restore()}
 // Green highway sign at the start of every Caguas flight.
 function bienvenidos(sx){const y=GROUND-6;x.fillStyle='#9aa0a6';x.fillRect(sx+10,y-8,3,44);x.fillRect(sx+37,y-8,3,44);
   x.fillStyle='#1f6e43';x.beginPath();x.roundRect(sx+8,y-52,34,9,2);x.fill();x.strokeStyle='#fff';x.lineWidth=.7;x.beginPath();x.roundRect(sx+9,y-51,32,7,1.5);x.stroke();
@@ -1342,7 +1382,6 @@ function cgFront(){const so=streetX();
   x.fillStyle='#b8b0a0';x.fillRect(-20,GROUND,W+40,4);
   for(let i=0;i<3;i++){const bx=wrap(i*220+40-so,660)-60;if(bx>-60&&bx<W+20){x.fillStyle='#8a3a28';x.fillRect(bx,GROUND+1,46,4);for(let k=0;k<6;k++){x.fillStyle=k%2?'#3f8a4e':'#4f9a58';x.beginPath();x.arc(bx+4+k*7.6,GROUND,4,Math.PI,0);x.fill()}x.fillStyle='#ffd23d';x.beginPath();x.arc(bx+10,GROUND-2,1.2,0,7);x.arc(bx+33,GROUND-1,1.2,0,7);x.fill()}}
   for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx>-20&&lx<W+20)cgLamp(lx)}
-  if(cgSignX>-60&&cgSignX<W+10)bienvenidos(cgSignX);
   for(let i=0;i<2;i++){const bx=wrap(i*320+170-so,640)-40;if(bx>-30&&bx<W+10)bench(bx,GROUND+24)}
   {const bx=wrap(760-so,1300)-120;if(bx>-80&&bx<W+10)baranda(bx,GROUND+26)}
   {const cx=wrap(1380-so,2300)-120;if(cx>-60&&cx<W+60){x.save();x.translate(cx,GROUND+32);x.scale(.72,.72);clasico(0,0,hash(Math.floor((1380-so)/2300)+3)<.5?'#a8243e':'#e8b23a');x.restore()}}
@@ -1351,14 +1390,13 @@ function cgFront(){const so=streetX();
   {const kx=wrap(300-so,1700)-60;if(kx>-20&&kx<W+20)kmPost(kx,GROUND+22)}
   pgOn=false;for(let i=0;i<5;i++){const cx=wrap(120+i*19-so,560)-30;if(cx>-20&&cx<W+20)pigeon(cx,GROUND+(i%2?14:5),i);if(i===2&&cx>120&&cx<W-40)pgOn=true}
   vcOn=false;if(XMAS&&mode!=='hurricane'){const vx=vochoX(so);if(vx>-60&&vx<W+60){x.save();x.translate(vx,GROUND+34);x.scale(.72,.72);vocho();x.restore();vcOn=vx>40&&vx<W-60}}
-  trOn=false;if(mode!=='hurricane'){const tx=wrap(1300-so*.55,1500)-120;if(tx>-90&&tx<W+10){x.save();x.translate(tx,GROUND+44);x.scale(.8,.8);trolley(0,0);x.restore();trOn=tx>0&&tx<W-60}}}
+  trOn=false;if(mode!=='hurricane'){const tx=wrap(1300-so*1.4,1700)-140;if(tx>-110&&tx<W+10){x.save();x.translate(tx,GROUND+44);x.scale(.8,.8);trolley(0,0);x.restore();trOn=tx>0&&tx<W-100}}}
 // Night in Caguas: lit windows, golden globe lamps and the paseo's string lights.
 function litClip(extra){x.beginPath();x.rect(-30,-30,W+60,H+60);for(const tr of trees){const b=tr.g+tr.gp;x.rect(tr.x-7,b-12,TW+14,GROUND-b+14)}for(const r of extra)x.rect(...r);x.clip('evenodd')}
 function cgLights(nw,off){if(nw<.05)return;x.save();
   if(XMAS){const ex=estrellaX(off);if(ex>-60&&ex<W+60){x.globalAlpha=nw;x.globalCompositeOperation='lighter';const g=x.createRadialGradient(ex,282,4,ex,282,64);g.addColorStop(0,'#ffcf7a66');g.addColorStop(1,'#ffcf7a00');x.fillStyle=g;x.beginPath();x.arc(ex,282,64,0,7);x.fill();
     x.strokeStyle='#ffd98a';x.lineWidth=2;x.shadowColor='#ffb84a';x.shadowBlur=10;x.beginPath();estrellaPts(ex,282,30).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.stroke();x.shadowBlur=0;{const P=estrellaPts(ex,282,30);x.fillStyle='#fffbe8';for(let k=0;k<10;k++){const[a1,b1]=P[k],[a2,b2]=P[(k+1)%10];for(let q=0;q<4;q++){if((q+k+(t/10|0))%3===0)continue;x.beginPath();x.arc(a1+(a2-a1)*q/4,b1+(b2-b1)*q/4,1.2,0,7);x.fill()}}}
-    x.fillStyle='#ffe6a0';for(const[d,r]of[[-60,7],[52,6],[-34,4],[30,4]]){x.beginPath();estrellaPts(ex+d,330-r,r).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.lineWidth=.8;x.strokeStyle='#ffe6a0';x.stroke()}
-    x.globalCompositeOperation='source-over';x.globalAlpha=1;esOn=ex>40&&ex<W-40}else esOn=false}x.globalAlpha=nw*.85;x.save();litClip((cgSignX>-60&&cgSignX<W+10?[[cgSignX-2,GROUND-60,54,70]]:[]).concat(trees.map(tr=>[tr.x-9,-40,TW+18,tr.g+40])));
+    x.globalCompositeOperation='source-over';x.globalAlpha=1;esOn=ex>40&&ex<W-40}else esOn=false}x.globalAlpha=nw*.85;x.save();litClip(([]).concat(trees.map(tr=>[tr.x-9,-40,TW+18,tr.g+40])));
   for(let k=-1;k<2;k++){const sh=k*360-wrap(off*.45,360);for(const[hx,hy]of CGHS)if(hash(hx*3+k)<.8){x.fillStyle=hash(hx)<.3?'#fff4d8':'#ffd98a';x.fillRect(sh+hx-2.5,hy-3.6,1.8,1.8);x.fillRect(sh+hx+1,hy-3.6,1.8,1.8)}
     const sh2=k*360-wrap(off*.25,360);if(Math.floor(t/40)%2)for(const[tx,ty]of CGTW){x.fillStyle='#ff3b30';x.beginPath();x.arc(sh2+tx,ty-20,1.6,0,7);x.fill()}}
   if(mode!=='hurricane'){const o=off*.7;for(let k=0;k<9;k++){const v=k%2?.9:-.7,X=wrap(k*47+hash(k)*30-o+t*v,420)-30;x.fillStyle=k%2?'#fff6c0':'#ff4a3a';x.beginPath();x.arc(v>0?X+5:X,404-(k%2?2.4:1.6),1.1,0,7);x.fill()}}
