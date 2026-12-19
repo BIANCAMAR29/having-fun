@@ -92,7 +92,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:8px 16px 12px}
 <footer>Fly Guayaba across Puerto Rico, rain or shine.</footer>
 <script>
 {
-const cv=document.getElementById('c'),x=cv.getContext('2d'),ov=document.getElementById('ov'),
+const cv=document.getElementById('c');let x=cv.getContext('2d');const ov=document.getElementById('ov'),
 T=document.getElementById('t'),M=document.getElementById('m'),S=document.getElementById('s'),B=document.getElementById('best'),HI=document.getElementById('hint');
 const W=360,H=560,GROUND=500,GAP=150,TW=40,SPACING=210,SPEED=2.3,GRAV=0.38,FLAP=-6.6,BX=80;
 const MODES={easy:{label:'Easy',gap:200,speed:1.8,dGap:15,dSpeed:.4,calm:25,ramp:60,field:'bEasy'},
@@ -252,7 +252,7 @@ function caveSound(){if(!ac||ac.state!=='running')return;const on=sound&&place==
 // A pigeon from Parque de las Palomas: a soft, low "hoo-HOO-hoo".
 function coo(){try{tone(330,360,.16,.03,'sine');tone(400,350,.3,.04,'sine',.2);tone(340,300,.22,.025,'sine',.55)}catch(e){}}
 // Salsa drifting down from a balcony at night: 2-3 son clave, tumbao bass and a piano montuno, soft and far away.
-let salsaG=null,salsaT=0,salsaBar=0;
+let salsaG=null,salsaT=0,salsaBar=0,salsaK=0,salsaB=0;
 // Caguas, la Cuna de los Trovadores: an original aguinaldo-style tune. The cuatro plays double-course plucks
 // over a I-IV-V-I in D, with a güiro scraping long-short-short, a bongó and a soft guitar bass.
 function trova(){const e=60/138/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
@@ -269,28 +269,28 @@ function dh(f1,f2,at,d,v,slap){v*=.55;slap=slap&&slap*.6;const o=ac.createOscill
   if(slap)for(let q=0;q<3;q++)sn(1800+q*700+Math.random()*300,at+q*.004,.03,slap,'square')}
 // San Juan: an original plena. Three panderos (low seguidor on the beat, punteador on the offbeats, requinto
 // improvising high slaps), a güiro, a bouncy bass and an accordion-like tune over I-V7 in G.
-function plena(){const e=60/116/4;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
+// Music is scheduled one step at a time (a few notes per frame), not a whole bar at once, so phones don't hitch.
+function steps(e,N,fn){if(salsaT<ac.currentTime){salsaT=ac.currentTime+.1;salsaK=0}
+  for(let n=0;n<3&&salsaT<ac.currentTime+.6;n++){if(salsaK===0)salsaB=salsaBar++%4;fn(salsaK,salsaB,salsaT,e);salsaT+=e;salsaK=(salsaK+1)%N}}
+function plena(){steps(60/116/4,16,(k,bar,s,e)=>{
   const CH=[[392,493.9,587.3],[293.7,370,440],[293.7,370,523.3],[392,493.9,587.3]],RT=[98,73.4,73.4,98],
     MEL=[[4,-1,2,0,2,-1,4,-1,5,4,2,-1,0,-1,-1,-1],[3,-1,1,0,1,-1,3,-1,4,3,1,-1,0,-1,-1,-1],[1,-1,3,4,5,-1,4,3,1,-1,0,-1,1,-1,3,-1],[4,2,0,-1,2,-1,4,-1,0,-1,-1,-1,-1,-1,-1,-1]];
-  while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT,c=CH[bar],m=MEL[bar],sc=[c[0],c[1],c[2],c[0]*2,c[1]*2,c[2]*2];
-    for(const k of[0,8])dh(120,70,s+k*e,.22,.22);for(const k of[4,12])dh(150,95,s+k*e,.12,.1,.012);
-    for(const k of[2,6,10,14])dh(260,180,s+k*e,.07,.08,.02);
-    for(let k=0;k<16;k++)if(hash(salsaBar*16+k)>.72&&k%2)dh(420,300,s+k*e,.05,.06,.03);
-    for(const k of[0,2,4,6,8,10,12,14])for(let q=0;q<(k%4?2:5);q++)sn(3000+q*110,s+k*e+q*.016,.012,.01,'square');
-    sn(RT[bar],s,e*3,.1,'triangle');sn(RT[bar]*1.5,s+4*e,e*2,.08,'triangle');sn(RT[bar],s+8*e,e*3,.1,'triangle');sn(RT[bar]*1.5,s+12*e,e*2,.08,'triangle');
-    for(let k=0;k<16;k++){const i=m[k];if(i<0)continue;const f=sc[i]*2;sn(f,s+k*e,e*1.8,.03,'sawtooth');sn(f*1.006,s+k*e,e*1.8,.018,'square')}
-    salsaT+=16*e}}
+  const c=CH[bar],m=MEL[bar],sc=[c[0],c[1],c[2],c[0]*2,c[1]*2,c[2]*2];
+  if(k===0||k===8)dh(120,70,s,.22,.22);if(k===4||k===12)dh(150,95,s,.12,.1,.012);
+  if(k%4===2)dh(260,180,s,.07,.08,.02);
+  if(k%2&&hash(salsaBar*16+k)>.72)dh(420,300,s,.05,.06,.03);
+  if(k%2===0)for(let q=0;q<(k%4?2:5);q++)sn(3000+q*110,s+q*.016,.012,.01,'square');
+  if(k===0||k===8)sn(RT[bar],s,e*3,.1,'triangle');if(k===4||k===12)sn(RT[bar]*1.5,s,e*2,.08,'triangle');
+  const i=m[k];if(i>=0){const f=sc[i]*2;sn(f,s,e*1.8,.03,'sawtooth');sn(f*1.006,s,e*1.8,.018,'square')}})}
 // Caguas: an original bomba in a sicá feel. The buleador barrel holds the pattern, the subidor answers with high slaps,
 // the cuá sticks click on the side of a barrel, a maraca shakes, and a hummed call-and-response line in A minor.
-function bomba(){const e=60/124/4;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
+function bomba(){steps(60/124/4,16,(k,bar,s,e)=>{
   const CALL=[[0,-1,2,-1,4,-1,2,0,-1,-1,4,-1,5,4,2,-1],[4,-1,2,-1,0,-1,-1,-1,2,-1,0,-1,-1,-1,-1,-1]],SC=[220,261.6,293.7,329.6,392,440];
-  while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT;
-    for(const[k,lo]of[[0,1],[3,0],[6,0],[8,1],[11,0],[14,0]])lo?dh(95,60,s+k*e,.3,.24):dh(170,120,s+k*e,.1,.12,.014);
-    for(const k of[0,2,3,5,6,8,10,11,13,14])sn(2600,s+k*e,.025,.03,'square'),sn(1300,s+k*e,.03,.03,'triangle');
-    for(let k=0;k<16;k++)for(let q=0;q<2;q++)sn(5200+Math.random()*800,s+k*e+q*.012,.015,k%4?.006:.012,'square');
-    for(let k=0;k<16;k++)if(hash(salsaBar*31+k)>(bar===3?.5:.78))dh(460,330,s+k*e,.06,.08,.03);
-    const m=CALL[bar%2];if(bar<2||bar===3)for(let k=0;k<16;k++){const i=m[k];if(i<0)continue;const f=SC[i]*(bar===3?1:2);sn(f,s+k*e,e*2.2,.03,'triangle');sn(f*1.003,s+k*e+.01,e*2,.015,'sine')}
-    salsaT+=16*e}}
+  if(k===0||k===8)dh(95,60,s,.3,.24);else if(k===3||k===6||k===11||k===14)dh(170,120,s,.1,.12,.014);
+  if([0,2,3,5,6,8,10,11,13,14].includes(k))sn(2600,s,.025,.03,'square'),sn(1300,s,.03,.03,'triangle');
+  for(let q=0;q<2;q++)sn(5200+Math.random()*800,s+q*.012,.015,k%4?.006:.012,'square');
+  if(hash(salsaBar*31+k)>(bar===3?.5:.78))dh(460,330,s,.06,.08,.03);
+  const m=CALL[bar%2];if(bar<2||bar===3){const i=m[k];if(i>=0){const f=SC[i]*(bar===3?1:2);sn(f,s,e*2.2,.03,'triangle');sn(f*1.003,s+.01,e*2,.015,'sine')}}})}
 function sn(f,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02)}
 function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas',on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&!cgNightReg()&&(always||(dayC%1>.28&&gameN%2===1));
   if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
@@ -298,16 +298,13 @@ function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanju
   if(!on){salsaT=0;return}
   if(!singSaid&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:singSJ,170)}
   if(place==='sanjuan'){plena();return}if(place==='caguas'){bomba();return}
-  const e=60/190/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
-  const CH=[[261.6,329.6,392],[349.2,440,523.3],[392,493.9,587.3],[349.2,440,523.3]],RT=[65.4,87.3,98,87.3];
-  while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT,c=CH[bar];
-    for(const k of(bar%2?[0,3,6]:[2,4]))sn(2400,s+k*e,.05,.06,'sine');
-    sn(RT[bar],s+3*e,e*2.6,.1,'triangle');sn(RT[(bar+1)%4],s+6*e,e*1.8,.1,'triangle');
-    for(const[k,i]of[[0,0],[1,2],[2,1],[3,0],[5,2],[6,1],[7,0]]){sn(c[i]*2,s+k*e,e*.8,.03,'triangle');if(k%2)sn(c[(i+1)%3]*2,s+k*e,e*.8,.022,'triangle')}
-    salsaT+=8*e}}
+  steps(60/190/2,8,(k,bar,s,e)=>{const CH=[[261.6,329.6,392],[349.2,440,523.3],[392,493.9,587.3],[349.2,440,523.3]],RT=[65.4,87.3,98,87.3],c=CH[bar];
+    if((bar%2?[0,3,6]:[2,4]).includes(k))sn(2400,s,.05,.06,'sine');
+    if(k===3)sn(RT[bar],s,e*2.6,.1,'triangle');if(k===6)sn(RT[(bar+1)%4],s,e*1.8,.1,'triangle');
+    const P=[0,2,1,0,-1,2,1,0],i=P[k];if(i>=0){sn(c[i]*2,s,e*.8,.03,'triangle');if(k%2)sn(c[(i+1)%3]*2,s,e*.8,.022,'triangle')}})}
 // Every other game, a reggaeton beat drifts over from somewhere down the street for about half a minute after dark:
 // dembow (kick on every beat, snare on the 3-3-2), a deep bass and a few soft stabs, muffled by distance.
-let regG=null,regT=0,regBar=0,noiseB=null;
+let regG=null,regT=0,regBar=0,regK=0,regB=0,noiseB=null;
 function rn(f1,f2,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,at);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(regG);o.start(at);o.stop(at+d+.02)}
 // In Caguas the bomba hands over to reggaeton once it gets dark, and it plays all night.
 function cgNightReg(){return place==='caguas'&&nightW()>.55}
@@ -317,13 +314,13 @@ function reggaeton(){if(!ac||ac.state!=='running')return;const dark=nightW()>.4,
     const n=ac.sampleRate*.25;noiseB=ac.createBuffer(1,n,ac.sampleRate);const d=noiseB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){return}}
   if(t%10===0)regG.gain.setTargetAtTime(on?(cgn?.4*Math.min(1,(nightW()-.55)*6):.32*Math.min(1,(nightW()-.4)*3,regLeft/240))*(1-rainA*.7):0,ac.currentTime,.8);
   if(!on){regT=0;return}
-  const e=60/94/4;if(regT<ac.currentTime)regT=ac.currentTime+.1;const R=[55,43.65,65.41,49],CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
-  while(regT<ac.currentTime+.6){const bar=regBar++%4,s0=regT;
-    for(const k of[0,4,8,12])rn(130,45,s0+k*e,.22,.5,'sine');
-    for(const k of[3,6,11,14]){const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain(),at=s0+k*e;src.buffer=noiseB;bp.type='bandpass';bp.frequency.value=1600;g.gain.setValueAtTime(.28,at);g.gain.exponentialRampToValueAtTime(.001,at+.12);src.connect(bp).connect(g).connect(regG);src.start(at);src.stop(at+.14)}
-    rn(R[bar],R[bar],s0,e*6,.22,'sine');rn(R[bar],R[bar],s0+8*e,e*6,.2,'sine');
-    for(const k of[3,6,10])for(const f of CH[bar])rn(f,f,s0+k*e,e*1.5,.02,'triangle');
-    regT+=16*e}}
+  const e=60/94/4;if(regT<ac.currentTime){regT=ac.currentTime+.1;regK=0}const R=[55,43.65,65.41,49],CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
+  for(let n=0;n<3&&regT<ac.currentTime+.6;n++){if(regK===0)regB=regBar++%4;const k=regK,bar=regB,s=regT;
+    if(k%4===0)rn(130,45,s,.22,.5,'sine');
+    if(k===3||k===6||k===11||k===14){const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();src.buffer=noiseB;bp.type='bandpass';bp.frequency.value=1600;g.gain.setValueAtTime(.28,s);g.gain.exponentialRampToValueAtTime(.001,s+.12);src.connect(bp).connect(g).connect(regG);src.start(s);src.stop(s+.14)}
+    if(k===0)rn(R[bar],R[bar],s,e*6,.22,'sine');if(k===8)rn(R[bar],R[bar],s,e*6,.2,'sine');
+    if(k===3||k===6||k===10)for(const f of CH[bar])rn(f,f,s,e*1.5,.02,'triangle');
+    regT+=e;regK=(regK+1)%16}}
 function plink(){try{tone(784,770,.09,.06,'triangle');tone(1175,1160,.12,.045,'triangle',.07)}catch(e){}}
 function whoosh(){try{tone(380,700,.08,.12,'triangle')}catch(e){}}
 // Morning: a faint, far-off rooster "co-co-ro-cóóó" (buzzy tone through a soft filter so it sounds distant).
@@ -1332,7 +1329,8 @@ function alcaldiaB(cx,base){const B='#a9cfe3',Wt='#ffffff',R='#c0392b',L=cx-55,T
 // Le Lo Lai: the Alcaldía's Christmas lights at night.
 // Caguas's Christmas lights on the old Casa Alcaldía: "Milagro de Amor", the holy family in a sunburst, angels with trumpets,
 // poinsettias, candles and teal swirls. By day the wire frames show; at night they glow.
-function alcXmas(cx,day){const L=cx-55,T=438;x.save();x.lineCap='round';x.lineJoin='round';x.lineWidth=day?.7:1.1;
+function alcXmas(cx,day){if(day)return alcXmas0(cx,day);spr('alcX',-70,385,140,110,()=>alcXmas0(0),cx)}
+function alcXmas0(cx,day){const L=cx-55,T=438;x.save();x.lineCap='round';x.lineJoin='round';x.lineWidth=day?.7:1.1;
   const S=c=>{x.strokeStyle=day?'#ffffffaa':c;x.fillStyle=day?'#ffffffaa':c;if(!day){x.shadowColor=c;x.shadowBlur=5}};
   S('#fff6dc');x.beginPath();for(let k=0;k<11;k++){const a=Math.PI*1.08+k*Math.PI*.84/10,c=Math.cos(a),sn=Math.sin(a);x.moveTo(cx+c*14,T+14+sn*12);x.lineTo(cx+c*34,T+14+sn*26)}x.stroke();
   x.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,r=k%2?4:8;x.moveTo(cx,T-20);x.lineTo(cx+Math.cos(a)*r,T-20+Math.sin(a)*r)}x.stroke();
@@ -1413,9 +1411,9 @@ function gobierno(cx,base){const L=cx-36,T=base-100,G='#b4b8b6';
 function cgLmLit(i,cx){x.fillStyle='#ffd98a';if(i===4){x.beginPath();x.arc(cx,432,8,0,7);x.fill();for(const sd2 of[-1,1]){x.beginPath();x.roundRect(cx+sd2*37-5,382,10,14,[5,5,0,0]);x.fill()}x.fillRect(cx-24,455,48,7)}
   else if(i===10){const L=cx-55,bw=110/8;for(let k=0;k<8;k++)if(hash(k+11)<.6)x.fillRect(L+k*bw+bw/2-3.5,445,7,14);if(XMAS)alcXmas(cx)}
   else if(i===16){for(let k=0;k<4;k++)if(hash(k+5)<.6){x.beginPath();x.roundRect(cx-35+k*21,453,12,17,[6,6,0,0]);x.fill()}}
-  else if(i===1){x.save();x.shadowColor='#ffd98a';x.shadowBlur=6;for(let r=0;r<3;r++)for(let k=0;k<3;k++)vitral(cx+1+k*13,451+r*16,10,12,r*3+k,1);x.restore()}
+  else if(i===1){spr('vit',-6,440,52,62,()=>{x.save();x.shadowColor='#ffd98a';x.shadowBlur=6;for(let r=0;r<3;r++)for(let k=0;k<3;k++)vitral(1+k*13,451+r*16,10,12,r*3+k,1);x.restore()},cx)}
   else if(i===7){cx+=25;x.save();x.translate(cx,500);x.scale(1.35,1.35);x.translate(-cx,-500);x.fillRect(cx-10,483,22,17);x.fillStyle='#9fb4ff';for(const sx of[cx-20,cx+20]){x.beginPath();x.arc(sx,458,2.4,0,7);x.fill()}x.restore()}
-  else if(i===19){x.fillRect(cx-11,485,22,15);x.save();x.globalAlpha*=.55;x.fillStyle='#bff0e6';x.fillRect(cx-36,448,22,22);x.fillRect(cx+14,448,22,22);x.restore();x.save();x.fillStyle='#ff4a52';x.shadowColor='#ff3040';x.shadowBlur=8;x.font='italic 700 8px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Plaza',cx+1,440);x.fillText('Centro',cx-1,454);x.restore()}
+  else if(i===19){x.fillRect(cx-11,485,22,15);x.save();x.globalAlpha*=.55;x.fillStyle='#bff0e6';x.fillRect(cx-36,448,22,22);x.fillRect(cx+14,448,22,22);x.restore();spr('pcTxt',-32,428,64,38,()=>{x.save();x.fillStyle='#ff4a52';x.shadowColor='#ff3040';x.shadowBlur=8;x.font='italic 700 8px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Plaza',1,440);x.fillText('Centro',-1,454);x.restore()},cx)}
   else if(i===27){const L=cx-38;for(let k=0;k<3;k++){const wx=L+8+k*21;if(hash(k+40)<.7){x.beginPath();x.roundRect(wx,450,14,14,[7,7,0,0]);x.fill()}if(hash(k+44)<.6)x.fillRect(wx,479,14,16)}}
   else if(i===32){x.fillRect(cx-5,484,10,16)}
   else{for(let r=0;r<8;r++)for(let c=0;c<9;c++)if(hash(r*9+c)<.45)x.fillRect(cx-33+c*7.4,407+r*11,5,5);x.fillRect(cx-28,484,28,16)}}
@@ -1745,7 +1743,7 @@ function vocho(){x.fillStyle='#00000025';x.beginPath();x.ellipse(0,0,32,2.5,0,0,
   x.fillStyle='#d8e4f0';x.fillRect(-12,-43,8,7);x.fillStyle='#c8283a';x.fillRect(-3,-41,7,5);x.fillStyle='#ffd23d';x.fillRect(-8.7,-43,1.4,7);x.fillRect(0,-41,1.2,5);
   x.fillStyle='#e8f0f6';x.beginPath();x.moveTo(5,-36);x.lineTo(9,-50);x.lineTo(13,-36);x.fill();x.fillStyle='#ffd23d';x.save();x.translate(9,-51);star4(0,0,1);x.restore();
   const C=['#ff5a5f','#ffd56a','#5aa9ff','#6dff9a','#ff7ad9'];VOCHO_L.forEach(([a,b],k)=>{x.fillStyle=C[(k+(t/15|0))%5];x.beginPath();x.arc(a,b,1,0,7);x.fill()})}
-function vochoLit(){x.fillStyle='#3a6bff';x.globalAlpha*=.6;x.beginPath();x.ellipse(0,1,30,3,0,0,7);x.fill();x.globalAlpha/=.6;const C=['#ff5a5f','#ffd56a','#5aa9ff','#6dff9a','#ff7ad9'];x.shadowBlur=4;VOCHO_L.forEach(([a,b],k)=>{const c=C[(k+(t/15|0))%5];x.fillStyle=c;x.shadowColor=c;x.beginPath();x.arc(a,b,1.4,0,7);x.fill()});x.shadowBlur=0;x.fillStyle='#fff6d0';x.beginPath();x.ellipse(28,-14,2,3,0,0,7);x.fill()}
+function vochoLit(){x.fillStyle='#3a6bff';x.globalAlpha*=.6;x.beginPath();x.ellipse(0,1,30,3,0,0,7);x.fill();x.globalAlpha/=.6;const C=['#ff5a5f','#ffd56a','#5aa9ff','#6dff9a','#ff7ad9'];VOCHO_L.forEach(([a,b],k)=>{const c=C[(k+(t/15|0))%5];glow(a,b,0,3.6,c+'55',c+'00');x.fillStyle=c;x.beginPath();x.arc(a,b,1.4,0,7);x.fill()});x.fillStyle='#fff6d0';x.beginPath();x.ellipse(28,-14,2,3,0,0,7);x.fill()}
 // Pigeons of the plaza flapping across.
 function palomaVuela(px,py,i){const f=Math.sin(t/4+i*1.3);x.strokeStyle='#7a7f8e';x.lineWidth=1.4;x.lineCap='round';x.beginPath();x.moveTo(px-5,py-f*3);x.quadraticCurveTo(px-2,py-1,px,py);x.quadraticCurveTo(px+2,py-1,px+5,py-f*3);x.stroke();x.fillStyle='#8a8f9e';x.beginPath();x.ellipse(px,py,2.2,1.2,0,0,7);x.fill();x.lineCap='butt'}
 // The green kilometer marker on the street by the plaza.
@@ -2513,10 +2511,14 @@ function hy0(){return 418-64}
 // Night in Caguas: lit windows, golden globe lamps and the paseo's string lights.
 function litClip(extra){x.beginPath();x.rect(-30,-30,W+60,H+60);for(const tr of trees){const b=tr.g+tr.gp;x.rect(tr.x-7,b-12,TW+14,GROUND-b+14)}for(const r of extra)x.rect(...r);x.clip('evenodd')}
 // A soft round glow, from a small pre-drawn sprite instead of a new gradient every time (night scenes draw hundreds).
+// Lit decorations with soft shadows are drawn once into a sprite and then reused: shadows are slow on phones.
+const sprC={};function spr(key,x0,y0,w,h,fn,dx){let c=sprC[key];if(!c||c.q!==qScale){const P=12;c=document.createElement('canvas');c.width=Math.ceil((w+2*P)*qScale);c.height=Math.ceil((h+2*P)*qScale);c.q=qScale;c.P=P;
+  const g=c.getContext('2d'),px=x;x=g;try{g.scale(qScale,qScale);g.translate(P-x0,P-y0);fn()}finally{x=px}sprC[key]=c}
+  const P=c.P,ox=Math.round((x0-P+(dx||0))*qScale)/qScale;x.drawImage(c,ox,y0-P,w+2*P,h+2*P)}
 const glowC={};function glow(gx,gy,r0,r,c0,c1){const k=c0+c1+(r0/r).toFixed(2);let sp=glowC[k];if(!sp){sp=glowC[k]=document.createElement('canvas');sp.width=sp.height=64;const g=sp.getContext('2d'),gr=g.createRadialGradient(32,32,32*r0/r,32,32,32);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(32,32,32,0,7);g.fill()}x.drawImage(sp,gx-r,gy-r,r*2,r*2)}
 function cgLights(nw,off){if(nw<.05)return;x.save();
   if(XMAS){const ex=estrellaX(off);if(ex>-60&&ex<W+60){x.globalAlpha=nw;x.globalCompositeOperation='lighter';glow(ex,282,4,64,'#ffcf7a66','#ffcf7a00');
-    x.strokeStyle='#ffd98a';x.lineWidth=2;x.shadowColor='#ffb84a';x.shadowBlur=10;x.beginPath();estrellaPts(ex,282,30).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.stroke();x.shadowBlur=0;{const P=estrellaPts(ex,282,30);x.fillStyle='#fffbe8';for(let k=0;k<10;k++){const[a1,b1]=P[k],[a2,b2]=P[(k+1)%10];for(let q=0;q<4;q++){if((q+k+(t/10|0))%3===0)continue;x.beginPath();x.arc(a1+(a2-a1)*q/4,b1+(b2-b1)*q/4,1.2,0,7);x.fill()}}}
+    spr('estr',-36,246,72,68,()=>{x.strokeStyle='#ffd98a';x.lineWidth=2;x.shadowColor='#ffb84a';x.shadowBlur=10;x.beginPath();estrellaPts(0,282,30).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.stroke();x.shadowBlur=0},ex);{const P=estrellaPts(ex,282,30);x.fillStyle='#fffbe8';for(let k=0;k<10;k++){const[a1,b1]=P[k],[a2,b2]=P[(k+1)%10];for(let q=0;q<4;q++){if((q+k+(t/10|0))%3===0)continue;x.beginPath();x.arc(a1+(a2-a1)*q/4,b1+(b2-b1)*q/4,1.2,0,7);x.fill()}}}
     x.globalCompositeOperation='source-over';x.globalAlpha=1;esOn=ex>40&&ex<W-40}else esOn=false}x.globalAlpha=nw*.85;x.save();litClip(([]).concat(trees.map(tr=>[tr.x-9,-40,TW+18,tr.g+40])));
   for(let k=-1;k<2;k++){const sh=k*360-wrap(off*.45,360);for(const[hx,hy]of CGHS)if(hash(hx*3+k)<.8){x.fillStyle=hash(hx)<.3?'#fff4d8':'#ffd98a';x.fillRect(sh+hx-2.5,hy-3.6,1.8,1.8);x.fillRect(sh+hx+1,hy-3.6,1.8,1.8)}
     const sh2=k*360-wrap(off*.25,360);if(Math.floor(t/40)%2)for(const[tx,ty]of CGTW){x.fillStyle='#ff3b30';x.beginPath();x.arc(sh2+tx,ty-20,1.6,0,7);x.fill()}}
@@ -2529,9 +2531,9 @@ function cgLights(nw,off){if(nw<.05)return;x.save();
   const so=streetX();for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx<-30||lx>W+30)continue;const cmF=cmX===null?1:Math.min(1,Math.max(.15,(Math.abs(lx-cmX)-20)/50));x.globalAlpha=nw*.4;const rg=x.createRadialGradient(lx,GROUND+24,2,lx,GROUND+24,46);rg.addColorStop(0,'#ffd98a');rg.addColorStop(1,'#ffd98a00');x.fillStyle=rg;x.fillRect(lx-46,GROUND,92,60);
     for(const[gx,gy]of[[lx-11,GROUND-55],[lx+11,GROUND-55],[lx,GROUND-58]]){x.globalAlpha=nw*cmF;glow(gx,gy,1,20,'#ffe6a0dd','#ffe6a000');x.fillStyle='#fff6d0';x.beginPath();x.arc(gx,gy,3.2,0,7);x.fill()}}
   x.save();cmClip();
-  if(cgPlaza==='arbolCG'){x.globalAlpha=nw;const C=['#ff5a5f','#ffd56a','#5aa9ff','#6dff9a'];for(let k=0;k<30;k++){const q=hash(k+1),hy=GROUND-22-q*84,hw=28*(hy-(GROUND-112))/96;x.fillStyle=C[(k+(t/20|0))%4];x.beginPath();x.arc(cgPlazaX+(hash(k+50)-.5)*2*hw,hy,1.3,0,7);x.fill()}x.globalCompositeOperation='lighter';arbolCG(cgPlazaX,GROUND,true);x.globalCompositeOperation='source-over'}
+  if(cgPlaza==='arbolCG'){x.globalAlpha=nw;const C=['#ff5a5f','#ffd56a','#5aa9ff','#6dff9a'];for(let k=0;k<30;k++){const q=hash(k+1),hy=GROUND-22-q*84,hw=28*(hy-(GROUND-112))/96;x.fillStyle=C[(k+(t/20|0))%4];x.beginPath();x.arc(cgPlazaX+(hash(k+50)-.5)*2*hw,hy,1.3,0,7);x.fill()}x.globalCompositeOperation='lighter';spr('arbolL',-50,GROUND-135,100,140,()=>arbolCG(0,GROUND,true),cgPlazaX);x.globalCompositeOperation='source-over'}
   if(cgPlaza==='granjita'){x.globalAlpha=nw;const cx=cgPlazaX;for(let k=0;k<5;k++){const bx=cx-32+k*16,by=GROUND-49+Math.sin(k/4*Math.PI)*4,g=0;glow(bx,by,.5,9,'#fff3c0','#fff3c000')}}
-  if(cgPlaza==='arcoCG'){x.globalAlpha=nw;x.globalCompositeOperation='lighter';arcoCG(cgPlazaX,GROUND,true);x.globalCompositeOperation='source-over'}
+  if(cgPlaza==='arcoCG'){x.globalAlpha=nw;x.globalCompositeOperation='lighter';spr('arcoL',-64,GROUND-120,128,128,()=>arcoCG(0,GROUND,true),cgPlazaX);x.globalCompositeOperation='source-over'}
   if(cgPlaza==='laurelCG'){const cx=cgPlazaX;x.globalAlpha=nw*.6;x.globalCompositeOperation='lighter';const g=x.createRadialGradient(cx,GROUND-34,2,cx,GROUND-34,50);g.addColorStop(0,'#ff3a2a99');g.addColorStop(1,'#ff3a2a00');x.fillStyle=g;x.fillRect(cx-52,GROUND-96,104,96);
     if(XMAS){x.globalAlpha=nw;for(let sI=0;sI<18;sI++){const sx=cx-54+sI*6.3+hash(sI+70)*3,top=GROUND-118+hash(sI+90)*30+Math.abs(sI-9)*2,len=40+hash(sI+110)*36;for(let yy=top;yy<top+len;yy+=3){x.fillStyle=(((yy-top)/3|0)+(t/8|0)+sI)%5?'#fff0b0bb':'#fffbe8';x.fillRect(sx,yy,1,1)}}}
     x.globalCompositeOperation='source-over'}
