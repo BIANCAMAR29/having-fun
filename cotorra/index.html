@@ -104,7 +104,13 @@ const facts=['El Yunque averages about 120 inches of rain a year.','El Yunque is
 let fi=Math.random()*facts.length|0;const fact=()=>facts[fi++%facts.length];
 const flowers=['#e8343a','#ff7ab0','#ffc23d','#ff8a3d'];
 
-function reset(){st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
+// Day cycle: one full day (morning, midday, sunset, night) every DAY points.
+const DAY=40;let dayC=0,dayN=0;
+const KEYS=[[0,[255,232,205],.16],[.25,[255,255,255],0],[.5,[255,135,70],.5],[.62,[170,100,160],.58],[.75,[30,42,110],.8],[.9,[60,70,140],.55],[1,[255,232,205],.16]];
+function tint(){const p=dayC%1;let i=0;while(i<KEYS.length-2&&p>KEYS[i+1][0])i++;const[a,ca,aa]=KEYS[i],[b,cb,ab]=KEYS[i+1],k=(p-a)/(b-a);
+  const s=aa+(ab-aa)*k,c=ca.map((v,j)=>v+(cb[j]-v)*k);return c.map(v=>Math.round(255+(v-255)*s))}
+function nightW(){const p=dayC%1;return Math.max(0,1-Math.abs(p-.77)/.17)}
+function reset(){dayC=0;dayN=0;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
 // Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
 function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
 function speed(){const M=MODES[mode];return M.speed+M.dSpeed*level()}
@@ -146,7 +152,23 @@ function rainSound(){if(!ac||ac.state!=='running')return;
     rainG=ac.createGain();rainG.gain.value=0;src.connect(hp).connect(lp).connect(rainG).connect(ac.destination);src.start()}catch(e){return}}
   if(t%10===0)rainG.gain.setTargetAtTime(sound?rainA*.018:0,ac.currentTime,.4)}
 function plink(){try{tone(784,770,.09,.06,'triangle');tone(1175,1160,.12,.045,'triangle',.07)}catch(e){}}
-function whoosh(){try{tone(380,700,.08,.12,'triangle')}catch(e){}}
+let noiseB=null;
+function noise(){if(!noiseB){const n=ac.sampleRate,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;noiseB=b}return noiseB}
+// Flap: a soft leaf rustle (a short burst of filtered noise).
+function whoosh(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.currentTime,src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();
+  src.buffer=noise();src.playbackRate.value=.8+Math.random()*.4;bp.type='bandpass';bp.frequency.value=2600+Math.random()*1200;bp.Q.value=.9;
+  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.06,s+.015);g.gain.exponentialRampToValueAtTime(.001,s+.14);
+  src.connect(bp).connect(g).connect(ac.destination);src.start(s,Math.random()*.5);src.stop(s+.16)}catch(e){}}
+// Morning: a faint, far-off rooster "co-co-ro-cóóó" (buzzy tone through a soft filter so it sounds distant).
+function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.currentTime+.1,lp=ac.createBiquadFilter(),out=ac.createGain();
+  lp.type='lowpass';lp.frequency.value=1800;out.gain.value=.05;lp.connect(out).connect(ac.destination);
+  const seg=(t0,d,f1,f2,f3)=>{const o=ac.createOscillator(),bp=ac.createBiquadFilter(),g=ac.createGain(),v=ac.createOscillator(),vg=ac.createGain();
+    o.type='sawtooth';o.frequency.setValueAtTime(f1,s+t0);o.frequency.linearRampToValueAtTime(f2,s+t0+d*.35);o.frequency.linearRampToValueAtTime(f3,s+t0+d);
+    v.frequency.value=7;vg.gain.value=f2*.02;v.connect(vg).connect(o.frequency);
+    bp.type='bandpass';bp.frequency.value=1100;bp.Q.value=1.4;
+    g.gain.setValueAtTime(0,s+t0);g.gain.linearRampToValueAtTime(1,s+t0+.03);g.gain.setValueAtTime(1,s+t0+d-.06);g.gain.linearRampToValueAtTime(0,s+t0+d);
+    o.connect(bp).connect(g).connect(lp);o.start(s+t0);v.start(s+t0);o.stop(s+t0+d+.02);v.stop(s+t0+d+.02)};
+  seg(0,.12,520,560,540);seg(.17,.12,560,600,580);seg(.34,.16,620,700,680);seg(.56,.75,720,860,600)}catch(e){}}
 // Coquí call, from published descriptions: a ~100 ms constant-pitch "co", then a longer "quí" that sweeps upward.
 // Clean whistled tones: no vibrato, no overtone. Calls repeat every ~1-3 s.
 function note(f1,f2,at,d,v,pan,peakLate){if(!sound||!ac||ac.state!=='running')return;const s=ac.currentTime+at,g=ac.createGain(),o=ac.createOscillator();
@@ -195,10 +217,11 @@ function step(){
   for(const c of clouds){c.x-=.15*c.s;if(c.x<-80)c.x=W+60}
   if(--rainT<0){raining=!raining;rainT=raining?700+Math.random()*500:400+Math.random()*400}
   rainA+=((raining?1:0)-rainA)*.01;
+  dayC+=(score/DAY-dayC)*.02;if(st==='play'&&Math.floor(dayC)>dayN){dayN=Math.floor(dayC);rooster()}
   rainSound();
   if(rainA>.02)for(const d of drops){d.y+=d.v;d.x-=1.5;if(d.y>H){d.y=-20;d.x=Math.random()*(W+40)}}
   for(const r of ripples){r.l-=.03;if(r.l<0){r.l=1;r.x=Math.random()*W;r.y=GROUND+12+Math.random()*45}}
-  if(st!=='over'&&t%300===0&&Math.random()<.45)chorus();
+  if(st!=='over'&&t%300===0&&Math.random()<.45+.45*nightW())chorus();
   // a frog on screen calls out loud when its speech bubble pops up
   for(const tr of trees){if(tr.x>-TW&&tr.x<W&&tr.g+tr.gp+60<GROUND&&(t+Math.floor(tr.seed*400))%220===0&&tr.seed<.5)coquiCall(.045,.95+tr.seed*.12,(tr.x/W)*1.4-.7)}
   for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.022}
@@ -212,6 +235,7 @@ function draw(){
   const dim=rainA*.25;
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8cc4c0');g.addColorStop(.35,'#c9e6d6');g.addColorStop(.7,'#a6d4ae');g.addColorStop(1,'#6fb07e');
   x.fillStyle=g;x.fillRect(-20,-20,W+40,H+40);
+  const nw=nightW();if(nw>.05){x.fillStyle='#fff';for(let i=0;i<40;i++){const sx=(i*97)%W,sy=(i*53)%170+6;x.globalAlpha=nw*(.5+.5*Math.sin(t/30+i));x.fillRect(sx,sy,1.6,1.6)}x.globalAlpha=1}
   // soft sun behind the mist + god rays
   const sg=x.createRadialGradient(290,70,5,290,70,110);sg.addColorStop(0,'#fffbe6');sg.addColorStop(.3,'#fff3c4aa');sg.addColorStop(1,'#fff3c400');
   x.fillStyle=sg;x.beginPath();x.arc(290,70,110,0,7);x.fill();
@@ -252,6 +276,9 @@ function draw(){
     x.fillStyle='#ff7ab0';flower(px+40,GROUND+42,2.4)}
   // ripples while raining
   if(rainA>.2)for(const r of ripples){x.strokeStyle='rgba(220,240,240,'+(r.l*rainA*.7)+')';x.lineWidth=1;x.beginPath();x.ellipse(r.x,r.y,(1-r.l)*8+1,(1-r.l)*2+.5,0,0,7);x.stroke()}
+  {const c=tint();if(c.some(v=>v<254)){x.save();x.globalCompositeOperation='multiply';x.fillStyle='rgb('+c+')';x.fillRect(-20,-20,W+40,H+40);x.restore()}}
+  if(nw>.1)for(let i=0;i<16;i++){const fx=(i*73+t*.3*(i%3+1))%(W+20)-10,fy=120+(i*61)%360+Math.sin(t/40+i)*10,a=nw*Math.max(0,Math.sin(t/35+i*1.7));
+    x.globalAlpha=a*.35;x.fillStyle='#d8ff7a';x.beginPath();x.arc(fx,fy,6,0,7);x.fill();x.globalAlpha=a;x.beginPath();x.arc(fx,fy,1.7,0,7);x.fill()}x.globalAlpha=1;
   for(const m of motes){x.globalAlpha=.5+.4*Math.sin(t/25+m.p);x.fillStyle=m.c;x.beginPath();x.arc(m.x,m.y+Math.sin(t/30+m.p)*6,1.4,0,7);x.fill()}x.globalAlpha=1;
   for(const p of parts){x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;if(p.f){x.save();x.translate(p.x,p.y);x.rotate(p.l*6);x.beginPath();x.ellipse(0,0,p.r*1.6,p.r*.8,0,0,7);x.fill();x.restore()}else star4(p.x,p.y,p.r*(.6+p.l*.6))}x.globalAlpha=1;
   drawBird();
