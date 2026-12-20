@@ -140,7 +140,7 @@ let items=[],pw={caf:0,coq:0,pit:0},pops=[],bs=1,blk=0,blkDone=true,blkV=0,eyeS=
 const FRUITS=['guayaba','quenepa','pastelillo'],POWERS=['cafe','coqui','pitorro'];
 
 const crashLines=['¡Puñeta!','¡Maldita sea mi puta vida!','¡Ay, mi madre!','¡Coño, la palma!','¡Me cago en la mar!','¡Diantre!','¡Chacho, qué palo!','¡Ay, bendito, mis plumas!','¡Me jodí!','¡Cará!','¡Ea rayo!','¡Qué palma más huelebicha!','¡Diablo, mano!','¡Me lleva el diablo!','¡Mano, se me fue la guagua!','Sentí el boom, pero no del perreo intenso 😔','¡Por gente como tú es que ando en peligro de extinción! 😤','¡Me escocoté! 🤕','¡Me fui de jocico!','¡Acho, qué vergüenza, y yo janguiando!','¡Fuácata! Directo al piso','¡Esto seguro es culpa de LUMA!','¡Ay bendito, llamen a mami!','¡Me espetaté, puñeta!','¡Se formó el revolú!','¡Ay, que me dio el patatú!','¡Mano, me jodí la nota!','¡Ni el mofongo me revive!','¡Pásenme el pitorro pa\' bregar con este dolor! 🥃','¡Necesito un palo de pitorro, puñeta! 🥃','¡Esto no se arregla ni con pitorro de coco! 🥥🥃','¡Ay, mi madre, tráiganme Vicks y pitorro!'];
-const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Eso es, puñeta!','¡Qué chulería!','¡Acho, qué nítido!','¡Esto está más bueno que un mofongo!','¡Más rápida que el tapón de la Baldorioty… mentira, eso no se mueve!','¡Volando sin Waze, puñeta!','¡Ni el corillo me alcanza!','¡Estoy más prendía que arbolito en Navidad!','¡Chacho, qué talento tengo!','¡Ay, que no me quiten la corona!'];
+const braggy=['¡Wepa!','¡Brutal!','¡Estoy en fuego!','¡Wepa, wepa, wepa!','¡Soy la jefa de El Yunque!','¡Mírenme, cabrones!','¡Eso es, puñeta!','¡Qué chévere!','¡Acho, qué nítido!','¡Esto está más bueno que un mofongo!','¡Más rápida que el tapón de la Baldorioty… mentira, eso no se mueve!','¡Volando sin Waze, puñeta!','¡Ni el corillo me alcanza!','¡Estoy más prendía que arbolito en Navidad!','¡Chacho, qué talento tengo!','¡Ay, que no me quiten la corona!'];
 const braggyYQ=braggy.concat(['¡Esta neblina está más espesa que el asopao de abuela!','¡Coquí, cállate que son las 3 de la mañana! 🐸','¡Aquí llueve más que en novela de Telemundo!','¡Ni la boa me alcanza, y eso que es largota!']),
   crashYQ=crashLines.concat(['¡Me resbalé como en La Mina con chancletas!','¡Ay, que me agarre un coquí!','¡Coño, la palma de sierra!']);
 const crashSJ=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Coño, la sombrilla!','¡Ay, mi madre, el balcón!','¡Se me cayó la piragua!','¡Mal rayo la palta!','¡Ay, carajo!','¡Me cago en diez!']);
@@ -150,7 +150,7 @@ let bragBag=[],bragKey='',lastBrag='';
 function brag(list){const key=list.join('|');if(key!==bragKey||!bragBag.length){bragKey=key;bragBag=[...new Set(list)];
     for(let i=bragBag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bragBag[i],bragBag[j]]=[bragBag[j],bragBag[i]]}
     if(bragBag.length>1&&bragBag[bragBag.length-1]===lastBrag)bragBag.unshift(bragBag.pop())}
-  lastBrag=bragBag.pop();talk={s:lastBrag,l:Math.max(90,60+lastBrag.length*3)};talkEnd=t+talk.l}
+  lastBrag=bragBag.pop();talk={s:lastBrag,l:Math.max(120,90+lastBrag.length*3.8)};talkEnd=t+talk.l}
 // Guayaba sings along once when the balcony salsa is playing.
 const crashCG=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Ay, la vela!','¡Se me cayó el limber!','¡Ay, carajo!','¡Me cago en diez!','¡Mal rayo la palta!','¡Ay bendito, el balcón!']);
 const braggyCG=braggy.map(s=>s.replace('de El Yunque','de Caguas')).concat(['¡Criolla de pura cepa!','¡Wepa, Criollos!','¡Soy la hostia!','¡Campeona como Cotto! 🥊']);
@@ -168,8 +168,8 @@ const crashPC=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Ay, me di con e
   singPC=['🎵 Una danza en la plaza, qué elegancia 🎩🎵','🎶 ¡Ponce es Ponce, le lo lai! 🎶','🎵 Bailando danza en la Perla del Sur 🎵'],singPCn=['🎶 ¡Esta salsa va pa\' Héctor Lavoe! 🎤🦁','🎵 ¡Wepa, salsa en Ponce! 🎵','🎶 ¡Que viva la salsa del sur! 🎶'];
 const singSJ=['🎵 Volando por mi islaaa, ay ay aaay 🎵','🎵 ¡Azúcaaar! 🎵','🎵 Esta cotorra baila salsaaa… 🎵','🎶 ¡Que viva la salsa, wepa! 🎶'];
 let lastCrash='';
-let talkEnd=-999;function quiet(){return !(talk&&talk.l>0)&&t>talkEnd+75}
-function say(arr,life){let i;do{i=Math.random()*arr.length|0}while(life>999&&arr[i]===lastCrash&&arr.length>1);if(life>999)lastCrash=arr[i];else{life=Math.max(life,70+arr[i].length*3.6|0);talkEnd=t+life}talk={s:arr[i],l:life}}
+let talkEnd=-999;function quiet(){return !(talk&&talk.l>0)&&t>talkEnd+160}
+function say(arr,life){let i;do{i=Math.random()*arr.length|0}while(life>999&&arr[i]===lastCrash&&arr.length>1);if(life>999)lastCrash=arr[i];else{life=Math.max(life,100+arr[i].length*4.2|0);talkEnd=t+life}talk={s:arr[i],l:life}}
 
 // Render resolution: never above 2x (3x phones paint 2.25 times the pixels for almost no visible gain),
 // and if drawing still takes too long on this device, step it down a little more.
@@ -214,7 +214,7 @@ const LAND=[[0,[255,160,140],.14],[.12,[255,225,190],.05],[.3,[255,255,255],0],[
 function seg(K,p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;return[K[i],K[i+1],(p-K[i][0])/(K[i+1][0]-K[i][0])]}
 const mix=(a,b,k)=>a.map((v,j)=>Math.round(v+(b[j]-v)*k));
 // Tropical dusk is short: sun drops fast after ~.5, dark by ~.68; dawn returns near 1.
-function nightW(){const p=dayC%1;return p<.62?0:p<.68?(p-.62)/.06:p<.92?1:p<.97?(.97-p)/.05:0}
+function nightW(){const p=dayC%1,q=p<.6?0:p<.7?(p-.6)/.1:p<.92?1:p<.97?(.97-p)/.05:0;return q*q*(3-2*q)}
 function duskW(){const p=dayC%1;return p<.56?0:p<.62?(p-.56)/.06:nightW()>0?1:0}
 // The sun rises on the left (east), arcs over and sets on the right (west), behind the Sierra.
 function sunPos(){const p=dayC%1;if(p>.64)return{x:40,y:340,v:0};const q=p/.64;return{x:40+q*270,y:330-Math.pow(Math.sin(Math.PI*q),.55)*262,v:1}}
@@ -682,7 +682,7 @@ function step(){
     bird.v+=GRAV;bird.y+=bird.v;bird.a=Math.max(-.5,Math.min(1.1,bird.v/9));
     if(t%4===0)parts.push({x:BX-14,y:bird.y+4,vx:-speed()*.6,vy:(Math.random()-.5)*.6,l:1,c:t%8?'#ffe08a':'#ff7ab0',r:Math.random()*1.6+1});
     const sp=speed();for(const tr of trees){tr.x-=sp;
-      if(!tr.done&&tr.x+TW<BX){tr.done=true;score+=pw.pit?2:1;pop=1;plink();if(nightW()>.5&&!nightSaid){nightSaid=true;say(['¡Soy una gárgola!'],110)}else if(score%5<(pw.pit?2:1)){const B=place==='sanjuan'?braggySJ:place==='culebra'?braggyCB:place==='caguas'?braggyCG:place==='camuy'?braggyCY:place==='biobay'?braggyBB:place==='ponce'?braggyPC:place==='rincon'?braggyRN:braggyYQ;brag(score===100&&place!=='camuy'&&place!=='biobay'?['¡Diablo, si sigo así ya mismo nos dan la estadidad! 😂']:mode==='hurricane'?B.concat(['¡Ni el huracán me para!','¡El miedo lo dejamos en la gaveta!','¡Compré pan, agua y Spam! Estoy lista 🥫','¡Hasta el gato de la vecina pasó volando! 🐈💨']):B)}burst(tr.x+TW,tr.g+tr.gp/2,10,flowers,2)}
+      if(!tr.done&&tr.x+TW<BX){tr.done=true;score+=pw.pit?2:1;pop=1;plink();if(nightW()>.5&&!nightSaid){nightSaid=true;say(['¡Soy una gárgola!'],110)}else if(score%10<(pw.pit?2:1)&&(quiet()||score===100)){const B=place==='sanjuan'?braggySJ:place==='culebra'?braggyCB:place==='caguas'?braggyCG:place==='camuy'?braggyCY:place==='biobay'?braggyBB:place==='ponce'?braggyPC:place==='rincon'?braggyRN:braggyYQ;brag(score===100&&place!=='camuy'&&place!=='biobay'?['¡Diablo, si sigo así ya mismo nos dan la estadidad! 😂']:mode==='hurricane'?B.concat(['¡Ni el huracán me para!','¡El miedo lo dejamos en la gaveta!','¡Compré pan, agua y Spam! Estoy lista 🥫','¡Hasta el gato de la vecina pasó volando! 🐈💨']):B)}burst(tr.x+TW,tr.g+tr.gp/2,10,flowers,2)}
       if(place==='camuy'?cyHit(tr):BX+12*bs>tr.x&&BX-12*bs<tr.x+TW&&(bird.y-10*bs<tr.g||bird.y+10*bs>tr.g+tr.gp)){if(pw.caf>0)pw.caf=Math.max(pw.caf,2);else{die();break}}}
     if(trees[0].x<-TW-60){trees.shift();addTree(trees[trees.length-1].x+SPACING)}
     if(st==='play')itemStep(sp);
@@ -909,7 +909,7 @@ function sjBack(off){
   const kv=(1-nightW())*(mode==='hurricane'?0:1-rainA),KN=kiteDay?7:3,KS=kiteDay?110:250;if(kv>.05){x.globalAlpha=kv;for(let i=0;i<KN;i++){const ax=wrap(i*KS+40-lo,KN*KS)-100;if(ax<-60||ax>W+60)continue;kite(ax,366,ax+40+Math.sin(t/70+i)*10,110+(i%3)*42+Math.sin(t/50+i*2)*8,i);flyer(ax,366,i)}
     for(let i=0;i<2;i++){const bx=wrap(i*430+260-lo,860)-100;if(bx>-60&&bx<W+60)picnic(bx,392+i*14,i)}x.globalAlpha=1}
   {const raw=320-off*.2+330,cyc=Math.floor(raw/760),gx=wrap(raw,760)-220;if(gx>-70&&gx<W+70)totem(gx,394)}
-  rodOn=false;if(kv>.05){const rx=wrap(500-lo,1000)-160;if(rx>-120&&rx<W+80){x.globalAlpha=kv;x.save();x.translate(rx,392);x.scale(1.7,1.7);x.translate(-rx,-392);roller(rx,t);x.restore();x.globalAlpha=1;rodOn=rx>40&&rx<W-80}}
+  rodOn=false;if(kv>.05){const rx=wrap(500-lo,1000)-160;if(rx>-120&&rx<W+80){x.globalAlpha=kv;x.save();x.translate(rx,394);x.scale(.95,.95);x.translate(-rx,-394);roller(rx,t);x.restore();x.globalAlpha=1;rodOn=rx>40&&rx<W-80}}
   skyline(off*1.2,false)}
 let bjX=null;const BJ=[132,9]; // width, arches per row
 function ballaja(bx){const w=BJ[0],n=BJ[1],p=w/n;x.fillStyle='#f2c75a';x.fillRect(bx,280,w,54);x.fillStyle='#fbf6ec';x.fillRect(bx-2,278,w+4,3);x.fillRect(bx,294.5,w,1.6);x.fillRect(bx,308.5,w,1.6);
@@ -1015,7 +1015,7 @@ function laTortuga(cx,base,lit){const w=56,h=70,l=cx-w/2,top=base-h;
   for(const dx of[-18,8]){x.fillStyle='#fbf6ec';x.fillRect(cx+dx-1,base-19,12,19);x.fillStyle='#2a2422';x.fillRect(cx+dx,base-18,10,18);x.strokeStyle='#5a5a5e';x.lineWidth=.6;x.beginPath();for(let k=1;k<5;k++){x.moveTo(cx+dx+k*2,base-18);x.lineTo(cx+dx+k*2,base)}for(let k=1;k<4;k++){x.moveTo(cx+dx,base-18+k*4.5);x.lineTo(cx+dx+10,base-18+k*4.5)}x.stroke()}
   x.fillStyle='#7fc8a8';x.fillRect(l,base-4,w,4)}
 // a TV reporter in a yellow sweater who lost her footing on the explanada's slope and rolls down it, while the camera keeps rolling too
-function roller(rx,tt){const ph=tt%260,q=Math.min(1,ph/150),cx0=rx+10,cy0=372;
+function roller(rx,tt){const ph=tt%280,q=Math.min(1,ph/170),cx0=rx+10,cy0=372;
   // the cameraman with the camera on his shoulder and the EN VIVO light
   x.fillStyle='#2a2a34';x.fillRect(rx-26,386,2.4,10);x.fillRect(rx-22.6,386,2.4,10);x.fillStyle='#4a6a9a';x.fillRect(rx-27,376,8,11);x.fillStyle='#c8946a';x.beginPath();x.arc(rx-23,373,2.6,0,7);x.fill();
   x.fillStyle='#1a1a1e';x.fillRect(rx-22,370,9,5);x.fillRect(rx-14,371,2.4,3);x.fillStyle=tt%30<15?'#ff3030':'#7a1010';x.beginPath();x.arc(rx-20,369,1,0,7);x.fill();
@@ -1023,7 +1023,7 @@ function roller(rx,tt){const ph=tt%260,q=Math.min(1,ph/150),cx0=rx+10,cy0=372;
   // her microphone, dropped where she started rolling
   if(q>.1){x.strokeStyle='#2a2a2e';x.lineWidth=1.4;x.beginPath();x.moveTo(cx0-2,377);x.lineTo(cx0+4,375);x.stroke();x.fillStyle='#3a3a44';x.beginPath();x.arc(cx0+5,374.6,1.6,0,7);x.fill()}
   // the reporter: standing, then tumbling down the slope, then sitting up dizzy
-  const ex=cx0+q*40,ey=cy0+q*14+(q<1?-Math.abs(Math.sin(q*Math.PI*5))*3:0);
+  const ex=cx0+q*58,ey=cy0+q*18+(q<1?-Math.abs(Math.sin(q*Math.PI*5))*3:0);
   x.save();x.translate(ex,ey);
   if(ph<12){x.fillStyle='#1a1a1e';x.fillRect(-2.4,2,2,9);x.fillRect(.6,2,2,9);x.fillStyle='#f4d24a';x.fillRect(-3.4,-7,7,10);x.fillStyle='#e8bc8c';x.beginPath();x.arc(0,-10,2.6,0,7);x.fill();x.fillStyle='#8a5a2a';x.beginPath();x.ellipse(-.6,-10.6,3.4,4.4,0,0,7);x.fill();x.fillStyle='#e8bc8c';x.beginPath();x.arc(.8,-10,2.2,0,7);x.fill()}
   else if(q<1){x.rotate(q*Math.PI*10);x.fillStyle='#1a1a1e';x.fillRect(1,-1.6,8,1.6);x.fillRect(1,.4,8,1.6);x.fillStyle='#f4d24a';x.beginPath();x.roundRect(-5,-3,7,6,2);x.fill();x.fillStyle='#8a5a2a';x.beginPath();x.ellipse(-7,0,3.6,3.2,0,0,7);x.fill();x.fillStyle='#e8bc8c';x.beginPath();x.arc(-6.4,0,1.8,0,7);x.fill()}
@@ -3010,7 +3010,7 @@ function rnSwell(x0,y,sc,u,nw,sd,rider){const a=Math.sin(Math.PI*u);if(a<.02)ret
   x.translate(pp,y);x.scale(-sc,sc);rnWave(0,0,46,t/16+sd);if(rider&&u>.15&&u<.85)rnSurfer(4+Math.sin(t/30)*4,-10,'#1a1a22','#f4f4f0',t/14);x.restore()}
 function rnSea(off){const HZ=352,dw=duskW(),nw=nightW();
   // THE west-coast sunset: sky on fire, cloud banks lit from below, the sun squashing into the sea, pelicans heading home, and some days el rayo verde
-  {const p=dayC%1,sv=Math.max(0,Math.min(1,(p-.52)/.04,(.715-p)/.05));if(sv>0&&mode!=='hurricane'&&rainA<.5){x.save();x.globalAlpha=sv*.94;const sk=x.createLinearGradient(0,0,0,HZ);sk.addColorStop(0,'#1a0a3a');sk.addColorStop(.22,'#5a1a6a');sk.addColorStop(.45,'#c0286a');sk.addColorStop(.68,'#ff4a2a');sk.addColorStop(.86,'#ff9a1a');sk.addColorStop(1,'#ffe070');x.fillStyle=sk;x.fillRect(-20,0,W+40,HZ+1);
+  {const p=dayC%1,ss=(a,b,v)=>{const q=Math.max(0,Math.min(1,(v-a)/(b-a)));return q*q*(3-2*q)},sv=Math.min(ss(.47,.56,p),1-ss(.665,.745,p));if(sv>0&&mode!=='hurricane'&&rainA<.5){x.save();x.globalAlpha=sv*.94;const sk=x.createLinearGradient(0,0,0,HZ);sk.addColorStop(0,'#1a0a3a');sk.addColorStop(.22,'#5a1a6a');sk.addColorStop(.45,'#c0286a');sk.addColorStop(.68,'#ff4a2a');sk.addColorStop(.86,'#ff9a1a');sk.addColorStop(1,'#ffe070');x.fillStyle=sk;x.fillRect(-20,0,W+40,HZ+1);
     const sx=p<.64?40+p/.64*270:310,sy=p<.64?Math.max(sunPos().y,HZ-70+(p-.52)/.12*40):HZ-30+(p-.64)/.035*62,low=Math.max(0,Math.min(1,(sy-(HZ-80))/80));x.globalAlpha=sv;
     const hg=x.createRadialGradient(sx,sy,10,sx,sy,300);hg.addColorStop(0,'rgba(255,230,140,.95)');hg.addColorStop(.2,'rgba(255,150,50,.55)');hg.addColorStop(.55,'rgba(255,70,80,.18)');hg.addColorStop(1,'rgba(255,60,90,0)');x.fillStyle=hg;x.fillRect(-20,0,W+40,HZ);
     x.globalAlpha=sv*.2;x.fillStyle='#ffe8a0';for(let k=0;k<9;k++){const a=-Math.PI+.18+k*.35+Math.sin(t/300)*.03;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+Math.cos(a-.035)*500,sy+Math.sin(a-.035)*500);x.lineTo(sx+Math.cos(a+.035)*500,sy+Math.sin(a+.035)*500);x.fill()}
@@ -3324,7 +3324,7 @@ function rnFront(){const so=streetX();const fg=x.createLinearGradient(0,GROUND,0
     x.lineWidth=2.4;x.beginPath();x.moveTo(sx+1,fy-84);x.lineTo(sx-10,fy-78);x.moveTo(sx+2,fy-84);x.lineTo(sx+12,fy-80);x.stroke();x.lineCap='butt';x.fillStyle=B;x.beginPath();x.arc(sx+3,fy-90,3.6,0,7);x.fill();x.fillStyle=BL;x.beginPath();x.arc(sx+2,fy-91,1.6,0,7);x.fill();
     rnOn.estatua=cgSignX>40&&cgSignX<W-40}}
 // the lights at night: windows, the lighthouse beam sweeping the sea, string lights and lamps
-function rnLights(nw,off){if(rnSun){const p=dayC%1,k=rnSun[1]*Math.min(1,.25+Math.max(0,p-.56)*12);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=k*.55;const lg=x.createLinearGradient(0,0,0,GROUND);lg.addColorStop(0,'#3a0a4a');lg.addColorStop(.35,'#a01a4a');lg.addColorStop(.62,'#e05020');lg.addColorStop(.72,'#c06020');lg.addColorStop(1,'#5a1a3a');x.fillStyle=lg;x.fillRect(-20,0,W+40,GROUND);x.globalAlpha=rnSun[1]*.1;x.fillStyle='#ff7a3a';x.fillRect(-20,0,W+40,H);if(rnFlashT>=0&&t-rnFlashT<80&&t>=rnFlashT){const a=Math.sin(Math.PI*(t-rnFlashT)/80);x.globalAlpha=a;glow(rnSun[0],351,0,40,'#40ff70ff','#20ff5000');glow(rnSun[0],351,0,16,'#a0ffb0ff','#40ff7000');x.fillStyle='#b0ffc0';x.fillRect(rnSun[0]-10,348.6,20,3)}x.restore()}
+function rnLights(nw,off){if(rnSun){const p=dayC%1,k=rnSun[1]*Math.min(1,.3+Math.max(0,p-.5)*6);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=k*.3;const lg=x.createLinearGradient(0,0,0,GROUND);lg.addColorStop(0,'#3a0a4a');lg.addColorStop(.35,'#a01a4a');lg.addColorStop(.62,'#e05020');lg.addColorStop(.72,'#c06020');lg.addColorStop(1,'#5a1a3a');x.fillStyle=lg;x.fillRect(-20,0,W+40,GROUND);x.globalAlpha=rnSun[1]*.1;x.fillStyle='#ff7a3a';x.fillRect(-20,0,W+40,H);if(rnFlashT>=0&&t-rnFlashT<80&&t>=rnFlashT){const a=Math.sin(Math.PI*(t-rnFlashT)/80);x.globalAlpha=a;glow(rnSun[0],351,0,40,'#40ff70ff','#20ff5000');glow(rnSun[0],351,0,16,'#a0ffb0ff','#40ff7000');x.fillStyle='#b0ffc0';x.fillRect(rnSun[0]-10,348.6,20,3)}x.restore()}
   if(rnSun&&rnSun[2]<366){const[sx,sv,sy]=rnSun;x.save();x.globalCompositeOperation='lighter';x.beginPath();x.rect(-20,0,W+40,352);x.clip();x.globalAlpha=sv*.9;glow(sx,sy,0,34,'#ffe8a0ff','#ff803000');glow(sx,sy,10,150,'#ff904060','#ff604000');x.restore()}
   if(nw<.05){rnL.length=0;return}x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw*.85;
   for(const[rx,ry,w,h,kk]of rnR){if(hash(kk*.13+ry*.7)<.6){x.fillStyle='#ffcf7a';x.fillRect(rx,ry,w,h)}}
