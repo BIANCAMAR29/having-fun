@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mi panel · ¡Vuela, Guayaba!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c3b2c;--ink:#fff6e0;--sun:#ffc23d;--red:#e8343a;--cielo:#6cc0ee;--card:#134a37;--mute:#c9d8cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Fredoka,system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:620px;padding:18px 14px 40px;display:grid;gap:14px;align-content:start}
+h1{font-size:clamp(26px,7vw,36px);line-height:1.05;margin:0;color:var(--sun)}
+h1 span{color:var(--red)}
+.sub{margin:2px 0 0;color:var(--mute)}
+.box{background:var(--card);border:2px solid #ffffff22;border-radius:18px;padding:14px 16px}
+.box h2{margin:0 0 10px;font-size:18px;color:var(--sun);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.box h2 small{font-size:13px;color:var(--mute);font-weight:500}
+input{width:100%;font:16px Fredoka,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid #ffffff33;border-radius:12px;padding:10px 12px}
+input:focus{outline:none;border-color:var(--sun)}
+button{font:700 16px Fredoka,sans-serif;color:#3a2600;background:var(--sun);border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button.ghost{background:transparent;color:var(--sun);border:2px solid #ffc23d66}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#msg{min-height:1.4em;margin:8px 0 0;font-weight:700;color:#ffb3a8}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:460px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--bg);border-radius:14px;padding:10px 12px}
+.tile b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}
+.tile span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:6.4em 1fr 3.6em;gap:8px;align-items:center;font-size:15px}
+.bars .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars .trk{height:14px;position:relative}
+.bars .bar{position:absolute;left:0;top:0;bottom:0;background:var(--sun);border-radius:0 4px 4px 0;min-width:2px}
+.bars li:hover .bar,.bars li:focus .bar{background:#ffd770}
+.bars .val{text-align:right;font-variant-numeric:tabular-nums}
+.bars .val small{display:block;font-size:11px;color:var(--mute);line-height:1}
+.days{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid #ffffff33;padding-top:6px}
+.days div{flex:1;background:var(--sun);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.days div:hover{background:#ffd770}
+.daysx{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+#tip{position:fixed;pointer-events:none;background:#fff6e0;color:#0c3b2c;font-size:13px;font-weight:700;padding:4px 8px;border-radius:8px;display:none;z-index:5;white-space:nowrap}
+.ped{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ped li{background:var(--bg);border-radius:14px;padding:10px 12px;border-left:4px solid transparent}
+.ped li.nuevo{border-left-color:var(--cielo)}
+.ped .top{display:flex;justify-content:space-between;gap:8px}
+.ped .top b{color:var(--sun)}
+.ped .top time{font-size:13px;color:var(--mute);white-space:nowrap}
+.ped p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ped .who{font-size:13px;color:var(--mute)}
+.tag{background:var(--cielo);color:#0c3b2c;border-radius:999px;font-size:12px;font-weight:700;padding:1px 8px;margin-left:6px}
+.empty{color:var(--mute);margin:0}
+details summary{cursor:pointer;color:var(--sun);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #ffffff1a}
+th:not(:first-child),td:not(:first-child){text-align:right}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mi panel · <span>Guayaba</span> 💚🇵🇷</h1>
+    <p class="sub">Solo para ti: los pedidos de pueblos y cuánta gente está jugando.</p>
+  </header>
+
+  <section class="box" id="login">
+    <h2>Tu clave</h2>
+    <form id="lf">
+      <input id="clave" type="password" autocomplete="current-password" placeholder="La clave que pusiste en Supabase" aria-label="Clave">
+      <div class="row" style="margin-top:10px"><button type="submit">Entrar</button></div>
+      <p id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <section class="box">
+      <h2>Partidas <small id="upd"></small></h2>
+      <div class="tiles">
+        <div class="tile"><b id="tHoy">0</b><span>hoy</span></div>
+        <div class="tile"><b id="tSem">0</b><span>últimos 7 días</span></div>
+        <div class="tile"><b id="tTot">0</b><span>en total</span></div>
+        <div class="tile"><b id="tProm">0</b><span>pts promedio</span></div>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Mapa favorito <small>partidas · pts promedio</small></h2>
+      <ul class="bars" id="mapas"></ul>
+    </section>
+
+    <section class="box">
+      <h2>Por día <small>últimos 30 días</small></h2>
+      <div class="days" id="dias" role="img"></div>
+      <div class="daysx"><span id="d0"></span><span id="d1"></span></div>
+      <details style="margin-top:10px"><summary>Ver en tabla</summary><table id="tdias"></table></details>
+    </section>
+
+    <section class="box">
+      <h2>Nivel <small>partidas</small></h2>
+      <ul class="bars" id="niveles"></ul>
+    </section>
+
+    <section class="box">
+      <h2>Pueblos más pedidos <small id="nped"></small></h2>
+      <ul class="bars" id="pueblos"></ul>
+    </section>
+
+    <section class="box">
+      <h2>Pedidos <small>lo más nuevo arriba</small></h2>
+      <ul class="ped" id="pedidos"></ul>
+    </section>
+
+    <div class="row"><button class="ghost" id="ref">Actualizar</button><button class="ghost" id="out">Salir</button></div>
+  </div>
+</main>
+<div id="tip"></div>
+<script>
+const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_gMxlQkH6AFIbGC3nQ4OdVQ_SUbX9LqU';
+const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+const MAPN={yunque:'El Yunque',sanjuan:'San Juan',caguas:'Caguas',culebra:'Culebra',camuy:'Camuy',biobay:'Bio Bay',ponce:'Ponce',rincon:'Rincón'};
+const NIVN={easy:'Easy',medium:'Medium',hard:'Hard',hurricane:'Huracán'};
+const $=id=>document.getElementById(id),tip=$('tip');
+const fmt=n=>Number(n||0).toLocaleString('es-PR');
+let clave='';try{clave=localStorage.getItem('guayabaPanel')||''}catch(e){}
+
+function bars(ul,rows){ // rows: [label,value,extra]
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  ul.replaceChildren(...rows.map(([l,v,ex])=>{const li=document.createElement('li');li.tabIndex=0;
+    li.innerHTML='<span class="lab"></span><span class="trk"><span class="bar"></span></span><span class="val"></span>';
+    li.querySelector('.lab').textContent=l;li.querySelector('.bar').style.width=(v/max*100)+'%';
+    const val=li.querySelector('.val');val.textContent=fmt(v);if(ex!=null){const s=document.createElement('small');s.textContent=ex;val.append(s)}
+    li.setAttribute('aria-label',l+': '+fmt(v)+(ex?' ('+ex+')':''));return li}));
+  if(!rows.length){const p=document.createElement('p');p.className='empty';p.textContent='Nada todavía.';ul.replaceChildren(p)}}
+
+function hover(el,text){el.addEventListener('pointermove',e=>{tip.textContent=text;tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.min(innerWidth-r.width-6,Math.max(6,e.clientX-r.width/2))+'px';tip.style.top=(e.clientY-r.height-12)+'px'});el.addEventListener('pointerleave',()=>tip.style.display='none')}
+
+function render(d){
+  const dias=d.dias||[],hoy=new Date(Date.now()-4*3600e3).toISOString().slice(0,10);
+  const byDay=Object.fromEntries(dias.map(r=>[r.dia,r.n]));
+  const last30=[];for(let i=29;i>=0;i--){const k=new Date(Date.now()-4*3600e3-i*864e5).toISOString().slice(0,10);last30.push([k,byDay[k]||0])}
+  $('tHoy').textContent=fmt(byDay[hoy]||0);$('tSem').textContent=fmt(last30.slice(-7).reduce((a,r)=>a+r[1],0));
+  $('tTot').textContent=fmt(d.total||0);$('tProm').textContent=d.total?(d.pts/d.total).toFixed(1):'0';
+  bars($('mapas'),(d.mapas||[]).map(r=>[MAPN[r.mapa]||r.mapa,r.n,(r.n?(r.pts/r.n).toFixed(1):'0')+' pts']));
+  bars($('niveles'),(d.niveles||[]).map(r=>[NIVN[r.nivel]||r.nivel,r.n]));
+  const mx=Math.max(1,...last30.map(r=>r[1])),D=$('dias');D.replaceChildren(...last30.map(([k,n])=>{const b=document.createElement('div');b.style.height=(n/mx*100)+'%';hover(b,k.slice(5).replace('-','/')+': '+fmt(n)+' partidas');return b}));
+  D.setAttribute('aria-label','Partidas por día, últimos 30 días');$('d0').textContent=last30[0][0].slice(5).replace('-','/');$('d1').textContent='hoy';
+  const T=$('tdias');T.innerHTML='<tr><th>Día</th><th>Partidas</th></tr>';for(const[k,n]of last30.slice().reverse()){const tr=document.createElement('tr');tr.innerHTML='<td></td><td></td>';tr.children[0].textContent=k;tr.children[1].textContent=fmt(n);T.append(tr)}
+  const pu=d.pueblos||[];$('nped').textContent=fmt(pu.reduce((a,r)=>a+r.n,0))+' pedidos';bars($('pueblos'),pu.map(r=>[r.pueblo,r.n]));
+  let seen='';try{seen=localStorage.getItem('guayabaPanelVisto')||''}catch(e){}
+  const P=$('pedidos'),ped=d.pedidos||[];
+  if(!ped.length){const p=document.createElement('p');p.className='empty';p.textContent='Todavía nadie ha pedido un pueblo.';P.replaceChildren(p)}
+  else P.replaceChildren(...ped.map(r=>{const li=document.createElement('li');if(seen&&r.created_at>seen)li.className='nuevo';
+    li.innerHTML='<div class="top"><b></b><time></time></div>';li.querySelector('b').textContent=r.pueblo;
+    if(seen&&r.created_at>seen){const s=document.createElement('span');s.className='tag';s.textContent='nuevo';li.querySelector('b').append(s)}
+    li.querySelector('time').textContent=new Date(r.created_at).toLocaleString('es-PR',{timeZone:'America/Puerto_Rico',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+    if(r.detalles){const p=document.createElement('p');p.textContent=r.detalles;li.append(p)}
+    const w=document.createElement('p');w.className='who';w.textContent=r.nombre?'— '+r.nombre:'— sin nombre';li.append(w);return li}));
+  if(ped.length)try{localStorage.setItem('guayabaPanelVisto',ped[0].created_at)}catch(e){}
+  $('upd').textContent='actualizado '+new Date().toLocaleTimeString('es-PR',{timeZone:'America/Puerto_Rico',hour:'numeric',minute:'2-digit'})}
+
+async function load(){$('msg').textContent='';
+  try{const r=await fetch(SB_URL+'/rest/v1/rpc/panel_guayaba',{method:'POST',headers:H,body:JSON.stringify({p_clave:clave})});
+    if(r.status===404){$('msg').textContent='Falta correr el SQL del panel en Supabase.';showLogin();return}
+    const d=await r.json();if(!r.ok||!d||d.error){$('msg').textContent=d&&d.error==='clave'?'Esa clave no es. Trata otra vez.':'No pude cargar el panel.';showLogin();return}
+    try{localStorage.setItem('guayabaPanel',clave)}catch(e){}$('login').hidden=true;$('app').hidden=false;render(d)}
+  catch(e){$('msg').textContent='No pude conectarme. ¿Tienes internet?';showLogin()}}
+function showLogin(){$('login').hidden=false;$('app').hidden=true}
+$('lf').addEventListener('submit',e=>{e.preventDefault();clave=$('clave').value.trim();if(clave)load()});
+$('ref').onclick=load;
+$('out').onclick=()=>{try{localStorage.removeItem('guayabaPanel')}catch(e){}clave='';$('clave').value='';showLogin()};
+addEventListener('visibilitychange',()=>{if(!document.hidden&&clave&&!$('app').hidden)load()});
+if(clave)load();
+</script>
+</body>
+</html>

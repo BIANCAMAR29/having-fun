@@ -344,9 +344,9 @@ function danza(){steps(60/92/4,8,(k,bar,s,e)=>{
   const i=m[k];if(i>=0){const f=sc[i]*2;sn(f,s,e*2.6,.034,'triangle');sn(f*1.003,s,e*2.4,.016,'sine');sn(f/2,s+.01,e*2,.012,'sawtooth')}
   if(k%2===0)for(let q=0;q<(k%4?2:4);q++)sn(3100+q*90,s+q*.02,.012,.006,'square')})}
 function sn(f,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02)}
-function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas'||place==='ponce',on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&!cgNightReg()&&(always||(dayC%1>.28&&gameN%2===1));
-  if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
-  if(t%10===0)salsaG.gain.setTargetAtTime(on?.32*(always?1:Math.min(1,(dayC%1-.28)*25))*(1-rainA*.7):0,ac.currentTime,.8);
+function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas'||place==='ponce'||place==='culebra'||place==='rincon',on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&!cgNightReg()&&(always||(dayC%1>.28&&gameN%2===1));
+  if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
+  if(t%10===0)salsaG.gain.setTargetAtTime(on?.7*(always?1:Math.min(1,(dayC%1-.28)*25))*(1-rainA*.7):0,ac.currentTime,.8);
   if(!on){salsaT=0;return}
   if(!singSaid&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:place==='ponce'?(nightW()>.5?singPCn:singPC):singSJ,170)}
   if(place==='sanjuan'){plena();return}if(place==='caguas'){bomba();return}if(place==='ponce'&&nightW()<.5){danza();return}
