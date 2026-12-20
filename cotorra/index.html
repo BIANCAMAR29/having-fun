@@ -175,7 +175,8 @@ function say(arr,life){let i;do{i=Math.random()*arr.length|0}while(life>999&&arr
 // and if drawing still takes too long on this device, step it down a little more.
 let qScale=Math.min(devicePixelRatio||1,2),drawEMA=8,slowN=0;
 function fit(){const r=cv.getBoundingClientRect(),d=qScale;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);x.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
-function watchDraw(ms){drawEMA+=(ms-drawEMA)*.05;if(drawEMA>11&&qScale>1.25){if(++slowN>90){qScale=Math.max(1.25,qScale-.35);slowN=0;drawEMA=8;fit()}}else slowN=0}
+// if the phone can't keep up (slow drawing, or frames arriving late while playing), draw at a lower resolution: smooth beats sharp
+let gapEMA=16.7;function watchDraw(ms,gap){drawEMA+=(ms-drawEMA)*.05;if(gap>0&&gap<100&&st==='play')gapEMA+=(gap-gapEMA)*.05;const slow=drawEMA>10||(st==='play'&&gapEMA>24);if(slow&&qScale>1){if(++slowN>45){qScale=Math.max(1,qScale-.25);slowN=0;drawEMA=8;gapEMA=16.7;fit()}}else slowN=0}
 new ResizeObserver(fit).observe(cv);
 
 const clouds=Array.from({length:5},(_,i)=>({x:i*90+Math.random()*40,y:40+Math.random()*120,s:.6+Math.random()*.6}));
@@ -724,7 +725,7 @@ function step(){
 
 function draw(){
   // start every frame from a clean slate, so nothing a past frame left behind (a scale, a fade) can shrink or tint this one
-  x.setTransform(cv.width/W,0,0,cv.height/H,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.shadowColor='transparent';x.setLineDash([]);x.lineCap='butt';x.lineJoin='miter';x.clearRect(-30,-30,W+60,H+60);
+  x.setTransform(cv.width/W,0,0,cv.height/H,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.shadowColor='transparent';x.setLineDash([]);x.lineCap='butt';x.lineJoin='miter';
   x.save();if(shake>.5)x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
   if(pw.pit>0&&st==='play'){const k=Math.min(1,pw.pit/40);x.translate(W/2,H/2);x.rotate(Math.sin(t/28)*.035*k);x.scale(1+.07*k,1+.07*k);x.translate(-W/2+Math.sin(t/19)*4*k,-H/2)}
   x.clearRect(-30,-30,W+60,H+60);
@@ -1109,7 +1110,7 @@ function cathedral(cx,base){const Wt='#f7f3ea',Sh='#ddd5c4';
   x.fillStyle=Wt;x.fillRect(cx-19,base-74.5,38,3);x.beginPath();x.moveTo(cx-19,base-74.5);x.lineTo(cx,base-84);x.lineTo(cx+19,base-74.5);x.fill();x.strokeStyle=Sh;x.lineWidth=.7;x.stroke();
   x.fillStyle='#d8d1c2';x.fillRect(cx-.7,base-94,1.4,10);x.fillRect(cx-3,base-91,6,1.4)}
 // La Fortaleza seen from the end of Calle Fortaleza: blue facade, white columns and windows, flags and an iron fence.
-function pflag(fx,fy){const w=Math.sin(t/14+fx)*.8;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(fx,fy+k*1.6+w*k*.1,11,1.6)}x.fillStyle='#5ab4f0';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+5.5,fy+4);x.lineTo(fx,fy+8);x.fill();x.fillStyle='#fff';x.fillRect(fx+1.4,fy+3.4,1.4,1.4)}
+function pflag(fx,fy){const w=Math.sin(t/14+fy*.7)*.8;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(fx,fy+k*1.6+w*k*.1,11,1.6)}x.fillStyle='#5ab4f0';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+5.5,fy+4);x.lineTo(fx,fy+8);x.fill();x.fillStyle='#fff';x.fillRect(fx+1.4,fy+3.4,1.4,1.4)}
 function usflag(fx,fy){for(let k=0;k<7;k++){x.fillStyle=k%2?'#fff':'#c8283a';x.fillRect(fx,fy+k*1.15,11,1.15)}x.fillStyle='#2b3f7e';x.fillRect(fx,fy,4.6,4.6)}
 function fortaleza(cx,base){const B='#3f7cc4',Wt='#f4f6f8',GL='#dfe8f2';x.save();x.translate(cx,base);x.scale(1.25,1.25);x.translate(-cx,-base);
   x.fillStyle='#e8762f';x.beginPath();x.arc(cx-38,base-66,11,Math.PI,0);x.fill();
@@ -3069,7 +3070,7 @@ function rnBar(bx,by){x.fillStyle='#f2f0ea';x.fillRect(bx,by-52,90,52);x.fillSty
   for(const tx of[bx-48,bx-14,bx-82]){x.fillStyle='#a87a4a';x.fillRect(tx-6,by-13,12,2);x.fillRect(tx-.8,by-11,1.6,11);for(const sx of[tx-9,tx+9]){x.fillRect(sx-2.4,by-8,4.8,1.6);x.fillRect(sx-2,by-6.4,1,6.4);x.fillRect(sx+1,by-6.4,1,6.4)}}
   // potted plants and the flags
   for(const px of[bx-96,bx+-2]){x.fillStyle='#e8e0d0';x.fillRect(px-3,by-6,6,6);x.fillStyle='#3a8a3a';x.beginPath();x.arc(px,by-9,4.4,0,7);x.fill()}
-  for(const[fx,h]of[[bx-100,46],[bx+104,58]]){x.fillStyle='#8a8a8a';x.fillRect(fx-.5,by-h,1,h);rnFlag(fx+.5,by-h,13,8.5,Math.sin(t/12+fx)*.8)}
+  for(const[fx,h]of[[bx-100,46],[bx+104,58]]){x.fillStyle='#8a8a8a';x.fillRect(fx-.5,by-h,1,h);rnFlag(fx+.5,by-h,13,8.5,Math.sin(t/12+(fx-bx))*.8)}
   rnOn.bar=bx>-80&&bx<W-60}
 // El Faro de Punta Higüero on its cliff: white tower, black lantern, red-roofed gazebos, and Domes behind
 function rnFaro(cx,by){// the rocky cliff dropping into the sea
@@ -3705,7 +3706,7 @@ function palm(tr){
   fronds(cx,g-14,1,sw);fronds(cx,b+14,-1,sw);
   // moss patches + vines dangling into the gap
   x.fillStyle='#5aa84a99';for(let k=0;k<4;k++){const my=(tr.seed*90+k*110)%Math.max(1,g-40);x.beginPath();x.ellipse(px+(k%2?TW-4:4),my,6,10,0,0,7);x.fill()}
-  x.strokeStyle='#3d6b3a';x.lineWidth=1.5;for(const vx of[px+6,px+TW-8]){const vl=18+tr.seed*14,sw=Math.sin(t/40+vx)*3;x.beginPath();x.moveTo(vx,g-14);x.quadraticCurveTo(vx+sw,g-14+vl/2,vx+sw*1.5,g-14+vl);x.stroke();x.fillStyle='#56c06a';x.beginPath();x.ellipse(vx+sw*1.5,g-14+vl,3,1.6,.5,0,7);x.fill()}
+  x.strokeStyle='#3d6b3a';x.lineWidth=1.5;for(const vx of[px+6,px+TW-8]){const vl=18+tr.seed*14,sw=Math.sin(t/40+(vx-px)+tr.seed*9)*3;x.beginPath();x.moveTo(vx,g-14);x.quadraticCurveTo(vx+sw,g-14+vl/2,vx+sw*1.5,g-14+vl);x.stroke();x.fillStyle='#56c06a';x.beginPath();x.ellipse(vx+sw*1.5,g-14+vl,3,1.6,.5,0,7);x.fill()}
   if(b+110<GROUND){const oy=b+95;x.fillStyle='#e7a6e0';for(let k=0;k<5;k++){const a=k*1.256;x.beginPath();x.ellipse(px+5+Math.cos(a)*3.5,oy+Math.sin(a)*3.5,3,1.8,a,0,7);x.fill()}x.fillStyle='#b04aa8';x.beginPath();x.arc(px+5,oy,1.6,0,7);x.fill()}
   if(tr.seed>.55)tody(cx+14,b+6);
   if(tr.seed>.2&&tr.seed<.38&&b+90<GROUND)lagartijo(px+9,b+62);
@@ -3744,7 +3745,7 @@ function laMina(mx){x.fillStyle='#4a4f4a';x.beginPath();x.moveTo(mx-4,486);x.lin
   x.fillStyle='#c9e4ea';x.fillRect(mx+48,404,1.4,24);x.fillRect(mx+53,406,1.4,22);x.strokeStyle='#b9dde6';x.lineWidth=1;x.beginPath();for(let k=0;k<7;k++){const sx=mx+40+k*4.4,o=(t*2+k*13)%44;x.moveTo(sx,430+o);x.lineTo(sx+(k-3)*.4,440+o)}x.stroke();
   x.fillStyle='#3f8a88';x.beginPath();x.ellipse(mx+52,481,52,9,0,0,7);x.fill();x.fillStyle='#5aaaa0';x.beginPath();x.ellipse(mx+52,483,40,5,0,0,7);x.fill();x.fillStyle='#ffffffcc';for(let k=0;k<6;k++){x.beginPath();x.ellipse(mx+38+k*6,474+Math.sin(t/5+k)*1,4.4,1.8,0,0,7);x.fill()}
   x.fillStyle='#5d635c';x.beginPath();x.ellipse(mx+8,484,12,6,0,0,7);x.ellipse(mx+98,485,10,5,0,0,7);x.fill();
-  for(const[sx,c]of[[mx+24,'#b9835a'],[mx+82,'#e2b48c']]){const bob=Math.sin(t/12+sx)*1;x.fillStyle=c;x.beginPath();x.arc(sx,478+bob,3,0,7);x.fill();x.fillStyle='#1d1d22';x.beginPath();x.arc(sx,477+bob,3,Math.PI,0);x.fill();x.strokeStyle='#ffffffaa';x.lineWidth=.8;x.beginPath();x.ellipse(sx,481,6,1.6,0,0,7);x.stroke()}}
+  for(const[sx,c]of[[mx+24,'#b9835a'],[mx+82,'#e2b48c']]){const bob=Math.sin(t/12+(sx-mx))*1;x.fillStyle=c;x.beginPath();x.arc(sx,478+bob,3,0,7);x.fill();x.fillStyle='#1d1d22';x.beginPath();x.arc(sx,477+bob,3,Math.PI,0);x.fill();x.strokeStyle='#ffffffaa';x.lineWidth=.8;x.beginPath();x.ellipse(sx,481,6,1.6,0,0,7);x.stroke()}}
 // A Taíno petroglyph: a round face carved into a river boulder.
 function petroglyph(px,py){x.fillStyle='#767b74';x.beginPath();x.ellipse(px,py,20,13,0,0,7);x.fill();x.fillStyle='#8a8f88';x.beginPath();x.ellipse(px-4,py-4,14,7,0,0,7);x.fill();
   x.strokeStyle='#4a4f4a';x.lineWidth=1.1;x.beginPath();x.arc(px,py-1,6.5,0,7);x.stroke();x.beginPath();x.arc(px-2.4,py-2.5,1.1,0,7);x.arc(px+2.4,py-2.5,1.1,0,7);x.stroke();x.beginPath();x.ellipse(px,py+2,2.2,1.1,0,0,7);x.stroke();
@@ -3945,9 +3946,9 @@ function drawBird(){
 let last=0,acc=0;const STEP=1000/60;
 // Frame times jitter by a millisecond or so around the screen's refresh; snapping them to whole half-steps
 // keeps exactly one step per frame on 60 Hz (no skipped or doubled frames, which look like a little stutter).
-function loop(ts){let dt=last?Math.min(ts-last,100):STEP;last=ts;const hs=STEP/2,k=Math.round(dt/hs);if(k>0&&Math.abs(dt-k*hs)<2)dt=k*hs;acc+=dt;
+function loop(ts){const gap=last?ts-last:0;let dt=last?Math.min(ts-last,100):STEP;last=ts;const hs=STEP/2,k=Math.round(dt/hs);if(k>0&&Math.abs(dt-k*hs)<2)dt=k*hs;acc+=dt;
   let n=0;try{while(acc>=STEP-1&&n<5){step();acc-=STEP;n++}}catch(e){console.error(e);acc=0}if(n===5)acc=0;
-  const d0=performance.now();try{draw()}catch(e){console.error(e);fit()}watchDraw(performance.now()-d0);requestAnimationFrame(loop)}
+  const d0=performance.now();try{draw()}catch(e){console.error(e);fit()}watchDraw(performance.now()-d0,gap);requestAnimationFrame(loop)}
 document.getElementById('shr').onclick=()=>shareCard(false);document.getElementById('pho').onclick=()=>shareCard(true);
 reset();fit();S.textContent=fact();M.textContent=msg();requestAnimationFrame(loop);
 
