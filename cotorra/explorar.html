@@ -106,19 +106,35 @@ button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){.hint,#card h2{animation:none}}
 footer{text-align:center;font-size:clamp(11px,3.1vw,14px);opacity:.75;padding:6px 10px 10px;white-space:nowrap}
 footer a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowrap}
+.sht{position:fixed;inset:0;z-index:50;background:#0008;display:grid;place-items:center;padding:12px}.sht[hidden]{display:none}
+.shc{position:relative;width:min(100%,26em);max-height:calc(100dvh - 24px);overflow:auto;background:#0c3b2c;border:2px solid var(--sun);border-radius:1.2em;padding:1em 1em 1.2em;font-size:14px;text-align:left;-webkit-user-select:none}
+.shc h3{margin:0 2em .2em 0;color:var(--sun);font-size:1.3em}.shc p{margin:.2em 0 .6em;font-size:.85em;opacity:.8}
+.shx{position:absolute;top:.5em;right:.5em;font:700 1em Fredoka,sans-serif;width:2.2em;height:2.2em;border-radius:50%;border:0;background:#ffffff1a;color:var(--ink);cursor:pointer}
+.shc #pl{display:grid;grid-template-columns:1fr 1fr;gap:.45em;background:none;padding:0;border-radius:0;margin-top:.7em}
+.shc #pl button{display:flex;align-items:center;gap:.55em;text-align:left;background:#ffffff14;border-radius:.9em;padding:.5em .7em;min-height:3.4em;font:600 1em Fredoka,sans-serif;white-space:normal;line-height:1.15}
+.shc #pl button b{font-size:1.5em;font-weight:400}.shc #pl button small{display:block;font-size:.72em;font-weight:500;opacity:.75}
+.shc #pl button[aria-pressed=true]{background:var(--sun);color:#0c3b2c}.shc #pl button[aria-pressed=true] small{opacity:.85}
+#plb{justify-self:center;pointer-events:auto;font:700 .9em Fredoka,sans-serif;color:#0c3b2c;background:var(--sun);border:0;border-radius:999px;padding:0 1.3em;min-height:2.5em;cursor:pointer}
+#ofg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}
+#ofg button{display:flex;flex-direction:column;align-items:center;gap:.15em;background:#ffffff14;border:0;border-radius:.9em;padding:.35em .2em .5em;color:var(--ink);font:600 .78em Fredoka,sans-serif;line-height:1.1;cursor:pointer;text-align:center}
+#ofg button canvas{width:76px;height:62px}#ofg button small{font-size:.85em;opacity:.75;font-weight:500}
+#ofg button[aria-pressed=true]{background:var(--sun);color:#0c3b2c}#ofg button:disabled{cursor:default}#ofg button:disabled canvas{filter:grayscale(1) brightness(.55)}
+#plb:focus-visible,.shx:focus-visible,#ofg button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
 <header><h1>¡Vuela, <span>Guayaba</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
 <div id="ov"><div id="card"><h2 id="t">¡Vuela, <span>Guayaba</span>!</h2><p id="q" hidden></p><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p id="s" class="fact"></p><button id="reto" type="button"></button>
-<div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque">Yunque</button><button type="button" data-p="sanjuan">VSJ</button><button type="button" data-p="caguas">Caguas</button><button type="button" data-p="culebra">Culebra</button><button type="button" data-p="camuy">Camuy</button><button type="button" data-p="biobay">Bio Bay</button><button type="button" data-p="ponce">Ponce</button><button type="button" data-p="rincon">Rincón</button><button type="button" data-p="distrito">Distrito</button></div>
+<button id="plb" type="button">🌳 El Yunque · cambiar ›</button>
 <div id="lv" role="group" aria-label="Level"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button><button type="button" data-m="hurricane">Huracán</button></div>
 <div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="albb" type="button">📖 Álbum</button><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button></div>
 <p class="hint" id="hint">✦ tap to start ✦</p>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
 <div id="lb" hidden><div id="lbh"><h3 id="lbt">Leaderboard</h3><div id="per" hidden><button type="button" data-p="all" aria-pressed="true">All time</button><button type="button" data-p="week" aria-pressed="false">This week</button></div></div><ol id="lbl"></ol><div id="lbf"><span id="lbn"></span><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
 <div id="alb" hidden><div id="albc" role="dialog" aria-modal="true" aria-labelledby="albt"><button id="albx" type="button" aria-label="Cerrar">✕</button><h3 id="albt">📖 El álbum de Guayaba</h3><p id="albs"></p><h4>Medallas</h4><div id="albm" class="chips"></div><div id="albl"></div></div></div>
+<div id="mps" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="mpt"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="mpt">📍 ¿Pa' dónde vamos?</h3><div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque" data-n="El Yunque"><b>🌳</b><span>El Yunque<small>el bosque lluvioso</small></span></button><button type="button" data-p="sanjuan" data-n="Viejo San Juan"><b>🏰</b><span>Viejo San Juan<small>El Morro y los adoquines</small></span></button><button type="button" data-p="caguas" data-n="Caguas"><b>⛪</b><span>Caguas<small>la Ciudad Criolla</small></span></button><button type="button" data-p="culebra" data-n="Culebra"><b>🏝️</b><span>Culebra<small>Playa Flamenco</small></span></button><button type="button" data-p="camuy" data-n="Camuy"><b>🦇</b><span>Camuy<small>las cavernas</small></span></button><button type="button" data-p="biobay" data-n="Bio Bay"><b>✨</b><span>Bio Bay<small>la bahía que brilla</small></span></button><button type="button" data-p="ponce" data-n="Ponce"><b>🦁</b><span>Ponce<small>la Perla del Sur</small></span></button><button type="button" data-p="rincon" data-n="Rincón"><b>🌅</b><span>Rincón<small>los atardeceres</small></span></button><button type="button" data-p="distrito" data-n="Distrito T-Mobile"><b>🎡</b><span>Distrito T-Mobile<small>las luces de noche</small></span></button></div></div></div>
+<div id="ofs" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="oft"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="oft">👒 Outfits de Guayaba</h3><p id="ofp"></p><div id="ofg"></div></div></div>
 <footer>Fly Guayaba across Puerto Rico, rain or shine. · <a href="https://biancamar29.github.io/having-fun/cotorra/pedidos.html" target="_blank" rel="noopener">📍 Pide tu pueblo</a></footer>
 <style>#ov,#pl,#hud,.hud{display:none!important}
 #vw{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(18,24,40,.92);color:#fff;font:600 13px Fredoka,system-ui,sans-serif;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;gap:6px}
@@ -400,7 +416,7 @@ function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.cu
     o.connect(bp).connect(g).connect(lp);o.start(s+t0);v.start(s+t0);o.stop(s+t0+d+.02);v.stop(s+t0+d+.02)};
   seg(0,.12,520,560,540);seg(.17,.12,560,600,580);seg(.34,.16,620,700,680);seg(.56,.75,720,860,600)}catch(e){}}
 // ---- outfits, unlocked by the best score on any level
-const OUTFITS=[{id:'none',label:'none',need:0},{id:'jibaro',label:'Jíbaro',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'santa',label:'Gorrito de Santa boricua',need:20},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:35},{id:'maga',label:'Flor de maga',need:40},{id:'surf',label:'Tabla de surf',need:45},{id:'gorra',label:'Gorra',need:50},{id:'dubi',label:'Dubi',need:60},{id:'vejigante',label:'Careta de vejigante',need:65},{id:'anyo',label:'Diadema Happy New Year',need:70},{id:'pina',label:'Piña colada',need:80},{id:'corona',label:'Corona de Miss Universe',need:100}];
+const OUTFITS=[{id:'none',label:'none',need:0},{id:'jibaro',label:'Jíbaro',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'santa',label:'Gorrito de Santa boricua',need:20},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:35},{id:'maga',label:'Flor de maga',need:40},{id:'surf',label:'Tabla de surf',need:45},{id:'gorra',label:'Gorra',need:50},{id:'zip',label:'Casco de zipline',need:55},{id:'dubi',label:'Dubi',need:60},{id:'vejigante',label:'Careta de vejigante',need:65},{id:'anyo',label:'Diadema Happy New Year',need:70},{id:'pina',label:'Piña colada',need:80},{id:'corona',label:'Corona de Miss Universe',need:100}];
 let outfit='none';try{let o=localStorage.getItem('cotorraOutfit');if(o==='pava')o='jibaro';if(OUTFITS.some(x=>x.id===o))outfit=o}catch(e){}
 function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard','cotorraBest_hurricane','cotorraBoardBest'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
 // ---- Reto del día, racha, álbum, medallas y el coquí dorado (all saved on this device)
@@ -626,6 +642,15 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
     // sparkles
     for(let k=0;k<6;k++){const tw=Math.max(0,Math.sin(t*.18+k*1.7));if(tw<.4)continue;const[sx,sy]=[[-9,-10],[7,-15],[0,-20],[11,-4],[-5,-3],[-12,-14]][k];x.fillStyle='rgba(255,255,255,'+tw+')';x.beginPath();x.moveTo(sx,sy-2.6*tw);x.lineTo(sx+.5,sy);x.lineTo(sx,sy+2.6*tw);x.lineTo(sx-.5,sy);x.fill();x.beginPath();x.moveTo(sx-2.6*tw,sy);x.lineTo(sx,sy+.5);x.lineTo(sx+2.6*tw,sy);x.lineTo(sx,sy-.5);x.fill()}
     x.restore()}
+  if(o==='zip'){ // the zipline helmet: bright orange with vents, black chin strap, and the trolley pulley clipped on top
+    x.save();x.translate(10,-10);x.rotate(-.12);
+    x.strokeStyle='#ffd23d';x.lineWidth=1.6;x.beginPath();x.moveTo(1,-19);x.lineTo(1,-27);x.stroke();x.fillStyle='#8a929c';x.beginPath();x.arc(1,-29,3.4,0,7);x.fill();x.fillStyle='#3a3a40';x.beginPath();x.arc(1,-29,1.4,0,7);x.fill();x.strokeStyle='#30303a';x.lineWidth=.8;x.beginPath();x.moveTo(-16,-31);x.lineTo(18,-27);x.stroke();
+    const dome=()=>{x.beginPath();x.moveTo(-12.5,-4);x.bezierCurveTo(-13,-17,-4,-19.5,1,-19.5);x.bezierCurveTo(8,-19.5,13,-15,12.5,-4);x.closePath()};
+    const g=x.createLinearGradient(-8,-19,8,-4);g.addColorStop(0,'#ffa040');g.addColorStop(.6,'#ff7a1a');g.addColorStop(1,'#d85a10');x.fillStyle=g;dome();x.fill();x.strokeStyle='#8a3a08';x.lineWidth=1.2;x.stroke();
+    x.fillStyle='#2a2a30';for(const[vx,vy]of[[-6,-14],[0,-16],[6,-14]]){x.beginPath();x.ellipse(vx,vy,1.6,3,0,0,7);x.fill()}
+    x.fillStyle='#3ad04a';x.fillRect(-12.6,-7,25.2,2.2);x.fillStyle='#ffffff90';x.beginPath();x.ellipse(-5,-15,3,1.4,-.5,0,7);x.fill();
+    x.fillStyle='#1a1a1e';x.fillRect(-12.5,-4.6,25,1.6);x.strokeStyle='#1a1a1e';x.lineWidth=1.2;x.beginPath();x.moveTo(-9,-3);x.quadraticCurveTo(-4,10,8,9);x.moveTo(10,-3);x.lineTo(9,8);x.stroke();x.fillStyle='#888';x.fillRect(7,7.4,3,2.4);
+    x.restore();return}
   if(o==='casco'){ // the green caving hard hat from the Camuy tours, with a headlamp that throws a beam ahead
     const lamp=place==='camuy'||nightW()>.4;
     if(lamp&&!dead){x.save();x.globalCompositeOperation='lighter';const bg=x.createLinearGradient(23,-20,80,-20);bg.addColorStop(0,'#fff6c088');bg.addColorStop(1,'#fff6c000');x.fillStyle=bg;x.beginPath();x.moveTo(23,-23);x.lineTo(80,-40);x.lineTo(80,-4);x.lineTo(23,-18);x.fill();x.restore()}
@@ -4427,7 +4452,7 @@ reset();fit();S.textContent=fact();M.textContent=msg();requestAnimationFrame(loo
 const VW={d:.3,o:0,v:1.2,hide:false};
 (()=>{const _step=step;step=function(){_step();if(st!=='ready'){st='ready'}VW.o+=VW.v*.35;oX=VW.o;sX=VW.o*6.3;cgSignX=230-sX;bird.y=VW.hide?-400:H*.3;bird.v=0;talk=null}
 const VM=document.getElementById('vwm'),go=p=>{place=p;reset();VW.o=0;for(const b of VM.children)b.classList.toggle('on',b.dataset.p===p)};
-const PS=[...document.querySelectorAll('#pl [data-p]')].map(b=>[b.dataset.p,b.textContent]);for(const[p,nm]of PS){const b=document.createElement('button');b.textContent=nm;b.dataset.p=p;b.onclick=()=>go(p);VM.appendChild(b)}
+const PS=[...document.querySelectorAll('#pl [data-p]')].map(b=>[b.dataset.p,b.dataset.n||b.textContent]);for(const[p,nm]of PS){const b=document.createElement('button');b.textContent=nm;b.dataset.p=p;b.onclick=()=>go(p);VM.appendChild(b)}
 const D=document.getElementById('vwd'),DL=document.getElementById('vwdl'),lab=v=>v<.12?'🌅 Amanecer':v<.48?'☀️ Día':v<.62?'🌇 Atardecer':v<.97?'🌙 Noche':'🌅 Amanecer';
 D.oninput=()=>{VW.d=+D.value;DL.textContent=lab(VW.d)};document.getElementById('vwv').oninput=e=>VW.v=+e.target.value;
 document.getElementById('vwh').onclick=e=>{VW.hide=!VW.hide;e.target.textContent=VW.hide?'💚 Mostrar a Guayaba':'💚 Ocultar a Guayaba'};
@@ -4502,8 +4527,16 @@ function paintOf(){const tb=topBest(),cur=OUTFITS.find(o=>o.id===outfit);if(cur.
   OFB.textContent='Outfit: '+OUTFITS.find(o=>o.id===outfit).label+' ›';const nx=OUTFITS.find(o=>o.need>tb);OFN.textContent=nx?('Next one at '+nx.need+' pts'):'All unlocked!'}
 paintOf();
 OFB.addEventListener('pointerdown',e=>e.stopPropagation());
-OFB.addEventListener('click',()=>{const un=OUTFITS.filter(o=>o.need<=topBest());const i=un.findIndex(o=>o.id===outfit);outfit=un[(i+1)%un.length].id;
-  try{localStorage.setItem('cotorraOutfit',outfit)}catch(e){}paintOf();OFB.blur()});
+const OFS=document.getElementById('ofs'),OFG=document.getElementById('ofg');
+// a little picture of Guayaba wearing each outfit, drawn with the game's own drawing code
+function ofThumb(id,lock){const c=document.createElement('canvas'),K=2;c.width=110*K;c.height=90*K;const g=c.getContext('2d');const px=x,po=outfit,pb=bird,pbs=bs,pst=st;
+  try{x=g;outfit=id;bird={y:50,v:0,a:0};bs=1;st='ready';g.scale(K,K);g.translate(50-BX,0);drawBird()}catch(e){}finally{x=px;outfit=po;bird=pb;bs=pbs;st=pst}return c}
+function openOf(){const tb=topBest();document.getElementById('ofp').textContent='Tu mejor puntuación: '+tb+' pts. Cada outfit se desbloquea con puntos en cualquier mapa.';
+  OFG.replaceChildren(...OUTFITS.map(o=>{const b=document.createElement('button');b.type='button';const lock=o.need>tb;b.disabled=lock;b.setAttribute('aria-pressed',o.id===outfit);
+    const l=document.createElement('span');l.textContent=o.id==='none'?'Sin nada':o.label;const sm=document.createElement('small');sm.textContent=lock?'🔒 '+o.need+' pts':o.id===outfit?'✓ puesto':o.need?o.need+' pts':'';
+    b.append(ofThumb(o.id),l,sm);b.addEventListener('click',()=>{outfit=o.id;try{localStorage.setItem('cotorraOutfit',outfit)}catch(e){}paintOf();OFS.hidden=true;OFB.focus()});return b}));
+  OFS.hidden=false;(OFG.querySelector('[aria-pressed=true]')||OFS.querySelector('.shx')).focus()}
+OFB.addEventListener('click',()=>{if(st!=='play')openOf()});
 const PER=document.getElementById('per');
 PER.addEventListener('pointerdown',e=>e.stopPropagation());
 PER.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.p;if(!v||v===period)return;period=v;for(const b of PER.children)b.setAttribute('aria-pressed',b.dataset.p===period);
@@ -4518,10 +4551,14 @@ LV.addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if
   reset();ov.classList.remove('off');show('¡Vuela, Guayaba!',msg(),fact());
   if(sb)sbLoad();else watchDb();e.target.blur()});
 const PL=document.getElementById('pl');
-function paintPl(){for(const b of PL.children)b.setAttribute('aria-pressed',b.dataset.p===place)}
+const PLB=document.getElementById('plb'),MPS=document.getElementById('mps');
+function paintPl(){for(const b of PL.children)b.setAttribute('aria-pressed',b.dataset.p===place);const cb=PL.querySelector('[data-p="'+place+'"]');PLB.textContent=(cb?cb.querySelector('b').textContent+' '+cb.dataset.n:'Mapa')+' · cambiar ›'}
+PLB.addEventListener('pointerdown',e=>e.stopPropagation());PLB.addEventListener('click',()=>{if(st==='play')return;MPS.hidden=false;(PL.querySelector('[aria-pressed=true]')||PL.firstElementChild).focus()});
 paintPl();
 PL.addEventListener('pointerdown',e=>e.stopPropagation());
-PL.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.p;if(!v||v===place||st==='play')return;
+for(const sh of[MPS,OFS]){sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.shx')){sh.hidden=true;(sh===MPS?PLB:OFB).focus()}});sh.addEventListener('pointerdown',e=>e.stopPropagation())}
+addEventListener('keydown',e=>{if(e.key==='Escape')for(const sh of[MPS,OFS])if(!sh.hidden){sh.hidden=true;(sh===MPS?PLB:OFB).focus()}},true);
+PL.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.p;if(!v||st==='play')return;if(!MPS.hidden){MPS.hidden=true;PLB.focus()}if(v===place)return;
   place=v;try{localStorage.setItem('cotorraPlace',place)}catch(e){}paintPl();reset();ov.classList.remove('off');show('¡Vuela, Guayaba!',msg(),fact());e.target.blur()});
 // the daily challenge pill and the album
 const RT=document.getElementById('reto'),AB=document.getElementById('albb'),AL=document.getElementById('alb');

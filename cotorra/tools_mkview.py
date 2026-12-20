@@ -27,7 +27,7 @@ body{padding-bottom:178px!important;box-sizing:border-box}#vw button{flex-shrink
 const VW={d:.3,o:0,v:1.2,hide:false};
 (()=>{const _step=step;step=function(){_step();if(st!=='ready'){st='ready'}VW.o+=VW.v*.35;oX=VW.o;sX=VW.o*6.3;cgSignX=230-sX;bird.y=VW.hide?-400:H*.3;bird.v=0;talk=null}
 const M=document.getElementById('vwm'),go=p=>{place=p;reset();VW.o=0;for(const b of M.children)b.classList.toggle('on',b.dataset.p===p)};
-const PS=[...document.querySelectorAll('#pl [data-p]')].map(b=>[b.dataset.p,b.textContent]);for(const[p,nm]of PS){const b=document.createElement('button');b.textContent=nm;b.dataset.p=p;b.onclick=()=>go(p);M.appendChild(b)}
+const PS=[...document.querySelectorAll('#pl [data-p]')].map(b=>[b.dataset.p,b.dataset.n||b.textContent]);for(const[p,nm]of PS){const b=document.createElement('button');b.textContent=nm;b.dataset.p=p;b.onclick=()=>go(p);M.appendChild(b)}
 const D=document.getElementById('vwd'),DL=document.getElementById('vwdl'),lab=v=>v<.12?'🌅 Amanecer':v<.48?'☀️ Día':v<.62?'🌇 Atardecer':v<.97?'🌙 Noche':'🌅 Amanecer';
 D.oninput=()=>{VW.d=+D.value;DL.textContent=lab(VW.d)};document.getElementById('vwv').oninput=e=>VW.v=+e.target.value;
 document.getElementById('vwh').onclick=e=>{VW.hide=!VW.hide;e.target.textContent=VW.hide?'💚 Mostrar a Guayaba':'💚 Ocultar a Guayaba'};
