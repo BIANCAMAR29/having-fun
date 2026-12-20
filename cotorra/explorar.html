@@ -948,7 +948,7 @@ function draw(){
   if(flash>.05){x.fillStyle='rgba(255,246,224,'+flash*.5+')';x.fillRect(0,0,W,H)}
 }
 // Tint only what's been drawn (land, trees, clouds): a cool shade by night, warm sunlight from the sun's side at sunrise and sunset.
-function landLight(SP){const p=dayC%1,[A,B,k]=seg(LAND,p),a=A[2]+(B[2]-A[2])*k,c=place==='distrito'?mix(mix(A[1],B[1],k),[96,34,140],Math.min(1,nightW()*1.2)):mix(A[1],B[1],k);
+function landLight(SP){const p=dayC%1,[A,B,k]=seg(LAND,p),dk=place==='distrito'?Math.min(1,nightW()*1.2):0,a=A[2]+(B[2]-A[2])*k+(.66-(A[2]+(B[2]-A[2])*k))*dk,c=dk?mix(mix(A[1],B[1],k),[38,12,70],dk):mix(A[1],B[1],k);
   x.save();x.globalCompositeOperation='source-atop';
   if(a>.005){x.fillStyle='rgba('+c+','+a+')';x.fillRect(-30,-30,W+60,H+60)}
   const gw=goldW();if(gw>.01){const r=x.createRadialGradient(SP.x,Math.min(SP.y,300),10,SP.x,Math.min(SP.y,300),440);
@@ -3464,7 +3464,8 @@ function dtFan(fx,fy){x.fillStyle='#2a2a30';x.beginPath();x.arc(fx,fy,7,0,7);x.f
 function dtPerson(px,py,c,s,ph){const sw=Math.sin(t/8+ph)*2*s;x.fillStyle='#3a2a2a';x.beginPath();x.arc(px,py-17*s,2.6*s,0,7);x.fill();x.fillStyle=c;x.fillRect(px-2.6*s,py-14.5*s,5.2*s,8*s);x.fillStyle='#2a3a5a';x.fillRect(px-2.4*s+sw*.3,py-6.5*s,2*s,6.5*s);x.fillRect(px+.4*s-sw*.3,py-6.5*s,2*s,6.5*s)}
 // a string of bulbs sagging between two points
 function dtBulbs(x0,y0,x1,y1,sag){x.strokeStyle='#2a2a30';x.lineWidth=.6;x.beginPath();x.moveTo(x0,y0);x.quadraticCurveTo((x0+x1)/2,(y0+y1)/2+sag*2,x1,y1);x.stroke();const n=Math.max(3,(x1-x0)/9|0);
-  for(let k=1;k<n;k++){const u=k/n,bx=(1-u)*(1-u)*x0+2*u*(1-u)*(x0+x1)/2+u*u*x1,by=(1-u)*(1-u)*y0+2*u*(1-u)*((y0+y1)/2+sag*2)+u*u*y1+2;x.fillStyle=k%3===1?'#ff8ad0':dtNW>.3?'#fff2b0':'#f4e6c0';x.beginPath();x.arc(bx,by,1.2,0,7);x.fill();if(k%2===0)dtLt(bx,by,7,k%3===1?'#ff60c0':'#ffd870')}}
+  const B=[];for(let k=1;k<n;k++){const u=k/n,bx=(1-u)*(1-u)*x0+2*u*(1-u)*(x0+x1)/2+u*u*x1,by=(1-u)*(1-u)*y0+2*u*(1-u)*((y0+y1)/2+sag*2)+u*u*y1+2;B.push([bx,by,k]);x.fillStyle=k%3===1?'#ff8ad0':dtNW>.3?'#fff2b0':'#f4e6c0';x.beginPath();x.arc(bx,by,1.2,0,7);x.fill();if(k%4===0)dtLt(bx,by,5,k%3===1?'#ff60c0':'#ffd870')}
+  if(dtNW>.3)dtN.push(()=>{for(const[bx,by,k]of B){x.fillStyle=k%3===1?'#ff9ad8':'#fff4c0';x.beginPath();x.arc(bx,by,1.2,0,7);x.fill()}})}
 function dtChair(cx,cy,c){x.fillStyle=c;x.fillRect(cx-4,cy-6,8,2);x.fillRect(cx-4,cy-12,1.6,8);x.fillRect(cx+2.4,cy-12,1.6,8);for(let k=0;k<3;k++)x.fillRect(cx-3.4+k*2.6,cy-14,1.6,8);x.fillRect(cx-5,cy-8,10,1.4);x.fillRect(cx-4,cy-4,1.4,4);x.fillRect(cx+2.6,cy-4,1.4,4)}
 
 // ── far away: the Convention Center's lattice wave roof, the hotels, the port cranes, the city lights
