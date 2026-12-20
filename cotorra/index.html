@@ -2024,7 +2024,10 @@ function cbBack(off){
   cbOn.dakiti=false;cbOn.papi=false;{const bx=wrap(700-off*.4,2300)-100;if(bx>-90&&bx<W+20){dakitiBar(bx,372);cbOn.dakiti=bx>30&&bx<W-90}const ex=bx+96,dx=wrap(350-off*.55,3000)-130;const pa=cbGap(ex-20,ex+70,dx,dx+150);if(ex>-70&&ex<W+20&&mode!=='hurricane'&&pa>0){x.save();x.globalAlpha*=pa;x.translate(ex,384);x.scale(1.15,1.15);papiBoat(0,0,true);x.restore();cbOn.papi=ex>30&&ex<W-70}}
   cbOn.raft=false;{const rx=wrap(1150-off*.4,2300)-110,kx=wrap(900-streetX()*.85,2400)-120,hx=wrap(1700-off*.55,3000)-100;const gw=(b0,b1,P)=>Math.min(...[-P,0,P].map(k=>cbGap(rx-10,rx+120,b0+k,b1+k))),ra=Math.min(gw(kx-10,kx+110,2400),gw(hx-20,hx+140,3000));if(rx>-130&&rx<W+20&&ra>0){x.save();x.globalAlpha*=ra;raftUp(rx,366);x.restore();cbOn.raft=ra>.6&&rx>20&&rx<W-110}}
   {const yx=wrap(1700-off*.4,2300)-100;if(yx>-60&&yx<W+20)yate(yx,352)}
-  cbOn.kite=false;{const kx=wrap(W+140-t*.42,2900)-100;if(kx>-40&&kx<W+40&&mode!=='hurricane'&&nightW()<.5){kiteboarder(kx,420);cbOn.kite=kx>40&&kx<W-40}}
+  cbOn.kite=false;{const kx=wrap(W+140-t*.42,2900)-100;if(kx>-40&&kx<W+40&&mode!=='hurricane'&&nightW()<.5){
+    // the kiteboarder stays out in open water: fades out near the Dinghy Dock and the floating bar instead of riding through them
+    const dk=wrap(350-off*.55,3000)-130,db=wrap(700-off*.4,2300)-100,g=(b0,b1,P)=>Math.min(...[-P,0,P].map(k=>cbGap(kx-30,kx+30,b0+k,b1+k))),ka=Math.min(g(dk-70,dk+150,3000),g(db-10,db+100,2300));
+    if(ka>0){x.save();x.globalAlpha*=ka;kiteboarder(kx,420);x.restore()}cbOn.kite=ka>.6&&kx>40&&kx<W-40}}
   cbOn.sabalo=false;{const P=520,ph=t%P,cyc=(t/P)|0;if(ph<70&&mode!=='hurricane'){const sx=40+hash(cyc*3.7)*220;sabalo(sx,430+hash(cyc*1.9)*16,ph/70);cbOn.sabalo=ph>20}}
   for(let i=0;i<5;i++){const px=wrap(i*23+2200-off*.5,2900)-120;if(px>-20&&px<W+20){const h=26+hash(i*7)*16,tl=(hash(i*3)-.5)*.2;x.save();x.translate(px,440);x.rotate(tl);x.fillStyle='#4a3626';x.fillRect(-3.5,-h,7,h);x.fillStyle='rgba(196,98,40,.7)';x.fillRect(-1,-h+4,2,h*.6);x.fillStyle='#ffffff88';x.fillRect(-6,-1,12,1.4);if(i%2===0)tern(1,-h,i*.3);x.restore()}}
   cbOn.hector=false;{const hx=wrap(1700-off*.55,3000)-100;if(hx>-90&&hx<W+40){hector(hx,418);cbOn.hector=hx>30&&hx<W-80}}
