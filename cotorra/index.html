@@ -715,6 +715,8 @@ function step(){
 }
 
 function draw(){
+  // start every frame from a clean slate, so nothing a past frame left behind (a scale, a fade) can shrink or tint this one
+  x.setTransform(cv.width/W,0,0,cv.height/H,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.shadowColor='transparent';x.setLineDash([]);x.lineCap='butt';x.lineJoin='miter';x.clearRect(-30,-30,W+60,H+60);
   x.save();if(shake>.5)x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
   if(pw.pit>0&&st==='play'){const k=Math.min(1,pw.pit/40);x.translate(W/2,H/2);x.rotate(Math.sin(t/28)*.035*k);x.scale(1+.07*k,1+.07*k);x.translate(-W/2+Math.sin(t/19)*4*k,-H/2)}
   x.clearRect(-30,-30,W+60,H+60);
@@ -2356,7 +2358,7 @@ function cyPueblos(px){x.fillStyle='#3e4a36';x.fillRect(px-125,226,250,250);cons
   {const a=t/90,hx=px+Math.cos(a)*40,hy=300+Math.sin(a)*14;x.strokeStyle='#5a3a22';x.lineWidth=1.4;x.beginPath();x.moveTo(hx-7,hy-1);x.quadraticCurveTo(hx-3,hy-3,hx,hy);x.quadraticCurveTo(hx+3,hy-3,hx+7,hy-1);x.stroke();x.fillStyle='#c8642a';x.fillRect(hx-.6,hy,1.2,1.6)}
   if(px>60&&px<W-60)cyOn.pueblos=true}
 const CYTP=440;let cyTile=null,cyTileSc=0;
-function cyTex(){const sc=cv.width/W;if(cyTile&&cyTileSc===sc)return cyTile;cyTileSc=sc;const c=cyTile=document.createElement('canvas');c.width=Math.ceil((W+CYTP)*sc);c.height=Math.ceil((GROUND+30)*sc);
+function cyTex(){const sc=cv.width/W;if(cyTile&&cyTileSc===sc)return cyTile;if(cyTile)cyTile.width=cyTile.height=0;cyTileSc=sc;const c=cyTile=document.createElement('canvas');c.width=Math.ceil((W+CYTP)*sc);c.height=Math.ceil((GROUND+30)*sc);
   const g=c.getContext('2d');g.setTransform(sc,0,0,sc,0,20*sc);const P=2*Math.PI/CYTP,TW2=W+CYTP;const wg=g.createLinearGradient(0,0,0,GROUND);wg.addColorStop(0,'#24180f');wg.addColorStop(.45,'#4a3422');wg.addColorStop(1,'#3a2818');g.fillStyle=wg;g.fillRect(-20,-20,TW2+40,GROUND+30);
   for(let i=0;i<9;i++){const yy=40+i*50+hash(i*2.2)*14;g.strokeStyle=i%2?'#1a100830':'#d8b88a18';g.lineWidth=2+i%3;g.beginPath();for(let px=-20;px<=TW2+20;px+=20)g.lineTo(px,yy+5*Math.sin(px*P*2+i)+3*Math.sin(px*P*5));g.stroke()}
   g.strokeStyle='#120a0640';g.lineWidth=1;g.beginPath();for(let i=0;i<14;i++)for(const off of[0,CYTP]){let cx=(i*97)%CYTP+off,cy=60+hash(i*3.3)*360;g.moveTo(cx,cy);for(let k=0;k<4;k++){cx+=(hash(i*7+k)-.5)*10;cy+=12;g.lineTo(cx,cy)}}g.stroke();
@@ -3523,7 +3525,7 @@ function hy0(){return 418-64}
 function litClip(extra){x.beginPath();x.rect(-30,-30,W+60,H+60);for(const tr of trees){const b=tr.g+tr.gp;x.rect(tr.x-7,b-12,TW+14,GROUND-b+14)}for(const r of extra)x.rect(...r);x.clip('evenodd')}
 // A soft round glow, from a small pre-drawn sprite instead of a new gradient every time (night scenes draw hundreds).
 // Lit decorations with soft shadows are drawn once into a sprite and then reused: shadows are slow on phones.
-const sprC={};function spr(key,x0,y0,w,h,fn,dx){let c=sprC[key];if(!c||c.q!==qScale){const P=12;c=document.createElement('canvas');c.width=Math.ceil((w+2*P)*qScale);c.height=Math.ceil((h+2*P)*qScale);c.q=qScale;c.P=P;
+const sprC={};function spr(key,x0,y0,w,h,fn,dx){let c=sprC[key];if(!c||c.q!==qScale){if(c)c.width=c.height=0;const P=12;c=document.createElement('canvas');c.width=Math.ceil((w+2*P)*qScale);c.height=Math.ceil((h+2*P)*qScale);c.q=qScale;c.P=P;
   const g=c.getContext('2d'),px=x;x=g;try{g.scale(qScale,qScale);g.translate(P-x0,P-y0);fn()}finally{x=px}sprC[key]=c}
   const P=c.P,ox=Math.round((x0-P+(dx||0))*qScale)/qScale;x.drawImage(c,ox,y0-P,w+2*P,h+2*P)}
 const glowC={};function glow(gx,gy,r0,r,c0,c1){const k=c0+c1+(r0/r).toFixed(2);let sp=glowC[k];if(!sp){sp=glowC[k]=document.createElement('canvas');sp.width=sp.height=64;const g=sp.getContext('2d'),gr=g.createRadialGradient(32,32,32*r0/r,32,32,32);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(32,32,32,0,7);g.fill()}x.drawImage(sp,gx-r,gy-r,r*2,r*2)}
@@ -3844,7 +3846,8 @@ function chupacabras(cx,fy){const ph=t*.45,lg=Math.sin(ph)*7;x.save();x.globalAl
 
 // ── Compartir: tarjeta con la foto y "foto de Guayaba" ──
 const PLACE_N={yunque:'El Yunque',sanjuan:'el Viejo San Juan',caguas:'Caguas',culebra:'Culebra',camuy:'las Cavernas de Camuy',biobay:'la Bahía Bioluminiscente',ponce:'Ponce',rincon:'Rincón'};
-function takeSnap(){snapY=bird.y;try{snap=document.createElement('canvas');snap.width=cv.width;snap.height=cv.height;snap.getContext('2d').drawImage(cv,0,0)}catch(e){snap=null}}
+// one photo canvas, reused every game: iPhones run out of canvas memory if a new one is made at every crash
+let snapC=null;function takeSnap(){snapY=bird.y;try{snapC=snapC||document.createElement('canvas');if(snapC.width!==cv.width||snapC.height!==cv.height){snapC.width=cv.width;snapC.height=cv.height}const g=snapC.getContext('2d');g.clearRect(0,0,snapC.width,snapC.height);g.drawImage(cv,0,0);snap=snapC}catch(e){snap=null}}
 function rr(g,a,b,w,h,r){g.beginPath();g.moveTo(a+r,b);g.arcTo(a+w,b,a+w,b+h,r);g.arcTo(a+w,b+h,a,b+h,r);g.arcTo(a,b+h,a,b,r);g.arcTo(a,b,a+w,b,r);g.closePath()}
 function shareURL(){const m=document.querySelector('meta[property="og:url"]');return (m&&m.content)||location.href}
 function outfitName(){const o=OUTFITS.find(o=>o.id===outfit);return o&&o.id!=='none'?o.label:''}
@@ -3925,8 +3928,8 @@ let last=0,acc=0;const STEP=1000/60;
 // Frame times jitter by a millisecond or so around the screen's refresh; snapping them to whole half-steps
 // keeps exactly one step per frame on 60 Hz (no skipped or doubled frames, which look like a little stutter).
 function loop(ts){let dt=last?Math.min(ts-last,100):STEP;last=ts;const hs=STEP/2,k=Math.round(dt/hs);if(k>0&&Math.abs(dt-k*hs)<2)dt=k*hs;acc+=dt;
-  let n=0;while(acc>=STEP-1&&n<5){step();acc-=STEP;n++}if(n===5)acc=0;
-  const d0=performance.now();draw();watchDraw(performance.now()-d0);requestAnimationFrame(loop)}
+  let n=0;try{while(acc>=STEP-1&&n<5){step();acc-=STEP;n++}}catch(e){console.error(e);acc=0}if(n===5)acc=0;
+  const d0=performance.now();try{draw()}catch(e){console.error(e);fit()}watchDraw(performance.now()-d0);requestAnimationFrame(loop)}
 document.getElementById('shr').onclick=()=>shareCard(false);document.getElementById('pho').onclick=()=>shareCard(true);
 reset();fit();S.textContent=fact();M.textContent=msg();requestAnimationFrame(loop);
 
