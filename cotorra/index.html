@@ -2033,7 +2033,9 @@ function cbBack(off){
     // the turtle and the snorkeler swim farther out while they pass behind a tank, so the tanks never cover them
     const s5=streetX()*.85,near=(a,b)=>{const lo=tx-22,hi=tx+52;return Math.max(0,Math.min(1,(Math.min(hi-a,b-lo)+25)/25))},
       lift=Math.max(near(wrap(900-s5,2400)-130,wrap(900-s5,2400)-10),near(wrap(2000-s5,2400)-130,wrap(2000-s5,2400)-50))*24;
-    tortuga(tx,438-lift+Math.sin(t/50)*3);snorkel(tx+34,428-lift+Math.sin(t/40)*1.5);cbOn.turtle=tx>40&&tx<W-60}}
+    const dk=wrap(350-off*.55,3000)-130,ta=Math.min(...[-3000,0,3000].map(k=>cbGap(tx-22,tx+52,dk+k-70,dk+k+150)));
+    // they dive under the Dinghy Dock instead of swimming across it
+    if(ta>0){x.save();x.globalAlpha*=ta;tortuga(tx,438-lift+Math.sin(t/50)*3);snorkel(tx+34,428-lift+Math.sin(t/40)*1.5);x.restore()}cbOn.turtle=ta>.6&&tx>40&&tx<W-60}}
   cbOn.terribles=false;{const mx=wrap(1300-off*.55,3000)-100,dx=wrap(350-off*.55,3000)-130;const ma=cbGap(mx-10,mx+60,dx,dx+150);if(mx>-60&&mx<W+20&&mode!=='hurricane'&&ma>0){x.save();x.globalAlpha*=ma;mako(mx,446+Math.sin(t/35)*.8);x.restore();cbOn.terribles=ma>.6&&mx>30&&mx<W-60}}
   {const px=wrap(W+60-t*.5,1600)-60,py=262+Math.sin(t/40)*4;if(px<W+40&&mode!=='hurricane'&&rainA<.5)pelican(px,py)}
   cbOn.plane=false;{const ax=wrap(W+60-t*.9,3200)-80;if(ax>-60&&ax<W+40&&mode!=='hurricane'){avioneta(ax,120+Math.sin(t/60)*5);cbOn.plane=ax>40&&ax<W-60}}
@@ -2265,7 +2267,7 @@ function dinghyDock(dx,dy){x.fillStyle='#6a4a2e';for(let k=0;k<8;k++)x.fillRect(
   x.fillStyle='#e8ddd0';x.fillRect(dx+4,dy-44,46,10);x.strokeStyle='#c8a898';x.lineWidth=.5;x.beginPath();for(let k=0;k<12;k++){x.moveTo(dx+4+k*4,dy-44);x.lineTo(dx+8+k*4,dy-34);x.moveTo(dx+8+k*4,dy-44);x.lineTo(dx+4+k*4,dy-34)}x.stroke();x.fillStyle='#f4f1e8';x.fillRect(dx+3,dy-45,48,1.6);
   x.fillStyle='#8a6a52';x.beginPath();x.ellipse(dx+64,dy-8,3,5,0,0,7);x.fill();x.fillStyle='#f4f1ea';x.beginPath();x.ellipse(dx+64,dy-14,2,2.4,0,0,7);x.fill();x.fillStyle='#e8a83a';x.beginPath();x.moveTo(dx+65,dy-15);x.lineTo(dx+71,dy-12);x.lineTo(dx+65,dy-13);x.fill();
   x.fillStyle='#4a3a2a';x.fillRect(dx-3,dy-27,4,6);x.fillRect(dx+141,dy-27,4,6);x.fillStyle='#e8c87a';x.fillRect(dx-2,dy-26,2,4);x.fillRect(dx+142,dy-26,2,4)}
-function tortuga(tx,ty){x.save();x.globalAlpha=.75;x.translate(tx,ty);const f=Math.sin(t/12)*.5;x.fillStyle='#6a8a5a';
+function tortuga(tx,ty){x.save();x.globalAlpha*=.75;x.translate(tx,ty);const f=Math.sin(t/12)*.5;x.fillStyle='#6a8a5a';
   x.save();x.rotate(-.5+f);x.beginPath();x.ellipse(-4,-5,7,2.2,-.4,0,7);x.fill();x.restore();x.save();x.rotate(.5-f);x.beginPath();x.ellipse(-4,5,7,2.2,.4,0,7);x.fill();x.restore();
   x.beginPath();x.ellipse(-12,-2,3,1.5,0,0,7);x.ellipse(-12,2,3,1.5,0,0,7);x.fill();x.beginPath();x.ellipse(-10,0,3,1.2,0,0,7);x.fill();
   x.fillStyle='#8a6a3a';x.beginPath();x.ellipse(0,0,9,6,0,0,7);x.fill();x.strokeStyle='#5a4428';x.lineWidth=.6;x.beginPath();x.moveTo(-4,-5);x.lineTo(-4,5);x.moveTo(3,-5);x.lineTo(3,5);x.moveTo(-8,0);x.lineTo(8,0);x.stroke();
@@ -3236,9 +3238,12 @@ function rnStrip(off){const o=off*1.3;rnR.length=0;wOff=o;wP=RNP;rnFaroX=-999;
     sc(1290,490,1.3,px=>rnRotulos(px,490,['DOMES','MARÍA\'S','STEPS','TRES PALMAS']),70);sc(2600,490,1.3,px=>rnRotulos(px,490,['SANDY BEACH','POOLS','PUNTAS','CÓRCEGA']),70);
     sc(3568,486,1.1,px=>rnArtWalk(px,486),130)}}
 // surfers riding the waves in the lane in front of the sea
-function rnSurf(off){const o=off*.9;rnOn.surf=false;for(let i=0;i<3;i++){const wx=wrap(i*420+120-o,1260)-120,wy=462+(i%2)*6;if(wx<-80||wx>W+80)continue;x.save();x.translate(wx,wy);x.scale(-1.7,1.7);x.translate(-wx,-wy);rnWave(wx,wy,46,t/16+i);rnSurfer(wx+6+Math.sin(t/30+i)*6,wy-10,['#1a1a22','#2b4a8a','#1a1a22'][i],['#f4f4f0','#ff8a3a','#3ad0c8'][i],t/14+i);x.restore();if(wx>30&&wx<W-60)rnOn.surf=true}
+// stretches of the strip that are land at sea level (town, El Faro's point, beach houses, the plaza, the balneario): surfers and the turtle stay in the water
+const RNL=[[-150,1760],[2040,2240],[2820,2990],[3230,3960],[4180,5790]];
+function rnSeaA(a0,a1,off){const b0=-wrap(off*1.3,RNP);let m=1;for(const k of[-1,0,1,2])for(const[l0,l1]of RNL)m=Math.min(m,cbGap(a0,a1,b0+k*RNP+l0,b0+k*RNP+l1));return m}
+function rnSurf(off){const o=off*.9;rnOn.surf=false;for(let i=0;i<3;i++){const wx=wrap(i*420+120-o,1260)-120,wy=462+(i%2)*6;if(wx<-80||wx>W+80)continue;const sa=rnSeaA(wx-85,wx+15,off);if(sa<=0)continue;x.save();x.globalAlpha*=sa;x.translate(wx,wy);x.scale(-1.7,1.7);x.translate(-wx,-wy);rnWave(wx,wy,46,t/16+i);rnSurfer(wx+6+Math.sin(t/30+i)*6,wy-10,['#1a1a22','#2b4a8a','#1a1a22'][i],['#f4f4f0','#ff8a3a','#3ad0c8'][i],t/14+i);x.restore();if(sa>.6&&wx>30&&wx<W-60)rnOn.surf=true}
   // the sea turtle grazing near the reef
-  {const tx=wrap(W+80-t*.28,1900)-60;if(tx>-40&&tx<W+40&&mode!=='hurricane'){tortuga(tx,446+Math.sin(t/50)*3);rnOn.tortuga=tx>40&&tx<W-60}}}
+  {const tx=wrap(W+80-t*.28,1900)-60;if(tx>-40&&tx<W+40&&mode!=='hurricane'){const ta=rnSeaA(tx-22,tx+30,off);if(ta>0){x.save();x.globalAlpha*=ta;tortuga(tx,446+Math.sin(t/50)*3);x.restore()}rnOn.tortuga=ta>.6&&tx>40&&tx<W-60}}}
 function rnBack(off){rnOn={};rnSea(off);rnSurf(off);rnStrip(off);
   // the beach in front of everything, wet sand and foam running up
   const so=streetX(),sw=Math.sin(t/45)*3;x.fillStyle='#e6cfa0';x.beginPath();x.moveTo(-20,GROUND+2);for(let px=-20;px<=W+20;px+=10)x.lineTo(px,490+sw*.4+1.4*Math.sin((px+so)/41));x.lineTo(W+20,GROUND+2);x.fill()}
