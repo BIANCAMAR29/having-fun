@@ -639,7 +639,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,butt
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
 function die(){takeSnap();st='over';t=0;sX=0;oX=0;shake=14;flash=1;squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:place==='ponce'?crashPC:place==='rincon'?crashRN:crashYQ,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best;try{paintOf()}catch(e){}}
-  submitScore(score);progDie();
+  submitScore(score);progDie();countGame();
   ov.classList.remove('off');show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?'¡Ay, bendito!':'Doña Guayaba se jodió'),'Score '+score+'  ·  Récord '+best,fact())}
 
 function step(){
@@ -1994,6 +1994,8 @@ function alFresco(ax){x.fillStyle='#2a2a2e';x.fillRect(ax,GROUND-70,2,74);x.fill
   for(const[tx,c]of[[ax+18,'#e8343a'],[ax+60,'#2b9a5a']]){x.fillStyle='#f4f1e8';x.beginPath();x.moveTo(tx-2,GROUND-30);x.lineTo(tx+16,GROUND-40);x.lineTo(tx+34,GROUND-30);x.fill();x.fillStyle=c;for(let k=0;k<6;k++)x.fillRect(tx-2+k*6,GROUND-30,3,3);
     x.fillStyle='#d8d0bc';x.fillRect(tx,GROUND-27,1,27);x.fillRect(tx+31,GROUND-27,1,27);x.fillStyle='#8a5a34';x.fillRect(tx+2,GROUND-12,28,3);x.fillStyle='#e8e0cc';x.fillRect(tx+3,GROUND-9,26,9)}}
 // ---- Culebra: Playa Flamenco, the bay, the tank, Héctor el Protector ----
+// how visible a thing is next to another it shouldn't overlap: fades out over 40px instead of vanishing at once
+const cbGap=(a0,a1,b0,b1)=>Math.max(0,Math.min(1,(Math.max(b0-a1,a0-b1)+4)/40));
 function cbHills(o,base,P,pts,c){x.fillStyle=c;for(let k=-1;k<2;k++){const sh=k*P-wrap(o,P);x.beginPath();x.moveTo(sh,base+4);for(const[px,py]of pts)x.lineTo(sh+px,base+py);x.lineTo(sh+P,base+4);x.fill()}}
 function bush(cx,cy,r,c1,c2){x.fillStyle=c1;for(let k=0;k<5;k++){x.beginPath();x.arc(cx+(k-2)*r*.55,cy-Math.abs(k-2)*-r*.12-(k%2)*r*.3,r*(.6+.15*(k%2)),0,7);x.fill()}x.fillStyle=c2;x.beginPath();x.arc(cx-r*.3,cy-r*.45,r*.4,0,7);x.fill()}
 const cbBoatX=k=>wrap(k*190+60-t*.05,960)-100;
@@ -2019,20 +2021,20 @@ function cbBack(off){
   cbOn.ferry=false;{const fx=wrap(W+60-t*.14,1500)-80;if(fx>-70&&fx<W+20){cbFerry(fx,303);cbOn.ferry=fx>30&&fx<W-80}}
   for(let k=0;k<4;k++){const bx=cbBoatX(k);if(bx>-30&&bx<W+30)sailboat(bx,322+k*9+(k%2)*6,.7+k*.12)}
   {const cx=wrap(1200-off*.5,2600)-120;if(cx>-120&&cx<W+40)catamaran(cx,392)}
-  cbOn.dakiti=false;cbOn.papi=false;{const bx=wrap(700-off*.4,2300)-100;if(bx>-90&&bx<W+20){dakitiBar(bx,372);cbOn.dakiti=bx>30&&bx<W-90}const ex=bx+96,dx=wrap(350-off*.55,3000)-130;if(ex>-70&&ex<W+20&&mode!=='hurricane'&&!(dx<ex+70&&dx+150>ex-20)){x.save();x.translate(ex,384);x.scale(1.15,1.15);papiBoat(0,0,true);x.restore();cbOn.papi=ex>30&&ex<W-70}}
-  cbOn.raft=false;{const rx=wrap(1150-off*.4,2300)-110,kx=wrap(900-streetX()*.85,2400)-120,hx=wrap(1700-off*.55,3000)-100;if(rx>-130&&rx<W+20&&!(kx>-110&&kx<W+20)&&!(hx>-90&&hx<W+40)){raftUp(rx,366);cbOn.raft=rx>20&&rx<W-110}}
+  cbOn.dakiti=false;cbOn.papi=false;{const bx=wrap(700-off*.4,2300)-100;if(bx>-90&&bx<W+20){dakitiBar(bx,372);cbOn.dakiti=bx>30&&bx<W-90}const ex=bx+96,dx=wrap(350-off*.55,3000)-130;const pa=cbGap(ex-20,ex+70,dx,dx+150);if(ex>-70&&ex<W+20&&mode!=='hurricane'&&pa>0){x.save();x.globalAlpha*=pa;x.translate(ex,384);x.scale(1.15,1.15);papiBoat(0,0,true);x.restore();cbOn.papi=ex>30&&ex<W-70}}
+  cbOn.raft=false;{const rx=wrap(1150-off*.4,2300)-110,kx=wrap(900-streetX()*.85,2400)-120,hx=wrap(1700-off*.55,3000)-100;const gw=(b0,b1,P)=>Math.min(...[-P,0,P].map(k=>cbGap(rx-10,rx+120,b0+k,b1+k))),ra=Math.min(gw(kx-10,kx+110,2400),gw(hx-20,hx+140,3000));if(rx>-130&&rx<W+20&&ra>0){x.save();x.globalAlpha*=ra;raftUp(rx,366);x.restore();cbOn.raft=ra>.6&&rx>20&&rx<W-110}}
   {const yx=wrap(1700-off*.4,2300)-100;if(yx>-60&&yx<W+20)yate(yx,352)}
   cbOn.kite=false;{const kx=wrap(W+140-t*.42,2900)-100;if(kx>-40&&kx<W+40&&mode!=='hurricane'&&nightW()<.5){kiteboarder(kx,420);cbOn.kite=kx>40&&kx<W-40}}
   cbOn.sabalo=false;{const P=520,ph=t%P,cyc=(t/P)|0;if(ph<70&&mode!=='hurricane'){const sx=40+hash(cyc*3.7)*220;sabalo(sx,430+hash(cyc*1.9)*16,ph/70);cbOn.sabalo=ph>20}}
   for(let i=0;i<5;i++){const px=wrap(i*23+2200-off*.5,2900)-120;if(px>-20&&px<W+20){const h=26+hash(i*7)*16,tl=(hash(i*3)-.5)*.2;x.save();x.translate(px,440);x.rotate(tl);x.fillStyle='#4a3626';x.fillRect(-3.5,-h,7,h);x.fillStyle='rgba(196,98,40,.7)';x.fillRect(-1,-h+4,2,h*.6);x.fillStyle='#ffffff88';x.fillRect(-6,-1,12,1.4);if(i%2===0)tern(1,-h,i*.3);x.restore()}}
   cbOn.hector=false;{const hx=wrap(1700-off*.55,3000)-100;if(hx>-90&&hx<W+40){hector(hx,418);cbOn.hector=hx>30&&hx<W-80}}
-  cbOn.dinghy=false;dkVis=false;{const dx=wrap(350-off*.55,3000)-130,t0=wrap(2600-streetX()*.85,4200)-900;if(dx>-150&&dx<W+20&&(dx+150<t0||dx>t0+960)){dkVis=true;x.save();x.translate(dx-62,404);x.scale(.62,.62);puenteDewey(0,10);x.restore();dinghyDock(dx,404);dockDinghies(dx,404);cbOn.dinghy=dx>0&&dx<W-140}}
+  cbOn.dinghy=false;dkVis=false;{const dx=wrap(350-off*.55,3000)-130,t0=wrap(2600-streetX()*.85,4200)-900;const da=Math.min(...[-4200,0,4200].map(k=>cbGap(dx-70,dx+150,t0+k,t0+k+960)));if(dx>-150&&dx<W+20&&da>0){dkVis=da;x.save();x.globalAlpha*=da;x.save();x.translate(dx-62,404);x.scale(.62,.62);puenteDewey(0,10);x.restore();dinghyDock(dx,404);dockDinghies(dx,404);x.restore();cbOn.dinghy=da>.6&&dx>0&&dx<W-140}}
   cbOn.turtle=false;{const tx=wrap(W+80-t*.32,1700)-60;if(tx>-40&&tx<W+40&&mode!=='hurricane'){
     // the turtle and the snorkeler swim farther out while they pass behind a tank, so the tanks never cover them
     const s5=streetX()*.85,near=(a,b)=>{const lo=tx-22,hi=tx+52;return Math.max(0,Math.min(1,(Math.min(hi-a,b-lo)+25)/25))},
       lift=Math.max(near(wrap(900-s5,2400)-130,wrap(900-s5,2400)-10),near(wrap(2000-s5,2400)-130,wrap(2000-s5,2400)-50))*24;
     tortuga(tx,438-lift+Math.sin(t/50)*3);snorkel(tx+34,428-lift+Math.sin(t/40)*1.5);cbOn.turtle=tx>40&&tx<W-60}}
-  cbOn.terribles=false;{const mx=wrap(1300-off*.55,3000)-100,dx=wrap(350-off*.55,3000)-130;if(mx>-60&&mx<W+20&&mode!=='hurricane'&&!(dx<mx+60&&dx+150>mx-10)){mako(mx,446+Math.sin(t/35)*.8);cbOn.terribles=mx>30&&mx<W-60}}
+  cbOn.terribles=false;{const mx=wrap(1300-off*.55,3000)-100,dx=wrap(350-off*.55,3000)-130;const ma=cbGap(mx-10,mx+60,dx,dx+150);if(mx>-60&&mx<W+20&&mode!=='hurricane'&&ma>0){x.save();x.globalAlpha*=ma;mako(mx,446+Math.sin(t/35)*.8);x.restore();cbOn.terribles=ma>.6&&mx>30&&mx<W-60}}
   {const px=wrap(W+60-t*.5,1600)-60,py=262+Math.sin(t/40)*4;if(px<W+40&&mode!=='hurricane'&&rainA<.5)pelican(px,py)}
   cbOn.plane=false;{const ax=wrap(W+60-t*.9,3200)-80;if(ax>-60&&ax<W+40&&mode!=='hurricane'){avioneta(ax,120+Math.sin(t/60)*5);cbOn.plane=ax>40&&ax<W-60}}
   cbOn.nene=false;neneX=null;{const nx=wrap(2550-off*.55,3000)-100;if(nx>-60&&nx<W+60&&mode!=='hurricane'&&nightW()<.6){x.save();x.translate(nx,452);x.scale(1.3,1.3);x.translate(-nx,-452);nene(nx,452);x.restore();cbOn.nene=nx>40&&nx<W-60;neneX=nx}}
@@ -2043,11 +2045,11 @@ function cbBack(off){
   x.strokeStyle='#ffffffdd';x.lineWidth=2;x.beginPath();for(let px=-20;px<=W+20;px+=8){const y=457+sw+2*Math.sin((px+so)/37)+1.2*Math.sin(px/9+t/12);px>-20?x.lineTo(px,y):x.moveTo(px,y)}x.stroke();
   if(neneX!==null)neneFriends(neneX);
   // the town of Dewey: ferry dock, shops, the red drawbridge, the alcaldía, El Polvorín and the little airport
-  const tx0=wrap(2600-so,4200)-900,inTown=a=>a>tx0-60&&a<tx0+960;cbOn.puente=false;cbOn.alcaldia=false;cbOn.museo=false;cbOn.aero=false;
+  const tx0=wrap(2600-so,4200)-900,inTown=a=>[-4200,0,4200].some(k=>a>tx0+k-60&&a<tx0+k+960);cbOn.puente=false;cbOn.alcaldia=false;cbOn.museo=false;cbOn.aero=false;
   cbOn.tacos=false;cbOn.carts=false;if(tx0>-960&&tx0<W+40){const by=476;x.fillStyle='#cfc8bb';x.fillRect(tx0-10,by-2,970,10);
     ferryDock(tx0,by);cafePuerto(tx0+100,by);limeHouse(tx0+144,by);kokomo(tx0+204,by);arteKiosk(tx0+276,by);tacos(tx0+318,by);puenteDewey(tx0+388,by);alcaldiaCB(tx0+488,by);casaMadera(tx0+568,by);casaAzul(tx0+636,by);carritos(tx0+704,by);polvorin(tx0+784,by);aeropuerto(tx0+858,by);
     const on=a=>a>20&&a<W-80;cbOn.tacos=on(tx0+318);cbOn.puente=on(tx0+388);cbOn.alcaldia=on(tx0+488);cbOn.carts=on(tx0+704);cbOn.museo=on(tx0+784);cbOn.aero=on(tx0+858);cartLX=tx0+704}else cartLX=-999
-  cbOn.horses=false;{const hx=wrap(1500-so*1.0+t*.15,3600)-160;if(hx>-120&&hx<W+40&&!inTown(hx)&&!inTown(hx+110)&&mode!=='hurricane'){const G=[['#5a3a24','#f4f1ea'],['#f0e8dc','#2b6fd8'],['#2a1a12','#f4f1ea'],['#a8784a','#e8508a']];G.forEach(([c,r],k)=>caballo(hx+k*28,468+(k%2)*3,c,r,t/7+k*1.7));cbOn.horses=hx>20&&hx<W-110}}
+  cbOn.horses=false;{const hx=wrap(1500-so*1.0+t*.15,3600)-160;const ha=Math.min(...[-4200,0,4200].map(k=>cbGap(hx,hx+110,tx0+k-60,tx0+k+960)));if(hx>-120&&hx<W+40&&ha>0&&mode!=='hurricane'){x.save();x.globalAlpha*=ha;const G=[['#5a3a24','#f4f1ea'],['#f0e8dc','#2b6fd8'],['#2a1a12','#f4f1ea'],['#a8784a','#e8508a']];G.forEach(([c,r],k)=>caballo(hx+k*28,468+(k%2)*3,c,r,t/7+k*1.7));x.restore();cbOn.horses=ha>.6&&hx>20&&hx<W-110}}
   // the tank at the water's edge
   cbOn.tank=false;{const kx=wrap(900-so,2400)-120;if(kx>-110&&kx<W+20&&!inTown(kx)&&!inTown(kx+100)){tanque(kx,470);cbOn.tank=kx>20&&kx<W-100}}
   // the second tank, rustier, half hidden in the brush behind the tree line
@@ -3522,7 +3524,7 @@ function cbLights(nw,off){if(nw<.05)return;x.save();x.globalAlpha=nw;
   // moonlight on the water
   x.fillStyle='#fff6d0';for(let k=0;k<10;k++){const w=10+hash(k)*24,y=312+k*13;x.globalAlpha=nw*(.35-k*.025);x.fillRect(260-w/2+Math.sin(t/30+k)*6,y,w,1.4)}x.globalAlpha=nw;
   {const hx=wrap(1700-off*.55,3000)-100;if(hx>-90&&hx<W+40){const g=x.createRadialGradient(hx+25,hy0(),1,hx+25,hy0(),30);g.addColorStop(0,'#ffe9a0ee');g.addColorStop(1,'#ffe9a000');x.fillStyle=g;x.beginPath();x.arc(hx+25,hy0(),30,0,7);x.fill();x.fillStyle='#fff6c8';x.fillRect(hx+22.5,418-67,5,6)}}
-  {const dx=wrap(350-off*.55,3000)-130;if(dkVis){for(let k=0;k<11;k++){x.fillStyle='#fff0b0';x.beginPath();x.arc(dx+4+k*13,404-27+Math.sin(k*.9)*1.5,1.3,0,7);x.fill()}x.fillStyle='#ffd98a';for(let k=0;k<7;k++){const ax=dx+5+k*19.5;x.beginPath();x.moveTo(ax,404-6);x.lineTo(ax,404-17);x.arc(ax+6,404-17,6,Math.PI,0);x.lineTo(ax+12,404-6);x.fill()}x.fillRect(dx+98,404-51,15,10);x.fillRect(dx+118,404-51,15,10)}}
+  {const dx=wrap(350-off*.55,3000)-130;if(dkVis){const ga=x.globalAlpha;x.globalAlpha=ga*dkVis;for(let k=0;k<11;k++){x.fillStyle='#fff0b0';x.beginPath();x.arc(dx+4+k*13,404-27+Math.sin(k*.9)*1.5,1.3,0,7);x.fill()}x.fillStyle='#ffd98a';for(let k=0;k<7;k++){const ax=dx+5+k*19.5;x.beginPath();x.moveTo(ax,404-6);x.lineTo(ax,404-17);x.arc(ax+6,404-17,6,Math.PI,0);x.lineTo(ax+12,404-6);x.fill()}x.fillRect(dx+98,404-51,15,10);x.fillRect(dx+118,404-51,15,10);x.globalAlpha=ga}}
   if(cartLX>-90&&cartLX<W+20){for(let k=0;k<8;k++){const q=k/7,bx=cartLX-6+72*q,y=476-50+Math.sin(q*Math.PI)*5+1.2;glow(bx,y,0,6,'#fff0b0ee','#fff0b000')}}
   {const bx=wrap(700-off*.4,2300)-100;if(bx>-90&&bx<W+20){x.fillStyle='#ffd98a';x.fillRect(bx+24,372-14,6,5);glow(bx+30,368,1,18,'#ffb0d866','#ffb0d800')}}
   for(let k=0;k<4;k++){const bx=cbBoatX(k),s=.7+k*.12,by=322+k*9+(k%2)*6;if(bx>-30&&bx<W+30){x.fillStyle='#fff';x.beginPath();x.arc(bx,by-22*s,1.1,0,7);x.fill()}}
@@ -3951,6 +3953,8 @@ const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_g
 let pid='';try{pid=localStorage.getItem('cotorraPlayer')||''}catch(e){}
 if(!pid){pid=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));try{localStorage.setItem('cotorraPlayer',pid)}catch(e){}}
 const sbH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+// adds one game to the private daily count (map, level, points); players can add to it but never read it
+function countGame(){if(!sb)return;try{fetch(SB_URL+'/rest/v1/rpc/contar_partida',{method:'POST',headers:sbH,keepalive:true,body:JSON.stringify({p_mapa:place,p_nivel:mode,p_pts:score|0})}).catch(()=>{})}catch(e){}}
 let period='all';
 // Weeks start Monday, Puerto Rico time (UTC-4, no daylight saving).
 function weekStart(){const d=new Date(Date.now()-4*3600e3);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
