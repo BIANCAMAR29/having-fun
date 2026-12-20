@@ -3440,7 +3440,7 @@ function rnLights(nw,off){if(rnSun){const p=dayC%1,k=rnSun[1]*Math.min(1,.3+Math
 // Arena Medalla, the cinema and Pudge's, Verbena with the giant cotorra, Toroverde and its zipline tower, the shade sails, Sazón, Lupe Reyes,
 // Barullo, the bomba tunnel, the wings mural, Aloft, then the lagoon with I ♥ PR and the Convention Center.
 const DTP=4214,DTSHOWS=['futbol','halftime','miss','beisbol','boxeo'];
-let dtOn={},dtL=[],dtN=[],dtNB=[],dtNF=[],dtOcc=[],dtOcc2=[],dtNb=0,dtFarL=false,dtShow='futbol',dtCeil=0,dtNW=0,dtBig=null,dtNear=false;
+let dtOn={},dtL=[],dtN=[],dtNB=[],dtNF=[],dtOcc=[],dtOcc2=[],dtNb=0,dtLf=0,dtLs=0,dtFarL=false,dtLay=null,dtShow='futbol',dtCeil=0,dtNW=0,dtBig=null,dtNear=false;
 const dtLt=(lx,ly,r,c)=>dtL.push([lx,ly,r,c]);
 function dtTxt(s,tx,ty,f,c,al){x.font=f;x.textAlign=al||'center';x.textBaseline='middle';x.fillStyle=c;x.fillText(s,tx,ty)}
 // a neon sign: drawn now, and again on top at night so it stays bright
@@ -3704,14 +3704,24 @@ function dtFront(){const so=streetX();x.fillStyle='#9a94b0';x.fillRect(-20,GROUN
 
 // the lights at night: a magenta-purple haze, the neon redrawn bright, glows on top, and the fireworks
 function dtLights(nw,off){if(nw>.05){x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw*.05;const g=x.createLinearGradient(0,300,0,GROUND);g.addColorStop(0,'#40104000');g.addColorStop(1,'#ff2a9a');x.fillStyle=g;x.fillRect(-20,300,W+40,GROUND-300);x.restore();
-    x.save();x.globalAlpha=Math.min(1,nw*1.1);x.beginPath();x.rect(-30,-30,W+60,H+60);for(const r of dtOcc)x.rect(...r);for(const tr of trees){x.rect(tr.x-6,-30,TW+12,tr.g+24);x.rect(tr.x-6,tr.g+tr.gp-4,TW+12,GROUND-tr.g-tr.gp+40)}x.clip('evenodd');for(const f of dtNB)f();x.restore();
-    x.save();x.globalAlpha=Math.min(1,nw*1.1);x.beginPath();x.rect(-30,-30,W+60,H+60);for(const r of dtOcc)x.rect(...r);for(const r of dtOcc2)x.rect(...r);x.clip('evenodd');for(const f of dtNF)f();x.restore();
-    x.save();x.globalAlpha=Math.min(1,nw*1.1);x.beginPath();x.rect(-30,-30,W+60,H+60);for(const tr of trees){x.rect(tr.x-6,-30,TW+12,tr.g+24);x.rect(tr.x-6,tr.g+tr.gp-4,TW+12,GROUND-tr.g-tr.gp+40)}x.clip('evenodd');for(let i=0;i<dtNb&&i<dtN.length;i++)dtN[i]();x.restore();
+    // Everything behind the front buildings goes on one separate layer that is cut away, step by step, by whatever stands in front of it,
+    // so no window, neon or glow from behind can ever show through something solid.
+    {const A=Math.min(1,nw*1.1),TR=[];for(const tr of trees)TR.push([tr.x-6,-30,TW+12,tr.g+24],[tr.x-6,tr.g+tr.gp-4,TW+12,GROUND-tr.g-tr.gp+40]);
+      const cv0=x.canvas;let L=dtLay;if(!L||L.width!==cv0.width||L.height!==cv0.height){L=dtLay=document.createElement('canvas');L.width=cv0.width;L.height=cv0.height}
+      const g=L.getContext('2d'),T0=x.getTransform();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,L.width,L.height);g.setTransform(T0);
+      const px=x,cut=rs=>{g.save();g.setTransform(T0);g.globalAlpha=1;g.globalCompositeOperation='destination-out';g.fillStyle='#000';g.beginPath();for(const r of rs)g.rect(...r);g.fill();g.restore()},
+        gl=(a,b)=>{g.save();g.globalCompositeOperation='lighter';g.globalAlpha=nw;for(let k=a;k<b;k++){const[lx,ly,r,c]=dtL[k];glow(lx,ly,0,r,c+'aa',c+'00')}g.restore()};
+      x=g;try{
+        g.save();g.globalAlpha=A;for(const f of dtNF)f();g.restore();gl(0,dtLf);cut(dtOcc2);
+        g.save();g.globalAlpha=A;for(const f of dtNB)f();g.restore();gl(dtLf,dtLs);cut(dtOcc);
+        g.save();g.globalAlpha=A;for(let k=0;k<dtNb&&k<dtN.length;k++)dtN[k]();g.restore();gl(dtLs,dtL.length);cut(TR)
+      }finally{x=px}
+      x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(L,0,0);x.restore()}
     x.save();x.globalAlpha=Math.min(1,nw*1.1);for(let i=dtNb;i<dtN.length;i++)dtN[i]();x.restore();
-    x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw;for(const[lx,ly,r,c]of dtL){glow(lx,ly,0,r,c+'aa',c+'00')}x.restore()}
+  }
   dtN.length=0;dtNB.length=0;dtNF.length=0;dtL.length=0;pcFireworks(nw);
   if(dtBig){const b=dtBig,rx=W+30-b.u*(W+80),ry=b.y0+b.u*b.dy;x.strokeStyle='#30303a';x.lineWidth=.8;x.beginPath();x.moveTo(W+30,b.y0);x.lineTo(-50,b.y0+b.dy*(W+80)/(W+80));x.stroke();dtZipper(rx,ry,2.2,b.k)}}
-function dtBack(off){dtOn={};dtN.length=0;dtNB.length=0;dtNF.length=0;dtOcc.length=0;dtOcc2.length=0;dtL.length=0;dtNW=nightW();dtFarL=true;dtFar(off);dtFarL=false;dtSky2(off);dtStrip(off);dtNb=dtN.length}
+function dtBack(off){dtOn={};dtN.length=0;dtNB.length=0;dtNF.length=0;dtOcc.length=0;dtOcc2.length=0;dtL.length=0;dtNW=nightW();dtFarL=true;dtFar(off);dtFarL=false;dtLf=dtL.length;dtSky2(off);dtLs=dtL.length;dtStrip(off);dtNb=dtN.length}
 const dtLit=f=>(dtFarL?dtNF:dtNB).push(f);
 
 const BBP=3600;let bbOn={},bbSp=[],bbJelly=null;
