@@ -390,7 +390,15 @@ function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','coto
 // ---- Reto del día, racha, álbum, medallas y el coquí dorado (all saved on this device)
 const MAPS=['yunque','sanjuan','caguas','culebra','camuy','biobay','ponce','rincon'],MAPN={yunque:'El Yunque',sanjuan:'San Juan',caguas:'Caguas',culebra:'Culebra',camuy:'Camuy',biobay:'Bio Bay',ponce:'Ponce',rincon:'Rincón'};
 let PG={alb:{},med:{},maps:{},streak:{last:'',n:0,total:0},reto:{day:'',done:false,best:0}};try{const v=JSON.parse(localStorage.getItem('cotorraProg')||'null');if(v)PG={...PG,...v}}catch(e){}
-const pgSave=()=>{try{localStorage.setItem('cotorraProg',JSON.stringify(PG))}catch(e){}};
+// progress is merged, never overwritten: another open tab (or an old one left in the background) can't erase a reto, an album find or a medal
+function pgMerge(a,b){if(!b)return a;const S=(p,q)=>{const r={...(p||{})};for(const k in q||{})if(q[k])r[k]=1;return r},sa=a.streak||{},sb2=b.streak||{},ra=a.reto||{},rb=b.reto||{};
+  const st=(sb2.last||'')>(sa.last||'')?{...sb2}:(sa.last||'')>(sb2.last||'')?{...sa}:{...sa,n:Math.max(sa.n||0,sb2.n||0)};st.total=Math.max(sa.total||0,sb2.total||0);
+  const re=(rb.day||'')>(ra.day||'')?{...rb}:(ra.day||'')>(rb.day||'')?{...ra}:{day:ra.day,done:!!(ra.done||rb.done),best:Math.max(ra.best||0,rb.best||0)};
+  return{...b,...a,alb:S(a.alb,b.alb),med:S(a.med,b.med),maps:S(a.maps,b.maps),streak:st,reto:re}}
+const pgRead=()=>{try{return JSON.parse(localStorage.getItem('cotorraProg')||'null')}catch(e){return null}};
+const pgSave=()=>{PG=pgMerge(PG,pgRead());try{localStorage.setItem('cotorraProg',JSON.stringify(PG))}catch(e){}};
+addEventListener('storage',e=>{if(e.key==='cotorraProg'){PG=pgMerge(PG,pgRead());try{paintReto()}catch(er){}}});
+addEventListener('visibilitychange',()=>{if(!document.hidden){PG=pgMerge(PG,pgRead());try{paintReto()}catch(er){}}});
 // days run on Puerto Rico time (UTC-4)
 const prDay=(o=0)=>new Date(Date.now()-4*3600e3+o*864e5).toISOString().slice(0,10);
 function retoHoy(){const d=Math.floor((Date.now()-4*3600e3)/864e5),hs=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)},m=MAPS[(d*3+(hs(d*1.37)*8|0))%8],ty=d%4;
