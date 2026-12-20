@@ -2946,8 +2946,16 @@ function pcJapon(gx,by){
     x.strokeStyle='#c9a24a';x.lineWidth=1.2;x.beginPath();x.moveTo(px,by-57);x.lineTo(px,by-70);x.stroke();for(let k=0;k<4;k++){x.fillStyle='#c9a24a';x.beginPath();x.ellipse(px,by-60-k*2.6,2.2-k*.3,.7,0,0,7);x.fill()}}
   if(gx+200>40&&gx+120<W-40)pcOn.japon=true}
 function pcGuancha(gx,by){// La Guancha: the sea, the marina, the boardwalk with its kioskos, palms and teal lamps
-  const l=gx,r=gx+1100;x.save();x.beginPath();x.rect(Math.max(-20,l),380,Math.min(W+20,r)-Math.max(-20,l),130);x.clip();
-  const wg=x.createLinearGradient(0,446,0,500);wg.addColorStop(0,'#4aa4c4');wg.addColorStop(1,'#2a7a9a');x.fillStyle=wg;x.fillRect(l,446,1100,60);
+  const l=gx,r=gx+1100;
+  // the sea doesn't start with a wall: a sandy shore runs in on a diagonal at each end, with foam and sea grape
+  const eL=u=>l-70+110*Math.pow(u,.8)+2*Math.sin(u*9),eR=u=>r+70-110*Math.pow(u,.8)-2*Math.sin(u*9),N=12;
+  if(l-90<W+20&&r+90>-20){for(const[e,d]of[[eL,-1],[eR,1]]){if(e(0)+40*-d<-60||e(0)-40*-d>W+60)continue;
+      x.fillStyle='#e6d6ae';x.beginPath();for(let i=0;i<=N;i++){const u=i/N;x.lineTo(e(u),446+54*u)}for(let i=N;i>=0;i--){const u=i/N;x.lineTo(e(u)+d*(10+10*u),446+54*u)}x.fill();
+      x.fillStyle='#d4c294';x.beginPath();for(let i=0;i<=N;i++){const u=i/N;x.lineTo(e(u)+d*(8+9*u),446+54*u)}for(let i=N;i>=0;i--){const u=i/N;x.lineTo(e(u)+d*(10+10*u),446+54*u)}x.fill();
+      for(let k=0;k<4;k++){const u=.15+k*.22,bx=e(u)+d*(16+14*u),byy=446+54*u;x.fillStyle=k%2?'#4f8a44':'#3f7a3a';x.beginPath();x.arc(bx,byy-3,4+u*3,0,7);x.arc(bx+d*5,byy-1,3+u*3,0,7);x.fill()}}}
+  x.save();x.beginPath();x.rect(Math.max(-20,l),380,Math.min(W+20,r)-Math.max(-20,l),66);x.moveTo(eL(0),446);for(let i=1;i<=N;i++)x.lineTo(eL(i/N),446+54*i/N);x.lineTo(eL(1),512);x.lineTo(eR(1),512);for(let i=N;i>=0;i--)x.lineTo(eR(i/N),446+54*i/N);x.closePath();x.clip();
+  const wg=x.createLinearGradient(0,446,0,500);wg.addColorStop(0,'#4aa4c4');wg.addColorStop(1,'#2a7a9a');x.fillStyle=wg;x.fillRect(l-90,446,1290,60);
+  x.strokeStyle='#ffffffb0';x.lineWidth=1.4;for(const e of[eL,eR]){x.beginPath();for(let i=0;i<=N;i++){const u=i/N;x.lineTo(e(u)+(e===eL?3:-3)+Math.sin(t/30+u*6),446+54*u)}x.stroke()}x.fillStyle='#bfe8f0';x.globalAlpha=.5;x.fillRect(l-90,446,1290,1.4);x.globalAlpha=1;
   x.strokeStyle='#ffffff30';x.lineWidth=1;x.beginPath();for(let i=0;i<30;i++){const yy=452+(i*7)%40,xx=l+(i*137+t*.2)%1100;x.moveTo(xx,yy);x.lineTo(xx+8+yy/30,yy)}x.stroke();
   // Caja de Muertos far out on the horizon
   x.fillStyle='#8aa490';x.beginPath();x.ellipse(l+520,447,60,4,0,Math.PI,0);x.fill();
@@ -3488,7 +3496,7 @@ function dtArco(px,by){dtOcc.push([px-10,by-168,200,168]);// the entrance: magen
   dtOn.arco=px>-20&&px<W-150}
 function dtCentral(px,by){dtEdge(px,by-100,130,100,'#ff4fb0');// La Central by Mario Pagán: cream stone, tall arched windows, a living rock roof, magenta glow
   x.fillStyle='#e8d8c0';x.fillRect(px,by-96,130,96);x.fillStyle='#d8c4a8';x.fillRect(px,by-100,130,6);
-  x.fillStyle='#7a8a6a';x.beginPath();x.moveTo(px-4,by-100);for(let q=0;q<=138;q+=6)x.lineTo(px-4+q,by-106-hash(q*.7)*8);x.lineTo(px+134,by-100);x.fill();x.fillStyle='#a8b0a0';for(let q=4;q<130;q+=14){x.beginPath();x.arc(px+q,by-104,4,Math.PI,0);x.fill()}
+  x.fillStyle='#c8b498';x.fillRect(px-4,by-104,138,5);x.fillStyle='#3f7a3a';for(let q=2;q<132;q+=8){x.beginPath();x.arc(px+q,by-105,4.4,Math.PI,0);x.fill()}x.fillStyle='#5a9a4a';for(let q=6;q<132;q+=16){x.beginPath();x.arc(px+q,by-107,3.6,0,7);x.fill()}for(const q of[16,64,112]){x.fillStyle='#6a4a32';x.fillRect(px+q-.8,by-118,1.6,12);x.fillStyle='#4a8a3e';x.beginPath();x.arc(px+q,by-120,6,0,7);x.fill()}
   for(let k=0;k<3;k++){const wx=px+14+k*40;x.fillStyle='#3a2a20';x.beginPath();x.roundRect(wx,by-70,28,62,[14,14,0,0]);x.fill();x.fillStyle=dtNW>.3?'#ffc870':'#c8a878';x.beginPath();x.roundRect(wx+2,by-68,24,58,[12,12,0,0]);x.fill();x.strokeStyle='#3a2a20';x.lineWidth=.8;x.beginPath();x.moveTo(wx+14,by-68);x.lineTo(wx+14,by-10);for(let y=by-56;y<by-10;y+=10){x.moveTo(wx+2,y);x.lineTo(wx+26,y)}x.stroke();dtLt(wx+14,by-30,16,'#ffb860')}
   dtTxt('La CENTRAL',px+60,by-84,'italic 700 9px Georgia,serif','#3a2a20');dtTxt('BY MARIO PAGÁN',px+112,by-84,'600 3px Fredoka,sans-serif','#3a2a20');
   x.fillStyle='#c8242a';x.beginPath();x.ellipse(px+142,by-24,6,22,0,0,7);x.fill();x.fillRect(px+140,by-54,4,10);x.fillStyle='#ffffff80';x.fillRect(px+139,by-30,2,14);
@@ -3550,11 +3558,18 @@ function dtCine(px,by){dtEdge(px,by-150,130,150,'#40c8ff');// the VIP cinema's g
   x.fillStyle='#4a4a58';x.fillRect(px,by-150,130,150);x.fillStyle='#3a3a48';x.fillRect(px,by-92,130,6);
   x.fillStyle='#1a1a1a';x.beginPath();x.arc(px+100,by-122,18,0,7);x.fill();x.strokeStyle='#e8c030';x.lineWidth=2.4;x.stroke();dtNeon('VIP',px+100,by-120,'900 13px Georgia,serif','#e8c030');dtTxt('CINEMAS',px+100,by-131,'700 3.4px Fredoka,sans-serif','#e8c030');
   x.fillStyle='#c8242a';x.fillRect(px+4,by-84,100,10);dtNeon("PUDGE'S PIZZA",px+54,by-79,'900 9px Fredoka,sans-serif','#3a70ff');
-  x.fillStyle='#f4ece0';x.fillRect(px+8,by-70,92,50);x.fillStyle='#d8242a';x.fillRect(px+60,by-66,4,40);x.strokeStyle='#c8242a';x.lineWidth=.8;x.beginPath();x.moveTo(px+20,by-50);x.quadraticCurveTo(px+34,by-62,px+46,by-48);x.stroke();
+  {const HC=['#f4a8c8','#8ad0e8','#f4d870','#a8d890','#c8a8e8','#f8b888','#80c8b8'];for(let r=0;r<10;r++)for(let c=0;c<17;c++){x.fillStyle=HC[(hash(r*13+c*7)*7)|0];x.beginPath();x.arc(px+8+c*5.6+(r%2)*2.8,by-70+r*5,2.6,0,7);x.fill()}
+  const tk=px+44,ty=by-4;x.fillStyle='#f4f2ec';x.beginPath();x.roundRect(tk,ty-44,58,40,[6,10,2,2]);x.fill();x.fillStyle='#e4e0d8';x.fillRect(tk,ty-44,58,5);x.fillStyle='#d8d4cc';x.fillRect(tk,ty-10,58,6);
+  const win=()=>{x.fillStyle=dtNW>.3?'#ffd890':'#9ac8e0';x.fillRect(tk+6,ty-36,26,14);x.fillStyle='#e8343a';for(let k=0;k<5;k++){x.beginPath();x.arc(tk+8.6+k*5.2,ty-36,2.6,0,Math.PI);x.fill()}};win();if(dtNW>.3)dtN.push(win);
+  x.fillStyle='#c8c4bc';x.fillRect(tk+4,ty-22,30,3);x.fillStyle='#3a3a40';x.fillRect(tk+38,ty-36,14,14);x.fillStyle='#2a2a30';for(const wx of[tk+12,tk+46]){x.beginPath();x.arc(wx,ty-3,5,0,7);x.fill();x.fillStyle='#c8c8c8';x.beginPath();x.arc(wx,ty-3,2,0,7);x.fill();x.fillStyle='#2a2a30'}
+  dtTxt('BIENVENIDOS',tk+22,ty-40,'800 3.2px Fredoka,sans-serif','#3a3a48')}
   for(let k=0;k<4;k++){const cx=px+10+k*26;x.fillStyle='#f4f4f0';x.fillRect(cx,by-14,10,2);x.fillRect(cx+4,by-12,2,12);x.fillStyle='#d8242a';x.fillRect(cx-5,by-10,4,10);x.fillRect(cx+11,by-10,4,10)}
   dtPalm(px-8,by,110,1,true);dtOn.pudge=px>10&&px<W-110}
 function dtVerbena(px,by){dtEdge(px,by-130,110,130,'#60ff90');// Verbena's dark green front, and the giant cotorra statue on its trunk in front of it
-  x.fillStyle='#1e4a3a';x.fillRect(px,by-130,110,130);dtNeon('VERBENA',px+60,by-110,'500 11px Georgia,serif','#f4f4f0');x.fillStyle='#ffe0a0';x.fillRect(px+30,by-90,70,50);x.fillStyle='#f4f4f0';for(let k=0;k<12;k++)x.fillRect(px+30+k*6,by-40,3,(k%2)?6:3);
+  x.fillStyle='#1e4a3a';x.fillRect(px,by-130,110,130);dtNeon('VERBENA',px+60,by-110,'500 11px Georgia,serif','#f4f4f0');{const win=()=>{x.fillStyle=dtNW>.3?'#ffcf86':'#f4e6c4';x.fillRect(px+30,by-90,70,50);x.fillStyle=dtNW>.3?'#e8a860':'#d8c8a4';x.fillRect(px+30,by-58,70,18);x.fillStyle='#5a3a24';for(let k=0;k<3;k++){x.fillRect(px+36+k*22,by-52,12,2);x.fillRect(px+41+k*22,by-50,2,10)}
+  x.strokeStyle='#123a2c';x.lineWidth=1.6;x.beginPath();for(let q=px+30;q<=px+100;q+=17.5){x.moveTo(q,by-90);x.lineTo(q,by-40)}x.moveTo(px+30,by-90);x.lineTo(px+100,by-90);x.moveTo(px+30,by-62);x.lineTo(px+100,by-62);x.stroke();
+  for(let k=0;k<4;k++){const hx=px+38+k*18;x.strokeStyle='#d8d0c0';x.lineWidth=.5;x.beginPath();x.moveTo(hx,by-90);x.lineTo(hx,by-80);x.stroke();x.fillStyle=k%2?'#3f8a3e':'#4f9a48';x.beginPath();x.arc(hx,by-78,4,0,7);x.fill();x.fillStyle='#2f7a34';x.fillRect(hx-.6,by-76,1.2,6)}};win();dtN.push(win)}
+  x.fillStyle='#f4f4f0';for(let k=0;k<12;k++)x.fillRect(px+30+k*6,by-40,3,(k%2)?6:3);x.fillStyle='#b86a3a';x.fillRect(px+30,by-10,70,10);x.fillStyle='#4f9a48';for(let k=0;k<7;k++){x.beginPath();x.arc(px+34+k*10.5,by-11,5,Math.PI,0);x.fill()}
   // the cotorra statue: green with the red forehead and the white ring around the eye, perched on a trunk
   const cx=px+14;x.fillStyle='#6a4a32';x.fillRect(cx-6,by-70,12,70);x.fillStyle='#5a3a24';x.fillRect(cx-6,by-70,3,70);
   x.save();x.translate(cx+4,by-86);x.fillStyle='#2f9a3e';x.beginPath();x.ellipse(0,0,14,20,.25,0,7);x.fill();x.fillStyle='#2a7ad8';x.beginPath();x.ellipse(6,6,6,13,.35,0,7);x.fill();x.fillStyle='#3fb04a';x.beginPath();x.arc(4,-18,10,0,7);x.fill();
@@ -3588,7 +3603,9 @@ function dtSazon(px,by){dtEdge(px,by-134,150,134,'#ff70c0');// Sazón Cocina Cri
   x.fillStyle='#c8506a';x.fillRect(px,by-120,70,120);x.fillStyle='#2a6a9a';x.fillRect(px+70,by-120,80,120);x.fillStyle='#8a9a7a';x.fillRect(px-4,by-134,158,14);x.fillStyle='#a8b098';for(let q=0;q<158;q+=10){x.beginPath();x.arc(px-4+q,by-134,4,Math.PI,0);x.fill()}
   x.fillStyle='#8a5a2a';x.fillRect(px-6,by-92,162,4);for(let q=px-4;q<px+156;q+=9)x.fillRect(q,by-96,3,10);x.fillRect(px+4,by-92,3,92);x.fillRect(px+142,by-92,3,92);
   for(let k=0;k<5;k++){x.fillStyle='#3f8a3e';x.beginPath();x.arc(px+18+k*30,by-80,6,0,7);x.fill();x.strokeStyle='#d8d8d8';x.lineWidth=.6;x.beginPath();x.moveTo(px+33+k*30,by-88);x.lineTo(px+33+k*30,by-74);x.stroke();x.fillStyle='#e8e8e0';x.beginPath();x.arc(px+33+k*30,by-71,2.4,Math.PI,0);x.fill();dtLt(px+33+k*30,by-70,10,'#ffd890')}
-  x.fillStyle='#2a6a7a';x.fillRect(px+10,by-22,130,22);x.strokeStyle='#3a8a9a';x.lineWidth=.6;x.beginPath();for(let q=px+12;q<px+140;q+=4){x.moveTo(q,by-22);x.lineTo(q,by)}x.stroke();
+  {const win=()=>{x.fillStyle=dtNW>.3?'#ffd08a':'#f4e4c0';for(const[wx,ww]of[[px+10,22],[px+40,22],[px+82,22],[px+112,24]]){x.beginPath();x.roundRect(wx,by-72,ww,28,[11,11,0,0]);x.fill()}};x.fillStyle='#6a2a3a';for(const[wx,ww]of[[px+8,26],[px+38,26],[px+80,26],[px+110,28]]){x.beginPath();x.roundRect(wx,by-74,ww,31,[13,13,0,0]);x.fill()}win();dtN.push(win)}
+  dtBulbs(px-2,by-88,px+152,by-88,5);
+  x.fillStyle='#2a6a7a';x.fillRect(px+10,by-22,130,22);for(const q of[px+2,px+148]){x.fillStyle='#b86a3a';x.fillRect(q-5,by-10,10,10);x.fillStyle='#3f8a3e';x.beginPath();x.arc(q,by-12,7,0,7);x.fill()}x.strokeStyle='#3a8a9a';x.lineWidth=.6;x.beginPath();for(let q=px+12;q<px+140;q+=4){x.moveTo(q,by-22);x.lineTo(q,by)}x.stroke();
   const L=[['S','#2aa04a'],['A','#9ad040'],['Z','#ff8a20'],['Ó','#e8343a'],['N','#f4c020']];L.forEach(([ch,c],k)=>{const f='900 '+(k===3?22:20)+'px Fredoka,sans-serif';dtNeon(ch,px+44+k*16,by-38-(k===3?2:0),f,c)});
   dtTxt('COCINA CRIOLLA',px+76,by-24,'700 4.4px Fredoka,sans-serif','#e8343a');dtOn.sazon=px>10&&px<W-130}
 function dtLupe(px,by){dtEdge(px,by-130,150,130,'#40e0e0');// Lupe Reyes: teal-framed windows with the LED rock screen above, white umbrellas, and the turquoise VW van
@@ -3606,9 +3623,15 @@ function dtBomba(px,by){dtEdge(px,by-120,100,120,'#ff40c0');// the passage with 
   for(let k=0;k<14;k++){x.fillStyle=['#ff5050','#ffd040','#40d0ff','#60e060','#ff70c0'][k%5];x.fillRect(px+70+hash(k*2.1)*12,by-80+hash(k*3.3)*60,4,4)}
   dtNeon('La bomba ay qué rica eh eh',px+50,by-110,'italic 600 6.4px Georgia,serif','#40a0ff');dtNeon('Me sube el ritmo por los pies',px+50,by-101,'italic 600 5.4px Georgia,serif','#40ff80');dtNeon('¡Bomba!',px+50,by-92,'italic 700 6px Georgia,serif','#ffd040');
   dtOn.bomba=px>10&&px<W-90}
-function dtAlas(px,by){dtEdge(px,by-110,110,110,'#60d0ff');// the wings mural: green and blue cotorra wings painted on a grey wall
-  x.fillStyle='#b8bcc8';x.fillRect(px,by-110,110,110);x.fillStyle='#2a6aa0';x.fillRect(px,by-110,110,8);
-  for(const s of[-1,1]){x.save();x.translate(px+55,by-50);x.scale(s,1);for(let k=0;k<7;k++){x.fillStyle=k<3?'#2a8a4a':k<5?'#3aa0a0':'#4ab8e8';x.beginPath();x.ellipse(10+k*6,-14-k*4,5,18,-1.1+k*.1,0,7);x.fill()}x.fillStyle='#1f7a3e';x.beginPath();x.ellipse(10,-10,10,7,-.6,0,7);x.fill();x.restore()}
+function dtAlas(px,by){dtEdge(px,by-110,110,110,'#60d0ff');// the wings mural: two big cotorra wings, green feathers with turquoise-blue tips, on a lavender-grey wall
+  x.fillStyle='#c4c2d2';x.fillRect(px,by-110,110,110);x.fillStyle='#b4b2c4';for(let q=0;q<110;q+=12)x.fillRect(px+q,by-110,1,110);x.fillStyle='#2a6aa0';x.fillRect(px,by-110,110,6);x.fillStyle='#a8a0a0';x.fillRect(px,by-8,110,8);
+  const fe=(x0,y0,a,L,w,c)=>{x.save();x.translate(x0,y0);x.rotate(a);x.fillStyle=c;x.beginPath();x.moveTo(0,-w/2);x.quadraticCurveTo(L*.6,-w*.75,L,0);x.quadraticCurveTo(L*.6,w*.75,0,w/2);x.fill();x.restore()};
+  for(const sd of[-1,1]){x.save();x.translate(px+55,by-74);x.scale(sd*1.12,1.12);
+    // long primaries hanging from the arm, longest at the tip
+    for(let k=0;k<9;k++){const u=k/8,ax=6+u*42,ay=-6-Math.sin(u*2.4)*22,a=Math.PI*.5-.25-u*.95,L=16+u*20;fe(ax,ay,a,L,6,'#3ab4d8');fe(ax,ay,a,L*.62,6.4,'#2fa0a8');fe(ax,ay,a,L*.36,6.6,'#2a8a4a')}
+    // coverts along the arm and the dark top edge
+    for(let k=0;k<8;k++){const u=k/7,ax=4+u*40,ay=-4-Math.sin(u*2.4)*20;fe(ax,ay,Math.PI*.5-.5-u*.7,9,5,k%2?'#2f9a4e':'#3aa85a')}
+    x.strokeStyle='#1f6a36';x.lineWidth=2;x.beginPath();for(let k=0;k<=10;k++){const u=k/10;x.lineTo(4+u*44,-6-Math.sin(u*2.4)*23)}x.stroke();x.restore()}
   dtOn.alas=px>10&&px<W-100}
 function dtAloft(px,by){dtEdge(px,by-190,120,190,'#ff4fd8');// the hotel: white, with bands of coloured LED lights at night
   x.fillStyle='#eceff4';x.fillRect(px,by-190,120,190);x.fillStyle='#c8ccd8';x.fillRect(px+86,by-200,34,10);dtTxt('aloft',px+103,by-195,'800 7px Fredoka,sans-serif','#3a3a48');
@@ -3626,11 +3649,15 @@ function dtLagoon(px,by){// the lagoon walk by the Convention Center: water, dan
   [40,150,236,560,660].forEach((q,k)=>dtPalm(px+q,by-12,80+(k%3)*12,1,dtNW>.3));dtOn.fuentes=px+390>40&&px+390<W-40}
 function dtPorte(px,by){dtEdge(px,by-170,190,170,'#ff4fd8');// the hotel entrance canopy glowing magenta, with DISTRITO T-Mobile on the building
   x.fillStyle='#d8d4cc';x.fillRect(px,by-170,190,170);x.fillStyle='#6a7aa0';for(let r=0;r<8;r++)for(let c=0;c<10;c++)x.fillRect(px+6+c*18,by-164+r*12,12,7);
-  x.fillStyle='#f0ecf4';x.fillRect(px-10,by-64,200,6);x.fillStyle='#e0208a';for(let q=0;q<11;q++)x.fillRect(px-6+q*19,by-58,3,58);dtNeon('DISTRITO T-Mobile',px+100,by-76,'700 9px Georgia,serif','#f4f4f0');
+  x.fillStyle='#f0ecf4';x.fillRect(px-10,by-64,200,6);x.fillStyle='#e0208a';for(let q=0;q<11;q++)x.fillRect(px-6+q*19,by-58,3,58);dtNeon('DISTRITO T-Mobile',px+100,by-76,'700 9px Georgia,serif','#f4f4f0');{const led=()=>{x.fillStyle='#40c8ff';x.fillRect(px,by-170,2.4,104);x.fillRect(px+187.6,by-170,2.4,104);x.fillRect(px,by-170,190,2)};led();dtN.push(led)}
   dtN.push(()=>{x.fillStyle='#ff4ac0';for(let q=0;q<11;q++)x.fillRect(px-6+q*19,by-58,3,58);x.fillStyle='#ffe0f4';x.fillRect(px-10,by-64,200,6);x.fillStyle='#ff9ad8';x.fillRect(px-10,by-58,200,2)})}
-function dtMetropol(px,by){dtEdge(px,by-120,120,120,'#ff6060');x.fillStyle='#3a3440';x.fillRect(px,by-120,120,120);x.fillStyle='#4a4450';for(let q=px+4;q<px+118;q+=10)x.fillRect(q,by-118,4,116);x.fillStyle='#2a2430';x.fillRect(px,by-124,120,4);
-  const win=()=>{x.fillStyle=dtNW>.3?'#ffcf8a':'#8aa0c0';x.fillRect(px+20,by-110,80,40);x.fillRect(px+20,by-50,80,50);x.strokeStyle='#2a2430';x.lineWidth=1;x.beginPath();for(let q=px+30;q<px+100;q+=10){x.moveTo(q,by-110);x.lineTo(q,by-70);x.moveTo(q,by-50);x.lineTo(q,by)}x.stroke();x.fillStyle='#5a3a2a';for(let k=0;k<4;k++){x.fillRect(px+24+k*20,by-18,10,2);x.fillRect(px+28+k*20,by-16,2,8)}};win();dtN.push(win);
-  x.fillStyle='#f4f4f0';x.fillRect(px+18,by-66,84,12);x.fillStyle='#8a1a20';x.fillRect(px+10,by-54,100,4);dtNeon('METROPOL',px+60,by-60,'800 8px Fredoka,sans-serif','#c8242a');dtLt(px+60,by-60,30,'#ff4040')}
+function dtMetropol(px,by){dtEdge(px,by-120,120,120,'#ff6060');// Metropol Restaurant & Bar: grey stone frame, tall glass, the red logo
+  x.fillStyle='#8a8c94';x.fillRect(px,by-120,120,120);x.fillStyle='#6a6c74';x.fillRect(px,by-120,120,5);x.fillRect(px,by-120,10,120);x.fillRect(px+110,by-120,10,120);x.fillStyle='#9a9ca4';x.fillRect(px+2,by-115,3,115);
+  const win=()=>{x.fillStyle=dtNW>.3?'#ffcf8a':'#3a4e6a';x.fillRect(px+16,by-110,88,36);x.fillRect(px+16,by-48,88,48);x.fillStyle=dtNW>.3?'#ffe0b0':'#5a7090';for(let q=0;q<4;q++)x.fillRect(px+18+q*22,by-108,4,32);x.strokeStyle='#4a4c54';x.lineWidth=1.2;x.beginPath();for(let q=px+38;q<px+104;q+=22){x.moveTo(q,by-110);x.lineTo(q,by-74);x.moveTo(q,by-48);x.lineTo(q,by)}x.stroke();if(dtNW>.3){x.fillStyle='#5a3a2a';for(let k=0;k<4;k++){x.fillRect(px+22+k*20,by-18,12,2);x.fillRect(px+27+k*20,by-16,2,8)}}};win();dtN.push(win);
+  x.fillStyle='#b8bac2';x.fillRect(px+12,by-72,96,22);x.fillStyle='#2a2c34';x.fillRect(px+6,by-50,108,3);
+  x.fillStyle='#d8242a';x.beginPath();x.moveTo(px+22,by-56);x.lineTo(px+25,by-67);x.lineTo(px+29,by-60);x.lineTo(px+33,by-67);x.lineTo(px+36,by-56);x.lineTo(px+32,by-56);x.lineTo(px+29,by-62);x.lineTo(px+26,by-56);x.fill();
+  dtNeon('METROPOL',px+72,by-64,'800 10px Fredoka,sans-serif','#b81c24');dtTxt('Restaurant & Bar',px+72,by-55,'600 4.4px Fredoka,sans-serif','#b81c24');
+  for(const q of[px+16,px+96]){x.fillStyle='#5a5c64';x.fillRect(q,by-8,10,8);x.fillStyle='#3f7a3a';x.beginPath();x.arc(q+5,by-9,5,Math.PI,0);x.fill()}dtLt(px+60,by-62,26,'#ff4040')}
 
 // obstacles: magenta steel trusses with string lights, LED video columns, or the white lattice of the zipline tower
 function dtObstacle(tr){const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
