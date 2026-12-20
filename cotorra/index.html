@@ -3423,7 +3423,7 @@ function bbBack(off){const o=off*.5;bbOn={};
   }
   for(let i=0;i<4;i++){const jx=wrap(120+i*260-o*.9+Math.sin(t/70+i)*8,1040)-40,jy=430+(i%3)*18+Math.sin(t/50+i)*3;if(jx>-20&&jx<W+20)bbAguaviva(jx,jy,.85,.7)}
   // now and then, on a dark night, Cofresí's sloop El Mosquito slips across the bay, now as a ghost ship
-  bbOn.cofresi=false;if(nightW()>.5){const sx=wrap(W+100-t*.3,2600)-100;if(sx>-60&&sx<W+60){bbCofresi(sx,446);bbOn.cofresi=sx>30&&sx<W-50}}
+  bbOn.cofresi=false;if(nightW()>.4){const sx=wrap(W+100-t*.3,2600)-100;if(sx>-60&&sx<W+60){const cl=v=>Math.max(0,Math.min(1,v)),ga=cl((W+60-sx)/170)*cl((sx+60)/140)*cl((nightW()-.4)/.25)*(.82+.18*Math.sin(t/23));if(ga>.01){x.save();x.globalAlpha*=ga;bbCofresi(sx,446);x.restore()}bbOn.cofresi=ga>.5&&sx>30&&sx<W-50}}
   // pelicans by day, fish jumping at night
   const dw=1-nightW();if(dw>.3){bbFragata(wrap(140-t*.25,W+200)-100,120+Math.sin(t/90)*14,t);for(let i=0;i<2;i++){const px=wrap(i*230-t*.5,W+140)-70,py=250+i*40+Math.sin(t/40+i)*6;bbPelican(px,py,t/8+i)}}
   if(nightW()>.4&&((t>>6)%5===0)){const ph=(t%64)/64,fx=wrap((t>>6)*97,W-60)+30,fy=430-Math.sin(ph*Math.PI)*16;x.fillStyle='#c8d8e8';x.beginPath();x.ellipse(fx+ph*20,fy,4,1.6,-Math.cos(ph*Math.PI)*.8,0,7);x.fill()}}
@@ -3548,7 +3548,7 @@ function bbSign(cx,fy){x.save();x.translate(cx,fy);x.scale(1.22,1.22);x.translat
   x.fillStyle='#ffffff';x.textAlign='center';x.textBaseline='middle';x.font='700 6.6px Fredoka,sans-serif';x.fillText('BAHÍAS BIOLUMINISCENTES',cx,fy-54);x.fillStyle='#9ff4ff';x.font='600 4.3px Fredoka,sans-serif';x.fillText('Mosquito · Laguna Grande · La Parguera',cx,fy-45.4);
   x.fillStyle='#5aeaff';for(let k=0;k<6;k++){x.beginPath();x.arc(cx-30+k*12,fy-40+Math.sin(t/14+k)*1,.9,0,7);x.fill()}x.restore()}
 // the glow: every movement in the water lights up blue-green
-function bbLights(nw,off){const gw=bbGlow();if(nw>.05&&cgSignX>-120&&cgSignX<W+40){x.save();x.globalAlpha=nw*.85;bbSign(cgSignX,GROUND+40);x.restore()}
+function bbLights(nw,off){const gw=bbGlow();if(cgSignX>-120&&cgSignX<W+40){x.save();x.globalAlpha=1;bbSign(cgSignX,GROUND+40);x.restore()}
   // Guayaba skimming the water stirs up sparkles
   if(st==='play'&&bird.y>GROUND-70&&gw>.05){for(let k=0;k<3;k++)bbSp.push({x:BX+(Math.random()-.5)*14,y:GROUND+2+Math.random()*12,vx:-(st==='play'?speed():.6)*(.6+Math.random()*.5),vy:-Math.random()*1.4,l:40});bbOn.skim=true}
   for(const p of bbSp){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;if(p.y>GROUND+20)p.vy=0;p.l--}bbSp=bbSp.filter(p=>p.l>0&&p.x>-10);
