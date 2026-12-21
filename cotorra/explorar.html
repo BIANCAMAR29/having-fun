@@ -2539,15 +2539,10 @@ function sbShade(cx,by,s,i){if(cx+50*s<-20||cx-50*s>W+20)return;sbF('#7a6a58',()
 // a pale grey trunk that splits low into a few big limbs, and a red carpet of fallen petals under it
 const SBFC=[[-46,-50,26,12],[-18,-60,30,14],[16,-61,30,14],[46,-52,26,12],[-66,-42,15,8],[66,-44,15,8],[0,-47,40,11],[-30,-44,22,9],[32,-45,22,9]];
 const SBFR=[[-50,-55,9,4.6],[-28,-66,10,5],[-4,-70,9,4.4],[20,-68,11,5],[44,-60,9,4.6],[-62,-46,7,3.6],[62,-48,7,3.8],[-14,-56,8,4],[30,-55,8,4],[6,-60,7,3.4],[-40,-48,7,3.4],[52,-50,6,3]];
-function sbFlamb(cx,by,s,i,bloom){if(cx+80*s<-20||cx-80*s>W+20)return;bloom=bloom==null?1:bloom;const sw=Math.sin(t/80+i)*1.2;
+// a Sabanera flamboyán: the shared tree (pale trunk, wide flat crown) at Sabanera's size, over its carpet of fallen petals
+function sbFlamb(cx,by,s,i,bloom){if(cx+80*s<-20||cx-80*s>W+20)return;
   x.fillStyle='rgba(200,46,30,.5)';x.beginPath();sbE(cx,by+1,48*s,3.2);x.fill();
-  sbF('#a39a8b',()=>{x.moveTo(cx-7*s,by);x.quadraticCurveTo(cx-3*s,by-14*s,cx-4*s,by-26*s);x.lineTo(cx+4*s,by-26*s);x.quadraticCurveTo(cx+3*s,by-14*s,cx+8*s,by);x.closePath()});
-  x.fillStyle='#857c6e';x.beginPath();x.moveTo(cx+2*s,by);x.quadraticCurveTo(cx+1.5*s,by-14*s,cx+2.2*s,by-26*s);x.lineTo(cx+4*s,by-26*s);x.quadraticCurveTo(cx+3*s,by-14*s,cx+8*s,by);x.fill();
-  x.strokeStyle='#a39a8b';x.lineCap='round';for(const[ex,ey,lw]of[[-40,-50,5],[-12,-56,4.4],[14,-57,4.4],[42,-50,5],[0,-44,3]]){x.lineWidth=lw*s;x.beginPath();x.moveTo(cx,by-24*s);x.quadraticCurveTo(cx+ex*.3*s,by-40*s,cx+ex*s+sw*.3,by+ey*s);x.stroke()}x.lineCap='butt';
-  const B=(L,dx,dy,k,c)=>{x.fillStyle=c;x.beginPath();for(const[u,v,rx,ry]of L)sbE(cx+u*s+sw*(-v/60)+dx,by+v*s+dy,rx*s*k,ry*s*k);x.fill()};
-  B(SBFC,0,3*s,1,'#3d7a36');nlOcc(()=>{x.beginPath();for(const[u,v,rx,ry]of SBFC)sbE(cx+u*s+sw*(-v/60),by+v*s,rx*s,ry*s*1.25)});
-  B(SBFC,0,0,1,'#5a9c42');B(SBFC.slice(0,6),-3*s,-4*s,.62,'#79b952');
-  if(bloom>0){const R=SBFR.slice(0,Math.round(SBFR.length*bloom));B(R,0,1.6*s,1.9,'#c42a1e');B(R,-1*s,-1.2*s,1.45,'#ec4426');B(R.slice(0,5),-2.4*s,-3.2*s,.9,'#f8663a')}}
+  flamb(cx,by,s*1.42,i*7+3,0,.6,false,0,0,true)}
 // petals drifting down from a flamboyán (seeded by the tree's own number, never by screen x)
 function sbPetals(cx,by,s,i){if(cx<-80||cx>W+80)return;x.fillStyle='#e8402a';for(let q=0;q<5;q++){const ph=(t*.6+hash(i*9.1+q*3.7)*300)%300/300,px=cx+(hash(i*4.3+q)*90-45)*s+Math.sin(t/25+q)*5-ph*14,py=by-60*s+ph*(60*s);if(ph<.95){x.beginPath();x.ellipse(px,py,1.6,1,t/12+q,0,7);x.fill()}}}
 // bamboo (bambú): a fountain of arching culms with drooping leaf masses, two flat greens
@@ -5495,34 +5490,36 @@ function cb6Sky(off){const dw=cb6Day();cb6DW=dw;if(dw<.01)return;const SP=sunPos
 let cb6DW=0;
 // far islands on the horizon (Cayo Norte, St. Thomas far off): pale, almost the colour of the sky
 function cb6Far(off){const P=1500,o=off*.06;x.fillStyle='#9ebfd3';for(let k=-1;k<2;k++){const s=k*P-wrap(o,P);for(const[a,w,h]of[[60,150,13],[300,70,7],[560,260,18],[930,110,9],[1180,190,14]]){const sx=s+a;if(sx>W||sx+w<0)continue;x.beginPath();x.moveTo(sx,301);x.quadraticCurveTo(sx+w*.25,300-h*1.3,sx+w*.5,300-h);x.quadraticCurveTo(sx+w*.78,300-h*.7,sx+w,301);x.fill()}}}
-// Culebra hills, design "parcho natural" (the real dry-forest pattern), painted once in the game's flat vector style:
-// open grassy tops with a few rocky outcrops, dense tree patches pooling in the gullies and along the foot (organic
-// two-tone clusters of different sizes), loose single bushes in the open, a few lone trees breaking the ridge line,
-// flat shade on the far flanks, haze at the foot, crisp white beaches in the coves and a few coconut palms by the shore
-function cb6Clump(cx,cy,r,dk,lt,sd){const n=3+(r/2.2|0),Q=[];for(let k=0;k<n;k++){const a=hash(sd+k*1.37)*6.283,d=Math.sqrt(hash(sd+k*2.11))*r*.75,q=r*(.46+hash(sd+k*3.7)*.28);Q.push([cx+Math.cos(a)*d*1.35,cy+Math.sin(a)*d*.55,q])}
-  x.fillStyle=dk;x.beginPath();for(const[a,b,q]of Q){x.moveTo(a+q,b);x.arc(a,b,q,0,7)}x.fill();
-  x.fillStyle=lt;x.beginPath();for(const[a,b,q]of Q){x.moveTo(a-q*.25+q*.7,b-q*.32);x.arc(a-q*.25,b-q*.32,q*.7,0,7)}x.fill()}
+// Culebra hills, design "entre B y C": B's natural read (dark monte pooling up the quebradas, grassy open tops, a
+// few loose trees) drawn with C's calm: the monte is ONE flat band per tone with a soft scalloped bush edge that
+// climbs each gully, two or three flat tones, no small marks; flat shade on the far flanks, haze at the foot, crisp
+// white beaches in the coves and a few coconut palms by the shore
+function cb6Clump(cx,cy,r,dk,lt,sd){const L=[[-.6,.2,.6+hash(sd+.3)*.12],[0,-.18,.78],[.58,.2,.56+hash(sd+.7)*.12]];x.fillStyle=dk;x.beginPath();for(const[u,v,q]of L){x.moveTo(cx+u*r+q*r,cy+v*r);x.arc(cx+u*r,cy+v*r,q*r,0,7)}x.fill();
+  x.fillStyle=lt;x.beginPath();x.moveTo(cx-r*.18+r*.56,cy-r*.42);x.arc(cx-r*.18,cy-r*.42,r*.56,0,7);x.fill()}
 function cb6Hill(s,P,base,pts,C){const ry=px=>base+cb6RY(pts,px,P),path=()=>{x.beginPath();x.moveTo(s,base+4);for(let px=0;px<=P;px+=3)x.lineTo(s+px,ry(px));x.lineTo(s+P,base+4);x.closePath()};
   const top=base+Math.min(...pts.map(p=>p[1])),sd=base*1.7+P*.013,sl=px=>ry(px+3)-ry(px-3);
   const peaks=[];for(let i=1;i<pts.length-1;i++){const ay=pts[i][1];if(ay<=pts[i-1][1]&&ay<=pts[i+1][1])peaks.push(i)}
+  // the quebradas: every low point of the ridge (the ends wrap), with how wide its valley is
+  const vals=[];for(let i=0;i<pts.length;i++){const a=pts[(i-1+pts.length)%pts.length][1],b=pts[(i+1)%pts.length][1],y=pts[i][1];if(y>=a&&y>=b||i===0||i===pts.length-1){const w=i===0?pts[1][0]:i===pts.length-1?P-pts[i-1][0]:Math.min(pts[i][0]-pts[i-1][0],pts[i+1][0]-pts[i][0]);vals.push([pts[i][0],w])}}
+  const gw=u=>{let m=0;for(const[v,w]of vals){const d=(u-v)/(w*C.gwid);m=Math.max(m,Math.exp(-d*d))}return m};
+  const nn=Math.max(2,Math.round(P/C.nl)),nz=u=>{const q=u/P*nn,i=Math.floor(q),t=q-i,e=t*t*(3-2*t),h=j=>hash((((j%nn)+nn)%nn)*3.17+sd);return h(i)+(h(i+1)-h(i))*e};
   const g=x.createLinearGradient(0,top,0,base);g.addColorStop(0,C.top);g.addColorStop(1,C.bot);x.fillStyle=g;path();x.fill();
   x.save();path();x.clip();
-  // rocky outcrops on the open upper slopes: soft grey-beige rounded slabs, lit on top
-  for(let k=0;k<C.nr;k++){const u=hash(k*4.3+sd)*P,hh=base-ry(u);if(hh<18)continue;const y=ry(u)+hh*(.18+hash(k*1.9+sd)*.25),w=3+hash(k*2.7+sd)*4;
-    x.fillStyle=C.rk;cb6Blob(s+u,y,w,w*.45,k+sd);x.fill();x.fillStyle=C.rk2;cb6Blob(s+u-.6,y-.8,w*.7,w*.25,k+sd+.5);x.fill()}
+  // a few big soft rock slabs on the open tops
+  for(let k=0;k<C.nr;k++){const u=hash(k*4.3+sd)*P,hh=base-ry(u);if(hh<24||gw(u)>.35)continue;const y=ry(u)+hh*(.2+hash(k*1.9+sd)*.15),w=5+hash(k*2.7+sd)*3;
+    x.fillStyle=C.rk;cb6Blob(s+u,y,w,w*.4,k+sd);x.fill();x.fillStyle=C.rk2;cb6Blob(s+u-.8,y-.9,w*.68,w*.2,k+sd+.5);x.fill()}
+  // the monte: flat bands whose top is a row of soft bush tops; thin on the open slopes, climbing high up each gully
+  C.bands.forEach(([f0,fg,col,lit],b)=>{const lv=u=>{const hh=base-ry(u);return base-hh*Math.min(.96,f0*(1-C.fv+C.fv*2*nz(u+b*37))+fg*gw(u))},edge=(dy)=>{x.beginPath();x.moveTo(s,base+4);x.lineTo(s,lv(0)+dy);
+      for(let u=0,k=0;u<P;k++){const w=C.bw*(.7+hash(k*1.9+b*5.3+sd)*.8),u2=Math.min(P,u+w),h=Math.min(w*.5,(base-lv(u))*.6+1);x.bezierCurveTo(s+u,lv(u)+dy-h,s+u2,lv(u2)+dy-h,s+u2,lv(u2)+dy);u=u2}
+      x.lineTo(s+P,base+4);x.closePath();x.fill()};
+    if(lit){x.fillStyle=lit;edge(0)}x.fillStyle=col;edge(lit?C.lip:0)});
   // flat shade: from each peak down its right flank to the next valley, inner edge a soft curve back to the foot
   x.fillStyle=C.sh;x.globalAlpha=C.sa;for(const i of peaks){const[a]=pts[i];let j=i+1;while(j<pts.length-1&&pts[j+1][1]>=pts[j][1])j++;const v=pts[j][0],hh=base-ry(a);
     x.beginPath();x.moveTo(s+a,ry(a));for(let px=a;px<=v;px+=3)x.lineTo(s+px,ry(px));x.lineTo(s+v,base+4);x.lineTo(s+a+(v-a)*.12,base+4);x.quadraticCurveTo(s+a-(v-a)*.06,base-hh*.45,s+a,ry(a));x.fill()}
   x.globalAlpha=1;
   const set=u=>sl(u)>.55?[C.cd2,C.cl2]:[C.cd,C.cl];
-  // tree patches pooling in each gully, widest at the foot and narrowing up the valley
-  for(let i=1;i<pts.length-1;i++){if(pts[i][1]<pts[i-1][1]||pts[i][1]<pts[i+1][1])continue;const vu=pts[i][0],sp=Math.min(pts[i][0]-pts[i-1][0],pts[i+1][0]-pts[i][0]);
-    for(let k=0;k<C.ng;k++){const t=k/C.ng,u=vu+(hash(k*1.3+i+sd)-.5)*sp*(1.1-t*.7),hh=base-ry(u);if(hh<6)continue;cb6Clump(s+u,base-2-t*hh*.85,C.gr*(1.3-t*.6)*(.7+hash(k*2.9+i+sd)*.6),...set(u),k*3.1+i+sd)}}
-  // a wooded band along the foot of the hills, broken into patches with open grass between them
-  for(let u=0,k=0;u<P;u+=C.fs*(.6+hash(k*5.1+sd)*.9),k++){const hh=base-ry(u);if(hh<6||hash(k*2.2+sd)<.3)continue;const n=1+(hash(k*7.3+sd)*3|0);
-    for(let q=0;q<n;q++)cb6Clump(s+u+q*C.gr*1.4,base-2-hh*(.12+hash(k+q*1.7+sd)*.22),C.gr*(.6+hash(k*3.3+q+sd)*.7),...set(u),k*1.9+q+sd)}
-  // loose single bushes dotted over the open grass
-  for(let k=0;k<C.nb;k++){const u=hash(k*6.7+sd)*P,hh=base-ry(u);if(hh<14)continue;cb6Clump(s+u,ry(u)+hh*(.15+hash(k*3.9+sd)*.4),2.4+hash(k*8.1+sd)*1.8,...set(u),k*5.3+sd)}
+  // a few loose trees out on the open grass, kept clear of the monte
+  for(let k=0;k<C.nb;k++){const u=hash(k*6.7+sd)*P,hh=base-ry(u);if(hh<20||gw(u)>.4)continue;cb6Clump(s+u,ry(u)+hh*(.28+hash(k*3.9+sd)*.2),C.br*(.85+hash(k*8.1+sd)*.3),...set(u),k*5.3+sd)}
   // haze at the foot of the hills (atmospheric perspective)
   const hz=x.createLinearGradient(0,base-20,0,base);hz.addColorStop(0,C.hz+'00');hz.addColorStop(1,C.hz+'99');x.fillStyle=hz;x.fillRect(s,base-20,P,24);
   x.restore();
@@ -5530,7 +5527,7 @@ function cb6Hill(s,P,base,pts,C){const ry=px=>base+cb6RY(pts,px,P),path=()=>{x.b
   x.strokeStyle=C.hi;x.globalAlpha=.45;x.lineWidth=1.2;x.beginPath();for(let px=0;px<=P;px+=3){const y=ry(px)+.7;px?x.lineTo(s+px,y):x.moveTo(s+px,y)}x.stroke();x.globalAlpha=1;
   // a few lone trees standing up above the ridge line: slim trunk, rounded two-tone crown
   for(let k=0,u=C.ls*.5;u<P;u+=C.ls*(.6+hash(k*4.4+sd)*.9),k++){const hh=base-ry(u);if(hh<16||hash(k*9.7+sd)<.35)continue;const y=ry(u)+1.5,h=4+hash(k*2.6+sd)*3;
-    x.strokeStyle=C.cd;x.lineWidth=.9;x.beginPath();x.moveTo(s+u,y+2);x.lineTo(s+u,y-h);x.stroke();cb6Clump(s+u,y-h-1.4,2.6+hash(k*1.1+sd)*1.2,...set(u),k*2.2+sd)}
+    x.strokeStyle=C.cd;x.lineWidth=.9;x.beginPath();x.moveTo(s+u,y+2);x.lineTo(s+u,y-h);x.stroke();cb6Clump(s+u,y-h-1.6,3+hash(k*1.1+sd)*1.2,...set(u),k*2.2+sd)}
   // crisp white beaches in the coves: a sand band that swells where the cove is deepest, a thin wet edge under it
   x.fillStyle='#f6f1df';x.beginPath();x.moveTo(s,300.6);for(let px=0;px<=P;px+=2){const h=cb6RY(pts,px,P);x.lineTo(s+px,300.2-Math.max(0,Math.min(1,(h+10)/7))*3)}x.lineTo(s+P,300.6);x.fill();
   // coconut palms where the beaches are
@@ -5540,8 +5537,8 @@ function cb6Hill(s,P,base,pts,C){const ry=px=>base+cb6RY(pts,px,P),path=()=>{x.b
 const CB6H1=[[0,0],[60,-22],[120,-46],[170,-38],[230,-58],[300,-30],[360,-8],[420,-14],[470,-40],[520,-62],[580,-44],[640,-20],[720,0]],
   CB6H2=[[0,0],[50,-12],[110,-30],[150,-24],[210,-8],[280,-2],[330,-20],[390,-34],[450,-16],[560,0]];
 function cb6Hills(off){
-  cb6Blit(cb6Cache('h1',720,82,226,()=>{for(const s of[-720,0,720])cb6Hill(s,720,300,CB6H1,{palm:0,tr:'#7a6248',pf:'#5a8a5a',top:'#aec094',bot:'#9cb898',sh:'#5f7c66',sa:.42,hi:'#eef0dc',hz:'#bcdcd6',rk:'#b8b4a0',rk2:'#d8d4c2',nr:9,cd:'#3c6a48',cl:'#66946a',cd2:'#3a6046',cl2:'#567e5a',gr:6,ng:8,fs:22,nb:9,ls:70})}),off*.12,720);
-  cb6Blit(cb6Cache('h2',560,50,260,()=>{for(const s of[-560,0,560])cb6Hill(s,560,302,CB6H2,{palm:0.55,tr:'#7a6248',pf:'#3f7a34',top:'#a4bc66',bot:'#8cae5a',sh:'#3f5c34',sa:.42,hi:'#f0ecc0',hz:'#a6d0bc',rk:'#b8ae90',rk2:'#dcd2b4',nr:7,cd:'#2c5a2a',cl:'#4e8a3a',cd2:'#224826',cl2:'#3a6a30',gr:6,ng:6,fs:20,nb:7,ls:60})}),off*.18,560)}
+  cb6Blit(cb6Cache('h1',720,82,226,()=>{for(const s of[-720,0,720])cb6Hill(s,720,300,CB6H1,{palm:0,tr:'#7a6248',pf:'#5a8a5a',top:'#a8c096',bot:'#98b896',sh:'#4a6e58',sa:.3,hi:'#eef4e0',hz:'#bcdcd6',rk:'#b8b4a0',rk2:'#d8d4c2',nr:0,cd:'#3c6a48',cl:'#66946a',cd2:'#3a6046',cl2:'#567e5a',gwid:.9,nl:90,fv:.2,bw:11,lip:1.4,bands:[[.42,.3,'#6a9a6e',0],[.2,.48,'#467852','#5e8e64']],nb:2,br:4.2,ls:120})}),off*.12,720);
+  cb6Blit(cb6Cache('h2',560,50,260,()=>{for(const s of[-560,0,560])cb6Hill(s,560,302,CB6H2,{palm:0.55,tr:'#7a6248',pf:'#3f7a34',top:'#a0c06a',bot:'#90b462',sh:'#2c5430',sa:.3,hi:'#eef6c4',hz:'#a6d0bc',rk:'#b8ae90',rk2:'#dcd2b4',nr:0,cd:'#2c5a2a',cl:'#4e8a3a',cd2:'#224826',cl2:'#3a6a30',gwid:.85,nl:80,fv:.2,bw:11,lip:1.4,bands:[[.4,.32,'#5e9444',0],[.18,.46,'#356c2e','#4c8a3c']],nb:2,br:4.6,ls:110})}),off*.18,560)}
 // the turquoise water: deep royal blue out by the horizon, azure, then turquoise and glassy aqua over the white sand
 function cb6Sea(off){const sg=x.createLinearGradient(0,300,0,462);sg.addColorStop(0,'#0b4c98');sg.addColorStop(.1,'#1262b4');sg.addColorStop(.26,'#1a86cf');sg.addColorStop(.42,'#14a9d2');sg.addColorStop(.58,'#1fc6cf');sg.addColorStop(.74,'#4fdcd2');sg.addColorStop(.88,'#9aeedf');sg.addColorStop(1,'#cdf7ea');x.fillStyle=sg;x.fillRect(-20,300,W+40,170);
   {const o=off*.3,E=(y0,a,ph,px)=>y0+a*Math.sin((px+o)/61+ph)+a*.45*Math.sin((px+o)/23+ph*2.3),B=[[300,'rgba(9,62,140,.42)'],[322,'rgba(24,120,200,.26)'],[360,'rgba(22,178,206,.22)'],[406,'rgba(110,226,214,.3)'],[470,'']];
@@ -5577,9 +5574,7 @@ function cb6Uva(cx,cy,r,sd){for(let k=0;k<15;k++){const a=hash(sd*3.1+k*1.7)*Mat
     x.fillStyle=red?'#b8503a':k%3?'#4f9a3c':'#3a7c30';x.beginPath();x.arc(lx,ly,lr,0,7);x.fill();x.fillStyle=red?'#d87a52':'#74bc58';x.beginPath();x.arc(lx-lr*.25,ly-lr*.25,lr*.55,0,7);x.fill();x.strokeStyle=red?'#f0b090':'#c84a4a88';x.lineWidth=.45;x.beginPath();x.moveTo(lx,ly+lr*.8);x.lineTo(lx,ly-lr*.6);x.stroke()}
   x.fillStyle='#8ab84a';for(let k=0;k<5;k++){x.beginPath();x.arc(cx-r*.4+k*2,cy-r*.1+(k%2)*2.4,1,0,7);x.fill()}}
 // a flamboyán in full bloom (the red tree by the canal in Dewey)
-function cb6Flamboyan(fx,by,sc){x.strokeStyle='#5a4030';x.lineWidth=3*sc;x.lineCap='round';x.beginPath();x.moveTo(fx,by);x.lineTo(fx,by-30*sc);x.moveTo(fx,by-24*sc);x.lineTo(fx-16*sc,by-40*sc);x.moveTo(fx,by-26*sc);x.lineTo(fx+18*sc,by-42*sc);x.stroke();x.lineCap='butt';
-  for(let k=0;k<26;k++){const q=hash(k*1.7)*2-1,ax=fx+q*36*sc,ay=by-44*sc-(1-q*q)*10*sc+hash(k*3.3)*8*sc,r=(5+hash(k*2.2)*4)*sc;x.fillStyle=k%4?'#3e8a36':'#2f6e2c';x.beginPath();x.arc(ax,ay+2*sc,r,0,7);x.fill()}
-  for(let k=0;k<44;k++){const q=hash(k*4.9+1)*2-1,ax=fx+q*36*sc,ay=by-46*sc-(1-q*q)*10*sc+hash(k*6.1)*9*sc;x.fillStyle=k%3?'#f0421e':k%5?'#ff7a2a':'#c8241a';x.beginPath();x.arc(ax,ay,(1.8+hash(k*8.1)*1.6)*sc,0,7);x.fill()}}
+function cb6Flamboyan(fx,by,sc){flamb(fx,by,1.1*sc,47,.05,.5,true)}
 // buganvilla spilling over walls and fences
 function cb6Bugan(bx,by,w,h,sd){for(let k=0;k<Math.round(w*h/14);k++){const ax=bx+hash(sd+k*1.31)*w,ay=by-hash(sd*2+k*2.17)*h*(1-Math.abs(ax-bx-w/2)/w*.6);x.fillStyle=hash(sd+k*3.7)<.3?'#3e8a36':k%3?'#e0309a':'#ff5ab8';x.beginPath();x.arc(ax,ay,1.3+hash(k*4.3+sd)*1.2,0,7);x.fill()}}
 // palms and the flamboyán seen over the rooftops of Dewey
@@ -8516,13 +8511,7 @@ function rnV_pasto(px,by){const L=100;x.fillStyle='#6fb84c';x.beginPath();x.move
   x.fillStyle='#b0aca2';for(let q=px+2;q<px+L;q+=12)x.fillRect(q,by-14,1.6,13);x.strokeStyle='#5a5a5a';x.lineWidth=.35;x.beginPath();for(const dy of[-12,-8,-4]){x.moveTo(px+2,by+dy);for(let q=px+14;q<px+L;q+=12)x.quadraticCurveTo(q-6,by+dy+.8,q,by+dy)}x.stroke();
   if(px>10&&px<W-60)rnOn.caballos=true}
 // a flamboyán in full bloom: a flat umbrella crown, red-orange over a band of green, the branches showing under it
-function rnV_flamboyan(fx,by){x.fillStyle='#6a5a4a';x.beginPath();x.moveTo(fx-3,by);x.quadraticCurveTo(fx-2,by-16,fx-1,by-22);x.lineTo(fx+2,by-22);x.quadraticCurveTo(fx+2,by-12,fx+4,by);x.fill();
-  x.strokeStyle='#6a5a4a';x.lineWidth=2;x.lineCap='round';x.beginPath();x.moveTo(fx,by-21);x.quadraticCurveTo(fx-10,by-28,fx-22,by-32);x.moveTo(fx+1,by-21);x.quadraticCurveTo(fx+12,by-27,fx+24,by-33);x.moveTo(fx,by-22);x.lineTo(fx+2,by-34);x.stroke();x.lineCap='butt';
-  x.fillStyle='#3f7a3a';x.beginPath();x.ellipse(fx,by-34,34,6,0,0,7);x.fill();
-  x.fillStyle='#e0402a';for(const[dx,dy,rx,ry]of[[-18,-40,16,7],[2,-44,20,8],[20,-39,15,7],[-2,-37,30,6]]){x.beginPath();x.ellipse(fx+dx,by+dy,rx,ry,0,0,7);x.fill()}
-  x.fillStyle='#f2683a';for(const[dx,dy,rx,ry]of[[-14,-43,8,3],[6,-48,10,3.4],[22,-42,6,2.6]]){x.beginPath();x.ellipse(fx+dx,by+dy,rx,ry,0,0,7);x.fill()}
-  x.fillStyle='#b82a22';for(const[dx,dy,rx]of[[-26,-35,6],[10,-35,8],[28,-35,5]]){x.beginPath();x.ellipse(fx+dx,by+dy,rx,1.8,0,0,7);x.fill()}
-  x.fillStyle='#e0402a';for(let k=0;k<6;k++)x.fillRect(fx-18+k*7+hash(k*2.9)*3,by-1-hash(k*1.3)*2,1.4,.9);
+function rnV_flamboyan(fx,by){flamb(fx,by,.95,50,0,.5,true);
   if(fx>20&&fx<W-20)rnOn.flamboyan=true}
 function rnStrip(off){const o=off*1.3;rnR.length=0;wOff=o;wP=RNP;rnFaroX=-999;
   for(let k=-1;k<2;k++){const base=k*RNP-wrap(o,RNP);if(base-200>W+20||base+RNP+200<-20)continue;const at=(lx,fn,w)=>{const px=base+lx;if(px>-w&&px<W+w)fn(px)};
@@ -9550,57 +9539,133 @@ const gdtHook=(A,k)=>{A.push=function(...a){const i=this.length;for(const v of a
 const gdtCut=f=>{if(gdtRec)gdtSeq.push([3,f,x.getTransform()])},gdtSil=f=>{if(gdtRec)gdtSeq.push([4,f,x.getTransform()])};
 function gdtHoist(s0){const S=[],O=[];for(let k=s0;k<gdtSeq.length;k++)(gdtSeq[k][0]===2||gdtSeq[k][0]===4?S:O).push(gdtSeq[k]);if(!S.length)return;gdtSeq.length=s0;for(const e of S)gdtSeq.push(e);for(const e of O)gdtSeq.push(e)}
 
-// ── Flamboyán (Delonix regia), one shared drawing: "súper bellos, bien verde", in bloom all year because it's iconic ──
-// Placed only on maps where flamboyanes really grow (San Juan, Caguas, Culebra, Ponce, Rincón, Mayagüez).
-// Flat clean style: a wide umbrella crown of rounded clumps in 3 greens, red-orange bloom clumps in 3 tones with a few
-// yellow-orange accents, a dark spreading trunk, optional fallen petals, a soft sway. No speckles, no leaf-by-leaf.
+// ── Flamboyán (Delonix regia), one shared drawing, in bloom all year because it's iconic ──
+// Placed only on maps where flamboyanes really grow (San Juan, Caguas, Culebra, Ponce, Rincón, Mayagüez, Sabanera).
+// Drawn from the real tree (her Sabanera photos): a WIDE flat-topped umbrella crown, 2–3× wider than tall, in slightly
+// drooping tiers; fine feathery green under and between the bloom; the scarlet bloom sits on top and on the outer edges;
+// a short, pale grey-brown trunk that splits low into long, almost horizontal arms you see under the crown; a few dark pods.
+// Flat clean game style: smooth unified shapes, 2–3 tones per colour, no speckles, no leaf-by-leaf.
 //   flamb(fx,by,s,sd,tn,sw,pt,hz,hc,nl)
-//   fx,by base of the trunk; s scale (1 = 84 px wide, 56 tall); sd seed (NEVER the screen x: use the strip position);
+//   fx,by base of the trunk; s scale (1 ≈ 110 px wide); sd seed (NEVER the screen x: use the strip position);
 //   tn bloom tint 0 scarlet … 1 orange; sw sway 0…1; pt fallen petals; hz 0…1 haze toward hc ([r,g,b], the map's far colour);
 //   nl true on maps with the nl* night layer: the crown and trunk cut away the lights recorded behind them.
 // Night: the map's own landLight tint dims it like everything else, so it needs no night code of its own.
+// Design F "Racimos con caída"
 const flbPal={};
 function flbP(tn,hz,hc){hz=Math.round((hz||0)*20)/20;const k=tn+'|'+hz+'|'+(hc||''),c=flbPal[k];if(c)return c;
-  const F=a=>{const m=mix(a,hc||[160,200,190],hz||0);return'rgb('+m+')'},T=(a,b)=>F(mix(a,b,tn));
-  return flbPal[k]={trunk:F([84,62,48]),trunkL:F([122,96,76]),br:F([70,52,42]),g0:F([40,98,48]),g1:F([58,132,60]),g2:F([96,172,78]),
-    r0:T([176,34,30],[196,62,24]),r1:T([226,58,38],[240,104,36]),r2:T([255,112,62],[255,150,64]),y:T([255,176,58],[255,200,80]),pet:T([214,52,36],[230,96,40])}}
-// the crown layout in units of s, one per seed (cached): [x,y,r] clumps per tone. The crown is a row of rounded lobes;
-// most carry a patch of bloom on top, a few stay all green, so the tree reads green AND red.
-const flbL={};
-function flbLay(sd){const k=Math.abs(Math.round(sd))%61;let L=flbL[k];if(L)return L;const h=i=>hash(k*7.31+i*1.93);L={g0:[],g1:[],g2:[],r0:[],r1:[],r2:[],y:[]};
-  for(let i=0;i<9;i++){const u=-1+i/4;L.g0.push([u*37+h(i)*2-1,-29.5+h(i+5)*1.5,6.5+h(i+10)*2])}
-  const lobe=(lx,ly,r,i)=>{L.g1.push([lx,ly,r]);if(h(i+200)<.3){L.g2.push([lx-r*.3,ly-r*.35,r*.48]);return}
-    const pr=r*(.84+h(i+210)*.22),px=lx+(h(i+220)-.5)*r*.5,py=ly-r*.3,sg=h(i+250)<.5?-1:1;
-    L.r0.push([px,py+1.8,pr*1.22,pr*.66]);L.r1.push([px,py,pr*1.12,pr*.56]);L.r1.push([px+sg*pr*.5,py-pr*.32,pr*.62,pr*.42]);L.r2.push([px-sg*pr*.15,py-pr*.42,pr*.6,pr*.2]);
-    if(h(i+230)<.5)L.y.push([px+sg*pr*.55,py+pr*.1,1.3,.6])};
-  for(let i=0;i<9;i++){const u=-1+i/4;lobe(u*35+(h(i+20)-.5)*4,-35-(1-u*u)*5+(h(i+30)-.5)*2,9.5+h(i+40)*2.5,i)}
-  for(let i=0;i<4;i++){const u=-.66+i*.44;lobe(u*26+(h(i+50)-.5)*5,-43-(1-u*u)*3,8+h(i+60)*2,i+20)}
-  return flbL[k]=L}
-// the tree in local units (base of the trunk at 0,0), petals included: drawn once into a sprite per variant
-function flbDraw(sd,P,L,pt){const B=(a,c)=>{x.fillStyle=c;x.beginPath();for(const[dx,dy,r,q]of a){x.moveTo(dx+r,dy);if(q)x.ellipse(dx,dy,r,q,0,0,7);else x.arc(dx,dy,r,0,7)}x.fill()};
+  // tn 2 = flamboyán amarillo (golden yellow-orange), the real PR variety
+  const F=a=>{const m=mix(a,hc||[160,200,190],hz||0);return'rgb('+m+')'},Y=tn>=2,T=(a,b,c)=>F(Y?c:mix(a,b,tn));
+  return flbPal[k]={trunk:F([124,108,94]),trunkL:F([162,146,128]),br:F([84,70,62]),pod:F([70,52,40]),g0:F([46,104,50]),g1:F([76,146,62]),g2:F([126,190,84]),
+    r0:T([184,48,26],[196,72,24],[226,124,26]),r1:T([232,64,31],[242,98,40],[245,181,42]),r2:T([255,122,60],[255,150,72],[255,220,112]),pet:T([222,58,32],[234,98,40],[240,160,36])}}
+// a tapered limb along a quadratic curve, filled (w0 at the fork, w1 at the tip)
+function flbArm(x0,y0,cx,cy,ex,ey,w0,w1){const n=8,A=[],B=[];for(let i=0;i<=n;i++){const u=i/n,a=1-u,px=a*a*x0+2*a*u*cx+u*u*ex,py=a*a*y0+2*a*u*cy+u*u*ey,
+  tx=2*a*(cx-x0)+2*u*(ex-cx),ty=2*a*(cy-y0)+2*u*(ey-cy),l=Math.hypot(tx,ty)||1,w=(w0+(w1-w0)*u)/2;A.push([px-ty/l*w,py+tx/l*w]);B.push([px+ty/l*w,py-tx/l*w])}
+  x.moveTo(A[0][0],A[0][1]);for(const p of A)x.lineTo(p[0],p[1]);for(let i=B.length-1;i>=0;i--)x.lineTo(B[i][0],B[i][1]);x.closePath()}
+// one crown tier as a closed path: a flat dome on top (scalloped into soft bumps) and a drooping scalloped belly under it.
+// p=[cx,cy,hw,ht,dr,us] (us: the bump joints from -1 to 1); k shrinks it, dy moves it; lo=true traces only the top edge
+// and closes it along a wavy line cut at `cut` (0 top … 1 rim) for the bloom cap
+function flbTier(p,k,dy,cut,amp){const[cx,cy0,hw0,ht0,dr0,us]=p,cy=cy0+dy,hw=hw0*k,ht=ht0*k,dr=dr0*k,a=amp==null?1.6:amp,
+  tp=u=>cy-ht*(1-.8*Math.pow(Math.abs(u),3)),bt=u=>cy+dr*(1-.85*u*u),cl=u=>cut==null?bt(u):cy-ht*cut*(1-u*u)+dr*.15*u*u,
+  cap=(sg,ya,yb)=>{const e=(yb-ya)*.55;x.bezierCurveTo(cx+sg*(hw+e),ya,cx+sg*(hw+e),yb,cx+sg*hw,yb)};
+  x.moveTo(cx-hw,tp(-1));
+  for(let i=1;i<us.length;i++){const u0=us[i-1],u1=us[i],um=(u0+u1)/2;x.quadraticCurveTo(cx+um*hw,tp(um)-a*2*(1-Math.abs(um)*.4),cx+u1*hw,tp(u1))}
+  cap(1,tp(1),cl(1));const b=cut==null?2.2:2.6;
+  for(let i=us.length-1;i>0;i--){const u0=us[i],u1=us[i-1],um=(u0+u1)/2;x.quadraticCurveTo(cx+um*hw,cl(um)+a*b,cx+u1*hw,cl(u1))}
+  cap(-1,cl(-1),tp(-1));x.closePath()}
+// feathery fronds hanging from a tier's belly: soft drooping leaf shapes, one flat tone
+function flbFr(p,n,sd,len){const[cx,cy,hw,,dr]=p;for(let i=0;i<n;i++){const u=-.88+1.76*(i+.5)/n+(hash(sd*3.3+i*1.7)-.5)*.14,ex=cx+u*hw,ey=cy+dr*(1-.85*u*u),
+  l=len*(.7+hash(sd+i*2.9)*.5),ro=Math.PI/2+u*.8;x.moveTo(ex,ey);x.ellipse(ex+Math.cos(ro)*l*.45,ey+Math.sin(ro)*l*.45,l*.55,l*.24,ro,Math.PI,Math.PI*3)}}
+// sunlit tops of the bloom bumps: thin flat crescents just inside each bump
+function flbHi(p,k,dy){const[cx,cy0,hw0,ht0,,us]=p,cy=cy0+dy,hw=hw0*k,ht=ht0*k;for(let i=1;i<us.length;i+=1){const um=(us[i-1]+us[i])/2;if(Math.abs(um)>.9)continue;
+  const w=(us[i]-us[i-1])*hw*.3,px=cx+um*hw-w*.3,py=cy-ht*(1-.8*Math.pow(Math.abs(um),3))-1.6*(1-Math.abs(um)*.4)+2.1;x.moveTo(px+w,py);x.ellipse(px,py,w,Math.min(1.1,w*.3),0,0,7)}}
+const flbJ=(sd,n,j)=>{const a=[-1];for(let i=1;i<n;i++)a.push(-1+2*i/n+(hash(sd*5.7+i*3.1)-.5)*j*2/n);a.push(1);return a};
+// shared bits of flbDraw: fallen petals, the trunk with its arms, the pods
+function flbBase(sd,P,L,pt){
   // fallen petals on the ground under the crown
-  if(pt){x.fillStyle=P.pet;x.beginPath();for(let i=0;i<7;i++){const q=hash(sd*3.1+i*2.7)*2-1,pr=1+hash(sd+i*5.3)*.8;x.moveTo(q*40+pr*1.6,1+hash(sd*1.7+i)*2);x.ellipse(q*40,1+hash(sd*1.7+i)*2,pr*1.6,pr*.55,0,0,7)}x.fill()}
-  // trunk: short, dark and flaring, forking low into wide spreading branches
-  x.fillStyle=P.trunk;x.beginPath();x.moveTo(-4.5,0);x.quadraticCurveTo(-2.4,-8,-2.2,-15);x.lineTo(2.4,-15);x.quadraticCurveTo(2.6,-8,5,0);x.fill();
-  x.fillStyle=P.trunkL;x.beginPath();x.moveTo(-3.6,0);x.quadraticCurveTo(-1.8,-8,-1.6,-14);x.lineTo(-.4,-14);x.quadraticCurveTo(-.6,-7,-1.2,0);x.fill();
-  x.strokeStyle=P.br;x.lineCap='round';x.lineWidth=3;x.beginPath();x.moveTo(-1,-14);x.quadraticCurveTo(-10,-20,-24,-28);x.moveTo(1,-14);x.quadraticCurveTo(11,-21,26,-28);x.stroke();
-  x.lineWidth=2;x.beginPath();x.moveTo(-1,-15);x.quadraticCurveTo(-4,-24,-9,-31);x.moveTo(1,-15);x.quadraticCurveTo(5,-24,10,-32);x.moveTo(-14,-23);x.lineTo(-17,-31);x.moveTo(16,-23);x.lineTo(20,-31);x.stroke();x.lineCap='butt';
-  // the crown, back to front: shade green, body green, sunlit green, then the bloom on top
-  B(L.g0,P.g0);B(L.g1,P.g1);B(L.g2,P.g2);B(L.r0,P.r0);B(L.r1,P.r1);B(L.r2,P.r2);B(L.y,P.y)}
+  if(pt){x.fillStyle=P.pet;x.beginPath();for(let i=0;i<8;i++){const q=hash(sd*3.1+i*2.7)*2-1,pr=1+hash(sd+i*5.3)*.8;x.moveTo(q*44+pr*1.6,1+hash(sd*1.7+i)*2);x.ellipse(q*44,1+hash(sd*1.7+i)*2,pr*1.6,pr*.55,0,0,7)}x.fill()}
+  const ln=L.ln,fk=L.fk,fx=ln*.7;
+  // the arms behind (darker), then the trunk, then the arms in front
+  x.fillStyle=P.br;for(const a of L.back){x.beginPath();flbArm(fx,-fk+1,a[0],a[1],a[2],a[3],a[4],a[5]);x.fill()}
+  x.fillStyle=P.trunk;x.beginPath();x.moveTo(-7,0);x.quadraticCurveTo(-3.4,-1.5,-3.2+fx*.5,-fk*.5);x.lineTo(fx-3,-fk);x.lineTo(fx+3,-fk);x.quadraticCurveTo(3.4+fx*.5,-fk*.5,3.6,-1.5);x.quadraticCurveTo(5,-.3,7.5,0);x.closePath();x.fill();
+  for(const a of L.arms){x.beginPath();flbArm(fx,-fk+1,a[0],a[1],a[2],a[3],a[4],a[5]);x.fill()}
+  // sunlit left side of the trunk and the top of each front arm
+  x.fillStyle=P.trunkL;x.beginPath();x.moveTo(-5.5,0);x.quadraticCurveTo(-2.8,-1.5,-2.6+fx*.5,-fk*.5);x.lineTo(fx-2.4,-fk+.5);x.lineTo(fx-1,-fk+.5);x.quadraticCurveTo(-1+fx*.5,-fk*.5,-2.5,0);x.closePath();x.fill();
+  for(const a of L.arms){const q=.32,r=1-q,sx=r*r*fx+2*r*q*a[0]+q*q*a[2],sy=r*r*(1-fk)+2*r*q*a[1]+q*q*a[3];x.beginPath();flbArm(sx,sy-.7,(sx+a[2])/2+(a[0]-sx)*.3,(sy+a[3])/2+(a[1]-sy)*.3-.7,a[2],a[3]-.6,a[4]*.3,a[5]*.3);x.fill()}}
+function flbPods(P,L){x.strokeStyle=P.pod;x.lineCap='round';x.lineWidth=1.3;x.beginPath();for(const[px,py,l]of L.pods){x.moveTo(px,py);x.quadraticCurveTo(px+1.6,py+l*.5,px+.6,py+l)}x.stroke();x.lineCap='butt'}
+const flbL={};
+// shared puff crown (D/E): many small round flower clusters on a wide dome, laid row by row from the bottom up so the
+// upper puffs overlap the lower ones; holes low in the crown show the limbs; green fern puffs peek in the lower crown.
+function flbPuffLay(sd,o){const k=Math.abs(Math.round(sd))%61;let L=flbL[k];if(L)return L;const h=i=>hash(k*7.31+i*1.93);
+  const ln=(h(1)-.5)*o.lean,cx=(h(4)-.5)*6,rx=o.rx+h(2)*5,ry=o.ry,cy=o.cy,n=o.n,f=h(5)<.5?-1:1;
+  const dp=px=>o.droop?o.droop*Math.pow(Math.min(1,Math.abs((px-cx)/rx)),2.2):0;
+  const top=px=>{const a=Math.min(1,Math.abs((px-cx)/rx));return cy-ry*Math.pow(1-Math.pow(a,n),1/n)},bot=px=>{const u=(px-cx)/rx;return cy+o.dr*(1-u*u)};
+  // puffs on a jittered grid inside the dome: big near the top, smaller at the rim and underneath
+  const P=[];let q=0;for(let gy=cy-ry-2;gy<cy+o.dr+2;gy+=4.4)for(let gx=cx-rx;gx<=cx+rx;gx+=5.6){q++;
+    const px=gx+(h(100+q)-.5)*4.4+(Math.round((gy-cy)/4.4)%2)*2.8,py=gy+(h(200+q)-.5)*3,tp=top(px),bt=bot(px);
+    if(Math.abs(px-cx)>rx-1.5||py<tp+1.4||py>bt+.5)continue;
+    const d=(py-tp)/Math.max(1,bt-tp),u=Math.abs((px-cx)/rx);                      // 0 at the top skin … 1 at the belly
+    if(d>.62&&u<.6&&h(300+q)<.42)continue;                                         // a hole: the limbs and sky show through
+    const r=(5.8-d*1.6-u*1.5)*(.85+h(400+q)*.3),g=d>.5&&h(500+q)<.28;if(d>.78&&!g&&h(800+q)<.6)continue;             // g: a tuft of fern leaves instead of flowers
+    P.push([px,py+dp(px),r,g?1:0,!g&&py-r<tp+1.6&&h(600+q)<.75?1:0,d])}
+  P.sort((a,b)=>b[5]-a[5]);                                                          // underneath first, the sunlit skin last
+  L={ln,fk:o.fk+h(3)*3,P,cx,cy,rx,ry,dr:o.dr,
+    back:[[f*-6,o.cy+4,f*-14,o.cy-2,3.4,1.3],[f*8,o.cy+2,f*20,o.cy-4,3,1.2]],
+    arms:o.arms.map(a=>[a[0],a[1],a[2]+(h(30+a[2])-.5)*4,a[3],a[4],a[5]]),
+    twigs:o.twigs,tips:o.tips||[],
+    // draping: flower sprays and fern fronds hanging below the rim, longer toward the outer edges
+    cur:o.droop?[-.97,-.87,-.76,-.63,-.48,-.34,.38,.52,.66,.78,.88,.97].map((u,i)=>{const px=cx+u*rx*.94,a=Math.abs(u),n=2+Math.round(a*2.6+h(900+i)),y0=bot(px)+dp(px)-.6,c=[];
+      for(let j=0;j<n;j++)c.push([px+Math.sign(u)*j*(.6+a*.9)+(h(910+i+j)-.5)*.8,y0+j*2.3,(3.8-j*.5)*(.88+h(920+i+j)*.2)]);return c}):[],
+    fr:o.droop?Array.from({length:14},(_,i)=>{const u=-.95+1.9*(i+.5)/14+(h(950+i)-.5)*.08,px=cx+u*rx*.9;return[px,bot(px)+dp(px)-.4,(6+Math.abs(u)*5)*(.8+h(960+i)*.4),Math.PI/2+u*.45]}):null,
+    pods:[[cx-rx*.62+h(11)*8,cy+o.dr*.6,7+h(12)*3],[cx+rx*.35+h(13)*10,cy+o.dr*.7,6+h(14)*3],[cx-4+h(15)*8,cy+o.dr*.5,5.5]]};
+  return flbL[k]=L}
+function flbPuffDraw(sd,P,L,pt){
+  // the shade and the red carpet of fallen petals on the grass under it
+  if(pt){x.fillStyle='rgba(20,40,20,.16)';x.beginPath();x.ellipse(L.cx*.5,1.2,L.rx*.9,3.4,0,0,7);x.fill();
+    x.fillStyle=P.pet;x.globalAlpha=.55;x.beginPath();x.ellipse(L.cx*.4,1.4,L.rx*.7,2.2,0,0,7);x.fill();x.globalAlpha=1;
+    x.beginPath();for(let i=0;i<9;i++){const u=hash(sd*3.1+i*2.7)*2-1,pr=1+hash(sd+i*5.3)*.7,py=1+hash(sd*1.7+i)*2.4;x.moveTo(u*L.rx+pr*1.6,py);x.ellipse(u*L.rx,py,pr*1.6,pr*.55,0,0,7)}x.fill()}
+  // root flare
+  x.fillStyle=P.br;x.beginPath();x.moveTo(-12,.6);x.quadraticCurveTo(-8,-1.4,-5,-4);x.lineTo(5,-4);x.quadraticCurveTo(8,-1.6,12.5,.6);x.quadraticCurveTo(6,-.2,0,.4);x.quadraticCurveTo(-6,-.2,-12,.6);x.fill();
+  flbBase(sd,P,L,false);
+  // thinner branches climbing from the limbs into the crown (seen through the holes)
+  x.strokeStyle=P.br;x.lineCap='round';x.lineWidth=1.5;x.beginPath();for(const[a,b,c,d]of L.twigs){x.moveTo(a*.85,b);x.quadraticCurveTo((a+c)/2,b-2,c,d)}x.stroke();x.lineCap='butt';
+  // green fern fringe under the crown
+  if(L.tips.length){x.fillStyle=P.trunk;for(const a of L.tips){x.beginPath();flbArm(a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7]);x.fill()}}
+  if(L.fr){x.fillStyle=P.g1;x.beginPath();for(const[a,b,l,ro]of L.fr){x.moveTo(a,b);x.ellipse(a+Math.cos(ro)*l*.45,b+Math.sin(ro)*l*.45,l*.55,l*.17,ro,Math.PI,Math.PI*3)}x.fill();
+    x.fillStyle=P.r0;x.beginPath();for(const c of L.cur)for(const[a,b,r]of c){x.moveTo(a+r,b+.8);x.arc(a,b+.8,r,0,7)}x.fill();
+    x.fillStyle=P.r1;x.beginPath();for(const c of L.cur)for(const[a,b,r]of c){x.moveTo(a-.3+r*.82,b-.2);x.arc(a-.3,b-.2,r*.82,0,7)}x.fill()}
+  x.fillStyle=P.g0;x.beginPath();if(!L.fr)flbFr([L.cx,L.cy+L.dr*.6,L.rx*.84,0,1],9,sd,6.5);for(const[a,b,r,,,d]of L.P)if(d>.35){x.moveTo(a+r*1.05,b+1.8);x.arc(a,b+1.8,r*1.05,0,7)}x.fill();
+  flbPods(P,L);
+  // the puffs, underneath first: a shade disc, the body, and on the top skin a sunlit cap; fern tufts in between
+  for(const[a,b,r,g,hi,d]of L.P){if(g){x.fillStyle=P.g0;x.beginPath();for(let i=-1;i<2;i++){const ro=Math.PI/2+i*.75,l=r*1.25;x.moveTo(a,b-r*.3);x.ellipse(a+Math.cos(ro)*l*.4,b-r*.3+Math.sin(ro)*l*.4,l*.55,l*.2,ro,0,7)}x.fill();
+      x.fillStyle=P.g1;x.beginPath();x.moveTo(a+r*.75,b-r*.35);x.ellipse(a,b-r*.35,r*.75,r*.5,0,0,7);x.fill();continue}
+    x.fillStyle=P.r0;x.beginPath();x.arc(a,b+1,r,0,7);x.fill();
+    if(d<.72){x.fillStyle=P.r1;x.beginPath();x.arc(a-.2,b-.5,r*.9,0,7);x.fill()}
+    if(hi&&r>4.4){x.fillStyle=P.r2;x.beginPath();x.ellipse(a-r*.12,b-r*.52,r*.62,r*.2,-.08,0,7);x.fill()}}}
+// F "Racimos con caída": D's dome of puffy flower clusters, a bit wider, draped like an umbrella: the outer crown
+// curves down over the branch tips, sprays of flowers and fern fronds hang below the rim, longest at the far ends;
+// the limbs arc up and out and bend down at their tips.
+function flbLay(sd){return flbPuffLay(sd,{lean:7,rx:53,ry:19,dr:4,cy:-39,n:2,fk:10,droop:11,
+  arms:[[-15,-22,-33,-33,6,2.2],[15,-21,33,-33,6,2.2],[-6,-27,-12,-38,4.4,1.6],[8,-27,12,-39,4.4,1.6]],
+  tips:[[-33,-33,-42,-35,-47,-27,2.4,1.1],[33,-33,42,-35,47,-27,2.4,1.1]],
+  twigs:[[-33,-33,-40,-38],[-33,-33,-26,-43],[33,-33,40,-38],[33,-33,26,-44],[-12,-37,-17,-47],[12,-38,17,-48]]})}
+function flbDraw(sd,P,L,pt){flbPuffDraw(sd,P,L,pt)}
+
 // sprite cache: one small canvas per (size, seed, tint, petals, haze) at the screen's pixel density, so a tree costs one drawImage a frame
 const flbS=new Map();
 function flbSpr(s,sd,tn,pt,hz,hc){const q=x.getTransform().a*s,hq=Math.round((hz||0)*20)/20,k=q.toFixed(2)+'|'+sd+'|'+tn+'|'+(pt?1:0)+'|'+hq+'|'+(hc||'');let c=flbS.get(k);if(c)return c;
   if(flbS.size>300){for(const v of flbS.values())v.width=v.height=0;flbS.clear()}
-  const L0=52,T0=64,B0=6;c=document.createElement('canvas');c.width=Math.ceil(L0*2*q)+2;c.height=Math.ceil((T0+B0)*q)+2;c.ox=L0;c.oy=T0;c.u=q/s;
+  const L0=64,T0=62,B0=6;c=document.createElement('canvas');c.width=Math.ceil(L0*2*q)+2;c.height=Math.ceil((T0+B0)*q)+2;c.ox=L0;c.oy=T0;c.u=q/s;
   const g=c.getContext('2d'),px=x;g.setTransform(q,0,0,q,L0*q+1,T0*q+1);x=g;try{flbDraw(sd,flbP(tn,hz,hc),flbLay(sd),pt)}finally{x=px}
   flbS.set(k,c);return c}
-function flamb(fx,by,s,sd,tn,sw,pt,hz,hc,nl){sd=sd||0;tn=tn||0;const c=flbSpr(s,sd,tn,pt,hz,hc),u=c.u;
+function flamb(fx,by,s,sd,tn,sw,pt,hz,hc,nl){sd=sd||0;tn=tn||0;
+  // the occasional flamboyán amarillo inland (Sabanera, Caguas): chosen by the tree's own seed, never by screen x
+  if(tn<1&&(place==='sabanera'||place==='caguas')&&hash(sd*7.7+5.5)<.22)tn=2;const c=flbSpr(s,sd,tn,pt,hz,hc),u=c.u;
   x.save();x.translate(fx,by);
   // the soft sway: the crown leans, the foot of the trunk stays put
   if(sw)x.transform(1,0,sw*.035*Math.sin(t/62+sd*1.7)+sw*.012*Math.sin(t/23+sd),1,0,0);
   x.drawImage(c,-(c.ox*s)-1/u,-(c.oy*s)-1/u,c.width/u,c.height/u);
   x.restore();
-  if(nl&&nlOn)nlOcc(()=>{x.beginPath();x.ellipse(fx,by-40*s,42*s,15*s,0,0,7);x.rect(fx-4*s,by-30*s,8*s,30*s)})}
+  if(nl&&nlOn)nlOcc(()=>{x.beginPath();x.ellipse(fx,by-36*s,55*s,18*s,0,0,7);x.rect(fx-5*s,by-26*s,10*s,26*s)})}
 // ── Night layer shared by Mayagüez and Arecibo ──
 // While the scene is drawn, every light and every solid shape is recorded IN DRAWING ORDER. At night the record is replayed on its own layer:
 // a light is drawn, and anything solid recorded after it (so standing in front of it) cuts it away. That way no light, window or glow
