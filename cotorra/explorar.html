@@ -1880,7 +1880,7 @@ function step(){
     X=[['calor','¡Qué calor hace en el sur! 🥵','Aquí no llueve como en El Yunque 😂☀️'],['olla','¿Olla o caldero? En Ponce es olla, mija 🍲'],['quenepa','Ponce, la Ciudad de las Quenepas 💚']];
     if(!cbSaid.pchome&&t>60){cbSaid.pchome=1;say(['¡Ponce es Ponce y lo demás es parking! 🦁🅿️'],170)}else{let did=false;for(const k in pcOn)if(pcOn[k]&&!cbSaid['pc'+k]&&L[k]){cbSaid['pc'+k]=1;say(L[k],140);did=true;break}
       if(!did&&score>=6&&Math.random()<.004){const q=X.find(a=>!cbSaid['pc'+a[0]]&&(a[0]!=='calor'||nightW()<.3&&!raining));if(q){cbSaid['pc'+q[0]]=1;say(q.slice(1),140)}}}}
-  if(st==='play'&&place==='rincon'&&quiet()){const L={estatua:['¡Bienvenidos a Rincón, Capital del Surfing! 🏄‍♀️','¡Mira el surfer de bronce en la fuente! 🏄‍♂️'],arco:['¡Rincón, el mejor lugar para vivir! 💛❤️','¡El arco amarillo del pueblo! 📸'],bar:['¡Un chinchorro con banquitos de madera frente al mar! 🍹','¡Unos tostones y un burrito frente a la playa! 🤤'],faro:['¡El Faro de Punta Higüero! 🗼','¡El faro de Rincón! De aquí se ven las ballenas 🐋'],domes:['¡El domo de Domes! Por eso la playa se llama así','¡Ese domo era una planta nuclear! 😳'],surf:['¡Mira los surfers! 🏄‍♀️','¡Esa ola está brutal! 🌊','¡Cowabunga! 🏄‍♂️'],ballena:['¡UNA BALLENA JOROBADA! 🐋😱','¡Mira, la ballena saltó! 🐋💦'],tortuga:['¡Una tortuga en el arrecife! 🐢'],steps:['¡Los escalones de Steps Beach! Una escalera pa\' ningún lado 😂'],desecheo:['¡Allá se ve la Isla de Desecheo! 🏝️'],verde:['¡¡EL RAYO VERDE!! ¿Lo viste? 💚😱','¡El rayo verde! Eso casi nadie lo ve 💚'],sunset:['¡Los atardeceres de Rincón son los más lindos! 🌅','¡Qué atardecer, Dios mío! 🌅🥹','¡El cielo está en fuego! 🔥🌅','¡El Pueblo de los Bellos Atardeceres! 🌅💛','¡Mira el sol metiéndose en el mar! 🌅🌊'],chancletas:['¡Alguien dejó las chancletas! 🩴'],casa:['¡Una casa bien boricua, pintá de colores con su verja! 🏠','¡Esa casa tiene más colores que una piragua! 🍧'],villa:['¡La casita blanca con su torrecita frente a la playa! 🏖️'],tablas:['¡Mira todas las tablas paradas en la arena! 🏄‍♀️','¡Hay campeonato de surfing hoy! 🏆🏄‍♂️'],navidad:['¡Rincón está decorao pa\' Navidad! 🎄✨','¡Qué lindas las luces de Navidad en el pueblo! 🎄'],iglesia:['¡La Parroquia Santa Rosa de Lima en la plaza! ⛪','¡Mira las escaleritas de la iglesia del pueblo! ⛪'],fuente:['¡La fuente de la plaza! ⛲'],parada:['¡La parada pintá con la bandera! 🇵🇷','¡Ruta 413, Road to Happiness! 🛣️💛'],yola:['¡Las yolas de los pescadores en la arena! 🚣','¡Mira, una yola que se llama GUAYABA! 😍🚣'],castillo:['¡Hay un castillo allá arriba en la loma! 🏰','¡Un castillo con domos verdes en Rincón! 🏰'],coral:['¡Mira el coral cuerno de alce! 🪸','¡Hay gente haciendo snorkel con los sargentos! 🐠🤿','¡Un pez loro! Ese es el que hace la arena blanca 🐟','¡Mira el abanico de mar morao! 🪸💜'],ballenato:['¡Y viene con su ballenato! 🐋🐳🥹','¡La mamá ballena con su bebé! 🥹'],frituras:['¡Un bacalaíto bien crujiente pa\' mí! 🤤','¡Pastelillos y alcapurrias! Dame dos 🥟','¡Huele a frituras! 🤤'],mariscos:['¡Mira la langosta pintá en el kiosko! 🦞','¡Una empanadilla de langosta, por favor! 🦞🤤','¡Un chillo frito frente al mar! 🐟'],olas:outfit==='surf'?['¡Tabla lista, hoy hay swell! 🏄‍♀️🌊','¡Espérenme, que traje mi tabla! 🏄‍♀️']:['¡Mira esas olas rompiendo! 🌊','¡Hoy hay swell! 🌊🏄‍♂️'],rotulos:['¡Los letreritos de las playas! Domes, María\'s, Steps… 🏄‍♀️','¡Pa\' Sandy Beach es por ahí! 👉','¡Pools pa\' nadar, Puntas pa\' surfear! 🏊‍♀️🏄‍♂️'],balneario:['¡El Balneario de Rincón con todas las yolas! 🚣🚣🚣','¡Mira el pelícano trepao en la yola! 🐦','¡Una yola que se llama MI NIETA! 🥹'],artwalk:['¡Es jueves de Art Walk en la plaza! 🎨','¡Ese barril de bomba suena brutal! 🥁','¡Mira los santos tallaos a mano! 🎨'],aplausos:['¡Todo el mundo en la arena viendo el atardecer! 🌅','¡Aquí aplauden cuando se esconde el sol! 👏🌅'],rosadas:['¡Las sombrillas rosadas en la playa! 💗🏖️','¡Qué lindas las lucecitas en la baranda! ✨'],trespalmas:[outfit==='surf'?'¡Tres Palmas! Con esta tablita no me atrevo 😅🏄‍♀️':'¡Tres Palmas! Aquí rompen las olas más grandes 🌊😱','¡Las tres palmas de Tres Palmas! 🌴🌴🌴']};
+  if(st==='play'&&place==='rincon'&&quiet()){const L={estatua:['¡Bienvenidos a Rincón, Capital del Surfing! 🏄‍♀️','¡Mira el surfer de bronce en la fuente! 🏄‍♂️'],arco:['¡Rincón, el mejor lugar para vivir! 💛❤️','¡El arco amarillo del pueblo! 📸'],bar:['¡Un chinchorro con banquitos de madera frente al mar! 🍹','¡Unos tostones y un burrito frente a la playa! 🤤'],faro:['¡El Faro de Punta Higüero! 🗼','¡El faro de Rincón! De aquí se ven las ballenas 🐋'],domes:['¡El domo de Domes! Por eso la playa se llama así','¡Ese domo era una planta nuclear! 😳'],surf:['¡Mira los surfers! 🏄‍♀️','¡Esa ola está brutal! 🌊','¡Cowabunga! 🏄‍♂️'],ballena:['¡UNA BALLENA JOROBADA! 🐋😱','¡Mira, la ballena saltó! 🐋💦'],tortuga:['¡Una tortuga en el arrecife! 🐢'],steps:['¡Los escalones de Steps Beach! Una escalera pa\' ningún lado 😂'],desecheo:['¡Allá se ve la Isla de Desecheo! 🏝️'],verde:['¡¡EL RAYO VERDE!! ¿Lo viste? 💚😱','¡El rayo verde! Eso casi nadie lo ve 💚'],sunset:['¡Los atardeceres de Rincón son los más lindos! 🌅','¡Qué atardecer, Dios mío! 🌅🥹','¡El cielo está en fuego! 🔥🌅','¡El Pueblo de los Bellos Atardeceres! 🌅💛','¡Mira el sol metiéndose en el mar! 🌅🌊'],chancletas:['¡Alguien dejó las chancletas! 🩴'],casa:['¡Una casa bien boricua, pintá de colores con su verja! 🏠','¡Esa casa tiene más colores que una piragua! 🍧'],villa:['¡La casita blanca con su torrecita frente a la playa! 🏖️'],tablas:['¡Mira todas las tablas paradas en la arena! 🏄‍♀️','¡Hay campeonato de surfing hoy! 🏆🏄‍♂️'],navidad:['¡Rincón está decorao pa\' Navidad! 🎄✨','¡Qué lindas las luces de Navidad en el pueblo! 🎄'],iglesia:['¡La Parroquia Santa Rosa de Lima en la plaza! ⛪','¡Mira las escaleritas de la iglesia del pueblo! ⛪'],fuente:['¡La fuente de la plaza! ⛲'],parada:['¡La parada pintá con la bandera! 🇵🇷','¡Ruta 413, Road to Happiness! 🛣️💛'],yola:['¡Las yolas de los pescadores en la arena! 🚣','¡Mira, una yola que se llama GUAYABA! 😍🚣'],castillo:['¡Hay un castillo allá arriba en la loma! 🏰','¡Un castillo con domos verdes en Rincón! 🏰'],coral:['¡Mira el coral cuerno de alce! 🪸','¡Hay gente haciendo snorkel con los sargentos! 🐠🤿','¡Un pez loro! Ese es el que hace la arena blanca 🐟','¡Mira el abanico de mar morao! 🪸💜'],ballenato:['¡Y viene con su ballenato! 🐋🐳🥹','¡La mamá ballena con su bebé! 🥹'],frituras:['¡Un bacalaíto bien crujiente pa\' mí! 🤤','¡Pastelillos y alcapurrias! Dame dos 🥟','¡Huele a frituras! 🤤'],mariscos:['¡Mira la langosta pintá en el kiosko! 🦞','¡Una empanadilla de langosta, por favor! 🦞🤤','¡Un chillo frito frente al mar! 🐟'],olas:outfit==='surf'?['¡Tabla lista, hoy hay swell! 🏄‍♀️🌊','¡Espérenme, que traje mi tabla! 🏄‍♀️']:['¡Mira esas olas rompiendo! 🌊','¡Hoy hay swell! 🌊🏄‍♂️'],rotulos:['¡Los letreritos de las playas! Domes, María\'s, Steps… 🏄‍♀️','¡Pa\' Sandy Beach es por ahí! 👉','¡Pools pa\' nadar, Puntas pa\' surfear! 🏊‍♀️🏄‍♂️'],balneario:['¡El Balneario de Rincón con todas las yolas! 🚣🚣🚣','¡Mira el pelícano trepao en la yola! 🐦','¡Una yola que se llama MI NIETA! 🥹'],artwalk:['¡Es jueves de Art Walk en la plaza! 🎨','¡Ese barril de bomba suena brutal! 🥁','¡Mira los santos tallaos a mano! 🎨'],aplausos:['¡Todo el mundo en la arena viendo el atardecer! 🌅','¡Aquí aplauden cuando se esconde el sol! 👏🌅'],rosadas:['¡Las sombrillas rosadas en la playa! 💗🏖️','¡Qué lindas las lucecitas en la baranda! ✨'],cafe413:['¡Café 413! Un brunch y un jugo antes de surfear 🥤🏄‍♀️','¡Fish tacos en el Café 413! 🌮'],cambija:['¡Huele a pinchos en La Cambija! 🍢🤤','¡La Cambija está llenita, como siempre! 🍢'],beerco:['¡Rincón Beer Company, frente a la plaza! 🍺','¡Dieciséis cervezas en tap! Yo pido un jugo 😇🍺'],dsurf:['¡Desecheo Surf! Alquilan tablas y equipo de snorkel 🏄‍♀️🤿','¡La banderita roja de buceo! 🤿'],trading:['¡Mira las caretas de vejigante en Caribbean Trading! 🎭','¡Souvenirs, arte y café boricua! ☕'],trespalmas:[outfit==='surf'?'¡Tres Palmas! Con esta tablita no me atrevo 😅🏄‍♀️':'¡Tres Palmas! Aquí rompen las olas más grandes 🌊😱','¡Las tres palmas de Tres Palmas! 🌴🌴🌴']};
     if(!cbSaid.rnhome&&t>60){cbSaid.rnhome=1;say(['¡Rincón, el pueblo de los bellos atardeceres! 🌅'],170)}else{for(const k in rnOn)if(rnOn[k]&&!cbSaid['rn'+k]&&L[k]){cbSaid['rn'+k]=1;say(L[k],140);break}}}
   if(st==='play'&&place==='distrito'){if(dtBig){dtBig.u+=.006;if(dtBig.u>1)dtBig=null}else if(nightW()>.3&&Math.random()<.0025)dtBig={u:0,y0:40+Math.random()*30,dy:60+Math.random()*40,k:Math.random()*3|0}}
   if(st==='play'&&place==='distrito'&&quiet()){const SH={futbol:['¡GOOOOL! ⚽ ¡Todo el mundo viendo el Mundial en la pantalla!','¡Mira cuánta gente viendo el fútbol! ⚽'],halftime:['¡El show de medio tiempo en la pantalla gigante! 🏈🇵🇷','¡Mira la bandera en el halftime show! 🇵🇷'],miss:[outfit==='corona'?'¡Mira, yo también tengo corona! 👑':'¡Miss Universe en la pantalla gigante! 👑','¡Todo el mundo viendo Miss Universe! 👑✨'],beisbol:['¡Vamos Puerto Rico! ⚾🇵🇷','¡El Clásico en la pantalla gigante! ⚾'],boxeo:['¡Wepa, pelea de boxeo! 🥊','¡Dale, dale! 🥊🇵🇷']}[dtShow];
@@ -5535,19 +5535,97 @@ function rnSea(off){const HZ=352,dw=duskW(),nw=nightW();
   x.strokeStyle='#ffffff40';x.lineWidth=1;x.beginPath();for(let i=0;i<30;i++){const yy=HZ+4+(i*9)%110,xx=wrap(i*67-off*(.3+yy/900),W+80)-40,l=8+yy/20;x.moveTo(xx,yy);x.lineTo(xx+l,yy)}x.stroke();
   // fewer waves, out at the reef: two sets, each wave rising, peeling left and washing out
   if(mode!=='hurricane'){for(const[row,yy,sc,par]of[[0,382,.45,.2],[1,410,.75,.3]]){for(let i=0;i<2;i++){const sd=row*3.7+i*1.3,x0=wrap(i*450+row*200-off*par,900)-120,u=((t/(300+row*60))+hash(sd))%1;if(x0>W+120||x0<-160)continue;rnSwell(x0,yy,sc,u,nw,sd,row===1&&i===0)}}rnOn.olas=true}
-  // humpback whales come by in winter: now and then one breaches out at sea
-  if(rnWhale&&mode!=='hurricane'){const P=900,ph=t%P,cyc=(t/P)|0;const calf=hash(cyc*4.1)<.65,big=hash(cyc*5.3)<.7?1.6:1.1;if(ph<150){const wx=70+hash(cyc*2.3)*200,wy=384+hash(cyc*1.7)*14;if(ph<110){x.save();x.translate(wx,wy);x.scale(big,big);x.translate(-wx,-wy);rnBallena(wx,wy,ph/110);x.restore()}
-    if(calf&&ph>30&&ph<140){const cx2=wx+34,cy2=wy+6;x.save();x.translate(cx2,cy2);x.scale(.75,.75);x.translate(-cx2,-cy2);rnBallena(cx2,cy2,(ph-30)/110);x.restore();rnOn.ballenato=ph>50&&ph<130}
-    rnOn.ballena=ph>20&&ph<100}}}
-function rnBallena(wx,wy,p){x.save();x.translate(wx,wy);const up=Math.sin(p*Math.PI),a=-1.1+p*2.2;
-  // splash ring
-  x.fillStyle='#ffffffcc';x.beginPath();x.ellipse(0,2,12+p*16,2.6,0,0,7);x.fill();
-  if(up>.05){x.save();x.translate(-p*12,-up*30);x.rotate(1.3-p*1.45);x.fillStyle='#2a3440';x.beginPath();x.ellipse(0,0,17,6,0,0,7);x.fill();
-    x.fillStyle='#d8dce0';x.beginPath();x.ellipse(-2,3,12,2.6,0,0,Math.PI);x.fill();x.strokeStyle='#9aa4ae';x.lineWidth=.4;x.beginPath();for(let k=-8;k<8;k+=2.4){x.moveTo(k-6,3);x.lineTo(k-6,5.2)}x.stroke();
-    // the long white pectoral fins of a humpback
-    x.fillStyle='#e8ecf0';x.beginPath();x.moveTo(-4,1);x.quadraticCurveTo(-8,12,-16,14);x.quadraticCurveTo(-10,8,-6,0);x.fill();x.beginPath();x.moveTo(2,-2);x.quadraticCurveTo(4,-12,12,-15);x.quadraticCurveTo(8,-8,5,-2);x.fill();
-    x.fillStyle='#2a3440';x.beginPath();x.moveTo(15,0);x.lineTo(23,-5);x.lineTo(21,0);x.lineTo(23,5);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(-12,-1,.8,0,7);x.fill();x.restore()}
-  if(p>.5){x.fillStyle='#ffffffaa';for(let k=0;k<8;k++){const q=(p-.5)*2;x.beginPath();x.arc(Math.cos(k*.8)*14*q,-Math.abs(Math.sin(k*1.3))*16*q*(1-q)*2,1.4,0,7);x.fill()}}x.restore()}
+  // humpback whales (yubartas) come by in winter: a mother and her calf blow, she breaches, and both show their flukes and dive
+  if(rnWhale&&mode!=='hurricane')rnYubartas(off,HZ,nw,dw)}
+let rnWhS=null,rnWC=null,rnWC2=null;
+// the whale is painted in its own little canvas, then laid on the sea: what's above the waterline is solid, what's below is seen through the blue water
+const RNWW=300,RNWH=210,RNWL=150;
+function rnHbLay(wx,wy,fn,haze){const sc=Math.min(3,Math.max(1,x.canvas.width/W));let c=rnWC,c2=rnWC2;if(!c||c.width!==RNWW*sc){c=rnWC=document.createElement('canvas');c2=rnWC2=document.createElement('canvas');c.width=c2.width=RNWW*sc;c.height=c2.height=RNWH*sc}
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(sc,0,0,sc,RNWW/2*sc,RNWL*sc);
+  const X0=x;x=g;try{fn()}finally{x=X0}
+  // distance haze over the whole animal
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=haze;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='source-over';
+  // the submerged copy: tinted by the sea
+  const g2=c2.getContext('2d');g2.setTransform(1,0,0,1,0,0);g2.clearRect(0,0,c2.width,c2.height);g2.drawImage(c,0,0);g2.globalCompositeOperation='source-atop';g2.fillStyle='rgba(26,110,165,.8)';g2.fillRect(0,0,c2.width,c2.height);g2.globalCompositeOperation='destination-in';const fg=g2.createLinearGradient(0,RNWL*sc,0,(RNWL+24)*sc);fg.addColorStop(0,'#000');fg.addColorStop(1,'rgba(0,0,0,0)');g2.fillStyle=fg;g2.fillRect(0,0,c2.width,c2.height);g2.globalCompositeOperation='source-over';
+  const ox=wx-RNWW/2,oy=wy-RNWL;
+  x.save();x.beginPath();x.rect(ox,oy,RNWW,RNWL);x.clip();x.drawImage(c,ox,oy,RNWW,RNWH);x.restore();
+  x.save();x.beginPath();x.rect(ox,wy,RNWW,RNWH-RNWL);x.clip();x.globalAlpha*=.5;x.drawImage(c2,ox,oy,RNWW,RNWH);x.restore()}
+// the long white pectoral fin of a humpback, with the knobs on its leading edge (fin coords: base at 0, out along +x)
+function rnHbPec(len,c,sh){x.fillStyle=c;x.beginPath();x.moveTo(0,-2);x.bezierCurveTo(len*.35,-2.6,len*.75,-1.4,len,.2);x.quadraticCurveTo(len*1.02,1.6,len*.9,1.6);x.bezierCurveTo(len*.6,2.4,len*.3,3.4,0,3);x.fill();
+  for(let k=1;k<7;k++){const u=k/7.2;x.beginPath();x.arc(len*u,-2.2+u*1.2-u*u*.6,.85,0,7);x.fill()}
+  x.fillStyle=sh;x.beginPath();x.moveTo(len*.1,1.6);x.bezierCurveTo(len*.4,1.4,len*.75,.8,len*.95,1.1);x.bezierCurveTo(len*.6,2.2,len*.3,3.1,len*.05,2.8);x.fill()}
+// the humpback from the side, head to the left (60 units long): dark back with a little hump and dorsal fin, knobby head, pleated white throat
+function rnHbBody(L,fl,belly){const s=L/60;x.save();x.scale(s,s*1.22);
+  const B='#2c3846',BH='#45566a',W1='#eef3f5',W2='#c4d0d8';
+  // the far pectoral, behind the body
+  x.save();x.translate(-12,4.5);x.scale(1,1/1.22);x.rotate(.5+fl*.9);rnHbPec(19,'#aab6c0','#8a98a4');x.restore();
+  // flukes seen from the side, a little open
+  x.fillStyle=B;x.beginPath();x.moveTo(27,-1.3);x.quadraticCurveTo(33,-2.4,39,-4.6);x.quadraticCurveTo(37.4,-1.4,38.6,.2);x.quadraticCurveTo(37.4,1.8,39,4.8);x.quadraticCurveTo(33,2.6,27,1.4);x.fill();
+  // the body
+  x.fillStyle=B;x.beginPath();x.moveTo(-30,1.2);x.bezierCurveTo(-29.4,-3,-24,-6,-16,-7.4);x.bezierCurveTo(-6,-9,4,-8.8,10.6,-7.4);
+  x.quadraticCurveTo(13,-8.2,14.4,-10);x.quadraticCurveTo(15.6,-8.4,18,-6.4);x.bezierCurveTo(22,-4.6,25.6,-2.4,28.6,-1.4);x.lineTo(28.6,1.3);
+  x.bezierCurveTo(24,2.8,16,5.8,6,7.6);x.bezierCurveTo(-6,9.6,-18,8.8,-24,5.8);x.bezierCurveTo(-27,4.6,-30,3.2,-30,1.2);x.fill();
+  // light along the back
+  x.fillStyle=BH;x.beginPath();x.moveTo(-27,-2.6);x.bezierCurveTo(-22,-6.2,-10,-8.2,4,-8);x.bezierCurveTo(-6,-7,-18,-5.6,-27,-2.6);x.fill();x.beginPath();x.moveTo(17.6,-6.2);x.bezierCurveTo(21,-4.6,24.6,-2.8,28.4,-1.4);x.lineTo(28.4,-.6);x.bezierCurveTo(24,-1.8,20,-3.4,17.6,-6.2);x.fill();
+  // the white throat with its long grooves (ventral pleats), and a white flank patch
+  x.fillStyle=belly?W1:'#dfe6ea';x.beginPath();x.moveTo(-29.6,2.2);x.bezierCurveTo(-27,4.6,-20,8.6,-8,9.2);x.bezierCurveTo(0,9.2,4,8.4,6,7.6);x.bezierCurveTo(-2,6.4,-14,5.4,-21,3.6);x.bezierCurveTo(-25,2.8,-28,2.4,-29.6,2.2);x.fill();
+  if(belly){x.fillStyle=W1;x.beginPath();x.moveTo(-8,9.2);x.bezierCurveTo(2,8.8,12,6,22,2.6);x.bezierCurveTo(14,3.6,4,5.2,-6,6.6);x.fill();x.fillStyle='#ffffff';for(const[a,b]of[[8,5.4],[14,3.8],[2,6.6]]){x.beginPath();x.ellipse(a,b,2.2,.8,-.2,0,7);x.fill()}}
+  x.strokeStyle='#8a98a6';x.lineWidth=.45;x.beginPath();for(let k=0;k<4;k++){const yy=3.4+k*1.3;x.moveTo(-26+k*1.2,yy-.6);x.bezierCurveTo(-18,yy+1.4+k*.3,-6,yy+2.4+k*.2,4-k*1.5,yy+2.6-k*.4)}x.stroke();
+  x.fillStyle=W2;x.beginPath();x.moveTo(-4,5.6);x.bezierCurveTo(4,4.2,12,3.6,16,4.2);x.bezierCurveTo(10,5.8,4,7,-4,7.6);x.fill();
+  // mouth line, eye, and the knobby tubercles on the head and chin
+  x.strokeStyle='#161c24';x.lineWidth=.7;x.beginPath();x.moveTo(-29.6,1.4);x.quadraticCurveTo(-24,2.2,-19.4,2.6);x.stroke();
+  x.fillStyle='#11161c';x.beginPath();x.arc(-18,1.2,.9,0,7);x.fill();x.fillStyle='#ffffffaa';x.beginPath();x.arc(-18.3,.9,.3,0,7);x.fill();
+  x.fillStyle='#4e6072';for(const[a,b]of[[-28.4,-1.6],[-26.6,-3.4],[-24.4,-4.8],[-22,-5.8],[-19.4,-6.6],[-27,-.2],[-24.6,-1.8]]){x.beginPath();x.arc(a,b,.75,0,7);x.fill()}
+  x.fillStyle='#3a4858';for(const[a,b]of[[-27.4,3.4],[-25.2,4.6]]){x.beginPath();x.arc(a,b,.7,0,7);x.fill()}
+  // the near pectoral, long and white, flung out when she breaches
+  x.save();x.translate(-13,5);x.scale(1,1/1.22);x.rotate(.38-fl*1.95);rnHbPec(21+fl*2,W1,W2);x.restore();
+  x.restore()}
+// the tail raised as she dives: seen from behind, black above and white underneath with its own pattern (every humpback's is different)
+function rnHbFluke(S,h,sd){const P=[];for(let j=0;j<=8;j++){const u=j/8;P.push([S/2*(1-u),-h-6.6+u*3.6+(j%2?-.55:.35)*(1-u)*(j<8?1:0)])}
+  x.fillStyle='#2c3846';x.beginPath();x.moveTo(-4.2,0);x.lineTo(-2.8,-h+2.4);x.bezierCurveTo(-S*.2,-h+.6,-S*.42,-h-2,-S/2,-h-6.6);for(let j=1;j<=8;j++)x.lineTo(-P[j][0],P[j][1]);for(let j=7;j>=0;j--)x.lineTo(P[j][0],P[j][1]);x.bezierCurveTo(S*.42,-h-2,S*.2,-h+.6,2.8,-h+2.4);x.lineTo(4.2,0);x.fill();
+  // the white underside
+  x.fillStyle='#eef3f5';x.beginPath();x.moveTo(-1.4,-h+.2);x.bezierCurveTo(-S*.18,-h-.6,-S*.36,-h-2.6,-S*.43,-h-5.4);x.bezierCurveTo(-S*.3,-h-4,-S*.12,-h-3.8,0,-h-3.2);x.bezierCurveTo(S*.12,-h-3.8,S*.3,-h-4,S*.43,-h-5.4);x.bezierCurveTo(S*.36,-h-2.6,S*.18,-h-.6,1.4,-h+.2);x.fill();
+  x.fillStyle='#2c3846';for(let k=0;k<5;k++){const a=(hash(sd*3.1+k*1.7)-.5)*S*.7,b=-h-1.6-hash(sd*5.3+k)*2;x.beginPath();x.ellipse(a,b,.6+hash(k*2.2+sd)*1.6,.5,0,0,7);x.fill()}
+  x.fillRect(-.5,-h-3.2,1,2.6)}
+// a humpback's blow: a bushy column of mist that opens into a soft V and drifts with the breeze
+function rnHbBlow(bx,by,s,a){if(a<=0||a>=1)return;const gr=Math.min(1,a*3),fd=a<.4?1:1-(a-.4)/.6,Hs=20*s*gr,dr=a*6*s;x.save();x.globalAlpha*=.8*fd;
+  for(let k=0;k<9;k++){const v=k/8,py=by-Hs*v*.86;for(const sg of[-1,1]){x.fillStyle=sg>0?'#e2eef4':'#ffffff';x.beginPath();x.arc(bx+sg*v*2.4*s+dr*v,py,(.55+v*1.5)*s,0,7);x.fill()}}
+  for(let k=0;k<7;k++){const ox=(hash(k*2.9)-.5)*8*s*(.6+gr*.4),oy=(hash(k*4.7)-.6)*4*s;x.fillStyle=ox>2*s?'#e2eef4':'#ffffff';x.beginPath();x.arc(bx+dr+ox,by-Hs+oy,(1.8+hash(k*1.3)*1.4)*s*(.6+a*.6),0,7);x.fill()}x.restore()}
+// white water: the crown of a splash with its drops, and the flat foam patch it leaves behind
+function rnHbSplash(sx,sy,s,a){if(a<=0||a>=1)return;const up=Math.sin(Math.PI*Math.min(1,a*1.6)),fd=1-a;x.save();x.globalAlpha*=.92;
+  x.globalAlpha*=Math.min(1,fd*1.8);x.fillStyle='#ffffff';x.beginPath();x.ellipse(sx,sy,(14+a*16)*s,(2.6+a*1.6)*s,0,0,7);x.fill();
+  if(up>0){for(let k=-4;k<=4;k++){const q=1-Math.abs(k)/5,hh=28*s*up*q*(.65+.35*hash(k*3.3)),cx=sx+k*3*s*(1+a*.8);x.fillStyle=k>0?'#d4ecf4':'#ffffff';x.beginPath();x.ellipse(cx,sy-hh/2,(1.2+q*1.2)*s,hh/2+1,k*.12*(1+a),0,7);x.fill();x.beginPath();x.arc(cx+k*.12*hh*.5*(1+a),sy-hh,(1+q*.9)*s,0,7);x.fill()}}
+  x.fillStyle='#ffffff';for(let k=0;k<16;k++){const ang=-Math.PI*(.12+.76*hash(k*1.9)),v=(20+hash(k*2.7)*22)*s,tt=a*1.6,dx=Math.cos(ang)*v*tt,dy=Math.sin(ang)*v*tt+32*s*tt*tt;if(dy>0)continue;x.beginPath();x.arc(sx+dx,sy+dy,(.7+hash(k*4.1)*1.1)*s,0,7);x.fill()}
+  x.restore()}
+function rnHbFoam(sx,sy,s,a){if(a<=0||a>=1)return;x.save();x.globalAlpha*=.55*(1-a);x.fillStyle='#ffffff';x.beginPath();x.ellipse(sx,sy+1,(20+a*22)*s,(2.4+a*1.6)*s,0,0,7);x.fill();x.globalAlpha*=.6;x.fillStyle='#bfeaf4';x.beginPath();x.ellipse(sx+2*s,sy+1.2,(13+a*16)*s,(1.4+a)*s,0,0,7);x.fill();x.restore()}
+// one animal's moment in the show: roll (a breath at the surface), breach, or fluke (dive)
+function rnHbRoll(wx,wy,L,u,haze){const s=L/60,dep=s*(12.4-9.4*Math.sin(Math.PI*u)),th=.12-.3*u,dx=-14*u*s;
+  rnHbLay(wx+dx,wy,()=>{x.translate(0,dep);x.rotate(th);rnHbBody(L,0,false)},haze);
+  // the water rolling off the back, and the blow from the blowhole
+  const vis=Math.sin(Math.PI*u);if(vis>.25){x.save();x.globalAlpha*=Math.min(1,(vis-.25)*3);x.fillStyle='#ffffffcc';x.beginPath();x.ellipse(wx+dx-2*s,wy+.6,(19*vis)*s,1.3*s,0,0,7);x.fill();x.restore()}
+  const bx=wx+dx+(-15*Math.cos(th)+7.8*Math.sin(th))*s;rnHbBlow(bx,wy-1.4*s,s,(u-.16)/.62)}
+function rnHbBreach(wx,wy,L,u,haze,sd){const s=L/60,dx=-16*u*s,rise=Math.sin(Math.PI*Math.min(1,u)),cy=L*(.5-.98*Math.pow(rise,.8)),th=1.12+1.0*u,fl=Math.sin(Math.PI*Math.min(1,u*1.1));
+  if(u<1)rnHbLay(wx+dx,wy,()=>{x.translate(0,cy);x.rotate(th);rnHbBody(L,fl,true)},haze);
+  // the white water as she bursts out, and the huge splash when she crashes back down
+  rnHbSplash(wx+dx-2*s,wy,s*.8,u/.42);rnHbSplash(wx+dx+6*s,wy,s*1.15,(u-.78)/.95);rnHbFoam(wx+dx+4*s,wy,s,(u-.9)/1.6)}
+function rnHbDive(wx,wy,L,u,haze,sd){const s=L/60;
+  // first the arch of the back rolling over, then the flukes rise, hang dripping, and slide under
+  if(u<.5){const v=u/.5,dep=s*(11-9*Math.sin(Math.PI*Math.min(1,v*1.2))),th=.05-.7*v;rnHbLay(wx-8*v*s,wy,()=>{x.translate(0,dep+v*6*s);x.rotate(th);rnHbBody(L,0,false)},haze);rnHbBlow(wx-8*v*s-15*s,wy-1.4*s,s,v*1.8-.1)}
+  if(u>.34){const v=(u-.34)/.66,h=20*s*Math.pow(Math.sin(Math.PI*Math.min(1,v*1.15)),.7)-2*s,fx=wx+20*s;
+    rnHbLay(fx,wy,()=>{x.translate(0,4*s);x.scale(s,s);rnHbFluke(40,h/s+4,sd)},haze);
+    // water sheeting and dripping off the trailing edge
+    if(h>4*s){x.save();x.fillStyle='#ffffff';x.globalAlpha*=.85;for(let k=0;k<9;k++){const ax=fx+(k-4)*3.6*s,age=((t*.9+k*13)%26)/26,yy=wy-h-2*s+age*(h+2*s);if(yy<wy){x.beginPath();x.ellipse(ax,yy,.55*s,(.8+age)*s,0,0,7);x.fill()}}x.restore()}
+    x.save();x.globalAlpha*=.8*Math.min(1,v*4)*(1-v*.6);x.fillStyle='#ffffff';x.beginPath();x.ellipse(fx,wy+.8,(6+v*12)*s,1.5*s,0,0,7);x.fill();x.restore();rnHbFoam(fx,wy,s,(v-.75)/.8)}}
+function rnYubartas(off,HZ,nw,dw){const P=1500,LEN=640,ph=t%P,cyc=(t/P)|0;if(ph>=LEN){rnWhS=null;return}
+  if(!rnWhS||rnWhS.c!==cyc||off<rnWhS.o)rnWhS={c:cyc,o:off};
+  const calf=hash(cyc*4.1)<.8,L=70+hash(cyc*5.3)*10,sd=cyc%7,wy=388+hash(cyc*1.7)*8,wx=140+hash(cyc*2.3)*120-(off-rnWhS.o)*.08,cx=wx+L*.95,cy=wy+5,cl=L*.46;
+  const haze=nw>.5?'rgba(20,40,70,.25)':dw>.1?'rgba(255,150,110,'+(.12+dw*.1)+')':'rgba(175,210,230,.16)';
+  const on=wx>20&&wx<W-20;
+  // the calf, a little closer and always beside her
+  if(calf){if(ph>30&&ph<150)rnHbRoll(cx,cy,cl,(ph-30)/120,haze);else if(ph>190&&ph<300)rnHbRoll(cx,cy,cl,(ph-190)/110,haze);else if(ph>=380&&ph<460){rnHbBreach(cx,cy,cl,(ph-380)/62,haze,sd+3)}else if(ph>=500&&ph<630)rnHbDive(cx-4,cy,cl,(ph-500)/130,haze,sd+3)}
+  // mother: two breaths, the breach, then the fluke-up dive
+  if(ph<120)rnHbRoll(wx,wy,L,ph/120,haze);else if(ph>=140&&ph<250)rnHbRoll(wx,wy,L,(ph-140)/110,haze);else if(ph>=270&&ph<430)rnHbBreach(wx,wy,L,(ph-270)/86,haze,sd);else if(ph>=450&&ph<640)rnHbDive(wx,wy,L,(ph-450)/190,haze,sd);
+  if(on){if(ph>270&&ph<620)rnOn.ballena=true;if(calf&&ph>380&&ph<600)rnOn.ballenato=true}}
 // a wave rolling in, with foam on its lip
 function rnWave(wx,wy,w,ph){const lip=Math.sin(ph)*2;const g=x.createLinearGradient(0,wy-20,0,wy);g.addColorStop(0,'#2a9ab8');g.addColorStop(1,'#1a6a8a');x.fillStyle=g;x.beginPath();x.moveTo(wx-w*1.2,wy);x.quadraticCurveTo(wx-w*.3,wy-17-lip,wx+w*.3,wy-19-lip);x.quadraticCurveTo(wx+w*.62,wy-19,wx+w*.7,wy-12);x.quadraticCurveTo(wx+w*.9,wy-3,wx+w*1.1,wy);x.fill();
   x.strokeStyle='#ffffff50';x.lineWidth=.6;x.beginPath();for(let k=0;k<3;k++){x.moveTo(wx-w*.8+k*w*.3,wy-3);x.quadraticCurveTo(wx-w*.4+k*w*.3,wy-9-k*2,wx-w*.1+k*w*.3,wy-12-k*2)}x.stroke();
@@ -5969,6 +6047,127 @@ function rnLagoon(cx,cy,over){if(!over){x.fillStyle='rgba(130,236,220,.5)';x.beg
   // the clear water over the reef: a turquoise veil and the light ripples on top, so the coral reads as underwater
   x.save();x.beginPath();x.rect(cx-130,cy-40,260,42);x.clip();const g=x.createRadialGradient(cx,cy-12,10,cx,cy-12,104);g.addColorStop(0,'rgba(70,200,210,.3)');g.addColorStop(1,'rgba(70,200,210,0)');x.fillStyle=g;x.beginPath();x.ellipse(cx,cy-12,104,30,0,0,7);x.fill();
   x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=.7;x.beginPath();for(let k=0;k<9;k++){const rx=cx-84+k*21+Math.sin(t/40+k)*4,ry=cy-30+hash(k*2.7)*8;x.moveTo(rx,ry);x.quadraticCurveTo(rx+5,ry-1.6,rx+10,ry)}x.stroke();x.restore()}
+// downtown locales, each drawn from the real place (notes: scratchpad rin6/notes.md): its own façade, sign and life out front
+function rnL_wall(hx,by,w,h,c){rnP_cutR(hx-1,by-h-3,w+2,h+3);x.fillStyle=c;x.fillRect(hx,by-h,w,h);x.fillStyle='#ffffff2e';x.fillRect(hx,by-h,1.6,h);x.fillStyle='#0000001e';x.fillRect(hx+w-1.6,by-h,1.6,h);x.fillStyle='#00000022';x.fillRect(hx,by-4,w,4)}
+function rnL_top(hx,by,w,h,tr,tk){x.fillStyle=tr;x.fillRect(hx-1,by-h-3,w+2,3);x.fillStyle='#00000026';x.fillRect(hx,by-h,w,.9);
+  if(tk!=null){const tx=hx+tk;rnP_cutR(tx,by-h-11,9,8);x.fillStyle='#26262a';x.fillRect(tx,by-h-10,9,7);x.beginPath();x.ellipse(tx+4.5,by-h-10,4.5,1.4,0,0,7);x.fill();x.fillStyle='#3a3a40';x.fillRect(tx+1,by-h-9,1.4,5)}}
+// a balcony slab on brackets with its rail
+function rnL_balc(hx,yb,w,c,rail){x.fillStyle=c;x.fillRect(hx,yb,w,2);x.fillStyle='#00000028';x.fillRect(hx,yb+2,w,.8);x.fillStyle=c;for(const q of[hx+3,hx+w/2-1,hx+w-5]){x.beginPath();x.moveTo(q,yb+2);x.lineTo(q+2.4,yb+2);x.lineTo(q+1.2,yb+4.6);x.fill()}rnP_bal(hx+1,yb-6,w-2,6,rail||c)}
+// a little table with two stools on the sidewalk
+function rnL_mesa(tx,by,c,hi){const th=hi?9:6.4;x.fillStyle=c;x.fillRect(tx-4.4,by-th,8.8,1.2);x.fillRect(tx-.5,by-th+1,1,th-1);x.fillRect(tx-2.4,by-.8,4.8,.8);for(const s of[-7,7]){x.fillRect(tx+s-1.8,by-th*.62,3.6,1);x.fillRect(tx+s-1.5,by-th*.62,.7,th*.62);x.fillRect(tx+s+.8,by-th*.62,.7,th*.62)}}
+// a sandwich-board chalkboard
+function rnL_pizarra(px,by,l1,l2){x.fillStyle='#8a6440';x.beginPath();x.moveTo(px-4.6,by);x.lineTo(px-3,by-11);x.lineTo(px+3,by-11);x.lineTo(px+4.6,by);x.lineTo(px+3.6,by);x.lineTo(px+2.2,by-10);x.lineTo(px-2.2,by-10);x.lineTo(px-3.6,by);x.fill();
+  x.fillStyle='#1f2a26';x.fillRect(px-3.2,by-10.4,6.4,7.6);x.fillStyle='#f4f2ea';x.font='bold 1.9px sans-serif';x.textAlign='center';x.fillText(l1,px,by-7.4);x.fillStyle='#f4c21a';x.fillText(l2,px,by-4.8)}
+
+// CAFÉ 413 (Calle Progreso): the surfers' brunch café — sea-glass walls, a road-shield sign like the PR-413 marker, open counter, chalkboard with fish tacos
+function rnL_cafe413(hx,by){const w=50,h=64,C='#86d3c9',T='#f6f4ec',B='#2a5fb0';rnL_wall(hx,by,w,h,C);rnL_top(hx,by,w,h,T,34);
+  for(let k=0;k<2;k++)rnP_win(hx+7+k*28,by-h+8,8,11,413+k,T,B);
+  rnL_balc(hx+2,by-h+22,w-4,T);
+  // a longboard leaning on the balcony rail and a pot of trinitarias
+  x.save();x.translate(hx+w-7,by-h+22);x.rotate(.13);x.fillStyle='#f4c21a';x.beginPath();x.ellipse(0,-9.4,2.3,9.6,0,0,7);x.fill();x.fillStyle='#e8343a';x.fillRect(-2.2,-11,4.4,1.2);x.restore();rnP_pot(hx+7,by-h+22,.55,'#e84a8a');
+  // the shield: red band with CAFÉ, blue body with a big 413, white border
+  {const sx=hx+25,sy=by-h+32,P=(r)=>{x.beginPath();x.moveTo(sx-8*r,sy-7*r);x.lineTo(sx+8*r,sy-7*r);x.lineTo(sx+8*r,sy+1*r);x.quadraticCurveTo(sx+7*r,sy+6*r,sx,sy+8.6*r);x.quadraticCurveTo(sx-7*r,sy+6*r,sx-8*r,sy+1*r);x.closePath()};
+    x.fillStyle='#1e2a3a';P(1.14);x.fill();x.fillStyle='#ffffff';P(1.06);x.fill();x.fillStyle=B;P(.94);x.fill();x.fillStyle='#d8302a';x.fillRect(sx-7.5,sy-6.6,15,3.6);
+    x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='bold 2.8px Fredoka,sans-serif';x.fillText('CAFÉ',sx,sy-4.7);x.font='bold 7px Fredoka,sans-serif';x.fillText('413',sx,sy+1.6);x.textBaseline='alphabetic';
+    rnP_lit(()=>{x.globalAlpha*=.35;x.fillStyle='#bfe0ff';P(1);x.fill()})}
+  // the open front: pillars, a band with what they serve, the counter, pendant lamps, the barista
+  x.fillStyle='#4a3428';x.fillRect(hx+4,by-21,w-8,17);rnP_lit(()=>{x.globalAlpha*=.7;x.fillStyle='#ffb868';x.fillRect(hx+4,by-21,w-8,17)});
+  x.fillStyle='#1f2a26';x.fillRect(hx+8,by-20,13,5);x.fillStyle='#f4f2ea';for(let q=0;q<3;q++)x.fillRect(hx+9,by-19+q*1.4,7+q%2*3,.5);
+  x.fillStyle='#d8dcdc';x.fillRect(hx+30,by-15,7,4.4);x.fillStyle='#8a9094';x.fillRect(hx+31,by-12.4,5,.8);x.fillStyle='#2a2a2e';x.fillRect(hx+32,by-16.6,3,1.6);
+  rnP_per(hx+20,by-7,'#e8343a',.4,.55,9);
+  x.fillStyle='#c89a62';x.fillRect(hx+4,by-10.6,w-8,6.6);x.fillStyle='#a8784a';for(let q=hx+6;q<hx+w-5;q+=3.4)x.fillRect(q,by-10,.6,6);x.fillStyle='#e8c890';x.fillRect(hx+4,by-11.2,w-8,1);
+  for(const q of[14,26,38]){x.strokeStyle='#2a2a2e';x.lineWidth=.3;x.beginPath();x.moveTo(hx+q,by-21);x.lineTo(hx+q,by-18);x.stroke();x.fillStyle='#f4c21a';x.beginPath();x.arc(hx+q,by-17.4,1,Math.PI,0);x.fill();rnLt(hx+q,by-17,6,'#ffd890')}
+  x.fillStyle=T;x.fillRect(hx+1,by-24,3.4,20);x.fillRect(hx+w-4.4,by-24,3.4,20);x.fillRect(hx+1,by-26,w-2,3);rnP_sign(hx+25,by-24.4,40,3.6,T,B,'BRUNCH · JUGOS · CAFÉ',2.8,T);
+  // out front: a bistro table with a couple, and the chalkboard
+  rnP_per(hx+3,by,'#f4c21a',1,.72,13);rnL_mesa(hx+10,by,'#2a2a2e');rnL_pizarra(hx+w-3,by,'FISH','TACOS')}
+
+// LA CAMBIJA (Calle Cambija): pinchos and mariscos, open-air, always packed at night — a zinc overhang on wooden posts, the grill smoking on the sidewalk, bulbs strung across
+function rnL_cambija(hx,by){const w=50,h=66,C='#f4e6c8',T='#2f7a52';rnL_wall(hx,by,w,h,C);rnL_top(hx,by,w,h,'#e8d6ae',4);
+  for(let k=0;k<2;k++)rnP_win(hx+7+k*28,by-h+8,8,11,51+k,'#fbf6ea',T);rnL_balc(hx+2,by-h+22,w-4,'#fbf6ea',T);
+  for(let k=0;k<8;k++){const bx=hx+4+k*1.8+(k>3?w-15:0),bl=1.6+hash(k*3.3)*2.4;x.fillStyle=k%2?'#3f8a3a':'#2f7a32';x.fillRect(bx,by-h+24,1.1,bl);x.fillStyle='#e8408a';x.beginPath();x.arc(bx+.5,by-h+24+bl,1,0,7);x.fill()}
+  // the painted name: La Cambija in a warm hand-lettered script on a wooden board, PINCHOS · MARISCOS under it
+  x.fillStyle='#5a3a22';x.fillRect(hx+5,by-h+29,w-10,9.4);x.fillStyle='#8a5a32';x.fillRect(hx+5.6,by-h+29.6,w-11.2,8.2);x.fillStyle='#ffe6a8';x.font='italic 700 5.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('La Cambija',hx+25,by-h+33,w-14);x.font='bold 2.2px sans-serif';x.fillStyle='#f4c21a';x.fillText('PINCHOS · MARISCOS',hx+25,by-h+36.6);x.textBaseline='alphabetic';
+  rnP_lit(()=>{x.globalAlpha*=.4;x.fillStyle='#ffe6a8';x.fillRect(hx+6,by-h+30,w-12,7)});
+  // inside: the bar with bottles and the cook
+  x.fillStyle='#3a2a20';x.fillRect(hx+2,by-20,w-4,16);rnP_lit(()=>{x.globalAlpha*=.75;x.fillStyle='#ff9a50';x.fillRect(hx+2,by-20,w-4,16)});
+  for(let k=0;k<12;k++){x.fillStyle=['#3a8a4a','#c8a040','#8a3a2a','#e8e4d8'][k%4];x.fillRect(hx+6+k*3.4,by-18.4+(k%2)*.6,1.3,3-(k%2)*.6)}x.fillStyle='#6a4a2e';x.fillRect(hx+4,by-15,w-8,.8);
+  rnP_per(hx+34,by-6,'#f4f4f0',2,.55,10);
+  x.fillStyle='#7a5232';x.fillRect(hx+3,by-9,w-6,5);x.fillStyle='#9a6a3e';x.fillRect(hx+3,by-9.6,w-6,1);
+  // the zinc overhang on its posts, with bulbs along the edge
+  x.fillStyle='#6a4a2e';x.fillRect(hx-1,by-24,1.6,24);x.fillRect(hx+w-.6,by-24,1.6,24);
+  x.fillStyle='#a8b0b4';x.beginPath();x.moveTo(hx-4,by-22);x.lineTo(hx+w+4,by-22);x.lineTo(hx+w+2,by-27);x.lineTo(hx-2,by-27);x.fill();x.fillStyle='#8a9296';for(let q=hx-2;q<hx+w+3;q+=2)x.fillRect(q,by-27,.6,5);x.fillStyle='#6a7276';x.fillRect(hx-4,by-22.6,w+8,.8);
+  rnP_bulbs(hx-3,by-21.6,hx+w+3,by-21.6,1.2,10,['#ffd86a','#ff8a6a','#fff4c8']);
+  // the pincho grill on the sidewalk: charcoal box on legs, skewers, smoke drifting up
+  {const gx=hx+9;x.fillStyle='#2a2a2e';x.fillRect(gx-6,by-9,12,3.4);x.fillRect(gx-5.4,by-5.6,1,5.6);x.fillRect(gx+4.4,by-5.6,1,5.6);x.fillStyle='#e8642a';x.fillRect(gx-5.4,by-9.4,10.8,.8);rnP_lit(()=>{x.fillStyle='#ff8a3a';x.fillRect(gx-5.4,by-9.6,10.8,1)});
+    for(let k=0;k<4;k++){x.fillStyle='#c8c0b0';x.fillRect(gx-6.6,by-10.4+k*.3,13.2,.3);x.fillStyle=['#8a4a2a','#f4c21a','#8a4a2a','#3a8a3a'][k];for(let q=0;q<4;q++)x.fillRect(gx-4+q*2.4+k*.4,by-11+k*.3,1.4,1.1)}
+    for(let k=0;k<4;k++){const a=((t*.5+k*15)%60)/60;x.fillStyle='rgba(236,236,236,'+(.55*(1-a))+')';x.beginPath();x.arc(gx+Math.sin(t/20+k)*2+a*4,by-13-a*16,1.4+a*2.6,0,7);x.fill()}
+    rnP_per(gx+8,by,'#2b6fd8',.2,.72,14)}
+  // a high table where a woman waits for her order
+  rnL_mesa(hx+38,by,'#7a5232',1);rnP_per(hx+45,by,'#e8408a',2.4,.72,17)}
+
+// DESECHEO SURF & DIVE: white with a sea mural, the island on its sign, the dive flag, rental boards in a rack out front
+function rnL_desecheo(hx,by){const w=50,h=64,C='#f6f6f2',T='#1f6fae';rnL_wall(hx,by,w,h,C);rnL_top(hx,by,w,h,T,6);
+  for(let k=0;k<2;k++)rnP_win(hx+8+k*26,by-h+8,8,11,66+k,'#ffffff','#3ab0c8');rnL_balc(hx+2,by-h+22,w-4,'#ffffff',T);
+  // a sea mural across the ground floor: flat waves and a little surfer
+  x.fillStyle='#3ab0c8';x.fillRect(hx,by-24,w,20);x.fillStyle='#1f6fae';x.beginPath();x.moveTo(hx,by-12);for(let q=0;q<=w;q+=5)x.quadraticCurveTo(hx+q+2.5,by-17+(q/5%2)*2,hx+q+5,by-12);x.lineTo(hx+w,by-4);x.lineTo(hx,by-4);x.fill();
+  x.fillStyle='#ffffff';x.beginPath();x.moveTo(hx+30,by-12);x.quadraticCurveTo(hx+36,by-22,hx+46,by-20);x.quadraticCurveTo(hx+40,by-18,hx+40,by-13);x.fill();x.fillStyle='#f4c21a';x.beginPath();x.arc(hx+8,by-19,3,0,7);x.fill();
+  // the door and the shop window with fins and masks
+  x.fillStyle='#2a3a4a';x.fillRect(hx+14,by-18,9,14);x.fillStyle='#8ac8e0';x.fillRect(hx+15,by-17,7,6);rnW(hx+15,by-17,7,6);x.fillStyle='#ffffff';x.fillRect(hx+13,by-19,11,1.2);
+  // the sign: DESECHEO with the island and a sun, SURF & DIVE under it
+  x.fillStyle=T;x.fillRect(hx+3,by-h+28,w-6,11);x.fillStyle='#ffffff';x.fillRect(hx+3.6,by-h+28.6,w-7.2,9.8);x.fillStyle='#6ab04a';x.beginPath();x.moveTo(hx+5.4,by-h+35);x.quadraticCurveTo(hx+8,by-h+31,hx+11,by-h+35);x.fill();x.fillStyle='#3ab0c8';x.fillRect(hx+4.6,by-h+35,8,1.8);
+  x.fillStyle=T;x.font='bold 5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('DESECHEO',hx+28,by-h+32,32);x.font='bold 2.6px sans-serif';x.fillStyle='#e8343a';x.fillText('SURF & DIVE',hx+28,by-h+36.2);x.textBaseline='alphabetic';
+  // the dive flag on its bracket
+  x.fillStyle='#8a8a8a';x.fillRect(hx+w-2,by-h+20,6,.8);x.fillStyle='#e8343a';x.fillRect(hx+w+2,by-h+21,6,4.6);x.strokeStyle='#ffffff';x.lineWidth=.9;x.beginPath();x.moveTo(hx+w+2,by-h+21);x.lineTo(hx+w+8,by-h+25.6);x.stroke();
+  // the rental rack: boards standing in a wooden A-frame, boogie boards and fins at its foot
+  x.fillStyle='#7a5232';x.fillRect(hx+25,by-14,24,1.4);x.fillRect(hx+26,by-14,1.2,14);x.fillRect(hx+47,by-14,1.2,14);
+  for(let k=0;k<5;k++){const bx=hx+28+k*4.4,c=RNB[(k*3+1)%RNB.length];x.fillStyle=c;x.beginPath();x.ellipse(bx,by-11,1.9,11-(k%2)*1.4,0,0,7);x.fill();x.fillStyle='#00000030';x.fillRect(bx-.2,by-20,.4,17)}
+  for(let k=0;k<2;k++){x.fillStyle=['#e8408a','#f4c21a'][k];x.fillRect(hx+4+k*5,by-7,4,7)}
+  rnP_per(hx+19,by,'#1a1a22',.6,.72,15)}
+
+// RINCÓN BEER CO. (Calle Muñoz Rivera, facing the plaza): the taproom — deep green colonial front with two arches, the 16 taps on the back wall, barrel tables outside
+function rnL_beer(hx,by){const w=50,h=66,C='#2f5f52',T='#efe4c8';rnL_wall(hx,by,w,h,C);rnL_top(hx,by,w,h,T,null);
+  // cornice with a row of dentils, upstairs French doors on an iron balcony with a hanging fern
+  x.fillStyle=T;for(let q=hx+1.4;q<hx+w-1;q+=3)x.fillRect(q,by-h+1,1.5,1.3);
+  for(let k=0;k<2;k++){const dx=hx+8+k*26;x.fillStyle=T;x.fillRect(dx-1.2,by-h+6,10.4,16.4);x.fillStyle='#6a4a32';x.fillRect(dx,by-h+7,8,15);x.fillStyle='#3a5a6a';x.fillRect(dx+.8,by-h+8,2.8,8);x.fillRect(dx+4.4,by-h+8,2.8,8);rnW(dx+.8,by-h+8,6.4,8)}
+  x.fillStyle='#1e1e22';x.fillRect(hx+2,by-h+22,w-4,1.6);for(let q=hx+3;q<hx+w-2;q+=2.2)x.fillRect(q,by-h+16,.6,6);x.fillRect(hx+2,by-h+15.6,w-4,.8);
+  for(let k=0;k<8;k++){x.fillStyle=k%2?'#3f8a3a':'#57a84a';x.beginPath();x.ellipse(hx+25+(k-3.5)*1.4,by-h+23.6+k%3*1.6,1.4,2.6,(k-3.5)*.25,0,7);x.fill()}
+  // the round badge sign with a hop cone
+  {const sx=hx+25,sy=by-h+33;x.fillStyle='#1e1e22';x.beginPath();x.arc(sx,sy,7.6,0,7);x.fill();x.fillStyle='#c8962a';x.beginPath();x.arc(sx,sy,7,0,7);x.fill();x.fillStyle='#1e2a24';x.beginPath();x.arc(sx,sy,5.6,0,7);x.fill();
+    x.fillStyle='#8ac84a';for(let k=0;k<5;k++){x.beginPath();x.ellipse(sx,sy-2.4+k*.9,1.6-k*.22,.8,0,0,7);x.fill()}
+    x.fillStyle='#f4e4b8';x.font='bold 1.9px sans-serif';x.textAlign='center';x.fillText('RINCÓN',sx,sy+2.6);x.font='bold 1.6px sans-serif';x.fillText('BEER CO.',sx,sy+4.4);
+    x.fillStyle=T;x.fillRect(hx+3,by-h+41,w-6,4);x.fillStyle=C;x.font='bold 2.8px sans-serif';x.fillText('RINCÓN BEER COMPANY · TAPROOM',hx+25,by-h+44,w-8);rnP_lit(()=>{x.globalAlpha*=.5;x.fillStyle='#ffd890';x.beginPath();x.arc(sx,sy,6,0,7);x.fill()})}
+  // two arched openings: the taps on the back wall and the bar
+  for(let k=0;k<2;k++){const ax=hx+5+k*22,aw=18;x.fillStyle=T;x.beginPath();x.roundRect(ax-1.4,by-19.4,aw+2.8,15.4,[9.4,9.4,0,0]);x.fill();x.fillStyle='#3a2618';x.beginPath();x.roundRect(ax,by-18,aw,14,[8,8,0,0]);x.fill();
+    rnP_lit(()=>{x.globalAlpha*=.7;x.fillStyle='#ffb050';x.beginPath();x.roundRect(ax,by-18,aw,14,[8,8,0,0]);x.fill()});
+    x.fillStyle='#c8c8cc';x.fillRect(ax+2,by-12.6,aw-4,.8);for(let q=0;q<8;q++){x.fillStyle=['#e8343a','#f4c21a','#2b6fd8','#f4f4f0','#3a8a4a','#ff8a3a'][(q+k*3)%6];x.fillRect(ax+2.6+q*1.7,by-14.4,.8,1.8)}
+    x.fillStyle='#7a5232';x.fillRect(ax+1,by-9,aw-2,5)}
+  rnP_per(hx+16,by-5,'#2a2a2e',1.1,.5,11);
+  // barrel tables out front with a couple holding beers, and the chalkboard with the 16 taps
+  for(const bx of[hx+12,hx+38]){x.fillStyle='#8a5a32';x.beginPath();x.ellipse(bx,by-4,3.6,4.2,0,0,7);x.fill();x.fillStyle='#3a3a3a';x.fillRect(bx-3.6,by-6.4,7.2,.6);x.fillRect(bx-3.6,by-2.4,7.2,.6);x.fillStyle='#7a4a2a';x.fillRect(bx-4.6,by-8.6,9.2,1.4);
+    x.fillStyle='#e8a83a';x.fillRect(bx-2.4,by-11,1.4,2.4);x.fillStyle='#fff8e8';x.fillRect(bx-2.4,by-11.4,1.4,.6)}
+  rnP_per(hx+5,by,'#3ab0c8',.3,.72,16);rnP_per(hx+19,by,'#e8343a',2.2,.72,19);rnP_per(hx+45,by,'#f4f4f0',1.4,.72,20);
+  rnL_pizarra(hx+29,by,'16','TAPS')}
+
+// CARIBBEAN TRADING CO. (just off the plaza): souvenirs and local art — sunny yellow, turquoise trim, hammocks and towels hanging out front, vejigante masks, bags of café
+function rnL_trading(hx,by){const w=50,h=60,C='#f6d36b',T='#2aa8b8';rnL_wall(hx,by,w,h,C);rnL_top(hx,by,w,h,T,30);
+  for(let k=0;k<2;k++)rnP_win(hx+7+k*28,by-h+8,8,11,88+k,'#ffffff',T);rnL_balc(hx+2,by-h+22,w-4,'#ffffff',T);rnP_pot(hx+25,by-h+22,.55,'#e8343a');
+  // the sign: a turquoise board with a little palm
+  x.fillStyle='#1e6a74';x.fillRect(hx+3,by-h+28,w-6,9);x.fillStyle=T;x.fillRect(hx+3.6,by-h+28.6,w-7.2,7.8);x.fillStyle='#ffffff';x.font='bold 3.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CARIBBEAN TRADING',hx+27,by-h+31.4,36);x.font='bold 2px sans-serif';x.fillStyle='#f6d36b';x.fillText('ART · SOUVENIRS · CAFÉ',hx+27,by-h+34.6);x.textBaseline='alphabetic';
+  x.strokeStyle='#6a4a2e';x.lineWidth=.6;x.beginPath();x.moveTo(hx+7,by-h+35.6);x.lineTo(hx+7.4,by-h+30.4);x.stroke();x.fillStyle='#3a8a3a';for(const a of[-.9,-.3,.4,1]){x.save();x.translate(hx+7.4,by-h+30.4);x.rotate(a);x.beginPath();x.ellipse(1.8,0,2,.6,0,0,7);x.fill();x.restore()}
+  // the shop window and door, vejigante masks on the wall
+  x.fillStyle='#ffffff';x.fillRect(hx+3,by-19,20,15);x.fillStyle='#4a6a7a';x.fillRect(hx+4,by-18,18,13);rnW(hx+4,by-18,18,13);for(let k=0;k<4;k++){x.fillStyle=['#e8343a','#3ab0c8','#f4c21a','#6ad06a'][k];x.fillRect(hx+5+k*4.4,by-10,3.4,5)}
+  x.fillStyle='#ffffff';x.fillRect(hx+26,by-19,10,15);x.fillStyle='#6a4a32';x.fillRect(hx+27,by-18,8,14);
+  for(const[mx,c1,c2]of[[hx+41,'#e8343a','#f4c21a'],[hx+46,'#f4c21a','#2b6fd8']]){x.fillStyle=c1;x.beginPath();x.arc(mx,by-15,2.2,0,7);x.fill();x.fillStyle=c2;for(const d of[-1,0,1]){x.beginPath();x.moveTo(mx+d*1.6-.6,by-16.4);x.lineTo(mx+d*2.6,by-20);x.lineTo(mx+d*1.6+.6,by-16.4);x.fill()}x.fillStyle='#1e1e22';x.fillRect(mx-1.2,by-15.6,.8,.8);x.fillRect(mx+.4,by-15.6,.8,.8);x.fillRect(mx-.8,by-13.8,1.6,.5)}
+  // out front: a rail with hammocks and towels (one with the flag), bags of café on a crate
+  x.fillStyle='#6a4a2e';x.fillRect(hx+38,by-12,1,12);x.fillRect(hx+49,by-12,1,12);x.fillRect(hx+38,by-12,12,.8);
+  for(let k=0;k<3;k++){const tx=hx+39.4+k*3.6;for(let q=0;q<4;q++){x.fillStyle=k===1?(q%2?'#ffffff':'#e8343a'):['#ff7ab0','#3ad0c8','#f4c21a','#2b6fd8'][(q+k)%4];x.fillRect(tx,by-11.2+q*2,3.2,2)}}
+  x.fillStyle='#6cc0ee';x.fillRect(hx+43,by-11.2,3.2,3);
+  x.fillStyle='#a87a4a';x.fillRect(hx+26,by-4,10,4);x.fillStyle='#8a5a32';for(let k=0;k<3;k++){x.beginPath();x.roundRect(hx+27+k*3,by-7.4,2.6,3.6,.6);x.fill()}x.fillStyle='#f4e4b8';x.fillRect(hx+27.4,by-6.2,8.6,.6);
+  rnP_per(hx+22,by,'#ff7ab0',.9,.72,21)}
+
+// the little extras on the remaining houses: the barber's pole and the ice-cream cone
+function rnL_extra(i,hx,by){if(i===9){const px=hx+8,py=by-18;x.fillStyle='#e8e8e8';x.fillRect(px-1.6,py-11,3.2,1.2);x.fillRect(px-1.6,py,3.2,1.2);x.save();x.beginPath();x.rect(px-1.2,py-10,2.4,10);x.clip();x.fillStyle='#ffffff';x.fillRect(px-1.2,py-10,2.4,10);for(let k=-2;k<6;k++){const yy=py-10+k*2.6+(t/12%2.6);x.fillStyle=k%2?'#e8343a':'#2b6fd8';x.beginPath();x.moveTo(px-1.2,yy);x.lineTo(px+1.2,yy-1.4);x.lineTo(px+1.2,yy-.4);x.lineTo(px-1.2,yy+1);x.fill()}x.restore()}
+  if(i===2){const px=hx+44,py=by-24;x.fillStyle='#d8a050';x.beginPath();x.moveTo(px-3,py);x.lineTo(px+3,py);x.lineTo(px,py+7);x.fill();x.fillStyle='#ff9ac0';x.beginPath();x.arc(px,py-1.2,3,0,7);x.fill();x.fillStyle='#fff4e0';x.beginPath();x.arc(px-.6,py-3.8,2.2,0,7);x.fill();x.fillStyle='#e8343a';x.beginPath();x.arc(px,py-6,.9,0,7);x.fill()}}
 // Banana Dang, the coffee shack on the 413 in Puntas: a yellow hand-painted sign with a banana
 function rnBananaDang(px,by){x.fillStyle='#6a4a2e';x.fillRect(px-1,by-34,2,34);x.fillRect(px+21,by-34,2,34);rnP_cutR(px-4,by-46,30,14);
   x.fillStyle='#2a2a2e';x.fillRect(px-4.6,by-46.6,31.2,13.2);x.fillStyle='#f6d23a';x.fillRect(px-4,by-46,30,12);x.fillStyle='#e8a020';x.fillRect(px-4,by-35.6,30,1.6);
@@ -5987,8 +6186,9 @@ function rnStrip(off){const o=off*1.3;rnR.length=0;wOff=o;wP=RNP;rnFaroX=-999;
     // downtown: the street and the colorful buildings, with the arch in the middle
     {const a=Math.max(-20,base-30),b2=Math.min(W+20,base+640);if(b2>a){x.fillStyle='#5a5a62';x.fillRect(a,484,b2-a,8);x.fillStyle='#f2c232';x.fillRect(a,483,b2-a,1.4);x.fillStyle='#d8d0c0';x.fillRect(a,488,b2-a,4)}}
     const C=[['#f4dd8e','#d8302a'],['#f2f0ea','#2f6aa8'],['#f6c7a0','#8a4a3a'],['#a8d8ea','#f2f0ea'],['#e8343a','#f2f0ea'],['#bfe3c0','#3a7a4a']];
-    for(let i=0;i<10;i++){if(i===4||i===5)continue;const[c,tr]=C[i%6],sd=hash(i*3.9);sc(i*68,486,1.35,px=>{rnNm=RNN[i];rnCasa(px,486,50,54+(sd*16|0),c,tr,sd);rnNm=null},60)}
-    for(let i=0;i<9;i++)at(34+i*68,px=>rnNeon(px,488,i),20);
+    const RNLF={0:rnL_cafe413,1:rnL_cambija,6:rnL_desecheo,7:rnL_beer,8:rnL_trading},RNLK={0:'cafe413',1:'cambija',6:'dsurf',7:'beerco',8:'trading'};
+    for(let i=0;i<10;i++){if(i===4||i===5)continue;const[c,tr]=C[i%6],sd=hash(i*3.9);sc(i*68,486,1.35,px=>{if(RNLF[i]){RNLF[i](px,486);if(px>10&&px<W-70)rnOn[RNLK[i]]=true}else{rnNm=RNN[i];rnCasa(px,486,50,54+(sd*16|0),c,tr,sd);rnNm=null;rnL_extra(i,px,486)}},60)}
+    for(let i=0;i<9;i++)at(67+i*68,px=>rnNeon(px,488,i),20);
     sc(300,486,1.45,px=>{rnArco(px,486);if(px>40&&px<W-40)rnOn.arco=true},90);
     // people out on the sidewalk downtown, every shade, strolling back and forth (t only)
     for(const[lx,c,id]of[[96,'#f4c21a',18],[150,'#2b6fd8',19],[452,'#e8343a',20],[520,'#f4f4f0',21],[606,'#6ad06a',23]])at(lx,px=>rnP_per(px+Math.sin(t/240+id)*10,490,c,id,1,id),20);
