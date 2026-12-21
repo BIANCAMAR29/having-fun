@@ -412,7 +412,7 @@ let spawned=0;
 function addTree(px){const M=MODES[mode],warm=Math.max(0,3-spawned)*10,gp=Math.round(M.gap-M.dGap*level())+warm;
   const lo=90,hi=GROUND-gp-80;let g=lo+Math.random()*(hi-lo);
   if(spawned===0)g=Math.max(lo,Math.min(hi,H*.42-gp/2+(Math.random()*30-15)));
-  addItem(px,g,gp);spawned++;trees.push({x:px,gp,g,done:false,seed:Math.random()})}
+  addItem(px,g,gp);id1Gap(px,g,gp);spawned++;trees.push({x:px,gp,g,done:false,seed:Math.random()})}
 
 function flap(){
   if(st==='ready'){st='play';ov.classList.add('off');progStart()}
@@ -2029,18 +2029,269 @@ let banners=[],frCount=0,dorGame=false,dorDone=false;
 function banner(s){banners.push({s,l:170});try{tone(784,1046,.12,.05,'triangle');tone(1046,1568,.16,.04,'triangle',.1)}catch(e){}}
 function gotAlb(id,e,n){if(PG.alb[id])return;PG.alb[id]=1;pgSave();banner(e+' ¡Nuevo en el álbum! '+n);medCheck()}
 function medCheck(){for(const[id,e,n,,f]of MEDALS)if(!PG.med[id]){let ok=false;try{ok=f()}catch(er){}if(ok){PG.med[id]=1;pgSave();banner(e+' ¡Medalla! '+n)}}}
-function progStart(){frCount=0;dorDone=false;dorGame=Math.random()<1/25;if(!PG.maps[place]){PG.maps[place]=1;pgSave()}}
+function progStart(){id1Start();frCount=0;dorDone=false;dorGame=Math.random()<1/25;if(!PG.maps[place]){PG.maps[place]=1;pgSave()}}
 function progStep(){if(st!=='play')return;const R=retoState(),r=retoHoy();
   if(!R.done&&place===r.m){const v=r.ty===1||r.ty===3?frCount:score,ok=r.ty===3?mode==='hard':r.ty===2?mode==='hurricane':mode!=='easy';if(ok&&v>R.best){R.best=v}
     if(ok&&v>=r.n){R.done=true;const S=PG.streak,yd=prDay(-1);S.n=S.last===yd?S.n+1:S.last===prDay()?S.n:1;S.last=prDay();S.total=(S.total||0)+1;pgSave();banner('🔥 ¡Reto del día cumplido! Racha: '+S.n);
       say(['¡Reto del día, check! 🔥 Nos vemos mañana','¡Cumplí el reto! Racha de '+S.n+' 🔥'],140)}}
   if(t%12===0){for(const[id,e,n,f]of ALB[place]||[]){if(!PG.alb[id]){let ok=false;try{ok=f()}catch(er){}if(ok)gotAlb(id,e,n)}}}
   if(t%30===0)medCheck()}
+// ══ id1_: the owner's voted ideas (Dec 2026). Hatillo's Máscaras + the inocentada (Dec 28), the coquito power (Navidad),
+// the lechón en vara in Guavate (Sat/Sun 11–3) with the cuerito antojito, the 787 fireworks, the chupacabras at 3:33 in El Yunque,
+// a chiringa over La Perla, new retos/medals and NEW outfits (careta de Hatillo, cuatro, rolos, pandero, Guanín taíno, toalla).
+// Dates follow window.nvDate through nv_date() (tests only) and always run on Puerto Rico time (UTC-4), like prDay().
+// Progress lives in its own localStorage key (cotorraId1) so it never collides with PG; new medals go in PG.med like the others.
+const id1PR=()=>new Date(nv_date().getTime()-4*3600e3); // read with getUTC* = Puerto Rico wall clock
+const id1Day=(o=0)=>new Date(nv_date().getTime()-4*3600e3+o*864e5).toISOString().slice(0,10);
+const id1Dec28=()=>{const d=id1PR();return d.getUTCMonth()===11&&d.getUTCDate()===28};
+function id1Nav(){if(window.__nav!=null)return !!+window.__nav;const d=id1PR(),m=d.getUTCMonth(),dd=d.getUTCDate();return m===11||m===10&&dd>=15||m===0&&dd<=20}
+// Lechón en vara: Saturdays and Sundays, 11 am to 3 pm, in Cayey (Guavate), by day
+function id1LechT(){const d=id1PR(),w=d.getUTCDay(),h=d.getUTCHours();return (w===0||w===6)&&h>=11&&h<15}
+const id1Lech=()=>place==='cayey'&&id1LechT()&&nightW()<.5;
+let ID1={days:{},last:{},run:{},pueblo:'',noct:{day:'',m:{}},rare:{day:'',n:0},fr:0,f787:0};
+try{const v=JSON.parse(localStorage.getItem('cotorraId1')||'null');if(v)ID1={...ID1,...v}}catch(e){}
+const id1Save=()=>{try{const v=JSON.parse(localStorage.getItem('cotorraId1')||'null');if(v){ID1.days={...v.days,...ID1.days};ID1.fr=Math.max(ID1.fr,v.fr||0);ID1.f787=ID1.f787||v.f787||0}localStorage.setItem('cotorraId1',JSON.stringify(ID1))}catch(e){}};
+// per-game state
+let id1G={},id1fc=0,id1Ino=null,id1Msk=null,id1Fw=null,id1Ch=null,id1Kite=null;
+// ---- the new outfits: earned by doing things, not by points (need is out of reach, `how` says how)
+const ID1OF=[{id:'careta',label:'Careta de Hatillo',how:'28 de dic.: Máscaras en Arecibo o 28 pts'},{id:'cuatro',label:'Cuatro a la espalda',how:'Juega 7 días en diciembre'},
+  {id:'rolos',label:'Rolos y pañuelo',how:'Encuentra a la doña del sereno'},{id:'pandero',label:'Pandero de plena',how:'Aguanta la SanSe completa'},
+  {id:'guanin',label:'Guanín taíno',how:'La cara del taíno (Camuy) y la Cueva del Indio'},{id:'toalla',label:'Toalla de playa',how:'Vuelta a la isla: todos los mapas en 7 días'}];
+for(const o of ID1OF)OUTFITS.push({...o,need:1e9});
+POWERS.push('coquito');
+function id1Grant(id){if(OF_GF[id])return;OF_GF[id]=1;try{localStorage.setItem('cotorraOFgf',JSON.stringify(OF_GF))}catch(e){}const o=OUTFITS.find(o=>o.id===id);banner('👒 ¡Outfit nuevo! '+(o?o.label:id));try{paintOf()}catch(e){}}
+// ---- retos → medals
+const id1Live=()=>MAPS.length;
+function id1Vuelta(){const d0=id1Day(-6);return MAPS.every(m=>(ID1.last[m]||'')>=d0)}
+function id1DecDays(){const y=id1Day().slice(0,4);return Object.keys(ID1.days).filter(d=>d.slice(0,7)===y+'-12').length}
+// La Navidad más larga: one game in every week from Nov 15 to the SanSe (weeks start on the 15th). The tracker started on 2026-12-21,
+// so for the 2026–27 season the weeks before that count as played.
+function id1NavLarga(){const d=id1PR(),m=d.getUTCMonth(),dd=d.getUTCDate();if(!(m===0&&dd>=14&&dd<=19))return false;
+  const y=d.getUTCFullYear()-1,s0=Date.UTC(y,10,15),now=Date.UTC(d.getUTCFullYear(),0,dd),ok=new Set(Object.keys(ID1.days).map(k=>Math.floor((Date.parse(k)-s0)/(7*864e5))));
+  for(let w=0;w*7*864e5+s0<=now;w++){const ws=new Date(s0+w*7*864e5).toISOString().slice(0,10);if(y===2026&&ws<'2026-12-15')continue;if(!ok.has(w))return false}return true}
+MEDALS.push(['trasnocha','🌙','Trasnochá','Llega a la noche en 3 mapas el mismo día',()=>ID1.noct.day===id1Day()&&Object.keys(ID1.noct.m).length>=3],
+  ['vuelta','🏝️','Vuelta a la isla','Juega los '+id1Live()+' mapas en 7 días',()=>id1Vuelta()],
+  ['mipueblo','📍','Mi pueblo','Juega el mismo mapa 3 días seguidos',()=>!!ID1.pueblo],
+  ['antojera','🍽️','Antojera','3 antojitos raros en un día',()=>ID1.rare.day===id1Day()&&ID1.rare.n>=3],
+  ['navlarga','🎄','La Navidad más larga','Juega cada semana del 15 de nov. a la SanSe',()=>id1NavLarga()]);
+function id1Start(){id1G={};id1fc=0;id1Ino=null;id1Msk=null;id1Ch=null;id1Kite=null;const d=id1Day();ID1.days[d]=1;
+  const r=ID1.run[place]||{last:'',n:0};r.n=r.last===id1Day(-1)?r.n+1:r.last===d?r.n:1;r.last=d;ID1.run[place]=r;if(r.n>=3)ID1.pueblo=place;ID1.last[place]=d;id1Save();id1Earn()}
+function id1Rare(k){const d=id1Day();if(ID1.rare.day!==d)ID1.rare={day:d,n:0};ID1.rare.n++;id1Save()}
+// outfits that come from things already done (also checked at load, so a doña found long ago gives the rolos right away)
+function id1Earn(){try{if(PG.alb.sereno||cbSaid.eggsereno)id1Grant('rolos');if(PG.alb.taino&&PG.alb.cueva)id1Grant('guanin');if(id1DecDays()>=7||PG.med.navlarga)id1Grant('cuatro');if(PG.med.vuelta)id1Grant('toalla')}catch(e){}}
+// the coquito power and the cuerito antojito
+const id1Pow=k=>id1Nav()&&Math.random()<.3?'coquito':k;
+const id1RareK=()=>id1Lech()&&Math.random()<.45?'cuerito':rareK();
+function id1GrabCoquito(it){pw.cqt=360;pops.push({x:it.x,y:it.y-12,s:'¡Coquito!',l:1.3});burst(it.x,it.y,16,['#fff6e0','#f2e2c0','#c8873a','#e8343a'],2.2);
+  try{for(const[i,f]of[[0,523],[1,659],[2,784],[3,1046],[4,784],[5,880],[6,1046]])tone(f,f*1.01,.16,.045,'triangle',i*.15)}catch(e){}
+  if(nvParT<=0||t-nvParT>=720)nvParT=t-360; // the parranda tune plays for the 6 s
+  for(const tr of trees)if(tr.x>BX+10)id1Gap(tr.x,tr.g,tr.gp);
+  say(['🎶 ¡Asalto, asalto! Abran la puerta que llegó el coquito 🥥🎶','🎶 Coquito pa\' to\' el mundo, fruta en cada hueco 🥥🎶','🎶 ¡Le lo lai! Con coquito canto hasta en Hard 🥥💚🇵🇷'],170)}
+function id1Gap(px,g,gp){if(!(pw.cqt>0)||st!=='play')return;const ix=px+TW/2;if(items.some(i=>Math.abs(i.x-ix)<8))return;items.push({k:FRUITS[Math.random()*FRUITS.length|0],x:ix,y:g+gp/2,got:0})}
+// ---- small colour helper: things in the street darken at night like the rest
+const id1CC={};function id1C(h){const k=Math.round(nightW()*.6*20)/20;if(k<.01)return h;const key=h+k;let c=id1CC[key];if(c)return c;const n=parseInt(h.slice(1),16);
+  c=id1CC[key]='rgb('+(((n>>16&255)*(1-k)+20*k)|0)+','+(((n>>8&255)*(1-k)+24*k)|0)+','+(((n&255)*(1-k)+58*k)|0)+')';return c}
+// ---- step
+function id1Step(){if(frCount>id1fc){ID1.fr+=frCount-id1fc;id1fc=frCount;if(!ID1.f787&&ID1.fr>=787){ID1.f787=1;id1Fire('Tus frutas de toda la vida: ¡787!')}id1Save()}
+  if(id1Fw){id1Fw.t++;if(id1Fw.t>360)id1Fw=null}
+  if(id1Ino){id1Ino.t++;if(id1Ino.t>260)id1Ino=null}
+  if(st!=='play')return;
+  if(score===787&&!id1G.s787){id1G.s787=1;id1Fire('¡787 exactos! Pa\' presumir 😎')}
+  if(t%30===0){id1Earn();
+    if(nightW()>.6){const d=id1Day();if(ID1.noct.day!==d)ID1.noct={day:d,m:{}};if(!ID1.noct.m[place]){ID1.noct.m[place]=1;id1Save()}}
+    if(PG.med.navlarga||id1DecDays()>=7)id1Grant('cuatro')}
+  // the SanSe: completed when the whole crowd went by and she's still flying
+  if(star&&star.k==='sanse')id1G.sanse=1;else if(id1G.sanse===1&&!star){id1G.sanse=2;id1Grant('pandero')}
+  // Dec 28: Hatillo's Máscaras run through Arecibo; then the inocentada on the counter
+  if(id1Dec28()){if(score>=28&&!id1G.c28){id1G.c28=1;id1Grant('careta')}
+    if(place==='arecibo'&&!id1G.msk&&score>=4&&mode!=='hurricane'&&Math.random()<.01){id1G.msk=1;id1Msk={x:W+40,said:0}}
+    if(id1Msk){id1Msk.x-=speed()+1.4;if(!id1Msk.said&&id1Msk.x<W-60){id1Msk.said=1;say(['¡Las Máscaras de Hatillo! Hoy es 28, Día de los Santos Inocentes 🎭💚','¡Wepa, los enmascarados! Bajaron de Hatillo a correr por Arecibo 🎭','¡Mira esas caretas de cedazo! Más bonitas que las mías 🎭😍'],170)}
+      if(id1Msk.x<-240){id1Msk=null;id1Grant('careta');if(!id1G.ino){id1G.ino=1;id1Ino={t:0}}}}
+    else if(!id1G.ino&&score>=12&&quiet()&&!(place==='arecibo'&&!id1G.msk)){id1G.ino=1;id1Ino={t:0}}}
+  if(id1Ino&&id1Ino.t===96){say(['¡INOCENTE, INOCENTE! Te cogí, mi amor 😂🎭','¿Un millón de puntos? ¡Ay bendito, inocente! 😂','Feliz Día de los Inocentes. No crean na\' hoy 😂💚'],170);try{tone(392,330,.18,.05,'square');tone(330,262,.25,.05,'square',.2)}catch(e){}}
+  // El Yunque at 3:33 in the morning: two red eyes in the ferns and a shadow crossing the back
+  if(place==='yunque'&&!id1G.chu&&score>=1){const d=id1PR();if(d.getUTCHours()===3&&(d.getUTCMinutes()===33||d.getUTCMinutes()===34)&&Math.random()<.02){id1G.chu=1;id1Ch={t:0}}}
+  if(id1Ch){id1Ch.t++;if(id1Ch.t===70)say(['¿Y esos ojitos rojos? Son las 3:33… yo me voy a dormir 😳','¡El chupacabras! Desde el ’95 en Canóvanas y ahora en El Yunque 👹','Yo no vi na\'. Yo no vi na\'. Yo no vi na\'. 😶'],170);if(id1Ch.t>620)id1Ch=null}
+  // La Perla at sunset: a chiringa over the barrio once she passes 50 in San Juan
+  if(place==='sanjuan'&&!id1G.kite&&score>=50){const p=dayC%1;if(p>.55&&p<.7){id1G.kite=1;id1Kite={t:0};}}
+  if(id1Kite){id1Kite.t++;if(id1Kite.t===50&&quiet())say(['¡Chiringas sobre La Perla! El barrio más lindo al atardecer 🪁💚','Desde la muralla se ven las casitas de La Perla, y la chiringa bailando 🪁🇵🇷'],160);if(id1Kite.t>900)id1Kite=null}
+  if(id1Lech()&&!id1G.lechS&&id1G.lechOn&&quiet()){id1G.lechS=1;say(['¡Lechón en vara dando vueltas! Huele a domingo en Guavate 🐷🔥','Ese humito es la mejor publicidad del mundo 🐷💨','¡Música, humo y lechón! Esto sí es fin de semana 🐷🎶'],160)}
+  }
+function id1Fire(s){id1Fw={t:0,c:[]};for(let i=0;i<70;i++)id1Fw.c.push([Math.random()*W,-Math.random()*200,.6+Math.random()*1.4,Math.random()*6.28,i]);banner('🎆 '+s);try{for(let i=0;i<6;i++)tone(220+i*40,60,.3,.05,'sawtooth',.3+i*.4)}catch(e){}}
+// ---- drawing
+// behind the items (over the background): the chupacabras' eyes and shadow, the chiringa
+function id1Back(){
+  if(id1Ch&&place==='yunque'){const k=id1Ch.t;
+    // the shadow crossing far behind: a hunched shape with a spiky back, low and see-through
+    const sx=W+60-k*.75,sy=GROUND-70+Math.sin(k/9)*2;if(sx>-60){x.save();x.globalAlpha=.28*Math.min(1,k/40);x.fillStyle='#0a0f12';x.beginPath();x.moveTo(sx-26,sy+22);x.quadraticCurveTo(sx-22,sy-6,sx-4,sy-10);
+      for(let i=0;i<6;i++)x.lineTo(sx-2+i*4,sy-14+(i%2)*5);x.quadraticCurveTo(sx+30,sy-6,sx+28,sy+6);x.lineTo(sx+34,sy+24);x.lineTo(sx+26,sy+24);x.lineTo(sx+18,sy+10);x.lineTo(sx-8,sy+12);x.lineTo(sx-16,sy+24);x.closePath();x.fill();x.restore()}
+    // the two red eyes in the ferns, blinking, drifting with the ground
+    const ex=W-40-k*speed()*.35,ey=GROUND-14;if(ex>-10&&k<560){const bl=(k%110)<6;if(!bl){glow(ex,ey,0,10,'rgba(255,40,30,.5)','rgba(255,40,30,0)');glow(ex+9,ey,0,10,'rgba(255,40,30,.5)','rgba(255,40,30,0)');
+      x.fillStyle='#ff3a2a';x.beginPath();x.ellipse(ex,ey,2.4,1.5,.2,0,7);x.ellipse(ex+9,ey,2.4,1.5,-.2,0,7);x.fill();x.fillStyle='#ffe0d0';x.fillRect(ex-.6,ey-.6,1,1);x.fillRect(ex+8.4,ey-.6,1,1)}
+      x.fillStyle='#1f5a2a';for(let i=0;i<5;i++){x.beginPath();x.ellipse(ex-8+i*6,ey+5-(i%2)*2,5,2,-.5+i*.25,0,7);x.fill()}}}
+  if(id1Kite&&place==='sanjuan'){const k=id1Kite.t,a=Math.min(1,k/60,(900-k)/60),kx=W*.72-k*.12+Math.sin(k/40)*14,ky=150+Math.sin(k/27)*10;x.save();x.globalAlpha=a;
+    x.strokeStyle='#ffffffcc';x.lineWidth=.7;x.beginPath();x.moveTo(kx,ky+14);x.quadraticCurveTo(kx+40,ky+150,W+10,GROUND-20);x.stroke();
+    x.translate(kx,ky);x.rotate(Math.sin(k/22)*.15);const C=['#e8343a','#ffd23d','#6cc0ee','#3ab060'];for(let q=0;q<4;q++){x.fillStyle=C[q];x.beginPath();x.moveTo(0,0);const P=[[0,-14],[11,0],[0,16],[-11,0]];x.lineTo(...P[q]);x.lineTo(...P[(q+1)%4]);x.closePath();x.fill()}
+    x.strokeStyle='#5a3a1a';x.lineWidth=.8;x.beginPath();x.moveTo(0,-14);x.lineTo(0,16);x.moveTo(-11,0);x.lineTo(11,0);x.stroke();
+    x.strokeStyle='#ffffff';x.lineWidth=.9;x.beginPath();x.moveTo(0,16);for(let i=1;i<9;i++)x.lineTo(Math.sin(k/8+i)*4,16+i*4);x.stroke();
+    for(let i=1;i<9;i+=2){x.fillStyle=C[(i>>1)%4];x.beginPath();x.moveTo(Math.sin(k/8+i)*4-2.4,16+i*4);x.lineTo(Math.sin(k/8+i)*4+2.4,16+i*4-1.2);x.lineTo(Math.sin(k/8+i)*4+2.4,16+i*4+1.2);x.closePath();x.fill()}x.restore()}}
+// the lechón en vara in front of Lechonera Los Pinos (Guavate), with smoke and music; drawn right after the Cayey strip, before the obstacles
+let id1Smk=null;
+function id1Lechon(off){id1G.lechOn=false;if(!id1Lech())return;const L=CAYLAY.find(e=>e[2]==='pinos');if(!L)return;const o=off*1.6;
+  if(!id1Smk){id1Smk=document.createElement('canvas');id1Smk.width=id1Smk.height=64;const g=id1Smk.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(96,94,92,1)');r.addColorStop(.5,'rgba(130,128,126,.7)');r.addColorStop(1,'rgba(200,198,196,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+  for(let k=-1;k<2;k++){const base=k*CAYP-wrap(o,CAYP),px=base+L[0]+L[1]-58,by=508;if(px<-80||px>W+40)continue;if(px>20&&px<W-60)id1G.lechOn=true;
+    // the smoke rising and drifting back (soft cached puffs)
+    for(let i=0;i<10;i++){const q=wrap(t*.55+i*14.4,144),a=Math.min(1,q/12)*(1-q/144);x.globalAlpha=Math.min(1,a*1.3);const s=24+q*.55,sx=px+30-q*.18+Math.sin(q/14+i)*5,sy=by-24-q*1.05;x.drawImage(id1Smk,sx-s/2,sy-s/2,s,s)}x.globalAlpha=1;
+    // the coal pit: a low block of cement blocks with glowing coals, the two forked stands
+    x.fillStyle='#8c8a84';x.fillRect(px,by-12,60,12);x.fillStyle='#a8a69e';for(let i=0;i<4;i++)x.fillRect(px+1+i*15,by-11,13,5);x.fillStyle='#76746e';x.fillRect(px,by-6,60,1);
+    x.fillStyle='#2a1a12';x.fillRect(px+3,by-15,54,4);for(let i=0;i<9;i++){x.fillStyle=(i+(t>>3))%3?'#ff6a1a':'#ffc23d';x.beginPath();x.arc(px+7+i*5.8,by-14.5,1.6,0,7);x.fill()}
+    glow(px+30,by-18,0,26,'rgba(255,140,40,.35)','rgba(255,140,40,0)');
+    x.strokeStyle='#4a4a50';x.lineWidth=2;x.beginPath();x.moveTo(px+2,by-12);x.lineTo(px+2,by-30);x.moveTo(px+58,by-12);x.lineTo(px+58,by-30);x.stroke();
+    // the pig on the vara, turning (the roast's shine slides as it goes round), and the crank spinning
+    const sp=t/20;x.save();x.translate(px+30,by-30);x.scale(1,.82+.18*Math.cos(sp));x.translate(-px-30,-by+30);cayLechon(px+30,by-30,1.15,1);x.restore();
+    x.strokeStyle='#6a6a70';x.lineWidth=1.2;x.beginPath();x.moveTo(px+60,by-30);x.lineTo(px+60+Math.cos(sp)*5,by-30+Math.sin(sp)*5);x.stroke();x.fillStyle='#3a2a1a';x.beginPath();x.arc(px+60+Math.cos(sp)*5,by-30+Math.sin(sp)*5,1.4,0,7);x.fill();
+    // the little sign and the music
+    x.fillStyle='#ffd23d';x.fillRect(px-26,by-36,24,16);x.strokeStyle='#7a3410';x.lineWidth=1;x.strokeRect(px-26,by-36,24,16);x.fillStyle='#5a4a3a';x.fillRect(px-15,by-20,2,20);
+    x.fillStyle='#b0281e';x.font='800 5.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LECHÓN',px-14,by-31);x.fillText('EN VARA',px-14,by-25);
+    nv_notes(px+30,by-60,50,4,7)}}
+// a Hatillo máscara: a one-piece costume with ruffles at the neck, wrists and ankles, a short cape, a cone hat with ribbons,
+// and the painted mesh mask (rosy cheeks, painted brows and smile, the mesh dots). Running, cute. c = [costume, ruffles, cape, hat].
+function id1Mascara(px,fy,k,c){const ph=t/4.5+k*1.7,lg=Math.sin(ph)*4,bob=Math.abs(Math.sin(ph))*1.8,C=id1C;x.save();x.lineCap='round';x.lineJoin='round';
+  const top=fy-26-bob;
+  // cape flapping behind
+  x.fillStyle=C(c[2]);x.beginPath();x.moveTo(px-2,top+1);x.quadraticCurveTo(px+12,top+6+Math.sin(ph*1.3)*2,px+15,top+16+Math.sin(ph)*2);x.lineTo(px+4,top+15);x.closePath();x.fill();
+  // legs with the ankle ruffles
+  x.strokeStyle=C(c[0]);x.lineWidth=3.2;x.beginPath();x.moveTo(px-1.6,top+14);x.lineTo(px-1.6+lg,fy-3);x.moveTo(px+1.6,top+14);x.lineTo(px+1.6-lg,fy-3);x.stroke();
+  x.fillStyle=C(c[1]);for(const fx of[px-1.6+lg,px+1.6-lg]){x.beginPath();x.moveTo(fx-3,fy-4);for(let i=0;i<4;i++)x.lineTo(fx-3+i*2+1,fy-1.4-(i%2)*1.2);x.lineTo(fx+3,fy-4);x.closePath();x.fill()}
+  x.fillStyle=C('#2a1a14');x.beginPath();x.ellipse(px-1.6+lg-.6,fy-.8,2,1,0,0,7);x.ellipse(px+1.6-lg-.6,fy-.8,2,1,0,0,7);x.fill();
+  // the body and the arms swinging, with wrist ruffles
+  x.fillStyle=C(c[0]);x.beginPath();x.roundRect(px-4.6,top+3,9.2,12.5,3);x.fill();
+  x.fillStyle=C(c[1]);for(let i=0;i<3;i++){x.beginPath();x.arc(px-3+i*3,top+9+(i%2),1.1,0,7);x.fill()}
+  x.strokeStyle=C(c[0]);x.lineWidth=2.4;const aw=Math.sin(ph)*3.4;x.beginPath();x.moveTo(px-3.6,top+5);x.lineTo(px-7-aw,top+12);x.moveTo(px+3.6,top+5);x.lineTo(px+7+aw,top+11);x.stroke();
+  x.fillStyle=C(c[1]);x.beginPath();x.arc(px-7-aw,top+12.4,1.6,0,7);x.arc(px+7+aw,top+11.4,1.6,0,7);x.fill();
+  // the neck ruffle
+  x.fillStyle=C(c[1]);x.beginPath();for(let i=0;i<=8;i++){const a=Math.PI*(i/8);x.lineTo(px-5.4*Math.cos(a),top+3.4+(i%2?1.8:0))}x.closePath();x.fill();
+  // the mesh mask: painted face over the cedazo
+  const hy=top-3.4;x.fillStyle=C('#f4cfb4');x.beginPath();x.ellipse(px,hy,4.2,4.8,0,0,7);x.fill();x.strokeStyle=C('#8a6a5a');x.lineWidth=.5;x.stroke();
+  x.fillStyle=C('#c9a890');for(let i=0;i<4;i++)for(let j=0;j<4;j++)if((i+j)%2===0)x.fillRect(px-3+i*2,hy-3.6+j*2.2,.45,.45);
+  x.fillStyle=C('#ff7a8a');x.beginPath();x.arc(px-2.2,hy+1.2,1.1,0,7);x.arc(px+2.2,hy+1.2,1.1,0,7);x.fill();
+  x.strokeStyle=C('#2a1a14');x.lineWidth=.6;x.beginPath();x.moveTo(px-2.8,hy-2.2);x.quadraticCurveTo(px-1.8,hy-3,px-.8,hy-2.2);x.moveTo(px+.8,hy-2.2);x.quadraticCurveTo(px+1.8,hy-3,px+2.8,hy-2.2);x.stroke();
+  x.fillStyle=C('#1a1010');x.beginPath();x.arc(px-1.8,hy-.9,.6,0,7);x.arc(px+1.8,hy-.9,.6,0,7);x.fill();
+  x.strokeStyle=C('#c8202a');x.lineWidth=.7;x.beginPath();x.arc(px,hy+1.4,1.6,.3,Math.PI-.3);x.stroke();
+  if(k%2){x.strokeStyle=C('#3a2418');x.lineWidth=.8;x.beginPath();x.moveTo(px-2,hy+.6);x.quadraticCurveTo(px,hy,px+2,hy+.6);x.stroke()} // a painted mustache on some
+  // the cone hat with ribbons flying back and a pompom
+  x.fillStyle=C(c[3]);x.beginPath();x.moveTo(px-4.4,hy-3.4);x.lineTo(px+.6,hy-15);x.lineTo(px+4.4,hy-3.4);x.closePath();x.fill();
+  x.fillStyle=C(c[1]);x.fillRect(px-4.2,hy-4.4,8.4,1.4);x.beginPath();x.arc(px+.6,hy-15.4,1.5,0,7);x.fill();
+  const RC=['#e8343a','#ffd23d','#3ab060','#6cc0ee'];x.lineWidth=.9;for(let i=0;i<3;i++){x.strokeStyle=C(RC[(i+k)%4]);x.beginPath();x.moveTo(px+.6,hy-14.6);x.quadraticCurveTo(px+5,hy-12+i*2+Math.sin(ph+i)*1.5,px+9+i,hy-10+i*2.6+Math.sin(ph*1.2+i)*2);x.stroke()}
+  x.restore()}
+function id1Draw(){
+  if(id1Msk&&place==='arecibo'){const CS=[['#e8343a','#ffd23d','#3ab060','#ffd23d'],['#3ab060','#ffffff','#e8343a','#e8343a'],['#ffd23d','#e8343a','#6cc0ee','#3ab060'],['#ff6fa0','#ffffff','#ffd23d','#6cc0ee'],['#6cc0ee','#ffd23d','#ff6fa0','#e8343a']];
+    for(let i=0;i<5;i++){const px=id1Msk.x+i*34+(i%2)*6,fy=GROUND+40+(i%2)*4;if(px>-20&&px<W+20)id1Mascara(px,fy,i,CS[i])}
+    // the banner they carry: MÁSCARAS DE HATILLO
+    const bx=id1Msk.x+54;if(bx>-80&&bx<W+80){x.fillStyle=id1C('#fff6e0');x.strokeStyle=id1C('#0c3b2c');x.lineWidth=1;x.beginPath();x.roundRect(bx-28,GROUND-16,64,12,3);x.fill();x.stroke();
+      x.fillStyle=id1C('#c8202a');x.font='800 6.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('MÁSCARAS DE HATILLO',bx+4,GROUND-9.6,60);
+      x.strokeStyle=id1C('#6a4a2a');x.lineWidth=1;x.beginPath();x.moveTo(bx-26,GROUND-4);x.lineTo(bx-26,GROUND+28);x.moveTo(bx+34,GROUND-4);x.lineTo(bx+34,GROUND+28);x.stroke()}}
+  // the coquito: Guayaba sings (notes around her) while it lasts
+  if(pw.cqt>0&&st==='play'){x.save();x.textAlign='center';x.textBaseline='middle';for(let i=0;i<6;i++){const q=wrap(t*1.1+i*10,60),a=Math.min(1,q/6)*(1-q/60)*.4+.6*Math.min(1,q/6)*(q<50?1:(60-q)/10);x.globalAlpha=a;x.font='800 '+(14+(i%2)*4)+'px sans-serif';
+      x.fillStyle=['#ffd23d','#ff4f9a','#3ac8ff','#5ad84a','#ff8a3a','#b06aff'][i];x.strokeStyle='#0c3b2c';x.lineWidth=3;const s=i%2?'♫':'♪',nx=BX+(i%3-1)*16+Math.sin(q/8+i)*6,ny=bird.y-22-q*.9;x.strokeText(s,nx,ny);x.fillText(s,nx,ny)}x.restore()}}
+// on top of everything (with the score): the inocentada and the 787 show
+function id1ScoreTxt(){if(!id1Ino||id1Ino.t>=96)return id1Ino?'':score;const q=id1Ino.t/90;return (Math.min(1,q*q)*999999+score|0).toLocaleString('en-US')}
+function id1Top(){
+  if(id1Ino&&id1Ino.t>=96){const k=id1Ino.t-96,s=Math.min(1,k/10)*(1+Math.max(0,(12-k))*.04),a=Math.min(1,(164-k)/14);if(a>0){x.save();x.globalAlpha=a;x.translate(W/2,64);x.rotate(Math.sin(k/6)*.05);x.scale(s,s);
+    x.fillStyle='#ffd23d';x.strokeStyle='#c8202a';x.lineWidth=4;x.beginPath();x.roundRect(-108,-28,216,56,14);x.fill();x.stroke();
+    x.fillStyle='#c8202a';x.font='800 34px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('¡INOCENTE!',0,1,196);
+    x.font='20px sans-serif';x.fillText('🎭',-96,-26);x.fillText('🎭',96,-26);x.restore()}}
+  if(id1Fw){const k=id1Fw.t,a=Math.min(1,(360-k)/40);x.save();
+    // confetti
+    const CC=['#e8343a','#ffffff','#6cc0ee','#ffd23d','#3ab060','#ff6fa0'];for(const c of id1Fw.c){const cy=c[1]+k*c[2]*1.6,cx=c[0]+Math.sin(k/20+c[3])*8;if(cy<-10||cy>H)continue;x.globalAlpha=a;x.fillStyle=CC[c[4]%6];
+      x.save();x.translate(cx,cy);x.rotate(k/10+c[3]);x.fillRect(-2.2,-1,4.4,2);x.restore()}
+    // three shells rise and burst into 7 8 7 (dot digits in the flag's colours)
+    const DG={7:['11111','00001','00010','00100','01000','01000','01000'],8:['01110','10001','10001','01110','10001','10001','01110']},col=['#ff4a50','#ffffff','#6cc0ee'];
+    ['7','8','7'].forEach((d,i)=>{const t0=10+i*30,cx=W/2+(i-1)*82,cy=170,kk=k-t0;if(kk<0)return;
+      if(kk<36){const sy=GROUND-(GROUND-cy)*(1-Math.pow(1-kk/36,2));x.globalAlpha=1;x.fillStyle='#fff6c0';x.beginPath();x.arc(cx,sy,2,0,7);x.fill();x.globalAlpha=.5;x.fillRect(cx-.6,sy,1.2,14);return}
+      const b=kk-36,e=1-Math.pow(1-Math.min(1,b/22),3),fall=Math.max(0,b-200)*.25;x.globalAlpha=a;
+      if(b<14)glow(cx,cy,0,50-b*2,'rgba(255,255,230,.6)','rgba(255,255,230,0)');
+      DG[d].forEach((row,ry)=>{for(let rx=0;rx<5;rx++)if(row[rx]==='1'){const tx=cx+(rx-2)*11,ty=cy+(ry-3)*11,px=cx+(tx-cx)*e,py=cy+(ty-cy)*e+fall*(1+hash(rx+ry*5+i*40));
+        const tw=.7+.3*Math.sin(t/3+rx*2+ry);x.fillStyle=col[i];x.globalAlpha=a*tw;x.beginPath();x.arc(px,py,3.2,0,7);x.fill();x.globalAlpha=a*.35*tw;x.beginPath();x.arc(px,py,6,0,7);x.fill()}});
+      if(b<30){x.globalAlpha=a*(1-b/30);x.fillStyle=col[i];for(let q=0;q<16;q++){const an=q*.3927,r=b*2.4;x.beginPath();x.arc(cx+Math.cos(an)*r,cy+Math.sin(an)*r,1.4,0,7);x.fill()}}});
+    x.restore()}}
+// the new items: the coquito bottle (a power) and the cuerito (an antojito raro)
+function id1Item(k,ix,iy,s){x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';
+  if(k==='coquito'){ // a glass bottle of coquito: cream inside, cork, a red bow and a cinnamon stick tied on
+    x.fillStyle='rgba(40,30,10,.16)';x.beginPath();x.ellipse(0,10.4,6,1.4,0,0,7);x.fill();
+    x.fillStyle='#d8e8e0';x.beginPath();x.moveTo(-5,9.6);x.lineTo(-5,-1);x.quadraticCurveTo(-5,-4,-2,-5.4);x.lineTo(-2,-9);x.lineTo(2,-9);x.lineTo(2,-5.4);x.quadraticCurveTo(5,-4,5,-1);x.lineTo(5,9.6);x.closePath();x.fill();
+    x.fillStyle='#f6ecd4';x.beginPath();x.moveTo(-4.2,9);x.lineTo(-4.2,-.6);x.quadraticCurveTo(-4.2,-3.2,-1.4,-4.4);x.lineTo(1.4,-4.4);x.quadraticCurveTo(4.2,-3.2,4.2,-.6);x.lineTo(4.2,9);x.closePath();x.fill();
+    x.fillStyle='#c8873a';for(const[a,b]of[[-2,1],[1.4,3],[-.6,6],[2.4,-1.4]])x.fillRect(a,b,.8,.8); // canela
+    x.strokeStyle='#6a8a80';x.lineWidth=.7;x.beginPath();x.moveTo(-5,9.6);x.lineTo(-5,-1);x.quadraticCurveTo(-5,-4,-2,-5.4);x.lineTo(-2,-9);x.lineTo(2,-9);x.lineTo(2,-5.4);x.quadraticCurveTo(5,-4,5,-1);x.lineTo(5,9.6);x.closePath();x.stroke();
+    x.fillStyle='#ffffffb0';x.fillRect(-3.6,-1,1,8);x.fillStyle='#9a6a3a';x.fillRect(-2.2,-11,4.4,2.4);
+    x.fillStyle='#8a4a1a';x.save();x.rotate(-.5);x.fillRect(-1,-6,1.6,12);x.restore();
+    x.fillStyle='#e8343a';x.beginPath();x.moveTo(0,-5);x.lineTo(-4.4,-7.6);x.lineTo(-4,-2.8);x.closePath();x.moveTo(0,-5);x.lineTo(4.4,-7.6);x.lineTo(4,-2.8);x.closePath();x.fill();x.beginPath();x.arc(0,-5,1.2,0,7);x.fill();
+    x.strokeStyle='#e8343a';x.lineWidth=.9;x.beginPath();x.moveTo(-.4,-4.6);x.lineTo(-2,0);x.moveTo(.4,-4.6);x.lineTo(2.2,.4);x.stroke()}
+  else{ // cuerito: crackly golden-brown pork skin pieces with blisters, on a little paper plate
+    x.fillStyle='rgba(40,30,10,.16)';x.beginPath();x.ellipse(0,9.6,10,1.6,0,0,7);x.fill();
+    x.fillStyle='#ffffff';x.beginPath();x.ellipse(0,6.6,10,3,0,0,7);x.fill();x.strokeStyle='#c8c0b0';x.lineWidth=.6;x.stroke();
+    // flat, curled, blistered pieces with a ragged edge (cuerito, not a bun): darker rind edge, golden puffed face, white bubbles
+    const P=[[-4.6,2.6,7,-.35,0],[4.4,3,6.4,.3,1],[0,-1.6,7.4,.05,2]];for(const[a,b,w,r,k]of P){x.save();x.translate(a,b);x.rotate(r);
+      const E=()=>{x.beginPath();x.moveTo(-w,1.6);for(let q=0;q<=8;q++){const qx=-w+q*w/4;x.lineTo(qx,-2.2-(q%2)*1.3-hash(q+k*9)*.8)}x.lineTo(w,1.2);x.quadraticCurveTo(0,3.4,-w,1.6);x.closePath()};
+      x.fillStyle='#8a3a12';E();x.fill();x.save();x.translate(0,-.5);x.scale(.92,.82);x.fillStyle='#e8a03a';E();x.fill();x.restore();
+      x.fillStyle='#f6c868';x.beginPath();x.ellipse(-w*.25,-1.4,w*.45,.8,0,0,7);x.fill();
+      x.fillStyle='#fff4d8';for(let q=0;q<5;q++){x.beginPath();x.arc(-w*.7+q*w*.35,-1.2+hash(q*3+k)*1.6,.45+hash(q+k)*.35,0,7);x.fill()}x.restore()}}
+  x.restore()}
+// ---- the new outfits (drawn in Guayaba's frame: head centre (11,-7), eye (14,-8), beak from x 20)
+let id1NoPen=false;
+function id1Outfit(o,dead){x.save();x.lineJoin='round';x.lineCap='round';
+  if(o==='guanin'){x.restore();id1NoPen=true;outfit='cacica';try{drawOutfit(dead)}finally{outfit='guanin';id1NoPen=false}return}
+  if(o==='careta'){ // Hatillo: the painted mesh mask over the face (the eye peeks through), a ruffle at the neck, the cone hat with ribbons
+    x.fillStyle='#ffd23d';x.beginPath();for(let i=0;i<=10;i++){const a=.5+i*.22,r=i%2?9.2:11.2;x.lineTo(8+Math.cos(a)*r,4+Math.sin(a)*r*.55)}x.lineTo(8,4);x.closePath();x.fill();
+    x.fillStyle='#e8343a';for(let i=0;i<5;i++){x.beginPath();x.arc(8+Math.cos(.7+i*.42)*9.4,4+Math.sin(.7+i*.42)*5.2,1.2,0,7);x.fill()}
+    const M=()=>{x.beginPath();x.ellipse(15,-8.6,7.6,9,.08,0,7)};x.fillStyle='#f6d4bc';M();x.fill();x.save();M();x.clip();
+    x.strokeStyle='#c9a890';x.lineWidth=.35;x.beginPath();for(let i=-8;i<=8;i+=1.6){x.moveTo(15+i,-19);x.lineTo(15+i,2);x.moveTo(6,-8.6+i);x.lineTo(24,-8.6+i)}x.stroke();x.restore();
+    x.strokeStyle='#8a6a5a';x.lineWidth=.8;M();x.stroke();
+    x.fillStyle='#fff';x.beginPath();x.arc(14,-8,4,0,7);x.fill();x.strokeStyle='#2a1a14';x.lineWidth=.6;x.stroke();
+    if(dead){x.strokeStyle='#1a1a1a';x.lineWidth=1.4;x.beginPath();x.moveTo(12,-10);x.lineTo(16,-6);x.moveTo(16,-10);x.lineTo(12,-6);x.stroke()}else{x.fillStyle='#3a2414';x.beginPath();x.arc(14.8,-8,2.6,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(15.8,-9.2,.9,0,7);x.fill()}
+    x.strokeStyle='#2a1a14';x.lineWidth=.9;x.beginPath();x.moveTo(10.4,-13.6);x.quadraticCurveTo(14,-16,17.8,-13.4);x.stroke();
+    x.fillStyle='#ff7a8a';x.beginPath();x.arc(18.6,-3.2,2,0,7);x.arc(10.6,-2.6,1.6,0,7);x.fill();
+    x.strokeStyle='#c8202a';x.lineWidth=.9;x.beginPath();x.arc(15.4,-2.4,2.4,.35,Math.PI-.35);x.stroke();
+    // the cone hat
+    x.save();x.translate(7,-16.4);x.rotate(-.28);const hg=x.createLinearGradient(-7,0,7,0);hg.addColorStop(0,'#3ab060');hg.addColorStop(1,'#1f8a44');x.fillStyle=hg;x.beginPath();x.moveTo(-7,0);x.lineTo(0,-17);x.lineTo(7,0);x.closePath();x.fill();
+    x.fillStyle='#ffd23d';x.fillRect(-7.4,-1.6,14.8,2.6);x.fillStyle='#e8343a';for(let i=0;i<3;i++){x.beginPath();x.arc(-3.4+i*3.4,-6-i*2.6+(i===1?0:2),1,0,7);x.fill()}
+    x.fillStyle='#fff';x.beginPath();x.arc(0,-17.6,2,0,7);x.fill();
+    const RC=['#e8343a','#ffd23d','#6cc0ee'];x.lineWidth=1.4;for(let i=0;i<3;i++){x.strokeStyle=RC[i];const w=dead?0:Math.sin(t*.15+i)*1.6;x.beginPath();x.moveTo(-6,-1);x.quadraticCurveTo(-10-i,-2+i*2,-14-i*1.5,1+i*2.8+w);x.stroke()}x.restore()}
+  else if(o==='cuatro'){ // a 10-string cuatro slung on her back: the violin-like body, sound hole, the neck up past her head, the strap across the chest
+    x.strokeStyle='#7a3a1a';x.lineWidth=1.3;x.beginPath();x.moveTo(-10,-6);x.quadraticCurveTo(2,8,12,3);x.stroke();
+    x.save();x.translate(-9,-1);x.rotate(-1.05);
+    const B=()=>{x.beginPath();x.moveTo(0,-7);x.bezierCurveTo(5,-7,6,-3,4,-1);x.bezierCurveTo(7,1,7,6,0,7.4);x.bezierCurveTo(-7,6,-7,1,-4,-1);x.bezierCurveTo(-6,-3,-5,-7,0,-7);x.closePath()};
+    x.translate(0,4);x.fillStyle='#c8803a';B();x.fill();x.strokeStyle='#6a3412';x.lineWidth=.8;B();x.stroke();x.fillStyle='#e2a860';x.beginPath();x.ellipse(-1.6,2.6,2,3,.3,0,7);x.fill();
+    x.fillStyle='#2a1a10';x.beginPath();x.arc(0,-1.6,1.7,0,7);x.fill();x.fillStyle='#6a3412';x.fillRect(-2.6,4.4,5.2,1.2);
+    x.fillStyle='#5a2e12';x.fillRect(-1.3,-22,2.6,16);x.fillStyle='#d8b070';for(let i=0;i<6;i++)x.fillRect(-1.3,-20+i*2.4,2.6,.35);
+    x.fillStyle='#7a3a1a';x.beginPath();x.roundRect(-2.6,-27,5.2,6,1.2);x.fill();x.fillStyle='#e8e0d0';for(let i=0;i<5;i++){x.beginPath();x.arc(-3,-26+i*1.2,.45,0,7);x.arc(3,-26+i*1.2,.45,0,7);x.fill()}
+    x.strokeStyle='#f2eadacc';x.lineWidth=.22;x.beginPath();for(let i=0;i<5;i++){x.moveTo(-.8+i*.4,-21);x.lineTo(-.8+i*.4,5)}x.stroke();x.restore()}
+  else if(o==='rolos'){ // la doña del sereno: a lilac pañuelo with white dots knotted at the back, and the pink, blue and yellow rollers peeking out in front
+    const P=()=>{x.beginPath();x.arc(11,-7,12.8,-2.95,-1.62);x.quadraticCurveTo(9,-13,4,-11.4);x.quadraticCurveTo(0,-9,-1.8,-4);x.closePath()};x.fillStyle='#b48ae0';P();x.fill();x.strokeStyle='#6a4a9a';x.lineWidth=.6;P();x.stroke();
+    x.fillStyle='#ffffff';for(const[a,b]of[[3,-15],[7,-18],[1,-10],[5,-13],[9.4,-17]]){x.beginPath();x.arc(a,b,.8,0,7);x.fill()}
+    x.fillStyle='#b48ae0';x.beginPath();x.arc(-2,-4,2,0,7);x.fill();const w=dead?0:Math.sin(t*.12)*1.2;x.beginPath();x.moveTo(-2,-4);x.quadraticCurveTo(-7,-6+w,-9,-2+w);x.lineTo(-5,-2);x.closePath();x.moveTo(-2,-4);x.quadraticCurveTo(-6,0,-7,4-w);x.lineTo(-3,0);x.closePath();x.fill();x.strokeStyle='#6a4a9a';x.lineWidth=.5;x.stroke();
+    const RC=['#ff8ab8','#6cc0ee','#ffd23d','#ff8ab8'];for(let i=0;i<4;i++){const a=-1.72+i*.27,rx=11+Math.cos(a)*12.2,ry=-7+Math.sin(a)*12.2;x.save();x.translate(rx,ry);x.rotate(a+Math.PI/2);x.fillStyle=RC[i];x.beginPath();x.roundRect(-2.6,-2.2,5.2,4.4,2);x.fill();x.strokeStyle='#00000050';x.lineWidth=.5;x.stroke();
+      x.strokeStyle='#ffffffa0';x.lineWidth=.45;x.beginPath();for(let q=-1.6;q<=1.6;q+=1.1){x.moveTo(q,-1.9);x.lineTo(q,1.9)}x.stroke();x.restore()}}
+  else if(o==='pandero'){ // plenero: a straw hat with a black band, and a pandero (frame drum) in hand, tapping
+    x.save();x.translate(10,-17);x.rotate(-.12);x.fillStyle='#e8cf8a';x.beginPath();x.ellipse(0,1.4,13,3,0,0,7);x.fill();x.strokeStyle='#a88a4a';x.lineWidth=.6;x.stroke();
+    x.beginPath();x.moveTo(-7,1);x.quadraticCurveTo(-7,-8,0,-8.4);x.quadraticCurveTo(7,-8,7,1);x.closePath();x.fill();x.stroke();x.strokeStyle='#c8a860';x.lineWidth=.4;x.beginPath();for(let i=-5;i<=5;i+=2.5){x.moveTo(i,-7);x.lineTo(i*1.1,1)}x.stroke();
+    x.fillStyle='#1a1a1e';x.fillRect(-7,-2.4,14,2.2);x.fillStyle='#e8343a';x.fillRect(3,-2.4,1.4,2.2);x.restore();
+    const tap=dead?0:Math.max(0,Math.sin(t*.35))*1.6;x.save();x.translate(-1,9+tap*.4);x.rotate(-.25);x.fillStyle='#c8803a';x.beginPath();x.ellipse(0,0,8,7.4,0,0,7);x.fill();x.fillStyle='#f4e6c8';x.beginPath();x.ellipse(.4,-.4,6.6,6,0,0,7);x.fill();
+    x.strokeStyle='#8a4a1a';x.lineWidth=.6;x.beginPath();x.ellipse(0,0,8,7.4,0,0,7);x.stroke();x.fillStyle='#e8343a';x.beginPath();x.arc(1,-1,1.6,0,7);x.fill();x.restore();
+    x.fillStyle='#e9b58e';x.beginPath();x.ellipse(3,4-tap,2.2,1.5,0,0,7);x.fill()}
+  else if(o==='toalla'){ // a beach towel thrown over her back like a cape: turquoise, white, yellow and coral stripes, fringe at the end
+    const w=dead?0:Math.sin(t*.1)*1.4,C=['#3ac8c0','#ffffff','#ffd23d','#ff7a6a'],T=()=>{x.beginPath();x.moveTo(2,-6);x.quadraticCurveTo(6,2,7,9);x.quadraticCurveTo(-4,12,-16,10+w);x.quadraticCurveTo(-18,2+w,-14,-5+w*.5);x.quadraticCurveTo(-6,-9,2,-6);x.closePath()};
+    x.save();T();x.clip();for(let i=0;i<8;i++){x.fillStyle=C[i%4];x.fillRect(-20+i*3.6,-12,3.6,26)}x.restore();x.strokeStyle='#1a8a88';x.lineWidth=.7;T();x.stroke();
+    x.strokeStyle='#ffffff';x.lineWidth=.7;x.beginPath();for(let i=0;i<6;i++){const fx=-15.6+i*.6,fy=-3+i*2.3+w;x.moveTo(fx,fy);x.lineTo(fx-2.4,fy+.6)}x.stroke()}
+  x.restore()}
+const id1OFid=new Set(ID1OF.map(o=>o.id));
+try{id1Earn()}catch(e){}
+
 function progDie(){retoState();pgSave();medCheck();try{paintReto()}catch(e){}}
 function drawBanner(){const b=banners[0];if(!b)return;b.l--;if(b.l<=0){banners.shift();return}const a=Math.min(1,b.l/20,(170-b.l)/12);x.save();x.globalAlpha=a;x.font='700 12.5px Fredoka,sans-serif';
   const w=Math.min(W-20,x.measureText(b.s).width+28),y=104-Math.max(0,12-(170-b.l))*1.5;x.fillStyle='#0c3b2cee';x.beginPath();x.roundRect(W/2-w/2,y-13,w,26,13);x.fill();x.strokeStyle='#ffc23d';x.lineWidth=2;x.stroke();
   x.fillStyle='#fff6e0';x.textAlign='left';x.textBaseline='middle';{const tw=x.measureText(b.s).width,k=Math.min(1,(W-36)/tw);x.translate(W/2-tw*k/2,y+.5);x.scale(k,1);x.fillText(b.s,0,0)}x.restore()}
-function drawOutfit(dead){const o=outfit;x.lineJoin='round';
+function drawOutfit(dead){const o=outfit;x.lineJoin='round';if(id1OFid.has(o)){id1Outfit(o,dead);return}
   if(o==='jibaro'){ // el jíbaro: the pava, a red pañuelo tied at the neck, and a little toy machete held in the foot
     outfit='pava';drawOutfit(dead);outfit='jibaro';
     x.fillStyle='#d8262e';x.beginPath();x.moveTo(1,-1);x.quadraticCurveTo(7,4,14,1);x.lineTo(11,5);x.quadraticCurveTo(7,10,4,4);x.closePath();x.fill();x.strokeStyle='#8a1520';x.lineWidth=.6;x.stroke();
@@ -2275,7 +2526,7 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
     x.save();x.translate(11,-7);
     const P=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
     // penacho: three short parrot feathers (green, red, blue) behind the head, under the band
-    for(const[a,L,c,d]of[[-2.95,10,'#2b7de0','#1d4f9e'],[-2.62,12.5,'#e8343a','#a81f26'],[-2.3,10.5,'#2fb84a','#1d7a30']]){const[bx,by]=P(-2.5,10.6),aa=a+(dead?0:Math.sin(t*.08+a*3)*.04);
+    if(!id1NoPen)for(const[a,L,c,d]of[[-2.95,10,'#2b7de0','#1d4f9e'],[-2.62,12.5,'#e8343a','#a81f26'],[-2.3,10.5,'#2fb84a','#1d7a30']]){const[bx,by]=P(-2.5,10.6),aa=a+(dead?0:Math.sin(t*.08+a*3)*.04);
       x.save();x.translate(bx,by);x.rotate(aa+Math.PI/2);x.fillStyle=c;x.beginPath();x.moveTo(-1,0);x.quadraticCurveTo(-2.4,-L*.55,0,-L);x.quadraticCurveTo(2.4,-L*.55,1,0);x.closePath();x.fill();
       x.strokeStyle=d;x.lineWidth=.45;x.stroke();x.strokeStyle='#ffffff99';x.lineWidth=.35;x.beginPath();x.moveTo(0,0);x.lineTo(0,-L*.85);x.stroke();x.restore()}
     // the band: undyed cotton, woven edges and ticks
@@ -2424,7 +2675,7 @@ function step(){
     if(!cbSaid.cyhome&&t>60){cbSaid.cyhome=1;say(['¡Las Cavernas del Río Camuy! 🦇','¡Wepa, a la cueva! Qué fresquito 🦇'],150)}else for(const k in cyOn)if(cyOn[k]&&!cbSaid['cy'+k]&&L[k]){cbSaid['cy'+k]=1;say(L[k],140);break}}
   if(place==='ponce'&&st==='play'){if(!vjRun&&!vjDone&&score>=5&&Math.random()<.003){vjDone=true;const VC=[['#f0d020','#e8343a','#3a6ad0'],['#ff4fa0','#f0d020','#3ab060'],['#3a6ad0','#f4f4f0','#e8343a'],['#e8343a','#f4f4f0','#f0d020'],['#1c1517','#d42a2e','#f4f4f0'],['#3ab060','#f08a20','#f4f4f0']],i=Math.random()*VC.length|0;vjRun={x:W+60,said:0,c:VC[i],c2:Math.random()<.75?VC[(i+1+(Math.random()*(VC.length-1)|0))%VC.length]:null}}
     if(vjRun){vjRun.x-=speed()+1.6;if(!vjRun.said&&vjRun.x<W-70){vjRun.said=1;say(vjRun.c2?['¡Dos vejigantes! ¡Esto es Carnaval Ponceño! 🎭🎭','¡Vejigante a la boya, pan y cebolla! 🎭🎭','¡Corran, que vienen los vejigantes! 🎈🎭']:['¡Un vejigante! ¡Vejigante a la boya, pan y cebolla! 🎭','¡Llegó el Carnaval Ponceño! 🎭','¡Cuidao con la vejiga, que pega! 🎈😂','¡Mira esos cuernos! ¡Wepa, vejigante! 🎭'],170)}if(vjRun.x+(vjRun.c2?58:0)<-70)vjRun=null}}
-  eggStep();starStep();nv_step();
+  eggStep();starStep();nv_step();id1Step();
   if(st==='play'&&place==='ponce'&&quiet()){const L={letras:['¡Las letras de PONCE! Foto obligatoria 📸'],vigia:['¡La Cruceta del Vigía y el Castillo Serrallés allá en la loma! 🏰','¡Mira la Cruceta allá arriba! Desde ahí se ve todo Ponce'],catedral:['¡La Catedral de Guadalupe con sus dos torres! ⛪','¡Qué linda la catedral! ⛪'],bombas:['¡El Parque de Bombas, rojo y negro desde 1882! 🚒','¡El Parque de Bombas! Lo más retratado de Ponce 📸🚒'],fuente:['¡La Fuente de los Leones! 🦁⛲','¡Los leones de la fuente! Grrr 🦁'],leones:['¡Los leones pintados! Ponce es la Ciudad de los Leones 🦁🎨','¡Wepa, ese león está más pintao que yo! 🦁'],tren:['¡Chu-chu! ¡Ahí va el trencito de la plaza! 🚂','¡Súbanse al chu-chu tren! 🚂'],helado:['¡Helado de coco frente a la plaza! 🥥🍦','En Ponce se dice helado, no mantecado. ¡Ponce es Ponce! 🍦','¿Mantecado? ¡Aquí es helado, mija! 🍦🦁','Un helado de coco pa\' este calor del sur 🥥🥵'],wiechers:['¡La casa rosada con su glorieta! 💗'],armstrong:['¡Qué casona más señorial! Por algo es la Ciudad Señorial 🎩'],azul:['¡Los flamencos rosados! 🦩💙'],mural:['¡Ponce es Ley! 🖤🇵🇷'],guancha:['¡La Guancha! Vamos pa\'l tablado 🌴','¡Al malecón de La Guancha! 🌊'],torre:['¡La torre de la bandera en La Guancha! 🇵🇷'],morel:['¡Juan Morel Campos, el papá de la danza! 🎼','¡Don Juan Morel Campos! Ponce es tierra de danza 🎼💃'],lavoe:['¡Héctor Lavoe! El Cantante de los Cantantes era de Ponce 🎤','Mi gente… ¡Lavoe es de aquí! 🎤🎺','¡Todo tiene su final… pero Lavoe es eterno! 🎤'],sabalo:['¡Un sábalo brincando! En La Guancha la gente les tira pescaíto 🐟','¡Mira ese sábalo! Está más grande que yo 🐟😳'],castillo:['¡El Castillo Serrallés! Qué jardines más lindos 🏰🌺','Ese castillo es más grande que mi casa y la de abuela juntas 😂🏰','¡Mira las ixoras en remolino del Castillo Serrallés! 🌺'],japon:['¡El Jardín Japonés del Vigía! 🎋','¡Mira los peces koi y el puentecito rojo! 🎏','Shhh… modo zen en Ponce 🧘‍♀️🎋'],tibes:['¡El batey taíno de Tibes! 🪨','Aquí jugaban batey los taínos 🪨'],kings:['¡King\'s Cream! Uno de coco y otro de maíz con canela. No me juzguen 🍦','¡Los Chinos de Ponce! Mejor que cualquier mantecado de San Juan, y lo digo con cariño 😂🍦','Si vienes a Ponce y no te comes un helado en King\'s Cream, ¿a qué viniste, mija? 🍦'],alcaldia:['¡La Casa Alcaldía con su relojito! Aquí se llega tarde igual 🕰️😂','¡Mira el reloj de la Alcaldía! Ese es de 1877 y todavía funciona mejor que el gobierno 🕰️'],melia:['¡El Hotel Meliá! Desde 1895 y más elegante que yo 🏨','¡Arriba en el Meliá hay un rooftop! Un coctelito mirando la plaza… ay sí 🍹'],perla:['¡El Teatro La Perla! Seis columnas y más drama que mi tía en Navidad 🎭','¡La Perla del Sur tiene su teatro! Bravo, bravo 👏🎭'],bar:['BAR, MOJITO… y la flecha. Hasta el letrero sabe pa\' dónde voy 🍹😂','¡Un mojito en el casco urbano! La cotorra también janguea 🍹'],campioni:['¡Campioni en la Calle Isabel! Pizza y tapas 🍕','¡Mira las luces de colores de Campioni! 🌈'],quenepas:['¡QUENEPAS! Ponce es la Ciudad de las Quenepas 💚','¡Un mazo de quenepas, por favor! Y que estén dulces 💚','Las quenepas se chupan, no se muerden. ¡Cuidao con la semilla! 😂'],caja:['¡Allá afuera está Caja de Muertos con su faro! 🏝️','Caja de Muertos… suena feo, pero esa playa es un paraíso 🏝️'],veleros:['¡Los veleros del Club Náutico! ⛵']},
     X=[['calor','¡Qué calor hace en el sur! 🥵','Aquí no llueve como en El Yunque 😂☀️'],['olla','¿Olla o caldero? En Ponce es olla, mija 🍲'],['quenepa','Ponce, la Ciudad de las Quenepas 💚']];
     if(!cbSaid.pchome&&t>60){cbSaid.pchome=1;say(['¡Ponce es Ponce y lo demás es parking! 🦁🅿️'],170)}else{let did=false;for(const k in pcOn)if(pcOn[k]&&!cbSaid['pc'+k]&&L[k]){cbSaid['pc'+k]=1;say(L[k],140);did=true;break}
@@ -2497,7 +2748,7 @@ function draw(){
   const dim=rainA*.25,nw=nightW(),SP=sunPos();
     for(const c of clouds)cloud(c.x,c.y,c.s);
   const off=oX;
-  if(place==='sanjuan'){sjBack(off);hDebDraw();for(const tr of trees)sjObstacle(tr,false);sjFront()}else if(place==='caguas'){cgBack(off);hDebDraw();for(const tr of trees)cgObstacle(tr,false);cmOverlay();cgCables();cgFront()}else if(place==='culebra'){cbBack(off);hDebDraw();for(const tr of trees)cbObstacle(tr);cbFront()}else if(place==='camuy'){cyBack(off);hDebDraw();for(const tr of trees)cyObstacle(tr);cyFront()}else if(place==='biobay'){bbBack(off);hDebDraw();for(const tr of trees)bbObstacle(tr);bbFront()}else if(place==='ponce'){pcBack(off);hDebDraw();for(const tr of trees)pcObstacle(tr);pcFront()}else if(place==='rincon'){rnBack(off);hDebDraw();for(const tr of trees)rnObstacle(tr);rnFront()}else if(place==='distrito'){dtBack(off);hDebDraw();for(const tr of trees)dtObstacle(tr);dtFront()}else if(place==='mayaguez'){mzBack(off);hDebDraw();for(const tr of trees)mzObstacle(tr);mzFront()}else if(place==='arecibo'){aeBack(off);hDebDraw();for(const tr of trees)aeObstacle(tr);aeFront()}else if(place==='sabanera'){sbBack(off);hDebDraw();for(const tr of trees)sbObstacle(tr);sbFront()}else if(place==='luquillo'){lqBack(off);hDebDraw();for(const tr of trees)lqObstacle(tr);lqFront()}else if(place==='cayey'){cayBack(off);hDebDraw();for(const tr of trees)cayObstacle(tr);cayFront()}else{
+  if(place==='sanjuan'){sjBack(off);hDebDraw();for(const tr of trees)sjObstacle(tr,false);sjFront()}else if(place==='caguas'){cgBack(off);hDebDraw();for(const tr of trees)cgObstacle(tr,false);cmOverlay();cgCables();cgFront()}else if(place==='culebra'){cbBack(off);hDebDraw();for(const tr of trees)cbObstacle(tr);cbFront()}else if(place==='camuy'){cyBack(off);hDebDraw();for(const tr of trees)cyObstacle(tr);cyFront()}else if(place==='biobay'){bbBack(off);hDebDraw();for(const tr of trees)bbObstacle(tr);bbFront()}else if(place==='ponce'){pcBack(off);hDebDraw();for(const tr of trees)pcObstacle(tr);pcFront()}else if(place==='rincon'){rnBack(off);hDebDraw();for(const tr of trees)rnObstacle(tr);rnFront()}else if(place==='distrito'){dtBack(off);hDebDraw();for(const tr of trees)dtObstacle(tr);dtFront()}else if(place==='mayaguez'){mzBack(off);hDebDraw();for(const tr of trees)mzObstacle(tr);mzFront()}else if(place==='arecibo'){aeBack(off);hDebDraw();for(const tr of trees)aeObstacle(tr);aeFront()}else if(place==='sabanera'){sbBack(off);hDebDraw();for(const tr of trees)sbObstacle(tr);sbFront()}else if(place==='luquillo'){lqBack(off);hDebDraw();for(const tr of trees)lqObstacle(tr);lqFront()}else if(place==='cayey'){cayBack(off);id1Lechon(off);hDebDraw();for(const tr of trees)cayObstacle(tr);cayFront()}else{
   yq7W=Math.max(rainA,yq7W-.0004);yq7On.mcDay=yq7On.snail=yq7On.peek=yq7On.flam=false;
   // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
   {const sg=x.createLinearGradient(0,226,0,252);sg.addColorStop(0,'#9fc7d1');sg.addColorStop(1,'#73a6b8');x.fillStyle=sg;x.fillRect(-20,228,W+40,24);x.fillStyle='#ffffff70';x.fillRect(-20,228,W+40,1)}
@@ -2575,7 +2826,7 @@ function draw(){
   if(dust&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&mode!=='hurricane'){const a=.14*(1-nw)*(1-rainA);if(a>.005){x.fillStyle='rgba(228,198,150,'+a+')';x.fillRect(-30,-30,W+60,H+60)}}
   if(apagon&&APG_K[place])apgLights(nw,off);else if(place==='sanjuan')sjLights(nw,off);else if(place==='culebra')cbLights(nw,off);else if(place==='camuy')cyLights(nw,off);else if(place==='biobay')bbLights(nw,off);else if(place==='ponce')pcLights(nw,off);else if(place==='rincon')rnLights(nw,off);else if(place==='distrito')dtLights(nw,off);else if(place==='mayaguez')mzLights(nw,off);else if(place==='arecibo')aeLights(nw,off);else if(place==='sabanera')sbLights(nw,off);else if(place==='luquillo')lqLights(nw,off);else if(place==='cayey')cayLights(nw,off);else if(place==='caguas'){if(!apagon||(apagon<45&&apagon%10<4))cgLights(nw,off);if(apagon&&nw>.05){x.fillStyle='rgba(4,6,18,'+(.3*nw)+')';x.fillRect(-20,-20,W+40,H+40)}}else if(nw>.1)for(let i=0;i<10;i++){const fx=(i*73+t*.15*(i%3+1))%(W+20)-10,fy=140+(i*61)%340+Math.sin(t/60+i)*12,a=nw*(.65+.35*Math.sin(t/90+i*1.7));
     x.globalAlpha=a*.35;x.fillStyle='#d8ff7a';x.beginPath();x.arc(fx,fy,6,0,7);x.fill();x.globalAlpha=a;x.beginPath();x.arc(fx,fy,1.7,0,7);x.fill()}x.globalAlpha=1;
-  hurricaneEye();evt_draw();drawItems();
+  hurricaneEye();evt_draw();id1Back();drawItems();
   for(const m of motes){x.globalAlpha=.5+.4*Math.sin(t/25+m.p);x.fillStyle=m.c;x.beginPath();x.arc(m.x,m.y+Math.sin(t/30+m.p)*6,1.4,0,7);x.fill()}x.globalAlpha=1;
   for(const p of parts){x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;if(p.f){x.save();x.translate(p.x,p.y);x.rotate(p.l*6);x.beginPath();x.ellipse(0,0,p.r*1.6,p.r*.8,0,0,7);x.fill();x.restore()}else star4(p.x,p.y,p.r*(.6+p.l*.6))}x.globalAlpha=1;
   drawBird();
@@ -2588,11 +2839,11 @@ function draw(){
   const fm=x.createLinearGradient(0,GROUND-40,0,GROUND+10);fm.addColorStop(0,'#ffffff00');fm.addColorStop(1,'rgba(235,248,240,'+((.35+.15*Math.sin(t/90))*(1-.7*nightW())*(place==='yunque'?.38:1))+')');x.fillStyle=fm;
   // the mist goes around El Yunque's sign so its top doesn't look see-through
   if(place==='yunque'&&cgSignX>-90&&cgSignX<W+20){const sx=cgSignX,bs=GROUND+40;x.save();x.beginPath();x.rect(-20,GROUND-40,W+40,50);x.moveTo(sx-3,bs-53);x.lineTo(sx+45,bs-49);x.lineTo(sx+41,bs-17);x.lineTo(sx+5,bs-17);x.closePath();x.rect(sx+44,bs-31,17,22);x.clip('evenodd');x.fillRect(-20,GROUND-40,W+40,50);x.restore()}else x.fillRect(-20,GROUND-40,W+40,50);
-  if(chRun&&place==='camuy')chupacabras(chRun.x,GROUND+42);if(vjRun&&place==='ponce'){pcVejigante(vjRun.x,GROUND+40,vjRun.c);if(vjRun.c2)pcVejigante(vjRun.x+58,GROUND+40,vjRun.c2,1.7)}starDraw();eggDraw();nv_draw();
+  if(chRun&&place==='camuy')chupacabras(chRun.x,GROUND+42);if(vjRun&&place==='ponce'){pcVejigante(vjRun.x,GROUND+40,vjRun.c);if(vjRun.c2)pcVejigante(vjRun.x+58,GROUND+40,vjRun.c2,1.7)}starDraw();eggDraw();nv_draw();id1Draw();
   blackout();if(talk&&talk.l>0&&blkV>=.01&&st!=='over')bubble(talk.s);
   if(slowK<.995){const a=Math.min(1,(1-slowK)/.35);x.save();const vg=x.createRadialGradient(W/2,H*.45,Math.min(W,H)*.28,W/2,H*.45,Math.max(W,H)*.72);vg.addColorStop(0,'rgba(140,230,210,0)');vg.addColorStop(1,'rgba(30,140,135,'+(.42*a)+')');x.fillStyle=vg;x.fillRect(-30,-30,W+60,H+60);x.fillStyle='rgba(150,230,215,'+(.08*a)+')';x.fillRect(-30,-30,W+60,H+60);x.restore()}
-  if(st==='play'||st==='over'&&score>0){const s=1+pop*.5;x.save();x.translate(W/2,62);x.scale(s,s);x.font='700 46px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='#0c3b2c';x.strokeText(score,0,0);x.fillStyle=pop>.3?'#fff6e0':'#ffc23d';x.fillText(score,0,0);x.restore()}
-  if(st==='play')pwHud();
+  if(st==='play'||st==='over'&&score>0){const s=1+pop*.5;x.save();x.translate(W/2,62);x.scale(s,s);x.font='700 46px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='#0c3b2c';const id1sv=id1ScoreTxt();x.strokeText(id1sv,0,0);x.fillStyle=pop>.3?'#fff6e0':'#ffc23d';x.fillText(id1sv,0,0);x.restore()}
+  if(st==='play')pwHud();id1Top();
   drawBanner();
   x.restore();
   if(flash>.05){x.fillStyle='rgba(255,246,224,'+flash*.5+')';x.fillRect(0,0,W,H)}
@@ -4968,6 +5219,10 @@ const SJCASA={c:1,casita:1,culebra:1,medalla:1};
 const SJP=SJJ.reduce((a,e)=>a+e[1]+e[2],0);
 const SJFZ=[SJJ.findIndex(e=>e[3]==='Calle Fortaleza'),SJJ.findIndex(e=>e[0]==='alc')-1];
 // a blue-and-white tile street sign on a black post, at the corner where each street starts
+// the box a street sign covers (same maths as sjj_sign), used to keep the lit windows behind it hidden at night
+function sjj_signHole(sx,txt){const nm=txt.replace(/^(Calle|Plaza|Paseo|Caleta) (de la |de |del )?/,m=>m.startsWith('Calle ')?m.slice(6):'');x.font='700 6px Fredoka,sans-serif';
+  const w=Math.min(46,Math.max(24,x.measureText(nm).width+5));x.rect(sx-w/2,450.6,w+1.2,17.2);x.rect(sx-.9,467.8,1.8,32.2)}
+function sjj_holes(x0,i){x.save();x.beginPath();x.rect(-400,-100,W+800,H+200);x.clip();for(const j of[i,i+1])if(SJJ[j]&&SJJ[j][3]){x.beginPath();x.rect(-400,-100,W+800,H+200);sjj_signHole(x0+GSJL[j][0]-3,SJJ[j][3]);x.clip('evenodd')}}
 function sjj_sign(sx,txt,lit){if(lit)return;const top=/^Plaza|^Paseo|^Caleta/.test(txt)?txt.split(' ')[0].toUpperCase():'CALLE',nm=txt.replace(/^(Calle|Plaza|Paseo|Caleta) (de la |de |del )?/,m=>m.startsWith('Calle ')?m.slice(6):'');
   x.fillStyle='#1b1c20';x.fillRect(sx-.7,466,1.4,34);x.fillRect(sx-2,498.6,4,1.4);
   x.font='700 6px Fredoka,sans-serif';const w=Math.min(46,Math.max(24,x.measureText(nm).width+5)),y=451;
@@ -4985,8 +5240,8 @@ const SJBK={paseo:{c:440,hb:74,occ:[[4,430,38,32],[122,436,36,30],[124,394,52,48
   palomas:{c:500,hb:0,occ:[[0,466,72,34],[34,444,40,28]]},armas:{c:500,hb:0,occ:[[0,434,30,66],[100,432,30,68],[37,470,56,30],[26,450,8,50],[96,450,8,50]]},
   colon:{c:500,hb:0,occ:[[38,368,20,132],[24,462,48,38],[2,440,32,60],[62,438,32,60],[4,450,8,50],[84,450,8,50]]}};
 function sjj_back(px,w,i,lit,B){const s0=100+i*7;let q=px,k=0;
-  if(lit){x.save();x.beginPath();x.rect(px,0,w,B.c);for(const[a,b,c,d]of B.occ)x.rect(px+a,b,c,d);x.clip('evenodd')}else{x.save();x.beginPath();x.rect(px,0,w,500);x.clip()}
-  while(q<px+w){const sd=s0+k,hw=34+hash(sd)*22|0,h=B.hb?B.hb+hash(sd+40)*34|0:46+hash(sd+40)*62|0;sjLiveHouse(q,hw,500-h,h,sd,lit,1);q+=hw;k++}
+  if(lit){x.save();x.beginPath();x.rect(px,0,w,B.c);x.clip();for(const[a,b,c,d]of B.occ){x.beginPath();x.rect(px-500,-100,w+1000,700);x.rect(px+a,b,c,d);x.clip('evenodd')}}else{x.save();x.beginPath();x.rect(px,0,w,500);x.clip()}
+  while(q<px+w-.5){const sd=s0+k,hw0=34+hash(sd)*22|0,rest=px+w-q,hw=rest-hw0<34?(rest<=60?rest:rest/2|0):hw0,h=B.hb?B.hb+hash(sd+40)*34|0:46+hash(sd+40)*62|0;sjLiveHouse(q,hw,500-h,h,sd,lit,1);q+=hw;k++}
   x.restore()}
 // a shade tree of the plazas (laurel de la India / almendro): trunk and a layered canopy
 function sjj_arbol(tx,cy,r,k,lit){if(lit)return;x.fillStyle='#6a5038';x.beginPath();x.moveTo(tx-2,500);x.lineTo(tx-1.2,cy+4);x.lineTo(tx+1.2,cy+4);x.lineTo(tx+2.2,500);x.fill();
@@ -5127,9 +5382,9 @@ function sjj_perla(px,w,lit,i){const PC=['#3fc1b0','#f490b4','#f4bd3a','#86cf86'
   if(!lit){x.fillStyle='#6f9a58';x.beginPath();x.moveTo(px+44,486);x.lineTo(px+50,430);x.lineTo(px+w-30,426);x.lineTo(px+w-22,486);x.fill();x.fillStyle='#b9b2a2';for(const q of[px+86,px+150,px+206])for(let y=432;y<484;y+=3)x.fillRect(q+(y-432)*.12,y,4,1.6)}
   let lp=null;for(let r=0;r<3;r++){const hw=[24,28,32][r],bot=[452,470,486][r],gap=[3,4,5][r];let k=0;for(let hx=px+46+r*4;hx+hw<px+w-24;hx+=hw+gap,k++){const top=bot-[24,26,28][r]-(hash(k*5+r*7)*8|0),c=PC[(k*3+r*5)%PC.length],sd=k*13+r*29;
       const wins=[[hx+4,top+6],[hx+hw-11,top+6]];if(bot-top>30)wins.push([hx+4,top+18]);
-      if(lit){for(const[wx,wy]of wins)if(hash(sd+wx*.37)<.72&&!(r===1&&wx>px+168&&wx<px+214)){x.fillStyle='#ffd88a';x.fillRect(wx+1,wy+1,5,7)}continue}
+      if(lit){for(const[wx,wy]of wins)if(hash(sd+(wx-px)*.37)<.72&&!(r===1&&wx>px+168&&wx<px+214)){x.fillStyle='#ffd88a';x.fillRect(wx+1,wy+1,5,7)}continue}
       x.fillStyle=c;x.fillRect(hx,top,hw,bot-top);x.fillStyle='rgba(255,255,255,.7)';x.fillRect(hx-.5,top,hw+1,1.6);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(hx+hw-2.4,top+1.6,2.4,bot-top-1.6);
-      for(const[wx,wy]of wins){x.fillStyle='#fbf6ec';x.fillRect(wx,wy,7,9);x.fillStyle=hash(sd+wx)<.5?'#2f5a7a':'#3a3a44';x.fillRect(wx+1,wy+1,5,7);x.fillStyle='rgba(0,0,0,.3)';for(let ly=wy+2;ly<wy+8;ly+=1.6)x.fillRect(wx+1,ly,5,.45);x.fillStyle='#1d1d22';x.fillRect(wx-.5,wy+7,8,.8);for(let b=0;b<4;b++)x.fillRect(wx+.4+b*2,wy+5,.5,3)}
+      for(const[wx,wy]of wins){x.fillStyle='#fbf6ec';x.fillRect(wx,wy,7,9);x.fillStyle=hash(sd+wx-px)<.5?'#2f5a7a':'#3a3a44';x.fillRect(wx+1,wy+1,5,7);x.fillStyle='rgba(0,0,0,.3)';for(let ly=wy+2;ly<wy+8;ly+=1.6)x.fillRect(wx+1,ly,5,.45);x.fillStyle='#1d1d22';x.fillRect(wx-.5,wy+7,8,.8);for(let b=0;b<4;b++)x.fillRect(wx+.4+b*2,wy+5,.5,3)}
       if(r===2||hash(sd+3)<.5){const dx=hx+hw/2-3;x.fillStyle=['#2f5a3a','#6a4228','#24406a','#7a2c2c'][k%4];x.fillRect(dx,bot-11,6,11);x.fillStyle='#fbf6ec';x.fillRect(dx-1,bot-12,8,1.2)}
       if(hash(sd+9)<.5){x.fillStyle='#1b1c20';x.beginPath();x.roundRect(hx+3,top-6,6,6,1.4);x.fill();x.fillStyle='#3a3a40';x.fillRect(hx+3.6,top-5,4.8,.6)}
       if(hash(sd+11)<.3){x.strokeStyle='#3a3a40';x.lineWidth=.4;x.beginPath();x.moveTo(hx+hw-10,top-1);x.lineTo(hx+hw-1,top-1);x.stroke();for(let j=0;j<3;j++){x.fillStyle=['#e8343a','#ffffff','#2b7de0'][j];x.fillRect(hx+hw-9+j*3,top-1,2,3)}}
@@ -5200,7 +5455,7 @@ function sjHouseExtras(px,w,top,h,i,lit){if(sjk(i)==='culebra'){if(lit){x.fillSt
     for(let k=0;k<9;k++){const ly2=500-4-k*(500-vt)/9,lx2=vx-2+Math.sin(k*2.1)*3;x.fillStyle=k%2?'#3f8a3a':'#c9d96a';x.beginPath();x.ellipse(lx2,ly2,2.6,1.8,k,0,7);x.fill();x.fillStyle=k%2?'#c9d96a':'#3f8a3a';x.beginPath();x.ellipse(lx2+.6,ly2+.2,1.1,.7,k,0,7);x.fill()}
     if(hash(i*101)<.5){x.fillStyle='#e8399a';for(let k=0;k<6;k++){x.beginPath();x.arc(vx-5+hash(i+k*3)*8,vt+4+hash(i*2+k)*14,1.4,0,7);x.fill()}}}}
 // night uplights washing a facade from the sidewalk, magenta, violet or warm white, like the bars along San Sebastián and Fortaleza
-function sjUplight(px,w,top,i){const c=['#ff3ad0','#9a50ff','#ff9a3a','#3ad0ff'][(hash(i*17)*4)|0];x.save();x.beginPath();x.rect(px,Math.max(top,440),w,488-Math.max(top,440));x.clip();x.globalCompositeOperation='lighter';x.globalAlpha*=.5;
+function sjUplight(px,w,top,i){const c=['#ff3ad0','#9a50ff','#ff9a3a','#3ad0ff'][(hash(i*17)*4)|0];x.save();x.beginPath();x.rect(px,Math.max(top,440),w,499.5-Math.max(top,440));x.clip();x.globalCompositeOperation='lighter';x.globalAlpha*=.5;
   for(const ux of w>44?[px+w*.25,px+w*.75]:[px+w/2])glow(ux,490,0,34,c+'cc',c+'00');x.restore()}
 // gsj: Viejo San Juan glitch pass helpers
 // El Morro (with its walkway) and the Ballajá/Asilo pair each wrap in a range where they are fully off screen, so nothing pops at the seam
@@ -5379,18 +5634,18 @@ function sjCols(w){const C=[];for(let c=5;c<w-7;c+=11)C.push(c);if(!sjRow||C.len
 function skyline(o,lit){x.save();if(SJ_SK!==1){x.translate(W/2,500);x.scale(SJ_SK,SJ_SK);x.translate(-W/2,-500)}sjRow=SJ_SIMPLE;const P=SJP;if(!lit){cfOn=false;pmOn=false}
   for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);if(x0>W+40||x0+P<-40)continue;
     for(let i=0;i<SJJ.length;i++){const[key,w,,sign]=SJJ[i],rx=GSJL[i][0],px=x0+rx,top=gsjTop(i),h=500-top;
-      if(px+w>-20&&px<W+20){
+      if(px+w>-20&&px<W+20){if(lit)sjj_holes(x0,i);
         if(key==='c'||key==='culebra'||key==='medalla'){if(key==='medalla'&&lit){x.save();x.beginPath();x.rect(px-2,300,w+4,200);x.rect(px+w-25,470,24,30);x.clip('evenodd')}
           sjLiveHouse(px,w,top,h,i,lit,0);if(key==='medalla'){if(lit)x.restore();sjr_medalla(px,w,lit)}}
         else if(key==='casita'){sjr_casita(px,w,top,lit);if(sjXm)sjx_house(px,w,top,i,lit)}
         else if(SJJF[key]){const B=SJBK[key];if(B)sjj_back(px,w,i,lit,B);SJJF[key](px,w,lit,i);
           // Navidad on the stops too: lights along the wall top, on La Princesa's cornice, over the roofs of La Perla
-          if(sjXm){if(key==='paseo'||key==='puerta')sjx_strand(px+2,442,px+w-2,442,w/6|0,1.4,lit,i);if(key==='paseo')sjx_strand(px+174,456,px+294,456,20,1.2,lit,i+1);if(key==='perla')for(const yy of[424,444,462])sjx_strand(px+48,yy,px+w-26,yy,w/8|0,1.6,lit,i+yy)}}
+          if(sjXm){if(key==='paseo')sjx_strand(px+2,442,px+168,442,28,1.4,lit,i);if(key==='puerta'){sjx_strand(px+2,442,px+w/2-23,442,9,1.4,lit,i);sjx_strand(px+w/2+23,442,px+w-2,442,9,1.4,lit,i+3)}if(key==='paseo')sjx_strand(px+174,456,px+294,456,20,1.2,lit,i+1);if(key==='perla')for(const yy of[424,444,462])sjx_strand(px+48,yy,px+w-26,yy,w/8|0,1.6,lit,i+yy)}}
         else{const cx=px+w/2,O=SJJO[key];if(O){if(!lit)O[1](cx,500);else gsjLmLit(O[0],cx,500)}else SJJL[key](cx,500,lit);
           if(sjXm&&key==='fort')sjx_fortaleza(cx,500,lit);else if(sjXm&&SJJL[key]&&key!=='alc')sjx_strand(px+2,top+5,px+w-2,top+5,Math.max(6,w/5|0),1.4,lit,i)}
-        if(sign)sjj_sign(px-3,sign,lit)}
-      // string lights draped between rooftops, as the live row hangs them (every third building)
-      if(i%3===1){const[sx,ex,y0,sg]=gsjStr(i,rx,w,top,x0);if(ex>-20&&sx<W+20){const bulb=(q)=>[sx+(ex-sx)*q,y0+Math.sin(q*Math.PI)*sg];
+        if(sign)sjj_sign(px-3,sign,lit);if(lit)x.restore()}
+      // string lights draped between rooftops, as the live row hangs them (every third building), not off the La Perla wall (it hung in the empty air before the Paseo) nor across the LA CASITA sign
+      if(i%3===1&&key!=='perla'&&key!=='casita'){const[sx,ex,y0,sg]=gsjStr(i,rx,w,top,x0);if(ex>-20&&sx<W+20){const bulb=(q)=>[sx+(ex-sx)*q,y0+Math.sin(q*Math.PI)*sg];
         if(!lit){x.strokeStyle='#2a2a2a';x.lineWidth=.6;x.beginPath();for(let q=0;q<=1.001;q+=.1){const[bx,by]=bulb(q);q?x.lineTo(bx,by):x.moveTo(bx,by)}x.stroke()}
         for(let q=.1;q<.95;q+=.13){const[bx,by]=bulb(q);x.fillStyle=sjXm?(lit?SJX_L:SJX_B)[(q*7.7|0)%6]:lit?'#fff0b0':'#fff7d6';x.beginPath();x.arc(bx,by+1.5,lit?2.2:1.3,0,7);x.fill()}
         if(!lit){const[fx,fy]=bulb(.5);x.fillStyle='#e8343a';x.fillRect(fx-3,fy+1,6,4);x.fillStyle='#fff';x.fillRect(fx-3,fy+2.3,6,.8);x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx-3,fy+1);x.lineTo(fx,fy+3);x.lineTo(fx-3,fy+5);x.fill()}}}}
@@ -5735,7 +5990,7 @@ function sjx_fortaleza(cx,base,lit){x.save();x.translate(cx,base);x.scale(1.25,1
 // the Paseo de la Princesa trees wrapped in lights, and a little lit tree by the Puerta de San Juan
 function sjx_paseo(gx,base,lit){let k=0;
   for(const[tx,ty,r]of[[gx+8,base-50,9],[gx+24,base-50,7],[gx+66,base-50,8],[gx-40,base-18,7],[gx+8,base-18,7],[gx+86,base-18,7]])
-    for(let j=0;j<(r>7?9:7);j++,k++){const a=j*2.4+tx*.1,rr=r*(.35+.6*hash(j+tx*.37));sjx_dot(tx+Math.cos(a)*rr,ty+Math.sin(a)*rr*.85,lit?'#fff0b0':'#fff7d6',lit,k,.7)}
+    for(let j=0;j<(r>7?9:7);j++,k++){const a=j*2.4+(tx-gx)*.1,rr=r*(.35+.6*hash(j+(tx-gx)*.37));sjx_dot(tx+Math.cos(a)*rr,ty+Math.sin(a)*rr*.85,lit?'#fff0b0':'#fff7d6',lit,k,.7)}
   const ax=gx+58;if(!lit){x.fillStyle='#1f6a3a';x.beginPath();x.moveTo(ax,base-26);x.lineTo(ax+7,base-3);x.lineTo(ax-7,base-3);x.fill();x.fillStyle='#17532d';x.beginPath();x.moveTo(ax,base-26);x.lineTo(ax+7,base-3);x.lineTo(ax+1,base-3);x.fill()}
   for(let j=0;j<8;j++){const q=j/8;sjx_dot(ax+Math.sin(j*2.1)*6*(1-q)*.8,base-5-q*19,(lit?SJX_L:SJX_B)[j%6],lit,j+40,.7)}
   sjx_dot(ax,base-27,'#ffd23d',lit,3,1);sjv_paseo(gx,base,lit)}
@@ -5842,17 +6097,19 @@ function sjx_paseantes(so){for(let k=0;k<2;k++){const px=wrap(500+k*780-so*1.04-
 const sjx_parX=so=>wrap(1250-so*1.08,2600)-150;
 function sjx_people(so){if(mode==='hurricane'||rainA>.5)return;sjx_paseantes(so);if(sjXm){const px=sjx_parX(so);if(px>-60&&px<W+20)sjx_parranda(px,GROUND+38)}}
 // street layer: called from sjFront (day colours) and sjLights (lit)
+// the big plaza tree is drawn at SJX_TS of its size: at full size it hid too much of the houses and stops behind it (owner, Dec 21)
+const SJX_TS=.78;
 function sjx_front(so,lit){if(!sjXm)return;const pX=sjx_PX(so);sjv_bolardos(so,lit);
   for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx>-20&&lx<W+20)sjx_poste(lx,i,lit)}
   for(let i=0;i<4;i++){const tx=wrap(i*320+140-so,1280)-40;if(tx>-20&&tx<W+20&&(tx<pX-205||tx>pX+226))sjx_arbolito(tx,lit,i)}
-  if(pX>-150&&pX<W+40){sjx_arbol(pX,lit);sjx_nacimiento(pX+40,lit)}
+  if(pX>-150&&pX<W+40){x.save();x.translate(pX,GROUND+5);x.scale(SJX_TS,SJX_TS);x.translate(-pX,-(GROUND+5));sjx_arbol(pX,lit);x.restore()}if(pX>-200&&pX<W+40)sjx_nacimiento(pX+40,lit)
   if(pX>-240&&pX<W+200)sjv_plaza(pX,lit)}
 // clip rects for the night pass (they stand in front of the house row)
 function sjx_clip(){if(!sjXm)return;const so=streetX(),pX=sjx_PX(so);
   for(let i=0;i<4;i++){const lx=wrap(i*160+60-so,640)-40;if(lx>-20&&lx<W+20)gsjNot(()=>x.rect(lx-7,GROUND-44,14,14))}
   for(let i=0;i<4;i++){const tx=wrap(i*320+140-so,1280)-40;if(tx>-20&&tx<W+20&&(tx<pX-205||tx>pX+226))gsjNot(()=>x.rect(tx-9,GROUND-37,18,42))}
   if(pX>-240&&pX<W+200)sjv_plazaClip(pX);
-  if(pX>-150&&pX<W+40){gsjNot(()=>x.rect(pX-31,GROUND-92,62,98));gsjNot(()=>x.rect(pX+40,GROUND-58,124,64))}}
+  if(pX>-200&&pX<W+40){gsjNot(()=>x.rect(pX-31*SJX_TS,GROUND+5-97*SJX_TS,62*SJX_TS,98*SJX_TS));gsjNot(()=>x.rect(pX+40,GROUND-58,124,64))}}
 // ── Navidad en el Viejo San Juan, second pass (sjv_), drawn from the user's photos nv01–nv28 (Dec 2026):
 // Calle de la Fortaleza block by block, like the real blocks: hot-air-balloon light sculptures (warm-white glitter and red-and-white
 // with a flower basket) strung up to La Fortaleza, big gold light spheres, icicle curtains with pennant nets and starbursts, and the
@@ -17767,8 +18024,10 @@ const RARE_L={caimito:['¡Caimito! Ábrelo y mira la estrellita que tiene adentr
   tostones:['¡Tostones con mayoketchup! Ni me hables 🤤','¡Tostones! Bien aplastaítos y con sal 🤤'],
   mofongo:['¡Mofonguito con camarones! Diache, esto es comida de domingo 🍤','¡Un mofongo en pilón! Ahora sí me puedo morir feliz 🍤'],
   aguacate:['¡Aguacate cortadito! Con sal y un chin de aceite 🥑','¡Aguacate del patio! Más grande que mi cabeza 🥑']};
+RARE.cuerito={p:3,w:0,n:'¡Cuerito!',c:['#c8701e','#f2b24a','#7a3410']};
+RARE_L.cuerito=['¡Cuerito de Guavate! Crujiente como debe ser 🐷🔥','¡Un cuerito! Esto no se comparte, mano 🐷😋','¡Cuerito calientito! Me oyeron crujir desde Cayey 🐷'];
 function rareK(){let s=0;for(const k in RARE)s+=RARE[k].w;let r=Math.random()*s;for(const k in RARE){r-=RARE[k].w;if(r<=0)return k}return 'carambola'}
-function grabRare(it){const R=RARE[it.k],n=R.p*(pw.pit?2:1);score+=n;frCount++;pop=1;pops.push({x:it.x,y:it.y-12,s:R.n+' +'+n,l:1.5});
+function grabRare(it){id1Rare(it.k);const R=RARE[it.k],n=R.p*(pw.pit?2:1);score+=n;frCount++;pop=1;pops.push({x:it.x,y:it.y-12,s:R.n+' +'+n,l:1.5});
   try{tone(988,1318,.08,.05,'triangle');tone(1318,1760,.1,.045,'triangle',.07);tone(1568,2093,.14,.04,'triangle',.14)}catch(e){}
   burst(it.x,it.y,14,R.c,2);if(!cbSaid['it'+it.k]&&!(talk&&talk.l>0)){cbSaid['it'+it.k]=1;say(RARE_L[it.k],140)}}
 // tiny twinkle so a rare one reads as "ooh, special" (powers keep the gold ring)
@@ -17933,7 +18192,7 @@ function drawRare(k,ix,iy,s){x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin
 // ── Coleccionables (fruta = +1) y power-ups (cafecito, coquí, pitorro, Medalla, guanábana) ──
 function addItem(px,g,gp){const pv=trees[trees.length-1];if(!pv||spawned<4)return;
   if(dorGame&&!dorDone&&score>=8){dorDone=true;items.push({k:'dorado',x:px-SPACING/2+TW/2,y:Math.max(90,Math.min(GROUND-55,(pv.g+pv.gp/2+g+gp/2)/2)),got:0});return}const r=Math.random();let k=null;
-  if(score>=3&&r<.1&&!pw.caf&&!pw.coq&&!pw.pit&&!pw.med&&!pw.gua&&!items.some(i=>POWERS.includes(i.k)))k=POWERS[Math.random()*POWERS.length|0];else if(r<.48)k=Math.random()<RARE_P?rareK():(Math.random()<.15?'quenepa':FRUITS[Math.random()*FRUITS.length|0]);
+  if(score>=3&&r<.1&&!pw.caf&&!pw.coq&&!pw.pit&&!pw.med&&!pw.gua&&!(pw.cqt>0)&&!items.some(i=>POWERS.includes(i.k)))k=id1Pow(POWERS[Math.random()*5|0]);else if(r<.48)k=Math.random()<RARE_P?id1RareK():(Math.random()<.15?'quenepa':FRUITS[Math.random()*FRUITS.length|0]);
   if(k){const tough=mode==='hard'||mode==='hurricane',pwr=POWERS.includes(k),side=Math.random()<.5?-1:1,iy=(pv.g+pv.gp/2+g+gp/2)/2+(tough?side*(pwr?58+Math.random()*22:12+Math.random()*22):Math.random()*36-18);items.push({k,x:px-SPACING/2+TW/2,y:Math.max(80,Math.min(GROUND-45,iy)),got:0})}}
 function itemStep(sp){for(const it of items){it.x-=sp;if(it.got){it.got++;continue}
     const iy=it.y+Math.sin(t/18+it.x*.05)*3;if(Math.abs(it.x-BX)<17+6*bs&&Math.abs(iy-bird.y)<17+6*bs){it.got=1;grab(it)}}
@@ -17947,7 +18206,7 @@ function itemStep(sp){for(const it of items){it.x-=sp;if(it.got){it.got++;contin
 function grab(it){if(it.k==='dorado'){score+=5;pop=1;pops.push({x:it.x,y:it.y-12,s:'+5 🌟',l:1.6});burst(it.x,it.y,26,['#ffd23d','#fff2a0','#ffb020'],2.6);
     try{tone(1046,2093,.2,.06,'triangle');tone(1318,2637,.25,.05,'triangle',.1);tone(1568,3136,.3,.04,'triangle',.2)}catch(e){}
     say(['¡UN COQUÍ DORADO! 🌟😱','¡Coquí dorado! Hoy es mi día de suerte 🌟','¡Wepa! ¡El coquí dorado existe! 🌟'],160);gotAlb('dorado','🌟','Coquí dorado');return}
-  if(RARE[it.k]){grabRare(it);return}
+  if(it.k==='coquito'){id1GrabCoquito(it);return}if(RARE[it.k]){grabRare(it);return}
   if(FRUITS.includes(it.k)){const n=pw.pit?2:1;score+=n;frCount++;pop=1;pops.push({x:it.x,y:it.y-10,s:'+'+n,l:1});try{tone(988,1318,.08,.05,'triangle');tone(1318,1760,.1,.04,'triangle',.06)}catch(e){}
     burst(it.x,it.y,8,it.k==='quenepa'?['#7fbf3a','#ffa86a']:it.k==='guayaba'?['#b4d65e','#ff6f86']:it.k==='mango'?['#ffd23a','#f2a33a','#a8c848']:it.k==='pina'?['#ffd84a','#5fae3a','#fff3b0']:['#e8b25a','#fff0c0'],1.6);
     if(!cbSaid['it'+it.k]&&quiet()){cbSaid['it'+it.k]=1;say(it.k==='guayaba'?['¡Una guayaba! Yo me llamo así por algo 😋','¡Guayaba pa\' Guayaba! 💚']:it.k==='quenepa'?['¡Quenepas! Cuidado con la semilla 😅','¡Quenepas! Se me va a manchar la ropa 😂']:it.k==='mango'?['¡Mangó bajito! Me lo como con cáscara y todo 🥭','¡Mangó mayagüezano, chiquito y dulce, el de aquí! 🥭','¡Mangó! Que me chorree por el pico 🥭💚🇵🇷']:it.k==='pina'?['¡Piña dulcita! 🍍','¡La piña colada es boricua, que lo sepan! 🍍','¡Piña de Lajas, bien dulce! 🍍']:['¡Un pastelillo! ¿De qué es? ¿De guayaba con queso? 🤤','¡Pastelillo calientito! 🤤'],120)}
@@ -17961,7 +18220,7 @@ function grab(it){if(it.k==='dorado'){score+=5;pop=1;pops.push({x:it.x,y:it.y-12
   else if(it.k==='guanabana'){pw.gua=360;say(['¡Guanábana! Té pa\' los nervios… todo suavecito 😌','Guanábana: ahora sí, tranquila y sin estrés 💚🇵🇷','Un tecito de guanábana y el mundo va en cámara lenta 🍵😌'],150)}
   else{pw.pit=420;say(['¡Un traguito de pitorro! Puntos dobles… y todo se mueve 🥃😵‍💫','¡Pitorro de coco! Hic… doble puntos 🥥🥃','Pitorro: pa\' bregar con el dolor y pa\' doblar los puntos 🥃'],150)}}
 // Little pictures of each item, about 14 px across.
-function drawItem(k,ix,iy,s){if(RARE[k])return drawRare(k,ix,iy,s);x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';
+function drawItem(k,ix,iy,s){if(k==='cuerito'||k==='coquito')return id1Item(k,ix,iy,s);if(RARE[k])return drawRare(k,ix,iy,s);x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';
   if(k==='guayaba'){const sh=(a,b,rx)=>{x.fillStyle='rgba(40,30,10,.16)';x.beginPath();x.ellipse(a,b,rx,1.4,0,0,7);x.fill()};
     // the hero: a light-green guava with a bite out of it showing the pink inside and its little cream seeds
     const C=[-.6,1.2],R=8.8,B=[6.2,-4.2],rb=5.4,a1=-2.0,a2=.42;   // fruit centre/radius, bite centre/radius, where the bite meets the skin
@@ -18090,9 +18349,9 @@ function drawItems(){for(const it of items){if(it.x<-30||it.x>W+30)continue;cons
     drawItem(it.k,it.x,g?iy-g:iy,s*(pwr?1.3:1.25));if(!g&&RARE[it.k])rareTw(it.x,iy)}x.globalAlpha=1;
   x.font='700 16px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=4;for(const p of pops){x.globalAlpha=Math.min(1,p.l);x.strokeStyle='#0c3b2c';x.strokeText(p.s,p.x,p.y);x.fillStyle='#ffe08a';x.fillText(p.s,p.x,p.y)}x.globalAlpha=1}
 // Active power-up under the score: its picture and a ring that empties.
-function pwHud(){let i=0;for(const k of['caf','coq','pit','med','gua']){const v=pw[k];if(v<=0)continue;const cx=W/2+(i++)*38-0,cy=106,f=v/(k==='gua'?360:420),blink=v<90&&(t%16)<8;
+function pwHud(){let i=0;for(const k of['caf','coq','pit','med','gua','cqt']){const v=pw[k]||0;if(v<=0)continue;const cx=W/2+(i++)*38-0,cy=106,f=v/(k==='gua'||k==='cqt'?360:420),blink=v<90&&(t%16)<8;
   x.fillStyle='#0c3b2ccc';x.beginPath();x.arc(cx,cy,15,0,7);x.fill();x.strokeStyle='#ffffff33';x.lineWidth=3;x.beginPath();x.arc(cx,cy,15,0,7);x.stroke();
-  x.strokeStyle=blink?'#ff7ab0':'#ffc23d';x.beginPath();x.arc(cx,cy,15,-Math.PI/2,-Math.PI/2+f*6.283);x.stroke();drawItem(k==='caf'?'cafe':k==='coq'?'coqui':k==='med'?'medalla':k==='gua'?'guanabana':'pitorro',cx,cy+1,.8)}}
+  x.strokeStyle=blink?'#ff7ab0':'#ffc23d';x.beginPath();x.arc(cx,cy,15,-Math.PI/2,-Math.PI/2+f*6.283);x.stroke();drawItem(k==='cqt'?'coquito':k==='caf'?'cafe':k==='coq'?'coqui':k==='med'?'medalla':k==='gua'?'guanabana':'pitorro',cx,cy+1,.8)}}
 
 // ── Modo apagón: se va la luz y Guayaba vuela con linterna ──
 let blkC=null;
@@ -18225,7 +18484,7 @@ function makeCard(photo){if(photo==='map')return makeMapCard(evtNB);const c=docu
   const pw2=470,ph=pw2*H/W,px=(720-pw2)/2,py=130;g.save();rr(g,px,py,pw2,ph,26);g.clip();if(snap)g.drawImage(snap,0,0,snap.width,snap.height,px,py,pw2,ph);else{g.fillStyle='#2f9e44';g.fillRect(px,py,pw2,ph)}g.restore();
   g.strokeStyle='#ffc23d';g.lineWidth=6;rr(g,px,py,pw2,ph,26);g.stroke();
   g.fillStyle='#fff6e0';g.font='700 40px '+F;g.fillText('Guayaba llegó a '+score+' pts',360,py+ph+66);g.font='500 30px '+F;g.fillStyle='#bfe8cf';g.fillText('en '+pn+(mode==='hurricane'?' · ¡en pleno huracán! 🌀':''),360,py+ph+108);
-  if(outfitName()){g.fillText('con '+outfitName(),360,py+ph+146)}g.font='500 24px '+F;g.fillStyle='#ffc23d';g.fillText(shareURL().replace(/^https?:\/\//,''),360,1150);return c}
+  if(outfitName()){g.fillText('con '+outfitName(),360,py+ph+146)}if(ID1.pueblo&&MAPN[ID1.pueblo]){g.fillStyle='#ffd23d';g.fillText('📍 Mi pueblo: '+MAPN[ID1.pueblo],360,py+ph+186)}g.font='500 24px '+F;g.fillStyle='#ffc23d';g.fillText(shareURL().replace(/^https?:\/\//,''),360,1150);return c}
 async function shareCard(photo){const c=makeCard(photo),pn=PLACE_N[place]||place,url=shareURL(),text=photo==='map'?'¡Guayaba volando por Puerto Rico! '+score+' pts en '+pn+' 💚🇵🇷':photo?'Guayaba en '+pn+' 📸💚🇵🇷':'¡Guayaba llegó a '+score+' pts en '+pn+'! ¿Me ganas? 💚🇵🇷';
   const blob=await new Promise(r=>{try{c.toBlob(r,'image/png')}catch(e){r(null)}});
   if(blob){const f=new File([blob],photo==='map'?'guayaba-mapa.png':photo?'guayaba-foto.png':'guayaba-'+score+'.png',{type:'image/png'});
@@ -18382,16 +18641,16 @@ function watchDb(){if(!db)return;try{if(typeof unsub==='function')unsub()}catch(
 // --- level picker
 const OFB=document.getElementById('ofb'),OFN=document.getElementById('ofn');
 function paintOf(){const tb=topBest();let w='none';try{w=localStorage.getItem('cotorraOutfit')||outfit}catch(e){w=outfit}if(w==='pava')w='jibaro';const ww=OUTFITS.find(o=>o.id===w)||OUTFITS[0];outfit=ofOk(ww,tb)?ww.id:'none'
-  OFB.textContent='Outfit: '+OUTFITS.find(o=>o.id===outfit).label+' ›';const nx=OUTFITS.find(o=>!ofOk(o,tb));OFN.textContent=nx?('Next one at '+nx.need+' pts'):'All unlocked!'}
+  OFB.textContent='Outfit: '+OUTFITS.find(o=>o.id===outfit).label+' ›';const nx=OUTFITS.find(o=>!o.how&&!ofOk(o,tb));OFN.textContent=nx?('Next one at '+nx.need+' pts'):'All unlocked!'}
 paintOf();
 OFB.addEventListener('pointerdown',e=>e.stopPropagation());
 const OFS=document.getElementById('ofs'),OFG=document.getElementById('ofg');
 // a little picture of Guayaba wearing each outfit, drawn with the game's own drawing code
 function ofThumb(id,lock){const c=document.createElement('canvas'),K=2;c.width=110*K;c.height=90*K;const g=c.getContext('2d');const px=x,po=outfit,pb=bird,pbs=bs,pst=st;
   try{x=g;outfit=id;bird={y:50,v:0,a:0};bs=1;st='ready';g.scale(K,K);g.translate(50-BX,0);drawBird()}catch(e){}finally{x=px;outfit=po;bird=pb;bs=pbs;st=pst}return c}
-function openOf(){const tb=topBest();document.getElementById('ofp').textContent='Tu mejor puntuación: '+tb+' pts. Cada outfit se desbloquea con puntos en cualquier mapa.';
+function openOf(){const tb=topBest();document.getElementById('ofp').textContent='Tu mejor puntuación: '+tb+' pts. Cada outfit se desbloquea con puntos en cualquier mapa. Los ⭐ especiales se ganan con retos y fechas.';
   OFG.replaceChildren(...OUTFITS.map(o=>{const b=document.createElement('button');b.type='button';const lock=!ofOk(o,tb);b.disabled=lock;b.setAttribute('aria-pressed',o.id===outfit);
-    const l=document.createElement('span');l.textContent=o.id==='none'?'Sin nada':o.label;const sm=document.createElement('small');sm.textContent=lock?'🔒 '+o.need+' pts':o.id===outfit?'✓ puesto':o.need?o.need+' pts':'';
+    const l=document.createElement('span');l.textContent=o.id==='none'?'Sin nada':o.label;const sm=document.createElement('small');sm.textContent=lock?(o.how?'🔒 '+o.how:'🔒 '+o.need+' pts'):o.id===outfit?'✓ puesto':o.how?'⭐ especial':o.need?o.need+' pts':'';
     b.append(ofThumb(o.id),l,sm);b.addEventListener('click',()=>{outfit=o.id;try{localStorage.setItem('cotorraOutfit',outfit)}catch(e){}cloudSave();paintOf();OFS.hidden=true;OFB.focus()});return b}));
   OFS.hidden=false;(OFG.querySelector('[aria-pressed=true]')||OFS.querySelector('.shx')).focus()}
 OFB.addEventListener('click',()=>{if(st!=='play')openOf()});
