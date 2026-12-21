@@ -34,6 +34,16 @@ Marca aparte lo que esté cerrado, lo que cambió de nombre y lo que no pudiste 
 
 Entrégame esta lista completa y sigue con la fase 2.
 
+GOOGLE MAPS PRIMERO, GOOGLE IMAGES DESPUÉS
+
+La mayoría de las fotos tienen que salir de explorar el mapa, no de buscar en Google Images. Google Images enseña lo famoso y lo que subieron los turistas. El mapa enseña cómo es el sitio de verdad, de punta a punta.
+1. Abre Google Maps en el pueblo. Pon la vista de satélite y sigue la carretera principal de punta a punta para ver qué hay a cada lado.
+2. Toca cada negocio que salga en el mapa a lo largo de esa carretera, no solo los famosos. Usa "Cerca de aquí" para encontrar los que no salen en las listas.
+3. En cada negocio abre las fotos y usa las pestañas "Más recientes", "Street View y 360°" y "Ambiente". Las fotos 360 que sube la gente enseñan la fachada completa con sus vecinos.
+4. Camina por Street View, flecha por flecha, por la carretera principal y por las calles del pueblo. Saca screenshots de lo que veas en el camino aunque no sea famoso (colmados, casas, murales, letreros de carretera, postes, camiones).
+5. Mira cada sitio desde los dos lados. Si hay playa, saca la fachada desde la calle y también desde la playa.
+6. Usa Google Images solo para lo que el mapa no enseña, como fotos de noche, fiestas, comida y tomas aéreas.
+
 FASE 2. FOTOS DE CADA SITIO
 
 Reglas para cada foto:
