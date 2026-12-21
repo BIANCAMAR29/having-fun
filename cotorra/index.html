@@ -167,7 +167,9 @@ html{width:var(--vw,auto)}
 document.addEventListener('gesturechange',e=>{if(e.scale>1)e.preventDefault()},{passive:false});
 document.addEventListener('touchmove',e=>{const v=window.visualViewport;if(e.touches&&e.touches.length>1&&(!v||v.scale<=1.01))e.preventDefault()},{passive:false});
 const unZoom=()=>{const v=window.visualViewport;if(!v||v.scale<=1.01)return;const m=document.querySelector('meta[name=viewport]');if(!m)return;const c=m.content;m.content=c.replace('maximum-scale=1','maximum-scale=1.0001');setTimeout(()=>{m.content=c;vhSet()},60)};
-window.visualViewport&&visualViewport.addEventListener('resize',unZoom);addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)
+window.visualViewport&&visualViewport.addEventListener('resize',unZoom);
+const zFix=()=>{const v=window.visualViewport;if(!v||v.scale<=1.05)return;let n=0;try{n=+sessionStorage.getItem('cotZFix')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('cotZFix',n+1)}catch(e){}const u=new URL(location.href);u.searchParams.set('z',Date.now().toString(36));location.replace(u.toString())};
+addEventListener('load',()=>setTimeout(zFix,400));addEventListener('pageshow',e=>{if(e.persisted)setTimeout(zFix,400)});addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)
 /* iOS guard: if the page is laid out wider than the visible screen, pin the page (and sheets) to the visible width */
 let fw=0;const fitW=()=>{const v=window.visualViewport,de=document.documentElement;if(!v||v.scale>1.01)return;const w=Math.round(v.width);
 if(fw&&Math.abs(w-fw)>2){de.style.removeProperty('--vw');fw=0}
