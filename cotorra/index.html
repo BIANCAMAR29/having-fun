@@ -3751,6 +3751,27 @@ function rnTresPalmas(px,by){x.fillStyle='#7ab04a';x.beginPath();x.ellipse(px+60
   // a surfer walking out to check the waves, board under the arm
   {const wx=px+92+Math.sin(t/300)*14;rnP_per(wx,by+2,'#1a1a22',1,.85,9);x.fillStyle='#f4f4f0';x.save();x.translate(wx+2,by-8);x.rotate(-.08);x.beginPath();x.ellipse(0,0,11,2.2,0,0,7);x.fill();x.fillStyle='#3ab0c8';x.fillRect(-9,-.4,18,.8);x.restore()}
   if(px>0&&px<W-100)rnOn.trespalmas=true}
+// the red welcome arch over PR-413 coming into town: red lattice beam with the white RINCÓN plaque, the green town shield on top, red-and-white pillars with ball finials
+function rnP_bienv(px,by){const R='#b8282a',w=92,h=56,l=px,r=px+w;
+  rnP_cut(()=>{x.rect(l-3,by-h,9,h);x.rect(r-6,by-h,9,h);x.rect(l,by-h-4,w,15);x.rect(px+w/2-8,by-h-18,16,16)});
+  for(const cx of[l+1.5,r-1.5]){x.fillStyle='#e8e4dc';x.fillRect(cx-4.5,by-h,9,h);x.fillStyle=R;x.fillRect(cx-3.5,by-h+6,7,h-14);x.fillStyle='#ffffff40';for(let yy=by-h+10;yy<by-8;yy+=5)x.fillRect(cx-3.5,yy,7,.6);x.fillStyle='#c8c4bc';x.fillRect(cx-5.5,by-8,11,8);x.fillRect(cx-5.5,by-h-1,11,2);x.fillStyle=R;x.beginPath();x.arc(cx,by-h-4,3,0,7);x.fill();x.fillStyle='#ffffff60';x.beginPath();x.arc(cx-1,by-h-5,1,0,7);x.fill()}
+  // the lattice beam: top and bottom chords with an arch, and the diagonal trellis between
+  x.strokeStyle=R;x.lineWidth=2;x.beginPath();x.moveTo(l+3,by-h+2);x.quadraticCurveTo(px+w/2,by-h-10,r-3,by-h+2);x.moveTo(l+3,by-h+11);x.lineTo(r-3,by-h+11);x.stroke();x.lineWidth=.9;x.beginPath();for(let q=l+6;q<r-6;q+=6){const u=(q-l)/w,ty=by-h+2-Math.sin(u*Math.PI)*6;x.moveTo(q,by-h+11);x.lineTo(q+3,ty+1);x.lineTo(q+6,by-h+11)}x.stroke();
+  // the green shield and the plaque
+  {const sx=px+w/2,sy=by-h-11;x.fillStyle='#f4f4f0';x.beginPath();x.moveTo(sx-6,sy-6);x.lineTo(sx+6,sy-6);x.lineTo(sx+6,sy+2);x.quadraticCurveTo(sx,sy+8,sx-6,sy+2);x.fill();x.fillStyle='#2f8a3a';x.beginPath();x.moveTo(sx-4.6,sy-4.6);x.lineTo(sx+4.6,sy-4.6);x.lineTo(sx+4.6,sy+1.4);x.quadraticCurveTo(sx,sy+6,sx-4.6,sy+1.4);x.fill();x.fillStyle='#f4c21a';x.beginPath();x.moveTo(sx-3,sy+1);x.lineTo(sx,sy-3.4);x.lineTo(sx+3,sy+1);x.fill();x.fillStyle='#d8302a';x.fillRect(sx-.6,sy-2,1.2,3)}
+  rnP_sign(px+w/2,by-h+16,40,9,'#f8f6f0',R,'R I N C Ó N',6.4,R);x.fillStyle=R;x.fillRect(px+w/2-12,by-h+11,1,1.6);x.fillRect(px+w/2+11,by-h+11,1,1.6);
+  // lamps on the pillars, and the hedges at their feet
+  for(const cx of[l+1.5,r-1.5]){x.fillStyle='#2a2a2e';x.fillRect(cx+4.5,by-30,2.4,1);x.fillStyle='#fff0c0';x.fillRect(cx+5,by-33,1.6,3);rnLt(cx+5.8,by-31.4,9,'#ffe0a0');x.fillStyle='#3f8a3a';for(let k=0;k<4;k++){x.beginPath();x.arc(cx+(k<2?-8-k*4:8+(k-2)*4),by-3,3.4,0,7);x.fill()}}
+  if(px>20&&px<W-90)rnOn.bienvenida=true}
+// the "Rincón · 413 · Road to Happiness" interstate-style sign by the road, with hibiscus and banana leaves around its post
+function rnP_413(px,by){x.fillStyle='#d8d8d0';x.fillRect(px-1,by-40,2,40);
+  for(const[a,l,c]of[[-2.3,26,'#3f8a3a'],[-.9,24,'#57a84a'],[-2.7,20,'#4a9a3e']]){x.save();x.translate(px+(a<-2?-4:5),by-4);x.rotate(a+Math.PI/2+Math.sin(t/70+a)*.04);x.fillStyle=c;x.beginPath();x.ellipse(0,-l/2,4,l/2,0,0,7);x.fill();x.strokeStyle='#2f7a32';x.lineWidth=.5;x.beginPath();x.moveTo(0,0);x.lineTo(0,-l);x.stroke();x.restore()}
+  const sy=by-46;rnP_cutR(px-11,sy-8,22,24);x.fillStyle='#f4f4f0';x.beginPath();x.moveTo(px-11,sy-8);x.lineTo(px+11,sy-8);x.lineTo(px+11,sy+6);x.quadraticCurveTo(px+8,sy+13,px,sy+15);x.quadraticCurveTo(px-8,sy+13,px-11,sy+6);x.fill();
+  x.fillStyle='#2b5fc8';x.beginPath();x.moveTo(px-10,sy-4);x.lineTo(px+10,sy-4);x.lineTo(px+10,sy+5.6);x.quadraticCurveTo(px+7,sy+12,px,sy+14);x.quadraticCurveTo(px-7,sy+12,px-10,sy+5.6);x.fill();x.fillStyle='#d8302a';x.beginPath();x.moveTo(px-10,sy-4);x.quadraticCurveTo(px,sy-10,px+10,sy-4);x.lineTo(px+10,sy-1);x.lineTo(px-10,sy-1);x.fill();
+  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='bold 3.4px sans-serif';x.fillText('RINCON',px,sy-3.2);x.font='bold 9px sans-serif';x.fillText('413',px,sy+5);x.textBaseline='alphabetic';
+  // red hibiscus on the bush
+  x.fillStyle='#3f8a3a';for(let k=0;k<6;k++){x.beginPath();x.arc(px-8+k*3.2,by-3-hash(k*2.9)*4,3.4,0,7);x.fill()}for(let k=0;k<4;k++){const hx=px-7+k*4.6,hy=by-6-hash(k*5.3)*4;x.fillStyle='#e8243a';for(let p=0;p<5;p++){x.beginPath();x.arc(hx+Math.cos(p*1.26)*1.3,hy+Math.sin(p*1.26)*1.3,1.1,0,7);x.fill()}x.fillStyle='#f4d03a';x.fillRect(hx-.3,hy-.3,.6,.6)}
+  if(px>20&&px<W-20)rnOn.r413=true}
 function rnStrip(off){const o=off*1.3;rnR.length=0;wOff=o;wP=RNP;rnFaroX=-999;
   for(let k=-1;k<2;k++){const base=k*RNP-wrap(o,RNP);if(base>W+20||base+RNP<-20)continue;const at=(lx,fn,w)=>{const px=base+lx;if(px>-w&&px<W+w)fn(px)};
     const sc=(lx,by,k,fn,w)=>at(lx,px=>{x.save();x.translate(px,by);x.scale(k,k);x.translate(-px,-by);rnS=[px,by,k];fn(px);rnS=null;x.restore()},w*k);
@@ -3769,13 +3790,13 @@ function rnStrip(off){const o=off*1.3;rnR.length=0;wOff=o;wP=RNP;rnFaroX=-999;
     for(const[lx,c,id]of[[96,'#f4c21a',18],[150,'#2b6fd8',19],[452,'#e8343a',20],[520,'#f4f4f0',21],[606,'#6ad06a',23]])at(lx,px=>rnP_per(px+Math.sin(t/240+id)*10,490,c,id,1,id),20);
     // the beach bars on the road down to the sea
     sc(860,488,1.45,px=>rnBar(px,488),130);
-    at(1000,px=>{rnUva(px,486,14);rnUva(px+30,488,10)},40);
+    at(1000,px=>{rnUva(px,486,14);rnUva(px+30,488,10)},40);sc(1078,490,1.3,px=>rnP_413(px,490),30);
     // El Faro and Domes
     sc(1420,492,1.45,px=>rnFaro(px,492),240);
     // Steps Beach with the sea grapes and palms
     if(mode!=='hurricane')sc(1840,472,1.3,px=>{rnCoral(px+10,482);snorkel(px+50+Math.sin(t/40)*10,452);if(px>30&&px<W-40)rnOn.coral=true},90);sc(1840,478,1.4,px=>rnSteps(px,478),80);at(1700,px=>rnUva(px,488,16),30);at(1950,px=>{coco(px,488,2);rnUva(px+24,488,12)},60);
     sc(2120,488,1.3,px=>rnCasaPR(px,488),140);at(2300,px=>{coco(px,488,0);coco(px+60,488,1)},120);sc(2440,490,1.3,px=>rnTablas(px,490),160);at(2660,px=>{sombrillaPlaya(px,488,0);sombrillaPlaya(px+70,488,2)},120);
-    at(2700,px=>rnUva(px,488,18),30);sc(2900,488,1.3,px=>rnVilla(px,488),130);at(2880,px=>{coco(px,488,1);coco(px+150,488,2)},170);at(3150,px=>{rnUva(px,488,14);coco(px+40,488,2)},80);
+    at(2700,px=>rnUva(px,488,18),30);sc(2900,488,1.3,px=>rnVilla(px,488),130);at(2880,px=>{coco(px,488,1);coco(px+150,488,2)},170);at(3150,px=>{rnUva(px,488,14);coco(px+40,488,2)},80);sc(3046,490,1.05,px=>rnP_bienv(px,490),100);
     // the plaza with Santa Rosa de Lima, the painted bus stop, the yolas and Tres Palmas
     {const a=Math.max(-20,base+3300),b2=Math.min(W+20,base+3690);if(b2>a){x.fillStyle='#c8b8a0';x.fillRect(a,484,b2-a,8);x.fillStyle='#b0503a55';for(let q=a-(a-base)%10;q<b2;q+=10)x.fillRect(q,486,5,5)}}
     // a big shade tree on the plaza and a bench under it
