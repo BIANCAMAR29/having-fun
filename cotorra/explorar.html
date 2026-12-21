@@ -6055,7 +6055,7 @@ function pcHills(off){const o=off*.25;
     x.restore();
     x.fillStyle='#4f8a46';for(let k=0;k<18;k++){const tx=vx-140+k*16.5,ty=436-Math.max(0,56-Math.abs(tx-vx)*.42)+hash(k*3.1)*8;x.beginPath();x.arc(tx,ty,4+hash(k*1.3)*2,0,7);x.fill()}
     x.fillStyle='#a8d080';x.beginPath();x.moveTo(vx-120,414);x.bezierCurveTo(vx-80,388,vx-40,375,vx,373);x.lineTo(vx,375);x.bezierCurveTo(vx-40,378,vx-80,392,vx-120,416);x.fill();
-    x.save();x.translate(vx-34,380);x.scale(1.3,1.3);x.translate(-(vx-34),-380);pcM=[vx-34,380,1.3];pcCruceta(vx-34,380);pcM=null;x.restore();pcCastillo(vx+46,394);if(vx>20&&vx<W-20)pcOn.vigia=true}}
+    x.save();x.translate(vx-34,380);x.scale(1.3,1.3);x.translate(-(vx-34),-380);pcM=[vx-34,380,1.3];pcCruceta(vx-34,380);pcM=null;x.restore();{const w0=wOff,p0=wP;wOff=o;wP=1500;pcCastillo(vx+46,394);wOff=w0;wP=p0}if(vx>20&&vx<W-20)pcOn.vigia=true}}
   // the near hills, rich green, just behind the city
   pcRange(o,pcY3,PCF3,410,'#7aac58','#5f9248','#30583060','#a8d07a','#4f8a40','#3f7434','#b4ac72',null,0,5);
   // the city's rooftops between the hills and the plaza
@@ -12972,7 +12972,7 @@ function bbConquistador(cx){const by=372;
   bbLit(()=>{x.fillStyle='#ffd88a';for(let r=0;r<3;r++)for(let k=0;k<11;k++)if(hash(k*3.1+r*7.3)<.6)x.fillRect(cx-41+k*6.3,H0-22+r*7,2.6,3.4);for(let k=0;k<6;k++)if(k%2===0){const hx=cx-92+k*16,hy=by-26-k*7+(k>3?(k-3)*9:0);x.fillRect(hx+3,hy-4,2,2)}x.fillStyle='#fff6d0';for(let k=0;k<5;k++)x.fillRect(cx+91.6+k*9,by-12-k%2*3,.9,.9)})}
 // Las Croabas: the fishermen's beach with their yolas, the Villa Pesquera, palms, and the kayak racks where the Laguna Grande tours start
 function bbPalm(px,py,h,lean){x.strokeStyle='#8a7458';x.lineWidth=2.2;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+lean*.4,py-h*.6,px+lean,py-h);x.stroke();x.strokeStyle='#b09878';x.lineWidth=.6;x.beginPath();for(let k=1;k<6;k++){const u=k/6,qx=px+lean*u*u*.9+lean*.1*u,qy=py-h*u;x.moveTo(qx-1,qy);x.lineTo(qx+1,qy-.6)}x.stroke();
-  const tx=px+lean,ty=py-h;for(let k=0;k<7;k++){const a=-Math.PI+k*Math.PI/6+(hash(k+px)-.5)*.3,l=11+hash(k*3+px)*4,sw=Math.sin(t/40+k)*.06;x.strokeStyle=k%2?'#3f8a3a':'#56a648';x.lineWidth=1.8;x.beginPath();x.moveTo(tx,ty);x.quadraticCurveTo(tx+Math.cos(a+sw)*l*.6,ty+Math.sin(a+sw)*l*.6-3,tx+Math.cos(a+sw)*l,ty+Math.sin(a+sw)*l*.5+3);x.stroke()}
+  const tx=px+lean,ty=py-h,psd=h*1.7+lean*.31;for(let k=0;k<7;k++){const a=-Math.PI+k*Math.PI/6+(hash(k+psd)-.5)*.3,l=11+hash(k*3+psd)*4,sw=Math.sin(t/40+k)*.06;x.strokeStyle=k%2?'#3f8a3a':'#56a648';x.lineWidth=1.8;x.beginPath();x.moveTo(tx,ty);x.quadraticCurveTo(tx+Math.cos(a+sw)*l*.6,ty+Math.sin(a+sw)*l*.6-3,tx+Math.cos(a+sw)*l,ty+Math.sin(a+sw)*l*.5+3);x.stroke()}
   x.fillStyle='#6a5030';x.beginPath();x.arc(tx-1,ty+1.4,1.2,0,7);x.arc(tx+1.2,ty+1.6,1.2,0,7);x.fill()}
 function bbYola(bx,by,s,c,name,flip){x.save();x.translate(bx,by);x.scale(s*(flip?-1:1),s);
   x.fillStyle='#f4f4ee';x.beginPath();x.moveTo(-14,-5);x.lineTo(13,-5);x.quadraticCurveTo(16,-6,17,-8);x.lineTo(16,-3);x.quadraticCurveTo(12,1,6,1);x.lineTo(-12,1);x.quadraticCurveTo(-14,-1,-14,-5);x.fill();
