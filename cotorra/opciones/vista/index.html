@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Opciones: San Juan y Culebra</title>
+<title>Opciones: San Juan, Culebra y flamboyanes</title>
 <meta name="claude:search" content="A page for choosing between design options for two maps of a phone game: the San Juan houses and the Culebra hills. You tap an option and a moment of day, and the game screenshot shows at true phone size, with side-by-side comparison below.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -42,22 +42,27 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </head>
 <body>
 <header>
-<h1>Escoge: San Juan y Culebra</h1>
+<h1>Escoge: flamboyanes (y lo que ya escogiste)</h1>
 <p>Cada pantalla es del juego de verdad, a tamaño de teléfono (360×560). Toca una opción y cambia en la misma pantalla para ver la diferencia. Abajo están las 4 una al lado de la otra.</p>
 </header>
 <main id="app"></main>
 <script>
 {
 const MAPS=[
- {id:'sj',name:'San Juan: las casitas de atrás',sub:'Lo que cambia es la fila de casitas de la calle. El Morro y los sitios grandes (El Convento, la Catedral, La Fortaleza, la Alcaldía) se quedan igual en todas.',
+ {id:'sj',name:'San Juan: las casitas de atrás (escogiste C ✓, ya está en el juego)',sub:'Lo que cambia es la fila de casitas de la calle. El Morro y los sitios grandes (El Convento, la Catedral, La Fortaleza, la Alcaldía) se quedan igual en todas.',
   opts:[['cur','Ahora','Como está hoy: mucho detallito en casitas pequeñitas.'],['A','A · Un chin más grandes','Casitas 12% más grandes, el mismo detalle que hoy.'],['B','B · Más limpias','El mismo tamaño, pero menos rayitas: persianas con 3 tablillas gruesas, una baranda gruesa, una línea entre casa y casa, y luces rosadas más suaves de noche.'],['C','C · Grandes + limpias','Casitas 10% más grandes y con las fachadas limpias de la B.']],
   rec:'C',
   mom:[['x_0.3_0','Día · El Morro'],['x_0.3_600','Día · la calle'],['x_0.3_1500','Día · otra calle'],['x_0.8_0','Noche Navidad · El Morro'],['x_0.8_600','Noche Navidad · la calle']]},
- {id:'cul',name:'Culebra: las lomas',sub:'Lo que cambia es el dibujo de los arbustos en las lomas, no el color. El pueblito, Culebrita, el mar y las luces de noche se quedan igual.',
+ {id:'cul',name:'Culebra: las lomas (escogiste B ✓, ya está en el juego)',sub:'Lo que cambia es el dibujo de los arbustos en las lomas, no el color. El pueblito, Culebrita, el mar y las luces de noche se quedan igual.',
   opts:[['cur','Ahora','Como está hoy.'],['A','A · Bolitas','Arbustos redondos en filas, como de cuento. Es la más cartoon.'],['B','B · Parcho natural','Monte en las quebradas, yerba y piedras arriba y árboles sueltos. Es la más parecida a las fotos.'],['C','C · Siluetas en capas','Franjas planas con borde de arbustos y pocos árboles. Es la más limpia.']],
   rec:'C',
-  mom:[['dt_0.3_600','Día · 1'],['dt_0.62_600','Atardecer · 1'],['dt_0.8_600','Noche · 1'],['dt_0.3_1300','Día · 2'],['dt_0.62_1400','Atardecer · 2'],['dt_0.8_1300','Noche · 2']]}
+  mom:[['dt_0.3_600','Día · 1'],['dt_0.62_600','Atardecer · 1'],['dt_0.8_600','Noche · 1'],['dt_0.3_1300','Día · 2'],['dt_0.62_1400','Atardecer · 2'],['dt_0.8_1300','Noche · 2']]},
+ {id:'fl',name:'Los flamboyanes',sub:'Lo que cambia es el árbol flamboyán en todos los mapas donde sale (San Juan, Sabanera, Rincón, Culebra…). Todo lo demás se queda igual.',
+  opts:[['cur','Ahora','Como están hoy.'],['A','A · Sombrilla','Copa ancha y plana en dos pisos, ramas largas grises abiertas por debajo. Se lee claro pequeñito y de noche.'],['B','B · Pisos','Tres pisos que cuelgan con cielo entre ellos y las ramas a la vista. Es la que más enseña los pisos.'],['C','C · Ramas','Copa abierta como los de Sabanera: ramas grises largas, verde plumoso y racimos rojos arriba. Es la más verde.']],
+  rec:'A',
+  mom:[['sanjuan_d0.3_2000','San Juan · día'],['sabanera_d0.3_0','Sabanera · entrada'],['sabanera_d0.3_2675','Sabanera · el grande'],['rincon_d0.3_450','Rincón'],['culebra_d0.3_0','Culebra'],['sabanera_n0.8_0','Sabanera · noche'],['sanjuan_n0.8_2000','San Juan · noche']]}
 ];
+MAPS.unshift(MAPS.pop());
 const st={};
 const src=(m,o,k)=>`img/${m.id}_${o}_${k}.jpg`;
 const app=document.getElementById('app');
