@@ -151,6 +151,7 @@ body{grid-template-columns:minmax(0,1fr)}header,main,footer{min-width:0;max-widt
 #dbg{position:fixed;top:0;left:0;z-index:999;max-width:300px;background:#000d;color:#9f9;font:10px/1.3 ui-monospace,monospace;padding:4px 6px;white-space:pre-wrap;word-break:break-all;pointer-events:none;-webkit-user-select:text;user-select:text}
 /* Updates banner: to remove, delete the #upd element (and this rule) */
 #upd{grid-row:1;min-width:0;text-align:center;font-size:11px;line-height:1.3;padding:3px 8px;background:#ffc23d22;color:#ffe08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mapb.nbg{background:#e8343a;color:#fff6e0;animation:nbg 1.4s ease-in-out infinite}@keyframes nbg{0%,100%{box-shadow:0 0 0 0 #e8343a99}50%{box-shadow:0 0 0 7px #e8343a00}}@media (prefers-reduced-motion:reduce){#mapb.nbg{animation:none}}
 </style>
 </head>
 <body>
@@ -416,9 +417,9 @@ function addTree(px){const M=MODES[mode],warm=Math.max(0,3-spawned)*10,gp=Math.r
 function flap(){
   if(st==='ready'){st='play';ov.classList.add('off');progStart()}
   if(st==='play'){bird.v=FLAP*(pw.med>0?.86:1)*slowK;whoosh()}
-  else if(st==='over'&&t>30){reset();ov.classList.remove('off');show('¡Vuela, Guayaba!',msg(),fact())}
+  else if(st==='over'&&t>36){reset();st='play';ov.classList.add('off');progStart();bird.v=FLAP*slowK;whoosh()}
 }
-function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),talk.s)}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ tap pa\' seguir ↻':'✦ tap to start ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh;{const mb=document.getElementById('mapb');if(mb)mb.hidden=sh}}
+function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),talk.s)}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ tap pa\' volar otra vez ↻':'✦ tap to start ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh;{const mb=document.getElementById('mapb');if(mb)mb.hidden=sh}}
 
 let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
 // Wake audio inside a tap: create/resume the context, and ask iOS to play even with the silent switch on.
@@ -1731,7 +1732,7 @@ function openPMap(){const S=document.getElementById('pmap'),C=document.getElemen
 function closePMap(){const S=document.getElementById('pmap');if(S&&!S.hidden){S.hidden=true;const b=document.getElementById('mapb');if(b&&!b.hidden)b.focus({preventScroll:true})}}
 // at game over: remember whether it was a record; a new record of 10+ opens the map card by itself (once, a moment later)
 function evtOver(nb){evtNB=!!(nb&&score>0);const b=document.getElementById('mapb');if(b)b.hidden=!(score>0);
-  if(nb&&score>=10){const g0=gameN;setTimeout(()=>{if(st==='over'&&gameN===g0&&!ov.classList.contains('off')){const S=document.getElementById('pmap');if(S&&S.hidden)openPMap()}},1100)}}
+  if(b){b.classList.toggle('nbg',evtNB);b.textContent=evtNB?'🏆 Mapa del récord':'🗺️ Mapa'}}
 {const S=document.getElementById('pmap'),B=document.getElementById('mapb'),SH=document.getElementById('pmsh');
   if(S){S.addEventListener('pointerdown',e=>e.stopPropagation());S.addEventListener('click',e=>{if(e.target===S||e.target.closest('.shx'))closePMap()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.hidden)closePMap()},true)}
   if(B){B.addEventListener('pointerdown',e=>e.stopPropagation());B.addEventListener('click',()=>{if(st!=='play')openPMap()})}
