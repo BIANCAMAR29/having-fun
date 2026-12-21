@@ -141,6 +141,8 @@ main{container-type:size;width:100%}
 }
 /* If iOS still lays the page out wider than what you can see, JS sets --vw to the visible width */
 html{width:var(--vw,auto)}body{max-width:var(--vw,100%)}
+/* nothing may make the page wider than the screen (iOS can use a wider fallback font): the header shrinks/stacks instead */
+body{grid-template-columns:minmax(0,1fr)}header,main,footer{min-width:0;max-width:100%}header{box-sizing:border-box}h1{min-width:0;flex:0 1 auto}.hr{flex-direction:column;align-items:flex-end;gap:3px;flex:0 1 auto;min-width:0}header p{font-size:14px;line-height:1.1}body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #ov,#ov *,.sht,.sht *,header,header *{touch-action:manipulation}
 .sht,#alb{right:auto;width:var(--vw,100%);max-width:100%}
 #dbg{position:fixed;top:0;left:0;z-index:999;max-width:300px;background:#000d;color:#9f9;font:10px/1.3 ui-monospace,monospace;padding:4px 6px;white-space:pre-wrap;word-break:break-all;pointer-events:none;-webkit-user-select:text;user-select:text}
@@ -459,17 +461,128 @@ function danza(){steps(60/92/4,8,(k,bar,s,e)=>{
   if([0,2,3,5,6].includes(k))for(const f of c)sn(f,s,e*1.4,.014,'triangle');
   const i=m[k];if(i>=0){const f=sc[i]*2;sn(f,s,e*2.6,.034,'triangle');sn(f*1.003,s,e*2.4,.016,'sine');sn(f/2,s+.01,e*2,.012,'sawtooth')}
   if(k%2===0)for(let q=0;q<(k%4?2:4);q++)sn(3100+q*90,s+q*.02,.012,.006,'square')})}
-function sn(f,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02)}
-function salsa(){if(!ac||ac.state!=='running')return;const always=place==='sanjuan'||place==='caguas'||place==='ponce'||place==='culebra'||place==='rincon'||place==='distrito'||place==='mayaguez'||place==='arecibo',on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st!=='over'&&mode!=='hurricane'&&!cgNightReg()&&(always||(dayC%1>.28&&gameN%2===1));
-  if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;salsaG.connect(lp).connect(ac.destination)}catch(e){return}}
-  if(t%10===0)salsaG.gain.setTargetAtTime(on?.7*(always?1:Math.min(1,(dayC%1-.28)*25))*(1-rainA*.7):0,ac.currentTime,.8);
-  if(!on){salsaT=0;return}
-  if(!singSaid&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:place==='ponce'?(nightW()>.5?singPCn:singPC):singSJ,170)}
-  if(place==='sanjuan'){plena();return}if(place==='caguas'){bomba();return}if(place==='ponce'&&nightW()<.5){danza();return}
-  steps(60/190/2,8,(k,bar,s,e)=>{const CH=[[261.6,329.6,392],[349.2,440,523.3],[392,493.9,587.3],[349.2,440,523.3]],RT=[65.4,87.3,98,87.3],c=CH[bar];
+function sn(f,at,d,v,type,w){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);if(w&&echoIn)g.connect(echoIn);o.start(at);o.stop(at+d+.02)}
+// ---- every map has its own soft background tune (all original). Helpers: MIDI note to Hz, a sliding note, a noise hit, and an echo send (w=1).
+let echoIn=null,nzB=null,hwG=null,hwBP=null,salsaTune='';
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function sgl(f1,f2,at,d,v,type,w){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,at);o.frequency.exponentialRampToValueAtTime(f2,at+Math.min(d*.3,.08));g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);if(w&&echoIn)g.connect(echoIn);o.start(at);o.stop(at+d+.02)}
+function nz(at,d,v,f,q){const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();src.buffer=nzB;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q||1;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);src.connect(bp).connect(g).connect(salsaG);src.start(at,Math.random()*.3);src.stop(at+d+.02)}
+// El Yunque: an original seis in the mapeyé style (A minor, i-iv-V7-i). Double-course cuatro punteo, a guitar bass,
+// a güiro scraping long-short-short and soft bongó ticks. Every other round the cuatro answers an octave lower.
+function seisYQ(){steps(60/104/4,16,(k,bar,s,e)=>{
+  const R=[45,50,52,45],CH=[[57,60,64],[62,65,69],[64,68,71],[57,60,64]],
+    MEL=[[76,-1,74,72,71,72,74,-1,72,-1,71,69,71,-1,72,-1],[77,-1,76,74,72,74,77,-1,76,-1,74,72,74,-1,-1,-1],[76,-1,80,81,83,-1,81,80,76,-1,74,-1,71,-1,-1,-1],[72,-1,71,69,68,69,71,72,69,-1,-1,-1,-1,-1,-1,-1]];
+  const n=MEL[bar][k],lo=(salsaBar>>2)%2;
+  if(n>0){const f=mf(lo?n-12:n);sn(f,s,e*1.6,lo?.026:.022,'triangle');sn(f*1.005,s+.006,e*1.4,lo?.008:.011,'sawtooth')}
+  if(k===4||k===12)CH[bar].forEach((m,i)=>sn(mf(m+12),s+i*.012,e*1.2,.007,'triangle'));
+  if(k===0||k===8)sn(mf(R[bar]),s,e*3,.08,'triangle');if(k===6||k===14)sn(mf(R[bar]+7),s,e*1.6,.05,'triangle');
+  if(k%4!==1)for(let q=0;q<(k%4===0?5:2);q++)sn(3100+q*95,s+q*.017,.012,.006,'square');
+  if(k%2===0)dh(k%8===6?330:420,k%8===6?260:340,s,.05,k%8===6?.06:.03,k%8===6?.008:0)})}
+// Camuy: an areyto-like tune for the caves. A Taíno mayohuacán (slit log drum) and a gourd maraca under a slow
+// flute line in D minor pentatonic that echoes off the cave walls, over a low drone.
+function cuevaCY(){steps(60/84/4,16,(k,bar,s,e)=>{
+  const MEL=[[81,-1,-1,-1,79,-1,77,-1,74,-1,-1,-1,-1,-1,-1,-1],[77,-1,79,-1,81,-1,-1,-1,84,-1,81,-1,79,-1,-1,-1],[81,-1,-1,-1,77,-1,79,-1,74,-1,72,-1,69,-1,-1,-1],[72,-1,74,-1,-1,-1,-1,-1,74,-1,-1,-1,-1,-1,-1,-1]];
+  const n=MEL[bar][k];if(n>0){const f=mf(n);sgl(f*.97,f,s,e*3.2,.022,'sine',1);sn(f*2,s,e*2,.003,'sine',1)}
+  if(k===0){sn(mf(38),s,e*15,.04,'sine');sn(mf(45),s,e*15,.015,'sine')}
+  if(k===0||k===8)dh(150,118,s,.28,.13);if(k===6||k===11||k===14)dh(225,190,s,.16,.08);
+  if(k%2===0)nz(s,.05,k%4?.008:.014,6500,1.2)})}
+// Bioluminescent bay: a dreamy night tune. Slow echoing arpeggios over Emaj7-Amaj7-C#m7-Badd9, a soft pad,
+// and little glassy sparkles like the glowing water; every other round a slow melody floats on top.
+function bahiaBB(){steps(60/66/4,16,(k,bar,s,e)=>{
+  const A=[[64,68,71,75],[69,73,76,80],[61,64,68,71],[59,66,71,73]],R=[40,45,49,47],M=[[76,75,71,-1],[76,-1,73,69],[73,-1,71,68],[71,-1,73,-1]],a=A[bar];
+  if(k===0){sn(mf(R[bar]),s,e*16,.06,'sine');for(let i=0;i<3;i++)sn(mf(a[i]-12),s,e*16,.008,'sine')}
+  if(k%2===0)sn(mf(a[[0,1,2,3,2,1,2,3][k/2]]),s,e*3,.014,'sine',1);
+  if(k%4===0&&(salsaBar>>2)%2){const m=M[bar][k/4];if(m>0)sn(mf(m+12),s,e*5,.012,'triangle',1)}
+  if(k%2&&hash(salsaBar*16+k)>.82){const f=mf(a[(k>>1)%4]+24);sn(f,s,e*4,.005,'sine',1);sn(f*2.76,s,e*1.5,.0015,'sine',1)}})}
+// Culebra: a relaxed island reggae (one-drop). Offbeat guitar skank, a round bass, rim and kick together on beat 3,
+// soft hats and a melodica-like line, in G.
+function reggaeCB(){steps(60/76/4,16,(k,bar,s,e)=>{
+  const R=[43,48,45,50],CH=[[67,71,74],[64,67,72],[64,69,72],[66,69,74]],BL=[-1,-1,0,-1,0,-1,-1,7,-1,-1,12,-1,7,-1,-1,-1],
+    MEL=[[-1,-1,-1,-1,71,-1,74,-1,74,-1,-1,-1,76,-1,74,-1],[72,-1,-1,-1,-1,-1,71,-1,72,-1,76,-1,-1,-1,-1,-1],[76,-1,74,-1,72,-1,-1,-1,69,-1,71,-1,72,-1,-1,-1],[74,-1,-1,-1,-1,-1,-1,-1,69,-1,71,-1,72,-1,71,-1]];
+  const b=BL[k];if(b>=0)sn(mf(R[bar]+b),s,e*1.8,.09,'triangle');
+  if(k%4===2){for(const m of CH[bar])sn(mf(m),s,e*.7,.011,'triangle');sn(mf(CH[bar][2]+12),s,e*.5,.004,'square')}
+  if(k===8){dh(110,50,s,.22,.17);nz(s,.06,.035,1800,2)}
+  if(k%2===0)nz(s,.025,k%4?.004:.007,8000,1);
+  const n=MEL[bar][k];if(n>0&&(salsaBar>>2)%2===0){sn(mf(n),s,e*2.4,.012,'sawtooth');sn(mf(n),s,e*2.4,.016,'triangle')}})}
+// Rincón: a mellow sunset surf tune in a rolling 6/8. A clean guitar arpeggio (D-Bm-G-A), a lap-steel-like
+// lead that slides into its notes with an echo, a shaker and a soft kick and rim.
+function surfRN(){steps(.2,12,(k,bar,s,e)=>{
+  const A=[[62,69,74,78],[59,66,71,74],[55,62,67,71],[57,64,69,73]],
+    MEL=[[78,-1,-1,76,-1,74,76,-1,-1,-1,-1,-1],[74,-1,-1,71,-1,73,74,-1,-1,-1,-1,-1],[71,-1,-1,74,-1,79,78,-1,-1,76,-1,-1],[76,-1,-1,-1,-1,73,69,-1,-1,-1,-1,-1]];
+  sn(mf(A[bar][[0,1,2,3,2,1][k%6]]),s,e*1.8,.014,'triangle');
+  if(k===0)sn(mf(A[bar][0]-12),s,e*5,.08,'triangle');if(k===6)sn(mf(A[bar][1]-12),s,e*4,.06,'triangle');
+  nz(s,.03,k%3?.003:.006,7000,1);if(k===0||k===6)dh(100,55,s,.18,.1);if(k===3||k===9)nz(s,.05,.02,2200,2);
+  const n=MEL[bar][k];if(n>0){const f=mf(n);sgl(f*.89,f,s,e*2.8,.016,'triangle',1);sn(f,s,e*2,.004,'sawtooth')}})}
+// Distrito T-Mobile: a modern reggaeton-pop beat for the concert district. Dembow kick and snare, a gliding 808 bass,
+// a soft pad and a bright synth pluck hook with echo, i-VI-III-VII in A minor.
+function popDT(){steps(60/96/4,16,(k,bar,s,e)=>{
+  const R=[33,29,36,31],CH=[[57,60,64],[57,60,65],[55,60,64],[55,59,62]],
+    MEL=[[76,-1,-1,72,-1,-1,76,-1,79,-1,76,-1,74,-1,72,-1],[72,-1,-1,69,-1,-1,72,-1,77,-1,76,-1,72,-1,-1,-1],[76,-1,-1,72,-1,-1,76,-1,79,-1,81,-1,79,-1,76,-1],[74,-1,-1,71,-1,-1,74,-1,79,-1,-1,-1,74,-1,71,-1]];
+  if(k%4===0)dh(120,45,s,.2,.3);
+  if(k===3||k===6||k===11||k===14)nz(s,.1,.045,1800,1);
+  if(k%2===0)nz(s,.02,.004,9000,1);
+  if(k===0)sgl(mf(R[bar])*1.12,mf(R[bar]),s,e*7,.12,'sine');if(k===8)sn(mf(R[bar]),s,e*5,.09,'sine');
+  if(k===0)for(const m of CH[bar])sn(mf(m),s,e*15,.006,'triangle');
+  const n=(salsaBar>>3)%2||bar>1?MEL[bar][k]:-1;if(n>0){sn(mf(n),s,e*1.1,.012,'square',1);sn(mf(n+12),s,e*.7,.006,'triangle')}})}
+// Salsa: 2-3 son clave, campana on the beat, conga tumbao, an anticipated bass tumbao, a piano montuno and brass
+// stabs every other round. Mayagüez gets it bright in C (I-IV-V-IV); Ponce at night (Héctor Lavoe's city) slower, in A minor.
+function salsaMZ(minor){steps(minor?60/168/2:60/186/2,8,(k,bar,s,e)=>{
+  const R=minor?[45,50,52,45]:[48,53,55,53],CH=minor?[[69,72,76],[69,74,77],[68,71,76],[69,72,76]]:[[67,72,76],[69,72,77],[67,71,74],[69,72,77]],c=CH[bar];
+  if((bar%2?[0,3,6]:[2,4]).includes(k))sn(2500,s,.04,.04,'sine');
+  if(k%2===0)sn(k%4?560:830,s,.06,.008,'square');
+  if(k===2)dh(340,280,s,.06,.06,.016);if(k===6||k===7)dh(230,200,s,.14,.1);if(k===0||k===4)dh(160,140,s,.05,.025);
+  if(k===3)sn(mf(R[bar]),s,e*3,.1,'triangle');if(k===6)sn(mf(R[(bar+1)%4]),s,e*4,.1,'triangle');
+  if(k!==5){const m=c[[0,2,1,0,2,1,0,2][k]]+(k%2?12:0);sn(mf(m),s,e*.9,.016,'triangle');sn(mf(m+12),s,e*.7,.006,'triangle')}
+  if((salsaBar>>2)%2&&bar%2&&(k===3||k===6))for(const m of c){sn(mf(m),s,e*1.3,.008,'sawtooth');sn(mf(m)*1.004,s,e*1.2,.005,'sawtooth')}})}
+// Arecibo: a coastal bolero for trío. Requinto melody in thirds with an echo, guitar strums on the offbeats,
+// bongó martillo, maracas and a walking bass over I-vi-ii-V7 in G.
+function boleroAE(){steps(60/80/2,8,(k,bar,s,e)=>{
+  const R=[43,40,45,50],CH=[[67,71,74],[64,67,71],[69,72,76],[66,69,72]],MEL=[[74,-1,-1,72,71,-1,69,-1],[71,-1,-1,-1,67,-1,71,74],[76,-1,-1,74,72,-1,71,69],[72,-1,71,-1,69,-1,66,-1]];
+  const n=MEL[bar][k];if(n>0){const lo=[7,9,11,0,2,4,6].includes((n-3)%12)?n-3:n-4;sn(mf(n),s,e*1.8,.02,'triangle',1);sn(mf(lo),s,e*1.8,.014,'triangle',1)}
+  if(k===0)sn(mf(R[bar]),s,e*2,.09,'triangle');if(k===4)sn(mf(R[bar]+7),s,e*1.6,.07,'triangle');if(k===6)sn(mf(R[bar]+12),s,e,.05,'triangle');
+  if(k===2||k===3||k===6||k===7)CH[bar].forEach((m,i)=>sn(mf(m-12),s+i*.01,e*.8,.008,'triangle'));
+  const a=k%4===3;dh(a?320:460,a?250:380,s,a?.12:.04,a?.08:.025,a?.01:0);nz(s,.04,.006,7000,1)})}
+// Huracán: tense and sparse. A low drone stepping D-Eb-D-C#, a heartbeat drum, a few uneasy high notes in Phrygian
+// and a rubbing minor second; in the eye of the storm only a thin, eerie shimmer.
+function hurTune(){steps(60/66/4,16,(k,bar,s,e)=>{
+  const R=[38,39,38,37];
+  if(eyeS===1){if(k===0){sn(mf(86),s,e*16,.006,'sine',1);sn(mf(93),s+e*4,e*12,.004,'sine',1)}return}
+  if(k===0){sn(mf(R[bar]),s,e*16,.08,'sine');sn(mf(R[bar]+12),s,e*10,.016,'triangle')}
+  if(k===0||k===3)dh(k?62:72,40,s,.3,k?.12:.17);
+  if(k===8&&hash(salsaBar*7)>.35){sn(mf(R[bar]+36),s,e*6,.01,'triangle',1);sn(mf(R[bar]+37),s+e*.5,e*5,.007,'triangle',1)}
+  if((k===6||k===12)&&hash(salsaBar*16+k)>.5)sn(mf(74+[0,1,3,5,7,8,10][hash(salsaBar*3+k)*7|0]),s,e*3,.013,'triangle',1);
+  if(eyeS===2&&k%4===2)dh(90,50,s,.1,.07)})}
+// the generic salsa riff from before (fallback)
+function riff(){steps(60/190/2,8,(k,bar,s,e)=>{const CH=[[261.6,329.6,392],[349.2,440,523.3],[392,493.9,587.3],[349.2,440,523.3]],RT=[65.4,87.3,98,87.3],c=CH[bar];
     if((bar%2?[0,3,6]:[2,4]).includes(k))sn(2400,s,.05,.06,'sine');
     if(k===3)sn(RT[bar],s,e*2.6,.1,'triangle');if(k===6)sn(RT[(bar+1)%4],s,e*1.8,.1,'triangle');
     const P=[0,2,1,0,-1,2,1,0],i=P[k];if(i>=0){sn(c[i]*2,s,e*.8,.03,'triangle');if(k%2)sn(c[(i+1)%3]*2,s,e*.8,.022,'triangle')}})}
+// Ambience: El Yunque's coquí chorus (thicker at dusk, night and in the rain) and forest birds by day; a few far coquís at the bio bay.
+function amb(){if(!sound||st==='over'||mode==='hurricane')return;const nw=nightW(),dk=Math.max(nw,duskW(),rainA);
+  if(place==='yunque'){if(Math.random()<.004+dk*.022)coquiCall(.006+Math.random()*.014,.9+Math.random()*.18,Math.random()*1.6-.8);
+    if(nw<.4&&Math.random()<.005*(1-rainA)){if(Math.random()<.5){for(let i=0;i<6;i++)tone(5200+Math.random()*900,6000+Math.random()*600,.035,.005,'sine',i*.05)}
+      else{tone(3000,3600,.06,.008,'sine');tone(3200,3800,.06,.008,'sine',.1);tone(3600,2600,.18,.009,'sine',.2)}}}
+  else if(place==='biobay'&&Math.random()<.006)coquiCall(.005+Math.random()*.008,.9+Math.random()*.15,Math.random()*1.6-.8)}
+// Huracán wind: a howl (band-passed noise) that rises and whistles with the gusts.
+function howl(){const on=sound&&mode==='hurricane'&&st!=='over';
+  if(!hwG){if(!on)return;try{const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+    const src=ac.createBufferSource();src.buffer=b;src.loop=true;hwBP=ac.createBiquadFilter();hwBP.type='bandpass';hwBP.frequency.value=500;hwBP.Q.value=5;
+    hwG=ac.createGain();hwG.gain.value=0;src.connect(hwBP).connect(hwG).connect(ac.destination);src.start()}catch(e){return}}
+  if(t%5===0){const w=Math.min(1,Math.abs(wind)*4+.15*(1+Math.sin(t/70)));hwG.gain.setTargetAtTime(on?(.01+.05*w)*(eyeS===1?.15:1):0,ac.currentTime,.5);hwBP.frequency.setTargetAtTime(380+w*700,ac.currentTime,.5)}}
+const TUNEV={sanjuan:.7,caguas:.7,danza:.7,yunque:.5,camuy:.5,biobay:.5,culebra:.6,rincon:.6,distrito:.4,mayaguez:.6,salsaPC:.6,arecibo:.6,hur:.45};
+function salsa(){if(!ac||ac.state!=='running')return;amb();howl();
+  const hur=mode==='hurricane',on=sound&&st!=='over'&&(hur||!cgNightReg());
+  if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;salsaG.connect(lp).connect(ac.destination);
+    const n=ac.sampleRate*.5;nzB=ac.createBuffer(1,n,ac.sampleRate);const d=nzB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+    echoIn=ac.createGain();echoIn.gain.value=.5;const dl=ac.createDelay(1),fb=ac.createGain(),elp=ac.createBiquadFilter();dl.delayTime.value=.36;fb.gain.value=.4;elp.type='lowpass';elp.frequency.value=1600;
+    echoIn.connect(dl);dl.connect(elp);elp.connect(fb);fb.connect(dl);elp.connect(salsaG)}catch(e){return}}
+  const tu=hur?'hur':place==='ponce'?(nightW()<.5?'danza':'salsaPC'):place;
+  if(t%10===0)salsaG.gain.setTargetAtTime(on?(TUNEV[tu]||.6)*(hur?1:1-rainA*.45):0,ac.currentTime,.8);
+  if(!on){salsaT=0;return}
+  if(tu!==salsaTune){salsaTune=tu;salsaK=0;salsaBar=0}
+  if(!singSaid&&!hur&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:place==='ponce'?(nightW()>.5?singPCn:singPC):singSJ,170)}
+  switch(tu){case'hur':hurTune();break;case'sanjuan':plena();break;case'caguas':bomba();break;case'danza':danza();break;case'salsaPC':salsaMZ(1);break;case'mayaguez':salsaMZ(0);break;
+    case'yunque':seisYQ();break;case'camuy':cuevaCY();break;case'biobay':bahiaBB();break;case'culebra':reggaeCB();break;case'rincon':surfRN();break;case'distrito':popDT();break;case'arecibo':boleroAE();break;default:riff()}}
 // Every other game, a reggaeton beat drifts over from somewhere down the street for about half a minute after dark:
 // dembow (kick on every beat, snare on the 3-3-2), a deep bass and a few soft stabs, muffled by distance.
 let regG=null,regT=0,regBar=0,regK=0,regB=0,noiseB=null;
@@ -477,10 +590,10 @@ function rn(f1,f2,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o
 // In Caguas the bomba hands over to reggaeton once it gets dark, and it plays all night.
 function cgNightReg(){return place==='caguas'&&nightW()>.55}
 function reggaeton(){if(!ac||ac.state!=='running')return;const dark=nightW()>.4,cgn=cgNightReg();if(dark&&regLeft>0&&st==='play'&&!cgn)regLeft--;
-  const on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&place!=='ponce'&&st!=='over'&&mode!=='hurricane'&&(cgn||dark&&regLeft>0&&gameN%2===0);
+  const on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&place!=='ponce'&&place!=='distrito'&&st!=='over'&&mode!=='hurricane'&&(cgn||dark&&regLeft>0&&gameN%2===0);
   if(!regG){if(!on)return;try{regG=ac.createGain();regG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;regG.connect(lp).connect(ac.destination);
     const n=ac.sampleRate*.25;noiseB=ac.createBuffer(1,n,ac.sampleRate);const d=noiseB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){return}}
-  if(t%10===0)regG.gain.setTargetAtTime(on?(cgn?.4*Math.min(1,(nightW()-.55)*6):.32*Math.min(1,(nightW()-.4)*3,regLeft/240))*(1-rainA*.7):0,ac.currentTime,.8);
+  if(t%10===0)regG.gain.setTargetAtTime(on?(cgn?.4*Math.min(1,(nightW()-.55)*6):.32*Math.min(1,(nightW()-.4)*3,regLeft/240))*(1-rainA*.45):0,ac.currentTime,.8);
   if(!on){regT=0;return}
   const e=60/94/4;if(regT<ac.currentTime){regT=ac.currentTime+.1;regK=0}const R=[55,43.65,65.41,49],CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
   for(let n=0;n<3&&regT<ac.currentTime+.6;n++){if(regK===0)regB=regBar++%4;const k=regK,bar=regB,s=regT;
