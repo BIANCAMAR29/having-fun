@@ -2382,15 +2382,15 @@ function criollo(cx,base){const Y='#f2d77a',W2='#fff8e4',Rt='#b85a3a';const L=cx
 // Uniforme CIMATEC: white shirt collar right under the head (the bird faces right, so the chest is under the cheek),
 // the knot sits in the collar's V and the red plaid tie hangs down the round chest.
 function corbata(){const sw=st==='over'?-.45:Math.sin(t*.25)*.035;x.save();x.translate(10.2,5);x.rotate(.2);x.scale(1.12,1.12);x.lineJoin='round';
-  const plaid=sh=>{x.save();sh();x.clip();x.fillStyle='#1f2a5a70';for(let q=-1.6;q<10;q+=2.3)x.fillRect(-3,q,6,.7);x.fillStyle='#1f2a5a40';for(let q=-2.6;q<3;q+=2.3)x.fillRect(q,-2,.75,12);x.fillStyle='#f4c430bb';for(let q=-.5;q<9;q+=2.3)x.fillRect(-3,q,6,.25);x.restore()};
+  const plaid=sh=>{x.save();sh();x.clip();x.fillStyle='#ffffff8c';for(let q=-1.6;q<10;q+=2.6)x.fillRect(-3,q,6,.8);x.fillStyle='#ffffff6a';for(let q=-2.6;q<3;q+=2.6)x.fillRect(q,-2,.8,12);x.fillStyle='#9e2f3866';for(let q=-.3;q<10;q+=2.6)x.fillRect(-3,q,6,.45);x.fillStyle='#e9c25a99';for(let q=.65;q<10;q+=5.2)x.fillRect(-3,q,6,.28);x.fillRect(-1.3,-2,.28,12);x.restore()};
   // tie blade: narrow under the knot, widening to a pointed tip
   const blade=()=>{x.beginPath();x.moveTo(-.85,.6);x.lineTo(.85,.6);x.lineTo(2.2,6.9);x.lineTo(0,8.7);x.lineTo(-2.2,6.9);x.closePath()};
-  x.save();x.rotate(.06+sw);x.fillStyle='#c42430';blade();x.fill();plaid(blade);x.strokeStyle='#5e0f17';x.lineWidth=.45;blade();x.stroke();x.restore();
+  x.save();x.rotate(.06+sw);x.fillStyle='#c4555c';blade();x.fill();plaid(blade);x.strokeStyle='#7a2a30';x.lineWidth=.45;blade();x.stroke();x.restore();
   // shirt neckband: a white strip hugging the bottom of the head, behind the knot
   x.fillStyle='#f7f8fa';x.strokeStyle='#aab3bd';x.lineWidth=.45;x.beginPath();x.moveTo(-4.4,-2.7);x.quadraticCurveTo(0,-1.1,4.4,-2.7);x.lineTo(4.2,-1.5);x.quadraticCurveTo(0,.1,-4.2,-1.5);x.closePath();x.fill();x.stroke();
   // knot: a small trapezoid at the top of the V
   const knot=()=>{x.beginPath();x.moveTo(-1.3,-1.2);x.lineTo(1.3,-1.2);x.lineTo(.85,.9);x.lineTo(-.85,.9);x.closePath()};
-  x.fillStyle='#ad1f2a';knot();x.fill();plaid(knot);x.strokeStyle='#5e0f17';x.lineWidth=.45;knot();x.stroke();
+  x.fillStyle='#b44c53';knot();x.fill();plaid(knot);x.strokeStyle='#7a2a30';x.lineWidth=.45;knot();x.stroke();
   // shirt collar: two white points from the neck down to either side of the knot
   const leaf=k=>{x.beginPath();x.moveTo(k*.7,-1.5);x.lineTo(k*3.5,-2.3);x.quadraticCurveTo(k*3.1,-.5,k*1.9,.7);x.lineTo(k*.9,-.3);x.closePath()};
   x.fillStyle='#f7f8fa';x.strokeStyle='#aab3bd';x.lineWidth=.45;for(const k of[-1,1]){leaf(k);x.fill();x.stroke()}
@@ -9455,10 +9455,171 @@ function coquiFrog(fx,fy,sing){
   if(sing){x.fillStyle='#ffe0b8';x.beginPath();x.arc(fx+6,fy,3.5,0,7);x.fill();
     x.font='700 9px Fredoka,sans-serif';x.fillStyle='#fff6e0';x.textAlign='left';x.fillText('co-quí!',fx+9,fy-10)}
 }
+// ── Antojitos raros: frutas, dulces típicos y comida criolla que salen de vez en cuando y valen más ──
+// p = points, w = spawn weight inside the rare pool (the +3 "jackpots" are a bit rarer), n = pop label.
+const RARE={caimito:{p:3,w:.7,n:'¡Caimito!',c:['#7a2a6a','#f4e8ee','#2a1424']},carambola:{p:2,w:1,n:'¡Carambola!',c:['#f6d843','#c9d84a','#fff6b0']},parcha:{p:2,w:1,n:'¡Parcha!',c:['#f2d23a','#f5a524','#fff6dc']},
+  pilon:{p:3,w:.8,n:'¡Pilón!',c:['#e8202a','#ff8a80','#3c9a44','#ffffff']},tembleque:{p:2,w:1,n:'¡Tembleque!',c:['#fbf3e0','#c88a4a','#fffdf6']},florecitas:{p:2,w:1,n:'¡Florecitas!',c:['#f7a8c8','#fff0a0','#bfe8c8','#e8b25a']},
+  tostones:{p:2,w:1,n:'¡Tostones!',c:['#f2b632','#ffe08a','#f4a090']},mofongo:{p:3,w:.7,n:'¡Mofonguito!',c:['#e8c25e','#ff7a45','#7fbf4a']},aguacate:{p:2,w:1,n:'¡Aguacate!',c:['#3f7a2a','#d8e890','#9a5a2a']}},
+  RARE_P=.11; // share of fruit spawns that come out as an antojito raro
+const RARE_L={caimito:['¡Caimito! Ábrelo y mira la estrellita que tiene adentro ⭐💜','¡Un caimito! Eso no se consigue en el supermercado, mija 💜'],
+  carambola:['¡Una carambola! Una fruta en forma de estrella… como yo ⭐','¡Carambola! Agriadulce y cortadita en estrellitas ⭐'],
+  parcha:['¡Parcha! Agria y sabrosa, como mi tía 😝','¡Parcha! Pa\' un juguito bien frío 💛'],
+  pilon:['¡Un pilón! Me siento en la Placita 🍭','¡Pilón de La Fe! Que se me pegue en el pico, no me importa 🍭','¡Un pilón rojo! Ay bendito, me trajo a la niñez 🍭'],
+  tembleque:['¡Tembleque! Tiembla más que yo en un huracán 😂','¡Tembleque con canela! Suavecito como abrazo de abuela 🤍'],
+  florecitas:['¡Florecitas! Las de la lata amarilla de abuela 🌸','¡Florecitas! Me como el merenguito primero, obvio 🌸'],
+  tostones:['¡Tostones con mayoketchup! Ni me hables 🤤','¡Tostones! Bien aplastaítos y con sal 🤤'],
+  mofongo:['¡Mofonguito con camarones! Diache, esto es comida de domingo 🍤','¡Un mofongo en pilón! Ahora sí me puedo morir feliz 🍤'],
+  aguacate:['¡Aguacate cortadito! Con sal y un chin de aceite 🥑','¡Aguacate del patio! Más grande que mi cabeza 🥑']};
+function rareK(){let s=0;for(const k in RARE)s+=RARE[k].w;let r=Math.random()*s;for(const k in RARE){r-=RARE[k].w;if(r<=0)return k}return 'carambola'}
+function grabRare(it){const R=RARE[it.k],n=R.p*(pw.pit?2:1);score+=n;frCount++;pop=1;pops.push({x:it.x,y:it.y-12,s:R.n+' +'+n,l:1.5});
+  try{tone(988,1318,.08,.05,'triangle');tone(1318,1760,.1,.045,'triangle',.07);tone(1568,2093,.14,.04,'triangle',.14)}catch(e){}
+  burst(it.x,it.y,14,R.c,2);if(!cbSaid['it'+it.k]&&!(talk&&talk.l>0)){cbSaid['it'+it.k]=1;say(RARE_L[it.k],140)}}
+// tiny twinkle so a rare one reads as "ooh, special" (powers keep the gold ring)
+function rareTw(cx,cy){x.fillStyle='rgba(255,255,255,.95)';for(let q=0;q<2;q++){const a=t/14+q*3.1,sx=cx+Math.cos(a)*15,sy=cy+Math.sin(a)*13,r=1.6+Math.sin(t/5+q*2)*.9;
+  x.beginPath();x.moveTo(sx,sy-r*2);x.lineTo(sx+r*.4,sy);x.lineTo(sx,sy+r*2);x.lineTo(sx-r*.4,sy);x.closePath();x.fill();x.beginPath();x.moveTo(sx-r*2,sy);x.lineTo(sx,sy+r*.4);x.lineTo(sx+r*2,sy);x.lineTo(sx,sy-r*.4);x.closePath();x.fill()}}
+function drawRare(k,ix,iy,s){x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';let gr;
+  const shadow=(a,b,rx)=>{x.fillStyle='rgba(40,30,10,.16)';x.beginPath();x.ellipse(a,b,rx,1.4,0,0,7);x.fill()};
+  if(k==='caimito'){
+    // whole purple star apple behind, cut half in front with the 8-seed star
+    shadow(.5,10.2,9);
+    gr=x.createRadialGradient(-5.4,-5,.6,-3,-2,8.4);gr.addColorStop(0,'#b45aa0');gr.addColorStop(.5,'#7a2a6a');gr.addColorStop(1,'#3e0f3a');x.fillStyle=gr;x.beginPath();x.arc(-3,-2,7.6,0,7);x.fill();
+    x.fillStyle='rgba(255,230,250,.7)';x.beginPath();x.ellipse(-6,-5,1.3,2.2,.6,0,7);x.fill();
+    x.strokeStyle='#5a3a1e';x.lineWidth=1.3;x.beginPath();x.moveTo(-3,-9.2);x.quadraticCurveTo(-2.6,-11.6,-1,-12.4);x.stroke();
+    x.fillStyle='#4a6a2a';x.beginPath();for(let q=0;q<5;q++){const a=q*1.2566-1.57;x.moveTo(-3,-9.2);x.lineTo(-3+Math.cos(a)*2.2,-9.2+Math.sin(a)*1.1)}x.lineWidth=.8;x.strokeStyle='#4a6a2a';x.stroke();
+    x.fillStyle='#2f7a34';x.beginPath();x.moveTo(-1,-12.2);x.quadraticCurveTo(3.6,-16,8.6,-13.2);x.quadraticCurveTo(3.6,-10,-1,-12.2);x.fill();x.strokeStyle='#6cbc5a';x.lineWidth=.5;x.beginPath();x.moveTo(-.2,-12.3);x.lineTo(7.8,-13.2);x.stroke();
+    const cx=3.6,cy=3.4,R=7;
+    x.fillStyle='#6a1f5c';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+    gr=x.createRadialGradient(cx,cy,.5,cx,cy,R-.9);gr.addColorStop(0,'#fff8f4');gr.addColorStop(.62,'#f2e4ea');gr.addColorStop(.86,'#d8a8cc');gr.addColorStop(1,'#a8509a');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,R-1,0,7);x.fill();
+    // translucent star of seed cells
+    x.fillStyle='rgba(200,150,190,.45)';x.beginPath();for(let q=0;q<16;q++){const a=q*.3927-1.57,r=q%2?1.6:4.6;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath();x.fill();
+    x.fillStyle='#24121e';for(let q=0;q<8;q++){const a=q*.7854-1.57;x.save();x.translate(cx+Math.cos(a)*3.3,cy+Math.sin(a)*3.3);x.rotate(a);x.beginPath();x.ellipse(0,0,1.45,.62,0,0,7);x.fill();x.restore()}
+    x.fillStyle='rgba(255,255,255,.75)';for(let q=0;q<8;q+=2){const a=q*.7854-1.57;x.beginPath();x.arc(cx+Math.cos(a)*3.1-.3,cy+Math.sin(a)*3.1-.3,.25,0,7);x.fill()}
+    x.fillStyle='#fffaf6';x.beginPath();x.arc(cx,cy,.9,0,7);x.fill();
+    x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=.8;x.beginPath();x.arc(cx,cy,R-1.8,3.6,4.5);x.stroke()}
+  else if(k==='carambola'){
+    // a star-fruit slice: five rounded points, waxy yellow rim, pale star veins, tiny seeds
+    x.rotate(-.12);shadow(.6,10.4,8);
+    const S=(ro,ri)=>{x.beginPath();for(let q=0;q<5;q++){const a=-1.5708+q*1.2566,b=a+.6283,c=a-.6283;
+      const px=Math.cos(a)*ro,py=Math.sin(a)*ro,qx=Math.cos(b)*ri,qy=Math.sin(b)*ri;
+      if(q===0)x.moveTo(Math.cos(c)*ri,Math.sin(c)*ri);x.quadraticCurveTo(Math.cos(a-.2)*ro*1.04,Math.sin(a-.2)*ro*1.04,px,py);x.quadraticCurveTo(Math.cos(a+.2)*ro*1.04,Math.sin(a+.2)*ro*1.04,qx,qy)}x.closePath()};
+    x.fillStyle='#b8a018';S(11,5.6);x.fill();
+    gr=x.createRadialGradient(-2,-2,.5,0,0,10.5);gr.addColorStop(0,'#fff6b8');gr.addColorStop(.55,'#f8e05a');gr.addColorStop(1,'#e6c22a');x.fillStyle=gr;S(10,5);x.fill();
+    x.strokeStyle='rgba(255,252,220,.95)';x.lineWidth=.8;x.beginPath();for(let q=0;q<5;q++){const a=-1.5708+q*1.2566;x.moveTo(Math.cos(a)*1.6,Math.sin(a)*1.6);x.lineTo(Math.cos(a)*8.2,Math.sin(a)*8.2)}x.stroke();
+    x.strokeStyle='rgba(200,160,30,.55)';x.lineWidth=.6;x.beginPath();for(let q=0;q<5;q++){const a=-1.5708+q*1.2566+.6283;x.moveTo(Math.cos(a)*1.4,Math.sin(a)*1.4);x.lineTo(Math.cos(a)*4.4,Math.sin(a)*4.4)}x.stroke();
+    x.fillStyle='#fffbe0';x.beginPath();x.arc(0,0,1.5,0,7);x.fill();
+    x.fillStyle='#8a6a20';for(let q=0;q<5;q++){const a=-1.5708+q*1.2566;x.save();x.translate(Math.cos(a)*3.2,Math.sin(a)*3.2);x.rotate(a);x.beginPath();x.ellipse(0,0,.9,.45,0,0,7);x.fill();x.restore()}
+    x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1;x.beginPath();x.moveTo(-6.4,-3.4);x.quadraticCurveTo(-5,-6.6,-1.6,-7.6);x.stroke()}
+  else if(k==='parcha'){
+    // whole speckled yellow passion fruit + a cut half full of seeds
+    shadow(.5,10.2,9);
+    gr=x.createRadialGradient(-6,-5,.6,-3,-2,8.4);gr.addColorStop(0,'#fff2a0');gr.addColorStop(.5,'#f2d23a');gr.addColorStop(1,'#b89a18');x.fillStyle=gr;x.beginPath();x.arc(-3,-2,7.6,0,7);x.fill();
+    x.fillStyle='rgba(140,120,30,.5)';for(const[a,b]of[[-6,1],[-1,-6],[-4,-4],[0,-1],[-7,-3],[-2,2]]){x.beginPath();x.arc(a,b,.4,0,7);x.fill()}
+    x.fillStyle='rgba(255,255,235,.8)';x.beginPath();x.ellipse(-6,-5,1.2,2.2,.6,0,7);x.fill();
+    x.strokeStyle='#6a5a24';x.lineWidth=1.2;x.beginPath();x.moveTo(-2.4,-9.4);x.quadraticCurveTo(-2,-11.8,-.4,-12.8);x.stroke();
+    const cx=3.6,cy=3.4,R=7;
+    x.fillStyle='#d8b828';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.fillStyle='#fff8e2';x.beginPath();x.arc(cx,cy,R-.9,0,7);x.fill();
+    gr=x.createRadialGradient(cx-1,cy-1,.4,cx,cy,R-2);gr.addColorStop(0,'#ffd86a');gr.addColorStop(1,'#f0a020');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,R-2.2,0,7);x.fill();
+    for(const[a,b]of[[0,0],[2.2,-.8],[-2,.9],[.6,2.4],[-1,-2.4],[2.4,1.8],[-2.6,-1.4],[1.4,-2.8],[-.6,3.6],[3.2,-.2],[-3.4,.8]]){x.fillStyle='#3a2410';x.beginPath();x.ellipse(cx+a,cy+b,.75,.6,a,0,7);x.fill();x.fillStyle='rgba(255,230,150,.75)';x.beginPath();x.arc(cx+a-.3,cy+b-.3,.22,0,7);x.fill()}
+    x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=.8;x.beginPath();x.arc(cx,cy,R-1.4,3.6,4.5);x.stroke()}
+  else if(k==='pilon'){x.rotate(.28);
+    // red faceted candy cone on a white stick, cellophane twisted with green tape
+    x.fillStyle='rgba(40,30,10,.14)';x.beginPath();x.ellipse(1.5,12,6,1.2,0,0,7);x.fill();
+    x.fillStyle='#f4f0e6';x.fillRect(-.9,1,1.8,12.6);x.fillStyle='#d8d2c4';x.fillRect(.3,1,.6,12.6);
+    // cellophane skirt under the tape
+    x.fillStyle='rgba(230,245,250,.45)';x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=.5;x.beginPath();x.moveTo(-1.4,4.2);x.lineTo(-4.6,10.6);x.lineTo(-1.6,9.6);x.lineTo(.4,11.2);x.lineTo(2.2,9.4);x.lineTo(4.4,10.2);x.lineTo(1.4,4.2);x.closePath();x.fill();x.stroke();
+    // cellophane bag around the candy
+    x.fillStyle='rgba(230,245,250,.32)';x.beginPath();x.moveTo(-1.6,3.4);x.quadraticCurveTo(-7.4,-3,-7.2,-9.4);x.lineTo(-5.4,-12.6);x.lineTo(-2.6,-11.6);x.lineTo(-.4,-14);x.lineTo(2.4,-11.8);x.lineTo(5.6,-13);x.lineTo(7.4,-9.4);x.quadraticCurveTo(7.4,-3,1.6,3.4);x.closePath();x.fill();x.stroke();
+    // the candy: wide top, narrow bottom, three facets
+    const C=()=>{x.beginPath();x.moveTo(-5.4,-10.2);x.quadraticCurveTo(0,-11.4,5.4,-10.2);x.quadraticCurveTo(6.2,-9.6,5.8,-8.6);x.lineTo(2.6,1.6);x.quadraticCurveTo(0,2.6,-2.6,1.6);x.lineTo(-5.8,-8.6);x.quadraticCurveTo(-6.2,-9.6,-5.4,-10.2);x.closePath()};
+    gr=x.createLinearGradient(-6,0,6,0);gr.addColorStop(0,'#a80e18');gr.addColorStop(.3,'#ff4a3e');gr.addColorStop(.55,'#e8202a');gr.addColorStop(1,'#900a14');x.fillStyle=gr;C();x.fill();
+    x.save();C();x.clip();x.strokeStyle='rgba(120,0,10,.45)';x.lineWidth=.7;x.beginPath();x.moveTo(-2,-10.6);x.lineTo(-.9,2);x.moveTo(2,-10.6);x.lineTo(.9,2);x.stroke();
+    x.fillStyle='rgba(255,190,170,.55)';x.beginPath();x.ellipse(0,-9.8,5.6,1.1,0,0,7);x.fill();
+    x.fillStyle='rgba(90,0,10,.35)';for(const[a,b]of[[-2.6,-5],[1.6,-3],[-.6,-1],[3,-7],[.4,-6.4]]){x.beginPath();x.arc(a,b,.4,0,7);x.fill()}x.restore();
+    x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.moveTo(-4.4,-8.6);x.lineTo(-3.4,-8.8);x.lineTo(-1.6,.6);x.lineTo(-2.2,.6);x.closePath();x.fill();
+    // green tape twist
+    x.fillStyle='#2f8a3c';x.beginPath();x.moveTo(-2.6,2.6);x.lineTo(2.6,2.6);x.lineTo(2.4,5.2);x.lineTo(-2.4,5.2);x.closePath();x.fill();x.fillStyle='#5cc068';x.fillRect(-2.2,3,4.2,.8);
+    x.fillStyle='#2f8a3c';x.beginPath();x.moveTo(2.2,2.8);x.lineTo(5.6,2.2);x.lineTo(5.2,4.8);x.lineTo(2.2,5);x.closePath();x.fill();
+    x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=.7;x.beginPath();x.moveTo(5.4,-10.6);x.lineTo(6.6,-8);x.stroke()}
+  else if(k==='tembleque'){
+    // fluted coconut pudding ring on a little blue plate, canela on top
+    x.fillStyle='#5a9ad0';x.beginPath();x.ellipse(0,7.4,12,3.6,0,0,7);x.fill();x.fillStyle='#d8ecf8';x.beginPath();x.ellipse(0,6.8,11.4,3,0,0,7);x.fill();
+    x.strokeStyle='#4a8ac8';x.lineWidth=.6;x.beginPath();x.ellipse(0,6.8,9.6,2.4,0,0,7);x.stroke();
+    const B=()=>{x.beginPath();x.moveTo(-10,6.4);x.bezierCurveTo(-10.4,2,-9,-2.6,-7.4,-4.4);x.quadraticCurveTo(0,-7.8,7.4,-4.4);x.bezierCurveTo(9,-2.6,10.4,2,10,6.4);x.quadraticCurveTo(0,9.4,-10,6.4);x.closePath()};
+    gr=x.createLinearGradient(-10,0,10,0);gr.addColorStop(0,'#e2d2b2');gr.addColorStop(.35,'#fffbf0');gr.addColorStop(.7,'#f6ecd8');gr.addColorStop(1,'#d6c4a0');x.fillStyle=gr;B();x.fill();
+    x.save();B();x.clip();x.strokeStyle='rgba(170,140,100,.55)';x.lineWidth=.8;for(const q of[-7.2,-4.2,-1.2,1.8,4.8,7.6]){x.beginPath();x.moveTo(q*.78,-4.8);x.quadraticCurveTo(q*1.1-1,1.6,q*1.18-1.6,8.2);x.stroke()}
+    x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=.8;for(const q of[-5.6,-2.6,.4,3.4]){x.beginPath();x.moveTo(q*.8+.6,-4.6);x.quadraticCurveTo(q*1.1,1.6,q*1.2-.6,8);x.stroke()}x.restore();
+    // top with the hole
+    x.fillStyle='#fffaf0';x.beginPath();x.ellipse(0,-5,7.4,2.4,0,0,7);x.fill();
+    x.fillStyle='#d8c4a0';x.beginPath();x.ellipse(0,-5,2.6,.95,0,0,7);x.fill();x.fillStyle='#bfa67c';x.beginPath();x.ellipse(0,-4.8,2.2,.6,0,0,7);x.fill();
+    x.fillStyle='#b06a2a';for(const[a,b]of[[-5,-5.4],[-3.6,-4],[4.6,-5.2],[3,-6.4],[-1.6,-6.6],[5.6,-4.4],[-6.4,-3.6],[1.6,-3.8],[-2.6,-1.4],[3.4,.4],[-6.6,.8],[6.4,-1.6],[.4,2.4],[-4.4,3.4],[5,4],[1.6,-6.8]]){x.fillRect(a,b,.6,.6)}
+    x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(-6.4,0,.8,3.2,.1,0,7);x.fill()}
+  else if(k==='florecitas'){
+    // two little butter cookies with piped pastel merengue swirls
+    const ck=(a,b,sc,ic,id)=>{x.save();x.translate(a,b);x.scale(sc,sc);
+      x.fillStyle='#c4862e';x.beginPath();x.ellipse(0,1.6,8,3.4,0,0,7);x.fill();
+      x.fillStyle='#e8b25a';x.beginPath();x.ellipse(0,.8,8,3.2,0,0,7);x.fill();x.fillStyle='#d49a40';for(let q=0;q<14;q++){const u=q*.4488;x.beginPath();x.arc(Math.cos(u)*7.8,.8+Math.sin(u)*3.1,.55,0,7);x.fill()}
+      x.fillStyle='#f6cc7c';x.beginPath();x.ellipse(-1.2,.2,5.4,1.8,0,0,7);x.fill();
+      // swirl: dome with ridges spiralling to a tip
+      const D=()=>{x.beginPath();x.moveTo(-5.4,1);x.bezierCurveTo(-6,-3,-3,-5.6,-.6,-8.6);x.quadraticCurveTo(.4,-9.6,.8,-8.2);x.bezierCurveTo(3.4,-5.4,6,-3,5.4,1);x.quadraticCurveTo(0,3,-5.4,1);x.closePath()};
+      x.fillStyle=ic;D();x.fill();x.save();D();x.clip();x.strokeStyle=id;x.lineWidth=.8;for(const q of[-4.4,-2.2,0,2.2,4.4]){x.beginPath();x.moveTo(q,2);x.quadraticCurveTo(q*.7-1.6,-3,.2,-8.6);x.stroke()}
+      x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.ellipse(-2.4,-2.4,.9,2.6,.4,0,7);x.fill();x.restore();x.restore()};
+    shadow(1,10.4,9);ck(-4.2,-2.6,.8,'#fff2a6','#e0c860');ck(2.2,4.4,1,'#f9b4d0','#e07aa6');
+    x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(-4.6,-9.8,.4,0,7);x.fill()}
+  else if(k==='tostones'){
+    // three golden smashed plantains, a pinch of salt, and a little cup of mayoketchup
+    const tn=(a,b,r,rot,sd)=>{x.save();x.translate(a,b);x.rotate(rot);const N=18,J=q=>1+.07*Math.sin(q*2.7+sd)+.05*Math.sin(q*5.3+sd*2),E=(f,dy)=>{x.beginPath();for(let q=0;q<N;q++){const u=q*6.2832/N,rr=r*f*J(q);x.lineTo(Math.cos(u)*rr,Math.sin(u)*rr*.86+dy)}x.closePath()};
+      x.fillStyle='#c27a1c';E(1.04,.9);x.fill();
+      gr=x.createRadialGradient(-r*.3,-r*.3,.4,0,0,r);gr.addColorStop(0,'#ffe48a');gr.addColorStop(.6,'#f4bc3a');gr.addColorStop(1,'#d8901e');x.fillStyle=gr;E(.95,0);x.fill();
+      x.strokeStyle='rgba(176,104,24,.5)';x.lineWidth=.5;x.beginPath();for(let q=0;q<7;q++){const u=q*.8976+sd;x.moveTo(Math.cos(u)*r*.3,Math.sin(u)*r*.26);x.quadraticCurveTo(Math.cos(u+.25)*r*.5,Math.sin(u+.25)*r*.43,Math.cos(u)*r*.72,Math.sin(u)*r*.62)}x.stroke();
+      x.fillStyle='rgba(184,114,28,.75)';x.beginPath();x.arc(0,0,r*.17,0,7);x.fill();x.fillStyle='#fff8e0';for(const[c,d]of[[-.5,-.6],[.6,-.4],[-.6,.5],[.3,.6]]){x.beginPath();x.arc(c*r*.7,d*r*.7,.3,0,7);x.fill()}x.restore()};
+    shadow(0,10.4,10);tn(-3.8,-3,6.6,.2,0);tn(3.4,-1.6,6.2,-.3,1.7);tn(-1.4,3.4,6.8,.5,3.1);
+    x.fillStyle='#f0f0f0';x.beginPath();x.moveTo(3.6,5.4);x.lineTo(10.6,5.4);x.lineTo(9.8,10);x.lineTo(4.4,10);x.closePath();x.fill();
+    x.fillStyle='#f39a86';x.beginPath();x.ellipse(7.1,5.4,3.5,1.2,0,0,7);x.fill();x.fillStyle='#ffc8b8';x.beginPath();x.ellipse(6.4,5.2,1.4,.45,0,0,7);x.fill();
+    x.strokeStyle='#c8c8c8';x.lineWidth=.5;x.beginPath();x.ellipse(7.1,5.4,3.5,1.2,0,0,7);x.stroke()}
+  else if(k==='mofongo'){
+    // mofonguito pressed in a wooden pilón, camarones on top
+    shadow(0,11.4,10);
+    gr=x.createLinearGradient(-7,0,7,0);gr.addColorStop(0,'#7a4418');gr.addColorStop(.35,'#c88440');gr.addColorStop(1,'#6a3a14');
+    x.fillStyle=gr;x.beginPath();x.moveTo(-6.6,8.6);x.lineTo(6.6,8.6);x.quadraticCurveTo(7.4,10.8,6.2,11);x.lineTo(-6.2,11);x.quadraticCurveTo(-7.4,10.8,-6.6,8.6);x.fill();
+    x.beginPath();x.moveTo(-3.4,7.4);x.lineTo(3.4,7.4);x.lineTo(4.2,9);x.lineTo(-4.2,9);x.closePath();x.fill();
+    x.beginPath();x.moveTo(-8,-1);x.quadraticCurveTo(-7.6,5.6,-3.6,7.6);x.lineTo(3.6,7.6);x.quadraticCurveTo(7.6,5.6,8,-1);x.closePath();x.fill();
+    x.strokeStyle='rgba(60,30,10,.45)';x.lineWidth=.55;x.beginPath();x.moveTo(-5,1);x.quadraticCurveTo(-4.4,4.6,-2.2,6.4);x.moveTo(4.8,2.4);x.quadraticCurveTo(4,5,2.6,6.4);x.stroke();
+    x.fillStyle='rgba(255,235,200,.45)';x.fillRect(-5.6,0,1,4.4);
+    // the mofongo dome
+    gr=x.createRadialGradient(-2,-5,.5,0,-2,8);gr.addColorStop(0,'#fbe6a0');gr.addColorStop(.6,'#e8c25e');gr.addColorStop(1,'#c89a3c');x.fillStyle=gr;
+    x.beginPath();x.moveTo(-8.2,-.8);x.bezierCurveTo(-8.4,-6.8,-3,-8.6,0,-8.6);x.bezierCurveTo(3,-8.6,8.4,-6.8,8.2,-.8);x.quadraticCurveTo(0,1.2,-8.2,-.8);x.fill();
+    x.fillStyle='#8a5a24';for(const[a,b]of[[-5.4,-2.4],[-2.6,-5.6],[4.8,-3.2],[1.6,-1.4],[-6.4,-4.6],[6.2,-1.4]]){x.beginPath();x.arc(a,b,.6,0,7);x.fill()}
+    x.fillStyle='#4f9a3a';for(const[a,b]of[[-3.6,-3],[2.6,-5.4],[5.4,-5],[-1,-1.6],[-5.6,-.8]]){x.fillRect(a,b,.8,.8)}
+    x.fillStyle='rgba(200,40,20,.55)';x.beginPath();x.ellipse(0,-7.4,5,1.8,0,0,7);x.fill();
+    // two curled shrimp
+    const sh=(a,b,rot,f)=>{x.save();x.translate(a,b);x.rotate(rot);x.scale(f,1);
+      x.strokeStyle='#e85a2a';x.lineWidth=3.2;x.beginPath();x.arc(0,0,2.8,-.3,3.6);x.stroke();
+      x.strokeStyle='#ff9a6a';x.lineWidth=1.8;x.beginPath();x.arc(0,0,2.8,-.3,3.6);x.stroke();
+      x.strokeStyle='#fff0e0';x.lineWidth=.5;for(let q=0;q<4;q++){const u=.2+q*.85;x.beginPath();x.moveTo(Math.cos(u)*1.3,Math.sin(u)*1.3);x.lineTo(Math.cos(u)*4.3,Math.sin(u)*4.3);x.stroke()}
+      x.fillStyle='#d84a1e';x.beginPath();x.moveTo(2.4,-1.2);x.lineTo(5.4,-2.8);x.lineTo(4.8,.2);x.closePath();x.fill();x.restore()};
+    sh(-3,-9.4,.2,1);sh(3.4,-9.8,-.3,-1);
+    x.fillStyle='#4f9a3a';x.fillRect(-.6,-12.2,1,1);x.fillRect(.8,-8.6,.8,.8)}
+  else if(k==='aguacate'){x.rotate(-.18);
+    // half an avocado with the pit + one slice, sprinkled with salt
+    shadow(1,11,10);
+    const H=(r)=>{x.beginPath();x.moveTo(0,-10*r);x.bezierCurveTo(4.4*r,-10*r,5.2*r,-4.4*r,6.8*r,1*r);x.bezierCurveTo(8.6*r,7*r,4.6*r,10.8*r,0,10.8*r);x.bezierCurveTo(-4.6*r,10.8*r,-8.6*r,7*r,-6.8*r,1*r);x.bezierCurveTo(-5.2*r,-4.4*r,-4.4*r,-10*r,0,-10*r);x.closePath()};
+    x.save();x.translate(-1.6,0);
+    x.fillStyle='#24461a';H(1);x.fill();x.fillStyle='#5a9a30';H(.9);x.fill();
+    gr=x.createRadialGradient(0,3,1,0,2,9);gr.addColorStop(0,'#f6f4b0');gr.addColorStop(.55,'#e2ec8a');gr.addColorStop(1,'#a8d050');x.fillStyle=gr;H(.82);x.fill();
+    gr=x.createRadialGradient(-1,2.2,.4,0,3.4,3.8);gr.addColorStop(0,'#c88a52');gr.addColorStop(.7,'#8a4e22');gr.addColorStop(1,'#6a3a18');x.fillStyle=gr;x.beginPath();x.arc(0,3.4,3.7,0,7);x.fill();
+    x.fillStyle='rgba(255,240,220,.7)';x.beginPath();x.ellipse(-1.3,2,.8,1.3,.5,0,7);x.fill();
+    x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.ellipse(-3.2,-4,.7,2.6,.3,0,7);x.fill();x.restore();
+    // slice leaning on the right
+    x.save();x.translate(7,4.4);x.rotate(.5);
+    x.fillStyle='#24461a';x.beginPath();x.moveTo(-1.6,-7);x.quadraticCurveTo(3.8,-1,1.6,6.4);x.lineTo(-.2,6);x.quadraticCurveTo(1.4,-.6,-3,-6.4);x.closePath();x.fill();
+    x.fillStyle='#d8e890';x.beginPath();x.moveTo(-3,-6.4);x.quadraticCurveTo(1.4,-.6,-.2,6);x.quadraticCurveTo(-3.6,1,-3,-6.4);x.closePath();x.fill();
+    x.fillStyle='#9ccc4a';x.beginPath();x.moveTo(-3,-6.4);x.quadraticCurveTo(1.4,-.6,-.2,6);x.lineTo(.6,6.2);x.quadraticCurveTo(2.4,-.6,-2.2,-6.8);x.closePath();x.fill();x.restore();
+    x.fillStyle='#ffffff';for(const[a,b]of[[-4,-1],[1.6,-2.6],[-3.4,5.2],[2,7.2],[-5.4,2.6],[.2,-5.8],[6.4,1]]){x.fillRect(a,b,.6,.6)}}
+  x.restore()}
 // ── Coleccionables (fruta = +1) y power-ups (cafecito, coquí, pitorro, Medalla, guanábana) ──
 function addItem(px,g,gp){const pv=trees[trees.length-1];if(!pv||spawned<4)return;
   if(dorGame&&!dorDone&&score>=8){dorDone=true;items.push({k:'dorado',x:px-SPACING/2+TW/2,y:Math.max(90,Math.min(GROUND-55,(pv.g+pv.gp/2+g+gp/2)/2)),got:0});return}const r=Math.random();let k=null;
-  if(score>=3&&r<.1&&!pw.caf&&!pw.coq&&!pw.pit&&!pw.med&&!pw.gua&&!items.some(i=>POWERS.includes(i.k)))k=POWERS[Math.random()*POWERS.length|0];else if(r<.48)k=FRUITS[Math.random()*FRUITS.length|0];
+  if(score>=3&&r<.1&&!pw.caf&&!pw.coq&&!pw.pit&&!pw.med&&!pw.gua&&!items.some(i=>POWERS.includes(i.k)))k=POWERS[Math.random()*POWERS.length|0];else if(r<.48)k=Math.random()<RARE_P?rareK():FRUITS[Math.random()*FRUITS.length|0];
   if(k){const tough=mode==='hard'||mode==='hurricane',pwr=POWERS.includes(k),side=Math.random()<.5?-1:1,iy=(pv.g+pv.gp/2+g+gp/2)/2+(tough?side*(pwr?58+Math.random()*22:12+Math.random()*22):Math.random()*36-18);items.push({k,x:px-SPACING/2+TW/2,y:Math.max(80,Math.min(GROUND-45,iy)),got:0})}}
 function itemStep(sp){for(const it of items){it.x-=sp;if(it.got){it.got++;continue}
     const iy=it.y+Math.sin(t/18+it.x*.05)*3;if(Math.abs(it.x-BX)<17+6*bs&&Math.abs(iy-bird.y)<17+6*bs){it.got=1;grab(it)}}
@@ -9472,6 +9633,7 @@ function itemStep(sp){for(const it of items){it.x-=sp;if(it.got){it.got++;contin
 function grab(it){if(it.k==='dorado'){score+=5;pop=1;pops.push({x:it.x,y:it.y-12,s:'+5 🌟',l:1.6});burst(it.x,it.y,26,['#ffd23d','#fff2a0','#ffb020'],2.6);
     try{tone(1046,2093,.2,.06,'triangle');tone(1318,2637,.25,.05,'triangle',.1);tone(1568,3136,.3,.04,'triangle',.2)}catch(e){}
     say(['¡UN COQUÍ DORADO! 🌟😱','¡Coquí dorado! Hoy es mi día de suerte 🌟','¡Wepa! ¡El coquí dorado existe! 🌟'],160);gotAlb('dorado','🌟','Coquí dorado');return}
+  if(RARE[it.k]){grabRare(it);return}
   if(FRUITS.includes(it.k)){const n=pw.pit?2:1;score+=n;frCount++;pop=1;pops.push({x:it.x,y:it.y-10,s:'+'+n,l:1});try{tone(988,1318,.08,.05,'triangle');tone(1318,1760,.1,.04,'triangle',.06)}catch(e){}
     burst(it.x,it.y,8,it.k==='quenepa'?['#7fbf3a','#ffb36b']:it.k==='guayaba'?['#b8d46a','#ff7f8a']:it.k==='mango'?['#ffd23a','#f2a33a','#a8c848']:it.k==='pina'?['#ffd84a','#5fae3a','#fff3b0']:['#e8b25a','#fff0c0'],1.6);
     if(!cbSaid['it'+it.k]&&quiet()){cbSaid['it'+it.k]=1;say(it.k==='guayaba'?['¡Una guayaba! Yo me llamo así por algo 😋','¡Guayaba pa\' Guayaba! 💚']:it.k==='quenepa'?['¡Quenepas! Cuidado con la semilla 😅','¡Quenepas! Se me va a manchar la ropa 😂']:it.k==='mango'?['¡Mangó bajito! Me lo como con cáscara y todo 🥭','¡Mangó mayagüezano, chiquito y dulce, el de aquí! 🥭','¡Mangó! Que me chorree por el pico 🥭💚🇵🇷']:it.k==='pina'?['¡Piña dulcita! 🍍','¡La piña colada es boricua, que lo sepan! 🍍','¡Piña de Lajas, bien dulce! 🍍']:['¡Un pastelillo! ¿De qué es? ¿De guayaba con queso? 🤤','¡Pastelillo calientito! 🤤'],120)}
@@ -9485,7 +9647,7 @@ function grab(it){if(it.k==='dorado'){score+=5;pop=1;pops.push({x:it.x,y:it.y-12
   else if(it.k==='guanabana'){pw.gua=360;say(['¡Guanábana! Té pa\' los nervios… todo suavecito 😌','Guanábana: ahora sí, tranquila y sin estrés 💚🇵🇷','Un tecito de guanábana y el mundo va en cámara lenta 🍵😌'],150)}
   else{pw.pit=420;say(['¡Un traguito de pitorro! Puntos dobles… y todo se mueve 🥃😵‍💫','¡Pitorro de coco! Hic… doble puntos 🥥🥃','Pitorro: pa\' bregar con el dolor y pa\' doblar los puntos 🥃'],150)}}
 // Little pictures of each item, about 14 px across.
-function drawItem(k,ix,iy,s){x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';
+function drawItem(k,ix,iy,s){if(RARE[k])return drawRare(k,ix,iy,s);x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';
   if(k==='guayaba'){x.fillStyle='#8fb83e';x.beginPath();x.ellipse(0,0,9,8,0,0,7);x.fill();x.fillStyle='#b8d46a';x.beginPath();x.ellipse(-2,-2,6,5,0,0,7);x.fill();
     x.fillStyle='#ff8a8f';x.beginPath();x.ellipse(5,2,5,5.5,0,0,7);x.fill();x.fillStyle='#ffc0b8';x.beginPath();x.ellipse(5,2,3,3.4,0,0,7);x.fill();x.fillStyle='#f4e6b0';for(const[a,b]of[[4,1],[6,3],[5,4],[6,0]]){x.fillRect(a,b,1,1)}
     x.strokeStyle='#4a3a20';x.lineWidth=1.2;x.beginPath();x.moveTo(-7,-4);x.lineTo(-10,-7);x.stroke();x.fillStyle='#3f8a3e';x.beginPath();x.ellipse(-8,-10,5,2.4,-.6,0,7);x.fill()}
@@ -9582,7 +9744,7 @@ function drawItem(k,ix,iy,s){x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin
   x.restore()}
 function drawItems(){for(const it of items){if(it.x<-30||it.x>W+30)continue;const g=it.got,iy=it.y+Math.sin(t/18+it.x*.05)*3,pwr=POWERS.includes(it.k)||it.k==='dorado',s=g?1+g*.05:1;x.globalAlpha=g?Math.max(0,1-g/22):1;
     glow(it.x,iy,0,pwr?30:22,pwr?'rgba(255,240,160,.75)':'rgba(255,250,220,.6)','rgba(255,240,160,0)');if(pwr&&!g){x.strokeStyle='rgba(255,230,120,'+(.6+.3*Math.sin(t/6))+')';x.lineWidth=1.6;x.beginPath();x.arc(it.x,iy,18,0,7);x.stroke()}
-    drawItem(it.k,it.x,g?iy-g:iy,s*(pwr?1.3:1.25))}x.globalAlpha=1;
+    drawItem(it.k,it.x,g?iy-g:iy,s*(pwr?1.3:1.25));if(!g&&RARE[it.k])rareTw(it.x,iy)}x.globalAlpha=1;
   x.font='700 16px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=4;for(const p of pops){x.globalAlpha=Math.min(1,p.l);x.strokeStyle='#0c3b2c';x.strokeText(p.s,p.x,p.y);x.fillStyle='#ffe08a';x.fillText(p.s,p.x,p.y)}x.globalAlpha=1}
 // Active power-up under the score: its picture and a ring that empties.
 function pwHud(){let i=0;for(const k of['caf','coq','pit','med','gua']){const v=pw[k];if(v<=0)continue;const cx=W/2+(i++)*38-0,cy=106,f=v/(k==='gua'?360:420),blink=v<90&&(t%16)<8;
