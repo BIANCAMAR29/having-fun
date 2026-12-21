@@ -410,7 +410,7 @@ function silentClip(){if(silentDone)return;silentDone=true;try{const h=new Uint8
   w(0,'RIFF');v.setUint32(4,36+800,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,800,true);h.fill(128,44);
   const a=new Audio(URL.createObjectURL(new Blob([h],{type:'audio/wav'})));a.setAttribute('playsinline','');a.play().catch(()=>{silentDone=false})}catch(e){}}
 function unlock(){silentClip();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();mixInit();
     const b=ac.createBuffer(1,1,22050),n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start(0)}catch(e){}}
 function tone(f1,f2,d,v,type,at){if(!sound||!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(at||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d+.05);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.06)}
 let rainG=null,waveG=null;
@@ -446,17 +446,18 @@ function caveSound(){if(!ac||ac.state!=='running')return;const on=sound&&place==
 function coo(){try{tone(330,360,.16,.03,'sine');tone(400,350,.3,.04,'sine',.2);tone(340,300,.22,.025,'sine',.55)}catch(e){}}
 // Salsa drifting down from a balcony at night: 2-3 son clave, tumbao bass and a piano montuno, soft and far away.
 let salsaG=null,salsaT=0,salsaBar=0,salsaK=0,salsaB=0;
-// Caguas, la Cuna de los Trovadores: an original aguinaldo-style tune. The cuatro plays double-course plucks
-// over a I-IV-V-I in D, with a güiro scraping long-short-short, a bongó and a soft guitar bass.
-function trova(){const e=60/138/2;if(salsaT<ac.currentTime)salsaT=ac.currentTime+.1;
+// Navidad in Caguas, la Cuna de los Trovadores: an original aguinaldo. The cuatro plays double-course plucks over a
+// I-IV-V-I in D, with the güiro going long-short-short, maracas, a bongó and a soft guitar bass; every other round the
+// cuatro takes a second melody, and every fourth it rests and the bongó takes a little solo.
+function aguinaldoCG(){steps(60/138/2,8,(k,bar,s,e)=>{
   const CH=[[293.7,370,440],[392,493.9,587.3],[440,554.4,659.3],[293.7,370,440]],RT=[73.4,98,110,73.4],
-    MEL=[[2,1,0,1,2,2,1,0],[0,1,2,2,1,0,2,1],[2,2,1,0,1,2,0,1],[1,0,1,2,0,0,-1,0]];
-  while(salsaT<ac.currentTime+.6){const bar=salsaBar++%4,s=salsaT,c=CH[bar],m=MEL[(salsaBar>>2)%2?(bar+2)%4:bar];
-    for(let k=0;k<8;k++){const i=m[k];if(i<0)continue;const f=c[i]*2;sn(f,s+k*e,e*1.3,.035,'triangle');sn(f*1.004,s+k*e+.008,e*1.2,.02,'sawtooth');if(k%4===3)sn(c[(i+1)%3]*2,s+k*e+e/2,e*.7,.025,'triangle')}
-    for(const[k,d]of[[0,.14],[2,.05],[3,.05],[4,.14],[6,.05],[7,.05]])for(let q=0;q<(d>.1?7:3);q++)sn(3200+q*90,s+k*e+q*.018,.012,.012,'square');
-    for(const[k,f]of[[1,440],[3,330],[5,440],[6,330],[7,300]])sn(f,s+k*e,.09,.05,'sine');
-    sn(RT[bar],s,e*1.8,.09,'triangle');sn(RT[bar]*1.5,s+2*e,e*1.4,.07,'triangle');sn(RT[bar],s+4*e,e*1.8,.09,'triangle');sn(RT[bar]*1.5,s+6*e,e*1.4,.07,'triangle');
-    salsaT+=8*e}}
+    MEL=[[2,1,0,1,2,2,1,0],[0,1,2,2,1,0,2,1],[2,2,1,0,1,2,0,1],[1,0,1,2,0,0,-1,0]],C=cy(),c=CH[bar],m=MEL[C%2?(bar+2)%4:bar],so=C%4===3;
+  const i=m[k];if(i>=0&&!so){const f=c[i]*2;sn(f,s,e*1.3,.03,'triangle');sn(f*1.004,s+.008,e*1.2,.016,'sawtooth');if(k%4===3)sn(c[(i+1)%3]*2,s+e/2,e*.7,.02,'triangle')}
+  if(so&&k%2===0)sn(c[[0,1,2,1][k/2]]*2,s,e*2,.02,'triangle');
+  if(k!==1&&k!==5)for(let q=0;q<(k%4===0?7:3);q++)sn(3200+q*90,s+q*.018,.012,.01,'square');
+  nz(s,.04,k%2?.004:.007,6500,1.2);
+  const bg=[0,440,0,330,0,440,330,300][k];if(bg)dh(bg*1.1,bg,s,.09,so?.1:.07,so&&k%2?.012:0);
+  if(k===0||k===4)sn(RT[bar],s,e*1.8,.09,'triangle');if(k===2||k===6)sn(RT[bar]*1.5,s,e*1.4,.07,'triangle')})}
 // a hand drum hit for plena and bomba: a pitch-dropping thump, with a short noisy slap on top for the high hits
 function dh(f1,f2,at,d,v,slap){v*=.55;slap=slap&&slap*.6;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f1,at);o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);o.start(at);o.stop(at+d+.02);
   if(slap)for(let q=0;q<3;q++)sn(1800+q*700+Math.random()*300,at+q*.004,.03,slap,'square')}
@@ -465,16 +466,18 @@ function dh(f1,f2,at,d,v,slap){v*=.55;slap=slap&&slap*.6;const o=ac.createOscill
 // Music is scheduled one step at a time (a few notes per frame), not a whole bar at once, so phones don't hitch.
 function steps(e,N,fn){if(salsaT<ac.currentTime){salsaT=ac.currentTime+.1;salsaK=0}
   for(let n=0;n<3&&salsaT<ac.currentTime+.6;n++){if(salsaK===0)salsaB=salsaBar++%4;fn(salsaK,salsaB,salsaT,e);salsaT+=e;salsaK=(salsaK+1)%N}}
+// which round (4 bars) of the current tune we're in, for verses, second melodies and breaks
+function cy(){return Math.max(0,salsaBar-1)>>2}
 function plena(){steps(60/116/4,16,(k,bar,s,e)=>{
   const CH=[[392,493.9,587.3],[293.7,370,440],[293.7,370,523.3],[392,493.9,587.3]],RT=[98,73.4,73.4,98],
     MEL=[[4,-1,2,0,2,-1,4,-1,5,4,2,-1,0,-1,-1,-1],[3,-1,1,0,1,-1,3,-1,4,3,1,-1,0,-1,-1,-1],[1,-1,3,4,5,-1,4,3,1,-1,0,-1,1,-1,3,-1],[4,2,0,-1,2,-1,4,-1,0,-1,-1,-1,-1,-1,-1,-1]];
-  const c=CH[bar],m=MEL[bar],sc=[c[0],c[1],c[2],c[0]*2,c[1]*2,c[2]*2];
+  const C=cy(),MB=[[5,-1,4,-1,2,-1,4,5,-1,-1,4,-1,2,-1,-1,-1],[4,-1,3,-1,1,-1,3,4,-1,-1,3,-1,1,-1,-1,-1],[0,-1,1,3,-1,1,3,4,-1,3,4,5,-1,4,-1,-1],[5,-1,4,2,-1,2,0,-1,2,-1,-1,-1,-1,-1,-1,-1]],c=CH[bar],m=C%4===2?MB[bar]:MEL[bar],sc=[c[0],c[1],c[2],c[0]*2,c[1]*2,c[2]*2];
   if(k===0||k===8)dh(120,70,s,.22,.22);if(k===4||k===12)dh(150,95,s,.12,.1,.012);
   if(k%4===2)dh(260,180,s,.07,.08,.02);
-  if(k%2&&hash(salsaBar*16+k)>.72)dh(420,300,s,.05,.06,.03);
+  if(k%2&&hash(salsaBar*16+k)>(C%8===7?.35:.72))dh(420,300,s,.05,.06,.03);
   if(k%2===0)for(let q=0;q<(k%4?2:5);q++)sn(3000+q*110,s+q*.016,.012,.01,'square');
   if(k===0||k===8)sn(RT[bar],s,e*3,.1,'triangle');if(k===4||k===12)sn(RT[bar]*1.5,s,e*2,.08,'triangle');
-  const i=m[k];if(i>=0){const f=sc[i]*2;sn(f,s,e*1.8,.03,'sawtooth');sn(f*1.006,s,e*1.8,.018,'square')}})}
+  const i=C%8===7?-1:m[k];if(i>=0){const f=sc[i]*2;sn(f,s,e*1.8,.03,'sawtooth');sn(f*1.006,s,e*1.8,.018,'square')}})}
 // Caguas: an original bomba in a sicá feel. The buleador barrel holds the pattern, the subidor answers with high slaps,
 // the cuá sticks click on the side of a barrel, a maraca shakes, and a hummed call-and-response line in A minor.
 function bomba(){steps(60/124/4,16,(k,bar,s,e)=>{
@@ -482,8 +485,8 @@ function bomba(){steps(60/124/4,16,(k,bar,s,e)=>{
   if(k===0||k===8)dh(95,60,s,.3,.24);else if(k===3||k===6||k===11||k===14)dh(170,120,s,.1,.12,.014);
   if([0,2,3,5,6,8,10,11,13,14].includes(k))sn(2600,s,.025,.03,'square'),sn(1300,s,.03,.03,'triangle');
   for(let q=0;q<2;q++)sn(5200+Math.random()*800,s+q*.012,.015,k%4?.006:.012,'square');
-  if(hash(salsaBar*31+k)>(bar===3?.5:.78))dh(460,330,s,.06,.08,.03);
-  const m=CALL[bar%2];if(bar<2||bar===3){const i=m[k];if(i>=0){const f=SC[i]*(bar===3?1:2);sn(f,s,e*2.2,.03,'triangle');sn(f*1.003,s+.01,e*2,.015,'sine')}}})}
+  const so=cy()%4===3;if(hash(salsaBar*31+k)>(bar===3||so?.5:.78))dh(460,330,s,.06,.08,.03);
+  const m=CALL[bar%2];if((bar<2||bar===3)&&!so){const i=m[k];if(i>=0){const f=SC[i]*(bar===3?1:2);sn(f,s,e*2.2,.03,'triangle');sn(f*1.003,s+.01,e*2,.015,'sine')}}})}
 // Ponce: an original danza, the music of Juan Morel Campos' city. A slow 2/4 with the habanera bass (dotted eighth,
 // sixteenth, two eighths), the cinquillo in the piano, a bombardino-like countermelody and a soft güiro, in E-flat.
 function danza(){steps(60/92/4,8,(k,bar,s,e)=>{
@@ -497,37 +500,42 @@ function danza(){steps(60/92/4,8,(k,bar,s,e)=>{
   if(k%2===0)for(let q=0;q<(k%4?2:4);q++)sn(3100+q*90,s+q*.02,.012,.006,'square')})}
 function sn(f,at,d,v,type,w){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);if(w&&echoIn)g.connect(echoIn);o.start(at);o.stop(at+d+.02)}
 // ---- every map has its own soft background tune (all original). Helpers: MIDI note to Hz, a sliding note, a noise hit, and an echo send (w=1).
-let echoIn=null,nzB=null,hwG=null,hwBP=null,salsaTune='';
+let echoIn=null,echoFb=null,nzB=null,hwG=null,hwBP=null,salsaTune='',tuneSw=0,nightOn=false;
 const mf=n=>440*Math.pow(2,(n-69)/12);
 function sgl(f1,f2,at,d,v,type,w){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,at);o.frequency.exponentialRampToValueAtTime(f2,at+Math.min(d*.3,.08));g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);if(w&&echoIn)g.connect(echoIn);o.start(at);o.stop(at+d+.02)}
-function nz(at,d,v,f,q){const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();src.buffer=nzB;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q||1;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);src.connect(bp).connect(g).connect(salsaG);src.start(at,Math.random()*.3);src.stop(at+d+.02)}
+function nz(at,d,v,f,q,w){const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();src.buffer=nzB;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q||1;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);src.connect(bp).connect(g).connect(salsaG);if(w&&echoIn)g.connect(echoIn);src.start(at,Math.random()*.3);src.stop(at+d+.02)}
+// a soft theremin-like voice: slow attack and a gentle vibrato
+function vib(f,at,d,v,w){const o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain();o.type='sine';o.frequency.value=f;l.frequency.value=5.2;lg.gain.value=f*.012;l.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.12);g.gain.setValueAtTime(v,at+d*.5);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(salsaG);if(w&&echoIn)g.connect(echoIn);o.start(at);l.start(at);o.stop(at+d+.02);l.stop(at+d+.02)}
 // El Yunque: an original seis in the mapeyé style (A minor, i-iv-V7-i). Double-course cuatro punteo, a guitar bass,
 // a güiro scraping long-short-short and soft bongó ticks. Every other round the cuatro answers an octave lower.
 function seisYQ(){steps(60/104/4,16,(k,bar,s,e)=>{
   const R=[45,50,52,45],CH=[[57,60,64],[62,65,69],[64,68,71],[57,60,64]],
     MEL=[[76,-1,74,72,71,72,74,-1,72,-1,71,69,71,-1,72,-1],[77,-1,76,74,72,74,77,-1,76,-1,74,72,74,-1,-1,-1],[76,-1,80,81,83,-1,81,80,76,-1,74,-1,71,-1,-1,-1],[72,-1,71,69,68,69,71,72,69,-1,-1,-1,-1,-1,-1,-1]];
   const n=MEL[bar][k],lo=(salsaBar>>2)%2;
-  if(n>0){const f=mf(lo?n-12:n);sn(f,s,e*1.6,lo?.026:.022,'triangle');sn(f*1.005,s+.006,e*1.4,lo?.008:.011,'sawtooth')}
+  if(n>0){const f=mf(lo?n-12:n);sn(f,s,e*1.6,lo?.026:.022,'triangle');sn(f*1.005,s+.006,e*1.4,lo?.008:.011,'sawtooth');
+    if(cy()%4===2){const h=[9,11,0,2,4,5,7].includes((n-3)%12)?n-3:n-4;sn(mf(h),s,e*1.4,.013,'triangle')}}
   if(k===4||k===12)CH[bar].forEach((m,i)=>sn(mf(m+12),s+i*.012,e*1.2,.007,'triangle'));
   if(k===0||k===8)sn(mf(R[bar]),s,e*3,.08,'triangle');if(k===6||k===14)sn(mf(R[bar]+7),s,e*1.6,.05,'triangle');
   if(k%4!==1)for(let q=0;q<(k%4===0?5:2);q++)sn(3100+q*95,s+q*.017,.012,.006,'square');
   if(k%2===0)dh(k%8===6?330:420,k%8===6?260:340,s,.05,k%8===6?.06:.03,k%8===6?.008:0)})}
 // Camuy: an areyto-like tune for the caves. A Taíno mayohuacán (slit log drum) and a gourd maraca under a slow
-// flute line in D minor pentatonic that echoes off the cave walls, over a low drone.
+// flute line in D minor pentatonic that echoes off the cave walls, over a low drone; it rests every fourth round.
 function cuevaCY(){steps(60/84/4,16,(k,bar,s,e)=>{
   const MEL=[[81,-1,-1,-1,79,-1,77,-1,74,-1,-1,-1,-1,-1,-1,-1],[77,-1,79,-1,81,-1,-1,-1,84,-1,81,-1,79,-1,-1,-1],[81,-1,-1,-1,77,-1,79,-1,74,-1,72,-1,69,-1,-1,-1],[72,-1,74,-1,-1,-1,-1,-1,74,-1,-1,-1,-1,-1,-1,-1]];
-  const n=MEL[bar][k];if(n>0){const f=mf(n);sgl(f*.97,f,s,e*3.2,.022,'sine',1);sn(f*2,s,e*2,.003,'sine',1)}
+  const C=cy(),n=C%4===3?-1:MEL[bar][k];if(n>0){const f=mf(n);sgl(f*.97,f,s,e*3.2,.022,'sine',1)}
   if(k===0){sn(mf(38),s,e*15,.04,'sine');sn(mf(45),s,e*15,.015,'sine')}
-  if(k===0||k===8)dh(150,118,s,.28,.13);if(k===6||k===11||k===14)dh(225,190,s,.16,.08);
-  if(k%2===0)nz(s,.05,k%4?.008:.014,6500,1.2)})}
+  if(k===0||k===8)dh(150,118,s,.28,.13);if(k===6||k===14)dh(225,190,s,.16,.08);
+  if(k%4===0)nz(s,.05,.009,6500,1.2)})}
 // Bioluminescent bay: a dreamy night tune. Slow echoing arpeggios over Emaj7-Amaj7-C#m7-Badd9, a soft pad,
 // and little glassy sparkles like the glowing water; every other round a slow melody floats on top.
 function bahiaBB(){steps(60/66/4,16,(k,bar,s,e)=>{
-  const A=[[64,68,71,75],[69,73,76,80],[61,64,68,71],[59,66,71,73]],R=[40,45,49,47],M=[[76,75,71,-1],[76,-1,73,69],[73,-1,71,68],[71,-1,73,-1]],a=A[bar];
-  if(k===0){sn(mf(R[bar]),s,e*16,.06,'sine');for(let i=0;i<3;i++)sn(mf(a[i]-12),s,e*16,.008,'sine')}
-  if(k%2===0)sn(mf(a[[0,1,2,3,2,1,2,3][k/2]]),s,e*3,.014,'sine',1);
-  if(k%4===0&&(salsaBar>>2)%2){const m=M[bar][k/4];if(m>0)sn(mf(m+12),s,e*5,.012,'triangle',1)}
-  if(k%2&&hash(salsaBar*16+k)>.82){const f=mf(a[(k>>1)%4]+24);sn(f,s,e*4,.005,'sine',1);sn(f*2.76,s,e*1.5,.0015,'sine',1)}})}
+  const C=cy(),A=[[64,68,71,75],[69,73,76,80],[61,64,68,71],[59,66,71,73]],R=[40,45,49,47],a=A[bar],
+    M=C%4===2?[[80,-1,76,-1],[81,-1,76,73],[76,-1,73,-1],[78,-1,75,-1]]:[[76,75,71,-1],[76,-1,73,69],[73,-1,71,68],[71,-1,73,-1]];
+  if(k===0){sn(mf(R[bar]),s,e*16,.06,'sine');for(let i=0;i<3;i++)sn(mf(a[i]),s,e*16,.006,'triangle')}
+  if(k%2===0){const f=mf(a[[0,1,2,3,2,1,2,3][k/2]]+12);sn(f,s,e*3,.016,'sine',1);sn(f,s,e*1.5,.005,'triangle')}
+  if(k%4===0&&C%4!==3){const m=M[bar][k/4];if(m>0){sgl(mf(m)*.985,mf(m),s,e*5,.017,'triangle',1);sn(mf(m),s,e*4,.008,'sine')}}
+  if(k%2&&hash(salsaBar*16+k)>.92)sn(mf(a[(k>>1)%4]+24),s,e*4,.004,'sine',1)})}
 // Culebra: a relaxed island reggae (one-drop). Offbeat guitar skank, a round bass, rim and kick together on beat 3,
 // soft hats and a melodica-like line, in G.
 function reggaeCB(){steps(60/76/4,16,(k,bar,s,e)=>{
@@ -546,7 +554,8 @@ function surfRN(){steps(.2,12,(k,bar,s,e)=>{
   sn(mf(A[bar][[0,1,2,3,2,1][k%6]]),s,e*1.8,.014,'triangle');
   if(k===0)sn(mf(A[bar][0]-12),s,e*5,.08,'triangle');if(k===6)sn(mf(A[bar][1]-12),s,e*4,.06,'triangle');
   nz(s,.03,k%3?.003:.006,7000,1);if(k===0||k===6)dh(100,55,s,.18,.1);if(k===3||k===9)nz(s,.05,.02,2200,2);
-  const n=MEL[bar][k];if(n>0){const f=mf(n);sgl(f*.89,f,s,e*2.8,.016,'triangle',1);sn(f,s,e*2,.004,'sawtooth')}})}
+  const n=MEL[bar][k];if(n>0){const f=mf(n);sgl(f*.89,f,s,e*2.8,.016,'triangle',1);sn(f,s,e*2,.004,'sawtooth');
+    if(cy()%4===2){const h=[2,4,6,7,9,11,1].includes((n-3)%12)?n-3:n-4;sgl(mf(h)*.89,mf(h),s,e*2.6,.011,'triangle')}}})}
 // Distrito T-Mobile: a modern reggaeton-pop beat for the concert district. Dembow kick and snare, a gliding 808 bass,
 // a soft pad and a bright synth pluck hook with echo, i-VI-III-VII in A minor.
 function popDT(){steps(60/96/4,16,(k,bar,s,e)=>{
@@ -559,7 +568,7 @@ function popDT(){steps(60/96/4,16,(k,bar,s,e)=>{
   if(k===0)for(const m of CH[bar])sn(mf(m),s,e*15,.006,'triangle');
   const n=(salsaBar>>3)%2||bar>1?MEL[bar][k]:-1;if(n>0){sn(mf(n),s,e*1.1,.012,'square',1);sn(mf(n+12),s,e*.7,.006,'triangle')}})}
 // Salsa: 2-3 son clave, campana on the beat, conga tumbao, an anticipated bass tumbao, a piano montuno and brass
-// stabs every other round. Mayagüez gets it bright in C (I-IV-V-IV); Ponce at night (Héctor Lavoe's city) slower, in A minor.
+// stabs every other round, and a trombone moña in the third. Ponce at night (Héctor Lavoe's city), in A minor.
 function salsaMZ(minor){steps(minor?60/168/2:60/186/2,8,(k,bar,s,e)=>{
   const R=minor?[45,50,52,45]:[48,53,55,53],CH=minor?[[69,72,76],[69,74,77],[68,71,76],[69,72,76]]:[[67,72,76],[69,72,77],[67,71,74],[69,72,77]],c=CH[bar];
   if((bar%2?[0,3,6]:[2,4]).includes(k))sn(2500,s,.04,.04,'sine');
@@ -567,15 +576,151 @@ function salsaMZ(minor){steps(minor?60/168/2:60/186/2,8,(k,bar,s,e)=>{
   if(k===2)dh(340,280,s,.06,.06,.016);if(k===6||k===7)dh(230,200,s,.14,.1);if(k===0||k===4)dh(160,140,s,.05,.025);
   if(k===3)sn(mf(R[bar]),s,e*3,.1,'triangle');if(k===6)sn(mf(R[(bar+1)%4]),s,e*4,.1,'triangle');
   if(k!==5){const m=c[[0,2,1,0,2,1,0,2][k]]+(k%2?12:0);sn(mf(m),s,e*.9,.016,'triangle');sn(mf(m+12),s,e*.7,.006,'triangle')}
-  if((salsaBar>>2)%2&&bar%2&&(k===3||k===6))for(const m of c){sn(mf(m),s,e*1.3,.008,'sawtooth');sn(mf(m)*1.004,s,e*1.2,.005,'sawtooth')}})}
+  if((salsaBar>>2)%2&&bar%2&&(k===3||k===6))for(const m of c){sn(mf(m),s,e*1.3,.008,'sawtooth');sn(mf(m)*1.004,s,e*1.2,.005,'sawtooth')}
+  if(cy()%4===2&&(k===0||k===3||k===5)){const n=[[64,62,60],[65,64,62],[64,62,59],[60,59,57]][bar][[0,3,5].indexOf(k)];sn(mf(n),s,e*1.6,.01,'sawtooth');sn(mf(n),s,e*1.6,.012,'triangle')}})}
 // Arecibo: a coastal bolero for trío. Requinto melody in thirds with an echo, guitar strums on the offbeats,
 // bongó martillo, maracas and a walking bass over I-vi-ii-V7 in G.
 function boleroAE(){steps(60/80/2,8,(k,bar,s,e)=>{
-  const R=[43,40,45,50],CH=[[67,71,74],[64,67,71],[69,72,76],[66,69,72]],MEL=[[74,-1,-1,72,71,-1,69,-1],[71,-1,-1,-1,67,-1,71,74],[76,-1,-1,74,72,-1,71,69],[72,-1,71,-1,69,-1,66,-1]];
-  const n=MEL[bar][k];if(n>0){const lo=[7,9,11,0,2,4,6].includes((n-3)%12)?n-3:n-4;sn(mf(n),s,e*1.8,.02,'triangle',1);sn(mf(lo),s,e*1.8,.014,'triangle',1)}
+  const R=[43,40,45,50],CH=[[67,71,74],[64,67,71],[69,72,76],[66,69,72]],MEL=[[74,-1,-1,72,71,-1,69,-1],[71,-1,-1,-1,67,-1,71,74],[76,-1,-1,74,72,-1,71,69],[72,-1,71,-1,69,-1,66,-1]],
+    MB=[[79,-1,-1,78,76,-1,74,-1],[76,-1,-1,74,71,-1,-1,-1],[72,-1,74,76,77,-1,76,74],[72,-1,-1,-1,69,-1,66,-1]];
+  const n=(cy()%4===2?MB:MEL)[bar][k];if(n>0){const lo=[7,9,11,0,2,4,6].includes((n-3)%12)?n-3:n-4;sn(mf(n),s,e*1.8,.02,'triangle',1);sn(mf(lo),s,e*1.8,.014,'triangle',1)}
   if(k===0)sn(mf(R[bar]),s,e*2,.09,'triangle');if(k===4)sn(mf(R[bar]+7),s,e*1.6,.07,'triangle');if(k===6)sn(mf(R[bar]+12),s,e,.05,'triangle');
   if(k===2||k===3||k===6||k===7)CH[bar].forEach((m,i)=>sn(mf(m-12),s+i*.01,e*.8,.008,'triangle'));
   const a=k%4===3;dh(a?320:460,a?250:380,s,a?.12:.04,a?.08:.025,a?.01:0);nz(s,.04,.006,7000,1)})}
+// ---- Night tunes: when the sun goes down every map changes to its own night song (crossfaded at dusk).
+// El Yunque at night: an original vals jíbaro in 3/4 (G). Guitar bass on one, soft strums on two and three, and the
+// cuatro singing a slow line with a little tremolo on the long notes; the second time round a new phrase, under the coquís.
+function valsYQ(){steps(60/84/2,6,(k,bar,s,e)=>{
+  const C=cy(),B=C%4===2,R=B?[40,36,38,43]:[43,36,38,43],CH=B?[[64,67,71],[60,64,67],[62,66,72],[59,62,67]]:[[59,62,67],[60,64,67],[62,66,72],[59,62,67]],
+    M=B?[[79,-1,78,-1,76,74],[76,-1,79,-1,76,72],[74,-1,72,-1,69,66],[67,-1,-1,-1,-1,-1]]:[[71,-1,74,-1,79,78],[76,-1,72,-1,76,74],[72,-1,69,-1,74,72],[71,-1,-1,-1,67,69]];
+  if(k===0)sn(mf(R[bar]),s,e*3,.07,'triangle');if(k===3)sn(mf(R[bar]+7),s,e*2,.04,'triangle');
+  if(k===2||k===4)CH[bar].forEach((m,i)=>sn(mf(m),s+i*.015,e*1.4,.008,'triangle'));
+  const n=C%8===7?-1:M[bar][k];if(n>0){const f=mf(C%4===1?n-12:n);sn(f,s,e*1.6,.024,'triangle',1);sn(f*1.004,s+.007,e*1.3,.007,'sawtooth');
+    if(M[bar][k+1]===-1)for(let q=1;q<4;q++)sn(f,s+q*e/3,e*.5,.012-q*.002,'triangle')}
+  if(C%8===7&&k%2===0)sn(mf(CH[bar][k/2%3]+12),s,e*2,.016,'triangle',1);
+  if(k%2===0)nz(s,.05,.004,6000,1)})}
+// San Juan at night: an original chachachá for the Condado lounges. Vibraphone tune with an echo, a piano on the
+// offbeats, the güiro going long-long-long and "cha-cha", a soft cencerro and a tumbao bass. ii-V-I-VI in F, and a bridge.
+function chachaSJ(){steps(60/112/2,8,(k,bar,s,e)=>{
+  const C=cy(),B=C%4===2,R=B?[46,46,45,50]:[43,48,41,50],CH=B?[[57,62,65],[55,61,65],[55,60,64],[57,60,66]]:[[58,62,65],[58,64,67],[57,60,64],[57,60,66]],
+    M=B?[[74,-1,77,-1,81,-1,79,77],[73,-1,-1,72,-1,70,-1,-1],[72,-1,69,-1,67,-1,64,-1],[66,-1,69,-1,72,-1,74,-1]]:[[74,-1,72,70,-1,69,-1,-1],[67,-1,70,72,-1,76,-1,-1],[77,-1,76,72,-1,69,-1,72],[74,-1,-1,72,-1,66,69,-1]];
+  if(k===0)sn(mf(R[bar]),s,e*2.5,.09,'triangle');if(k===4)sn(mf(R[bar]+7),s,e*2,.07,'triangle');if(k===7)sn(mf(R[(bar+1)%4]-1),s,e,.05,'triangle');
+  if(k===2||k===5||k===7)CH[bar].forEach(m=>sn(mf(m+12),s,e*.8,.008,'triangle'));
+  if(k!==1&&k!==3&&k!==5)for(let q=0;q<(k<6?5:2);q++)sn(3000+q*100,s+q*.02,.012,.008,'square');
+  if(k%2===0)sn(k%4?640:760,s,.05,.005,'square');
+  const n=C%8===7?-1:M[bar][k];if(n>0){const f=mf(n);sn(f,s,e*3,.022,'sine',1);sn(f*4,s,e*.8,.0025,'sine');sn(f*2,s,e*1.5,.004,'triangle')}
+  if(C%8===7&&(k===0||k===3||k===6))dh(k===6?230:330,k===6?200:270,s,.1,.08,k===6?0:.012)})}
+// Culebra at night: dub under the stars. The day's reggae slowed into echoes: a melodica line, rim shots and a guitar
+// skank thrown into the delay, a round bass, and every other round the melody drops out for a soft "siren" and the echoes.
+function dubCB(){steps(60/70/4,16,(k,bar,s,e)=>{
+  const C=cy(),R=[40,45,40,47],CH=[[64,67,71],[64,69,72],[64,67,71],[62,66,71]],
+    MEL=[[71,-1,-1,-1,-1,-1,74,-1,76,-1,-1,-1,-1,-1,-1,-1],[72,-1,-1,-1,71,-1,69,-1,-1,-1,-1,-1,-1,-1,-1,-1],[67,-1,-1,-1,71,-1,-1,-1,74,-1,-1,-1,72,-1,71,-1],[69,-1,-1,-1,-1,-1,-1,-1,66,-1,-1,-1,-1,-1,-1,-1]];
+  if(k===2)sn(mf(R[bar]),s,e*5,.09,'triangle');if(k===8)sn(mf(R[bar]+7),s,e*3,.07,'triangle');if(k===11)sn(mf(R[bar]+12),s,e*2,.05,'triangle');
+  if(k===8){dh(110,50,s,.22,.15);nz(s,.05,.03,1900,2,1)}
+  if((k===4||k===12)&&(C%4!==3||bar%2))for(const m of CH[bar])sn(mf(m),s,e*.6,.01,'triangle',k===12);
+  if(k%4===2)nz(s,.02,.004,8000,1);
+  if(C%2===0){const n=MEL[bar][k];if(n>0){sn(mf(n),s,e*3,.009,'sawtooth',1);sn(mf(n),s,e*3,.016,'triangle',1)}}
+  else if(k===0&&bar%2===0)sgl(mf(83),mf(76),s,e*6,.008,'sine',1)})}
+// Camuy at night: the cave after dark, kept sparse. A clay ocarina (like the Taíno whistles) in E phrygian that plays a
+// phrase and then rests for a whole round, a deep drone, a soft log drum and only now and then a drop of water.
+function ocarinaCY(){steps(60/66/4,16,(k,bar,s,e)=>{
+  const C=cy(),MEL=[[76,-1,-1,-1,77,-1,76,-1,74,-1,-1,-1,-1,-1,-1,-1],[72,-1,-1,-1,-1,-1,-1,-1,76,-1,-1,-1,-1,-1,-1,-1],[79,-1,-1,-1,77,-1,-1,-1,74,-1,-1,-1,71,-1,-1,-1],[72,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]];
+  if(k===0){sn(mf(40),s,e*16,.04,'sine');sn(mf(47),s,e*16,.012,'triangle');sn(mf(52),s,e*16,.006,'triangle')}
+  const n=C%2?-1:MEL[bar][k];if(n>0){const f=mf(C%4===2?n-12:n);sgl(f*.94,f,s,e*3.5,.022,'sine',1);sn(f*3,s,e,.002,'sine')}
+  if(k===0)dh(140,112,s,.25,.09);
+  if(k===13&&bar%2&&hash(salsaBar*7)>.6){const f=1300+hash(salsaBar*5)*700;sgl(f*1.4,f,s,.1,.005,'sine')}})}
+// Bio Bay by day: a barcarola for the kayaks, rolling in 6/8 (F). A harp-like arpeggio, a flute tune that floats
+// above it, a soft paddle splash, and a second verse the next time around.
+function barcaBB(){steps(60/56/3,12,(k,bar,s,e)=>{
+  const C=cy(),A=[[53,60,65,69],[50,57,62,65],[46,53,58,62],[48,55,60,64]],a=A[bar],
+    M=C%4===2?[[84,-1,-1,81,-1,-1,77,-1,-1,81,-1,-1],[81,-1,-1,77,-1,-1,74,-1,-1,77,-1,79],[77,-1,-1,74,-1,-1,70,-1,-1,74,-1,77],[76,-1,-1,74,-1,-1,72,-1,-1,-1,-1,-1]]:[[81,-1,-1,79,-1,77,76,-1,-1,77,-1,-1],[74,-1,-1,77,-1,81,79,-1,-1,-1,-1,-1],[77,-1,-1,74,-1,70,72,-1,-1,74,-1,-1],[76,-1,-1,-1,-1,-1,72,-1,-1,-1,-1,-1]];
+  const h=mf(a[[1,2,3,2,3,2][k%6]]+12);sn(h,s,e*2,.014,'sine');sn(h,s,e*.8,.004,'triangle');
+  if(k===0)sn(mf(a[0]),s,e*6,.07,'sine');if(k===6)sn(mf(a[0]+7),s,e*5,.05,'sine');
+  if(k===0||k===6)nz(s,.14,.006,1100,.7);
+  const n=C%4===3?-1:M[bar][k];if(n>0){const f=mf(n);sgl(f*.98,f,s,e*2.6,.02,'sine',1);sn(f*2,s,e*1.2,.0025,'sine')}})}
+// Rincón at night: a bossa by the lighthouse. Nylon guitar in the bossa rhythm over Emaj7-C#m7-F#m7-B7, brushes,
+// a rim click, and a flute tune; the second verse goes higher.
+function bossaRN(){steps(60/72/4,16,(k,bar,s,e)=>{
+  const C=cy(),R=[40,37,42,47],CH=[[56,59,63,64],[56,59,61,64],[57,61,64,66],[57,59,63,66]],
+    M=C%4===2?[[83,-1,-1,-1,80,-1,-1,-1,78,-1,80,-1,-1,-1,-1,-1],[76,-1,-1,-1,-1,-1,73,-1,76,-1,-1,-1,80,-1,-1,-1],[78,-1,-1,-1,76,-1,-1,-1,73,-1,-1,-1,69,-1,-1,-1],[71,-1,-1,-1,-1,-1,75,-1,-1,-1,78,-1,-1,-1,-1,-1]]:[[80,-1,-1,-1,-1,-1,78,-1,76,-1,-1,-1,75,-1,-1,-1],[76,-1,-1,-1,73,-1,-1,-1,71,-1,73,-1,-1,-1,-1,-1],[73,-1,-1,76,-1,-1,78,-1,-1,-1,81,-1,80,-1,78,-1],[75,-1,-1,-1,-1,-1,-1,-1,71,-1,-1,-1,-1,-1,-1,-1]];
+  if(k===0||k===8)sn(mf(R[bar]),s,e*4,.08,'triangle');if(k===6||k===14)sn(mf(R[bar]+7),s,e*2,.05,'triangle');
+  if([0,3,6,10,13].includes(k))CH[bar].forEach((m,i)=>sn(mf(m),s+i*.008,e*1.6,.008,'triangle'));
+  if(k%2===0)nz(s,.06,.003,5000,.8);if(k===4||k===11)nz(s,.03,.008,2400,3);
+  const n=C%8===7?-1:M[bar][k];if(n>0){const f=mf(n);sgl(f*.985,f,s,e*3,.018,'sine',1);sn(f,s,e*2,.006,'triangle')}})}
+// Distrito by day (once you've played into the morning): a sunny urbano playero. A marimba-like pluck hook over
+// C-G-Am-F, a light kick and rim, a shaker and a round synth bass.
+function playaDT(){steps(60/104/4,16,(k,bar,s,e)=>{
+  const C=cy(),R=[36,43,45,41],CH=[[64,67,72],[62,67,71],[64,69,72],[65,69,72]],
+    MEL=[[72,-1,76,-1,79,-1,76,-1,-1,-1,74,-1,72,-1,-1,-1],[71,-1,74,-1,79,-1,74,-1,-1,-1,72,-1,71,-1,-1,-1],[72,-1,76,-1,81,-1,79,-1,-1,-1,76,-1,72,-1,74,-1],[72,-1,-1,-1,69,-1,-1,-1,72,-1,74,-1,76,-1,-1,-1]];
+  if(k===0||k===7||k===8)dh(110,50,s,.18,.17);if(k===3||k===10||k===12)nz(s,.04,.02,2400,3);
+  if(k%2===0)nz(s,.03,.004,8000,1);
+  if(k===0||k===10)sn(mf(R[bar]),s,e*5,.1,'sine');
+  if(k===4||k===12)for(const m of CH[bar])sn(mf(m),s,e*2,.006,'triangle');
+  const n=C%4===3&&bar<2?-1:MEL[bar][k];if(n>0){const f=mf(C%4===1?n+12:n);sn(f,s,e*1.2,.02,'sine');sn(f*4,s,e*.4,.004,'sine');sn(f,s+e*2,e,.006,'sine')}})}
+// Mayagüez by day: la tuna del Colegio. A brisk pasacalle in 2/4 (G): bandurrias in tremolo, guitars strumming on the
+// offbeats, a pandereta jingling and a bass going oom-pah; the second verse moves to C.
+function tunaMZ(){steps(60/108/4,8,(k,bar,s,e)=>{
+  const C=cy(),B=C%4===2,R=B?[48,43,50,43]:[43,50,50,43],CH=B?[[64,67,72],[62,67,71],[62,66,72],[62,67,71]]:[[62,67,71],[62,66,72],[60,66,69],[62,67,71]],
+    M=B?[[76,-1,72,76,79,-1,76,-1],[74,-1,71,74,79,-1,74,-1],[72,-1,74,76,78,-1,72,-1],[71,-1,-1,-1,67,-1,-1,-1]]:[[79,-1,78,79,81,-1,79,-1],[78,-1,76,78,79,-1,78,-1],[76,-1,74,76,78,-1,74,-1],[79,-1,-1,-1,-1,-1,74,-1]];
+  if(k===0)sn(mf(R[bar]),s,e*2.5,.09,'triangle');if(k===4)sn(mf(R[bar]+7),s,e*2,.07,'triangle');
+  if(k===2||k===6)CH[bar].forEach((m,i)=>sn(mf(m-12),s+i*.012,e*1.2,.009,'triangle'));
+  if(k%2===0)nz(s,.06,.006,7500,1.5);if(k===0||k===4)dh(300,220,s,.06,.05,.01);
+  const n=C%8===7&&bar<2?-1:M[bar][k];if(n>0){const f=mf(n),L=M[bar][k+1]===-1?4:2;for(let q=0;q<L;q++){sn(f,s+q*e/2,e*.6,q?.011:.016,'triangle');sn(f*1.005,s+q*e/2+.004,e*.5,q?.004:.006,'sawtooth')}}})}
+// Mayagüez at night: a bugalú for the bars on Calle Méndez Vigo. A piano riff over Am7-D9, handclaps on two and four,
+// cencerro, conga, a walking bass and horn shouts every other round; the bridge goes F-E7.
+function bugaMZ(){steps(60/108/4,16,(k,bar,s,e)=>{
+  const C=cy(),B=C%4===2,R=B?[41,40,45,50]:[45,50,45,50],CH=B?[[65,69,72,76],[64,68,71,74],[67,72,76,79],[66,69,72,76]]:[[67,72,76,79],[66,69,72,76],[67,72,76,79],[66,69,72,76]];
+  const BL={0:0,3:7,6:12,10:0,14:10}[k];if(BL!==undefined)sn(mf(R[bar]+BL),s,e*2,.09,'triangle');
+  if([0,3,6,8,11,14].includes(k)&&!(C%4===3&&bar%2)){const c=CH[bar];(k%2?c.slice(1):c.slice(0,3)).forEach(m=>sn(mf(m),s,e*1.1,.009,'triangle'))}
+  if(k===4||k===12){nz(s,.05,.03,1400,1.2);nz(s+.012,.05,.022,1100,1.2)}
+  if(k%4===0)sn(800,s,.05,.006,'square');if(k===6||k===7)dh(240,205,s,.12,.08);if(k===2)dh(340,290,s,.05,.05,.012);
+  if(C%2&&(bar===1||bar===3)&&[0,3,6].includes(k)){const n=[76,74,72][k/3];sn(mf(n),s,e*1.5,.009,'sawtooth');sn(mf(n-5),s,e*1.5,.006,'sawtooth')}})}
+// Arecibo at night: nocturno del observatorio. A soft starry pad, a quiet radio-pulsar tick, and a theremin-like tune
+// floating over Cmaj7-D/C-Bm7-Em7; the second verse is played by a cuatro, like a bolero to the stars.
+function pulsarAE(){steps(60/72/4,16,(k,bar,s,e)=>{
+  const C=cy(),R=[36,36,35,40],CH=[[60,64,67,71],[62,66,69,72],[59,62,66,69],[64,67,71,74]],
+    MA=[[76,-1,-1,-1,-1,-1,79,-1,-1,-1,-1,-1,78,-1,-1,-1],[74,-1,-1,-1,-1,-1,-1,-1,78,-1,-1,-1,81,-1,-1,-1],[79,-1,-1,-1,-1,-1,78,-1,-1,-1,74,-1,-1,-1,71,-1],[76,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]],
+    MB=[[72,-1,74,-1,76,-1,-1,-1,79,-1,-1,-1,76,-1,-1,-1],[78,-1,-1,-1,76,-1,74,-1,72,-1,-1,-1,-1,-1,-1,-1],[74,-1,-1,-1,71,-1,-1,-1,69,-1,71,-1,74,-1,-1,-1],[71,-1,-1,-1,-1,-1,-1,-1,67,-1,-1,-1,-1,-1,-1,-1]];
+  if(k===0){sn(mf(R[bar]),s,e*12,.07,'sine');CH[bar].forEach(m=>{sn(mf(m),s,e*16,.007,'sine');sn(mf(m+12),s,e*10,.0025,'triangle')})}
+  if(k===0||k===8)sn(2093,s,.03,.003,'sine');
+  if(C%2===0){const n=MA[bar][k];if(n>0)vib(mf(n),s,e*5,.018,1)}
+  else{const n=MB[bar][k];if(n>0){const f=mf(n);sn(f,s,e*1.6,.02,'triangle',1);sn(f*1.004,s+.007,e*1.3,.006,'sawtooth')}
+    if(k%4===2)CH[bar].forEach((m,i)=>sn(mf(m),s+i*.012,e*1.4,.006,'triangle'))}
+  if(k%4===2)nz(s,.08,.0025,5000,.8)})}
+// ---- Navidad (December and January): Puerto Rican Christmas music, all original, taking turns with the regular tunes.
+// San Juan, Christmas nights: a parranda (asalto). Fast aguinaldo in A over the classic I-I-V7-V7 / V7-V7-I-I, cuatro in
+// double course, güiro and maracas, the pandero, a guitar bass, and every other round the coro sings the tune back.
+function parrandaSJ(){steps(60/126/4,8,(k,bar,s,e)=>{
+  const C=cy(),b8=(salsaBar-1)%8,I=b8<2||b8>5,R=I?45:40,CH=I?[57,61,64]:[56,62,64],
+    M=[[76,-1,73,76,81,-1,80,78],[76,-1,-1,-1,73,-1,69,-1],[74,-1,71,74,80,-1,78,76],[74,-1,-1,-1,71,-1,68,-1],[71,73,74,76,78,-1,76,74],[73,-1,74,-1,76,-1,71,-1],[69,-1,73,76,81,-1,78,-1],[81,-1,-1,-1,-1,-1,-1,-1]];
+  if(k===0)sn(mf(R),s,e*3,.09,'triangle');if(k===4)sn(mf(R+7),s,e*2.5,.07,'triangle');
+  if(k===2||k===6)CH.forEach((m,i)=>sn(mf(m),s+i*.01,e*1.2,.008,'triangle'));
+  if(k===0||k===4)dh(130,80,s,.18,.15);if(k===2||k===6)dh(260,190,s,.07,.08,.02);if(k%2&&hash(salsaBar*8+k)>.75)dh(420,300,s,.05,.05,.025);
+  if(k!==1&&k!==5)for(let q=0;q<(k%4===0?6:2);q++)sn(3200+q*95,s+q*.016,.012,.009,'square');
+  nz(s,.035,k%2?.004:.007,6500,1.2);
+  const n=M[b8][k];if(n>0){const coro=C%4===2||C%4===3,f=mf(coro?n-12:n);
+    if(coro){sn(f,s,e*2.4,.02,'triangle');sn(f,s,e*2.2,.014,'sine');sn(mf(n),s,e*1.2,.008,'triangle')}
+    else{sn(f,s,e*1.5,.024,'triangle');sn(f*1.004,s+.007,e*1.3,.012,'sawtooth')}}})}
+// Arecibo, Christmas nights: an original villancico boricua in 3/4 (F) for cuatro and guitar, with maracas, and little
+// bells shimmering on the tune every other round.
+function villancicoAE(){steps(60/88/2,6,(k,bar,s,e)=>{
+  const C=cy(),b8=(salsaBar-1)%8,R=[41,36,36,41,46,41,36,41][b8],CH=[[57,60,65],[58,60,64],[58,60,64],[57,60,65],[58,62,65],[57,60,65],[58,60,64],[57,60,65]][b8],
+    M=[[72,-1,-1,74,72,70],[69,-1,67,-1,-1,-1],[70,-1,-1,72,70,69],[67,-1,64,-1,-1,-1],[70,-1,74,-1,77,-1],[76,-1,74,72,69,-1],[67,-1,69,70,72,67],[65,-1,-1,-1,-1,-1]];
+  if(k===0)sn(mf(R),s,e*3,.08,'triangle');if(k===3)sn(mf(R+7),s,e*2,.05,'triangle');
+  if(k)sn(mf(CH[k%3]+12),s,e*1.2,.006,'triangle');
+  if(k%2===0)nz(s,.05,.005,6500,1.2);
+  const n=M[b8][k];if(n>0){const f=mf(n+12);sn(f,s,e*2,.022,'triangle',1);sn(f*1.004,s+.007,e*1.6,.008,'sawtooth');
+    if(C%2&&k%3===0){sn(f*2,s,e*3,.004,'sine',1);sn(f*2*2.76,s,e,.0012,'sine')}}})}
+// Mayagüez, Christmas nights: a guaracha navideña for the bar crowd. A trumpet tune over C-Am-Dm-G7, güiro, cencerro,
+// maracas, a conga and an anticipated bass; the second verse answers higher.
+function guarachaMZ(){steps(60/120/4,8,(k,bar,s,e)=>{
+  const C=cy(),R=[48,45,50,43],CH=[[64,67,72],[64,69,72],[65,69,74],[65,71,74]],
+    M=C%4===2?[[72,74,76,77,79,-1,76,-1],[81,79,77,76,72,-1,-1,-1],[74,76,77,79,81,-1,77,-1],[79,77,74,71,67,-1,-1,-1]]:[[76,-1,79,-1,84,-1,79,76],[81,-1,-1,79,76,-1,72,-1],[77,-1,81,-1,86,-1,84,81],[79,-1,-1,77,74,-1,71,-1]];
+  if(k===3)sn(mf(R[bar]),s,e*3,.09,'triangle');if(k===6)sn(mf(R[(bar+1)%4]),s,e*3,.09,'triangle');
+  if(k===2||k===5||k===7)CH[bar].forEach(m=>sn(mf(m),s,e*.8,.008,'triangle'));
+  if(k!==1&&k!==5)for(let q=0;q<(k%4===0?5:2);q++)sn(3100+q*100,s+q*.016,.012,.008,'square');
+  if(k%4===0)sn(780,s,.05,.006,'square');if(k===6||k===7)dh(230,200,s,.12,.08);nz(s,.03,.004,7000,1);
+  const n=C%8===7?-1:M[bar][k];if(n>0){const f=mf(n-12);sn(f,s,e*1.4,.011,'sawtooth');sn(f*1.003,s,e*1.4,.006,'sawtooth');sn(f,s,e*1.4,.012,'triangle')}})}
 // Huracán: tense and sparse. A low drone stepping D-Eb-D-C#, a heartbeat drum, a few uneasy high notes in Phrygian
 // and a rubbing minor second; in the eye of the storm only a thin, eerie shimmer.
 function hurTune(){steps(60/66/4,16,(k,bar,s,e)=>{
@@ -592,52 +737,73 @@ function riff(){steps(60/190/2,8,(k,bar,s,e)=>{const CH=[[261.6,329.6,392],[349.
     if(k===3)sn(RT[bar],s,e*2.6,.1,'triangle');if(k===6)sn(RT[(bar+1)%4],s,e*1.8,.1,'triangle');
     const P=[0,2,1,0,-1,2,1,0],i=P[k];if(i>=0){sn(c[i]*2,s,e*.8,.03,'triangle');if(k%2)sn(c[(i+1)%3]*2,s,e*.8,.022,'triangle')}})}
 // Ambience: El Yunque's coquí chorus (thicker at dusk, night and in the rain) and forest birds by day; a few far coquís at the bio bay.
-function amb(){if(!sound||st==='over'||mode==='hurricane')return;const nw=nightW(),dk=Math.max(nw,duskW(),rainA);
-  if(place==='yunque'){if(Math.random()<.004+dk*.022)coquiCall(.006+Math.random()*.014,.9+Math.random()*.18,Math.random()*1.6-.8);
-    if(nw<.4&&Math.random()<.005*(1-rainA)){if(Math.random()<.5){for(let i=0;i<6;i++)tone(5200+Math.random()*900,6000+Math.random()*600,.035,.005,'sine',i*.05)}
-      else{tone(3000,3600,.06,.008,'sine');tone(3200,3800,.06,.008,'sine',.1);tone(3600,2600,.18,.009,'sine',.2)}}}
-  else if(place==='biobay'&&Math.random()<.006)coquiCall(.005+Math.random()*.008,.9+Math.random()*.15,Math.random()*1.6-.8)}
+// It steps back while a tune is playing (softer and sparser) and never stacks more than a few calls at once.
+let ambQ=[];
+function amb(){if(!sound||st==='over'||mode==='hurricane')return;const nw=nightW(),dk=Math.max(nw,duskW(),rainA),now=ac.currentTime;
+  ambQ=ambQ.filter(q=>q>now);if(ambQ.length>=3)return;
+  const mus=salsaG&&salsaG.gain.value>.1,dv=mus?.45:1,dp=mus?.6:1,go=d=>{ambQ.push(now+d)};
+  if(place==='yunque'){if(Math.random()<(.003+dk*.016)*dp){coquiCall((.006+Math.random()*.014)*dv,.9+Math.random()*.18,Math.random()*1.6-.8);go(.35)}
+    if(nw<.4&&Math.random()<.004*dp*(1-rainA)){if(Math.random()<.5){for(let i=0;i<6;i++)tone(5200+Math.random()*900,6000+Math.random()*600,.035,.005*dv,'sine',i*.05)}
+      else{tone(3000,3600,.06,.008*dv,'sine');tone(3200,3800,.06,.008*dv,'sine',.1);tone(3600,2600,.18,.009*dv,'sine',.2)}go(.5)}}
+  else if(place==='biobay'&&Math.random()<.005*dp){coquiCall((.005+Math.random()*.008)*dv,.9+Math.random()*.15,Math.random()*1.6-.8);go(.35)}}
 // Huracán wind: a howl (band-passed noise) that rises and whistles with the gusts.
 function howl(){const on=sound&&mode==='hurricane'&&st!=='over';
   if(!hwG){if(!on)return;try{const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
     const src=ac.createBufferSource();src.buffer=b;src.loop=true;hwBP=ac.createBiquadFilter();hwBP.type='bandpass';hwBP.frequency.value=500;hwBP.Q.value=5;
     hwG=ac.createGain();hwG.gain.value=0;src.connect(hwBP).connect(hwG).connect(ac.destination);src.start()}catch(e){return}}
   if(t%5===0){const w=Math.min(1,Math.abs(wind)*4+.15*(1+Math.sin(t/70)));hwG.gain.setTargetAtTime(on?(.01+.05*w)*(eyeS===1?.15:1):0,ac.currentTime,.5);hwBP.frequency.setTargetAtTime(380+w*700,ac.currentTime,.5)}}
-const TUNEV={sanjuan:.7,caguas:.7,danza:.7,yunque:.5,camuy:.5,biobay:.5,culebra:.6,rincon:.6,distrito:.4,mayaguez:.6,salsaPC:.6,arecibo:.6,hur:.45};
-function salsa(){if(!ac||ac.state!=='running')return;amb();howl();
+// Volume of each tune (none louder than the plena). Nature maps sit lower but stay in the range a phone speaker can play.
+const TUNEV={sanjuanD:.7,sanjuanN:.55,caguasD:.7,aguinaldoCG:.6,yunqueD:.5,yunqueN:.55,culebraD:.6,culebraN:.65,camuyD:.45,camuyN:.5,biobayD:.55,biobayN:.7,
+  ponceD:.7,ponceN:.6,rinconD:.6,rinconN:.65,distritoD:.45,distritoN:.4,mayaguezD:.65,mayaguezN:.6,areciboD:.6,areciboN:.5,parrandaSJ:.5,villancicoAE:.6,guarachaMZ:.5,hur:.45};
+// Each map has a day tune and a night tune (switching at dusk, with a fade). In December and January some maps take turns
+// with Puerto Rican Christmas music: it alternates every game and every minute and a half or so.
+const TUNES={sanjuanD:plena,sanjuanN:chachaSJ,caguasD:bomba,yunqueD:seisYQ,yunqueN:valsYQ,culebraD:reggaeCB,culebraN:dubCB,camuyD:cuevaCY,camuyN:ocarinaCY,
+  biobayD:barcaBB,biobayN:bahiaBB,ponceD:danza,ponceN:()=>salsaMZ(1),rinconD:surfRN,rinconN:bossaRN,distritoD:playaDT,distritoN:popDT,mayaguezD:tunaMZ,mayaguezN:bugaMZ,
+  areciboD:boleroAE,areciboN:pulsarAE,hur:hurTune,aguinaldoCG,parrandaSJ,villancicoAE,guarachaMZ};
+function tuneFor(){if(mode==='hurricane')return'hur';const P=place,N=nightOn=P==='caguas'?nightW()>.55:nightOn?duskW()>.3:duskW()>.5;
+  if(nv_navidad()&&(gameN+(ac.currentTime/90|0))%2===1){if(P==='caguas'&&!N)return'aguinaldoCG';if(N&&P==='sanjuan')return'parrandaSJ';if(N&&P==='arecibo')return'villancicoAE';if(N&&P==='mayaguez')return'guarachaMZ'}
+  return P+(N?'N':'D')}
+// Master bus: everything goes through a gentle low-pass (takes the edge off) and a soft compressor, so when the music,
+// the coquís and the flaps all sound at once it stays calm instead of piling up.
+let mixOut=null;const MIXTRIM=.62; // the compressor adds its own make-up gain; this takes it back out
+function mixInit(){if(mixOut||!ac)return;try{const real=ac.destination,lp=ac.createBiquadFilter(),cp=ac.createDynamicsCompressor();lp.type='lowpass';lp.frequency.value=6500;lp.Q.value=.5;
+  cp.threshold.value=-16;cp.knee.value=12;cp.ratio.value=3;cp.attack.value=.006;cp.release.value=.3;mixOut=ac.createGain();mixOut.gain.value=1;
+  const trim=ac.createGain();trim.gain.value=MIXTRIM;mixOut.connect(lp).connect(cp).connect(trim).connect(real);
+  Object.defineProperty(ac,'destination',{value:mixOut,configurable:true})}catch(e){mixOut=mixOut||1}}
+function salsa(){if(!ac||ac.state!=='running')return;mixInit();amb();howl();
   const hur=mode==='hurricane',on=sound&&st!=='over'&&(hur||!cgNightReg());
   if(!salsaG){if(!on)return;try{salsaG=ac.createGain();salsaG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;salsaG.connect(lp).connect(ac.destination);
     const n=ac.sampleRate*.5;nzB=ac.createBuffer(1,n,ac.sampleRate);const d=nzB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
     echoIn=ac.createGain();echoIn.gain.value=.5;const dl=ac.createDelay(1),fb=ac.createGain(),elp=ac.createBiquadFilter();dl.delayTime.value=.36;fb.gain.value=.4;elp.type='lowpass';elp.frequency.value=1600;
-    echoIn.connect(dl);dl.connect(elp);elp.connect(fb);fb.connect(dl);elp.connect(salsaG)}catch(e){return}}
-  const tu=hur?'hur':place==='ponce'?(nightW()<.5?'danza':'salsaPC'):place;
-  if(t%10===0)salsaG.gain.setTargetAtTime(on?(TUNEV[tu]||.6)*(hur?1:1-rainA*.45):0,ac.currentTime,.8);
-  if(!on){salsaT=0;return}
-  if(tu!==salsaTune){salsaTune=tu;salsaK=0;salsaBar=0}
+    echoIn.connect(dl);dl.connect(elp);elp.connect(fb);fb.connect(dl);elp.connect(salsaG);echoFb=fb}catch(e){return}}
+  const want=tuneFor(),now=ac.currentTime;
+  if(!on||!salsaTune){if(want!==salsaTune){salsaTune=want;salsaBar=0}tuneSw=0;if(!on){if(t%10===0)salsaG.gain.setTargetAtTime(0,now,.8);salsaT=0;return}}
+  if(want!==salsaTune){if(!tuneSw){tuneSw=now;salsaG.gain.cancelScheduledValues(now);salsaG.gain.setTargetAtTime(0,now,.35)}
+    if(now-tuneSw>1.4){salsaTune=want;salsaK=0;salsaBar=0;salsaT=0;tuneSw=0}}else tuneSw=0;
+  if(!tuneSw&&t%10===0){salsaG.gain.setTargetAtTime((TUNEV[salsaTune]||.6)*(hur?1:1-rainA*.45),now,.8);echoFb.gain.setTargetAtTime(salsaTune.startsWith('camuy')?.22:.4,now,.5)}
   if(!singSaid&&!hur&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&st==='play'&&dayC%1>.34&&Math.random()<.004){singSaid=true;say(place==='caguas'?singCG:place==='ponce'?(nightW()>.5?singPCn:singPC):singSJ,170)}
-  switch(tu){case'hur':hurTune();break;case'sanjuan':plena();break;case'caguas':bomba();break;case'danza':danza();break;case'salsaPC':salsaMZ(1);break;case'mayaguez':salsaMZ(0);break;
-    case'yunque':seisYQ();break;case'camuy':cuevaCY();break;case'biobay':bahiaBB();break;case'culebra':reggaeCB();break;case'rincon':surfRN();break;case'distrito':popDT();break;case'arecibo':boleroAE();break;default:riff()}}
-// Every other game, a reggaeton beat drifts over from somewhere down the street for about half a minute after dark:
+  (TUNES[salsaTune]||riff)()}
+// Caguas at night: a reggaeton beat from down the street (other maps have their own night tunes now):
 // dembow (kick on every beat, snare on the 3-3-2), a deep bass and a few soft stabs, muffled by distance.
 let regG=null,regT=0,regBar=0,regK=0,regB=0,noiseB=null;
 function rn(f1,f2,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,at);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(regG);o.start(at);o.stop(at+d+.02)}
 // In Caguas the bomba hands over to reggaeton once it gets dark, and it plays all night.
 function cgNightReg(){return place==='caguas'&&nightW()>.55}
 function reggaeton(){if(!ac||ac.state!=='running')return;const dark=nightW()>.4,cgn=cgNightReg();if(dark&&regLeft>0&&st==='play'&&!cgn)regLeft--;
-  const on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&place!=='ponce'&&place!=='distrito'&&st!=='over'&&mode!=='hurricane'&&(cgn||dark&&regLeft>0&&gameN%2===0);
+  const on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&place!=='ponce'&&place!=='distrito'&&st!=='over'&&mode!=='hurricane'&&cgn;
   if(!regG){if(!on)return;try{regG=ac.createGain();regG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;regG.connect(lp).connect(ac.destination);
     const n=ac.sampleRate*.25;noiseB=ac.createBuffer(1,n,ac.sampleRate);const d=noiseB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){return}}
   if(t%10===0)regG.gain.setTargetAtTime(on?(cgn?.4*Math.min(1,(nightW()-.55)*6):.32*Math.min(1,(nightW()-.4)*3,regLeft/240))*(1-rainA*.45):0,ac.currentTime,.8);
   if(!on){regT=0;return}
   const e=60/94/4;if(regT<ac.currentTime){regT=ac.currentTime+.1;regK=0}const R=[55,43.65,65.41,49],CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
   for(let n=0;n<3&&regT<ac.currentTime+.6;n++){if(regK===0)regB=regBar++%4;const k=regK,bar=regB,s=regT;
-    if(k%4===0)rn(130,45,s,.22,.5,'sine');
+    if(k%4===0&&(regBar%8||k<8))rn(130,45,s,.22,.5,'sine');
     if(k===3||k===6||k===11||k===14){const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();src.buffer=noiseB;bp.type='bandpass';bp.frequency.value=1600;g.gain.setValueAtTime(.28,s);g.gain.exponentialRampToValueAtTime(.001,s+.12);src.connect(bp).connect(g).connect(regG);src.start(s);src.stop(s+.14)}
     if(k===0)rn(R[bar],R[bar],s,e*6,.22,'sine');if(k===8)rn(R[bar],R[bar],s,e*6,.2,'sine');
     if(k===3||k===6||k===10)for(const f of CH[bar])rn(f,f,s,e*1.5,.02,'triangle');
     regT+=e;regK=(regK+1)%16}}
-function plink(){try{tone(784,770,.09,.06,'triangle');tone(1175,1160,.12,.045,'triangle',.07)}catch(e){}}
-function whoosh(){try{tone(380,700,.08,.12,'triangle')}catch(e){}}
+function plink(){try{tone(784,770,.09,.05,'triangle');tone(1175,1160,.12,.034,'triangle',.07)}catch(e){}}
+function whoosh(){try{tone(360,620,.08,.1,'triangle')}catch(e){}}
 // Morning: a faint, far-off rooster "co-co-ro-cóóó" (buzzy tone through a soft filter so it sounds distant).
 function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.currentTime+.1,lp=ac.createBiquadFilter(),out=ac.createGain();
   lp.type='lowpass';lp.frequency.value=1800;out.gain.value=.05;lp.connect(out).connect(ac.destination);
@@ -1699,7 +1865,7 @@ function step(){
   if(place==='ponce'&&st==='play'){if(!vjRun&&!vjDone&&score>=5&&Math.random()<.003){vjDone=true;const VC=[['#f0d020','#e8343a','#3a6ad0'],['#ff4fa0','#f0d020','#3ab060'],['#3a6ad0','#f4f4f0','#e8343a'],['#e8343a','#f4f4f0','#f0d020'],['#1c1517','#d42a2e','#f4f4f0'],['#3ab060','#f08a20','#f4f4f0']],i=Math.random()*VC.length|0;vjRun={x:W+60,said:0,c:VC[i],c2:Math.random()<.75?VC[(i+1+(Math.random()*(VC.length-1)|0))%VC.length]:null}}
     if(vjRun){vjRun.x-=speed()+1.6;if(!vjRun.said&&vjRun.x<W-70){vjRun.said=1;say(vjRun.c2?['¡Dos vejigantes! ¡Esto es Carnaval Ponceño! 🎭🎭','¡Vejigante a la boya, pan y cebolla! 🎭🎭','¡Corran, que vienen los vejigantes! 🎈🎭']:['¡Un vejigante! ¡Vejigante a la boya, pan y cebolla! 🎭','¡Llegó el Carnaval Ponceño! 🎭','¡Cuidao con la vejiga, que pega! 🎈😂','¡Mira esos cuernos! ¡Wepa, vejigante! 🎭'],170)}if(vjRun.x+(vjRun.c2?58:0)<-70)vjRun=null}}
   eggStep();starStep();nv_step();
-  if(st==='play'&&place==='ponce'&&quiet()){const L={letras:['¡Las letras de PONCE! Foto obligatoria 📸'],vigia:['¡La Cruceta del Vigía y el Castillo Serrallés allá en la loma! 🏰','¡Mira la Cruceta allá arriba! Desde ahí se ve todo Ponce'],catedral:['¡La Catedral de Guadalupe con sus dos torres! ⛪','¡Qué linda la catedral! ⛪'],bombas:['¡El Parque de Bombas, rojo y negro desde 1882! 🚒','¡El Parque de Bombas! Lo más retratado de Ponce 📸🚒'],fuente:['¡La Fuente de los Leones! 🦁⛲','¡Los leones de la fuente! Grrr 🦁'],leones:['¡Los leones pintados! Ponce es la Ciudad de los Leones 🦁🎨','¡Wepa, ese león está más pintao que yo! 🦁'],tren:['¡Chu-chu! ¡Ahí va el trencito de la plaza! 🚂','¡Súbanse al chu-chu tren! 🚂'],helado:['¡Helado de coco frente a la plaza! 🥥🍦','En Ponce se dice helado, no mantecado. ¡Ponce es Ponce! 🍦','¿Mantecado? ¡Aquí es helado, mija! 🍦🦁','Un helado de coco pa\' este calor del sur 🥥🥵'],wiechers:['¡La casa rosada con su glorieta! 💗'],armstrong:['¡Qué casona más señorial! Por algo es la Ciudad Señorial 🎩'],azul:['¡Los flamencos rosados! 🦩💙'],mural:['¡Ponce es Ley! 🖤🇵🇷'],guancha:['¡La Guancha! Vamos pa\'l tablado 🌴','¡Al malecón de La Guancha! 🌊'],torre:['¡La torre de la bandera en La Guancha! 🇵🇷'],morel:['¡Juan Morel Campos, el papá de la danza! 🎼','¡Don Juan Morel Campos! Ponce es tierra de danza 🎼💃'],lavoe:['¡Héctor Lavoe! El Cantante de los Cantantes era de Ponce 🎤','Mi gente… ¡Lavoe es de aquí! 🎤🎺','¡Todo tiene su final… pero Lavoe es eterno! 🎤'],sabalo:['¡Un sábalo brincando! En La Guancha la gente les tira pescaíto 🐟','¡Mira ese sábalo! Está más grande que yo 🐟😳'],castillo:['¡El Castillo Serrallés! Qué jardines más lindos 🏰🌺','Ese castillo es más grande que mi casa y la de abuela juntas 😂🏰','¡Mira las ixoras en remolino del Castillo Serrallés! 🌺'],japon:['¡El Jardín Japonés del Vigía! 🎋','¡Mira los peces koi y el puentecito rojo! 🎏','Shhh… modo zen en Ponce 🧘‍♀️🎋'],tibes:['¡El batey taíno de Tibes! 🪨','Aquí jugaban batey los taínos 🪨'],campioni:['¡Campioni en la Calle Isabel! Pizza y tapas 🍕','¡Mira las luces de colores de Campioni! 🌈'],quenepas:['¡QUENEPAS! Ponce es la Ciudad de las Quenepas 💚','¡Un mazo de quenepas, por favor! Y que estén dulces 💚','Las quenepas se chupan, no se muerden. ¡Cuidao con la semilla! 😂'],caja:['¡Allá afuera está Caja de Muertos con su faro! 🏝️','Caja de Muertos… suena feo, pero esa playa es un paraíso 🏝️'],veleros:['¡Los veleros del Club Náutico! ⛵']},
+  if(st==='play'&&place==='ponce'&&quiet()){const L={letras:['¡Las letras de PONCE! Foto obligatoria 📸'],vigia:['¡La Cruceta del Vigía y el Castillo Serrallés allá en la loma! 🏰','¡Mira la Cruceta allá arriba! Desde ahí se ve todo Ponce'],catedral:['¡La Catedral de Guadalupe con sus dos torres! ⛪','¡Qué linda la catedral! ⛪'],bombas:['¡El Parque de Bombas, rojo y negro desde 1882! 🚒','¡El Parque de Bombas! Lo más retratado de Ponce 📸🚒'],fuente:['¡La Fuente de los Leones! 🦁⛲','¡Los leones de la fuente! Grrr 🦁'],leones:['¡Los leones pintados! Ponce es la Ciudad de los Leones 🦁🎨','¡Wepa, ese león está más pintao que yo! 🦁'],tren:['¡Chu-chu! ¡Ahí va el trencito de la plaza! 🚂','¡Súbanse al chu-chu tren! 🚂'],helado:['¡Helado de coco frente a la plaza! 🥥🍦','En Ponce se dice helado, no mantecado. ¡Ponce es Ponce! 🍦','¿Mantecado? ¡Aquí es helado, mija! 🍦🦁','Un helado de coco pa\' este calor del sur 🥥🥵'],wiechers:['¡La casa rosada con su glorieta! 💗'],armstrong:['¡Qué casona más señorial! Por algo es la Ciudad Señorial 🎩'],azul:['¡Los flamencos rosados! 🦩💙'],mural:['¡Ponce es Ley! 🖤🇵🇷'],guancha:['¡La Guancha! Vamos pa\'l tablado 🌴','¡Al malecón de La Guancha! 🌊'],torre:['¡La torre de la bandera en La Guancha! 🇵🇷'],morel:['¡Juan Morel Campos, el papá de la danza! 🎼','¡Don Juan Morel Campos! Ponce es tierra de danza 🎼💃'],lavoe:['¡Héctor Lavoe! El Cantante de los Cantantes era de Ponce 🎤','Mi gente… ¡Lavoe es de aquí! 🎤🎺','¡Todo tiene su final… pero Lavoe es eterno! 🎤'],sabalo:['¡Un sábalo brincando! En La Guancha la gente les tira pescaíto 🐟','¡Mira ese sábalo! Está más grande que yo 🐟😳'],castillo:['¡El Castillo Serrallés! Qué jardines más lindos 🏰🌺','Ese castillo es más grande que mi casa y la de abuela juntas 😂🏰','¡Mira las ixoras en remolino del Castillo Serrallés! 🌺'],japon:['¡El Jardín Japonés del Vigía! 🎋','¡Mira los peces koi y el puentecito rojo! 🎏','Shhh… modo zen en Ponce 🧘‍♀️🎋'],tibes:['¡El batey taíno de Tibes! 🪨','Aquí jugaban batey los taínos 🪨'],kings:['¡King\'s Cream! Uno de coco y otro de maíz con canela. No me juzguen 🍦','¡Los Chinos de Ponce! Mejor que cualquier mantecado de San Juan, y lo digo con cariño 😂🍦','Si vienes a Ponce y no te comes un helado en King\'s Cream, ¿a qué viniste, mija? 🍦'],alcaldia:['¡La Casa Alcaldía con su relojito! Aquí se llega tarde igual 🕰️😂','¡Mira el reloj de la Alcaldía! Ese es de 1877 y todavía funciona mejor que el gobierno 🕰️'],melia:['¡El Hotel Meliá! Desde 1895 y más elegante que yo 🏨','¡Arriba en el Meliá hay un rooftop! Un coctelito mirando la plaza… ay sí 🍹'],perla:['¡El Teatro La Perla! Seis columnas y más drama que mi tía en Navidad 🎭','¡La Perla del Sur tiene su teatro! Bravo, bravo 👏🎭'],bar:['BAR, MOJITO… y la flecha. Hasta el letrero sabe pa\' dónde voy 🍹😂','¡Un mojito en el casco urbano! La cotorra también janguea 🍹'],campioni:['¡Campioni en la Calle Isabel! Pizza y tapas 🍕','¡Mira las luces de colores de Campioni! 🌈'],quenepas:['¡QUENEPAS! Ponce es la Ciudad de las Quenepas 💚','¡Un mazo de quenepas, por favor! Y que estén dulces 💚','Las quenepas se chupan, no se muerden. ¡Cuidao con la semilla! 😂'],caja:['¡Allá afuera está Caja de Muertos con su faro! 🏝️','Caja de Muertos… suena feo, pero esa playa es un paraíso 🏝️'],veleros:['¡Los veleros del Club Náutico! ⛵']},
     X=[['calor','¡Qué calor hace en el sur! 🥵','Aquí no llueve como en El Yunque 😂☀️'],['olla','¿Olla o caldero? En Ponce es olla, mija 🍲'],['quenepa','Ponce, la Ciudad de las Quenepas 💚']];
     if(!cbSaid.pchome&&t>60){cbSaid.pchome=1;say(['¡Ponce es Ponce y lo demás es parking! 🦁🅿️'],170)}else{let did=false;for(const k in pcOn)if(pcOn[k]&&!cbSaid['pc'+k]&&L[k]){cbSaid['pc'+k]=1;say(L[k],140);did=true;break}
       if(!did&&score>=6&&Math.random()<.004){const q=X.find(a=>!cbSaid['pc'+a[0]]&&(a[0]!=='calor'||nightW()<.3&&!raining));if(q){cbSaid['pc'+q[0]]=1;say(q.slice(1),140)}}}}
@@ -3520,26 +3686,27 @@ function cb6Sky(off){const dw=cb6Day();cb6DW=dw;if(dw<.01)return;const SP=sunPos
 let cb6DW=0;
 // far islands on the horizon (Cayo Norte, St. Thomas far off): pale, almost the colour of the sky
 function cb6Far(off){const P=1500,o=off*.06;x.fillStyle='#9ebfd3';for(let k=-1;k<2;k++){const s=k*P-wrap(o,P);for(const[a,w,h]of[[60,150,13],[300,70,7],[560,260,18],[930,110,9],[1180,190,14]]){const sx=s+a;if(sx>W||sx+w<0)continue;x.beginPath();x.moveTo(sx,301);x.quadraticCurveTo(sx+w*.25,300-h*1.3,sx+w*.5,300-h);x.quadraticCurveTo(sx+w*.78,300-h*.7,sx+w,301);x.fill()}}}
-// a hill layer, painted once: smooth forested ridge, shade on the slopes facing away from the sun, canopy texture, haze at the foot, beaches in the coves
+// a hill layer, painted once, in the game's flat vector style: one smooth ridge, a soft top-to-foot gradient,
+// a flat shade on the flanks turned away from the sun (light from the upper left), a thin lit rim, haze at the foot
 function cb6Hill(s,P,base,pts,C){const ry=px=>base+cb6RY(pts,px,P),path=()=>{x.beginPath();x.moveTo(s,base+4);for(let px=0;px<=P;px+=3)x.lineTo(s+px,ry(px));x.lineTo(s+P,base+4);x.closePath()};
   const top=base+Math.min(...pts.map(p=>p[1]));const g=x.createLinearGradient(0,top,0,base);g.addColorStop(0,C.top);g.addColorStop(1,C.bot);x.fillStyle=g;path();x.fill();
-  // tree crowns poking out of the ridge line
-  for(let px=0;px<P;px+=2.6){const r=1.2+hash(px*.37+P*.01+base)*1.6;x.fillStyle=C.top;x.beginPath();x.arc(s+px,ry(px)+r*.55,r,0,7);x.fill()}
-  x.save();path();x.rect(s-4,top-6,P+8,8);x.clip();
-  // slope light: sunlit faces lighter, the faces turned away darker
-  for(let px=0;px<P;px+=2){const d=ry(px+3)-ry(px-3);if(Math.abs(d)<.15)continue;x.fillStyle=d>0?C.sh:C.hi;x.globalAlpha=Math.min(d>0?.6:.35,Math.abs(d)*.12);x.fillRect(s+px,ry(px)-4,2,base-ry(px)+8)}x.globalAlpha=1;
-  // canopy texture: lit tops up-left, shaded down-right
-  const n=P*(C.n||.9)|0;for(let k=0;k<n;k++){const px=hash(k*1.13+base)*P,y0=ry(px),y=y0+3+Math.pow(hash(k*2.71+base),.8)*(base-y0),r=(1.6+hash(k*4.1)*2.6)*(C.r||1);x.fillStyle=C.d;x.beginPath();x.arc(s+px+.7,y+.8,r,0,7);x.fill();x.fillStyle=hash(k*9.7)<.12?C.dry:C.l;x.beginPath();x.arc(s+px-.3,y-.3,r*.78,0,7);x.fill()}
+  x.save();path();x.clip();
+  // flat shade: from each peak down its right flank to the next valley, inner edge a soft curve back to the foot
+  x.fillStyle=C.sh;x.globalAlpha=.5;for(let i=1;i<pts.length-1;i++){const[a,ay]=pts[i];if(ay>pts[i-1][1]||ay>pts[i+1][1])continue;let j=i+1;while(j<pts.length-1&&pts[j+1][1]>=pts[j][1])j++;const v=pts[j][0],hh=base-ry(a);
+    x.beginPath();x.moveTo(s+a,ry(a));for(let px=a;px<=v;px+=3)x.lineTo(s+px,ry(px));x.lineTo(s+v,base+4);x.lineTo(s+a+(v-a)*.12,base+4);x.quadraticCurveTo(s+a-(v-a)*.06,base-hh*.45,s+a,ry(a));x.fill()}
+  x.globalAlpha=1;
+  // lit rim along the ridge
+  x.strokeStyle=C.hi;x.globalAlpha=.5;x.lineWidth=1.4;x.beginPath();for(let px=0;px<=P;px+=3){const y=ry(px)+.7;px?x.lineTo(s+px,y):x.moveTo(s+px,y)}x.stroke();x.globalAlpha=1;
   // haze at the foot of the hills (atmospheric perspective)
-  const hz=x.createLinearGradient(0,base-26,0,base);hz.addColorStop(0,C.hz+'00');hz.addColorStop(1,C.hz+'aa');x.fillStyle=hz;x.fillRect(s,base-26,P,30);
+  const hz=x.createLinearGradient(0,base-30,0,base);hz.addColorStop(0,C.hz+'00');hz.addColorStop(1,C.hz+'bb');x.fillStyle=hz;x.fillRect(s,base-30,P,34);
   x.restore();
-  // white beaches in the coves, rocks on the points
-  for(let px=0;px<P;px+=2){const h=cb6RY(pts,px,P);if(h>-9){x.fillStyle='#f6f1df';x.fillRect(s+px,297.6,2.2,2.6)}else if(hash(px*.71+base)<.18){x.fillStyle=C.rk;x.fillRect(s+px,298.2,2.2,2)}}}
+  // white beaches in the coves
+  x.fillStyle='#f6f1df';for(let px=0;px<P;px+=2){const h=cb6RY(pts,px,P);if(h>-9)x.fillRect(s+px,297.6,2.2,2.6)}}
 const CB6H1=[[0,0],[60,-22],[120,-46],[170,-38],[230,-58],[300,-30],[360,-8],[420,-14],[470,-40],[520,-62],[580,-44],[640,-20],[720,0]],
   CB6H2=[[0,0],[50,-12],[110,-30],[150,-24],[210,-8],[280,-2],[330,-20],[390,-34],[450,-16],[560,0]];
 function cb6Hills(off){
-  cb6Blit(cb6Cache('h1',720,82,226,()=>{for(const s of[-720,0,720])cb6Hill(s,720,300,CB6H1,{top:'#6f9f86',bot:'#8db7a0',sh:'#4f7f6e',hi:'#cfe6d4',d:'#6a9882',l:'#80ad93',dry:'#9fb08e',hz:'#b6d6d0',rk:'#8f9a98',n:1.6,r:.6})}),off*.12,720);
-  cb6Blit(cb6Cache('h2',560,50,260,()=>{for(const s of[-560,0,560])cb6Hill(s,560,302,CB6H2,{top:'#3f8a42',bot:'#5c9c56',sh:'#2a6334',hi:'#d4efb0',d:'#33743a',l:'#55a04c',dry:'#a8a35e',hz:'#9cc8b4',rk:'#8a8274',n:1.5,r:.8})}),off*.18,560)}
+  cb6Blit(cb6Cache('h1',720,82,226,()=>{for(const s of[-720,0,720])cb6Hill(s,720,300,CB6H1,{top:'#7aa894',bot:'#9cc2b0',sh:'#4f7f74',hi:'#e2f2e6',hz:'#bcdcd6'})}),off*.12,720);
+  cb6Blit(cb6Cache('h2',560,50,260,()=>{for(const s of[-560,0,560])cb6Hill(s,560,302,CB6H2,{top:'#4e9a50',bot:'#6aae62',sh:'#2c6a3a',hi:'#d8f2b8',hz:'#a6d0bc'})}),off*.18,560)}
 // the turquoise water: deep royal blue out by the horizon, azure, then turquoise and glassy aqua over the white sand
 function cb6Sea(off){const sg=x.createLinearGradient(0,300,0,462);sg.addColorStop(0,'#0b4c98');sg.addColorStop(.1,'#1262b4');sg.addColorStop(.26,'#1a86cf');sg.addColorStop(.42,'#14a9d2');sg.addColorStop(.58,'#1fc6cf');sg.addColorStop(.74,'#4fdcd2');sg.addColorStop(.88,'#9aeedf');sg.addColorStop(1,'#cdf7ea');x.fillStyle=sg;x.fillRect(-20,300,W+40,170);
   // dark seagrass meadows where the bottom drops off, pale sand pockets in the shallows
@@ -3578,9 +3745,9 @@ function cb6Flamboyan(fx,by,sc){x.strokeStyle='#5a4030';x.lineWidth=3*sc;x.lineC
 // buganvilla spilling over walls and fences
 function cb6Bugan(bx,by,w,h,sd){for(let k=0;k<Math.round(w*h/14);k++){const ax=bx+hash(sd+k*1.31)*w,ay=by-hash(sd*2+k*2.17)*h*(1-Math.abs(ax-bx-w/2)/w*.6);x.fillStyle=hash(sd+k*3.7)<.3?'#3e8a36':k%3?'#e0309a':'#ff5ab8';x.beginPath();x.arc(ax,ay,1.3+hash(k*4.3+sd)*1.2,0,7);x.fill()}}
 // palms and the flamboyán seen over the rooftops of Dewey
-function cb6TownBack(tx0,by){for(const[a,i,s]of[[170,0,.62],[262,1,.7],[606,2,.66],[770,1,.6],[930,0,.62]]){const px=tx0+a;if(px<-90||px>W+90)continue;cb6Palm(px,by,i,s);const lean=[-.28,.22,-.12][i],tx=px+Math.sin(lean)*110*s,ty=by-118*s;nlOcc(()=>{x.beginPath();x.ellipse(tx,ty+4,26*s*1.4,12*s*1.4,0,0,7)})}
-  {const fx=tx0+484;if(fx>-60&&fx<W+60){cb6Flamboyan(fx,by,1);nlOcc(()=>{x.beginPath();x.ellipse(fx,by-48,38,16,0,0,7)})}}}
-function cb6TownFront(tx0,by){for(const[a,w,h]of[[138,8,16],[196,10,12],[562,10,20],[628,9,14],[697,8,18],[850,9,12]]){const bx=tx0+a;if(bx<-20||bx>W+20)continue;cb6Bugan(bx,by,w,h,a*.1);nlRect(bx,by-h,w,h)}}
+function cb6TownBack(tx0,by){for(const[a,i,s]of[[170,0,.62],[262,1,.7],[662,2,.66],[826,1,.6],[986,0,.62]]){const px=tx0+a;if(px<-90||px>W+90)continue;cb6Palm(px,by,i,s);const lean=[-.28,.22,-.12][i],tx=px+Math.sin(lean)*110*s,ty=by-118*s;nlOcc(()=>{x.beginPath();x.ellipse(tx,ty+4,26*s*1.4,12*s*1.4,0,0,7)})}
+  {const fx=tx0+540;if(fx>-60&&fx<W+60){cb6Flamboyan(fx,by,1);nlOcc(()=>{x.beginPath();x.ellipse(fx,by-48,38,16,0,0,7)})}}}
+function cb6TownFront(tx0,by){for(const[a,w,h]of[[138,8,16],[196,10,12],[618,10,20],[684,9,14],[753,8,18],[906,9,12]]){const bx=tx0+a;if(bx<-20||bx>W+20)continue;cb6Bugan(bx,by,w,h,a*.1);nlRect(bx,by-h,w,h)}}
 // the family boat, the Escape: a white Meridian flybridge motor yacht (drone shots 0205–0208), bow to the left
 function papiBoat(bx,by,anc){x.save();x.translate(bx,by);
   const hull=()=>{x.beginPath();x.moveTo(-11,-10.5);x.quadraticCurveTo(14,-9.6,50,-9);x.lineTo(52,-1.4);x.quadraticCurveTo(30,3.6,6,2.4);x.quadraticCurveTo(-5,1,-11,-10.5);x.closePath()};
@@ -3638,7 +3805,7 @@ function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
   cb6Hills(off);
   {const vx=wrap(820-off*.18,1400)-120;if(vx>-120&&vx<W+20)for(let k=0;k<11;k++){const a=vx+(k%6)*15+(k>5?8:0),b=286+(k>5?-8:0)+hash(k*2.3)*4;x.fillStyle='#f6f4ee';x.fillRect(a,b,10,5);x.fillStyle='#e8703a';x.fillRect(a-1,b-1.6,12,1.8);x.fillStyle='#9aa8b0';x.fillRect(a+2,b+2,6,.8)}}
   if(nlOn){const vx=wrap(820-off*.18,1400)-120;if(vx>-120&&vx<W+20)nlLit(()=>{for(let k=0;k<11;k++){const a=vx+(k%6)*15+(k>5?8:0),b=286+(k>5?-8:0)+hash(k*2.3)*4;if(hash(k*5.3)<.75){x.fillStyle='#ffe29a';x.fillRect(a+2,b+1.6,2,2);x.fillRect(a+6,b+1.6,2,2);glow(a+5,b+2.5,0,7,'#ffd98a99','#ffd98a00')}}})}
-  for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40;const cy=296-(i*13%17),r=5+(i%3)*2;for(let k=0;k<3;k++){const ax=sh+(k-1)*r*.7,ay=cy+(k===1?-r*.25:r*.15),rr=r*(k===1?.75:.6);x.fillStyle='#2c6a34';x.beginPath();x.arc(ax+.8,ay+.8,rr,0,7);x.fill();x.fillStyle=i%2?'#3f8a42':'#4f9a48';x.beginPath();x.arc(ax-.3,ay-.3,rr*.82,0,7);x.fill()}x.fillStyle='#7cc066';x.beginPath();x.arc(sh-r*.25,cy-r*.45,r*.28,0,7);x.fill()}
+  for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40;const cy=296-(i*13%17),r=5+(i%3)*2;x.fillStyle=i%2?'#3f8a46':'#4a964c';x.beginPath();for(let k=0;k<3;k++){const ax=sh+(k-1)*r*.7,ay=cy+(k===1?-r*.25:r*.15),rr=r*(k===1?.75:.6);x.moveTo(ax+rr,ay);x.arc(ax,ay,rr,0,7)}x.fill();x.fillStyle='#78bc68';x.beginPath();x.arc(sh-r*.25,cy-r*.42,r*.32,0,7);x.fill()}
   nlOcc(()=>{x.beginPath();for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40,r=5+(i%3)*2,cy=296-(i*13%17);x.moveTo(sh+r,cy);x.arc(sh,cy,r,0,7)}});
   // the sea: deep blue at the horizon, turquoise over sand, aqua at the shore
   cb6Sea(off);
@@ -3668,7 +3835,7 @@ function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
   cbOn.sabalo=false;{const P=1500,ph=t%P,cyc=(t/P)|0;if(ph<70&&mode!=='hurricane'){const sx=40+hash(cyc*3.7)*220;sabalo(sx,430+hash(cyc*1.9)*16,ph/70);cbOn.sabalo=ph>20}}
   for(let i=0;i<5;i++){const px=wrap(i*23+2200-off*.5,2900)-120;if(px>-20&&px<W+20){const h=26+hash(i*7)*16,tl=(hash(i*3)-.5)*.2;x.save();x.translate(px,440);x.rotate(tl);x.fillStyle='#4a3626';x.fillRect(-3.5,-h,7,h);x.fillStyle='rgba(196,98,40,.7)';x.fillRect(-1,-h+4,2,h*.6);x.fillStyle='#ffffff88';x.fillRect(-6,-1,12,1.4);if(i%2===0)tern(1,-h,i*.3);x.restore();nlRect(px-5,430-h,10,h+12)}}
   cbOn.hector=false;{const hx=wrap(1700-off*.55,3000)-100;if(hx>-90&&hx<W+40){hector(hx,418);cbOn.hector=hx>30&&hx<W-80;nlOcc(()=>{x.beginPath();x.rect(hx-38,406,90,20);x.rect(hx-16,368,32,40);x.rect(hx+8,346,24,32)});nlLit(()=>{glow(hx+25,hy0(),1,30,'#ffe9a0ee','#ffe9a000');x.fillStyle='#fff6c8';x.fillRect(hx+22.5,351,5,6)})}}
-  cbOn.dinghy=false;dkVis=false;{const dx=wrap(350-off*.55,3000)-130,t0=wrap(2600-streetX()*.85,4200)-900;const da=Math.min(...[-4200,0,4200].map(k=>cbGap(dx-70,dx+150,t0+k,t0+k+960)));if(dx>-150&&dx<W+20&&da>0){dkVis=da;x.save();x.globalAlpha*=da;dinghyDock(dx,404);dockDinghies(dx,404);x.restore();if(da>.5)nlRect(dx-3,345,149,60);nlLit(()=>{x.globalAlpha*=da;for(let k=0;k<11;k++){x.fillStyle='#fff0b0';x.beginPath();x.arc(dx+4+k*13,377+Math.sin(k*.9)*1.5,1.3,0,7);x.fill()}x.fillStyle='#ffd98a';for(let k=0;k<7;k++){const ax=dx+5+k*19.5;x.beginPath();x.moveTo(ax,398);x.lineTo(ax,387);x.arc(ax+6,387,6,Math.PI,0);x.lineTo(ax+12,398);x.fill()}x.fillRect(dx+98,353,15,10);x.fillRect(dx+118,353,15,10);x.fillStyle='#fff0b0';x.fillRect(dx-2,378,2,4);x.fillRect(dx+142,378,2,4);glow(dx-1,380,0,8,'#ffd98a99','#ffd98a00');glow(dx+143,380,0,8,'#ffd98a99','#ffd98a00')});cbOn.dinghy=da>.6&&dx>0&&dx<W-140}}
+  cbOn.dinghy=false;dkVis=false;{const dx=wrap(350-off*.55,3000)-130,t0=wrap(2600-streetX()*.85,4200)-900;const da=Math.min(...[-4200,0,4200].map(k=>cbGap(dx-70,dx+150,t0+k,t0+k+1016)));if(dx>-150&&dx<W+20&&da>0){dkVis=da;x.save();x.globalAlpha*=da;dinghyDock(dx,404);dockDinghies(dx,404);x.restore();if(da>.5)nlRect(dx-3,345,149,60);nlLit(()=>{x.globalAlpha*=da;for(let k=0;k<11;k++){x.fillStyle='#fff0b0';x.beginPath();x.arc(dx+4+k*13,377+Math.sin(k*.9)*1.5,1.3,0,7);x.fill()}x.fillStyle='#ffd98a';for(let k=0;k<7;k++){const ax=dx+5+k*19.5;x.beginPath();x.moveTo(ax,398);x.lineTo(ax,387);x.arc(ax+6,387,6,Math.PI,0);x.lineTo(ax+12,398);x.fill()}x.fillRect(dx+98,353,15,10);x.fillRect(dx+118,353,15,10);x.fillStyle='#fff0b0';x.fillRect(dx-2,378,2,4);x.fillRect(dx+142,378,2,4);glow(dx-1,380,0,8,'#ffd98a99','#ffd98a00');glow(dx+143,380,0,8,'#ffd98a99','#ffd98a00')});cbOn.dinghy=da>.6&&dx>0&&dx<W-140}}
   cbOn.turtle=false;{const tx=wrap(W+80-t*.32,1700)-60;if(tx>-40&&tx<W+40&&mode!=='hurricane'){
     // the turtle and the snorkeler swim farther out while they pass behind a tank, so the tanks never cover them
     const s5=streetX()*.85,near=(a,b)=>{const lo=tx-22,hi=tx+52;return Math.max(0,Math.min(1,(Math.min(hi-a,b-lo)+25)/25))},
@@ -3691,11 +3858,11 @@ function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
   nlRect(-20,463,W+40,GROUND-461);
   if(neneX!==null)neneFriends(neneX);
   // the town of Dewey: ferry dock, shops, the red drawbridge, the alcaldía, El Polvorín and the little airport
-  const tx0=wrap(2600-so,4200)-900,inTown=a=>[-4200,0,4200].some(k=>a>tx0+k-60&&a<tx0+k+960);cbOn.puente=false;cbOn.alcaldia=false;cbOn.museo=false;cbOn.aero=false;
-  cbOn.tacos=false;cbOn.carts=false;if(tx0>-960&&tx0<W+40){const by=476;x.fillStyle='#cfc8bb';x.fillRect(tx0-10,by-2,970,10);
-    cb6TownBack(tx0,by);ferryDock(tx0,by);cafePuerto(tx0+100,by);limeHouse(tx0+144,by);kokomo(tx0+204,by);arteKiosk(tx0+276,by);tacos(tx0+318,by);puenteDewey(tx0+388,by);alcaldiaCB(tx0+488,by);casaMadera(tx0+568,by);casaAzul(tx0+636,by);carritos(tx0+704,by);polvorin(tx0+784,by);aeropuerto(tx0+858,by);gcbTown(tx0,by);cb6TownFront(tx0,by);
-    const on=a=>a>20&&a<W-80;cbOn.tacos=on(tx0+318);cbOn.puente=on(tx0+388);cbOn.alcaldia=on(tx0+488);cbOn.carts=on(tx0+704);cbOn.museo=on(tx0+784);cbOn.aero=on(tx0+858);cartLX=tx0+704}else cartLX=-999
-  cbOn.horses=false;{const hx=wrap(1500-so*1.0+t*.15,3600)-160;const ha=Math.min(...[-4200,0,4200].map(k=>cbGap(hx,hx+110,tx0+k-60,tx0+k+960)));if(hx>-120&&hx<W+40&&ha>0&&mode!=='hurricane'){x.save();x.globalAlpha*=ha;const G=[['#5a3a24','#f4f1ea'],['#f0e8dc','#2b6fd8'],['#2a1a12','#f4f1ea'],['#a8784a','#e8508a']];G.forEach(([c,r],k)=>caballo(hx+k*28,468+(k%2)*3,c,r,t/7+k*1.7,k));x.restore();cbOn.horses=ha>.6&&hx>20&&hx<W-110}}
+  const tx0=wrap(2600-so,4200)-900,inTown=a=>[-4200,0,4200].some(k=>a>tx0+k-60&&a<tx0+k+1016);cbOn.puente=false;cbOn.alcaldia=false;cbOn.museo=false;cbOn.aero=false;
+  cbOn.tacos=false;cbOn.carts=false;if(tx0>-1016&&tx0<W+40){const by=476;x.fillStyle='#cfc8bb';x.fillRect(tx0-10,by-2,1026,10);
+    cb6TownBack(tx0,by);ferryDock(tx0,by);cafePuerto(tx0+100,by);limeHouse(tx0+144,by);kokomo(tx0+204,by);arteKiosk(tx0+276,by);tacos(tx0+318,by);puenteDewey(tx0+388,by);alcaldiaCB(tx0+544,by);casaMadera(tx0+624,by);casaAzul(tx0+692,by);carritos(tx0+760,by);polvorin(tx0+840,by);aeropuerto(tx0+914,by);gcbTown(tx0,by);cb6TownFront(tx0,by);
+    const on=a=>a>20&&a<W-80;cbOn.tacos=on(tx0+318);cbOn.puente=on(tx0+420);cbOn.alcaldia=on(tx0+544);cbOn.carts=on(tx0+760);cbOn.museo=on(tx0+840);cbOn.aero=on(tx0+914);cartLX=tx0+760}else cartLX=-999
+  cbOn.horses=false;{const hx=wrap(1500-so*1.0+t*.15,3600)-160;const ha=Math.min(...[-4200,0,4200].map(k=>cbGap(hx,hx+110,tx0+k-60,tx0+k+1016)));if(hx>-120&&hx<W+40&&ha>0&&mode!=='hurricane'){x.save();x.globalAlpha*=ha;const G=[['#5a3a24','#f4f1ea'],['#f0e8dc','#2b6fd8'],['#2a1a12','#f4f1ea'],['#a8784a','#e8508a']];G.forEach(([c,r],k)=>caballo(hx+k*28,468+(k%2)*3,c,r,t/7+k*1.7,k));x.restore();cbOn.horses=ha>.6&&hx>20&&hx<W-110}}
   // the tank at the water's edge
   cbOn.tank=false;{const kx=wrap(900-so,2400)-120;if(kx>-110&&kx<W+20&&!inTown(kx)&&!inTown(kx+100)){tanque(kx,470);nlRect(kx-4,432,108,40);cbOn.tank=kx>20&&kx<W-100}}
   // the second tank, rustier, half hidden in the brush behind the tree line
@@ -3703,7 +3870,7 @@ function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
     // the sea is up to its tracks: water over the bottom and foam slapping its sides
     x.fillStyle='rgba(120,226,214,.9)';x.beginPath();x.moveTo(kx-6,447);for(let q=0;q<=74;q+=4)x.lineTo(kx-6+q,447+Math.sin(q/6+t/14)*.8);x.lineTo(kx+68,454);x.lineTo(kx-6,454);x.fill();x.fillStyle='#ffffffcc';x.beginPath();x.ellipse(kx-3+Math.sin(t/22)*2,448,8,1.6,0,0,7);x.ellipse(kx+63+Math.sin(t/19)*2,448,9,1.8,0,0,7);x.fill();x.strokeStyle='#ffffff99';x.lineWidth=.8;x.beginPath();x.moveTo(kx,449);x.lineTo(kx+60,449);x.stroke();nlRect(kx-4,424,66,28);cbOn.tank2=kx>20&&kx<W-80}}
   // palms and sea grape along the back of the sand, umbrellas and people
-  for(let i=0;i<3;i++){const px=wrap(i*300+120-so*.7,900)-80;if(px>-80&&px<W+80){const fa=Math.min(1,...[-4200,0,4200].map(k=>{const l=tx0+k-40,r=tx0+k+940;return px<l?(l-px)/70:px>r?(px-r)/70:0}),...(()=>{const dx=wrap(350-off*.55,3000)-130,ex=wrap(700-off*.4,2300)-4;return [cbGap(px-34,px+34,dx-70,dx+150),cbGap(px-34,px+34,ex-20,ex+70)]})());if(fa>.01){x.save();x.globalAlpha*=fa;cb6Palm(px,478,i);x.restore();if(fa>.5)nlOcc(()=>{const tx=px+Math.sin([-.28,.22,-.12][i%3])*110;x.beginPath();x.moveTo(px-3,478);x.lineTo(tx-3,360);x.lineTo(tx+3,360);x.lineTo(px+3,478);x.closePath();x.moveTo(tx+38,358);x.ellipse(tx,358,38,18,0,0,7)})}}}
+  for(let i=0;i<3;i++){const px=wrap(i*300+120-so*.7,900)-80;if(px>-80&&px<W+80){const fa=Math.min(1,...[-4200,0,4200].map(k=>{const l=tx0+k-40,r=tx0+k+996;return px<l?(l-px)/70:px>r?(px-r)/70:0}),...(()=>{const dx=wrap(350-off*.55,3000)-130,ex=wrap(700-off*.4,2300)-4;return [cbGap(px-34,px+34,dx-70,dx+150),cbGap(px-34,px+34,ex-20,ex+70)]})());if(fa>.01){x.save();x.globalAlpha*=fa;cb6Palm(px,478,i);x.restore();if(fa>.5)nlOcc(()=>{const tx=px+Math.sin([-.28,.22,-.12][i%3])*110;x.beginPath();x.moveTo(px-3,478);x.lineTo(tx-3,360);x.lineTo(tx+3,360);x.lineTo(px+3,478);x.closePath();x.moveTo(tx+38,358);x.ellipse(tx,358,38,18,0,0,7)})}}}
   for(let i=0;i<4;i++){const ux=wrap(i*230+40-so,920)-60;if(ux>-40&&ux<W+40&&!inTown(ux))sombrillaPlaya(ux,478,i,['#c79a6e','#5a3620','#f0c8a0','#8a5a3a'][i%4])}
   // the wooden beach sign at the back of the sand
   {const px=wrap(560-so,2400)-60;if(px>-50&&px<W+20&&!inTown(px)&&!inTown(px+40))gcbBeachSign(px,478)}
@@ -3727,11 +3894,61 @@ function tacos(tx,by){const Y='#f5b21a',T='#2ec4c0';x.fillStyle=Y;x.fillRect(tx,
   x.fillStyle='#f4f1ea';x.beginPath();x.arc(tx+32,by-20,4.6,0,7);x.fill();x.strokeStyle='#c83a2a';x.lineWidth=.8;x.beginPath();x.arc(tx+32,by-20,3.6,0,7);x.stroke();x.fillStyle='#c83a2a';x.font='700 2.2px Fredoka,sans-serif';x.fillText('ZACO',tx+32,by-20.4);
   x.fillStyle='#7ae0d8';x.fillRect(tx+3,by-11,58,1.8);x.fillRect(tx+3,by-4,58,1.6);for(let b=tx+7;b<tx+60;b+=3.2){if(b>tx+20&&b<tx+25||b>tx+40&&b<tx+45)continue;x.beginPath();x.ellipse(b,by-7,1,2.4,0,0,7);x.fill()}
   x.fillStyle='#2e8a3a';x.beginPath();x.ellipse(tx+12,by-2,4,3,0,0,7);x.fill();x.fillStyle='#b8574a';x.fillRect(tx+9,by-3,6,3)}
-function puenteDewey(px,by){x.fillStyle='#3fb8c0';x.fillRect(px+6,by-4,78,10);x.fillStyle='#ffffff66';x.fillRect(px+20,by,20,1);x.fillRect(px+54,by+3,18,1);
-  x.fillStyle='#9a9a9a';x.fillRect(px+2,by-10,86,4);
-  const tw=(tx)=>{x.fillStyle='#e2452a';x.fillRect(tx,by-70,4,60);x.fillRect(tx+12,by-70,4,60);x.strokeStyle='#f4f1ea';x.lineWidth=1.1;x.beginPath();for(let y=by-68;y<by-12;y+=8){x.moveTo(tx+4,y);x.lineTo(tx+12,y+8);x.moveTo(tx+12,y);x.lineTo(tx+4,y+8)}x.stroke();x.fillStyle='#f4f1ea';for(let y=by-66;y<by-10;y+=16)x.fillRect(tx,y,4,3)};
-  tw(px+4);tw(px+70);x.fillStyle='#e2452a';x.fillRect(px+2,by-76,86,6);x.fillStyle='#fffaf0';x.fillRect(px+24,by-84,42,7);x.fillStyle='#c8341e';x.fillRect(px+30,by-77,1.2,1);x.fillRect(px+59,by-77,1.2,1);x.font='800 4.2px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PUENTE LEVADIZO',px+45,by-80.4,40);x.fillRect(px+2,by-62,86,3);x.strokeStyle='#f4f1ea';x.lineWidth=1;x.beginPath();for(let k=0;k<10;k++){x.moveTo(px+4+k*8.4,by-70);x.lineTo(px+8+k*8.4,by-62)}x.stroke();
-  x.strokeStyle='#5a5a5a';x.lineWidth=.6;x.beginPath();x.moveTo(px+20,by-62);x.lineTo(px+20,by-10);x.moveTo(px+70,by-62);x.lineTo(px+70,by-10);x.stroke()}
+// El puente levadizo de Dewey: a vertical-lift bridge over the canal (Canal Luis Peña) that joins Ensenada Honda with the bay.
+// Two pairs of tall red-and-white lattice towers joined at the top by a red truss, counterweights and sheaves up top,
+// the lift span with its white railing low over the water, concrete canal walls, and lanchas passing underneath.
+function puenteDewey(px,by){const R='#d8392a',RD='#a82a20',Wt='#f7f3ea',dy=by-30,ty=by-164,nav=nv_navidad();
+  // the canal, from the bay at the back to the street, between concrete walls
+  {const wg=x.createLinearGradient(0,455,0,by+8);wg.addColorStop(0,'#1f9fc0');wg.addColorStop(1,'#3fc8c4');x.fillStyle=wg;x.beginPath();x.moveTo(px+42,455);x.lineTo(px+108,455);x.lineTo(px+122,by+8);x.lineTo(px+28,by+8);x.fill();
+    x.fillStyle='#e6e1d6';x.beginPath();x.moveTo(px+32,455);x.lineTo(px+40,455);x.lineTo(px+20,by+8);x.lineTo(px+8,by+8);x.fill();x.beginPath();x.moveTo(px+110,455);x.lineTo(px+118,455);x.lineTo(px+142,by+8);x.lineTo(px+130,by+8);x.fill();
+    x.fillStyle='#8f8a80';x.beginPath();x.moveTo(px+40,455);x.lineTo(px+44,457);x.lineTo(px+30,by+8);x.lineTo(px+20,by+8);x.fill();x.beginPath();x.moveTo(px+110,455);x.lineTo(px+106,457);x.lineTo(px+120,by+8);x.lineTo(px+130,by+8);x.fill();
+    x.strokeStyle='#3f7a6a';x.lineWidth=1;x.beginPath();x.moveTo(px+43.4,458);x.lineTo(px+29,by+7);x.moveTo(px+106.6,458);x.lineTo(px+121,by+7);x.stroke();
+    x.fillStyle='#ffffff66';for(let k=0;k<5;k++){const q=((t*.004+k/5)%1),y=456+q*(by-452),hw=(32+q*14)*.5;x.fillRect(px+75-hw*.6+Math.sin(k*2.1)*hw*.3,y,hw*.5,.8)}}
+  // a lancha going up and down the canal, under the span
+  {const u=(Math.sin(t/260)+1)/2,s=.42+.5*u,bx=px+75+Math.sin(t/170)*5*u,bb=458+u*(by+3-458);
+    x.fillStyle='#ffffff99';x.beginPath();x.ellipse(bx,bb,12*s,1.6*s,0,0,7);x.fill();
+    x.fillStyle='#f4f4f0';x.beginPath();x.moveTo(bx-9*s,bb-5*s);x.lineTo(bx+9*s,bb-5*s);x.lineTo(bx+6*s,bb);x.lineTo(bx-6*s,bb);x.fill();x.fillStyle='#2b6fd8';x.fillRect(bx-8.4*s,bb-3.8*s,16.8*s,1.3*s);
+    x.fillStyle='#3a3a3a';x.fillRect(bx-7*s,bb-13*s,.9*s,8*s);x.fillRect(bx+6.1*s,bb-13*s,.9*s,8*s);x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(bx-8.4*s,bb-12*s);x.quadraticCurveTo(bx,bb-16*s,bx+8.4*s,bb-12*s);x.fill();
+    x.fillStyle='#6a4026';x.beginPath();x.arc(bx-2*s,bb-8.4*s,1.7*s,0,7);x.fill();x.fillStyle='#f2a13a';x.fillRect(bx-3.8*s,bb-7*s,3.6*s,2.2*s);x.fillStyle='#8a5a3a';x.beginPath();x.arc(bx+3*s,bb-8*s,1.6*s,0,7);x.fill();x.fillStyle='#e8508a';x.fillRect(bx+1.4*s,bb-6.8*s,3.2*s,2*s)}
+  // one lattice tower: banded red-and-white legs, white and red cross-bracing, a concrete counterweight and the sheave on top
+  const tw=(x0,y0,y1,w,dk)=>{const r=dk?'#b0362a':R,wh=dk?'#dcd6ca':Wt,n=Math.round((y1-y0)/11),ph=(y1-y0)/n;
+    x.lineWidth=1.1;for(let k=0;k<n;k++){const a=y0+k*ph;x.strokeStyle=k%2?r:wh;x.beginPath();x.moveTo(x0+2,a);x.lineTo(x0+w-2,a+ph);x.moveTo(x0+w-2,a);x.lineTo(x0+2,a+ph);x.stroke()}
+    x.fillStyle=dk?'#8a857c':'#a8a39a';x.fillRect(x0+3,y0+16,w-6,20);x.fillStyle=dk?'#a09a90':'#c4bfb4';x.fillRect(x0+3,y0+16,w-6,2);
+    x.fillStyle=r;for(let k=0;k<=n;k++)x.fillRect(x0,y0+k*ph-.8,w,1.6);x.fillRect(x0,y0,2.6,y1-y0);x.fillRect(x0+w-2.6,y0,2.6,y1-y0);
+    x.fillStyle=wh;for(let k=1;k<n;k+=2){x.fillRect(x0,y0+k*ph+1,2.6,ph-2);x.fillRect(x0+w-2.6,y0+k*ph+1,2.6,ph-2)}
+    x.fillStyle='rgba(40,10,10,.2)';x.fillRect(x0+w-1.2,y0,1.2,y1-y0);
+    x.fillStyle=r;x.fillRect(x0-1,y0-6,w+2,6);x.fillStyle=dk?'#3a3a40':'#4a4a52';x.beginPath();x.arc(x0+w/2,y0-6,4,Math.PI,0);x.fill();x.fillStyle='#9a9aa2';x.beginPath();x.arc(x0+w/2,y0-6,1.4,0,7);x.fill();
+    x.fillStyle='#c9c2b4';x.fillRect(x0-2,y1-3,w+4,3)};
+  // the top truss: red chords, white Warren lattice
+  const truss=(l,r,y,dk)=>{x.fillStyle=dk?'#b0362a':R;x.fillRect(l,y,r-l,3);x.fillRect(l,y+11,r-l,3);for(let q=l;q<=r;q+=16)x.fillRect(q,y,1.6,14);x.strokeStyle=dk?'#dcd6ca':Wt;x.lineWidth=1.3;x.beginPath();for(let q=l;q<=r-8;q+=8){x.moveTo(q,y+3);x.lineTo(q+4,y+11);x.lineTo(q+8,y+3)}x.stroke()};
+  // back pair of towers and their truss (farther, a touch darker)
+  tw(px+13,ty-4,by-6,16,1);tw(px+127,ty-4,by-6,16,1);truss(px+9,px+147,ty-4,1);
+  // abutments and the approach ramps
+  x.fillStyle='#c9c2b4';x.fillRect(px+2,dy,28,by-dy);x.fillRect(px+120,dy,28,by-dy);x.fillStyle='#b3ac9e';x.fillRect(px+2,dy,28,2);x.fillRect(px+120,dy,28,2);
+  x.fillStyle='#b3ac9e';x.fillRect(px+24,dy+7,6,by-dy-7);x.fillRect(px+120,dy+7,6,by-dy-7);
+  x.fillStyle='#9a958c';x.beginPath();x.moveTo(px-6,by-1);x.lineTo(px+4,dy);x.lineTo(px+4,by-1);x.fill();x.beginPath();x.moveTo(px+156,by-1);x.lineTo(px+146,dy);x.lineTo(px+146,by-1);x.fill();
+  // the lift span: road deck on a red plate girder
+  x.fillStyle='#6a6660';x.fillRect(px+2,dy-1.6,146,1.8);x.fillStyle=R;x.fillRect(px+18,dy,114,7);x.fillStyle=RD;x.fillRect(px+18,dy+5,114,2);x.fillStyle='#ffffff55';for(let k=0;k<13;k++)x.fillRect(px+22+k*8.8,dy+1,1,4);
+  // a golf cart crossing the bridge, of course
+  {const cx=px+wrap(t*.35,520)-120;if(cx>px+2&&cx<px+136){x.fillStyle=['#f4f4f0','#e8508a','#2ec4c0'][((t*.35/520)|0)%3];x.fillRect(cx,dy-7,12,5);x.fillStyle='#f4f4f0';x.fillRect(cx-.5,dy-12,11,1.4);x.fillStyle='#3a3a3a';x.fillRect(cx+1,dy-11,.8,4);x.fillRect(cx+9,dy-11,.8,4);x.fillStyle='#6a4026';x.beginPath();x.arc(cx+5,dy-8.6,1.4,0,7);x.fill();x.fillStyle='#1a1a1e';x.beginPath();x.arc(cx+2.5,dy-1.8,1.5,0,7);x.arc(cx+9.5,dy-1.8,1.5,0,7);x.fill()}}
+  // white railing with a red top rail
+  x.fillStyle=Wt;for(let k=0;k<=25;k++)x.fillRect(px+4+k*5.7,dy-6.4,1,5.2);x.fillStyle=R;x.fillRect(px+4,dy-7.4,143,1.5);x.fillRect(px+4,dy-3.8,143,.9);
+  // the lift cables from the sheaves down to the corners of the span
+  x.strokeStyle='#3a3a40';x.lineWidth=.7;x.beginPath();for(const c of[px+26,px+124]){x.moveTo(c,ty-2);x.lineTo(c,dy)}x.stroke();
+  // front pair of towers and the top truss
+  tw(px+8,ty,by-1,16,0);tw(px+122,ty,by-1,16,0);truss(px+4,px+142,ty,0);
+  x.fillStyle='#fffaf0';x.beginPath();x.roundRect(px+50,ty-11,46,9,1.5);x.fill();x.fillStyle='#c8341e';x.fillRect(px+60,ty-2,1.2,2);x.fillRect(px+85,ty-2,1.2,2);x.font='800 4.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PUENTE LEVADIZO',px+73,ty-6.4,42);
+  // Navidad: a string of bulbs along the truss and the railing
+  const NB=['#ff4a4a','#ffd23d','#3ad06a','#5aa9ff','#ff8ad8'],bulbs=[];if(nav){for(let q=px+6;q<px+142;q+=6)bulbs.push([q,ty+15.4+Math.sin((q-px)/9)*.8]);for(let q=px+6;q<px+146;q+=6)bulbs.push([q,dy-8.6])}
+  bulbs.forEach(([a,b],k)=>{x.fillStyle=NB[k%5];x.fillRect(a-.7,b-.7,1.4,1.6)});
+  // what the bridge hides from lights behind it
+  nlRect(px+4,ty-11,142,25);nlRect(px+2,dy-8,146,by-dy+8);for(const c of[px+8,px+21.4,px+122,px+135.4])nlRect(c,ty,2.6,by-ty);nlRect(px+8,ty+16,16,20);nlRect(px+122,ty+16,16,20);
+  nlLit(()=>{
+    // the red aviation lights on top, blinking; the sodium lamps under the truss
+    const on=(t%90)<60;for(const c of[px+16,px+130]){x.fillStyle='#ff3a2a';if(on){x.beginPath();x.arc(c,ty-11,1.4,0,7);x.fill();glow(c,ty-11,0,9,'#ff3a2aaa','#ff3a2a00')}}
+    for(const c of[px+48,px+102]){x.fillStyle='#ffe6a8';x.fillRect(c-2,ty+14,4,1.4);glow(c,ty+17,0,16,'#ffd98a77','#ffd98a00')}
+    if(bulbs.length)bulbs.forEach(([a,b],k)=>{const c=NB[(k+((t/30)|0))%5];x.fillStyle=c;x.beginPath();x.arc(a,b,1.1,0,7);x.fill();glow(a,b,0,4,c+'aa',c+'00')});
+    x.fillStyle='#ffd98a';x.globalAlpha*=.45;const u=(Math.sin(t/260)+1)/2;x.beginPath();x.arc(px+75+Math.sin(t/170)*5*u,458+u*(by+3-458)-3,1.2,0,7);x.fill()})}
 function alcaldiaCB(ax,by){const P='#f4b8a8',Y='#f2d64a';x.fillStyle='#b8574a';for(let k=0;k<4;k++)x.fillRect(ax+20+k*2,by-3-k*3,30-k*4,3);
   x.fillStyle=P;x.fillRect(ax,by-56,70,44);x.fillStyle=Y;x.fillRect(ax-2,by-58,74,3);x.fillRect(ax-2,by-14,74,2);x.beginPath();x.moveTo(ax+14,by-44);x.quadraticCurveTo(ax+35,by-52,ax+56,by-44);x.lineTo(ax+56,by-42);x.quadraticCurveTo(ax+35,by-50,ax+14,by-42);x.fill();x.beginPath();x.arc(ax+35,by-50,2.6,0,7);x.fill();
   x.fillStyle='#c89a2a';x.font='700 5.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('ALCALDÍA',ax+35,by-38);
@@ -3874,16 +4091,16 @@ function gcbPerson(px,by,k,f){const s=['#f2cda8','#d9a47a','#a8703f','#6a4026','
   if(f){x.fillStyle='#f2c230';x.fillRect(px-2.5,by-15.8,.7,.9);x.fillRect(px+1.8,by-15.8,.7,.9);x.strokeStyle='#5a3a24';x.lineWidth=.4;x.beginPath();x.moveTo(px-1.6,by-14);x.lineTo(px+3.2,by-9);x.stroke();x.fillStyle=['#f4e6c8','#c8743a','#2b6fd8','#e8c84a'][k%4];x.fillRect(px+2.4,by-9.6,2.6,2.6)}}
 // Dewey street life: lamp posts (the night bulbs used to float), a street sign, townsfolk; then the lit windows on their real panes
 function gcbTown(tx0,by){const L=[];
-  const LX=[98,141,201,272,314,430,484,563,632,700,776,848];for(let k=0;k<12;k++){const lx=tx0+LX[k],b0=k===5?by-10:by;if(lx<-10||lx>W+10)continue;x.fillStyle='#2a4a3a';x.fillRect(lx-.7,by-33,1.4,b0-by+33);x.fillRect(lx-1.6,b0-1.6,3.2,1.6);x.fillRect(lx-.7,by-34,4.4,1);x.fillStyle='#e8e4d8';x.beginPath();x.moveTo(lx+1.6,by-33);x.lineTo(lx+5.4,by-33);x.lineTo(lx+4.8,by-31);x.lineTo(lx+2.2,by-31);x.fill();L.push(['l',lx+3.5,by-31.4]);
+  const LX=[98,141,201,272,314,463,540,619,688,756,832,904];for(let k=0;k<12;k++){const lx=tx0+LX[k],b0=k===5?by-30:by;if(lx<-10||lx>W+10)continue;x.fillStyle='#2a4a3a';x.fillRect(lx-.7,b0-33,1.4,33);x.fillRect(lx-1.6,b0-1.6,3.2,1.6);x.fillRect(lx-.7,b0-34,4.4,1);x.fillStyle='#e8e4d8';x.beginPath();x.moveTo(lx+1.6,b0-33);x.lineTo(lx+5.4,b0-33);x.lineTo(lx+4.8,b0-31);x.lineTo(lx+2.2,b0-31);x.fill();L.push(['l',lx+3.5,b0-31.4]);
     if(k===4){x.fillStyle='#1f7a4a';x.fillRect(lx-14,by-27,28,5);x.fillStyle='#fff';x.font='800 3.2px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('C. PEDRO MÁRQUEZ',lx,by-24.4,27)}}
   // café sandwich board, the kiosk's hanging hammocks for sale
   {const a=tx0+136;x.fillStyle='#5a3a24';x.beginPath();x.moveTo(a,by);x.lineTo(a+2,by-9);x.lineTo(a+6,by-9);x.lineTo(a+8,by);x.fill();x.fillStyle='#2a2a2a';x.fillRect(a+2,by-8,4,6.4);x.fillStyle='#f4f1ea';x.fillRect(a+2.6,by-7,2.8,.6);x.fillRect(a+2.6,by-5.6,2,.6);x.fillRect(a+2.6,by-4.2,2.6,.6)}
   // the windows that light up at night: [x, y, w, h] on each building's real panes
   const P=[[tx0+5,by-24,7,3],[tx0+29,by-24,7,3],[tx0+41,by-24,7,3],[tx0+152,by-52,9,12],[tx0+182,by-52,9,12],[tx0+166,by-48,10,14],[tx0+210,by-46,12,12],[tx0+229,by-46,12,12],[tx0+248,by-46,12,12],[tx0+210,by-12,10,7],
-    [tx0+279.5,by-28,7,16],[tx0+323,by-55,10,10],[tx0+364,by-54,10,10],[tx0+364,by-27,8,14],[tx0+498,by-30,12,16],[tx0+536,by-30,12,16],[tx0+588,by-54,10,14],[tx0+664,by-57,26,15],[tx0+664,by-36,26,15],[tx0+666,by-14,10,12],[tx0+794,by-20,4,6],[tx0+832,by-20,4,6],[tx0+892,by-17,5,15],[tx0+899,by-17,5,15]];
+    [tx0+279.5,by-28,7,16],[tx0+323,by-55,10,10],[tx0+364,by-54,10,10],[tx0+364,by-27,8,14],[tx0+554,by-30,12,16],[tx0+592,by-30,12,16],[tx0+644,by-54,10,14],[tx0+720,by-57,26,15],[tx0+720,by-36,26,15],[tx0+722,by-14,10,12],[tx0+850,by-20,4,6],[tx0+888,by-20,4,6],[tx0+948,by-17,5,15],[tx0+955,by-17,5,15]];
   P.forEach((r,k)=>{if(hash(k*3.7+1.3)>.22&&r[0]>-30&&r[0]<W+30)L.push(['w',...r])});
   // a few people out and about
-  const F=[[tx0+30,0,1],[tx0+126,1,0],[tx0+296,2,1],[tx0+356,3,0],[tx0+560,4,1],[tx0+616,5,0],[tx0+768,6,1],[tx0+930,7,0]];
+  const F=[[tx0+30,0,1],[tx0+126,1,0],[tx0+296,2,1],[tx0+356,3,0],[tx0+616,4,1],[tx0+672,5,0],[tx0+824,6,1],[tx0+986,7,0]];
   nlLit(()=>{for(const l of L){if(l[0]==='l'){x.fillStyle='#fff6c8';x.fillRect(l[1]-1.4,l[2],2.8,1.2);glow(l[1],l[2]+2,0,15,'#ffe0a0aa','#ffe0a000')}else{const[,a,b,w,h]=l;x.fillStyle='#ffd98a';x.fillRect(a,b,w,h);x.fillStyle='#fff0c0';x.fillRect(a+w*.2,b+h*.2,w*.6,h*.4);glow(a+w/2,b+h/2,0,Math.max(w,h)*.9+4,'#ffd98a88','#ffd98a00')}}
     if(cartLX>-90&&cartLX<W+20)for(let k=0;k<8;k++){const q=k/7,bx=cartLX-6+72*q,y=by-50+Math.sin(q*Math.PI)*5+1.2;glow(bx,y,0,6,'#fff0b0ee','#fff0b000')}});
   for(const[px,k,f]of F)if(px>-10&&px<W+10){gcbPerson(px,by+4,k,f);nlRect(px-4,by-16,8,20)}}
@@ -4511,6 +4728,103 @@ function pcHouse(hx,by,w,h,c,tr,sd,shut){// a criollo house of the centro: paste
   if(hash(sd*3.3)>.5)for(let q=hx+3;q<hx+w-2;q+=w/3){x.fillStyle=tr;x.fillRect(q,by-h-6,2.4,3);x.beginPath();x.arc(q+1.2,by-h-6.6,1.4,0,7);x.fill()}
   const n=Math.max(1,Math.round(w/12)),sp=w/n;for(let k=0;k<n;k++){const wx=hx+k*sp+sp/2;for(const fy of[by-h+8,by-h/2+5]){x.fillStyle=tr;x.beginPath();x.roundRect(wx-4,fy-1,8,h/2-10,[4,4,0,0]);x.fill();x.fillStyle=shut;x.beginPath();x.roundRect(wx-3,fy,6,h/2-12,[3,3,0,0]);x.fill();x.fillStyle='#00000030';x.fillRect(wx-.3,fy+2,.6,h/2-14);pcWin(wx-3,fy+3,6,h/2-15)}
     x.strokeStyle='#1a1a1e';x.lineWidth=.6;x.beginPath();const ry=by-h/2+h/2-14;x.moveTo(wx-5,ry);x.lineTo(wx+5,ry);for(let q=wx-4.5;q<=wx+5;q+=1.6){x.moveTo(q,ry);x.lineTo(q,ry+4)}x.stroke()}pcP_house(hx,by,w,h,c,tr,sd)}
+// King's Cream, "Los Chinos", on Calle Marina across from the Parque de Bombas since the 60s: a tiny storefront with the tubs right at the counter
+function pcKings(cx,by){const l=cx-22,w=44,h=52,Bu='#a8d8ea',Wt='#fbf8f0',R='#d42a2e';pcCut(l-2,by-h-8,w+4,h+8);
+  x.fillStyle=Bu;x.fillRect(l,by-h,w,h-22);pcP_houseWall(l,by-22,w,h-22,Bu);x.fillStyle=Wt;x.fillRect(l-1,by-h-3,w+2,4);x.fillRect(l-1,by-h-8,w+2,1.6);for(let q=l+1;q<l+w-1;q+=2.6)x.fillRect(q,by-h-6.6,1.2,3.6);x.fillRect(l,by-h,3,h);x.fillRect(l+w-3,by-h,3,h);x.fillStyle='#00000018';x.fillRect(l,by-h+1,w,2);
+  for(const wx of[l+12,l+32]){x.fillStyle=Wt;x.beginPath();x.roundRect(wx-5,by-h+6,10,19,[5,5,0,0]);x.fill();x.fillStyle='#2f6a5a';x.beginPath();x.roundRect(wx-4,by-h+7,8,17,[4,4,0,0]);x.fill();x.fillStyle='#00000030';for(let y=by-h+11;y<by-h+23;y+=1.6)x.fillRect(wx-3.4,y,6.8,.5);x.fillRect(wx-.3,by-h+7,.6,17);pcWin(wx-4,by-h+10,8,14)}
+  x.fillStyle='#1a1a1e';x.fillRect(l+3,by-h+19,w-6,.8);for(let q=l+3.6;q<l+w-3;q+=1.6)x.fillRect(q,by-h+19,.45,5);x.fillRect(l+3,by-h+23.6,w-6,.6);
+  // the storefront: white wall, the sign with its crown, the open counter with the tubs
+  x.fillStyle=Wt;x.fillRect(l,by-22,w,22);x.fillStyle='#e8e2d4';x.fillRect(l,by-3,w,3);
+  x.fillStyle='#ffffff';x.beginPath();x.roundRect(l+2,by-31,w-4,9,1.4);x.fill();x.strokeStyle=R;x.lineWidth=.9;x.stroke();
+  x.fillStyle='#e8b818';x.beginPath();x.moveTo(l+5,by-24.6);x.lineTo(l+5,by-28.4);x.lineTo(l+6.6,by-26.8);x.lineTo(l+7.6,by-29);x.lineTo(l+8.6,by-26.8);x.lineTo(l+10.2,by-28.4);x.lineTo(l+10.2,by-24.6);x.fill();
+  x.fillStyle=R;x.font='800 4.5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText("KING'S CREAM",cx+3.4,by-26.4);
+  x.fillStyle='#3a6ad0';x.font='700 3.2px Fredoka,sans-serif';x.fillText('HELADOS',cx,by-19.4);
+  x.fillStyle='#2a3238';x.fillRect(l+4,by-17,w-8,12);nlLit(()=>{x.fillStyle='rgba(226,255,244,.5)';x.fillRect(l+4,by-17,w-8,12)});
+  x.fillStyle='#d8dde0';x.fillRect(l+4,by-8,w-8,3);x.fillStyle='#9aa4aa';x.fillRect(l+4,by-5.4,w-8,.6);
+  const TB=['#fbf6e8','#f4d860','#f2a040','#f6a8b8','#7a4a2a','#bfe3c0'];TB.forEach((c,k)=>{const tx=l+7+k*5.6;x.fillStyle='#b8c0c4';x.fillRect(tx-2.2,by-10.4,4.4,2.6);x.fillStyle=c;x.beginPath();x.ellipse(tx,by-10.4,2.2,1,0,0,7);x.fill()});
+  for(const tx of[l+10,l+24,l+34]){x.fillStyle='#e8c890';x.beginPath();x.moveTo(tx-1.2,by-13.6);x.lineTo(tx+1.2,by-13.6);x.lineTo(tx,by-10.8);x.fill()}
+  x.fillStyle=R;for(let q=l+4;q<l+w-4;q+=4){x.beginPath();x.moveTo(q,by-17);x.lineTo(q+4,by-17);x.lineTo(q+2,by-15);x.fill()}
+  pcLt(cx,by-10,18,'#e8fff4');
+  if(XMAS){const C=['#ff3030','#30e060','#ffd040','#40a0ff'];for(let k=0;k<9;k++){const bx=l+3+k*(w-6)/8,bb=by-31.8+Math.sin(k/8*Math.PI)*1.2;x.fillStyle=C[k%4];x.beginPath();x.arc(bx,bb,.9,0,7);x.fill();pcLt(bx,bb,4,C[k%4])}}
+  pcP_bench(cx+18,by);if(cx>40&&cx<W-40)pcOn.kings=true}
+// Casa Alcaldía, on the south side of the plaza since the 1840s: two floors of arches and balconies, the 1877 clock in the middle with its bell on top
+function pcAlcaldia(cx,by){const l=cx-55,w=110,h=54,Wt='#f6f1e6',Tr='#ffffff',Sh='#d8d0c0',Dw='#3e5a4a';pcCut(l-2,by-h-6,w+4,h+6);pcCut(cx-16,by-h-30,32,30);
+  x.fillStyle=Wt;x.fillRect(l,by-h,w,h);x.fillStyle=Sh;x.fillRect(l,by-h/2-1,w,1.6);x.fillRect(l,by-4,w,4);
+  x.fillStyle=Tr;x.fillRect(l-2,by-h-3,w+4,4);x.fillStyle='#00000014';x.fillRect(l,by-h+1,w,2);
+  // balustrade along the top
+  x.fillStyle=Tr;x.fillRect(l-1,by-h-7,w+2,1.4);for(let q=l+1;q<l+w;q+=2.4){x.beginPath();x.ellipse(q,by-h-4.6,.7,1.8,0,0,7);x.fill()}
+  for(let k=0;k<7;k++){const wx=l+8+k*15.7,mid=k===3;
+    // pilasters
+    x.fillStyle=Tr;x.fillRect(wx-8.4,by-h,2,h);
+    // upper: tall shuttered balcony doors with pediments and iron rails
+    x.fillStyle=Tr;x.beginPath();x.moveTo(wx-5.6,by-h+6);x.lineTo(wx,by-h+3);x.lineTo(wx+5.6,by-h+6);x.fill();
+    x.fillStyle=Sh;x.fillRect(wx-4.6,by-h+7,9.2,17);x.fillStyle=Dw;x.fillRect(wx-3.6,by-h+8,7.2,16);x.fillStyle='#00000030';for(let y=by-h+10;y<by-h+23;y+=1.6)x.fillRect(wx-3.2,y,6.4,.5);x.fillRect(wx-.3,by-h+8,.6,16);pcWin(wx-3.6,by-h+10,7.2,13);
+    x.fillStyle='#1a1a1e';x.fillRect(wx-5.6,by-h+19.6,11.2,.7);for(let q=wx-5.2;q<wx+5.6;q+=1.5)x.fillRect(q,by-h+19.6,.4,4.4);x.fillStyle=Tr;x.fillRect(wx-6.2,by-h+24,12.4,1.4);
+    // lower: arched doors
+    x.fillStyle=Sh;x.beginPath();x.roundRect(wx-5,by-24,10,20,[5,5,0,0]);x.fill();x.fillStyle=mid?'#5a3a26':Dw;x.beginPath();x.roundRect(wx-4,by-23,8,19,[4,4,0,0]);x.fill();x.fillStyle='#f4eedd';x.beginPath();x.arc(wx,by-19,3.2,Math.PI,0);x.fill();x.strokeStyle='#8a7a5a';x.lineWidth=.35;x.beginPath();for(const a of[-2.5,-1.57,-.64]){x.moveTo(wx,by-19);x.lineTo(wx+Math.cos(a)*3.2,by-19+Math.sin(a)*3.2)}x.stroke();if(!mid){x.fillStyle='#00000030';for(let y=by-17;y<by-5;y+=1.6)x.fillRect(wx-3.6,y,7.2,.5)}pcWin(wx-4,by-18,8,13)}
+  x.fillStyle=Tr;x.fillRect(l+w-2,by-h,2,h);
+  // the center: pediment, clock and the little bell gable
+  x.fillStyle=Wt;x.beginPath();x.moveTo(cx-16,by-h-7);x.lineTo(cx-16,by-h-16);x.lineTo(cx,by-h-23);x.lineTo(cx+16,by-h-16);x.lineTo(cx+16,by-h-7);x.fill();x.strokeStyle=Tr;x.lineWidth=1.2;x.beginPath();x.moveTo(cx-17,by-h-15.6);x.lineTo(cx,by-h-23.6);x.lineTo(cx+17,by-h-15.6);x.stroke();
+  x.fillStyle=Tr;x.beginPath();x.arc(cx,by-h-11,5.6,0,7);x.fill();x.fillStyle='#fffdf4';x.beginPath();x.arc(cx,by-h-11,4.6,0,7);x.fill();x.strokeStyle='#2a2a2e';x.lineWidth=.6;x.beginPath();x.moveTo(cx,by-h-11);x.lineTo(cx,by-h-14.4);x.moveTo(cx,by-h-11);x.lineTo(cx+2.4,by-h-10.2);x.stroke();
+  x.fillStyle='#2a2a2e';for(let k=0;k<12;k++){const a=k/12*6.283;x.fillRect(cx+Math.cos(a)*3.8-.25,by-h-11+Math.sin(a)*3.8-.25,.5,.5)}nlLit(()=>{x.fillStyle='#fff4c8';x.beginPath();x.arc(cx,by-h-11,4.4,0,7);x.fill();x.strokeStyle='#2a2a2e';x.lineWidth=.6;x.beginPath();x.moveTo(cx,by-h-11);x.lineTo(cx,by-h-14.4);x.moveTo(cx,by-h-11);x.lineTo(cx+2.4,by-h-10.2);x.stroke()});
+  x.fillStyle=Wt;x.fillRect(cx-4,by-h-30,8,8);x.fillStyle=Tr;x.fillRect(cx-5,by-h-31,10,1.6);x.beginPath();x.moveTo(cx-5,by-h-31);x.lineTo(cx,by-h-34);x.lineTo(cx+5,by-h-31);x.fill();x.fillStyle='#3a3026';x.beginPath();x.roundRect(cx-2.4,by-h-28.6,4.8,6,[2.4,2.4,0,0]);x.fill();x.fillStyle='#c89a3a';x.beginPath();x.arc(cx,by-h-25,1.7,Math.PI,0);x.fill();x.fillRect(cx-1.7,by-h-25,3.4,.8);
+  // the flag on the roof
+  x.fillStyle='#8a8a90';x.fillRect(l+12,by-h-24,.9,24);const fx=l+12.9,fy=by-h-24,wv=Math.sin(t/14)*.6;for(let s=0;s<5;s++){x.fillStyle=s%2?'#fbfbfb':'#e8343a';x.fillRect(fx,fy+s*1.6,11,1.6)}x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+5.4,fy+4+wv*.2);x.lineTo(fx,fy+8);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(fx+1.8,fy+4,.8,0,7);x.fill();
+  x.fillStyle='#2a3a4a';x.beginPath();x.roundRect(cx-12,by-29.4,24,4.4,1);x.fill();x.fillStyle='#f4eedd';x.font='700 3px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CASA ALCALDÍA',cx,by-27.1);
+  pcP_wlamp(cx-12,by-24);pcP_wlamp(cx+9,by-24);pcLt(cx,by-30,26,'#fff0c8');
+  if(XMAS){const C=['#ff3030','#ffffff','#30e060','#ffd040'];for(let k=0;k<=36;k++){const bx=l+k*w/36;x.fillStyle=C[k%4];x.beginPath();x.arc(bx,by-h-2,.9,0,7);x.fill();pcLt(bx,by-h-2,3.6,C[k%4]);if(k%2===0){x.beginPath();x.arc(bx,by-h/2,.8,0,7);x.fill();pcLt(bx,by-h/2,3,C[(k+1)%4])}}
+    x.fillStyle='#2f7a3e';x.beginPath();x.arc(cx,by-h-11,7.2,0,7);x.arc(cx,by-h-11,5.6,0,7,true);x.fill('evenodd');x.fillStyle='#e8343a';x.fillRect(cx-1.4,by-h-4.6,2.8,2)}
+  if(cx>50&&cx<W-50)pcOn.alcaldia=true}
+// Hotel Meliá, 1895, on Calle Cristina facing the plaza: three floors, pillars and balconies, its name over the door, the lounge up on the roof
+function pcMelia(cx,by){const l=cx-37,w=74,h=74,Cr='#f2e6c8',Tr='#fbf6ea',Sh='#d8c8a0',Gr='#2f6a4a';pcCut(l-2,by-h-12,w+4,h+12);
+  x.fillStyle=Cr;x.fillRect(l,by-h,w,h);x.fillStyle=Tr;x.fillRect(l-2,by-h-3,w+4,4);x.fillStyle='#00000016';x.fillRect(l,by-h+1,w,2);
+  for(const y of[by-25,by-50]){x.fillStyle=Tr;x.fillRect(l-1,y,w+2,2.4)}
+  for(let k=0;k<5;k++){const wx=l+7.4+k*14.8;x.fillStyle=Tr;x.fillRect(wx-7.4,by-h,1.6,h);
+    for(const fy of[by-h+5,by-46]){x.fillStyle=Tr;x.fillRect(wx-4.4,fy-1.6,8.8,1.4);x.fillStyle=Sh;x.fillRect(wx-4,fy,8,17);x.fillStyle=Gr;x.fillRect(wx-3.2,fy+.8,6.4,16.2);x.fillStyle='#00000030';for(let y=fy+3;y<fy+16;y+=1.6)x.fillRect(wx-2.8,y,5.6,.5);x.fillRect(wx-.3,fy+.8,.6,16);pcWin(wx-3.2,fy+3,6.4,13);
+      x.fillStyle=Tr;x.fillRect(wx-6,fy+17,12,1.6);x.fillStyle='#1a1a1e';x.fillRect(wx-5.6,fy+12,11.2,.6);for(let q=wx-5.2;q<wx+5.6;q+=1.4)x.fillRect(q,fy+12,.4,5)}
+    if(k%2===0){x.fillStyle='#c8343a';x.beginPath();x.arc(wx-2,by-h+17,1,0,7);x.arc(wx+1.6,by-h+17.4,1,0,7);x.fill()}}
+  x.fillStyle=Tr;x.fillRect(l+w-1.6,by-h,1.6,h);
+  // ground floor: pillars and the arcade, the name on a green band over the door
+  x.fillStyle='#4a3a2a';for(let k=0;k<4;k++){const ax=l+9.25+k*18.5;x.beginPath();x.roundRect(ax-6.4,by-21,12.8,21,[6.4,6.4,0,0]);x.fill();nlLit(()=>{x.fillStyle='#ffd590';x.beginPath();x.roundRect(ax-5.4,by-19,10.8,19,[5.4,5.4,0,0]);x.fill()})}
+  x.fillStyle=Tr;for(let k=0;k<5;k++){const px=l+k*18.5-1.6;x.fillRect(Math.max(l,px),by-24,3.2,24);x.fillRect(Math.max(l-1,px-.6),by-24,4.4,1.4)}
+  x.fillStyle=Gr;x.beginPath();x.roundRect(cx-17,by-31,34,6.4,1.2);x.fill();x.strokeStyle='#e8c860';x.lineWidth=.5;x.stroke();x.fillStyle='#f4e8b8';x.font='800 4.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('HOTEL MELIÁ',cx,by-27.7);
+  // the rooftop lounge: rail and umbrellas
+  x.fillStyle='#1a1a1e';x.fillRect(l+4,by-h-8,w-8,.6);for(let q=l+4;q<l+w-3;q+=2.4)x.fillRect(q,by-h-8,.4,5);
+  for(const[ux,c]of[[l+16,'#f4f0e8'],[l+36,'#3a8a6a'],[l+56,'#f4f0e8']]){x.fillStyle='#6a6a6a';x.fillRect(ux-.3,by-h-10,.6,7);x.fillStyle=c;x.beginPath();x.moveTo(ux-6,by-h-9);x.quadraticCurveTo(ux,by-h-15,ux+6,by-h-9);x.fill();pcLt(ux,by-h-6,6,'#ffe0a0')}
+  pcLt(cx,by-28,14,'#ffe8b0');
+  if(XMAS){const C=['#ff3030','#30e060','#ffd040','#ffffff'];for(const y of[by-25,by-50,by-h-2])for(let k=0;k<=18;k++){const bx=l+k*w/18;x.fillStyle=C[(k+(y|0))%4];x.beginPath();x.arc(bx,y,.8,0,7);x.fill();pcLt(bx,y,3.2,C[(k+(y|0))%4])}}
+  if(cx>40&&cx<W-40)pcOn.melia=true}
+// Teatro La Perla, 1864: white neoclassical with six columns and a pediment, steps up to the doors, the bills for the show
+function pcPerla(cx,by){const l=cx-42,w=84,h=50,Wt='#f8f6f2',Sh='#dcd8d0',G='#b8b4ac';pcCut(l-2,by-h-24,w+4,h+24);
+  // the side wings, lower
+  x.fillStyle=Wt;x.fillRect(l,by-h,w,h);x.fillStyle=Sh;x.fillRect(l,by-h,10,h);x.fillRect(l+w-10,by-h,10,h);x.fillStyle=Wt;x.fillRect(l-2,by-h-3,w+4,3.4);
+  for(const wx of[l+5,l+w-5]){x.fillStyle=G;x.beginPath();x.roundRect(wx-3,by-h+8,6,16,[3,3,0,0]);x.fill();x.beginPath();x.roundRect(wx-3,by-22,6,16,[3,3,0,0]);x.fill();pcWin(wx-3,by-h+10,6,12)}
+  // the portico: entablature with the name, pediment
+  const pl=cx-31,pw=62;x.fillStyle=Wt;x.fillRect(pl-2,by-h-8,pw+4,9);x.fillStyle=Sh;x.fillRect(pl-2,by-h,pw+4,1.4);x.fillStyle='#4a4a52';x.font='800 4.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('TEATRO LA PERLA',cx,by-h-3.8);
+  x.fillStyle=Wt;x.beginPath();x.moveTo(pl-4,by-h-8);x.lineTo(cx,by-h-24);x.lineTo(pl+pw+4,by-h-8);x.fill();x.strokeStyle=Sh;x.lineWidth=.8;x.beginPath();x.moveTo(pl,by-h-9.4);x.lineTo(cx,by-h-20.6);x.lineTo(pl+pw,by-h-9.4);x.closePath();x.stroke();
+  x.fillStyle='#e8e2d2';x.beginPath();x.ellipse(cx,by-h-13.4,4.4,2.6,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(cx,by-h-13.4,1.2,0,7);x.fill();
+  // behind the columns: shade, doors, the bills
+  x.fillStyle='#e4e0d6';x.fillRect(pl,by-h+1,pw,h-6);
+  for(let k=0;k<5;k++){const dx=pl+6+k*12.5;x.fillStyle='#5a3a26';x.beginPath();x.roundRect(dx-3.4,by-26,6.8,21,[3.4,3.4,0,0]);x.fill();x.fillStyle='#00000030';x.fillRect(dx-.3,by-24,.6,19);pcWin(dx-3.4,by-22,6.8,16);
+    x.fillStyle=G;x.beginPath();x.roundRect(dx-3,by-h+6,6,12,[3,3,0,0]);x.fill();pcWin(dx-3,by-h+8,6,9)}
+  x.fillStyle='#d42a2e';x.fillRect(pl+11.5,by-h+20,7,9);x.fillStyle='#3a6ad0';x.fillRect(pl+43.5,by-h+20,7,9);x.fillStyle='#f4f0e0';x.fillRect(pl+12.5,by-h+21,5,1.2);x.fillRect(pl+12.5,by-h+23,4,.8);x.fillRect(pl+44.5,by-h+21,5,1.2);x.fillRect(pl+44.5,by-h+23,4,.8);x.fillStyle='#f0c020';x.beginPath();x.arc(pl+47,by-h+26,1.4,0,7);x.fill();
+  // six columns with capitals and bases
+  for(let k=0;k<6;k++){const qx=pl+k*12.4;x.fillStyle=Wt;x.fillRect(qx-1.8,by-h+1,3.6,h-6);x.fillStyle=Sh;x.fillRect(qx+.8,by-h+1,1,h-6);x.fillStyle=Wt;x.fillRect(qx-2.8,by-h+1,5.6,1.8);x.fillRect(qx-2.6,by-7.6,5.2,1.8);x.fillStyle='#c8c4bc';x.fillRect(qx-1.2,by-h+3,.4,h-11)}
+  // the steps
+  for(let s=0;s<3;s++){x.fillStyle=s%2?'#e8e4dc':'#d4d0c8';x.fillRect(pl-4-s*2,by-5.4+s*1.8,pw+8+s*4,1.8)}
+  pcLt(cx,by-h-4,30,'#fff2d8');if(nlOn)for(let k=0;k<6;k++){const qx=pl+k*12.4;nlLit(()=>{const g=x.createLinearGradient(0,by-6,0,by-h);g.addColorStop(0,'#ffe0a0b0');g.addColorStop(1,'#ffe0a000');x.fillStyle=g;x.fillRect(qx-1.8,by-h+1,3.6,h-7)})}
+  if(XMAS){x.fillStyle='#2f7a3e';x.beginPath();x.moveTo(pl-6,by-h-8);x.lineTo(cx,by-h-25);x.lineTo(pl+pw+6,by-h-8);x.lineTo(pl+pw+4,by-h-7);x.lineTo(cx,by-h-23);x.lineTo(pl-4,by-h-7);x.fill();const C=['#ff3030','#ffd040','#ffffff'];for(let k=0;k<=16;k++){const q=k/16,bx=pl-5+q*(pw+10),bb=by-h-7.6-(1-Math.abs(q*2-1))*16.4;x.fillStyle=C[k%3];x.beginPath();x.arc(bx,bb,.9,0,7);x.fill();pcLt(bx,bb,3.6,C[k%3])}}
+  if(cx>40&&cx<W-40)pcOn.perla=true}
+// a little bar of the centro: a dark green wall and the neon BAR and MOJITO with the arrow, purple at night
+function pcBar(cx,by){const l=cx-19,w=38,h=44,Gn='#2f5a3e';pcCut(l-1,by-h-4,w+2,h+4);
+  x.fillStyle=Gn;x.fillRect(l,by-h,w,h);x.fillStyle=pcP_dk(Gn,1.15);x.fillRect(l,by-h,w,1.6);x.fillStyle='#e8e0cc';x.fillRect(l-1,by-h-3,w+2,3);x.fillStyle='#00000030';x.fillRect(l,by-6,w,6);
+  for(let k=0;k<3;k++){const lx=l+4+k*6,c=['#2f8a3a','#4aa04a','#3a7a3a'][k];x.fillStyle=c;x.beginPath();x.ellipse(lx,by-h+2,4,2.2,.4*(k-1),0,7);x.fill()}// the plants hanging over the top
+  x.fillStyle='#1a1418';x.beginPath();x.roundRect(l+22,by-30,12,30,[6,6,0,0]);x.fill();nlLit(()=>{x.fillStyle='#b050ff';x.beginPath();x.roundRect(l+23,by-29,10,29,[5,5,0,0]);x.fill()});
+  const neon=(nr,ng,gl)=>{x.save();x.lineCap='round';x.lineJoin='round';x.textAlign='center';x.textBaseline='middle';if(gl){x.shadowColor=nr;x.shadowBlur=5}x.fillStyle=nr;x.font='800 7px Fredoka,sans-serif';x.fillText('B',l+6,by-36);x.fillText('A',l+6,by-29);x.fillText('R',l+6,by-22);
+    if(gl)x.shadowColor=ng;x.strokeStyle=ng;x.fillStyle=ng;x.lineWidth=.8;x.strokeRect(l+11,by-40,8,26);x.font='800 3.6px Fredoka,sans-serif';[...'MOJITO'].forEach((ch,k)=>x.fillText(ch,l+15,by-37+k*4.1));x.beginPath();x.moveTo(l+19,by-10);x.lineTo(l+4,by-10);x.lineTo(l+7,by-13);x.moveTo(l+4,by-10);x.lineTo(l+7,by-7);x.stroke();x.restore()};
+  neon('#d88a96','#8ac89a',0);nlLit(()=>neon('#ff5a7a','#6aff9a',1));
+  pcLt(l+6,by-29,14,'#ff4a6a');pcLt(l+15,by-27,12,'#5aff8a');pcLt(l+28,by-14,14,'#b050ff');
+  if(cx>40&&cx<W-40)pcOn.bar=true}
 function pcWiechers(cx,by){pcCut(cx-22,by-94,44,36);// the pink corner house with the round white glorieta and statues on top
   pcHouse(cx-34,by,68,58,'#f0a8b0','#fbf4ee',9,'#c8d0d0');
   x.strokeStyle='#fbf4ee';x.lineWidth=1.4;x.beginPath();for(let k=0;k<6;k++){const sx=cx-32+k*11;x.moveTo(sx,by-50);x.quadraticCurveTo(sx+5.5,by-45,sx+11,by-50)}x.stroke();
@@ -4901,9 +5215,9 @@ function pcStrip(off){const o=off*1.6;pcR.length=0;wOff=o;wP=PCP;
     at(40,px=>pcPlazaTree(px,490,1.1),60);at(150,px=>pcCatedral(px,490),120);at(390,px=>pcBombas(px,490),100);
     at(530,px=>pcPlazaTree(px,490,1),60);at(660,px=>{x.save();x.translate(px,490);x.scale(1.3,1.3);x.translate(-px,-490);pcM=[px,490,1.3];pcFuente(px,490);pcM=null;x.restore()},90);at(800,px=>pcPlazaTree(px,490,1.15),60);at(853,px=>pcMorel(px,490),40);pcP_plaza(at);
     // the centro: rows of criollo houses with the special ones in between
-    for(let i=0;i<34;i++){const hx=900+i*38;if([4,5,11,12,18,19,22,23,26,27,28].includes(i))continue;const sd=hash(i*5.7),c=['#f2b8c2','#a8d8ea','#f4dd8e','#bfe3c0','#f6c7a0','#e2d4f0','#fbe8d8'][i%7];
+    for(let i=0;i<34;i++){const hx=900+i*38;if([0,1,2,3,4,5,7,8,11,12,14,15,18,19,22,23,25,26,27,28].includes(i))continue;const sd=hash(i*5.7),c=['#f2b8c2','#a8d8ea','#f4dd8e','#bfe3c0','#f6c7a0','#e2d4f0','#fbe8d8'][i%7];
       at(hx,px=>pcHouse(px,490,36,40+(sd*18|0),c,'#fbf8f0',sd,['#2f6a5a','#3a5a8a','#fbf8f0','#8a4a3a'][i%4]),40)}
-    at(1092,px=>pcWiechers(px,490),80);at(1352,px=>pcArmstrong(px,490),70);at(1616,px=>pcAzul(px,490),70);at(1773,px=>pcCampioni(px,490),70);at(2086,px=>pcQuenepas(px,490),80);at(1940,px=>pcMural(px,490),90);pcP_centro(at);
+    at(920,px=>pcKings(px,490),40);at(995,px=>pcAlcaldia(px,490),80);at(1204,px=>pcMelia(px,490),60);at(1470,px=>pcPerla(px,490),70);at(1869,px=>pcBar(px,490),40);at(1092,px=>pcWiechers(px,490),80);at(1352,px=>pcArmstrong(px,490),70);at(1616,px=>pcAzul(px,490),70);at(1773,px=>pcCampioni(px,490),70);at(2086,px=>pcQuenepas(px,490),80);at(1940,px=>pcMural(px,490),90);pcP_centro(at);
     at(2210,px=>pcSerralles(px,490),300);at(2505,px=>pcJapon(px,490),360);
     {const gl=base+2870;if(gl-100<W+20&&gl+1200>-20)pcGuancha(gl,490)}}}
 
