@@ -168,6 +168,8 @@ document.addEventListener('gesturechange',e=>{if(e.scale>1)e.preventDefault()},{
 document.addEventListener('touchmove',e=>{const v=window.visualViewport;if(e.touches&&e.touches.length>1&&(!v||v.scale<=1.01))e.preventDefault()},{passive:false});
 const unZoom=()=>{const v=window.visualViewport;if(!v||v.scale<=1.01)return;const m=document.querySelector('meta[name=viewport]');if(!m)return;const c=m.content;m.content=c.replace('maximum-scale=1','maximum-scale=1.0001');setTimeout(()=>{m.content=c;vhSet()},60)};
 window.visualViewport&&visualViewport.addEventListener('resize',unZoom);
+// iOS: rapid taps right after you crash land on the card, and Safari reads them as double-tap-to-zoom. Block the zoom on non-interactive spots only (buttons, links and inputs keep their clicks).
+{let lastT=0;document.addEventListener('touchend',e=>{const n=Date.now(),q=n-lastT<380;lastT=n;if(!q||(e.touches&&e.touches.length))return;if(e.target.closest&&e.target.closest('button,a,input,select,textarea,label,summary,[role=button],.shc,#albc'))return;e.preventDefault()},{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false})}
 const zFix=()=>{const v=window.visualViewport;if(!v||v.scale<=1.05)return;let n=0;try{n=+sessionStorage.getItem('cotZFix')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('cotZFix',n+1)}catch(e){}const u=new URL(location.href);u.searchParams.set('z',Date.now().toString(36));location.replace(u.toString())};
 addEventListener('load',()=>setTimeout(zFix,400));addEventListener('pageshow',e=>{if(e.persisted)setTimeout(zFix,400)});addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)
 /* iOS guard: if the page is laid out wider than the visible screen, pin the page (and sheets) to the visible width */
@@ -493,7 +495,7 @@ function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.cu
     o.connect(bp).connect(g).connect(lp);o.start(s+t0);v.start(s+t0);o.stop(s+t0+d+.02);v.stop(s+t0+d+.02)};
   seg(0,.12,520,560,540);seg(.17,.12,560,600,580);seg(.34,.16,620,700,680);seg(.56,.75,720,860,600)}catch(e){}}
 // ---- outfits, unlocked by the best score on any level
-const OUTFITS=[{id:'none',label:'none',need:0},{id:'jibaro',label:'Jíbaro',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'santa',label:'Gorrito de Santa boricua',need:20},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:40},{id:'maga',label:'Flor de maga',need:50},{id:'surf',label:'Tabla de surf',need:60},{id:'gorra',label:'Gorra',need:70},{id:'zip',label:'Casco de zipline',need:80},{id:'dubi',label:'Dubi',need:90},{id:'vejigante',label:'Careta de vejigante',need:100},{id:'anyo',label:'Diadema Happy New Year',need:110},{id:'pina',label:'Piña colada',need:125},{id:'birrete',label:'Birrete del Colegio',need:140},{id:'cacica',label:'Corona taína',need:160},{id:'corona',label:'Corona de Miss Universe',need:200}];
+const OUTFITS=[{id:'none',label:'none',need:0},{id:'jibaro',label:'Jíbaro',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'santa',label:'Gorrito de Santa boricua',need:20},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:40},{id:'maga',label:'Flor de maga',need:50},{id:'surf',label:'Tabla de surf',need:60},{id:'gorra',label:'Gorra',need:70},{id:'zip',label:'Casco de zipline',need:80},{id:'dubi',label:'Dubi',need:90},{id:'vejigante',label:'Careta de vejigante',need:100},{id:'anyo',label:'Diadema Happy New Year',need:110},{id:'pina',label:'Piña colada',need:125},{id:'birrete',label:'Birrete del Colegio',need:140},{id:'cacica',label:'Corona taína',need:160},{id:'benito',label:'Vibras de Benito',need:180},{id:'corona',label:'Corona de Miss Universe',need:200}];
 let outfit='none';try{let o=localStorage.getItem('cotorraOutfit');if(o==='pava')o='jibaro';if(OUTFITS.some(x=>x.id===o))outfit=o}catch(e){}
 function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard','cotorraBest_hurricane','cotorraBoardBest'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
 // outfits got harder (the cooler, the harder). Anything a player had already unlocked under the old points stays unlocked.
@@ -903,6 +905,37 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
     const LP=u=>{const v=1-u;return[15*v*v*v+37.5*u*v*v-37.5*u*u*v-15*u*u*u,-v*v*v+28.5*u*v*v+28.5*u*u*v-u*u*u]};
     for(const sg of[-1,1])for(let k=0;k<4;k++){const u=.015+k*.035,[px,py]=LP(sg>0?u:1-u);blade(px-sg*.9,py-.3,sg,-.25+k*.17,3+rnd(k+sg*9+20)*2.5,(rnd(k+sg*5)-.5)*1.6,.5,SC[(k+1)%4])}
     for(let k=0;k<9;k++){const u=.18+k*.08,[px,py]=LP(u);blade(px,py-.9,(px/15)*.35,1,1.8+rnd(k+70)*1.3,(rnd(k+80)-.5)*1,.45,SC[k%4])}
+    x.restore()}
+  if(o==='benito'){ // tribute to the "Debí Tirar Más Fotos" era (no logos, no likeness): the pava worn tipped back, black shades resting on its brim,
+    // a gold chain with a tiny PR-flag pendant, painted nails, and a little white plastic (monobloc) chair from the album cover dangling from her feet
+    const sw=dead?.9:Math.sin(t*.12)*.12;
+    // the white plastic chair, hanging by its backrest from her foot
+    x.save();x.translate(3,13.6);x.rotate(.25+sw);
+    const CW='#f7f7f2',CE='#7d848e',leg=(a,b,c,d)=>{x.lineCap='round';x.strokeStyle=CE;x.lineWidth=1.9;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.strokeStyle=CW;x.lineWidth=1.1;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+    leg(-2.4,9.2,-3.4,15.4);leg(5.6,9.2,6.6,15.4); // back legs
+    x.lineWidth=.6;x.strokeStyle=CE;
+    x.fillStyle=CW;x.beginPath();x.roundRect(-4.2,0,8.4,8,[3,3,.6,.6]);x.fill();x.stroke(); // backrest
+    x.fillStyle='#c9ced5';for(let k=0;k<3;k++){x.beginPath();x.roundRect(-3,1.4+k*1.9,6,1,.5);x.fill()} // the slats
+    x.fillStyle=CW;x.beginPath();x.moveTo(-4.4,7.6);x.lineTo(4.4,7.6);x.lineTo(8,10.2);x.lineTo(-.8,10.2);x.closePath();x.fill();x.stroke(); // seat
+    x.strokeStyle=CE;x.lineWidth=1.8;x.beginPath();x.moveTo(3.8,2.6);x.quadraticCurveTo(7.6,3.6,7.4,9.6);x.stroke();x.strokeStyle=CW;x.lineWidth=1;x.stroke(); // armrest
+    leg(-.6,10,-1.6,16.4);leg(7.6,10,8.8,16.4); // front legs
+    x.restore();
+    // painted nails on the toes
+    for(const[a,b,c]of[[-.6,13.9,'#b45cff'],[1.4,14.3,'#ff4f9a'],[3.6,13.6,'#ff4f9a'],[5.8,13.9,'#b45cff']]){x.fillStyle=c;x.beginPath();x.arc(a,b,.75,0,7);x.fill()}
+    // gold chain round the neck with a tiny Puerto Rico flag pendant
+    x.strokeStyle='#8a6410';x.lineWidth=1.9;x.beginPath();x.moveTo(1.5,-1.6);x.quadraticCurveTo(8,6.6,17.6,2.2);x.stroke();
+    x.strokeStyle='#ffd34a';x.lineWidth=1.2;x.setLineDash([1.1,.7]);x.beginPath();x.moveTo(1.5,-1.6);x.quadraticCurveTo(8,6.6,17.6,2.2);x.stroke();x.setLineDash([]);
+    x.save();x.translate(8.4,4.6);x.rotate(dead?.5:Math.sin(t*.12+1)*.15);x.fillStyle='#ffd34a';x.fillRect(-.5,0,1,1.2);
+    x.translate(-2.6,1.1);for(let i=0;i<5;i++){x.fillStyle=i%2?'#fff':'#e8343a';x.fillRect(0,i*.8,5.4,.8)}x.fillStyle='#2b6fd6';x.beginPath();x.moveTo(0,0);x.lineTo(2.6,2);x.lineTo(0,4);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(.8,2,.45,0,7);x.fill();
+    x.strokeStyle='#8a6410';x.lineWidth=.4;x.strokeRect(0,0,5.4,4);x.restore();
+    // the pava, smaller and tipped back
+    x.save();x.translate(8.6,-17.6);x.rotate(-.32);x.scale(.84,.84);x.translate(-10,18.5);outfit='pava';drawOutfit(dead);outfit='benito';x.restore();
+    // black shades resting on the brim, with a glint
+    x.save();x.translate(10.6,-21.4);x.rotate(-.32);
+    x.strokeStyle='#111';x.lineWidth=1;x.beginPath();x.moveTo(-1,-1.4);x.quadraticCurveTo(1.5,-2.6,3,-1.2);x.stroke(); // bridge
+    const lens=(lx,w)=>{x.beginPath();x.roundRect(lx,-2,w,4.2,[1,1,2,2])};
+    x.fillStyle='#14141a';lens(-7.6,6.8);x.fill();lens(2.6,6.4);x.fill();x.strokeStyle='#000';x.lineWidth=.6;lens(-7.6,6.8);x.stroke();lens(2.6,6.4);x.stroke();
+    x.fillStyle='#ffffffb0';x.beginPath();x.moveTo(-6.4,-1.2);x.lineTo(-4.6,-1.2);x.lineTo(-6,1.4);x.lineTo(-6.8,1.4);x.fill();x.beginPath();x.moveTo(3.8,-1.2);x.lineTo(5.4,-1.2);x.lineTo(4.1,1.4);x.lineTo(3.4,1.4);x.fill();
     x.restore()}
   if(o==='corbata')corbata();
   if(o==='santa'){ // Santa hat with white fur trim, a pompom, and a little Puerto Rico flag pinned to the trim
@@ -7244,7 +7277,7 @@ const AELAY=[
   [3520,480,'pirata',  (px,by)=>aePirata(px,by)],       // Isla Pirata: the pirate ship on its cradle and the cave, and the Faro on its headland with the red terraces (AE2)
   [4000,600,'cueva',   (px,by)=>aeCueva(px,by)],        // Cueva del Indio: the sea arch, the ladder, petroglyphs, the giant striped chair (AE2)
 ];
-function aeBack(off){aeOn={};aeNW=nightW();nlStart();aeSky(off);aeSea(off);aeFar(off);aeStrip(off);nlBackDone()}
+function aeBack(off){aeOn={};gae2N=gae2_nav();aeNW=nightW();nlStart();aeSky(off);aeSea(off);aeFar(off);aeStrip(off);nlBackDone()}
 function aeStrip(off){const o=off*1.3;
   for(let k=-1;k<2;k++){const base=k*AEP-wrap(o,AEP);if(base>W+20||base+AEP<-20)continue;
     aeStreet(base);
@@ -7310,6 +7343,7 @@ function aeSea(off){const HZ=352,B=GROUND,nw=aeNW,S=ae1Sun,sv=S?S[1]:0,rv=ae1Rv,
   x.globalAlpha=1;
   // night: the moon path, shimmering under the moon (80,70)
   nlLit(()=>{const mA=ae1ss(.55,.9,aeNW);if(mA<.02)return;for(let k=0;k<34;k++){const yy=HZ+1+k*4+hash(k*2.7)*2,w=(5+k*1.9)*(.35+.65*Math.abs(Math.sin(t/23+k*1.7))),ox=(hash(k*5.3)-.5)*k*.6+Math.sin(t/29+k)*3;x.globalAlpha=mA*Math.max(.06,.75-k*.02)*(.5+.5*Math.sin(t/13+k*2.1));x.fillStyle=k<8?'#fffaf0':'#f0e6c0';x.fillRect(80+ox-w/2,yy,w,1+k*.03);if(k%2===0){x.globalAlpha*=.7;x.fillRect(80+ox-w*.9+Math.sin(t/9+k)*4,yy+1.5,2+hash(k)*3,.8)}}});
+  gae2_boats(off);
 }
 // (AE1) the far coast, scrolling at off*0.3 and looping in step with the strip (period AEP*0.3/1.3):
 //   F 0..170  : the Islote coast, low dark karst cliffs with scrub, and the Colón monument ("Nacimiento del Nuevo Mundo") as a TINY bronze silhouette
@@ -7338,7 +7372,7 @@ function ae1Inland(b){const nw=aeNW,F0=410,F1=1000,dk=nw*.5;
   for(const[f,h,w]of AE1MB){const mx=b+f;if(mx+w<-10||mx-w>W+10)continue;
     ae1F(ae1M('#88ae94','#1c2a2a',dk),()=>{x.moveTo(mx-w/2,357);x.bezierCurveTo(mx-w*.48,357-h*1.25,mx+w*.48,357-h*1.25,mx+w/2,357)})}
   // the radio-telescope dish, a little white bowl in a sinkhole between the hills
-  {const dx=b+705;if(dx>-20&&dx<W+20){x.fillStyle=ae1M('#e8ecee','#3a4048',dk);x.beginPath();x.ellipse(dx,348,9,2.2,0,0,Math.PI);x.fill();x.fillStyle=ae1M('#b8c0c6','#2a3038',dk);x.beginPath();x.ellipse(dx,348,9,1,0,0,7);x.fill();nlRect(dx-9,347,18,3)}}
+  {const dx=b+705;if(dx>-20&&dx<W+20){x.fillStyle=ae1M('#e8ecee','#3a4048',dk);x.beginPath();x.ellipse(dx,348,9,2.2,0,0,Math.PI);x.fill();x.fillStyle=ae1M('#b8c0c6','#2a3038',dk);x.beginPath();x.ellipse(dx,348,9,1,0,0,7);x.fill();nlRect(dx-9,347,18,3);gae2_obs(dx)}}
   // front row of mogotes: steep sides, rounded tops, lit from the left
   for(let j=0;j<AE1MF.length;j++){const[f,h,w]=AE1MF[j],mx=b+f;if(mx+w<-10||mx-w>W+10)continue;
     const P=()=>{x.moveTo(mx-w/2,360);x.bezierCurveTo(mx-w*.5,360-h*1.3,mx+w*.5,360-h*1.3,mx+w/2,360)};ae1F(ae1M(j%2?'#4f8f56':'#5a9a58','#142420',dk),P);
@@ -7409,6 +7443,7 @@ function aeMalecon(px,by){const W2=520;
   // concrete benches facing the sea
   for(const r of[108,358]){nlBox(px+r,by-6,16,2,'#e4e2dc');nlBox(px+r+2,by-4,2,4,'#bcb8ae');nlBox(px+r+12,by-4,2,4,'#bcb8ae')}
   for(const[r,i]of[[82,0],[214,1],[340,2],[466,3]])ae1Lamp(px+r,by,i);
+  gae2_letters(px+166,by);
   // a jogger going along the malecón
   {const u=(t*.22)%460,jx=px+30+u;ae1Walker(jx,by-1,'#ff4f7a',1)}}
 // (AE1) the "MUNICIPIO ARECIBO" monument tower at the La Marginal surf spot: a slender pylon (about 188 px with its finials) painted green, teal
@@ -8205,11 +8240,11 @@ function gae_person(px,by,i,w,s,sw,top){s=s||1;sw=sw||0;const sk=GAE_SK[i%5],hr=
 function gae_pigeon(qx,qy,k){const b=Math.sin(t/11+k*2)>.3?1.2:0,d=k%2?1:-1;x.fillStyle=k%3?'#8a8f9a':'#6f7480';x.beginPath();x.ellipse(qx,qy-2,2.6,1.6,0,0,7);x.fill();x.fillStyle='#5a5f6a';x.fillRect(qx-d*3.2,qy-2.4,1.6,1);
   x.fillStyle='#7d8290';x.beginPath();x.arc(qx+d*2.2,qy-3.6+b,1.1,0,7);x.fill();x.fillStyle='#4a9a8a';x.fillRect(qx+d*1.4-.5,qy-3+b*.5,1,.8);x.fillStyle='#d87a5a';x.fillRect(qx-.6,qy-.4,.5,.6);x.fillRect(qx+.5,qy-.4,.5,.6)}
 // the plaza lamp post (Plaza de Recreo): dark verdigris iron, 4 lanterns (faroles) like the photo
-function ae4Lamp(lx,ly){x.fillStyle='#26332f';x.fillRect(lx-3,ly-5,6,5);x.fillRect(lx-2,ly-13,4,8);x.fillRect(lx-1.1,ly-46,2.2,34);x.fillRect(lx-8,ly-46,16,1.5);x.fillRect(lx-8.6,ly-46,1.2,3);x.fillRect(lx+7.4,ly-46,1.2,3);x.fillRect(lx-3.6,ly-51,1,6);x.fillRect(lx+2.6,ly-51,1,6);
-  const G=[[-8,-48.5],[8,-48.5],[-3.1,-53.5],[3.1,-53.5]];x.fillStyle='#e9eee4';x.beginPath();for(const[a,b]of G){x.moveTo(lx+a+2.6,ly+b);x.arc(lx+a,ly+b,2.6,0,7)}x.fill();
+function ae4Lamp(lx,ly){x.fillStyle='#26332f';x.fillRect(lx-3,ly-5,6,5);x.fillRect(lx-2,ly-13,4,8);x.fillRect(lx-1.1,ly-46,2.2,34);x.fillRect(lx-8,ly-46,16,1.5);x.fillRect(lx-8.6,ly-46,1.2,3);x.fillRect(lx+7.4,ly-46,1.2,3);x.fillRect(lx-3.6,ly-51,1,6);x.fillRect(lx+2.6,ly-51,1,6);x.fillRect(lx-.6,ly-59,1.2,13);
+  const G=[[-8,-48.5],[8,-48.5],[-3.1,-53.5],[3.1,-53.5],[0,-62]];x.fillStyle='#e9eee4';x.beginPath();for(const[a,b]of G){x.moveTo(lx+a+2.6,ly+b);x.arc(lx+a,ly+b,2.6,0,7)}x.fill();
   x.fillStyle='#26332f';for(const[a,b]of G){x.beginPath();x.moveTo(lx+a-3.2,ly+b-2.2);x.lineTo(lx+a,ly+b-4.6);x.lineTo(lx+a+3.2,ly+b-2.2);x.fill();x.fillRect(lx+a-.4,ly+b-2.6,.8,5.2);x.fillRect(lx+a-2.6,ly+b+2,5.2,1.2);x.fillRect(lx+a-.5,ly+b-5.8,1,1.4)}
-  nlOcc(()=>{x.beginPath();x.rect(lx-3,ly-13,6,13);x.rect(lx-1.1,ly-46,2.2,34);x.rect(lx-8.6,ly-46,17.2,1.6);for(const[a,b]of G){x.moveTo(lx+a+2.6,ly+b);x.arc(lx+a,ly+b,2.6,0,7)}});
-  nlLit(()=>{x.fillStyle='#fff7dc';x.beginPath();for(const[a,b]of G){x.moveTo(lx+a+2.6,ly+b);x.arc(lx+a,ly+b,2.6,0,7)}x.fill()});nlGlow(lx,ly-50,24,'#ffe6a0');for(const[a,b]of G)nlGlow(lx+a,ly+b,8,'#fff2c8')}
+  nlOcc(()=>{x.beginPath();x.rect(lx-3,ly-13,6,13);x.rect(lx-1.1,ly-46,2.2,34);x.rect(lx-.6,ly-59,1.2,13);x.rect(lx-8.6,ly-46,17.2,1.6);for(const[a,b]of G){x.moveTo(lx+a+2.6,ly+b);x.arc(lx+a,ly+b,2.6,0,7)}});
+  nlLit(()=>{x.fillStyle='#ffffff';x.beginPath();for(const[a,b]of G){x.moveTo(lx+a+2.6,ly+b);x.arc(lx+a,ly+b,2.6,0,7)}x.fill()});nlGlow(lx,ly-52,22,'#eef0ff');for(const[a,b]of G)nlGlow(lx+a,ly+b,8,'#f6f8ff');nlGlow(lx,ly-1,14,'#dfe6ff')}
 // a big plaza ficus (laurel de la India) with grey trunk and aerial roots
 function ae4Ficus(fx,fy,s,k){const C=[[0,-58,24],[-19,-49,17],[19,-51,18],[-9,-70,16],[11,-68,16],[-28,-40,11],[28,-42,12]],sw=Math.sin(t/70+k)*.8;
   x.fillStyle='#7a6f64';x.beginPath();x.moveTo(fx-6*s,fy);x.lineTo(fx-2.2*s,fy-36*s);x.lineTo(fx+2.2*s,fy-36*s);x.lineTo(fx+6*s,fy);x.fill();x.strokeStyle='#7a6f64';x.lineWidth=1.6;x.beginPath();x.moveTo(fx,fy-30*s);x.lineTo(fx-14*s,fy-46*s);x.moveTo(fx,fy-32*s);x.lineTo(fx+15*s,fy-48*s);x.stroke();
@@ -8353,6 +8388,7 @@ function ae4Glorieta(gx,gy){const fl=gy-11,ct=fl-28,E=ct-12,C=[-36,-18,0,18,36];
 // the slender white obelisk on its stepped plinth
 function ae4Obelisk(ox,oy){nlBox(ox-13,oy-4,26,4,'#cfd3d7');nlBox(ox-10,oy-8,20,4,'#e2e5e8');nlBox(ox-7,oy-22,14,14,'#f2f2ee');x.fillStyle='#d3d7dc';x.fillRect(ox+4,oy-22,3,14);x.fillStyle='#fbfbf8';x.fillRect(ox-8.5,oy-24,17,2.4);x.fillStyle='#e8e2c8';x.fillRect(ox-4,oy-18,8,6);
   const sh=()=>{x.beginPath();x.moveTo(ox-4.5,oy-24);x.lineTo(ox-2.4,oy-112);x.lineTo(ox,oy-119);x.lineTo(ox+2.4,oy-112);x.lineTo(ox+4.5,oy-24);x.closePath()};x.fillStyle='#f7f7f3';sh();x.fill();x.fillStyle='#d5dae0';x.beginPath();x.moveTo(ox+1,oy-24);x.lineTo(ox+.6,oy-112);x.lineTo(ox,oy-119);x.lineTo(ox+2.4,oy-112);x.lineTo(ox+4.5,oy-24);x.fill();nlOcc(sh);
+  nlLit(()=>{x.globalAlpha*=.5;x.fillStyle='#eef2fa';sh();x.fill();x.globalAlpha*=1.6;x.fillStyle='#fff6dc';x.fillRect(ox-10,oy-6,3,1.4);x.fillRect(ox+7,oy-6,3,1.4)});
   nlGlow(ox,oy-40,26,'#e8f0ff')}
 
 // Plaza de Recreo: Catedral, the glorieta, the obelisk, ficus and palms, lamps; then the blue Casa Alcaldía with flags and the turquoise corner building
@@ -8366,7 +8402,7 @@ function aePlaza(px,by){
   const f0=px+139,fw=180;nlBox(f0,by-8,fw,8,'#9aa8b8');x.fillStyle='#7a8a9e';const R=[[by-8,2],[by-6,2.6],[by-3.4,3.4]];x.beginPath();for(let r=0;r<3;r++)for(let i=0;i<20;i++)if((i+r)%2===0){const sx=(i-10)*(.6+r*.25);x.rect(f0+i*9+sx,R[r][0],9,R[r][1])}x.fill();
   x.fillStyle='#ece4d2';x.fillRect(f0,by-1.2,fw,1.2);x.fillRect(f0,by-5.6,fw,.9);for(const q of[20,86,150])x.fillRect(f0+q,by-8,6,8);x.fillStyle='#c88b6c';x.fillRect(f0,by-8,fw,.8);
   // ficus trees behind, palms
-  ae4Ficus(px+168,by-7,1,1);ae4Ficus(px+302,by-7,1.08,2);ae4Palm(px+250,by-6,104,3);
+  gae2_lampS(px+186,by-8,.62);gae2_lampS(px+292,by-8,.62);ae4Ficus(px+168,by-7,1,1);ae4Ficus(px+302,by-7,1.08,2);ae4Palm(px+250,by-6,104,3);if(gae2N)gae2_tree(px+262,by-7);
   ae4Glorieta(px+204,by-2);ae4Obelisk(px+272,by-3);
   ae4Lamp(px+146,by-2);ae4Lamp(px+246,by-2);ae4Lamp(px+314,by-2);
   ae4Bench(px+284,by-1);ae4Bench(px+152,by-1);for(let k=0;k<5;k++)gae_pigeon(px+168+k*9+(k%2)*3,by-1.5-(k%3)*1.6,k);
@@ -8389,7 +8425,7 @@ function aePlaza(px,by){
   for(let i=0;i<5;i++){const c=SB[i],door=i>0&&i<4,top=door?by-28:by-26,bot=door?by-4:by-12,r=door?5.5:5.5;x.fillStyle=Wt;x.beginPath();x.moveTo(c-r-1.5,bot);x.lineTo(c-r-1.5,top);x.arc(c,top,r+1.5,Math.PI,0);x.lineTo(c+r+1.5,bot);x.fill();x.fillStyle='#22252f';x.beginPath();x.moveTo(c-r,bot);x.lineTo(c-r,top);x.arc(c,top,r,Math.PI,0);x.lineTo(c+r,bot);x.fill();
     x.strokeStyle='#6a6f90';x.lineWidth=.5;x.beginPath();for(let j=1;j<4;j++){const a=Math.PI+j*Math.PI/4;x.moveTo(c,top);x.lineTo(c+Math.cos(a)*r,top+Math.sin(a)*r)}x.moveTo(c-r,top);x.lineTo(c+r,top);x.stroke();
     if(hash(140+i)<.7)nlLit(()=>{x.fillStyle='#ffd88a';x.fillRect(c-r+.8,top+.8,2*r-1.6,bot-top-1.6)})}
-  nlGlow(a0+49,by-30,40,'#fff0c8');
+  nlGlow(a0+49,by-30,40,'#fff0c8');gae2_alc(a0,by,H,SB);
   // ── turquoise ornate corner building with white balconies ──
   const t0=px+419,tw=41,TH=112,Tq='#56c7c0';nlBox(t0,by-TH,tw,TH,Tq);x.fillStyle='#45b3ac';x.fillRect(t0+tw-6,by-TH,6,TH);x.fillStyle='#f4fbfa';for(const pX of[t0,t0+19,t0+tw-3])x.fillRect(pX,by-TH,3,TH);x.fillRect(t0-1,by-40,tw+2,2.5);x.fillRect(t0-1,by-77,tw+2,2.5);x.fillRect(t0-2,by-TH-1,tw+4,3);x.fillStyle='#e8eeee';x.fillRect(t0,by-5,tw,5);
   for(let k=0;k<2;k++)for(let j=0;j<2;j++){const c=t0+10+j*20,wy=k?by-72:by-106;x.fillStyle='#ffffff';x.fillRect(c-5,wy-1,10,27);ae4Win(c-3.5,wy+1,7,23,150+k*2+j,'#3a2e2a');ae4Bal(c-7,wy+18,14,7,'#ffffff');x.fillStyle='#ffffff';x.beginPath();x.arc(c,wy-1,5,Math.PI,0);x.fill()}
@@ -8434,6 +8470,7 @@ function aeLogia(px,by){
   const q=px+142;x.fillStyle='#8f8a80';x.fillRect(q-1.8,by-104,3.6,104);x.fillStyle='#7a756c';x.fillRect(q+.8,by-104,1,104);x.fillRect(q-10,by-98,20,2);x.fillStyle='#ddd';for(const d of[-8,-3,3,8])x.fillRect(q+d-.6,by-101,1.2,3);x.fillStyle='#6f7276';x.fillRect(q+2,by-86,6,10);nlRect(q-10,by-104,20,104);
   x.strokeStyle='#1d1d1f';x.lineWidth=.6;x.beginPath();for(const[d,e,ey,s]of[[-8,m0+30,by-MH-1,8],[-3,m0+24,by-MH-1,11],[3,n0+20,by-41,9],[8,n0+24,by-41,6]]){x.moveTo(q+d,by-99);x.quadraticCurveTo((q+d+e)/2,(by-99+ey)/2+s,e,ey)}
   x.moveTo(q,by-80);x.quadraticCurveTo(q+12,by-60,p0+14,by-42);x.moveTo(q,by-78);x.quadraticCurveTo(q-14,by-66,m0+40,by-MH-1);x.moveTo(q+2,by-76);x.bezierCurveTo(q+10,by-70,q+4,by-62,q+1,by-58);x.stroke();
+  if(gae2N)gae2_arch(px,by);
 }
 // ── AE2 helpers (prefix aeK_): a polygon that fills AND records its night cut, irregular edges, palms, flags ──
 function aeK_path(p){x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.closePath()}
@@ -8815,6 +8852,126 @@ function gae_ground(nw){const dw=duskW()*(1-nw);if(Math.max(nw,dw)<.02)return;co
   const T=trees.map(tr=>[tr.x-5,tr.x+TW+5]).sort((a,b)=>a[0]-b[0]);let a=-20;for(const[l,r]of T){if(l>a)x.fillRect(a,490,l-a,GROUND-490);a=Math.max(a,r)}if(a<W+20)x.fillRect(a,490,W+20-a,GROUND-490);x.restore()}
 // at night a faint moonlit blue haze over the sky and the sea, then the shared night layer
 function aeLights(nw,off){gae_ground(nw);if(nw>.05){const g=x.createLinearGradient(0,0,0,GROUND);g.addColorStop(0,'rgba(90,120,200,0)');g.addColorStop(.7,'rgba(110,140,220,'+(.07*nw)+')');g.addColorStop(1,'rgba(110,140,220,0)');x.fillStyle=g;x.fillRect(-20,0,W+40,GROUND)}nlDraw(nw)}
+// ── (ae2) Arecibo at night and at Christmas, from the user's new photos ──
+// The Christmas season: Arecibo lights the plaza late in November and keeps it up through the Octavitas (about Jan 20). window.__nav=1/0 forces it on or off.
+let gae2N=false;
+function gae2_nav(){if(window.__nav!=null)return !!+window.__nav;const d=new Date(),m=d.getMonth(),dd=d.getDate();return m===11||m===10&&dd>=15||m===0&&dd<=20}
+// a neon / LED tube: a pale tube by day, and at night the colour over a white-hot core (p traces the path, no fill)
+function gae2_neon(p,c,lw,dc){x.strokeStyle=dc||'#e6e9ee';x.lineWidth=lw;x.beginPath();p();x.stroke();
+  nlLit(()=>{x.lineCap='round';x.lineJoin='round';x.strokeStyle=c;x.lineWidth=lw*1.6;x.beginPath();p();x.stroke();x.globalAlpha*=.85;x.strokeStyle='#ffffff';x.lineWidth=lw*.55;x.stroke()})}
+// a kneeling angel in white LED tubes, praying, with a halo, as on the Casa Alcaldía at Christmas (d=1 faces right). Returns [body, face+hands] paths.
+function gae2_angel(ax,ay,d,s){const P=(u,v)=>[ax+u*d*s,ay+v*s],m=(u,v)=>{const p=P(u,v);x.moveTo(p[0],p[1])},l=(u,v)=>{const p=P(u,v);x.lineTo(p[0],p[1])},
+  q=(u1,v1,u,v)=>{const a=P(u1,v1),b=P(u,v);x.quadraticCurveTo(a[0],a[1],b[0],b[1])};
+  const body=()=>{m(-15,0);q(-14,-16,-7,-30);q(-4,-37,0,-38);q(6,-36,8,-28);q(10,-14,15,0);l(-15,0);// the robe, kneeling, its hem spread on the ground
+    m(-6,-26);q(-6,-12,-9,0);m(2,-30);q(3,-14,5,0);m(-1,-46);q(-4,-40,-2,-34);// folds, hair down the back
+    m(0,-36);q(6,-31,9,-34);// the arm up to the hands
+    m(-3,-36);q(-10,-50,-20,-68);q(-23,-56,-24,-44);q(-20,-39,-13,-38);q(-8,-38,-3,-36);// the wing, raised behind
+    m(-17,-60);q(-12,-50,-6,-40);m(-21,-52);q(-14,-46,-8,-39);m(-23,-45);q(-16,-42,-10,-38);// feathers
+    const h=P(4,-50);x.moveTo(h[0]+5*s,h[1]);x.ellipse(h[0],h[1],5*s,1.5*s,0,0,7)},// halo
+    gold=()=>{const h=P(3,-43);x.moveTo(h[0]+3.6*s,h[1]);x.arc(h[0],h[1],3.6*s,0,7);m(9,-34);l(12,-41);l(10.5,-35)};
+  return[body,gold]}
+function gae2_star(cx,cy,R,r,n){return()=>{for(let i=0;i<=2*n;i++){const a=-Math.PI/2+i*Math.PI/n,k=i%2?r:R;i?x.lineTo(cx+Math.cos(a)*k,cy+Math.sin(a)*k):x.moveTo(cx+Math.cos(a)*k,cy+Math.sin(a)*k)}}}
+// a poinsettia (flor de Pascua): red bracts round a yellow heart
+function gae2_poin(fx,fy,r,c){x.fillStyle=c||'#d4142c';x.beginPath();for(let k=0;k<3;k++)x.ellipse(fx,fy,r,r*.3,k*Math.PI/3+.3,0,7);x.fill();x.fillStyle='#f6d23a';x.fillRect(fx-r*.2,fy-r*.2,r*.4,r*.4)}
+// (a61eeb85, 70a66d10, 1a946764) the Casa Alcaldía at night: the pink/magenta wash it gets in the recent photos; at Christmas the two kneeling white
+// angels, the big white star on the pediment, poinsettias and a coloured centrepiece on the balcony, red drapes on the three doors
+function gae2_alc(a0,by,H,SB){const N=gae2N;
+  nlLit(()=>{x.globalAlpha*=N?.26:.16;x.fillStyle=N?'#ff5aa8':'#c86ad8';x.fillRect(a0,by-H,98,H);x.beginPath();x.moveTo(a0+22,by-H-1);x.lineTo(a0+49,by-H-15);x.lineTo(a0+76,by-H-1);x.fill()});
+  nlGlow(a0+49,by-58,N?58:46,N?'#ff4aa0':'#b860d0');if(!N)return;
+  // red drapes framing the three doors
+  for(let i=1;i<4;i++){const c=SB[i],tp=by-28,D=()=>{x.moveTo(c-8,tp-9);x.lineTo(c+8,tp-9);x.lineTo(c+8,by-4);x.lineTo(c+5.6,by-4);x.quadraticCurveTo(c+4.6,tp+3,c,tp-3);x.quadraticCurveTo(c-4.6,tp+3,c-5.6,by-4);x.lineTo(c-8,by-4);x.closePath()};
+    x.fillStyle='#b8142a';x.beginPath();D();x.fill();x.fillStyle='#8a0c1e';x.fillRect(c-8,tp-9,16,1.4);x.fillRect(c+6.4,tp-6,.8,by-4-tp+6);x.fillRect(c-7.2,tp-6,.8,by-4-tp+6);
+    nlLit(()=>{x.globalAlpha*=.75;x.fillStyle='#ff3a58';x.beginPath();D();x.fill()})}
+  // the balcony: poinsettias along the rail and a coloured bunch in the middle
+  for(const u of[30,38,60,68])gae2_poin(a0+u,by-59,4,'#d4142c');for(const[u,v,c]of[[45,-61,'#f2c21b'],[49,-63,'#3a8aff'],[53,-61,'#4ad06a'],[49,-58,'#ff7a2a']]){x.fillStyle=c;x.fillRect(a0+u-2,by+v-2,4,4)}
+  nlLit(()=>{x.strokeStyle='#ff3a50';x.lineWidth=1.1;x.beginPath();for(const u of[30,38,60,68])for(let k=0;k<3;k++){const a=k*Math.PI/3+.3,c=Math.cos(a)*4,d=Math.sin(a)*4;x.moveTo(a0+u-c,by-59-d);x.lineTo(a0+u+c,by-59+d)}x.stroke();
+    x.fillStyle='#ffe066';for(const u of[30,38,60,68])x.fillRect(a0+u-1,by-60,2,2);for(const[u,v,c]of[[45,-61,'#ffe066'],[49,-63,'#7ab8ff'],[53,-61,'#7affa0'],[49,-58,'#ffa860']]){x.fillStyle=c;x.fillRect(a0+u-2,by+v-2,4,4)}});
+  nlGlow(a0+49,by-60,20,'#ff6a80');
+  // the white star standing on the pediment
+  gae2_neon(gae2_star(a0+49,by-H-26,11,4.2,8),'#f4f8ff',.9);nlGlow(a0+49,by-H-26,22,'#e8eeff');
+  // the two kneeling angels, praying towards the doors
+  for(const[ax,d]of[[a0+19,1],[a0+79,-1]]){const[b,g]=gae2_angel(ax,by-3,d,.86);gae2_neon(b,'#f6f8ff',.75);gae2_neon(g,'#ffd27a',.75,'#f0dca0');nlGlow(ax,by-32,26,'#e8eeff')}}
+// (70a66d10) the plaza's Christmas tree: multicolour bulbs, big lattice balls, the white starburst on top, and two gold neon angels with trumpets
+function gae2_tree(tx,tb){const h=112,top=tb-h,wd=v=>4+v*27,cone=()=>{x.moveTo(tx,top);for(let k=1;k<=6;k++){const v=k/6,y=top+v*h,w=wd(v);x.lineTo(tx+w,y);if(k<6)x.lineTo(tx+w*.62,y-2)}x.lineTo(tx-wd(1),tb);for(let k=5;k>=1;k--){const v=k/6,y=top+v*h,w=wd(v);x.lineTo(tx-w*.62,y-2);x.lineTo(tx-w,y)}x.closePath()};
+  x.fillStyle='#5a3a24';x.fillRect(tx-3,tb-4,6,4);ae1F('#1f5a34',cone);x.save();x.beginPath();cone();x.clip();x.fillStyle='#2c7040';x.fillRect(tx-30,top,26,h);x.fillStyle='#174a2a';for(let k=1;k<6;k++)x.fillRect(tx-30,top+k*h/6-2,60,1.2);x.restore();
+  const C=['#ff3a3a','#3a7aff','#ffd23a','#3aea6a','#ff8a2a','#ff4ad0'],L=[];for(let i=0;i<54;i++){const v=.06+hash(i*1.73+.4)*.92,w=wd(v)*.85;L.push([tx+(hash(i*2.91+.7)-.5)*2*w,top+v*h,i%6])}
+  for(const[a,b,k]of L){x.fillStyle=C[k];x.fillRect(a-.8,b-.8,1.6,1.6)}
+  nlLit(()=>{const A=x.globalAlpha;for(let c=0;c<6;c++){x.globalAlpha=A*(.65+.35*Math.sin(t/24+c*1.7));x.fillStyle=C[c];for(const[a,b,k]of L)if(k===c)x.fillRect(a-1.3,b-1.3,2.6,2.6)}});
+  // big lattice balls
+  const BL=[[-6,.3,3.4,'#ff9a3a'],[9,.5,3.8,'#4ae07a'],[-10,.62,4,'#4a9aff'],[12,.8,4.2,'#ff5a4a'],[-8,.9,4.2,'#ffb03a']];
+  for(const[u,v,r,c]of BL){x.fillStyle=c;x.beginPath();x.arc(tx+u,top+v*h,r,0,7);x.fill();x.fillStyle='#ffffff66';x.fillRect(tx+u-r*.5,top+v*h-r*.5,r*.4,r*.4)}
+  nlLit(()=>{x.lineWidth=.9;for(const[u,v,r,c]of BL){const bx=tx+u,by=top+v*h;x.strokeStyle=c;x.beginPath();x.arc(bx,by,r,0,7);x.moveTo(bx-r,by);x.lineTo(bx+r,by);x.moveTo(bx,by-r);x.lineTo(bx,by+r);x.stroke()}});
+  // the starburst on top
+  gae2_neon(()=>{x.moveTo(tx,top+2);x.lineTo(tx,top-20);for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6;x.moveTo(tx,top-12);x.lineTo(tx+Math.cos(a)*6,top-12+Math.sin(a)*6)}},'#e8f4ff',.8);nlGlow(tx,top-12,16,'#e0ecff');
+  // two flying angels with trumpets, gold, holding a blue-and-white sash round the tree
+  for(const d of[-1,1]){const ax=tx+d*26,ay=top+42;gae2_neon(()=>{x.moveTo(ax-d*6,ay+8);x.quadraticCurveTo(ax-d*2,ay,ax+d*3,ay-3);x.quadraticCurveTo(ax+d*7,ay+2,ax+d*5,ay+8);x.closePath();
+      x.moveTo(ax+d*5.5,ay-5);x.arc(ax+d*4,ay-5,1.6,0,7);x.moveTo(ax,ay-1);x.quadraticCurveTo(ax-d*2,ay-14,ax-d*8,ay-16);x.quadraticCurveTo(ax-d*5,ay-8,ax-d*2,ay+1);x.moveTo(ax+d*5,ay-3);x.lineTo(ax+d*13,ay-8);x.lineTo(ax+d*13,ay-5.5);x.closePath()},'#ffb43a',.7,'#e8c060');
+    gae2_neon(()=>{x.moveTo(ax+d*2,ay+8);x.quadraticCurveTo(ax-d*10,ay+16,tx-d*4,ay+14)},'#5aa8ff',.9,'#cfe0f0')}
+  for(let i=0;i<L.length;i+=9)nlGlow(L[i][0],L[i][1],10,['#ff6a6a','#6a9aff','#ffe06a','#6aff9a','#ffaa5a','#ff7ae0'][L[i][2]]);nlGlow(tx,tb-50,40,'#ffd890')}
+// a smaller far plaza lamp at the back of the square (the posts recede across the plaza in the night photos): black iron, five white globes
+function gae2_lampS(lx,ly,s){const G=[[-8,-48.5],[8,-48.5],[-3.1,-53.5],[3.1,-53.5],[0,-61]];x.fillStyle='#1d2422';x.fillRect(lx-1.6*s,ly-12*s,3.2*s,12*s);x.fillRect(lx-.8*s,ly-58*s,1.6*s,47*s);x.fillRect(lx-8*s,ly-46*s,16*s,1.2*s);
+  x.fillStyle='#e9eee4';x.beginPath();for(const[a,b]of G){x.moveTo(lx+(a+2.4)*s,ly+b*s);x.arc(lx+a*s,ly+b*s,2.4*s,0,7)}x.fill();nlOcc(()=>{x.beginPath();x.rect(lx-1.6*s,ly-58*s,3.2*s,58*s);for(const[a,b]of G){x.moveTo(lx+(a+2.4)*s,ly+b*s);x.arc(lx+a*s,ly+b*s,2.4*s,0,7)}});
+  nlLit(()=>{x.fillStyle='#ffffff';x.beginPath();for(const[a,b]of G){x.moveTo(lx+(a+2.4)*s,ly+b*s);x.arc(lx+a*s,ly+b*s,2.4*s,0,7)}x.fill()});nlGlow(lx,ly-52*s,18*s,'#eef2ff')}
+// (fcade488, a719e1f7, 7b9431cf) the big ARECIBO letters of the Plaza de la Juventud: each letter filled with a picture (the faro and its sky, a sunset,
+// the sea, the mogotes, the flag, the night), white 3-D sides, the O is the town crest; on a dark stone wall that says PLAZA DE LA JUVENTUD; round stone seats
+const GAE2_LT=[['A',9,['#3a9ae0','#9ad4f4','#3a8a3a']],['R',24,['#ffb02a','#f0602a','#a02a6a']],['E',38,['#2a8ad8','#1a4aa0','#d8b870']],['C',52,['#4ab0e8','#2a7a4a','#1f5a2a']],['I',63,['#e8343a','#f6b0b0','#c8283a']],['B',74,['#2a42b9','#5a8ae0','#e0a82a']]];
+function gae2_letters(l0,by){const b=by-9,F='bold 24px Fredoka,Arial Black,sans-serif';
+  // the stone wall with the name
+  nlBox(l0-2,b,102,9,'#4a4c50');x.fillStyle='#5e6066';x.fillRect(l0-2,b,102,1.4);x.fillStyle='#3a3c40';for(const q of[22,48,74])x.fillRect(l0-2+q,b+1.4,.7,7.6);
+  x.fillStyle='#e8e6e0';x.font='bold 6px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PLAZA DE LA JUVENTUD',l0+49,b+5.2);
+  x.font=F;x.textAlign='center';x.textBaseline='alphabetic';
+  const face=()=>{for(const[ch,u,c]of GAE2_LT){const g=x.createLinearGradient(0,b-22,0,b);g.addColorStop(0,c[0]);g.addColorStop(.5,c[1]);g.addColorStop(1,c[2]);x.fillStyle=g;x.fillText(ch,l0+u,b)}},
+    ox=l0+92,oy=b-11,crest=()=>{x.fillStyle='#c8283a';x.beginPath();x.arc(ox,oy,11,0,7);x.fill();x.fillStyle='#ffffff';x.beginPath();x.arc(ox,oy,8,0,7);x.fill();
+      x.fillStyle='#f2c62c';x.beginPath();x.moveTo(ox-5,oy-5);x.lineTo(ox+5,oy-5);x.lineTo(ox+5,oy+1);x.quadraticCurveTo(ox,oy+7,ox-5,oy+1);x.closePath();x.fill();x.fillStyle='#c8283a';x.fillRect(ox-.8,oy-4,1.6,8);x.fillRect(ox-4,oy-1.6,8,1.6);
+      x.strokeStyle='#f2c62c';x.lineWidth=.6;x.beginPath();x.arc(ox,oy,9.6,0,7);x.stroke()};
+  // white 3-D sides, a thin dark edge so the letters read against the surf, then the picture faces
+  x.fillStyle='#e4e6ea';for(const[ch,u]of GAE2_LT){x.fillText(ch,l0+u+2.2,b-1.8);x.fillText(ch,l0+u+1.1,b-.9)}x.strokeStyle='#5a5e68';x.lineWidth=.7;for(const[ch,u]of GAE2_LT)x.strokeText(ch,l0+u,b);face();
+  // tiny pictures: the faro in the A, the sun in the R, a wave in the E, a mogote in the C
+  x.fillStyle='#ffffff';x.fillRect(l0+8.2,b-11,1.6,5);x.fillStyle='#d8342e';x.fillRect(l0+8,b-12,2,1.2);x.fillStyle='#ffe27a';x.beginPath();x.arc(l0+21,b-13,2,0,7);x.fill();
+  x.strokeStyle='#ffffff';x.lineWidth=.8;x.beginPath();x.moveTo(l0+33,b-8);x.quadraticCurveTo(l0+36,b-11,l0+39,b-8);x.stroke();x.fillStyle='#4a8f3c';x.beginPath();x.arc(l0+49,b-4,3.2,Math.PI,0);x.fill();
+  // the O: the town crest, red ring with a white rim and the gold shield
+  x.fillStyle='#e4e6ea';x.beginPath();x.arc(ox+1.8,oy-.9,11,0,7);x.fill();crest();
+  nlRect(l0,b-24,100,24);
+  // night: the letters are lit from the ground and read bright, the crest glows
+  nlLit(()=>{x.font=F;x.textAlign='center';x.textBaseline='alphabetic';x.globalAlpha*=.92;face();crest()});
+  for(const u of[25,70])nlGlow(l0+u,b-6,18,'#fff0d0');
+  // round stone seats on the lawn in front
+  for(const u of[-7,105]){const sx=l0+u;x.fillStyle='#a89a84';x.fillRect(sx-5,by-6,10,6);x.fillStyle='#c8baa2';x.beginPath();x.ellipse(sx,by-6,5,1.8,0,0,7);x.fill();x.fillStyle='#8a7e6a';x.fillRect(sx+3,by-6,2,6);nlRect(sx-5,by-8,10,8)}}
+// (9e718d97, f9ffb4b1, 994e76ed) boats on the night sea: at Christmas the Club Náutico de Arecibo boat parade, yachts outlined in coloured lights
+// with their reflections; any night, two fishing boats at anchor with their mast lights. Positions come from the boat index, t and off (never the screen).
+function gae2_boats(off){const nw=aeNW;if(nw<.05)return;const HZ=352;
+  const refl=(bx,wy,w,c,s)=>{for(let k=0;k<6;k++){x.globalAlpha=(.55-k*.08)*nw;x.fillStyle=c[k%c.length];x.fillRect(bx-w/2+Math.sin(t/9+k*1.3)*2*s,wy+1.5+k*2.2*s,w*(1-k*.08),.9*s)}x.globalAlpha=1};
+  if(gae2N)for(let i=0;i<5;i++){const wy=HZ+30+(i%2)*6+i*1.5,d=(wy-HZ)/148,s=.45+d*.8,bx=wrap(i*74+t*.1-off*(.3+d*.5),W+440)-70;if(bx<-40||bx>W+40)continue;
+    const P=[['#ff3ad0','#3ae0ff','#ffe23a'],['#3a7aff','#ff3a3a','#3aff8a'],['#ff8a2a','#b05aff','#3ae0ff'],['#3aff8a','#ff3ad0','#ffffff'],['#ffe23a','#3a7aff','#ff3a3a']][(i+Math.floor(t/120))%5];
+    const hull=()=>{x.moveTo(bx-20*s,wy-6*s);x.lineTo(bx+16*s,wy-5*s);x.lineTo(bx+14*s,wy);x.lineTo(bx-15*s,wy);x.closePath()},cab=()=>{x.rect(bx-8*s,wy-11*s,18*s,5*s);x.rect(bx-3*s,wy-15*s,10*s,4*s)},
+      rig=()=>{x.moveTo(bx+2*s,wy-15*s);x.lineTo(bx+2*s,wy-27*s);x.lineTo(bx-20*s,wy-6*s);x.moveTo(bx+2*s,wy-27*s);x.lineTo(bx+16*s,wy-5*s)};
+    x.globalAlpha=nw;x.fillStyle='#0b1220';x.beginPath();hull();cab();x.fill();x.globalAlpha=1;
+    nlLit(()=>{x.lineJoin='round';x.lineWidth=1.1*s;x.strokeStyle=P[0];x.beginPath();hull();x.stroke();x.strokeStyle=P[1];x.beginPath();cab();x.stroke();
+      x.lineCap='round';x.setLineDash([.1,2.4*s]);x.lineDashOffset=-t*.05;x.lineWidth=1.5*s;x.strokeStyle=P[2];x.beginPath();rig();x.stroke();x.setLineDash([]);
+      x.fillStyle='#fff6d8';for(let k=0;k<4;k++)x.fillRect(bx+(-6+k*4.4)*s,wy-9.6*s,2*s,1.6*s);refl(bx,wy,30*s,P,s)});
+    nlGlow(bx,wy-8*s,24*s,P[0])}
+  for(let i=0;i<2;i++){const wy=HZ+12+i*9,d=(wy-HZ)/148,s=.5+d,bx=wrap(i*430+150-off*(.3+d*.5)+Math.sin(t/90+i)*3,W+500)-80;if(bx<-20||bx>W+20)continue;const bob=Math.sin(t/40+i*2)*.5;
+    x.globalAlpha=nw;x.fillStyle='#0b1220';x.fillRect(bx-7*s,wy-3*s+bob,14*s,3*s);x.fillRect(bx-2*s,wy-6*s+bob,5*s,3*s);x.fillRect(bx,wy-13*s+bob,.8,7*s);x.globalAlpha=1;
+    nlLit(()=>{x.fillStyle='#ffffff';x.fillRect(bx-.4,wy-14*s+bob,1.6,1.6);x.fillStyle='#ff3a3a';x.fillRect(bx-7*s,wy-3.5*s+bob,1.4,1.4);x.fillStyle='#3aff6a';x.fillRect(bx+7*s-1.4,wy-3.5*s+bob,1.4,1.4);refl(bx,wy+bob,4,['#fff6d8','#ffe0a0'],s)});nlGlow(bx,wy-13*s+bob,8,'#fff2c8')}}
+// (98f6b8e6) the radio telescope: its three towers and the platform hanging over the dish; at night the platform glows warm and the towers' red beacons blink
+function gae2_obs(dx){const nw=aeNW,c=ae1M('#c8ccd2','#323840',nw*.5),T=[[-11,329],[11,329],[1,326]],py=335;x.strokeStyle=c;x.lineWidth=.7;x.beginPath();for(const[u,y]of T){x.moveTo(dx+u,348);x.lineTo(dx+u,y)}x.stroke();
+  x.lineWidth=.35;x.beginPath();for(const[u,y]of T){x.moveTo(dx+u,y);x.lineTo(dx,py+.5)}x.stroke();x.fillStyle=c;x.beginPath();x.moveTo(dx-3.5,py);x.lineTo(dx+3.5,py);x.lineTo(dx,py+3);x.fill();x.fillRect(dx-.3,py+3,.6,8);
+  nlLit(()=>{const A=x.globalAlpha;x.fillStyle='#ffd27a';x.fillRect(dx-3,py,6,1.4);x.globalAlpha=A*(.45+.55*Math.max(0,Math.sin(t/35)));x.fillStyle='#ff2a2a';for(const[u,y]of T)x.fillRect(dx+u-.7,y-1.2,1.4,1.4)});nlGlow(dx,py+1,6,'#ffcf7a')}
+// (0b2a8598, 960fcf8d) "Arecibo es Navidad": the neon arch over the downtown street at the plaza corner, blue and green scrolls up the posts,
+// a red poinsettia and a white star at the top, the words in white script on a red banner
+function gae2_arch(cx,by){const L=cx-36,R=cx+36,T=by-120;
+  x.fillStyle='#2a2c30';x.fillRect(L-1,T,2.2,120);x.fillRect(R-1,T,2.2,120);nlRect(L-1,T,2.2,120);nlRect(R-1,T,2.2,120);
+  gae2_neon(()=>{x.moveTo(L-3,T+4);x.quadraticCurveTo(L-3,T-30,cx,T-32);x.quadraticCurveTo(R+3,T-30,R+3,T+4)},'#3a7aff',1.1,'#b8c8e8');
+  gae2_neon(()=>{x.moveTo(L+3,T+4);x.quadraticCurveTo(L+3,T-24,cx,T-26);x.quadraticCurveTo(R-3,T-24,R-3,T+4)},'#3aef7a',.9,'#c0e0c8');
+  // scrolls up the two posts
+  for(const p of[L,R])gae2_neon(()=>{for(let k=0;k<5;k++){const y=by-14-k*22,d=k%2?1:-1;x.moveTo(p,y);x.quadraticCurveTo(p+d*7,y-4,p+d*5,y-10);x.arc(p+d*3,y-10,2,d>0?0:Math.PI,d>0?Math.PI*1.6:-Math.PI*.6,d<0)}},p===L?'#ff4ad0':'#ffd23a',.8,'#e0d8e0');
+  // the red banner with the words
+  nlBox(L+4,T-8,64,15,'#c8142a');x.fillStyle='#f2c21b';x.fillRect(L+4,T-8,64,1);x.fillRect(L+4,T+6,64,1);
+  const txt=()=>{x.textAlign='center';x.textBaseline='middle';x.font='italic bold 7px Georgia,serif';x.fillText('Arecibo es',cx,T-3.4);x.fillText('Navidad',cx+4,T+3)};x.fillStyle='#ffffff';txt();
+  nlLit(()=>{x.fillStyle='#ff2a48';x.globalAlpha*=.6;x.fillRect(L+4,T-8,64,15);x.globalAlpha/=.6;x.fillStyle='#ffffff';txt()});
+  // the poinsettia and the star
+  gae2_poin(L+6,T-22,7,'#d4142c');nlLit(()=>{x.strokeStyle='#ff3a50';x.lineWidth=1.3;x.beginPath();for(let k=0;k<3;k++){const a=k*Math.PI/3+.3,c=Math.cos(a)*7,d=Math.sin(a)*7;x.moveTo(L+6-c,T-22-d);x.lineTo(L+6+c,T-22+d)}x.stroke();x.fillStyle='#ffe066';x.fillRect(L+4.5,T-23.5,3,3)});
+  gae2_neon(gae2_star(cx,T-40,8,3,5),'#ffffff',.8);nlGlow(cx,T-40,16,'#eef2ff');nlGlow(cx,T-12,40,'#ff7ab0');nlGlow(L,by-60,24,'#ff6ad0');nlGlow(R,by-60,24,'#ffe06a')}
 
 const BBP=3600;let bbOn={},bbSp=[],bbJelly=null;
 // gbb_: Bio Bay glitch/detail pass helpers. People: four PR skin tones (light, trigueño, brown, deep brown) and varied hair, by index.
@@ -9576,16 +9733,33 @@ function drawRare(k,ix,iy,s){x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin
     shadow(1,10.4,9);ck(-4.2,-2.6,.8,'#fff2a6','#e0c860');ck(2.2,4.4,1,'#f9b4d0','#e07aa6');
     x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(-4.6,-9.8,.4,0,7);x.fill()}
   else if(k==='tostones'){
-    // three golden smashed plantains, a pinch of salt, and a little cup of mayoketchup
-    const tn=(a,b,r,rot,sd)=>{x.save();x.translate(a,b);x.rotate(rot);const N=18,J=q=>1+.07*Math.sin(q*2.7+sd)+.05*Math.sin(q*5.3+sd*2),E=(f,dy)=>{x.beginPath();for(let q=0;q<N;q++){const u=q*6.2832/N,rr=r*f*J(q);x.lineTo(Math.cos(u)*rr,Math.sin(u)*rr*.86+dy)}x.closePath()};
-      x.fillStyle='#c27a1c';E(1.04,.9);x.fill();
-      gr=x.createRadialGradient(-r*.3,-r*.3,.4,0,0,r);gr.addColorStop(0,'#ffe48a');gr.addColorStop(.6,'#f4bc3a');gr.addColorStop(1,'#d8901e');x.fillStyle=gr;E(.95,0);x.fill();
-      x.strokeStyle='rgba(176,104,24,.5)';x.lineWidth=.5;x.beginPath();for(let q=0;q<7;q++){const u=q*.8976+sd;x.moveTo(Math.cos(u)*r*.3,Math.sin(u)*r*.26);x.quadraticCurveTo(Math.cos(u+.25)*r*.5,Math.sin(u+.25)*r*.43,Math.cos(u)*r*.72,Math.sin(u)*r*.62)}x.stroke();
-      x.fillStyle='rgba(184,114,28,.75)';x.beginPath();x.arc(0,0,r*.17,0,7);x.fill();x.fillStyle='#fff8e0';for(const[c,d]of[[-.5,-.6],[.6,-.4],[-.6,.5],[.3,.6]]){x.beginPath();x.arc(c*r*.7,d*r*.7,.3,0,7);x.fill()}x.restore()};
-    shadow(0,10.4,10);tn(-3.8,-3,6.6,.2,0);tn(3.4,-1.6,6.2,-.3,1.7);tn(-1.4,3.4,6.8,.5,3.1);
-    x.fillStyle='#f0f0f0';x.beginPath();x.moveTo(3.6,5.4);x.lineTo(10.6,5.4);x.lineTo(9.8,10);x.lineTo(4.4,10);x.closePath();x.fill();
-    x.fillStyle='#f39a86';x.beginPath();x.ellipse(7.1,5.4,3.5,1.2,0,0,7);x.fill();x.fillStyle='#ffc8b8';x.beginPath();x.ellipse(6.4,5.2,1.4,.45,0,0,7);x.fill();
-    x.strokeStyle='#c8c8c8';x.lineWidth=.5;x.beginPath();x.ellipse(7.1,5.4,3.5,1.2,0,0,7);x.stroke()}
+    // three twice-fried green plantain discs, smashed flat: craggy golden faces, dark crispy rims, salt; a cup of mayoketchup
+    const tn=(a,b,r,rot,sd)=>{x.save();x.translate(a,b);x.rotate(rot);const N=26,R=q=>r*(1+.09*Math.sin(q*1.7+sd)+.05*Math.sin(q*3.1+sd*3)+.025*Math.sin(q*7.3+sd)),
+      E=(f,dy)=>{x.beginPath();for(let q=0;q<N;q++){const u=q*6.2832/N;x.lineTo(Math.cos(u)*R(q)*f,Math.sin(u)*R(q)*f*.8+dy)}x.closePath()};
+      x.fillStyle='#8a4e12';E(1,1.5);x.fill();                       // fried side / thickness
+      x.fillStyle='#b8701a';E(1,0);x.fill();                         // dark crispy rim
+      gr=x.createRadialGradient(-r*.15,-r*.2,.3,0,0,r*.92);gr.addColorStop(0,'#fde892');gr.addColorStop(.45,'#f6cc52');gr.addColorStop(.8,'#eaa630');gr.addColorStop(1,'#d48a20');
+      x.fillStyle=gr;E(.84,-.2);x.fill();
+      x.save();E(.84,-.2);x.clip();
+      // smashed, craggy face: mottled toasty patches and pale ridges (no petals), a few faint fibres
+      let q2=sd*7;const rnd=()=>{q2=(q2*9301+49297)%233280;return q2/233280};
+      for(let q=0;q<10;q++){const u=rnd()*6.28,d=r*(.3+rnd()*.55);x.fillStyle='rgba(214,140,36,.45)';x.beginPath();x.ellipse(Math.cos(u)*d,Math.sin(u)*d*.8,.9+rnd()*1.3,.6+rnd()*.8,u,0,7);x.fill()}
+      x.strokeStyle='rgba(190,112,22,.35)';x.lineWidth=.45;x.beginPath();for(let q=0;q<9;q++){const u=q*.698+rnd()*.4,a0=r*(.3+rnd()*.2),a1=r*(.6+rnd()*.25);x.moveTo(Math.cos(u)*a0,Math.sin(u)*a0*.8);x.lineTo(Math.cos(u+.15)*a1,Math.sin(u+.15)*a1*.8)}x.stroke();
+      for(let q=0;q<7;q++){const u=rnd()*6.28,d=r*(.2+rnd()*.55);x.fillStyle='rgba(255,244,190,.6)';x.beginPath();x.ellipse(Math.cos(u)*d,Math.sin(u)*d*.8,.8+rnd()*.7,.35,u+1.2,0,7);x.fill()}
+      for(let q=0;q<8;q++){const u=rnd()*6.28,d=r*(.6+rnd()*.25);x.fillStyle='rgba(160,84,16,.6)';x.beginPath();x.arc(Math.cos(u)*d,Math.sin(u)*d*.8,.45+rnd()*.45,0,7);x.fill()}
+      x.restore();
+      // crispy lit edge on the top-left
+      x.strokeStyle='rgba(255,232,150,.9)';x.lineWidth=.6;x.beginPath();for(let q=11;q<=19;q++){const u=q*6.2832/N;x.lineTo(Math.cos(u)*R(q)*.9,Math.sin(u)*R(q)*.9*.8)}x.stroke();
+      // salt
+      x.fillStyle='#ffffff';for(let q=0;q<5;q++){const u=rnd()*6.28,d=r*(.25+rnd()*.5);x.fillRect(Math.cos(u)*d,Math.sin(u)*d*.8,.55,.55)}
+      x.restore()};
+    shadow(-.5,11,11);tn(-3.6,-4.6,6.4,.25,1);tn(3.6,-2.2,6.2,-.35,2.3);tn(-1.8,3.6,6.8,.08,3.7);
+    // mayoketchup in a little white cup
+    x.fillStyle='rgba(40,30,10,.18)';x.beginPath();x.ellipse(8,10.4,3.8,.9,0,0,7);x.fill();
+    gr=x.createLinearGradient(4,0,12,0);gr.addColorStop(0,'#d8dde2');gr.addColorStop(.35,'#ffffff');gr.addColorStop(1,'#c4cad0');
+    x.fillStyle=gr;x.beginPath();x.moveTo(4.2,6);x.lineTo(11.8,6);x.lineTo(10.8,10.4);x.lineTo(5.2,10.4);x.closePath();x.fill();
+    x.fillStyle='#e6eaee';x.beginPath();x.ellipse(8,6,3.8,1.3,0,0,7);x.fill();
+    x.fillStyle='#f0906a';x.beginPath();x.ellipse(8,6.1,3.1,.95,0,0,7);x.fill();x.fillStyle='#ffc2a4';x.beginPath();x.ellipse(7.1,5.9,1.3,.4,0,0,7);x.fill()}
   else if(k==='mofongo'){
     // mofonguito pressed in a wooden pilón, camarones on top
     shadow(0,11.4,10);
@@ -9645,7 +9819,7 @@ function grab(it){if(it.k==='dorado'){score+=5;pop=1;pops.push({x:it.x,y:it.y-12
     say(['¡UN COQUÍ DORADO! 🌟😱','¡Coquí dorado! Hoy es mi día de suerte 🌟','¡Wepa! ¡El coquí dorado existe! 🌟'],160);gotAlb('dorado','🌟','Coquí dorado');return}
   if(RARE[it.k]){grabRare(it);return}
   if(FRUITS.includes(it.k)){const n=pw.pit?2:1;score+=n;frCount++;pop=1;pops.push({x:it.x,y:it.y-10,s:'+'+n,l:1});try{tone(988,1318,.08,.05,'triangle');tone(1318,1760,.1,.04,'triangle',.06)}catch(e){}
-    burst(it.x,it.y,8,it.k==='quenepa'?['#7fbf3a','#ffb36b']:it.k==='guayaba'?['#b8d46a','#ff7f8a']:it.k==='mango'?['#ffd23a','#f2a33a','#a8c848']:it.k==='pina'?['#ffd84a','#5fae3a','#fff3b0']:['#e8b25a','#fff0c0'],1.6);
+    burst(it.x,it.y,8,it.k==='quenepa'?['#7fbf3a','#ffa86a']:it.k==='guayaba'?['#b4d65e','#ff6f86']:it.k==='mango'?['#ffd23a','#f2a33a','#a8c848']:it.k==='pina'?['#ffd84a','#5fae3a','#fff3b0']:['#e8b25a','#fff0c0'],1.6);
     if(!cbSaid['it'+it.k]&&quiet()){cbSaid['it'+it.k]=1;say(it.k==='guayaba'?['¡Una guayaba! Yo me llamo así por algo 😋','¡Guayaba pa\' Guayaba! 💚']:it.k==='quenepa'?['¡Quenepas! Cuidado con la semilla 😅','¡Quenepas! Se me va a manchar la ropa 😂']:it.k==='mango'?['¡Mangó bajito! Me lo como con cáscara y todo 🥭','¡Mangó mayagüezano, chiquito y dulce, el de aquí! 🥭','¡Mangó! Que me chorree por el pico 🥭💚🇵🇷']:it.k==='pina'?['¡Piña dulcita! 🍍','¡La piña colada es boricua, que lo sepan! 🍍','¡Piña de Lajas, bien dulce! 🍍']:['¡Un pastelillo! ¿De qué es? ¿De guayaba con queso? 🤤','¡Pastelillo calientito! 🤤'],120)}
     return}
   pops.push({x:it.x,y:it.y-12,s:it.k==='cafe'?'¡Cafecito!':it.k==='coqui'?'¡Coquí!':it.k==='medalla'?'¡Medalla!':it.k==='guanabana'?'¡Guanábana!':'¡Pitorro!',l:1.3});
@@ -9658,12 +9832,58 @@ function grab(it){if(it.k==='dorado'){score+=5;pop=1;pops.push({x:it.x,y:it.y-12
   else{pw.pit=420;say(['¡Un traguito de pitorro! Puntos dobles… y todo se mueve 🥃😵‍💫','¡Pitorro de coco! Hic… doble puntos 🥥🥃','Pitorro: pa\' bregar con el dolor y pa\' doblar los puntos 🥃'],150)}}
 // Little pictures of each item, about 14 px across.
 function drawItem(k,ix,iy,s){if(RARE[k])return drawRare(k,ix,iy,s);x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';
-  if(k==='guayaba'){x.fillStyle='#8fb83e';x.beginPath();x.ellipse(0,0,9,8,0,0,7);x.fill();x.fillStyle='#b8d46a';x.beginPath();x.ellipse(-2,-2,6,5,0,0,7);x.fill();
-    x.fillStyle='#ff8a8f';x.beginPath();x.ellipse(5,2,5,5.5,0,0,7);x.fill();x.fillStyle='#ffc0b8';x.beginPath();x.ellipse(5,2,3,3.4,0,0,7);x.fill();x.fillStyle='#f4e6b0';for(const[a,b]of[[4,1],[6,3],[5,4],[6,0]]){x.fillRect(a,b,1,1)}
-    x.strokeStyle='#4a3a20';x.lineWidth=1.2;x.beginPath();x.moveTo(-7,-4);x.lineTo(-10,-7);x.stroke();x.fillStyle='#3f8a3e';x.beginPath();x.ellipse(-8,-10,5,2.4,-.6,0,7);x.fill()}
-  else if(k==='quenepa'){x.strokeStyle='#5a4a2a';x.lineWidth=1.3;x.beginPath();x.moveTo(-2,-11);x.lineTo(0,-4);x.moveTo(-2,-9);x.lineTo(-6,-3);x.moveTo(-1,-8);x.lineTo(5,-3);x.stroke();
-    for(const[a,b]of[[-6,1],[5,1]]){x.fillStyle='#6fae3a';x.beginPath();x.arc(a,b,4.4,0,7);x.fill();x.fillStyle='#9fd060';x.beginPath();x.arc(a-1.2,b-1.4,1.6,0,7);x.fill()}
-    x.fillStyle='#5f9a30';x.beginPath();x.arc(0,4,5,0,7);x.fill();x.fillStyle='#ffa760';x.beginPath();x.arc(0,4,3.6,0,7);x.fill();x.fillStyle='#ffd0a0';x.beginPath();x.arc(-1,3,1.3,0,7);x.fill()}
+  if(k==='guayaba'){const sh=(a,b,rx)=>{x.fillStyle='rgba(40,30,10,.16)';x.beginPath();x.ellipse(a,b,rx,1.4,0,0,7);x.fill()};
+    // the hero: a light-green guava with a bite out of it showing the pink inside and its little cream seeds
+    const C=[-.6,1.2],R=8.8,B=[6.6,-4.6],rb=5.6,a1=-1.95,a2=.32;   // fruit centre/radius, bite centre/radius, where the bite meets the skin
+    const bp=u=>[B[0]+Math.cos(u)*rb,B[1]+Math.sin(u)*rb];
+    const ang=(p)=>Math.atan2(p[1]-B[1],p[0]-B[0]);
+    const P0=[C[0]+Math.cos(a1)*R,C[1]+Math.sin(a1)*R],P1=[C[0]+Math.cos(a2)*R,C[1]+Math.sin(a2)*R],b0=ang(P1),b1=ang(P0)+(ang(P0)<ang(P1)?6.2832:0);
+    const F=()=>{x.beginPath();x.arc(C[0],C[1],R,a2,a1+6.2832);   // skin, the long way round
+      const n=4;for(let i=0;i<n;i++){const u0=b1-(b1-b0)*i/n,u1=b1-(b1-b0)*(i+1)/n,m=(u0+u1)/2,q=bp(u1),c=[B[0]+Math.cos(m)*(rb+1.5),B[1]+Math.sin(m)*(rb+1.5)];x.quadraticCurveTo(c[0],c[1],q[0],q[1])}x.closePath()};
+    sh(-.4,10.8,9);
+    // leaf + stem on top-left
+    x.strokeStyle='#5a3a1e';x.lineWidth=1.2;x.beginPath();x.moveTo(-4.4,-6.4);x.quadraticCurveTo(-5.6,-9,-7.4,-10);x.stroke();
+    x.fillStyle='#2f7a34';x.beginPath();x.moveTo(-6.8,-9.6);x.quadraticCurveTo(-8.6,-15.6,-14,-14.4);x.quadraticCurveTo(-12,-9.4,-6.8,-9.6);x.fill();
+    x.strokeStyle='#6cbc5a';x.lineWidth=.55;x.beginPath();x.moveTo(-7.4,-10);x.lineTo(-13.2,-14.2);x.stroke();
+    // skin
+    let gr=x.createRadialGradient(-3.6,-2.2,.8,C[0],C[1],R+1);gr.addColorStop(0,'#e6f4a4');gr.addColorStop(.5,'#b4d65e');gr.addColorStop(1,'#6e9e30');
+    x.fillStyle=gr;F();x.fill();
+    x.save();F();x.clip();
+    // pink flesh where the bite is: pale rind, pink flesh, deeper pink seedy middle
+    x.fillStyle='#f4f0c0';x.beginPath();x.arc(B[0],B[1],rb+4.6,0,7);x.fill();
+    gr=x.createRadialGradient(B[0],B[1],rb*.6,B[0],B[1],rb+4);gr.addColorStop(0,'#ff6f86');gr.addColorStop(.7,'#ff8f98');gr.addColorStop(1,'#ffb2a8');
+    x.fillStyle=gr;x.beginPath();x.arc(B[0],B[1],rb+3.8,0,7);x.fill();
+    x.fillStyle='#ef5874';x.beginPath();x.arc(B[0]-.6,B[1]+.6,rb+1.6,0,7);x.fill();
+    x.fillStyle='#fff2c8';for(const[u,d]of[[2.0,1.2],[2.35,2.4],[2.7,1.5],[3.05,2.6],[3.4,1.3],[2.2,3.3],[2.9,3.6],[1.75,2.9],[3.55,3.2]]){const p=[B[0]+Math.cos(u)*(rb+d-1.4),B[1]+Math.sin(u)*(rb+d-1.4)];x.beginPath();x.ellipse(p[0],p[1],.55,.42,u,0,7);x.fill()}
+    // juicy shine on the flesh
+    x.strokeStyle='rgba(255,236,236,.85)';x.lineWidth=.6;x.beginPath();x.arc(B[0],B[1],rb+2.8,2.05,2.6);x.stroke();
+    // skin freckles + glossy highlight
+    x.fillStyle='rgba(90,120,30,.4)';for(const[a,b]of[[-5,3],[-2,6.4],[2.4,6],[-6.4,-1],[-1.6,-4.8],[4.4,3.6]]){x.beginPath();x.arc(a,b,.33,0,7);x.fill()}
+    x.fillStyle='rgba(255,255,235,.85)';x.beginPath();x.ellipse(-4.6,-2.4,1.4,2.8,.5,0,7);x.fill();x.restore();
+    // crown at the blossom end, bottom
+    x.fillStyle='#6a4a22';x.beginPath();for(let q=0;q<5;q++){const u=Math.PI/2+q*1.2566,v=u+.628,cx=C[0]+1,cy=C[1]+R-.9;x.lineTo(cx+Math.cos(u)*2,cy+Math.sin(u)*1.2);x.lineTo(cx+Math.cos(v)*.8,cy+Math.sin(v)*.5)}x.closePath();x.fill();
+    x.fillStyle='#3e2a12';x.beginPath();x.arc(C[0]+1,C[1]+R-.9,.5,0,7);x.fill()}
+  else if(k==='quenepa'){
+    // a little bunch of quenepas on their twig, one cracked open: salmon pulp around the seed
+    x.fillStyle='rgba(40,30,10,.16)';x.beginPath();x.ellipse(0,10.8,9,1.4,0,0,7);x.fill();
+    x.strokeStyle='#6a4a26';x.lineWidth=1.4;x.beginPath();x.moveTo(-3,-12.6);x.quadraticCurveTo(-1,-8,.2,-5.4);x.stroke();
+    x.lineWidth=.8;x.beginPath();x.moveTo(-1.6,-9.4);x.quadraticCurveTo(-4.4,-7.6,-5.6,-4.6);x.moveTo(-.6,-7.4);x.quadraticCurveTo(3.4,-6.6,5.4,-3.4);x.moveTo(-.2,-6.4);x.quadraticCurveTo(-2.8,-1.4,-4.6,3.2);x.moveTo(.2,-5.6);x.lineTo(1.6,1.6);x.stroke();
+    x.fillStyle='#3f8a3a';x.beginPath();x.moveTo(-2.4,-11.4);x.quadraticCurveTo(2.6,-15.4,8,-12.8);x.quadraticCurveTo(2.8,-9.4,-2.4,-11.4);x.fill();
+    x.strokeStyle='#7cc45a';x.lineWidth=.5;x.beginPath();x.moveTo(-1.6,-11.5);x.lineTo(7.2,-12.8);x.stroke();
+    const qn=(a,b,r)=>{let gr=x.createRadialGradient(a-r*.4,b-r*.45,.3,a,b,r);gr.addColorStop(0,'#c8e87a');gr.addColorStop(.55,'#78b23a');gr.addColorStop(1,'#3f7a22');
+      x.fillStyle=gr;x.beginPath();x.arc(a,b,r,0,7);x.fill();x.fillStyle='rgba(255,255,230,.8)';x.beginPath();x.ellipse(a-r*.38,b-r*.42,r*.22,r*.32,.5,0,7);x.fill();
+      x.fillStyle='#4a3a1c';x.beginPath();x.arc(a,b-r+.4,.45,0,7);x.fill()};
+    qn(-6,-1.6,3.9);qn(5.6,-.4,3.9);qn(-5,6.4,3.6);
+    // the open one: shell cup below, cap tipped off to the side, glossy peach-orange pulp
+    const ox=1.4,oy=4.6,r=4.6;
+    let gr=x.createRadialGradient(ox-1.4,oy-1.8,.3,ox,oy,r);gr.addColorStop(0,'#ffe0b8');gr.addColorStop(.45,'#ffa86a');gr.addColorStop(1,'#e8783a');
+    x.fillStyle=gr;x.beginPath();x.arc(ox,oy-.6,r*.86,0,7);x.fill();
+    x.fillStyle='rgba(200,90,40,.35)';x.beginPath();x.ellipse(ox+.6,oy+.2,1.6,2,.3,0,7);x.fill();
+    x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(ox-1.6,oy-2.6,.8,1.3,.6,0,7);x.fill();x.beginPath();x.arc(ox+1.6,oy-2.8,.35,0,7);x.fill();
+    gr=x.createLinearGradient(ox-r,0,ox+r,0);gr.addColorStop(0,'#3f7a22');gr.addColorStop(.4,'#86be44');gr.addColorStop(1,'#3f7a22');x.fillStyle=gr;
+    x.beginPath();x.moveTo(ox-r,oy);const zz=[[-3.4,-1.2],[-2.2,.3],[-1,-1],[.2,.4],[1.4,-1.1],[2.6,.2],[3.8,-1.2]];for(const[a,b]of zz)x.lineTo(ox+a,oy+b);x.lineTo(ox+r,oy);x.arc(ox,oy,r,0,Math.PI);x.closePath();x.fill();
+    x.fillStyle='#f4e8b0';x.beginPath();x.moveTo(ox-r,oy);for(const[a,b]of zz)x.lineTo(ox+a,oy+b);x.lineTo(ox+r,oy);x.lineTo(ox+3.8,oy-.5);for(const[a,b]of zz.slice().reverse())x.lineTo(ox+a*.96,oy+b+.6);x.lineTo(ox-r+.4,oy+.6);x.closePath();x.fill();
+    x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(ox+2.6,oy-1,.4,0,7);x.fill()}
   else if(k==='pastelillo'){const R=10.5,Ry=11.5,by=5.5,N=16;
     // golden fried half-moon: flat fold at the bottom, fork-crimped curved edge
     x.fillStyle='rgba(120,70,20,.18)';x.beginPath();x.ellipse(0,by+1.8,9,1.3,0,0,7);x.fill();
