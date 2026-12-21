@@ -896,7 +896,7 @@ function retoHoy(){const d=Math.floor((Date.now()-4*3600e3)/864e5),hs=n=>{const 
 function racha(){const s=PG.streak;return s.last===prDay()||s.last===prDay(-1)?s.n:0}
 function retoState(){if(PG.reto.day!==prDay())PG.reto={day:prDay(),done:false,best:0};return PG.reto}
 // the album: five things to spot on each map, found when Guayaba notices them
-const ALB={sabanera:[['portico','🏛️','El pórtico de la entrada',()=>cbSaid.sbportico],['luca','🐶','Luca de paseo',()=>cbSaid.sbpocito],['chimenea','🧱','La chimenea de la hacienda',()=>cbSaid.sbhacienda],['letras','✂️','SABANERA DEL RÍO en grama',()=>cbSaid.sbletras],['stormy','🐈‍⬛','Stormy, la persa',()=>cbSaid.sbstormy],['mushu','🐈','Mushu en el techo',()=>cbSaid.sbmushu],['titi','🐕','El perro de Titi',()=>cbSaid.sbtiti],['piscinatiti','🏊‍♀️','La piscina de Titi',()=>cbSaid.sbtiticasa],['flamboyan','🌺','El flamboyán',()=>cbSaid.sbflamboyan],['coqui','🐸','El coquí cantor',()=>cbSaid.eggcoqui],['gallosb','🐓','El gallo de la urba',()=>cbSaid.egggallosb]],yunque:[['zumbador','🐦','Zumbador',()=>zbSaid],['mucaro','🦉','Múcaro de noche',()=>mcSaid],['boa','🐍','La boa',()=>boaSaid],['aviario','🏠','El aviario donde nací',()=>avSaid],['apagonyq','🔦','Apagón en El Yunque',()=>blk>0],['guaraguao','🦅','El guaraguao',()=>cbSaid.eggguaraguao],['mangosta','🐾','La mangosta',()=>cbSaid.eggmangosta]],
+const ALB={sabanera:[['portico','🏛️','El pórtico de la entrada',()=>cbSaid.sbportico],['luca','🐶','Lucas de paseo',()=>cbSaid.sbpocito||cbSaid.sbluca],['chimenea','🧱','La chimenea de la hacienda',()=>cbSaid.sbhacienda],['letras','✂️','SABANERA DEL RÍO en grama',()=>cbSaid.sbletras],['stormy','🐈‍⬛','Stormi, la persa',()=>cbSaid.sbstormy],['mushu','🐈','Mushu en el techo',()=>cbSaid.sbmushu],['titi','🐕','El perro de Titi',()=>cbSaid.sbtiti],['piscinatiti','🏊‍♀️','La piscina de Titi',()=>cbSaid.sbtiticasa],['flamboyan','🌺','El flamboyán',()=>cbSaid.sbflamboyan],['coqui','🐸','El coquí cantor',()=>cbSaid.eggcoqui],['gallosb','🐓','El gallo de la urba',()=>cbSaid.egggallosb]],yunque:[['zumbador','🐦','Zumbador',()=>zbSaid],['mucaro','🦉','Múcaro de noche',()=>mcSaid],['boa','🐍','La boa',()=>boaSaid],['aviario','🏠','El aviario donde nací',()=>avSaid],['apagonyq','🔦','Apagón en El Yunque',()=>blk>0],['guaraguao','🦅','El guaraguao',()=>cbSaid.eggguaraguao],['mangosta','🐾','La mangosta',()=>cbSaid.eggmangosta]],
   sanjuan:[['gingy','🍪','Gingy',()=>gySaid],['anibal','🥤','El del vasito rojo',()=>anSaid],['diablo','😈','Garita del Diablo',()=>gdSaid],['mariposas','🦋','Mariposas rosadas',()=>pkSaid],['sanse','🎉','La SanSe',()=>sanseSaid||!!(star&&star.k==='sanse')],['sereno','👵','«¡Que te coge el sereno!»',()=>cbSaid.eggsereno]],
   caguas:[['luma','💡','Apagón de LUMA',()=>apagon>0],['limbers','🍧','Limbers a peso',()=>lbSaid],['lamesa','⭐','La estrella de La Mesa',()=>esSaid],['estadio','⚾','Luces del estadio',()=>stSaid],['palomas','🕊️','Las palomas de la plaza',()=>pgSaid],['bocina','📢','El carro de la bocina',()=>cbSaid.eggbocina]],
   culebra:[['tanque','🎨','El tanque de Flamenco',()=>cbSaid.tank],['carey','🐢','El carey',()=>cbSaid.turtle],['terribles','🚤','Los Terribles',()=>cbSaid.terribles],['avioneta','🛩️','La avionetita',()=>cbSaid.plane],['caballos','🐴','Caballos en la playa',()=>cbSaid.horses],['flamenco','🦩','Un flamenco en Flamenco',()=>cbSaid.eggflamenco]],
@@ -2443,7 +2443,7 @@ const SBLAY=[
   [6240,420,'camino',   (px,by)=>sbCamino(px,by)],    // the corner: Camino de las Palmas, PARE, the street curving uphill under big trees
 ];
 function sbNav(){if(window.__nav!=null)return !!+window.__nav;const d=window.nvDate?new Date(window.nvDate):new Date(),m=d.getMonth(),dd=d.getDate();return m===11||m===10&&dd>=15||m===0&&dd<=20}
-function sbBack(off){sbOn={};sbN=sbNav();sbNW=nightW();nlStart();sbFar(off);sbStrip(off);sbBadenSigns();nlBackDone()}
+function sbBack(off){sbOn={};sbN=sbNav();sbNW=nightW();nlStart();sbFar(off);sbStrip(off);sbSigns(off);sbWalk(off);sbBadenSigns();nlBackDone()}
 function sbStrip(off){const o=off*1.6;
   for(let k=-1;k<2;k++){const base=k*SBP-wrap(o,SBP);if(base>W+20||base+SBP<-20)continue;
     sbStreet(base);
@@ -2464,6 +2464,7 @@ function sbFar(off){const dw=duskW()*(1-nightW());
     const k0=Math.floor((o-30)/19),k1=Math.ceil((o+W+30)/19);
     x.beginPath();for(let k=k0;k<=k1;k++){const sx=k*19-o+hash(k*1.3)*8,y=R(sx),r=6+hash(k*2.7)*6;sbE(sx,y+r*.55,r,r)}x.fill();
     x.fillStyle='#80b86a';x.beginPath();for(let k=k0;k<=k1;k++){if(hash(k*5.1)<.45)continue;const sx=k*19-o+hash(k*1.3)*8,y=R(sx),r=6+hash(k*2.7)*6;sbE(sx-r*.3,y+r*.25,r*.55,r*.55)}x.fill();
+    sbHill(o,R);
     const j0=Math.floor((o-20)/97),j1=Math.ceil((o+W+20)/97);
     for(let j=j0;j<=j1;j++){if(hash(j*3.9)<.55)continue;const hx=j*97-o+hash(j*7.7)*40,hy=R(hx)+14+hash(j*8.3)*16;
       x.fillStyle=['#f4efe4','#f2d6c0','#e8f0e0'][((j%3)+3)%3];x.fillRect(hx,hy,8,4.2);x.fillStyle='#c46a46';x.beginPath();x.moveTo(hx-1,hy+.4);x.lineTo(hx+4,hy-2.4);x.lineTo(hx+9,hy+.4);x.fill();
@@ -2475,7 +2476,7 @@ function sbFar(off){const dw=duskW()*(1-nightW());
     {const f0=Math.floor((o-80)/150),f1=Math.ceil((o+W+80)/150);for(let k=f0;k<=f1;k++){if(hash(k*6.1)<.3)continue;const fx=k*150-o+hash(k*2.2)*60,h=56+hash(k*4.4)*18,ty=468-h,sw=Math.sin(t/70+k)*1.2,tx=fx+sw*.3;
       x.strokeStyle='#a8a69c';x.lineWidth=2.2;x.beginPath();x.moveTo(fx,472);x.quadraticCurveTo(fx+1,472-h*.5,tx,ty+4);x.stroke();x.fillStyle='#6a9a48';x.fillRect(tx-1.4,ty-1,2.8,7);
       for(const[c,lw]of[['#3f7a34',3.8],['#5f9a40',2]]){x.strokeStyle=c;x.lineWidth=lw;x.beginPath();for(let f=0;f<8;f++){const a=-Math.PI/2+(f-3.5)*.46,L=15+(f%2)*3;x.moveTo(tx,ty-1);x.quadraticCurveTo(tx+Math.cos(a)*L*.6,ty-1+Math.sin(a)*L*.9-4,tx+Math.cos(a)*L+sw,ty-1+Math.sin(a)*L*.45+Math.abs(f-3.5)*2.2)}x.stroke()}
-      x.strokeStyle='#5f9a40';x.lineWidth=1.1;x.beginPath();x.moveTo(tx,ty-2);x.lineTo(tx+sw*.2,ty-13);x.stroke()}}
+      x.strokeStyle='#5f9a40';x.lineWidth=1.1;x.beginPath();x.moveTo(tx,ty-2);x.lineTo(tx+sw*.2,ty-13);x.stroke();nlOcc(()=>{x.beginPath();sbE(tx,ty+2,19,10);x.rect(fx-1.5,ty,3,472-ty)})}}
     x.fillStyle='#5f9640';x.beginPath();x.moveTo(-20,470);for(let sx=-20;sx<=W+20;sx+=8)x.lineTo(sx,447+Math.sin((sx+o)/23)*3);x.lineTo(W+20,470);x.fill();
     for(const[c,lw,dy]of[['#5f9640',3.2,0],['#8fbf4c',2,-2]]){x.strokeStyle=c;x.lineWidth=lw;x.beginPath();for(let k=k0;k<=k1;k++){const cx=k*24-o,h=26+hash(k*3.3)*12;
       for(let f=0;f<7;f++){const a=-Math.PI/2+(f-3)*.36+Math.sin(t/70+k)*.03,L=h*(1-Math.abs(f-3)*.09);x.moveTo(cx,468);x.quadraticCurveTo(cx+Math.cos(a)*L*.5,468+Math.sin(a)*L*1.05+dy,cx+Math.cos(a)*L*.95,468+Math.sin(a)*L*.62+dy)}}x.stroke()}
@@ -2483,7 +2484,7 @@ function sbFar(off){const dw=duskW()*(1-nightW());
     const p0=Math.floor((o-60)/300),p1=Math.ceil((o+W+60)/300),PY=k=>k*300-o+120,top=392;
     x.strokeStyle='#2a2e30';x.lineWidth=.55;x.beginPath();for(let k=p0;k<p1;k++){const a=PY(k),b=PY(k+1);for(const d of[-9,9,0]){x.moveTo(a+d,top+(d?2:7));x.quadraticCurveTo((a+b)/2,top+(d?16:20),b+d,top+(d?2:7))}}x.stroke();
     for(let k=p0;k<=p1;k++){const px=PY(k);x.fillStyle='#b8b6ae';x.fillRect(px-1.4,top,2.8,82);x.fillStyle='#9fdcc8';x.fillRect(px-1.4,top+40,2.8,42);x.fillStyle='#8a887f';x.fillRect(px+.6,top,.8,82);
-      x.fillStyle='#5a5852';x.fillRect(px-11,top+2,22,1.6);x.fillStyle='#6a6e70';x.fillRect(px+2,top+9,5,8)}}
+      x.fillStyle='#5a5852';x.fillRect(px-11,top+2,22,1.6);x.fillStyle='#6a6e70';x.fillRect(px+2,top+9,5,8);nlRect(px-1.4,top,2.8,82)}}
   // the lawn in front of the hedge (bright mown green with a gentle rise)
   {const o=off*.6;x.fillStyle='#7cc552';x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=8)x.lineTo(sx,470+Math.sin((sx+o)/90)*3+Math.sin((sx+o)/37)*1.5);x.lineTo(W+20,500);x.fill();
     x.fillStyle='#8fd162';x.beginPath();x.moveTo(-20,478);for(let sx=-20;sx<=W+20;sx+=8)x.lineTo(sx,471+Math.sin((sx+o)/90)*3+Math.sin((sx+o)/37)*1.5);x.lineTo(W+20,478);x.fill()}
@@ -2516,7 +2517,7 @@ function sbAmap(fx,fy,r,c){c=c||'#e8302a';const a=.55+hash(fy*3.1+r*7.3)*.7;x.sa
   x.fillStyle='#ffffff38';x.beginPath();sbE(-r*.2,-r*.32,r*.36,r*.2);x.fill();x.fillStyle='#8a1418';x.beginPath();sbE(0,0,r*.28,r*.28);x.fill();
   x.strokeStyle='#e8506a';x.lineWidth=Math.max(.35,r*.18);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(r*.9,r*.3,r*1.75,r*.1);x.stroke();x.fillStyle='#ff6a2a';x.beginPath();x.arc(r*1.75,r*.1,Math.max(.4,r*.22),0,7);x.fill();x.restore()}
 function sbPalm(px,by,h,lean,i){if(px<-60||px>W+60)return;const sw=Math.sin(t/60+i)*1.4,tx=px+lean*h+sw*.3,ty=by-h;
-  x.strokeStyle='#8f8270';x.lineWidth=3.2;x.lineCap='round';x.beginPath();x.moveTo(px,by);x.quadraticCurveTo(px+lean*h*.25,by-h*.55,tx,ty);x.stroke();x.lineCap='butt';nlOcc(()=>{x.rect(Math.min(px,tx)-2,ty,Math.abs(tx-px)+4,h)});
+  x.strokeStyle='#8f8270';x.lineWidth=3.2;x.lineCap='round';x.beginPath();x.moveTo(px,by);x.quadraticCurveTo(px+lean*h*.25,by-h*.55,tx,ty);x.stroke();x.lineCap='butt';nlOcc(()=>{x.rect(Math.min(px,tx)-2,ty,Math.abs(tx-px)+4,h)});if(sbN&&(i===5||i===6||i===40||i===12))sbPalmLights(px,by,tx,ty,lean,h,i);
   for(const[c,dd]of[['#3f7d32',0],['#5fa140',-1.5]]){x.fillStyle=c;x.beginPath();for(let f=0;f<8;f++){const a=f*.785+.2+Math.sin(t/50+i+f)*.05,L=h*.32*(f%2?.85:1),ex=tx+Math.cos(a)*L,ey=ty+Math.sin(a)*L*.55+L*.25,mx=tx+Math.cos(a)*L*.5,my=ty+Math.sin(a)*L*.3-6+dd;
     x.moveTo(tx,ty);x.quadraticCurveTo(mx-Math.sin(a)*3,my,ex,ey);x.quadraticCurveTo(mx+Math.sin(a)*3,my+3,tx,ty)}x.fill()}
   x.fillStyle='#7a5a30';x.beginPath();x.arc(tx-2,ty+3,2,0,7);x.arc(tx+2,ty+3.5,2,0,7);x.fill()}
@@ -2550,7 +2551,12 @@ function sbLucecita(lx,by){x.fillStyle='#1a1a1a';x.fillRect(lx-.5,by-5,1,5);x.be
 // ---- street furniture
 function sbPare(px,by,h){nlBox(px-.9,by-h,1.8,h,'#a9adb0');x.fillStyle='#d4d8da';x.fillRect(px-.9,by-h,.6,h);const cy=by-h-1,r=8,oc=q=>{x.beginPath();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;x.lineTo(px+Math.cos(a)*q,cy+Math.sin(a)*q)}x.closePath()};
   x.fillStyle='#f4f4f2';oc(r+1);x.fill();nlOcc(()=>oc(r+1));x.fillStyle='#c8202a';oc(r);x.fill();sbTxt('PARE',px,cy+.4,12.4,'700 6px Fredoka,Arial,sans-serif','#ffffff')}
-function sbCalle(px,by,s){nlBox(px-.9,by-46,1.8,46,'#a9adb0');x.font='700 5.6px Fredoka,Arial,sans-serif';const w=Math.min(64,x.measureText(s).width+8);nlBox(px-w/2,by-54,w,8,'#1f7a46');x.strokeStyle='#ffffff';x.lineWidth=.6;x.strokeRect(px-w/2+.8,by-53.2,w-1.6,6.4);sbTxt(s,px,by-50,w-4,'700 5.6px Fredoka,Arial,sans-serif','#ffffff')}
+function sbCalle(px,by,s){if(px<-50||px>W+50)return;const two=s.indexOf('CAMINO ')===0,nm=two?s.slice(7):s,cy=by-50;x.font='800 6px Fredoka,Arial,sans-serif';const rx=Math.min(31,x.measureText(nm).width/2+6),ry=two?8:6;
+  nlBox(px-1,cy+ry-1,2,by-cy-ry+1,'#2f7a3e');x.fillStyle='#4f9a5a';x.fillRect(px-1,cy+ry-1,.6,by-cy-ry+1);x.fillStyle='#24602f';x.fillRect(px-2,by-2,4,2);
+  sbF('#2f7a3e',()=>{sbE(px,cy,rx+1.2,ry+1.2)});x.fillStyle='#fbfaf4';x.beginPath();sbE(px,cy,rx,ry);x.fill();x.strokeStyle='#2f7a3e';x.lineWidth=.6;x.beginPath();sbE(px,cy,rx-1.4,ry-1.3);x.stroke();
+  if(two){sbTxt('CAMINO',px,cy-3.4,rx*1.2,'800 3.6px Fredoka,Arial,sans-serif','#2f7a3e');sbTxt(nm,px,cy+1.8,rx*1.8,'800 6px Fredoka,Arial,sans-serif','#1f6a32')}else sbTxt(nm,px,cy+.4,rx*1.8,'800 6px Fredoka,Arial,sans-serif','#1f6a32');
+  if(sbN){x.fillStyle='#d42a2e';x.beginPath();x.moveTo(px,cy+ry+3);x.lineTo(px-4,cy+ry+1);x.lineTo(px-4,cy+ry+5);x.moveTo(px,cy+ry+3);x.lineTo(px+4,cy+ry+1);x.lineTo(px+4,cy+ry+5);x.fill();x.fillRect(px-1,cy+ry+2,2,2)}}
+function sbCalleOld(px,by,s){nlBox(px-.9,by-46,1.8,46,'#a9adb0');x.font='700 5.6px Fredoka,Arial,sans-serif';const w=Math.min(64,x.measureText(s).width+8);nlBox(px-w/2,by-54,w,8,'#1f7a46');x.strokeStyle='#ffffff';x.lineWidth=.6;x.strokeRect(px-w/2+.8,by-53.2,w-1.6,6.4);sbTxt(s,px,by-50,w-4,'700 5.6px Fredoka,Arial,sans-serif','#ffffff')}
 // a street light like the ones on her street: a tall pale-green pole with a cobra-head arm; lit at night
 function sbLamp(lx,by){if(lx<-40||lx>W+40)return;nlBox(lx-1.2,by-78,2.4,78,'#a9cfc0');x.fillStyle='#c4e2d6';x.fillRect(lx-1.2,by-78,.8,78);x.fillStyle='#8ab0a2';x.fillRect(lx-2.4,by-6,4.8,6);
   x.strokeStyle='#a9cfc0';x.lineWidth=1.6;x.beginPath();x.moveTo(lx,by-76);x.quadraticCurveTo(lx+2,by-82,lx+12,by-81);x.stroke();
@@ -2632,20 +2638,21 @@ function sbP(px,by,i,w,s,walk){if(px<-20||px>W+20)return;gae_person(px,by,i,w,s|
 function sbLuca(cx,by,d,walk){const ph=walk?t*.18:0,lg=Math.sin(ph)*1.4,wg=Math.sin(t/6)*.4;x.save();x.translate(cx,by);x.scale(d*1.25,1.25);x.lineCap='round';
   x.strokeStyle='#b8682a';x.lineWidth=1.6;x.beginPath();x.moveTo(-6,-3);x.lineTo(-6+lg,0);x.moveTo(-3.5,-3);x.lineTo(-3.5-lg,0);x.moveTo(5,-3);x.lineTo(5-lg,0);x.moveTo(7.2,-3);x.lineTo(7.2+lg,0);x.stroke();
   x.fillStyle='#1c1612';x.beginPath();x.moveTo(-8,-6);x.quadraticCurveTo(0,-8.6,7,-7);x.quadraticCurveTo(9.4,-5,8.4,-3);x.quadraticCurveTo(0,-1.2,-8,-2.6);x.quadraticCurveTo(-9.4,-4,-8,-6);x.fill();
-  x.fillStyle='#2a2018';x.beginPath();for(let q=-6;q<7;q+=2.6){x.moveTo(q,-2.4);x.lineTo(q+1.2,-.6);x.lineTo(q+2.2,-2.2)}x.fill();// the feathering under the belly
-  x.strokeStyle='#1c1612';x.lineWidth=1.8;x.beginPath();x.moveTo(-8,-5);x.quadraticCurveTo(-11,-6+wg*3,-12.4,-4+wg*2);x.stroke();x.strokeStyle='#3a2a1c';x.lineWidth=1;x.beginPath();x.moveTo(-9,-4);x.quadraticCurveTo(-11,-3.4+wg*3,-12.6,-2.4+wg*2);x.stroke();
+  x.fillStyle='#2a2018';x.beginPath();for(let q=-7.4;q<7.6;q+=2.2){x.moveTo(q,-2.6);x.lineTo(q+.9,.2+Math.sin(ph+q)*.25);x.lineTo(q+2,-2.4)}x.fill();// the feathering under the belly
+  x.strokeStyle='#1c1612';x.lineWidth=1.8;x.beginPath();x.moveTo(-8,-5);x.quadraticCurveTo(-11,-6+wg*3,-12.4,-4+wg*2);x.stroke();x.strokeStyle='#3a2a1c';x.lineWidth=1;x.beginPath();x.moveTo(-9,-4);x.quadraticCurveTo(-11,-3.4+wg*3,-12.6,-2.4+wg*2);x.stroke();x.fillStyle='#2a2018';x.beginPath();x.moveTo(-8,-4.2);x.quadraticCurveTo(-10.6,-4.6+wg*3,-12.4,-4+wg*2);x.lineTo(-12.8,-1+wg*2);x.lineTo(-11.8,-2.2+wg*2);x.lineTo(-11.4,-.6+wg*2.4);x.lineTo(-10.4,-2+wg*2.6);x.lineTo(-9.8,-.8+wg*2.6);x.lineTo(-8.8,-2.6);x.closePath();x.fill();
   x.fillStyle='#c87a36';x.beginPath();sbE(7.6,-4,1.8,1.6);x.fill();
   x.save();x.translate(9,-8);x.fillStyle='#1c1612';x.beginPath();sbE(0,0,3.2,2.8);x.fill();x.fillStyle='#b9b0a4';x.beginPath();x.moveTo(1.4,-.6);x.quadraticCurveTo(5.6,-.6,5.8,1);x.quadraticCurveTo(4,2.4,1.2,1.8);x.fill();
   x.fillStyle='#d8d2c8';x.beginPath();sbE(4.2,.8,1.4,.9);x.fill();x.fillStyle='#1a1a1a';x.beginPath();x.arc(5.9,.4,.7,0,7);x.fill();x.fillStyle='#c87a36';x.fillRect(.6,-2,1.4,.8);x.fillStyle='#ffffff';x.fillRect(1.1,-1.2,.7,.7);
-  x.fillStyle='#2a2018';x.beginPath();x.moveTo(-1.6,-1.6);x.quadraticCurveTo(-3.4,1,-2.4,4.4+Math.sin(ph)*.4);x.quadraticCurveTo(-.4,3.6,-.2,-.6);x.fill();x.restore();
+  x.fillStyle='#3e2e20';x.beginPath();x.moveTo(-1.8,-1.8);x.quadraticCurveTo(-4,1,-3.4,4.4+Math.sin(ph)*.4);x.lineTo(-3,6+Math.sin(ph)*.5);x.lineTo(-2.2,4.8);x.lineTo(-1.4,6.2+Math.sin(ph)*.5);x.lineTo(-.9,4.6);x.lineTo(-.1,5.4+Math.sin(ph)*.4);x.quadraticCurveTo(.4,2,-.2,-.6);x.fill();x.strokeStyle='#5a4430';x.lineWidth=.4;x.beginPath();x.moveTo(-2.6,.4);x.quadraticCurveTo(-3,2.6,-2.4,4.6);x.moveTo(-1.2,.6);x.lineTo(-1.2,4.4);x.stroke();x.restore();
   x.strokeStyle='#d42a2e';x.lineWidth=.8;x.beginPath();x.moveTo(7.4,-7.2);x.lineTo(8.6,-4.6);x.stroke();x.fillStyle='#e8343a';x.fillRect(7.6,-4.6,2.6,1.2);x.beginPath();x.arc(7.6,-4,.7,0,7);x.arc(10.2,-4,.7,0,7);x.fill();
   x.restore();x.lineCap='butt'}
 // Stormy, the fluffy black Persian: a round puff sitting tall, flat face, copper eyes, the big plume of a tail swishing
 function sbStormy(cx,by){const sw=Math.sin(t/22)*1.6;x.save();x.translate(cx,by);x.scale(1.2,1.2);x.fillStyle='#16141a';x.beginPath();x.moveTo(4,-2);x.quadraticCurveTo(11,-2+sw*.3,10+sw,-8);x.quadraticCurveTo(8,-4,4,-4);x.fill();x.beginPath();sbE(10+sw,-7.6,2.2,2.4);x.fill();
   x.beginPath();sbE(0,-5,6,5.4);sbE(0,-11.4,5,4.4);x.fill();x.fillStyle='#2a2832';x.beginPath();sbE(-2,-7,3,3.6);x.fill();
   x.fillStyle='#16141a';x.beginPath();x.moveTo(-4.4,-13.6);x.lineTo(-3.6,-17.4);x.lineTo(-1.4,-15);x.moveTo(4.4,-13.6);x.lineTo(3.6,-17.4);x.lineTo(1.4,-15);x.fill();
-  x.fillStyle='#d8862a';x.beginPath();x.arc(-1.8,-11.6,.9,0,7);x.arc(1.8,-11.6,.9,0,7);x.fill();x.fillStyle='#000';x.fillRect(-2,-12.2,.4,1.2);x.fillRect(1.6,-12.2,.4,1.2);x.fillStyle='#4a3a3a';x.fillRect(-.4,-10.4,.8,.6);x.restore();
-  nlRect(cx-8,by-21,22,21)}
+  x.fillStyle='#b8d83a';x.beginPath();x.arc(-1.8,-11.6,.9,0,7);x.arc(1.8,-11.6,.9,0,7);x.fill();x.fillStyle='#000';x.fillRect(-2,-12.2,.4,1.2);x.fillRect(1.6,-12.2,.4,1.2);x.fillStyle='#4a3a3a';x.fillRect(-.4,-10.4,.8,.6);x.strokeStyle='#6a6878';x.lineWidth=.5;x.beginPath();x.arc(0,-11.4,5.2,3.5,5.9);x.moveTo(5.9,-6.6);x.quadraticCurveTo(6.4,-4,5.2,-1.4);x.moveTo(10+sw-1.8,-9.6);x.quadraticCurveTo(10+sw,-10.6,11.8+sw,-8.8);x.stroke();
+  x.fillStyle='#2a2832';x.beginPath();for(let q=-3;q<3;q+=1.5){x.moveTo(q,-8);x.lineTo(q+.75,-5.6);x.lineTo(q+1.5,-8)}x.fill();x.restore();
+  nlRect(cx-8,by-21,22,21);nlLit(()=>{x.fillStyle='#d8f070';x.beginPath();x.arc(cx-2.16,by-13.9,.9,0,7);x.arc(cx+2.16,by-13.9,.9,0,7);x.fill()})}
 // Mushu, the light-orange cat, curled up asleep (a cream-ginger ball, pink nose, the tail round the front); breathes slowly
 function sbMushu(cx,by){const br=1+Math.sin(t/30)*.04,B='#e09a55',D='#b8743a',Lt='#f2c48a',Pk='#e89a9a';x.save();x.translate(cx,by);x.scale(1.2*br,1.2/br);
   // the fluffy body: a scalloped edge of little tufts, the darker back, the light belly fluff
@@ -2707,7 +2714,7 @@ function sbPortico(px,by){const G=by-4,Y='#efc95c',YD='#d8ae46',cap='#c8643c';
     nlGlow(bx+bw/2,G-bh+10,40,'#ffe0a0');if(sbN)sbBulbs(bx-4,bx+bw+4,G-bh+1,3)}
   // wall lanterns, and the Navidad wreaths and lights
   for(const lx of[px+40,px+140,px+290,px+390]){x.fillStyle='#2a2a2a';x.fillRect(lx-2,G-30,4,7);x.fillStyle='#f4ecc8';x.fillRect(lx-1.4,G-29,2.8,4.4);nlLit(()=>{x.fillStyle='#fff2b0';x.fillRect(lx-1.4,G-29,2.8,4.4)});nlGlow(lx,G-27,26,'#ffd890')}
-  if(sbN){for(const wx of[px+90,px+340]){x.strokeStyle='#2a7a3a';x.lineWidth=3;x.beginPath();x.arc(wx,G-34,5,0,7);x.stroke();x.fillStyle='#d42a2e';x.fillRect(wx-2,G-30,4,3)}sbBulbs(px+18,px+162,G-45,0);sbBulbs(px+268,px+412,G-45,2)}
+  if(sbN){for(const wx of[px+90,px+340]){x.strokeStyle='#2a7a3a';x.lineWidth=3;x.beginPath();x.arc(wx,G-34,5,0,7);x.stroke();x.fillStyle='#d42a2e';x.fillRect(wx-2,G-30,4,3)}sbBulbs(px+18,px+162,G-45,0);sbBulbs(px+268,px+412,G-45,2);sbPorticoNav(px,G)}
   // the middle block's row of small arched windows (as in the photos and the video), dark glass in cream frames, lit at night
   for(const wx of[px+158,px+174,px+248,px+264]){x.fillStyle='#f6dc8a';x.beginPath();x.moveTo(wx-1,G-22);x.lineTo(wx-1,G-38);x.arc(wx+4,G-38,5,Math.PI,0);x.lineTo(wx+9,G-22);x.fill();x.fillStyle='#4a5a62';x.beginPath();x.moveTo(wx,G-23);x.lineTo(wx,G-38);x.arc(wx+4,G-38,4,Math.PI,0);x.lineTo(wx+8,G-23);x.fill();x.fillStyle='#ffffff30';x.fillRect(wx+.8,G-37,1.4,13);nlLit(()=>{x.fillStyle='#ffe0a0';x.beginPath();x.moveTo(wx,G-23);x.lineTo(wx,G-38);x.arc(wx+4,G-38,4,Math.PI,0);x.lineTo(wx+8,G-23);x.fill()})}
   // the clipped hedges along the foot of the wall (not across the lanes)
@@ -2792,7 +2799,7 @@ function sbClub(px,by){const G=by-4,C='#f4e6c4',CD='#dccaa0',WD='#4a2e1c';
     for(const d of[-1,1]){x.moveTo(am,L[0]);x.lineTo(am+d*hw(L[1])*.62,L[1]);x.moveTo(am+d*hw(L[0])*.62,L[0]);x.lineTo(am,L[1]);x.moveTo(am+d*hw(L[1])*.62,L[1]);x.lineTo(am+d*hw(gB)*.8,gB);x.moveTo(am+d*hw(L[1]),L[1]);x.lineTo(am+d*hw(L[1])*.62,gB)}x.stroke()};
   truss();nlLit(()=>{x.fillStyle='#ffdc98';x.beginPath();glass();x.fill();x.globalAlpha*=.85;truss()});
   x.strokeStyle='#5a3a24';x.lineWidth=3;x.beginPath();x.moveTo(ax-10,G-8);x.lineTo(am,G-ah-2);x.lineTo(ax+aw+10,G-8);x.stroke();
-  if(sbN){x.strokeStyle='#2a7a3a';x.lineWidth=3;x.beginPath();x.arc(am,gT+8,5,0,7);x.stroke();x.fillStyle='#d42a2e';x.fillRect(am-2,gT+12,4,3)}
+  if(sbN){x.strokeStyle='#2a7a3a';x.lineWidth=3;x.beginPath();x.arc(am,gT+8,5,0,7);x.stroke();x.fillStyle='#d42a2e';x.fillRect(am-2,gT+12,4,3);sbBulbPath([ax-10,G-9,am,G-ah-3,ax+aw+10,G-9],5,1);sbNavStar(am,G-ah-10,6)}
   // the stone base and the CLUB HOUSE plaque (to the side, clear of the jet)
   nlBox(ax+6,G-14,aw-12,14,'#9a9088');x.fillStyle='#857a70';for(let i=0;i<12;i++)x.fillRect(ax+8+(i*9)%110,G-13+(i%3)*4,6,3);
   x.fillStyle='#f6f2ea';x.beginPath();sbE(am-36,G-8,16,5);x.fill();x.strokeStyle='#2a5a3a';x.lineWidth=.8;x.stroke();sbTxt('CLUB HOUSE',am-36,G-8,26,'700 5px Fredoka,Arial,sans-serif','#2a5a3a');sbTrapiche(am+44,G-24);
@@ -2881,9 +2888,9 @@ function sbLetras(px,by){const G=by-4;sbFlamb(px+24,G-6,.9,14);sbFlamb(px+356,G-
   {const s='DEL RÍO';x.save();x.font='900 16px Fredoka,Arial Black,sans-serif';x.textAlign='center';x.textBaseline='middle';const w=x.measureText(s).width,k=Math.min(1,84/w);x.translate(px+190,G-25);x.scale(k,.62);
     x.fillStyle='#1f5a2a';x.fillText(s,0,2.4);x.fillStyle='#2f7a36';x.fillText(s,0,0);x.fillStyle='#4f9a44';x.save();x.beginPath();x.rect(-200,-11,400,5);x.clip();x.fillText(s,0,0);x.restore();x.restore()}
   // the decorative pond in front (still water, a few reeds, a little fountain at night lit)
-  x.fillStyle='#9a948a';x.beginPath();sbE(px+190,G-2,110,6);x.fill();x.fillStyle='#3a8ab0';x.beginPath();sbE(px+190,G-3,104,4.4);x.fill();x.fillStyle='#8ad0e8';x.beginPath();sbE(px+160,G-4,50,1.4);x.fill();
-  x.strokeStyle='#5f8a2a';x.lineWidth=.8;x.beginPath();for(let i=0;i<6;i++){x.moveTo(px+96+i*3,G-3);x.lineTo(px+94+i*3.4,G-16-(i%2)*4);x.moveTo(px+268+i*3,G-3);x.lineTo(px+270+i*3.4,G-15-(i%3)*3)}x.stroke();
-  sbJet(px+190,G-4,10,3);nlGlow(px+190,G-8,40,'#a0e0ff');sbLamp(px+60,G)}
+  sbF('#9a948a',()=>{sbE(px+190,G-5,158,11)});x.fillStyle='#3a8ab0';x.beginPath();sbE(px+190,G-5.6,152,9);x.fill();x.fillStyle='#4a9cc4';x.beginPath();sbE(px+190,G-7,136,5.6);x.fill();x.fillStyle='#8ad0e8';x.beginPath();sbE(px+140,G-9,56,1.4);sbE(px+250,G-4,40,1.1);x.fill();
+  x.strokeStyle='#5f8a2a';x.lineWidth=.8;x.beginPath();for(let i=0;i<6;i++){x.moveTo(px+44+i*3,G-5);x.lineTo(px+42+i*3.4,G-18-(i%2)*4);x.moveTo(px+322+i*3,G-5);x.lineTo(px+324+i*3.4,G-17-(i%3)*3)}x.stroke();
+  sbJet(px+190,G-7,10,3);nlGlow(px+190,G-10,40,'#a0e0ff');sbLamp(px+40,G+4)}
 // the lake: the far bank with bamboo, the water with its fountain, a garza and ducks, the wood-post fence, the walking path and a bench
 function sbLago(px,by){const G=by-4;sbBambu(px+40,G-22,60,16);sbBambu(px+430,G-22,58,17);sbFlamb(px+250,G-24,.7,18);sbShade(px+130,G-22,.7,19);
   x.fillStyle='#5fa848';x.fillRect(px,G-26,500,6);x.fillStyle='#4a8ab0';x.fillRect(px,G-20,500,12);x.fillStyle='#7ab8d8';for(let i=0;i<8;i++){const wx=px+((i*67+t*.3)%500);x.fillRect(wx,G-17+(i%3)*3,14,.8)}
@@ -2964,6 +2971,10 @@ function sbCoral(px,by){const G=by-4;sbCasa(px+14,G,{w:236,h:28,rh:15,c:'#f49a86
   sbRocas(px+166,px+248,G+1.4,5);sbShade(px+272,G,.6,33);sbBuzon(px+8,G+2,'#1a1a1e')}
 // the corner and the street that curves uphill under the big trees, with a neighbour watering the plants with a hose
 function sbCamino(px,by){const G=by-4;sbPare(px+20,G,34);sbCalle(px+50,G,'CAMINO DE LAS PALMAS');
+  // the hill the street climbs (her photo of the curve going up under the trees): grass under the asphalt all the way to the crest
+  sbF('#6fb64a',()=>{x.moveTo(px+50,G+1);x.quadraticCurveTo(px+215,G+1,px+290,G-46);x.quadraticCurveTo(px+322,G-70,px+372,G-72);x.quadraticCurveTo(px+430,G-70,px+452,G-36);x.lineTo(px+470,G+1);x.closePath()});
+  x.fillStyle='#86c95c';x.beginPath();x.moveTo(px+150,G-2);x.quadraticCurveTo(px+235,G-8,px+290,G-46);x.quadraticCurveTo(px+322,G-70,px+372,G-72);x.quadraticCurveTo(px+324,G-66,px+296,G-42);x.quadraticCurveTo(px+240,G-6,px+150,G-2);x.fill();
+  sbHillCasa(px+352,G-70,26,13,'#f2d6c0',0);sbHillCasa(px+392,G-68,24,12,'#e3efe0',1);sbHillCasa(px+262,G-30,22,11,'#f6e7b0',2);
   // the uphill street: grey asphalt rising to the right and curving out of sight
   sbF('#7a7a7a',()=>{x.moveTo(px+70,G);x.quadraticCurveTo(px+220,G-6,px+300,G-50);x.lineTo(px+330,G-62);x.lineTo(px+345,G-58);x.quadraticCurveTo(px+270,G-2,px+170,G);x.closePath()});
   x.strokeStyle='#f2c81e';x.lineWidth=.8;x.setLineDash([4,4]);x.beginPath();x.moveTo(px+120,G-1);x.quadraticCurveTo(px+250,G-6,px+322,G-56);x.stroke();x.setLineDash([]);
@@ -3027,6 +3038,65 @@ function sbBanco(bx,G){x.fillStyle='#2f6a3a';x.fillRect(bx,G-6,18,1.6);x.fillRec
 // ---- which dog is Luca? ONE-LINE SWAP: 'salchicha' = Luca is the old black-and-tan long-haired dachshund with the red bone tag, and the
 // tan sata is el perro de Titi. Set it to 'sata' if Luca is the sata: then the salchicha lives at Titi's. The drawing and Guayaba's lines follow it.
 const SB_LUCA='salchicha';
+// ---- sb16: the casitas on the back hill, the street-name signs, Luca's walk, palms in lights
+const SB_HC=['#f4efe4','#f2d6c0','#e8f0e0','#f6e7b0','#d8ecf0','#f4d0c8','#e6dcf0'];
+function sbHill(o,R){const Hs=[],Tr=[];
+  for(let r=0;r<4;r++){const sp=[15,17,19,22][r],ww=5+r*1.4,hh=2.8+r*.8,j0=Math.floor((o-30)/sp),j1=Math.ceil((o+W+30)/sp);
+    for(let j=j0;j<=j1;j++){const hx=j*sp-o+hash(j*2.9+r*7.1)*sp*.35,hy=R(hx+ww/2)+13+r*8.2+hash(j*4.3+r*1.9)*2.4;if(hash(j*1.7+r*31.3)<.3){Tr.push(hx+ww/2,hy+hh,3+r*.8);continue}Hs.push([hx,hy,ww,hh,(hash(j*5.3+r*3.7)*7)|0,hash(j*6.1+r*2.3),j*4+r])}}
+  x.fillStyle='#5a9650';x.beginPath();for(let i=0;i<Tr.length;i+=3)sbE(Tr[i],Tr[i+1]-Tr[i+2]*.8,Tr[i+2],Tr[i+2]*.9);x.fill();
+  for(let c=0;c<7;c++){x.fillStyle=SB_HC[c];x.beginPath();for(const h of Hs)if(h[4]===c)x.rect(h[0],h[1],h[2],h[3]);x.fill()}
+  x.fillStyle='#00000022';x.beginPath();for(const[hx,hy,ww,hh]of Hs)x.rect(hx+ww*.62,hy,ww*.38,hh);x.fill();
+  x.fillStyle='#8a9aa0';x.beginPath();for(const[hx,hy,ww,hh,c,q]of Hs){x.rect(hx+ww*.18,hy+hh*.3,ww*.18,hh*.35);if(q>.4)x.rect(hx+ww*.62,hy+hh*.3,ww*.16,hh*.35)}x.fill();
+  for(const[rc,lo,hi]of[['#c46a46',0,.7],['#a8583c',.7,1.01]]){x.fillStyle=rc;x.beginPath();for(const[hx,hy,ww,hh,c,q]of Hs){if(q<lo||q>=hi)continue;x.moveTo(hx-.8,hy+.4);x.lineTo(hx+ww*.22,hy-hh*.6);x.lineTo(hx+ww*.78,hy-hh*.6);x.lineTo(hx+ww+.8,hy+.4);x.closePath()}x.fill()}
+  nlLit(()=>{x.fillStyle='#ffd890';for(const[hx,hy,ww,hh,c,q]of Hs){if(q<.25)continue;x.fillRect(hx+ww*.18,hy+hh*.3,ww*.18,hh*.35);if(q>.55)x.fillRect(hx+ww*.62,hy+hh*.3,ww*.16,hh*.35)}
+    if(sbN){const C=['#ff4a4a','#4ad06a','#ffd23d','#4aa8ff'];for(const[hx,hy,ww,hh,c,q,k]of Hs){if(q>.72)continue;for(let d=0;d<3;d++){x.fillStyle=C[(k+d)&3];x.fillRect(hx+d*ww*.42-.2,hy-.2,.9,.9)}}}})}
+// a casita up on the hill by the uphill street (small, flat, red-tile hip roof, a door, a window lit at night)
+function sbHillCasa(cx,gy,w,h,c,k){if(cx+w<-30||cx-w>W+30)return;const L=cx-w/2,top=gy-h;nlBox(L,top,w,h,c);x.fillStyle='#00000018';x.fillRect(L+w*.66,top,w*.34,h);
+  x.fillStyle='#7a5a42';x.fillRect(L+w*.62,gy-h*.62,w*.13,h*.62);x.fillStyle='#8aa0a8';x.fillRect(L+w*.16,top+h*.3,w*.22,h*.34);x.fillStyle='#ffffff';x.fillRect(L+w*.16,top+h*.3+h*.17-.3,w*.22,.6);
+  sbF(k===1?'#a8583c':'#c46a46',()=>{x.moveTo(L-2,top+.6);x.lineTo(L+w*.2,top-h*.55);x.lineTo(L+w*.8,top-h*.55);x.lineTo(L+w+2,top+.6);x.closePath()});x.fillStyle='#f6f2ea';x.fillRect(L-2,top,w+4,1);
+  nlLit(()=>{x.fillStyle='#ffd88a';x.fillRect(L+w*.16,top+h*.3,w*.22,h*.34)});if(sbN)sbBulbs(L-2,L+w+2,top+.4,k)}
+// the street-name signs at the corners of the casitas' streets (real streets of Sabanera del Río; strip x of the pole, on the verge)
+const SB_CALLES=[[3866,'CAMINO LOS CAOBOS'],[4244,'CAMINO DEL MANGO'],[4876,'CAMINO DE LOS LIRIOS'],[5596,'CAMINO LAS AZUCENAS']];
+function sbSigns(off){const o=off*1.6;for(const[u,s]of SB_CALLES){const sx=wrap(u-o+100,SBP)-100;if(sx>-50&&sx<W+50)sbCalle(sx,490,s)}}
+// Luca on his walk: every ~40 s a neighbour comes along the sidewalk with Luca on his red leash (Luca trotting ahead), slowly,
+// so he is on screen for a good while. State only tracks his x; motion follows the ground (off) plus the walking pace (t).
+let sbWk={x:-999,lo:null,lt:0,cd:240};
+function sbWalk(off){const W0=sbWk,dO=W0.lo==null?0:off-W0.lo,dt=t-W0.lt,sp=dt>0&&dt<8?dt:0;W0.lo=off;W0.lt=t;
+  if(Math.abs(dO)>40||mode==='hurricane'){W0.x=-999;return}
+  if(W0.x>-900){W0.x+=-dO*1.6+.3*sp;if(W0.x<-70||W0.x>W+90){W0.x=-999;W0.cd=420+hash(t*.37)*480}}
+  else{W0.cd-=sp;if(W0.cd<=0){const ps=wrap(710-off*1.6+400,SBP)-400;if(ps>-220&&ps<W+620)W0.cd=120;else W0.x=W+40}}
+  if(W0.x<-900)return;const wx=W0.x,lx=wx+21,by=497;if(wx<-60||wx>W+60)return;
+  sbP(wx,by,2,1,1,1);x.strokeStyle='#d42a2e';x.lineWidth=.7;x.beginPath();x.moveTo(wx+3,by-11);x.quadraticCurveTo(wx+12,by-4,lx+10,by-9);x.stroke();sbLuca(lx,by,1,1);
+  // at night: the neighbour's flashlight makes a warm pool on the sidewalk, and Luca and his walker stand out against it in silhouette;
+  // Luca wears his little red light-up collar
+  nlGlow(lx+2,by-3,30,'#fff0c0');nlRect(wx-4,by-19,9,19);nlOcc(()=>{sbE(lx+1,by-5,12,4.6);sbE(lx+11,by-10,4.6,4)});
+  nlLit(()=>{x.fillStyle='#fff6d0';x.fillRect(wx+3.4,by-10.4,2,1.6);x.fillStyle='#ff4a4a';x.fillRect(lx+8.6,by-9.4,2.4,3.6)});nlGlow(lx+9.8,by-7.6,9,'#ff5050');
+  if(wx>60&&wx<W-80){sbOn.luca=true;if(!SBL.luca)SBL.luca=['¡LUCAS! Mi viejito de paseo por Sabanera 🐶💚','Lucas, papi, camina despacito que no hay prisa 🐾','Lucas con su pelo largo al viento, saludando a toda la acera 🐶😂']}}
+// Christmas lights wound up a palm trunk (only a couple of palms, so it doesn't get cluttered)
+function sbPalmLights(px,by,tx,ty,lean,h,i){const C=['#e8343a','#3ab060','#ffd23d','#2f8ad6'],P=[];for(let q=0;q<14;q++){const s=.06+q*.064,ax=px+(lean*h*.25-0)*2*s*(1-s)+(tx-px)*s*s,ay=by+(-(h*.55))*2*s*(1-s)+(ty-by)*s*s,sd=(q%2?1:-1)*1.6;P.push(ax+sd,ay,C[(q+i)%4])}
+  for(let k=0;k<P.length;k+=3){x.fillStyle=P[k+2];x.fillRect(P[k]-.6,P[k+1]-.6,1.2,1.2)}
+  nlLit(()=>{const bl=(t/34|0)%2;for(let k=0,n=0;k<P.length;k+=3,n++){if((n+bl)%3===0)continue;x.fillStyle=P[k+2];x.beginPath();x.arc(P[k],P[k+1],1.4,0,7);x.fill();x.globalAlpha*=.35;x.beginPath();x.arc(P[k],P[k+1],3.2,0,7);x.fill();x.globalAlpha/=.35}})}
+// Navidad: a string of bulbs along a path of points [x0,y0,x1,y1,...], every st px (wire and bulbs by day; they blink and glow at night)
+function sbBulbPath(P,st,k){const C=['#e8343a','#3ab060','#ffd23d','#2f8ad6','#ff6fa0'],B=[];x.strokeStyle='#2a3a2a';x.lineWidth=.45;x.beginPath();x.moveTo(P[0],P[1]);
+  for(let i=2;i<P.length;i+=2){x.lineTo(P[i],P[i+1]);const ax=P[i-2],ay=P[i-1],dx=P[i]-ax,dy=P[i+1]-ay,n=Math.max(1,Math.round(Math.hypot(dx,dy)/st));for(let q=0;q<n;q++)B.push(ax+dx*q/n,ay+dy*q/n)}x.stroke();
+  for(let i=0;i<B.length;i+=2){x.fillStyle=C[(i/2+k)%5];x.fillRect(B[i]-.7,B[i+1]-.5,1.4,1.6)}
+  nlLit(()=>{const bl=(t/30|0)%2;for(let i=0,n=0;i<B.length;i+=2,n++){if((n+bl)%3===0)continue;x.fillStyle=C[(n+k)%5];x.beginPath();x.arc(B[i],B[i+1],1.5,0,7);x.fill();x.globalAlpha*=.35;x.beginPath();x.arc(B[i],B[i+1],3.4,0,7);x.fill();x.globalAlpha/=.35}})}
+// a five-point Christmas star (gold, lit at night with a small halo)
+function sbNavStar(cx,cy,r){const st=()=>{x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.closePath()};
+  x.fillStyle='#e8b020';st();x.fill();x.fillStyle='#ffd23d';x.save();x.translate(cx,cy);x.scale(.7,.7);x.translate(-cx,-cy);st();x.fill();x.restore();nlOcc(st);nlLit(()=>{x.fillStyle='#fff0a0';st();x.fill()});nlGlow(cx,cy,r*3.2,'#ffe080')}
+// the pórtico dressed for Navidad: the three arches and the middle roof outlined in bulbs, garlands with red bows along the side walls,
+// a big wreath over the middle arch and a star on the ridge
+function sbPorticoNav(px,G){const arcP=(cx,w,h)=>{const r=w/2+2.4,cy=G-h+w/2,P=[cx-r,G-3];for(let i=0;i<=10;i++){const a=Math.PI+i*Math.PI/10;P.push(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}P.push(cx+r,G-3);return P};
+  sbBulbPath(arcP(px+90,46,36),4.5,0);sbBulbPath(arcP(px+215,52,50),4.5,2);sbBulbPath(arcP(px+340,46,36),4.5,4);
+  sbBulbPath([px+144,G-60,px+166.5,G-78,px+263.5,G-78,px+286,G-60],5,3);
+  // garlands: green swags under the wall caps with red bows where they hang
+  for(const[a,b]of[[20,160],[270,410]]){x.strokeStyle='#2a6a30';x.lineWidth=2;x.beginPath();for(let q=a;q<b;q+=20){x.moveTo(px+q,G-41);x.quadraticCurveTo(px+q+10,G-36,px+q+20,G-41)}x.stroke();
+    x.fillStyle='#d42a2e';for(let q=a;q<=b;q+=20){x.beginPath();x.moveTo(px+q,G-41);x.lineTo(px+q-2.6,G-43);x.lineTo(px+q-2.6,G-39);x.moveTo(px+q,G-41);x.lineTo(px+q+2.6,G-43);x.lineTo(px+q+2.6,G-39);x.fill();x.fillRect(px+q-.6,G-41,1.2,3.4)}}
+  // the big wreath over the middle arch
+  {const wx=px+215,wy=G-55;x.strokeStyle='#1f6a2e';x.lineWidth=3.4;x.beginPath();x.arc(wx,wy,5.4,0,7);x.stroke();x.strokeStyle='#3a8a3a';x.lineWidth=1.4;x.beginPath();x.arc(wx,wy,5.6,3.6,5.8);x.stroke();
+    x.fillStyle='#e8343a';for(let i=0;i<6;i++){const a=i*1.05+.3;x.fillRect(wx+Math.cos(a)*5.4-.6,wy+Math.sin(a)*5.4-.6,1.2,1.2)}x.fillStyle='#d42a2e';x.beginPath();x.moveTo(wx,wy+5);x.lineTo(wx-3.4,wy+3);x.lineTo(wx-3.4,wy+7);x.moveTo(wx,wy+5);x.lineTo(wx+3.4,wy+3);x.lineTo(wx+3.4,wy+7);x.fill()}
+  // the star on the ridge
+  x.fillStyle='#8a887f';x.fillRect(px+214.4,G-86,1.2,8);sbNavStar(px+215,G-89,6.5)}
 function sbDogLuca(cx,by){if(SB_LUCA==='sata')sbSataWalk(cx,by,1);else sbLuca(cx,by,1,1)}
 function sbDogTiti(cx,by){if(SB_LUCA==='sata')sbLuca(cx,by,-1,0);else sbSataTiti(cx,by);nlOcc(()=>{sbE(cx+1,by-3.4,10,4);sbE(cx+9,by-10,4.4,5)})}
 // the tan sata on her feet, trotting (for the walk at the pocito if she turns out to be Luca)
@@ -3223,7 +3293,7 @@ const SBL={baden:['¡Badén! Los badenes de Sabanera te sacan el alma 😵‍�
   home:['¡Sabanera del Río! Llegué a casa, mi gente 🏡💚🇵🇷','¡Gurabo, la Ciudad de las Escaleras! Y yo subo volando 😎'],
   entrada:['¡Flamboyanes por todos lados! Esto es otro nivel 🌺','Ese flamboyán está más prendío que yo en Navidad 🔥🌺'],
   portico:['¡Buenas, guardia! Vengo a casa de Titi. No, no tengo el pase 😂','¿Residente o visitante? ¡Cotorra, mi amor, y voy volando! 🛂','El guardia saluda a todo el mundo. Hasta a mí 👋💚','Tres arcos y tremendo techo de tejas. Qué entrada más fina ✨'],
-  pocito:SB_LUCA==='sata'?['¡Mira, Luca! Satito canela y más bueno que el pan 🐶💚','Luca, papi, camina despacito que no hay prisa 🐾','¡Peces saltando en el pocito! Pa’ fuera de ahí, Luca 🐟😂']:['¡Mira, Luca! Viejito, peludo y más bueno que el pan 🐶💚','Luca, papi, camina despacito que no hay prisa 🐾','¡Peces saltando en el pocito! Pa’ fuera de ahí, Luca 🐟😂'],
+  pocito:SB_LUCA==='sata'?['¡Mira, Lucas! Satito canela y más bueno que el pan 🐶💚','Lucas, papi, camina despacito que no hay prisa 🐾','¡Peces saltando en el pocito! Pa’ fuera de ahí, Lucas 🐟😂']:['¡Mira, Lucas! Viejito, peludo y más bueno que el pan 🐶💚','Lucas, papi, camina despacito que no hay prisa 🐾','¡Peces saltando en el pocito! Pa’ fuera de ahí, Lucas 🐟😂'],
   canchas:['¡Canasta! …bueno, casi. Yo juego con alas 🏀','Tenis en Gurabo: la bola va y viene y yo sin raqueta 🎾😂','En estas canchas se juega duro. Hasta yo cojo codazos 🏀😤'],
   club:['¡El club house! Ahí se reúne la Junta a pelear por la grama 😂','¡Casa El Trapiche! Nombre de hacienda, precios de club 💸😂','Ese A-frame de madera parece cabaña de Suiza… con iguana 🏔️🦎','La iguana del techo: ¿pagaste la cuota, mija? 🦎','Fiesta en el club y a mí nadie me invitó. ¡Qué falta de respeto! 🎉'],
   piscinas:['¡Piscina! Pero ya saben: nada de comida en el área 🏊‍♀️','La piscinita de los nenes: ahí el agua está tibia… no pregunten por qué 😬','Esa cascada es más bonita que la de mi tío en la marquesina 💦','El salvavidas mirando el celular. Típico 😂'],
@@ -3233,7 +3303,7 @@ const SBL={baden:['¡Badén! Los badenes de Sabanera te sacan el alma 😵‍�
   rio:['¡El Río Gurabo! Se ve tranquilito… hasta que llueve 🌊','Ese bambú suena con la brisa. Qué paz, mano 🎋'],
   parque:['¡Los columpios! Empújame, que yo vuelo sola después 😂','Nenes en el parque y las mamás en el chisme. Perfecto ⚾'],
   casa:['¡La casita verde menta! Bromelias, lucecitas… ¡qué linda! 💚','¡El Lexus azul convertible! Capota abajo y más limpio que mi plumaje 🚗💙','¡Y el MINI plateado con techo negro! Chiquito pero con flow ✨','Las amapolas colgando como aretes. ¡Qué casa más linda! 🌺'],
-  stormy:['¡Stormy! Bola de pelos negra y más diva que yo 🖤🐈‍⬛','Stormy, mamita, con ese pelo pareces nube de tormenta ⛈️🖤'],
+  stormy:['¡Stormi! Bola de pelos negra y más diva que yo 🖤🐈‍⬛','Stormi, mamita, con ese pelo pareces nube de tormenta ⛈️🖤'],
   mushu:['¡Mushu durmiendo en el techo! Vago del carajo, ¡te quiero! 🧡','Mushu, gordito anaranjado, ni se inmuta. Rey del techo 👑🧡'],
   titi:SB_LUCA==='sata'?['¡El perro de Titi! Viejito, peludo y jefe de la piscina 🐶🏊‍♀️','Perro de Titi, pórtate bien, que ella te tiene vigilao 🐕💚']:['¡El perro de Titi! Con esas orejas oye hasta el chisme del club 🐕','Perro de Titi, pórtate bien, que ella te tiene vigilao 🐕💚','El perro de Titi cuidando la piscina. Mejor salvavidas que el del club 🐕🏊‍♀️'],
   titicasa:['¡La casa de Titi! Gris, finita… ¿y esa piscina? ¡¿Qué es eso?! 🏊‍♀️💦','Titi, mi amor, ¿y mi invitación pa’ la piscina? ¿Se perdió en el correo? 📬😒','Cascada, gazebo rosa y un flamingo. Titi vive en un resort y no avisa 🦩','“Solo con invitación”. Titi, yo soy familia, eso cuenta 😤💚','Esa piscina está más cabrona que la del club. La Junta está celosa 😂'],
