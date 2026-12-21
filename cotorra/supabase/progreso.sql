@@ -48,9 +48,9 @@ end $$;
 create or replace function public.prog_keys(grp text) returns text[]
 language sql immutable as $$
   select case grp
-    when 'alb'  then array['aguja','alas','alasae','alcaldia','anibal','apagonyq','artwalk','aviario','avioneta','ballena','ballenato','bandera','boa','bocina','bomba','bruja','caballos','cangrejo','canon','carey','ceti','chupa','cofresi','colon','cotorra','cueva','delfin','diablo','dorado','eco','estadio','faro','flamenco','fragata','fuegos','gallo','garabato','gingy','gota','guaraguao','guau','helado','iguana','lamesa','leones','limbers','luma','manati','mango','mangosta','mariposas','mucaro','murcielagos','palomas','pantalla','pasofino','perlas','raya','sanse','sato','sereno','taino','tanque','tarzan','teatro','terribles','tibes','toro','tortuga','tren','trencito','trex','troll','vejigantes','verde','zip','zumbador']
+    when 'alb'  then array['aguja','alas','alasae','alcaldia','anibal','apagonyq','artwalk','aviario','avioneta','ballena','ballenato','bandera','boa','bocina','bomba','bruja','caballos','cangrejo','canon','carey','ceti','chimenea','chupa','cofresi','colon','coqui','cotorra','cueva','delfin','diablo','dinocy','dorado','eco','estadio','faro','flamboyan','flamenco','fragata','fuegos','gallo','gallosb','garabato','gingy','gota','guaraguao','guau','helado','iguana','lamesa','leones','letras','limbers','luca','luma','manati','mango','mangosta','mariposas','mucaro','murcielagos','mushu','palomas','pantalla','pasofino','perlas','pinky','portico','raya','sanse','sato','sereno','stormy','taino','tanque','tarzan','teatro','terribles','tibes','titi','toro','tortuga','tren','trencito','trex','troll','vejigantes','verde','zip','zumbador']
     when 'med'  then array['cien','col20','dorado','full','hard','huracan','noche','retadora','semana','trota']
-    when 'maps' then array['arecibo','biobay','caguas','camuy','culebra','distrito','mayaguez','ponce','rincon','sanjuan','yunque']
+    when 'maps' then array['arecibo','biobay','caguas','camuy','culebra','distrito','mayaguez','ponce','rincon','sabanera','sanjuan','yunque']
   end;
 $$;
 
