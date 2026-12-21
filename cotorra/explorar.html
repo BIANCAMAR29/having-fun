@@ -3095,28 +3095,37 @@ function sjv_fort(cx,base,lit){x.globalCompositeOperation='source-over';
   for(const d of[-1,1])for(const tx of[25.2,42])sjv_cono(cx+d*tx,base,false,tx);
   for(const d of[-1,1])sjv_nut(cx+d*10.6,base)}
 // ---- the Alcaldía de San Juan on Plaza de Armas (year-round; light wheels and gold arches in Navidad)
+// Source photo: sanjuan_web/alcaldia_san_juan_plaza_armas_reyes (= caguas/0067). Its Google/Tripadvisor caption says "Plaza Palmer",
+// but the building is San Juan's: twin towers after Madrid's Casa de la Panadería, the Reyes Magos in the upper loggia,
+// the same façade as the user's 'navidad viejo san juan' photos (nv10-17). Caguas' old Alcaldía is the light-blue one (alcaldiaB).
 function sjv_alcaldia(cx,base,lit){const l=cx-27.5,r=cx+27.5,T=[l+5.5,r-5.5];
   if(lit){x.fillStyle=sjXm?'#3a62ff':'#ffd98a';for(let k=0;k<3;k++){const ax=cx-11+k*11;x.beginPath();x.moveTo(ax-3.6,base-31);x.lineTo(ax-3.6,base-44);x.arc(ax,base-44,3.6,Math.PI,0);x.lineTo(ax+3.6,base-31);x.fill()}
-    if(sjXm){const o=x.globalAlpha;x.globalAlpha=o*.85;sjv_reyesAlc(cx,base);x.globalAlpha=o}x.fillStyle='#ffc870';for(let k=0;k<5;k++){const ax=l+5.5+k*11;x.fillRect(ax-2.4,base-12,4.8,12)}x.fillStyle='#ffd98a';for(const tx of T)x.fillRect(tx-2,base-46,4,9);x.fillStyle='#fff6dc';x.beginPath();x.arc(cx,base-64,2,0,7);x.fill();
+    if(sjXm){const o=x.globalAlpha;x.globalAlpha=o*.85;sjv_reyesAlc(cx,base);x.globalAlpha=o}x.fillStyle='#ffc870';for(let k=0;k<5;k++){const ax=l+5.5+k*11;x.fillRect(ax-2.4,base-12,4.8,12)}x.fillStyle='#ffd98a';for(const tx of T)x.fillRect(tx-2,base-46,4,9);x.fillStyle='#fff6dc';x.beginPath();x.arc(cx,base-64,2,0,7);x.fill();x.beginPath();x.arc(T[1],base-51.8,1.7,0,7);x.fill();
     if(sjXm)sjv_alcXm(cx,base,true);return}
   const Cr='#efd98e',St='#b4442f',Tr='#fbf7ee';
   for(const tx of T){x.fillStyle=Cr;x.fillRect(tx-5.5,base-74,11,74);x.fillStyle='#00000014';x.fillRect(tx+3,base-74,2.5,74);x.fillStyle=Tr;x.fillRect(tx-6.5,base-76,13,2.4);x.fillRect(tx-6,base-57,12,1.6);
     x.fillStyle='#4a4038';x.beginPath();x.moveTo(tx-2.4,base-61);x.lineTo(tx-2.4,base-67);x.arc(tx,base-67,2.4,Math.PI,0);x.lineTo(tx+2.4,base-61);x.fill();
     x.fillStyle=Cr;x.fillRect(tx-4,base-80,8,4);x.fillStyle=Tr;x.fillRect(tx-4.6,base-80.6,9.2,1);x.fillStyle='#c8664a';x.beginPath();x.arc(tx,base-80.6,3.8,Math.PI,0);x.fill();x.fillStyle='#ffffff40';x.fillRect(tx-2.6,base-83,1,2);
     x.fillStyle='#f4f1e8';x.fillRect(tx-.45,base-89,.9,5);x.beginPath();x.arc(tx,base-89.4,.9,0,7);x.fill()}
+  // the three flagpoles on the roof behind the crest: US, Puerto Rico (light blue) and the white flag of San Juan
+  for(const[fx,f]of[[cx-5,1],[cx+5,2]]){x.fillStyle='#d8d8d0';x.fillRect(fx-.3,base-79,.6,19);x.beginPath();x.arc(fx,base-79.2,.6,0,7);x.fill();
+    x.save();x.translate(fx+.3,base-78.4);x.scale(.42,.42);if(f===0)usflag(0,0);else if(f===1)pflag(0,0);else{x.fillStyle='#fbfbf7';x.fillRect(0,0,11,8);x.fillStyle='#2f8a4a';x.beginPath();x.arc(5.5,4,2,0,7);x.fill();x.fillStyle='#e8c84a';x.fillRect(4.6,3.1,1.8,1.8)}x.restore()}
   x.fillStyle=Cr;x.fillRect(l+11,base-56,33,56);x.fillStyle='#00000010';x.fillRect(l+11,base-56,33,2);x.fillStyle=Tr;x.fillRect(l+10,base-58,35,2.4);for(let k=0;k<9;k++)x.fillRect(l+11.6+k*3.9,base-61,1.2,3);x.fillRect(l+10,base-62,35,1.2);
-  x.fillRect(cx-5,base-67.5,10,6.5);x.beginPath();x.moveTo(cx-6,base-67.5);x.lineTo(cx,base-71);x.lineTo(cx+6,base-67.5);x.fill();x.fillStyle='#fbfbf7';x.beginPath();x.arc(cx,base-64.4,2.2,0,7);x.fill();x.strokeStyle='#3a3a40';x.lineWidth=.35;x.stroke();x.beginPath();x.moveTo(cx,base-64.4);x.lineTo(cx,base-66);x.moveTo(cx,base-64.4);x.lineTo(cx+1.1,base-64.4);x.stroke();
+  x.fillRect(cx-5,base-67.5,10,6.5);x.beginPath();x.moveTo(cx-6,base-67.5);x.lineTo(cx,base-71);x.lineTo(cx+6,base-67.5);x.fill();x.beginPath();x.arc(cx-5.6,base-62.4,1.1,0,7);x.arc(cx+5.6,base-62.4,1.1,0,7);x.fill();x.fillStyle='#f0e2b8';x.beginPath();x.arc(cx,base-64.4,2.3,0,7);x.fill();x.strokeStyle='#b8985a';x.lineWidth=.4;x.stroke();x.fillStyle='#c9a24a';x.beginPath();x.moveTo(cx-1.2,base-65.6);x.lineTo(cx+1.2,base-65.6);x.lineTo(cx+1.2,base-64.2);x.quadraticCurveTo(cx+1.2,base-63,cx,base-62.7);x.quadraticCurveTo(cx-1.2,base-63,cx-1.2,base-64.2);x.fill();x.fillStyle='#fbf7ee';x.fillRect(cx-.5,base-64.9,1,.9);
   // the upper loggia (three arches, iron rail) and the tower windows
   for(let k=0;k<3;k++){const ax=cx-11+k*11;x.fillStyle=Tr;x.beginPath();x.moveTo(ax-4.4,base-30);x.lineTo(ax-4.4,base-44);x.arc(ax,base-44,4.4,Math.PI,0);x.lineTo(ax+4.4,base-30);x.fill();x.fillStyle='#3a4a5a';x.beginPath();x.moveTo(ax-3.6,base-31);x.lineTo(ax-3.6,base-44);x.arc(ax,base-44,3.6,Math.PI,0);x.lineTo(ax+3.6,base-31);x.fill();
     x.fillStyle='#6a3a24';x.fillRect(ax-1.8,base-42,3.6,11);x.fillStyle='#4a2818';x.fillRect(ax-.2,base-42,.4,11);x.fillStyle='#2a2420';x.fillRect(ax-.45,base-47.4,.9,2)}
   if(sjXm)sjv_reyesAlc(cx,base);
   x.fillStyle='#1d1d22';x.fillRect(l+11,base-31.4,33,.9);x.fillRect(l+11,base-35,33,.6);for(let b2=l+11.6;b2<l+44;b2+=1.8)x.fillRect(b2,base-35,.4,3.8);
   for(const tx of T){x.fillStyle=Tr;x.fillRect(tx-3,base-48,6,12);x.fillStyle='#3a4a5a';x.fillRect(tx-2,base-46,4,9);x.fillStyle='#1d1d22';x.fillRect(tx-3.4,base-36,6.8,.8);for(let b2=tx-3;b2<tx+3.4;b2+=1.6)x.fillRect(b2,base-38.6,.4,2.8)}
+  {const tx=T[1],cy=base-51.8;x.fillStyle=Tr;x.beginPath();x.arc(tx,cy,2.3,0,7);x.fill();x.fillStyle='#fbfbf7';x.beginPath();x.arc(tx,cy,1.8,0,7);x.fill();x.strokeStyle='#3a3a40';x.lineWidth=.3;x.stroke();x.beginPath();x.moveTo(tx,cy);x.lineTo(tx,cy-1.3);x.moveTo(tx,cy);x.lineTo(tx+.9,cy+.3);x.stroke()}
+  {const tx=T[0],cy=base-51.8;x.strokeStyle=Tr;x.lineWidth=.9;x.beginPath();x.arc(tx,cy,1.6,0,7);x.stroke();x.fillStyle='#00000018';x.beginPath();x.arc(tx,cy,1.1,0,7);x.fill()}
   // the ground-floor arcade: five stone arches with the big wooden doors inside
   x.fillStyle=St;x.fillRect(l,base-27,55,27);x.fillStyle=Tr;x.fillRect(l-1,base-28.6,57,2);x.fillStyle='#00000012';x.fillRect(l,base-26.6,55,1.4);
   x.fillStyle='#9a3424';for(let yy=base-24;yy<base;yy+=3)x.fillRect(l,yy,55,.4);x.fillStyle=Tr;for(let k=0;k<6;k++)x.fillRect(l+k*11-.9,base-26.6,1.8,26.6);
   for(let k=0;k<5;k++){const ax=l+5.5+k*11;x.fillStyle='#f6f0e2';x.beginPath();x.moveTo(ax-4.5,base);x.lineTo(ax-4.5,base-16);x.arc(ax,base-16,4.5,Math.PI,0);x.lineTo(ax+4.5,base);x.fill();
     x.fillStyle='#4a3a30';x.beginPath();x.moveTo(ax-3.5,base);x.lineTo(ax-3.5,base-16);x.arc(ax,base-16,3.5,Math.PI,0);x.lineTo(ax+3.5,base);x.fill();x.fillStyle='#5a3220';x.fillRect(ax-2.4,base-12,4.8,12);x.fillStyle='#3a2014';x.fillRect(ax-.2,base-12,.4,12);x.fillStyle='#ffffff20';x.fillRect(ax-2.4,base-12,.5,12)}
+  x.fillStyle='#2a2420';x.fillRect(cx-.2,base-19.4,.4,1.8);x.fillRect(cx-.8,base-17.6,1.6,2.4);x.fillStyle='#e8d08a';x.fillRect(cx-.4,base-17,.8,1.2);
   x.fillStyle='#00000022';x.fillRect(l,base-2,55,2);
   if(sjXm)sjv_alcXm(cx,base,false)}
 function sjv_reyesAlc(cx,base){const R=[['#3fa65a','#f4efe0','#c48a5e'],['#7a3aa8','#f4efe0','#5e3b25'],['#5a6ad8','#f4efe0','#e0b088']];
@@ -3139,6 +3148,10 @@ function sjv_alcXm(cx,base,lit){const l=cx-27.5,T=[l+5.5,l+49.5],ph=lit?(t/480|0
   if(!lit){x.strokeStyle='#2a6a34';x.lineWidth=1.1;x.beginPath();for(let k=0;k<4;k++){const a=l+11+k*8.25;x.moveTo(a,base-34.6);x.quadraticCurveTo(a+4.1,base-31.8,a+8.25,base-34.6)}x.stroke();
     x.fillStyle='#d81f26';for(let k=0;k<5;k++){const bx=l+11+k*8.25;x.beginPath();x.moveTo(bx,base-34.6);x.lineTo(bx-1.8,base-35.6);x.lineTo(bx-1.8,base-33.6);x.closePath();x.moveTo(bx,base-34.6);x.lineTo(bx+1.8,base-35.6);x.lineTo(bx+1.8,base-33.6);x.closePath();x.fill();x.fillRect(bx-.4,base-34.6,.8,2.2)}}
   else for(let k=0;k<12;k++){const q=(k+.5)/12;sjv_lt(l+11+33*q,base-34+Math.abs(Math.sin(q*Math.PI*4))*2.2,'#fff0b0',2.2,k)}
+  // the wire stars on the red wall between the ground-floor arches (the Reyes photo shows them over each pilaster)
+  {const star=()=>{x.beginPath();for(let k=1;k<5;k++){const sx=l+k*11,sy=base-23.4;for(let j=0;j<=10;j++){const a=-Math.PI/2+j*Math.PI/5,r2=j%2?.95:2.3;j?x.lineTo(sx+Math.cos(a)*r2,sy+Math.sin(a)*r2):x.moveTo(sx+Math.cos(a)*r2,sy+Math.sin(a)*r2)}}};
+    if(lit){x.globalCompositeOperation='lighter';x.globalAlpha*=.35;x.strokeStyle='#ffd870';x.lineWidth=1.8;star();x.stroke();x.globalAlpha/=.35;x.globalCompositeOperation='source-over'}
+    x.strokeStyle=lit?'#fff0b0':'#ecd590';x.lineWidth=lit?.6:.55;star();x.stroke()}
   // the wheels over the roofline: the sun in the middle, stars on the towers, rose windows and the dove at the sides
   const W5=[[cx,base-66,9.5,0],[T[0],base-66,6,1],[T[1],base-66,6,1],[cx-12.5,base-49,4.2,2],[cx+12.5,base-49,4.2,2],[cx-19,base-84,4.4,3]];
   W5.forEach(([wx,wy,R,ty],k)=>{const c1=ph?MC[k%5]:ty===0?G:k%2?Wt:G,c2=ph?MC[(k+2)%5]:Wt;
