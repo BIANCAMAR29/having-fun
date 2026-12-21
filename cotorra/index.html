@@ -7271,7 +7271,7 @@ function rnLights(nw,off){if(rnSun){const p=dayC%1,k=rnSun[1]*Math.min(1,.3+Math
 const DTP=4214,DTSHOWS=['futbol','halftime','miss','beisbol','boxeo'];
 let dtOn={},dtL=[],dtN=[],dtNB=[],dtNF=[],dtOcc=[],dtOcc2=[],dtNb=0,dtLf=0,dtLs=0,dtFarL=false,dtLay=null,dtShow='futbol',dtCeil=0,dtNW=0,dtBig=null,dtNear=false;
 const dtLt=(lx,ly,r,c)=>dtL.push([lx,ly,r,c]);
-function dtTxt(s,tx,ty,f,c,al){x.font=f;x.textAlign=al||'center';x.textBaseline='middle';x.fillStyle=c;x.fillText(s,tx,ty)}
+function dtTxt(s,tx,ty,f,c,al,mw){x.font=f;x.textAlign=al||'center';x.textBaseline='middle';x.fillStyle=c;if(mw)x.fillText(s,tx,ty,mw);else x.fillText(s,tx,ty)}
 // a neon sign: drawn now, and again on top at night so it stays bright
 function dtNeon(s,tx,ty,f,c,al){dtTxt(s,tx,ty,f,c,al);dtN.push(()=>{x.save();x.font=f;x.textAlign=al||'center';x.textBaseline='middle';const a=x.globalAlpha;x.globalAlpha=a*.4;x.strokeStyle=c;x.lineWidth=3;x.strokeText(s,tx,ty);x.globalAlpha=a;x.fillStyle=c;x.fillText(s,tx,ty);x.globalAlpha=a*.5;x.fillStyle='#ffffff';x.fillText(s,tx,ty);x.restore()})}
 function dtPalm(px,by,h,s,fairy){gdtCut(()=>gdtPalmBody(px,by,h,s));gdtPalmBody(px,by,h,s);
@@ -7352,7 +7352,7 @@ function dtConv(cx,by){// the Puerto Rico Convention Center: tan stone halls, th
     x.strokeStyle=n?'#7a5a5e':'#d6e0e6';x.lineWidth=.5;x.beginPath();for(let q=gx+6;q<gx+gw;q+=6){x.moveTo(q,gt);x.lineTo(q,by)}for(let y=gt+7;y<by;y+=11){x.moveTo(gx,y);x.lineTo(gx+gw,y)}x.stroke();
     x.fillStyle=n?'#e8d0e8':'#eef0f0';x.fillRect(gx-1,by-45,gw+2,2);x.fillRect(gx-1,by-23,gw+2,2.4);x.fillRect(gx-2,gt-2,gw+4,2.4);
     // the entrance: a stone frame with the name, glass doors
-    x.fillStyle=n?'#6a4c82':'#e2d2b8';x.fillRect(cx-24,by-20,52,6);dtTxt('PUERTO RICO CONVENTION CENTER',cx+2,by-17,'800 3.4px Fredoka,sans-serif',n?'#fff0d8':'#5a4a3a');
+    x.fillStyle=n?'#6a4c82':'#e2d2b8';x.fillRect(cx-24,by-20,52,6);dtTxt('PUERTO RICO CONVENTION CENTER',cx+2,by-17,'800 3.4px Fredoka,sans-serif',n?'#fff0d8':'#5a4a3a','center',48);
     x.fillStyle=n?'#fff2d0':'#22303e';for(let k=0;k<5;k++)x.fillRect(cx-21+k*9.6,by-13,7.6,13);x.fillStyle=n?'#c89a70':'#8a9aa8';for(let k=0;k<5;k++)x.fillRect(cx-17.6+k*9.6,by-8,.8,3);
     // flags along the front: Puerto Rico's
     for(let k=0;k<6;k++){const fx=cx-58+k*12+(k>2?66:0);x.fillStyle=n?'#c8b0d8':'#d8d8de';x.fillRect(fx,by-28,.8,28);x.fillStyle=n?'#c03a6a':'#e8343a';x.fillRect(fx+.8,by-28,7,4.5);x.fillStyle=n?'#d8c0e0':'#fff';x.fillRect(fx+.8,by-27.1,7,.9);x.fillRect(fx+.8,by-25.3,7,.9);x.fillStyle=n?'#4a8ad0':'#6cc0ee';x.beginPath();x.moveTo(fx+.8,by-28);x.lineTo(fx+4.4,by-25.75);x.lineTo(fx+.8,by-23.5);x.fill()}
@@ -12439,9 +12439,9 @@ function bbKayak(kx,ky,clear,q){bbWake(kx-1,ky,q);
 // El Mosquito, the pirate Roberto Cofresí's sloop, as a ghost ship: one mast with a gaff mainsail and a jib (a sloop, like the real one),
 // tattered see-through sails, a pale skull flag, a green lantern at the stern, mist around the hull, flickering in and out
 function bbCofresi(sx,sy){const rk=Math.sin(t/20)*.04,fl=.78+.16*Math.sin(t/9)+.06*Math.sin(t/3.1),G='#bdfbe6',GE='#7af0c8';
-  {const gw=bbGlow();if(gw>.05){x.save();x.globalCompositeOperation='lighter';for(let k=0;k<14;k++){x.globalAlpha=gw*(1-k/14)*.8;x.fillStyle=k%2?'#5af0ff':'#3ad8ff';x.beginPath();x.ellipse(sx+30+k*9,sy+6+Math.sin(t/6+k)*.8,5+k*.7,1.4,0,0,7);x.fill()}x.restore()}}
+  {const gw=bbGlow();if(gw>.05){x.save();x.globalCompositeOperation='lighter';for(let k=0;k<14;k++){x.globalAlpha=gw*(1-k/14)*.8;x.fillStyle=k%2?'#5af0ff':'#3ad8ff';x.beginPath();x.ellipse(sx-30-k*9,sy+6+Math.sin(t/6+k)*.8,5+k*.7,1.4,0,0,7);x.fill()}x.restore()}}
   x.save();x.globalCompositeOperation='lighter';x.globalAlpha=fl*.7;glow(sx,sy-34,0,80,'#4affc870','#4affc800');x.restore();
-  x.save();x.translate(sx,sy);x.rotate(rk);x.scale(-1.5,1.5);x.globalAlpha=fl;
+  x.save();x.translate(sx,sy);x.rotate(-rk);x.scale(1.5,1.5);x.globalAlpha=fl;
   // hull with planks, a bowsprit and a square stern
   x.fillStyle='#2e5a52cc';x.beginPath();x.moveTo(-24,-5);x.lineTo(22,-5);x.quadraticCurveTo(20,1,14,5);x.lineTo(-19,5);x.lineTo(-24,-5);x.fill();x.strokeStyle=GE;x.lineWidth=.7;x.stroke();
   x.strokeStyle='#9ff5d888';x.lineWidth=.4;x.beginPath();x.moveTo(-22,-1.6);x.lineTo(19,-1.6);x.moveTo(-20,1.6);x.lineTo(16,1.6);x.stroke();
@@ -12460,9 +12460,9 @@ function bbCofresi(sx,sy){const rk=Math.sin(t/20)*.04,fl=.78+.16*Math.sin(t/9)+.
   // the green lantern at the stern and a glowing porthole
   x.fillStyle='#9affb8';x.beginPath();x.arc(-22,-9,1.6,0,7);x.fill();x.fillRect(8,-2.4,2.2,1.6);x.fillRect(-9,-2.4,2.2,1.6);
   x.restore();
-  x.save();x.globalCompositeOperation='lighter';x.globalAlpha=fl*.8;glow(sx+33,sy-13.5,0,12,'#9affb8aa','#9affb800');x.globalAlpha=fl*.35;glow(sx,sy-30,0,46,'#7af0c866','#7af0c800');x.restore();
+  x.save();x.globalCompositeOperation='lighter';x.globalAlpha=fl*.8;glow(sx-33,sy-13.5,0,12,'#9affb8aa','#9affb800');x.globalAlpha=fl*.35;glow(sx,sy-30,0,46,'#7af0c866','#7af0c800');x.restore();
   // Cofresí himself at the helm, a see-through green ghost: tricorn hat, long coat, cutlass raised, glowing eyes
-  {const sw=Math.sin(t/14)*.25;x.save();x.translate(sx+24,sy-8);x.scale(1.35,1.35);const cx=0,cy=0;x.globalAlpha=Math.min(1,fl*1.1);
+  {const sw=Math.sin(t/14)*.25;x.save();x.translate(sx-24,sy-8);x.scale(-1.35,1.35);const cx=0,cy=0;x.globalAlpha=Math.min(1,fl*1.1);
     x.fillStyle='#c8ffecdd';x.beginPath();x.moveTo(cx-4.4,cy);x.quadraticCurveTo(cx-5,cy-9,cx-3,cy-13);x.lineTo(cx+3,cy-13);x.quadraticCurveTo(cx+5,cy-9,cx+4.4,cy);x.lineTo(cx+2,cy-2);x.lineTo(cx,cy);x.lineTo(cx-2,cy-2);x.closePath();x.fill(); // coat with ragged hem
     x.beginPath();x.arc(cx,cy-16,3,0,7);x.fill(); // head
     x.fillStyle='#2e7a66ee';x.beginPath();x.moveTo(cx-6,cy-18);x.quadraticCurveTo(cx,cy-24,cx+6,cy-18);x.quadraticCurveTo(cx,cy-20,cx-6,cy-18);x.fill(); // tricorn
