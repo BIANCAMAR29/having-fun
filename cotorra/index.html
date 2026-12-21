@@ -164,9 +164,8 @@ html{width:var(--vw,auto)}
 <footer>Fly Guayaba across Puerto Rico, rain or shine. · <a href="https://biancamar29.github.io/having-fun/cotorra/pedidos.html" target="_blank" rel="noopener">📍 Pide tu pueblo</a></footer>
 <script>
 {const vhSet=()=>{const v=window.visualViewport,h=Math.round(v&&v.scale<=1.01?v.height:innerHeight);document.documentElement.style.setProperty('--vh',h+'px');if(scrollX||scrollY)scrollTo(0,0)};vhSet();addEventListener('resize',vhSet);addEventListener('orientationchange',()=>setTimeout(vhSet,300));window.visualViewport&&visualViewport.addEventListener('resize',vhSet);
-const noZ=e=>e.preventDefault();for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,noZ,{passive:false});
-document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
-document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('gesturechange',e=>{if(e.scale>1)e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{const v=window.visualViewport;if(e.touches&&e.touches.length>1&&(!v||v.scale<=1.01))e.preventDefault()},{passive:false});
 const unZoom=()=>{const v=window.visualViewport;if(!v||v.scale<=1.01)return;const m=document.querySelector('meta[name=viewport]');if(!m)return;const c=m.content;m.content=c.replace('maximum-scale=1','maximum-scale=1.0001');setTimeout(()=>{m.content=c;vhSet()},60)};
 window.visualViewport&&visualViewport.addEventListener('resize',unZoom);addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)
 /* iOS guard: if the page is laid out wider than the visible screen, pin the page (and sheets) to the visible width */
