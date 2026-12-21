@@ -904,7 +904,7 @@ function retoHoy(){const d=Math.floor((Date.now()-4*3600e3)/864e5),hs=n=>{const 
 function racha(){const s=PG.streak;return s.last===prDay()||s.last===prDay(-1)?s.n:0}
 function retoState(){if(PG.reto.day!==prDay())PG.reto={day:prDay(),done:false,best:0};return PG.reto}
 // the album: five things to spot on each map, found when Guayaba notices them
-const ALB={sabanera:[['portico','🏛️','El pórtico de la entrada',()=>cbSaid.sbportico],['luca','🐶','Luca, el salchicha',()=>cbSaid.sbpocito],['chimenea','🧱','La chimenea de la hacienda',()=>cbSaid.sbhacienda],['letras','✂️','SABANERA DEL RÍO en grama',()=>cbSaid.sbletras],['stormy','🐈‍⬛','Stormy, la persa',()=>cbSaid.sbstormy],['mushu','🐈','Mushu en el techo',()=>cbSaid.sbmushu],['titi','🐕','El perro de Titi',()=>cbSaid.sbtiti],['flamboyan','🌺','El flamboyán',()=>cbSaid.sbflamboyan],['coqui','🐸','El coquí cantor',()=>cbSaid.eggcoqui],['gallosb','🐓','El gallo de la urba',()=>cbSaid.egggallosb]],yunque:[['zumbador','🐦','Zumbador',()=>zbSaid],['mucaro','🦉','Múcaro de noche',()=>mcSaid],['boa','🐍','La boa',()=>boaSaid],['aviario','🏠','El aviario donde nací',()=>avSaid],['apagonyq','🔦','Apagón en El Yunque',()=>blk>0],['guaraguao','🦅','El guaraguao',()=>cbSaid.eggguaraguao],['mangosta','🐾','La mangosta',()=>cbSaid.eggmangosta]],
+const ALB={sabanera:[['portico','🏛️','El pórtico de la entrada',()=>cbSaid.sbportico],['luca','🐶','Luca de paseo',()=>cbSaid.sbpocito],['chimenea','🧱','La chimenea de la hacienda',()=>cbSaid.sbhacienda],['letras','✂️','SABANERA DEL RÍO en grama',()=>cbSaid.sbletras],['stormy','🐈‍⬛','Stormy, la persa',()=>cbSaid.sbstormy],['mushu','🐈','Mushu en el techo',()=>cbSaid.sbmushu],['titi','🐕','El perro de Titi',()=>cbSaid.sbtiti],['piscinatiti','🏊‍♀️','La piscina de Titi',()=>cbSaid.sbtiticasa],['flamboyan','🌺','El flamboyán',()=>cbSaid.sbflamboyan],['coqui','🐸','El coquí cantor',()=>cbSaid.eggcoqui],['gallosb','🐓','El gallo de la urba',()=>cbSaid.egggallosb]],yunque:[['zumbador','🐦','Zumbador',()=>zbSaid],['mucaro','🦉','Múcaro de noche',()=>mcSaid],['boa','🐍','La boa',()=>boaSaid],['aviario','🏠','El aviario donde nací',()=>avSaid],['apagonyq','🔦','Apagón en El Yunque',()=>blk>0],['guaraguao','🦅','El guaraguao',()=>cbSaid.eggguaraguao],['mangosta','🐾','La mangosta',()=>cbSaid.eggmangosta]],
   sanjuan:[['gingy','🍪','Gingy',()=>gySaid],['anibal','🥤','El del vasito rojo',()=>anSaid],['diablo','😈','Garita del Diablo',()=>gdSaid],['mariposas','🦋','Mariposas rosadas',()=>pkSaid],['sanse','🎉','La SanSe',()=>sanseSaid||!!(star&&star.k==='sanse')],['sereno','👵','«¡Que te coge el sereno!»',()=>cbSaid.eggsereno]],
   caguas:[['luma','💡','Apagón de LUMA',()=>apagon>0],['limbers','🍧','Limbers a peso',()=>lbSaid],['lamesa','⭐','La estrella de La Mesa',()=>esSaid],['estadio','⚾','Luces del estadio',()=>stSaid],['palomas','🕊️','Las palomas de la plaza',()=>pgSaid],['bocina','📢','El carro de la bocina',()=>cbSaid.eggbocina]],
   culebra:[['tanque','🎨','El tanque de Flamenco',()=>cbSaid.tank],['carey','🐢','El carey',()=>cbSaid.turtle],['terribles','🚤','Los Terribles',()=>cbSaid.terribles],['avioneta','🛩️','La avionetita',()=>cbSaid.plane],['caballos','🐴','Caballos en la playa',()=>cbSaid.horses],['flamenco','🦩','Un flamenco en Flamenco',()=>cbSaid.eggflamenco]],
@@ -1410,7 +1410,7 @@ const NVEV=[
     l:['¡Iguaca! Así nos llamaban los taínos, mi amor 💚','¡Primas! ¡Bendición! 💚🇵🇷','Somos poquitas cotorras. Cuídame, ¿oíste? 💚']}];
 // extra lines, a couple per game when it's quiet (≤60 characters each)
 const NVL={
-  sabanera:['La Junta me mandó carta: "cotorra sin permiso" 📬😂','¿Cuota de mantenimiento? Yo pago en plumas 💸','Aquí el guardia se sabe la vida de todo el mundo 👀','¡Bájale a la música, que la Junta multa! 🔇😂','Una iguana en la piscina. Otra vez 🦎🏊‍♀️','Los coquíes de Gurabo cantan en coro 🐸💚'],
+  sabanera:['La Junta me mandó carta: "cotorra sin permiso" 📬😂','¿Cuota de mantenimiento? Yo pago en plumas 💸','Aquí el guardia se sabe la vida de todo el mundo 👀','¡Bájale a la música, que la Junta multa! 🔇😂','Una iguana en la piscina. Otra vez 🦎🏊‍♀️','Los coquíes de Gurabo cantan en coro 🐸💚','Titi le puso un gorro de Santa al flamingo. Eso es espíritu navideño 🎅🦩'],
   yunque:['Aquí llueve más que en el bautizo de mi primo 🌧️','¿Otra vaguada? Ya ni me seco, puñeta 🌧️','Esta humedad me tiene las plumas como esponja','Tranqui: aquí ninguna culebra es venenosa 🐍','La Mina está fría, pero el que se tira soy yo 💦'],
   sanjuan:['Cuidao con los adoquines, que resbalan 😬','Los gatos mandan en el Viejo San Juan. Yo visito 🐈','Piragua de frambuesa, porfa. Bien rayaíta 🍧','Bendición, garita. Tú sí que has visto cosas','Las casitas de colores parecen caja de crayolas 🖍️','Las palomas del parque están más gordas que yo 😂'],
   caguas:['Caguas, la Ciudad Criolla. Aquí hasta el pan es criollo','Se acabó el pan de piquito… ¡y yo con hambre! 🥖','El tapón de la 52: por eso yo vuelo, mano 🚗','¡Capicúa! Los viejitos del dominó no perdonan','Por aquí se baja pa\' Guavate. Huele a lechón… 🐖','En la plaza se janguea, no se corre 😎'],
@@ -2277,27 +2277,28 @@ function draw(){
 // courts, the green middle (the club house, the pools, the old brick chimney and cane cart from the hacienda days, the SABANERA DEL RÍO hedge
 // letters over a decorative pond, the lake with its fountain), the Río Gurabo behind, the kids' park and the ball park, then the casitas in
 // colours (mint, salmon, light yellow, white, coral, all with red-tile roofs) with her pets, and the street curving uphill under big trees.
-const SBP=5700;
+const SBP=6660;
 let sbOn={},sbNW=0,sbN=false;
 const SBLAY=[
   [0,   280,'entrada',  (px,by)=>sbEntrada(px,by)],   // flamboyanes, the green SALUDA sign, PARE
-  [280, 430,'portico',  (px,by)=>sbPortico(px,by)],   // the pórtico from the video: three arches, terracotta roofs, the guard house, bollards and yellow chain
+  [280, 430,'portico',  (px,by)=>sbPortico(px,by)],   // the pórtico from the video: three arches, the row of small arched windows, terracotta roofs, the guard house, the planted island, green bollards and yellow chain
   [710, 160,'pocito',   (px,by)=>sbPocito(px,by)],    // the pocito with fish; Luca out for his walk
-  [870, 240,'canchas',  (px,by)=>sbCanchas(px,by)],   // the basketball courts: green with blue keys, fence, light poles
-  [1110,490,'club',     (px,by)=>sbClub(px,by)],      // the club house: two-storey club with wooden balcony, fountain pool, the A-frame
-  [1600,430,'piscinas', (px,by)=>sbPiscinas(px,by)],  // the olympic pool and the rocky pool with its waterfall
-  [2030,220,'hacienda', (px,by)=>sbHacienda(px,by)],  // the old brick chimney and the cane cart (the land was Hacienda Felicidad)
-  [2250,380,'letras',   (px,by)=>sbLetras(px,by)],    // "SABANERA DEL RÍO" in clipped hedge letters over the decorative pond
-  [2630,500,'lago',     (px,by)=>sbLago(px,by)],      // the lake with its fountain, the wood-post fence, the bamboo, the garza
-  [3130,320,'rio',      (px,by)=>sbRio(px,by)],       // the Río Gurabo past the little bridge, with its big rock
-  [3450,380,'parque',   (px,by)=>sbParque(px,by)],    // the kids' park (swings, slide, sube y baja) and the ball park backstop with its gradas
-  [3830,300,'casa',     (px,by)=>sbCasaMenta(px,by)], // the mint-green house: bromelias, garden lights, the blue Kicks; Stormy, Mushu and el perro de Titi
-  [4130,250,'salmon',   (px,by)=>sbSalmon(px,by)],    // salmon house: ojo de buey gable, porch columns, baskets, mecedoras, carport
-  [4380,140,'flamboyan',(px,by)=>sbFlambSolo(px,by)], // the big flamboyán in full bloom with its red carpet of petals
-  [4520,250,'crema',    (px,by)=>sbCrema(px,by)],     // light-yellow house with the trinitaria and a red car
-  [4770,260,'navidad',  (px,by)=>sbNavidad(px,by)],   // the white house that goes all-out with lights at Christmas
-  [5030,250,'coral',    (px,by)=>sbCoral(px,by)],     // coral house with the round window and the mecedoras
-  [5280,420,'camino',   (px,by)=>sbCamino(px,by)],    // the corner: Camino de las Palmas, PARE, the street curving uphill under big trees
+  [870, 440,'canchas',  (px,by)=>sbCanchas(px,by)],   // the basketball courts (green with blue keys) and the tennis court with its windscreen
+  [1310,620,'club',     (px,by)=>sbClub(px,by)],      // the club house: the dark wooden A-frame with the reflecting pool, flanked by cream buildings with balconies and arched red doors
+  [1930,520,'piscinas', (px,by)=>sbPiscinas(px,by)],  // the olympic pool, the rocky lagoon pool with its waterfall and stepping stones, the kiddie pool
+  [2450,220,'hacienda', (px,by)=>sbHacienda(px,by)],  // the old brick chimney and the cane cart (the land was Hacienda Felicidad)
+  [2670,380,'letras',   (px,by)=>sbLetras(px,by)],    // "SABANERA" in clipped shrub letters on a red mulch bed by the water
+  [3050,500,'lago',     (px,by)=>sbLago(px,by)],      // the lake with its fountain, the wood-post fence, the bamboo, the garza
+  [3550,320,'rio',      (px,by)=>sbRio(px,by)],       // the Río Gurabo past the little bridge, with its big rock
+  [3870,380,'parque',   (px,by)=>sbParque(px,by)],    // the kids' park (swings, slide, sube y baja), a bench, and the ball park backstop with its gradas
+  [4250,300,'casa',     (px,by)=>sbCasaMenta(px,by)], // the mint-green house: bromelias, garden lights, the blue Kicks; Stormy and Mushu
+  [4550,330,'titicasa', (px,by)=>sbTiti(px,by)],      // Titi's grey house (model c) and her pool: waterfall, pink gazebo, loungers, flamingo; el perro de Titi
+  [4880,330,'salmon',   (px,by)=>sbSalmon(px,by)],    // salmon house, model (a): eight porch columns, baskets, string lights, hammock, the carport wing with its gable
+  [5210,140,'flamboyan',(px,by)=>sbFlambSolo(px,by)], // the big flamboyán in full bloom with its red carpet of petals
+  [5350,250,'crema',    (px,by)=>sbCrema(px,by)],     // light-yellow house with the trinitaria and a red car on the curved driveway
+  [5600,350,'navidad',  (px,by)=>sbNavidad(px,by)],   // the white house, model (b) with its flat white carport, that goes all-out with lights at Christmas
+  [5950,290,'coral',    (px,by)=>sbCoral(px,by)],     // coral house, model (d): the long low ranch with the deep porch, round window, mecedoras
+  [6240,420,'camino',   (px,by)=>sbCamino(px,by)],    // the corner: Camino de las Palmas, PARE, the street curving uphill under big trees
 ];
 function sbNav(){if(window.__nav!=null)return !!+window.__nav;const d=window.nvDate?new Date(window.nvDate):new Date(),m=d.getMonth(),dd=d.getDate();return m===11||m===10&&dd>=15||m===0&&dd<=20}
 function sbBack(off){sbOn={};sbN=sbNav();sbNW=nightW();nlStart();sbFar(off);sbStrip(off);nlBackDone()}
@@ -2398,7 +2399,7 @@ function sbLamp(lx,by){if(lx<-40||lx>W+40)return;nlBox(lx-1.2,by-78,2.4,78,'#a9c
 function sbBuzon(bx,by,c){if(bx<-20||bx>W+20)return;nlBox(bx-.8,by-12,1.6,12,'#5a4a3a');sbF(c||'#1a1a1e',()=>{x.moveTo(bx-4,by-12);x.lineTo(bx-4,by-16);x.arc(bx,by-16,4,Math.PI,0);x.lineTo(bx+4,by-12);x.closePath()});x.fillStyle='#d42a2e';x.fillRect(bx+3.6,by-19,.8,4);x.fillRect(bx+3.6,by-19,2.4,1.4)}
 // black bollards with a yellow chain swinging between them (the median at the entrance)
 function sbBolardos(x0,x1,by,step){const n=Math.floor((x1-x0)/step);x.strokeStyle='#f2c81e';x.lineWidth=1;x.beginPath();for(let i=0;i<n;i++){const a=x0+i*step,b=a+step;x.moveTo(a,by-9);x.quadraticCurveTo((a+b)/2,by-3+Math.sin(t/40+i)*.6,b,by-9)}x.stroke();
-  for(let i=0;i<=n;i++){const bx=x0+i*step;if(bx<-10||bx>W+10)continue;nlBox(bx-1.3,by-12,2.6,12,'#1c1c1e');x.fillStyle='#3a3a3e';x.fillRect(bx-1.3,by-12,.8,12);x.fillStyle='#1c1c1e';x.beginPath();x.arc(bx,by-12,1.6,Math.PI,0);x.fill();x.fillStyle='#f2c81e';x.fillRect(bx-1.3,by-10,2.6,.8)}}
+  for(let i=0;i<=n;i++){const bx=x0+i*step;if(bx<-10||bx>W+10)continue;nlBox(bx-1.3,by-12,2.6,12,'#1d4a34');x.fillStyle='#2f6a4c';x.fillRect(bx-1.3,by-12,.8,12);x.fillStyle='#1d4a34';x.beginPath();x.arc(bx,by-12,1.6,Math.PI,0);x.fill();x.fillStyle='#f2c81e';x.fillRect(bx-1.3,by-10,2.6,.8)}}
 // ---- built things
 function sbWin(wx,wy,w,h,k,tr,sh){x.fillStyle=tr||'#f6f2ea';x.fillRect(wx-1.2,wy-1.2,w+2.4,h+2.4);x.fillStyle='#8aa2ac';x.fillRect(wx,wy,w,h);x.fillStyle='#c9d4d8';for(let yy=wy+1;yy<wy+h;yy+=2)x.fillRect(wx,yy,w,.8);x.fillStyle='#ffffff60';x.fillRect(wx,wy,w*.35,h);
   if(sh){x.fillStyle=sh;x.fillRect(wx-1.2-w*.5,wy-1.2,w*.5,h+2.4);x.fillRect(wx+w+1.2,wy-1.2,w*.5,h+2.4);x.fillStyle='#00000026';for(let yy=wy;yy<wy+h;yy+=1.8){x.fillRect(wx-1.2-w*.5,yy,w*.5,.6);x.fillRect(wx+w+1.2,yy,w*.5,.6)}}
@@ -2434,8 +2435,8 @@ function sbKicks(cx,by){const L=38;x.fillStyle='rgba(0,0,0,.28)';x.beginPath();s
 // one Sabanera house. P: w (width), h (wall height), c/d (wall colour and its shade), r (roof), t (trim), gab [centre, width] with the
 // ojo de buey, po [from,to] porch, cols, win [[x,w]], door [x,colour], cp [x,w] carport, car [colour, pickup?], mec, bask, ham, sh (shutters)
 function sbCasa(px,by,P){if(px>W+30||px+P.w<-30)return;const w=P.w,H=P.h||32,top=by-H,ov=6,rh=P.rh||19,rc=P.r||'#c8643c',k0=P.k||1;
-  nlBox(px,top+2,w,H-2,P.c);x.fillStyle=P.d;x.fillRect(px,by-3.5,w,3.5);x.fillStyle='#ffffff30';x.fillRect(px,top+2,w,1.2);
-  if(P.po){const[a,b]=P.po;x.fillStyle='#00000024';x.fillRect(px+a,top+2,b-a,H-5);x.fillStyle='#00000018';x.fillRect(px+a,top+2,b-a,4);x.fillStyle='#b8603e';x.fillRect(px+a,by-3.5,b-a,3.5);x.fillStyle='#a04e30';for(let q=px+a;q<px+b;q+=5)x.fillRect(q,by-3.5,.6,3.5)}
+  nlBox(px,top+2,w,H-2,P.c);x.fillStyle=P.d;x.fillRect(px,by-3.5,w,3.5);if(P.bb){x.fillStyle='#f6f4ee';x.fillRect(px,by-5,w,5);x.fillStyle='#00000018';x.fillRect(px,by-5,w,.6)}x.fillStyle='#ffffff30';x.fillRect(px,top+2,w,1.2);
+  if(P.po){const[a,b]=P.po;x.fillStyle=P.deep?'#00000042':'#00000024';x.fillRect(px+a,top+2,b-a,H-5);x.fillStyle='#00000018';x.fillRect(px+a,top+2,b-a,4);x.fillStyle='#b8603e';x.fillRect(px+a,by-3.5,b-a,3.5);x.fillStyle='#a04e30';for(let q=px+a;q<px+b;q+=5)x.fillRect(q,by-3.5,.6,3.5)}
   if(P.cp){const[a,cw]=P.cp;x.fillStyle=P.d;x.fillRect(px+a,top+2,cw,H-2);x.fillStyle='#00000040';x.fillRect(px+a,top+2,cw,H-2);x.fillStyle='#cfc8b8';x.fillRect(px+a,by-2,cw,2);
     x.fillStyle='#d8d2c4';x.fillRect(px+a+4,top+10,8,12);x.fillStyle='#00000030';x.fillRect(px+a+4,top+10,8,1);
     if(P.car)sbCar(px+a+cw/2,by-1,P.car[0],P.car[1])}
@@ -2446,6 +2447,7 @@ function sbCasa(px,by,P){if(px>W+30||px+P.w<-30)return;const w=P.w,H=P.h||32,top
   for(const cx of P.cols||[]){nlBox(px+cx-1.6,top+2,3.2,H-5.5,'#fbf8f2');x.fillStyle='#ddd6c8';x.fillRect(px+cx+.8,top+2,.8,H-5.5);x.fillStyle='#fbf8f2';x.fillRect(px+cx-2.6,top+3,5.2,1.6);x.fillRect(px+cx-2.6,by-5.5,5.2,2)}
   if(P.cp){const[a,cw]=P.cp;for(const cx of[a+1.6,a+cw-1.6]){nlBox(px+cx-1.6,top+2,3.2,H-2,'#fbf8f2');x.fillStyle='#ddd6c8';x.fillRect(px+cx+.8,top+2,.8,H-2)}}
   for(const bx of P.bask||[])sbCanasta(px+bx,top+3,bx);
+  if(P.pl&&P.po)sbBulbs(px+P.po[0]+2,px+P.po[1]-2,top+6.4,k0+2,['#ffe8a0','#fff4c8','#ffd890']);
   // the roof: a red-tile hip roof, rows of tiles, white fascia and the shadow under the eaves
   const L=px+rh*1.25,R=px+w-rh*1.25;sbF(rc,()=>{x.moveTo(px-ov,top+2);x.lineTo(px+w+ov,top+2);x.lineTo(R,top-rh);x.lineTo(L,top-rh);x.closePath()});
   x.fillStyle='#00000022';for(let yy=top-rh+3.5;yy<top+1;yy+=3.5){const q=(yy-(top-rh))/(rh+2),l=L+(px-ov-L)*q,r=R+(px+w+ov-R)*q;x.fillRect(l,yy,r-l,.8)}
@@ -2537,6 +2539,12 @@ function sbPortico(px,by){const G=by-4,Y='#efc95c',YD='#d8ae46',cap='#c8643c';
   // wall lanterns, and the Navidad wreaths and lights
   for(const lx of[px+40,px+140,px+290,px+390]){x.fillStyle='#2a2a2a';x.fillRect(lx-2,G-30,4,7);x.fillStyle='#f4ecc8';x.fillRect(lx-1.4,G-29,2.8,4.4);nlLit(()=>{x.fillStyle='#fff2b0';x.fillRect(lx-1.4,G-29,2.8,4.4)});nlGlow(lx,G-27,26,'#ffd890')}
   if(sbN){for(const wx of[px+90,px+340]){x.strokeStyle='#2a7a3a';x.lineWidth=3;x.beginPath();x.arc(wx,G-34,5,0,7);x.stroke();x.fillStyle='#d42a2e';x.fillRect(wx-2,G-30,4,3)}sbBulbs(px+18,px+162,G-45,0);sbBulbs(px+268,px+412,G-45,2)}
+  // the middle block's row of small arched windows (as in the photos and the video), dark glass in cream frames, lit at night
+  for(const wx of[px+158,px+174,px+248,px+264]){x.fillStyle='#f6dc8a';x.beginPath();x.moveTo(wx-1,G-22);x.lineTo(wx-1,G-38);x.arc(wx+4,G-38,5,Math.PI,0);x.lineTo(wx+9,G-22);x.fill();x.fillStyle='#4a5a62';x.beginPath();x.moveTo(wx,G-23);x.lineTo(wx,G-38);x.arc(wx+4,G-38,4,Math.PI,0);x.lineTo(wx+8,G-23);x.fill();x.fillStyle='#ffffff30';x.fillRect(wx+.8,G-37,1.4,13);nlLit(()=>{x.fillStyle='#ffe0a0';x.beginPath();x.moveTo(wx,G-23);x.lineTo(wx,G-38);x.arc(wx+4,G-38,4,Math.PI,0);x.lineTo(wx+8,G-23);x.fill()})}
+  // the clipped hedges along the foot of the wall (not across the lanes)
+  for(const[a,b]of[[22,62],[118,150],[280,312],[368,408]]){sbF('#2f6a30',()=>{for(let q=px+a;q<px+b;q+=7)sbE(q+3.5,G-3,4.6,3.6)});x.fillStyle='#4f8a3e';for(let q=px+a;q<px+b;q+=7){x.beginPath();sbE(q+2.6,G-5.4,2.2,1.2);x.fill()}}
+  // the planted roundabout island in front of the guard house: a white curb, lawn, shrubs, red crotons and bromelias
+  sbF('#f2f0ea',()=>{sbE(px+215,G+2.4,58,4.6)});x.fillStyle='#7cc552';x.beginPath();sbE(px+215,G+1.8,55,3.6);x.fill();sbBush(px+186,G+2,6,'#3f8a3a','#5fa848',{n:2,s:17,c:'#e8302a'});sbBush(px+244,G+2,6,'#3f8a3a','#5fa848');sbCroton(px+206,G+2.4,.8);sbCroton(px+226,G+2.4,.7);sbBromelia(px+262,G+2.4,.7);sbBromelia(px+168,G+2.4,.7)
   // planters and bromelias along the front, then the median with the bollards and the yellow chain
   sbBush(px+20,G,8,'#3f8a3a','#5fa848',{n:3,s:7,c:'#e8302a'});sbMaceta(px+128,G,'#d8442a',1);sbMaceta(px+160,G,'#f08a2a',0);sbMaceta(px+270,G,'#f08a2a',0);sbMaceta(px+302,G,'#d8442a',1);
   sbBromelia(px+45,G,1);sbBromelia(px+112,G,.9);sbBromelia(px+370,G,1);sbBush(px+412,G,9,'#3f8a3a','#5fa848',{n:3,s:9,c:'#ff8a3a'});
@@ -2555,7 +2563,7 @@ function sbPocito(px,by){const G=by-4,cx=px+60;sbFlamb(px+130,G-8,.7,5);sbBambu(
   {const ph=(t%150)/40;if(ph<1){const fx=cx-14+ph*26,fy=G-9-Math.sin(ph*Math.PI)*16;x.save();x.translate(fx,fy);x.rotate(-Math.cos(ph*Math.PI)*.9);x.fillStyle=(t/150|0)%2?'#ff8a2a':'#f4f0e6';x.beginPath();sbE(0,0,4,1.8);x.fill();x.beginPath();x.moveTo(-3.4,0);x.lineTo(-6.4,-2);x.lineTo(-6.4,2);x.fill();x.restore()}
     else if(ph<1.4){x.strokeStyle='#ffffffa0';x.lineWidth=.6;const r=(ph-1)*20;x.beginPath();x.ellipse(cx+12,G-8,r,r*.25,0,0,7);x.stroke()}}
   // Luca on his walk with a neighbour (on a leash), slow and happy
-  const wx=px+128,lx=px+148;sbP(wx,G,4,1,1,1);x.strokeStyle='#d42a2e';x.lineWidth=.6;x.beginPath();x.moveTo(wx+3,G-11);x.quadraticCurveTo(wx+12,G-4,lx+9,G-10);x.stroke();sbLuca(lx,G,1,1)}
+  const wx=px+128,lx=px+148;sbP(wx,G,4,1,1,1);x.strokeStyle='#d42a2e';x.lineWidth=.6;x.beginPath();x.moveTo(wx+3,G-11);x.quadraticCurveTo(wx+12,G-4,lx+9,G-10);x.stroke();sbDogLuca(lx,G)}
 // the basketball courts: green with blue keys, the chain-link fence, two hoops and the tall light poles
 function sbCanchas(px,by){const G=by-4;sbShade(px+20,G-14,.8,7);sbFlamb(px+215,G-12,.78,8);
   x.fillStyle='#3a9a5a';x.fillRect(px+14,G-12,212,12);x.fillStyle='#2f6fb8';x.fillRect(px+14,G-12,34,12);x.fillRect(px+192,G-12,34,12);x.fillStyle='#ffffffb0';x.fillRect(px+14,G-12,212,.8);x.fillRect(px+119.6,G-12,.8,12);x.fillRect(px+48,G-12,.8,12);x.fillRect(px+192,G-12,.8,12);
@@ -2569,43 +2577,68 @@ function sbCanchas(px,by){const G=by-4;sbShade(px+20,G-14,.8,7);sbFlamb(px+215,G
   for(const lx of[px+70,px+170]){nlBox(lx-1.2,G-92,2.4,92,'#8a9096');x.fillStyle='#5a6068';x.fillRect(lx-7,G-95,14,4);x.fillStyle='#f4f2d8';for(let q=-6;q<6;q+=4)x.fillRect(lx+q,G-91,3,1.6);nlLit(()=>{x.fillStyle='#ffffe8';x.fillRect(lx-7,G-92,14,2.4)});nlGlow(lx,G-88,70,'#e8f0ff')}
   // a game of pickup: two players and the ball
   const bx=px+80+Math.sin(t/40)*40,bh=Math.abs(Math.sin(t/12))*22;sbP(px+100+Math.sin(t/40)*30,G-2,7,0,1,1);sbP(px+150-Math.sin(t/37)*24,G-2,12,0,1,1);
-  x.fillStyle='#e8742a';x.beginPath();x.arc(bx,G-6-bh,2.4,0,7);x.fill();x.strokeStyle='#5a2a10';x.lineWidth=.3;x.beginPath();x.moveTo(bx-2.4,G-6-bh);x.lineTo(bx+2.4,G-6-bh);x.stroke()}
+  x.fillStyle='#e8742a';x.beginPath();x.arc(bx,G-6-bh,2.4,0,7);x.fill();x.strokeStyle='#5a2a10';x.lineWidth=.3;x.beginPath();x.moveTo(bx-2.4,G-6-bh);x.lineTo(bx+2.4,G-6-bh);x.stroke();
+  sbTenis(px+250,px+436,G)}
 // a rectangular fountain basin with three jets
 function sbJet(jx,jy,h,i){const k=1+Math.sin(t/9+i)*.08;x.strokeStyle='#d8f0fa';x.lineWidth=1.4;x.beginPath();x.moveTo(jx,jy);x.lineTo(jx,jy-h*k);x.stroke();x.fillStyle='#e8f6fc';x.beginPath();x.arc(jx,jy-h*k,1.8,0,7);x.fill();
   x.strokeStyle='#cfeaf6';x.lineWidth=.8;x.beginPath();x.moveTo(jx,jy-h*k);x.quadraticCurveTo(jx-5,jy-h*k-1,jx-7,jy);x.moveTo(jx,jy-h*k);x.quadraticCurveTo(jx+5,jy-h*k-1,jx+7,jy);x.stroke()}
-// the club house: a two-storey cream club with the wooden balcony, the fountain basin in front, and the A-frame with its shingles
-function sbClub(px,by){const G=by-4,C='#f4e6c4',CD='#dccaa0';
-  sbFlamb(px+20,G,.9,9);sbPetals(px+20,G,.9,9);sbRoyal(px+440,G-4,130,7);sbPalm(px+470,G,90,-.05,8);
-  // the main building
-  const bx=px+60,bw=200;nlBox(bx,G-70,bw,70,C);x.fillStyle=CD;x.fillRect(bx,G-6,bw,6);x.fillStyle='#ffffff40';x.fillRect(bx,G-70,bw,1.4);x.fillStyle='#00000014';x.fillRect(bx,G-38,bw,2);
-  for(let i=0;i<5;i++){sbWin(bx+12+i*38,G-62,12,14,20+i,'#f6f2ea','#8a5a34');if(i!==2)sbWin(bx+12+i*38,G-28,12,14,30+i,'#f6f2ea','#8a5a34')}
+// the club house, as in the listing photos: in the middle the dark wooden A-frame (steep shingled roof down to a stone base, the gable
+// with exposed timber X-trusses over a big window wall) with the long rectangular reflecting pool in front (one tall jet, white coping,
+// a low clipped red-leaf hedge all round); flanking it, cream stucco buildings with red-tile hip roofs: on the left the two-storey one with
+// the dark wood balcony and its lattice railing over arched dark-red doors, on the right a lower one with a big arched window
+function sbClub(px,by){const G=by-4,C='#f4e6c4',CD='#dccaa0',WD='#4a2e1c';
+  sbFlamb(px+16,G,.9,9);sbPetals(px+16,G,.9,9);sbRoyal(px+568,G-4,130,7);sbPalm(px+604,G,90,-.05,8);sbRoyal(px+252,G-12,124,43);
+  // the left building: two storeys, upper windows with wooden shutters, arched dark-red doors below, the club's main door in the middle
+  const bx=px+44,bw=196;nlBox(bx,G-70,bw,70,C);x.fillStyle=CD;x.fillRect(bx,G-6,bw,6);x.fillStyle='#ffffff40';x.fillRect(bx,G-70,bw,1.4);x.fillStyle='#00000014';x.fillRect(bx,G-38,bw,2);
+  for(let i=0;i<5;i++){sbWin(bx+12+i*38,G-62,12,14,20+i,'#f6f2ea','#8a5a34');if(i!==2)sbArchDoor(bx+11+i*38,G-1,14,26,'#8a2e22')}
   sbDoor(bx+92,G,16,24,'#6a3a24');
-  // the wooden balcony along the upper floor, with string lights at night
-  nlBox(bx-6,G-38,bw+12,3,'#7a4a2a');x.fillStyle='#8a5a34';x.fillRect(bx-6,G-47,bw+12,1.6);for(let q=bx-4;q<bx+bw+6;q+=4)x.fillRect(q,G-46,1,8);
-  for(const q of[bx-4,bx+bw+3])nlBox(q,G-38,3,38,'#7a4a2a');
+  // the dark wood balcony along the upper floor: deck, lattice railing, posts down to the ground, string lights at night
+  nlBox(bx-6,G-38,bw+12,3,WD);x.fillStyle=WD;x.fillRect(bx-6,G-48,bw+12,1.8);x.strokeStyle=WD;x.lineWidth=.7;x.beginPath();for(let q=bx-6;q<bx+bw+6;q+=6){x.moveTo(q,G-46.4);x.lineTo(q+6,G-38);x.moveTo(q+6,G-46.4);x.lineTo(q,G-38)}x.stroke();
+  x.fillStyle=WD;for(let q=bx-6;q<=bx+bw+7;q+=26)x.fillRect(q-.7,G-48,1.4,10);for(const q of[bx-4,bx+bw+3])nlBox(q,G-38,3,38,WD);
   if(nightW()>.05||sbN)sbBulbs(bx-6,bx+bw+6,G-36,1,sbN?null:['#ffe8a0','#fff4c8']);
-  sbRoof(bx-8,bx+bw+8,G-70,24,'#c8643c');
+  sbRoof(bx-8,bx+bw+8,G-70,24,'#c0583a');x.fillStyle=WD;for(let q=bx+4;q<bx+bw;q+=16)x.fillRect(q,G-69,1.6,3);
   // an iguana sunbathing on the roof by day (tail hanging over)
   if(nightW()<.5){const ix=bx+150,iy=G-88;x.fillStyle='#6a9a3a';x.beginPath();sbE(ix,iy,9,2.4);x.fill();x.beginPath();sbE(ix+10,iy-1.4,3.4,2.2);x.fill();x.strokeStyle='#6a9a3a';x.lineWidth=1.4;x.beginPath();x.moveTo(ix-8,iy);x.quadraticCurveTo(ix-18,iy+2,ix-20,iy+10+Math.sin(t/30));x.stroke();
     x.fillStyle='#e8a04a';x.beginPath();sbE(ix+9,iy+1,1.6,1.4);x.fill();x.fillStyle='#4a7a2a';for(let q=-6;q<6;q+=2.4){x.beginPath();x.moveTo(ix+q,iy-2.2);x.lineTo(ix+q+1,iy-4);x.lineTo(ix+q+2,iy-2.2);x.fill()}x.fillStyle='#1a1a1a';x.fillRect(ix+11,iy-2.4,.8,.8)}
-  // the fountain basin in front
-  sbF('#e8dcc0',()=>{x.rect(bx+20,G-9,160,9)});x.fillStyle='#4aa8d8';x.fillRect(bx+23,G-8,154,3);for(let i=0;i<3;i++)sbJet(bx+50+i*50,G-8,14+i%2*5,i);
-  if(sbN){// a star on the roof and a tree by the door
+  if(sbN){// a star on the roof
     const sx=bx+bw/2,sy=G-100;x.fillStyle='#ffd23d';x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?3:7;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.fill();nlGlow(sx,sy,30,'#ffe080')}
-  // the A-frame with shingles, the timber truss in the gable, the stone base and the CLUB HOUSE plaque
-  const ax=px+290,aw=110,ah=86;sbF('#6a4a32',()=>{x.moveTo(ax,G);x.lineTo(ax+aw/2,G-ah);x.lineTo(ax+aw,G);x.closePath()});
-  x.fillStyle='#5a3a26';for(let yy=G-ah+6;yy<G;yy+=5){const q=(yy-(G-ah))/ah;x.fillRect(ax+aw/2-q*aw/2,yy,q*aw,.8)}
-  sbF('#f4e6c4',()=>{x.moveTo(ax+22,G-14);x.lineTo(ax+aw/2,G-ah+18);x.lineTo(ax+aw-22,G-14);x.closePath()});
-  x.fillStyle='#8ab0c0';x.beginPath();x.moveTo(ax+30,G-16);x.lineTo(ax+aw/2,G-ah+26);x.lineTo(ax+aw-30,G-16);x.fill();nlLit(()=>{x.fillStyle='#ffdc98';x.beginPath();x.moveTo(ax+30,G-16);x.lineTo(ax+aw/2,G-ah+26);x.lineTo(ax+aw-30,G-16);x.fill()});
-  x.strokeStyle='#6a4a32';x.lineWidth=1.4;x.beginPath();x.moveTo(ax+aw/2,G-ah+26);x.lineTo(ax+aw/2,G-16);x.moveTo(ax+36,G-24);x.lineTo(ax+aw-36,G-24);x.moveTo(ax+aw/2,G-44);x.lineTo(ax+40,G-24);x.moveTo(ax+aw/2,G-44);x.lineTo(ax+aw-40,G-24);x.stroke();
-  nlBox(ax+6,G-14,aw-12,14,'#9a9088');x.fillStyle='#857a70';for(let i=0;i<12;i++)x.fillRect(ax+8+(i*9)%96,G-13+(i%3)*4,6,3);
-  x.fillStyle='#f6f2ea';x.beginPath();sbE(ax+aw/2,G-8,16,5);x.fill();x.strokeStyle='#2a5a3a';x.lineWidth=.8;x.stroke();sbTxt('CLUB HOUSE',ax+aw/2,G-8,26,'700 5px Fredoka,Arial,sans-serif','#2a5a3a');
-  sbBush(ax-6,G,8,'#3f8a3a','#5fa848',{n:3,s:11,c:'#ff5aa0'});sbBromelia(ax+aw+8,G,1);
-  sbP(bx-20,G,2,1,1,1);sbP(ax+aw+28,G,9,0,1,0)}
+  // the right building: one tall storey of cream stucco, red-tile hip roof, a big arched window and an arched red door
+  {const rx=px+452,rw=96;nlBox(rx,G-50,rw,50,C);x.fillStyle=CD;x.fillRect(rx,G-6,rw,6);x.fillStyle='#ffffff40';x.fillRect(rx,G-50,rw,1.4);
+    const wx=rx+20,ww=30,sp=G-30;x.fillStyle='#f6f2ea';x.beginPath();x.moveTo(wx-2,G-10);x.lineTo(wx-2,sp);x.arc(wx+ww/2,sp,ww/2+2,Math.PI,0);x.lineTo(wx+ww+2,G-10);x.fill();
+    x.fillStyle='#6a8a98';x.beginPath();x.moveTo(wx,G-12);x.lineTo(wx,sp);x.arc(wx+ww/2,sp,ww/2,Math.PI,0);x.lineTo(wx+ww,G-12);x.fill();const mull=()=>{x.strokeStyle='#f6f2ea';x.lineWidth=1;x.beginPath();x.moveTo(wx+ww/2,sp-ww/2);x.lineTo(wx+ww/2,G-12);x.moveTo(wx,sp);x.lineTo(wx+ww,sp);x.moveTo(wx+ww/2,sp);x.lineTo(wx+ww/2-10,sp-11);x.moveTo(wx+ww/2,sp);x.lineTo(wx+ww/2+10,sp-11);x.stroke()};
+    nlLit(()=>{x.fillStyle='#ffdc98';x.beginPath();x.moveTo(wx,G-12);x.lineTo(wx,sp);x.arc(wx+ww/2,sp,ww/2,Math.PI,0);x.lineTo(wx+ww,G-12);x.fill();x.globalAlpha*=.7;mull()});mull();x.fillStyle='#ffffff30';x.fillRect(wx+2,sp,4,16);
+    sbArchDoor(rx+64,G-1,16,28,'#8a2e22');sbRoof(rx-6,rx+rw+6,G-50,20,'#c0583a')}
+  // the A-frame: dark shingled roof planes down to the stone base, the gable of dark-stained wood with timber X-trusses and the window wall
+  const ax=px+272,aw=130,ah=106,am=ax+aw/2;
+  sbF('#3e2818',()=>{x.moveTo(ax-8,G-10);x.lineTo(am,G-ah);x.lineTo(ax+aw+8,G-10);x.closePath()});
+  x.fillStyle='#2e1c10';for(let yy=G-ah+6;yy<G-10;yy+=5){const q=(yy-(G-ah))/(ah-10);x.fillRect(am-q*(aw/2+8),yy,q*(aw+16),.8)}
+  x.fillStyle='#ffffff18';x.beginPath();x.moveTo(ax-8,G-10);x.lineTo(am,G-ah);x.lineTo(am-3,G-ah+6);x.lineTo(ax-2,G-10);x.fill();
+  const gT=G-ah+16,gB=G-14,hw=y=>(y-gT)/(gB-gT)*(aw/2-20);
+  sbF('#5a3a24',()=>{x.moveTo(am-hw(gB),gB);x.lineTo(am,gT);x.lineTo(am+hw(gB),gB);x.closePath()});
+  const wT=gT+12,ww=y=>(y-wT)/(gB-wT)*(aw/2-28),glass=()=>{x.moveTo(am-ww(gB-2),gB-2);x.lineTo(am,wT);x.lineTo(am+ww(gB-2),gB-2);x.closePath()};
+  x.fillStyle='#7a98a8';x.beginPath();glass();x.fill();x.fillStyle='#a8c4d0';x.beginPath();x.moveTo(am-ww(gB-2)+4,gB-2);x.lineTo(am-6,wT+12);x.lineTo(am-2,wT+12);x.lineTo(am-ww(gB-2)+12,gB-2);x.fill();
+  // the timber: mullions, collar beams, and the X-trusses between them (drawn again over the lit glass at night, so they stay dark)
+  const L=[gT+(gB-gT)*.42,gT+(gB-gT)*.7],truss=()=>{x.strokeStyle='#2a1a0e';x.lineWidth=.8;x.beginPath();for(const d of[-1,1])for(let k=1;k<4;k++){const u=am+d*(aw/2-28)*k/4;x.moveTo(u,gB-2);x.lineTo(u,wT+(gB-wT)*k/4)}x.stroke();
+    x.lineWidth=1.8;x.beginPath();x.moveTo(am,gT);x.lineTo(am,gB);for(const y of L){x.moveTo(am-hw(y),y);x.lineTo(am+hw(y),y)}
+    for(const d of[-1,1]){x.moveTo(am,L[0]);x.lineTo(am+d*hw(L[1])*.62,L[1]);x.moveTo(am+d*hw(L[0])*.62,L[0]);x.lineTo(am,L[1]);x.moveTo(am+d*hw(L[1])*.62,L[1]);x.lineTo(am+d*hw(gB)*.8,gB);x.moveTo(am+d*hw(L[1]),L[1]);x.lineTo(am+d*hw(L[1])*.62,gB)}x.stroke()};
+  truss();nlLit(()=>{x.fillStyle='#ffdc98';x.beginPath();glass();x.fill();x.globalAlpha*=.85;truss()});
+  x.strokeStyle='#5a3a24';x.lineWidth=3;x.beginPath();x.moveTo(ax-10,G-8);x.lineTo(am,G-ah-2);x.lineTo(ax+aw+10,G-8);x.stroke();
+  if(sbN){x.strokeStyle='#2a7a3a';x.lineWidth=3;x.beginPath();x.arc(am,gT+8,5,0,7);x.stroke();x.fillStyle='#d42a2e';x.fillRect(am-2,gT+12,4,3)}
+  // the stone base and the CLUB HOUSE plaque (to the side, clear of the jet)
+  nlBox(ax+6,G-14,aw-12,14,'#9a9088');x.fillStyle='#857a70';for(let i=0;i<12;i++)x.fillRect(ax+8+(i*9)%110,G-13+(i%3)*4,6,3);
+  x.fillStyle='#f6f2ea';x.beginPath();sbE(am-36,G-8,16,5);x.fill();x.strokeStyle='#2a5a3a';x.lineWidth=.8;x.stroke();sbTxt('CLUB HOUSE',am-36,G-8,26,'700 5px Fredoka,Arial,sans-serif','#2a5a3a');
+  // the long rectangular reflecting pool: red-leaf hedge behind, white coping, still blue water, one tall jet, the hedge in front
+  {const r0=px+238,r1=px+436,hedge=y=>sbF('#8a2430',()=>{for(let q=r0;q<r1;q+=6)sbE(q+3,y,3.6,2.4)});hedge(G-3);x.fillStyle='#c0404a';for(let q=r0+2;q<r1;q+=12)x.fillRect(q,G-5,4,.8);
+    nlBox(r0+2,G-2,r1-r0-4,5,'#f6f4ee');x.fillStyle='#4ab0dc';x.fillRect(r0+5,G-1,r1-r0-10,3);x.fillStyle='#8ad6f0';x.fillRect(r0+12,G-1,r1-r0-60,.8);
+    const k=1+Math.sin(t/9)*.06,jh=44*k;x.fillStyle='#e8f6fc';x.beginPath();x.moveTo(am-1.6,G);x.quadraticCurveTo(am,G-jh*1.15,am+1.6,G);x.fill();x.fillStyle='#ffffff';x.beginPath();x.arc(am,G-jh,2.2,0,7);x.fill();
+    x.strokeStyle='#d8f0fa';x.lineWidth=.8;x.beginPath();for(const d of[-1,1]){x.moveTo(am,G-jh);x.quadraticCurveTo(am+d*8,G-jh-2,am+d*12,G)}x.stroke();nlGlow(am,G-14,40,'#a0e0ff');
+    hedge(G+4.6);x.fillStyle='#c0404a';for(let q=r0+6;q<r1;q+=12)x.fillRect(q,G+2.6,4,.8)}
+  sbBush(px+226,G,8,'#3f8a3a','#5fa848',{n:3,s:11,c:'#ff5aa0'});sbBromelia(px+446,G,1);sbCroton(px+560,G,.9);
+  sbP(bx-20,G,2,1,1,1);sbP(px+444,G,9,0,1,0)}
 // the pools: the olympic pool with its lane ropes and the lifeguard chair, then the rocky pool with the waterfall and a kid on a float
 function sbPiscinas(px,by){const G=by-4;sbFlamb(px+200,G-10,.8,11);
   // fence
-  x.strokeStyle='#e8e8e4';x.lineWidth=.8;x.beginPath();x.moveTo(px,G-20);x.lineTo(px+430,G-20);for(let q=px;q<=px+430;q+=6){x.moveTo(q,G-20);x.lineTo(q,G-4)}x.stroke();
+  x.strokeStyle='#e8e8e4';x.lineWidth=.8;x.beginPath();x.moveTo(px,G-20);x.lineTo(px+520,G-20);for(let q=px;q<=px+520;q+=6){x.moveTo(q,G-20);x.lineTo(q,G-4)}x.stroke();
   // olympic pool
   x.fillStyle='#e8e2d4';x.fillRect(px+10,G-12,180,12);x.fillStyle='#3aa8e0';x.fillRect(px+14,G-11,172,7);x.fillStyle='#7ad0f4';x.fillRect(px+14,G-11,172,1.4);
   for(let i=1;i<4;i++){const ly=G-11+i*1.8;for(let q=px+14;q<px+186;q+=4){x.fillStyle=(q/4|0)%2?'#ffffff':'#e8302a';x.fillRect(q,ly,2,.7)}}
@@ -2615,13 +2648,15 @@ function sbPiscinas(px,by){const G=by-4;sbFlamb(px+200,G-10,.8,11);
   {const lx=px+200;x.strokeStyle='#f4f4f2';x.lineWidth=1.4;x.beginPath();x.moveTo(lx-6,G);x.lineTo(lx-2,G-26);x.moveTo(lx+6,G);x.lineTo(lx+2,G-26);x.moveTo(lx-5,G-8);x.lineTo(lx+5,G-8);x.moveTo(lx-4,G-16);x.lineTo(lx+4,G-16);x.stroke();x.fillStyle='#e8302a';x.fillRect(lx-5,G-28,10,2.6);x.fillRect(lx-4,G-36,2,8)}
   {const ux=px+240;x.strokeStyle='#d8d4cc';x.lineWidth=1;x.beginPath();x.moveTo(ux,G);x.lineTo(ux,G-26);x.stroke();for(let i=0;i<6;i++){x.fillStyle=i%2?'#ffffff':'#2f8ad6';x.beginPath();x.moveTo(ux,G-30);x.lineTo(ux-18+i*6,G-24);x.lineTo(ux-12+i*6,G-24);x.fill()}
     x.fillStyle='#f4f4f2';x.fillRect(ux+8,G-6,14,1.6);x.fillRect(ux+8,G-6,1,6);x.fillRect(ux+21,G-6,1,6)}
+  sbLounger(px+224,G+.4,-1,'#2f8ad6');
   // the rocky pool: boulders, a waterfall, ferns, a kid on a float
   const rx=px+270;sbF('#8a8278',()=>{sbE(rx+20,G-14,18,14);sbE(rx+44,G-20,16,20);sbE(rx+66,G-12,14,12)});x.fillStyle='#a49c90';x.beginPath();sbE(rx+40,G-32,10,5);sbE(rx+16,G-24,9,4);x.fill();
   x.fillStyle='#cfeef8';x.fillRect(rx+36,G-34,7,26);x.fillStyle='#ffffff90';for(let q=0;q<3;q++)x.fillRect(rx+37+q*2,G-34+((t*.8+q*7)%26),1,5);
   x.fillStyle='#3aa8c8';x.beginPath();sbE(rx+90,G-6,70,6);x.fill();x.fillStyle='#7ad0e4';x.beginPath();sbE(rx+80,G-8,50,2);x.fill();
   x.fillStyle='#3f8a3a';for(const[u,v]of[[10,-28],[60,-24],[30,-36]]){x.beginPath();for(let f=0;f<5;f++){const a=-Math.PI/2+(f-2)*.5;x.moveTo(rx+u,G+v);x.quadraticCurveTo(rx+u+Math.cos(a)*6,G+v+Math.sin(a)*8,rx+u+Math.cos(a)*10,G+v+Math.sin(a)*4+3);x.lineTo(rx+u+Math.cos(a)*7,G+v+Math.sin(a)*3+3)}x.fill()}
+  for(const[u,v]of[[62,-4.2],[76,-6],[90,-4.6]]){x.fillStyle='#b0a89c';x.beginPath();sbE(rx+u,G+v,4.6,1.6);x.fill();x.fillStyle='#d4ccc0';x.beginPath();sbE(rx+u-1,G+v-.6,2.6,.7);x.fill()}
   {const kx=rx+110+Math.sin(t/60)*14,ky=G-7+Math.sin(t/14)*.6;x.fillStyle='#ffd23d';x.beginPath();sbE(kx,ky,7,2.2);x.fill();x.fillStyle='#ff8a2a';x.fillRect(kx-7,ky-.4,14,.8);x.fillStyle=SB_SK[2];x.beginPath();x.arc(kx,ky-4,2,0,7);x.fill();x.fillStyle='#2a1a10';x.beginPath();x.arc(kx,ky-4.8,2,Math.PI,0);x.fill()}
-  sbPalm(px+420,G,84,-.05,12);for(let i=0;i<4;i++)nlGlow(px+40+i*110,G-24,30,'#7ad8ff')}
+  sbPalm(px+420,G,84,-.05,12);for(let i=0;i<4;i++)nlGlow(px+40+i*110,G-24,30,'#7ad8ff');sbKiddie(px+474,G)}
 // the hacienda days: an old brick chimney (the land of Sabanera was once a sugar hacienda by the river; no plaque, just the ruin)
 // with plants growing on its top, an iron paila used as a planter, and an old wooden cane cart with a load of cane
 function sbHacienda(px,by){const G=by-4;sbShade(px+20,G,.9,13);
@@ -2644,10 +2679,14 @@ function sbHacienda(px,by){const G=by-4;sbShade(px+20,G,.9,13);
 // "SABANERA DEL RÍO" written in clipped hedge letters on a grassy slope, over a decorative pond, flamboyanes on both sides
 function sbLetras(px,by){const G=by-4;sbFlamb(px+24,G-6,.9,14);sbFlamb(px+356,G-6,.9,15);sbPetals(px+24,G-6,.9,14);
   // the slope
-  sbF('#6cb84a',()=>{x.moveTo(px+40,G);x.quadraticCurveTo(px+190,G-74,px+340,G);x.closePath()});x.fillStyle='#82c85a';x.beginPath();x.moveTo(px+70,G-8);x.quadraticCurveTo(px+190,G-70,px+310,G-8);x.quadraticCurveTo(px+190,G-56,px+70,G-8);x.fill();
-  // the letters: a dark hedge base, a lighter clipped top, on two lines
-  for(const[s,yy,mw]of[['SABANERA',G-40,170],['DEL RÍO',G-20,120]]){x.save();x.font='900 22px Fredoka,Arial Black,sans-serif';x.textAlign='center';x.textBaseline='middle';const w=x.measureText(s).width,k=Math.min(1,mw/w);x.translate(px+190,yy);x.scale(k,.72);
-    x.fillStyle='#1f5a2a';x.fillText(s,0,2.6);x.fillStyle='#2f7a36';x.fillText(s,0,0);x.fillStyle='#4f9a44';x.save();x.beginPath();x.rect(-200,-14,400,6);x.clip();x.fillText(s,0,0);x.restore();x.restore()}
+  sbF('#6cb84a',()=>{x.moveTo(px+40,G);x.quadraticCurveTo(px+190,G-90,px+340,G);x.closePath()});x.fillStyle='#82c85a';x.beginPath();x.moveTo(px+70,G-8);x.quadraticCurveTo(px+190,G-86,px+310,G-8);x.quadraticCurveTo(px+190,G-68,px+70,G-8);x.fill();
+  // the red mulch bed and the word SABANERA in clipped shrubs: a dark hedge base, a lighter clipped top
+  sbF('#93604c',()=>{x.moveTo(px+92,G-17);x.lineTo(px+106,G-50);x.lineTo(px+274,G-50);x.lineTo(px+288,G-17);x.closePath()});x.fillStyle='#a8705a';x.fillRect(px+106,G-50,168,1.4);x.fillStyle='#844a3a';x.fillRect(px+93,G-18.4,194,1.4);
+  {const s='SABANERA';x.save();x.font='900 26px Fredoka,Arial Black,sans-serif';x.textAlign='center';x.textBaseline='middle';const w=x.measureText(s).width,k=Math.min(1,168/w);x.translate(px+190,G-38);x.scale(k,.7);
+    x.fillStyle='#1f5a2a';x.fillText(s,0,3);x.fillStyle='#2f7a36';x.fillText(s,0,0);x.fillStyle='#4f9a44';x.save();x.beginPath();x.rect(-200,-16,400,7);x.clip();x.fillText(s,0,0);x.restore();x.restore()}
+  // "DEL RÍO" under it, also in clipped grass (as the user describes it: SABANERA DEL RÍO en grama)
+  {const s='DEL RÍO';x.save();x.font='900 16px Fredoka,Arial Black,sans-serif';x.textAlign='center';x.textBaseline='middle';const w=x.measureText(s).width,k=Math.min(1,84/w);x.translate(px+190,G-25);x.scale(k,.62);
+    x.fillStyle='#1f5a2a';x.fillText(s,0,2.4);x.fillStyle='#2f7a36';x.fillText(s,0,0);x.fillStyle='#4f9a44';x.save();x.beginPath();x.rect(-200,-11,400,5);x.clip();x.fillText(s,0,0);x.restore();x.restore()}
   // the decorative pond in front (still water, a few reeds, a little fountain at night lit)
   x.fillStyle='#9a948a';x.beginPath();sbE(px+190,G-2,110,6);x.fill();x.fillStyle='#3a8ab0';x.beginPath();sbE(px+190,G-3,104,4.4);x.fill();x.fillStyle='#8ad0e8';x.beginPath();sbE(px+160,G-4,50,1.4);x.fill();
   x.strokeStyle='#5f8a2a';x.lineWidth=.8;x.beginPath();for(let i=0;i<6;i++){x.moveTo(px+96+i*3,G-3);x.lineTo(px+94+i*3.4,G-16-(i%2)*4);x.moveTo(px+268+i*3,G-3);x.lineTo(px+270+i*3.4,G-15-(i%3)*3)}x.stroke();
@@ -2694,34 +2733,38 @@ function sbParque(px,by){const G=by-4;sbFlamb(px+30,G,.85,24);sbPetals(px+30,G,.
   {const bx=px+300;x.strokeStyle='#7a8088';x.lineWidth=.45;x.beginPath();for(let q=bx;q<bx+70;q+=5){x.moveTo(q,G-56);x.lineTo(q,G)}for(let yy=G-56;yy<G;yy+=5){x.moveTo(bx,yy);x.lineTo(bx+70,yy)}x.stroke();x.fillStyle='#5a6068';x.fillRect(bx-1,G-58,2,58);x.fillRect(bx+35,G-60,2,60);x.fillRect(bx+69,G-58,2,58);x.fillRect(bx,G-58,70,1.6);
     x.fillStyle='#c8ccd0';for(let r=0;r<4;r++){x.fillRect(bx+10+r*6,G-6-r*6,46-r*6,1.6);x.fillStyle='#a8acb0';x.fillRect(bx+10+r*6,G-6-r*6+1.6,1,6+r*6);x.fillStyle='#c8ccd0'}
     x.fillStyle='#c89a60';x.beginPath();sbE(bx+35,G-1,40,2);x.fill()}
-  sbP(px+140,G,3,1,1,0);sbP(px+260,G,10,0,1,1)}
+  sbBanco(px+252,G);sbP(px+140,G,3,1,1,0);sbP(px+260,G,10,0,1,1)}
 // ---- the casitas, with her own: the mint-green house with the bromelia beds, the little garden lights and her blue Kicks;
-// Stormy watching from the porch, Mushu asleep on the carport roof, and el perro de Titi lying on the lawn
+// Stormy watching from the porch and Mushu asleep on the carport roof (el perro de Titi lives next door now, at Titi's house)
 function sbCasaMenta(px,by){const G=by-4;sbFlamb(px+278,G,.8,25);sbPetals(px+278,G,.8,25);
   sbCasa(px+20,G,{w:210,h:34,c:'#b8e0c8',d:'#98c4aa',r:'#c8503c',t:'#ffffff',k:3,gab:[130,46],po:[100,160],cols:[104,156],win:[[20,14],[60,14],[176,14]],door:[124,'#ffffff'],sh:'#ffffff',bask:[112,148]});
   // driveway, bromelia beds with white pebbles and the garden lights, the Kicks parked
   x.fillStyle='#d4d0c4';x.beginPath();x.moveTo(px+20,G);x.lineTo(px+90,G);x.lineTo(px+96,G+4);x.lineTo(px+14,G+4);x.fill();sbKicks(px+56,G+2);
   sbGardenBed(px+100,px+160,G+2);sbGardenBed(px+170,px+232,G+2);for(const q of[px+112,px+130,px+148,px+182,px+204,px+222])sbBromelia(q,G-1,.75);
   for(const q of[px+104,px+156,px+174,px+228])sbLucecita(q,G+3);
-  sbStormy(px+140,G-4);sbMushu(px+220,G-46);sbSataTiti(px+250,G+1);const on=q=>q>40&&q<W-40;if(on(px+140))sbOn.stormy=true;if(on(px+220))sbOn.mushu=true;if(on(px+250))sbOn.titi=true;sbBuzon(px+8,G+2,'#f4f4f2')}
-function sbSalmon(px,by){const G=by-4;sbCasa(px+10,G,{w:200,h:32,c:'#f4b49a',d:'#d8967c',r:'#c8643c',t:'#f6f2ea',k:5,gab:[60,44],po:[30,100],cols:[34,96],win:[[130,14],[166,14]],door:[54,'#8a4a2a'],mec:[[74,'#5a3a24'],[86,'#5a3a24']],bask:[42,88],sh:'#ffffff'});
-  sbBush(px+220,G,10,'#3f8a3a','#5fa848',{n:4,s:51,c:'#ff5aa0'});sbBuzon(px+230,G+2)}
+  sbStormy(px+140,G-4);sbMushu(px+220,G-46);const on=q=>q>40&&q<W-40;if(on(px+140))sbOn.stormy=true;if(on(px+220))sbOn.mushu=true;sbBuzon(px+8,G+2,'#f4f4f2')}
+// salmon house, house model (a): the long porch house: a row of eight square columns, hanging baskets and string lights, mecedoras and a
+// hammock on the terracotta floor, the centred little gable with the oculus, red crotons in river rock, and the separate carport wing
+// with its own gable (a white pickup in it, like the listing photo), the curved concrete driveway
+function sbSalmon(px,by){const G=by-4;sbCasa(px+10,G,{w:200,h:32,c:'#f4b49a',d:'#d8967c',r:'#c8643c',t:'#f6f2ea',k:5,gab:[104,40],po:[16,190],cols:[18,44,70,96,112,138,164,188],win:[[26,12],[150,12]],door:[98,'#8a4a2a'],mec:[[58,'#5a3a24'],[72,'#5a3a24']],bask:[31,57,83,151,177],ham:[140,162],sh:'#ffffff',pl:1});
+  sbCarportWing(px+218,78,G,{c:'#f4b49a',r:'#c8643c',car:['#f2f2ee',1]});sbDrive(px+220,px+294,G,10);sbRocas(px+22,px+200,G+1.4,1);
+  sbBush(px+318,G,10,'#3f8a3a','#5fa848',{n:4,s:51,c:'#ff5aa0'});sbBuzon(px+6,G+2)}
 function sbFlambSolo(px,by){const G=by-4;sbFlamb(px+70,G,1.2,30);sbPetals(px+70,G,1.2,30);x.fillStyle='#e8402a';for(let i=0;i<14;i++){const u=hash(i*3.7+.5)*110-55;x.beginPath();x.ellipse(px+70+u,G+1+hash(i*1.9)*3,1.6,.9,i,0,7);x.fill()}}
 function sbCrema(px,by){const G=by-4;sbCasa(px+20,G,{w:190,h:32,c:'#f6e6a6',d:'#dcc884',r:'#c8503c',t:'#ffffff',k:7,po:[96,150],cols:[100,146],win:[[20,14],[58,14],[164,14]],door:[118,'#2f6a8a'],sh:'#ffffff',ham:[104,142]});
   // a trinitaria spilling over the wall, and a red car parked
   sbF('#3f8a3a',()=>{sbE(px+16,G-30,14,10);sbE(px+8,G-18,10,12)});x.fillStyle='#d8308a';x.beginPath();for(let i=0;i<9;i++){const u=hash(i*5.3+7)*26-13,v=hash(i*2.9+1)*24;sbE(px+12+u,G-36+v,3,2.2)}x.fill();
-  sbCar(px+225,G+2,'#c82a2a',0)}
+  sbDrive(px+204,px+246,G,8);sbRocas(px+24,px+92,G+1.4,7);sbCar(px+225,G+2,'#c82a2a',0)}
 function sbNavidad(px,by){const G=by-4;sbCasa(px+20,G,{w:200,h:32,c:'#f6f4ee',d:'#d8d4c8',r:'#b84a34',t:'#ffffff',k:9,gab:[100,46],po:[70,130],cols:[74,126],win:[[20,14],[154,14],[184,12]],door:[94,'#2a6a3a'],sh:'#2a6a3a'});
-  sbPalm(px+8,G,80,.04,31);sbPalm(px+240,G,74,-.05,32);
+  sbFlatCarport(px+228,90,G);sbCar(px+273,G-1,'#5a6068',0);sbDrive(px+230,px+316,G,10);sbRocas(px+28,px+92,G+1.4,9);sbPalm(px+8,G,80,.04,31);sbPalm(px+336,G,74,-.05,32);
   if(sbN){// icicle lights on the eave, palms wrapped in lights, and the Reyes Magos lit up on the lawn
     for(let q=px+14;q<px+226;q+=3){const L=2+((q*7)%5);x.strokeStyle='#ffffff';x.lineWidth=.5;x.beginPath();x.moveTo(q,G-29);x.lineTo(q,G-29+L);x.stroke()}
     nlLit(()=>{x.strokeStyle='#f4fbff';x.lineWidth=.8;x.beginPath();for(let q=px+14;q<px+226;q+=3){const L=2+((q*7)%5);x.moveTo(q,G-29);x.lineTo(q,G-29+L)}x.stroke()});
-    for(const[tx,h]of[[px+8,80],[px+240,74]]){const C=['#e8343a','#3ab060','#ffd23d'];nlLit(()=>{for(let q=0;q<h-8;q+=4){x.fillStyle=C[(q/4|0)%3];x.fillRect(tx-2+(q%8?0:1),G-q-2,3,1.4)}})}
+    for(const[tx,h]of[[px+8,80],[px+336,74]]){const C=['#e8343a','#3ab060','#ffd23d'];nlLit(()=>{for(let q=0;q<h-8;q+=4){x.fillStyle=C[(q/4|0)%3];x.fillRect(tx-2+(q%8?0:1),G-q-2,3,1.4)}})}
     for(let i=0;i<3;i++){const rx=px+120+i*30,ry=G+1,C=['#ffd23d','#f4f4f2','#ff8a3a'][i];x.strokeStyle=C;x.lineWidth=.8;const P=()=>{x.beginPath();x.moveTo(rx-8,ry);x.lineTo(rx-6,ry-9);x.lineTo(rx+6,ry-10);x.lineTo(rx+8,ry);x.moveTo(rx+6,ry-10);x.lineTo(rx+10,ry-16);x.moveTo(rx-2,ry-10);x.lineTo(rx-1,ry-20);x.arc(rx-1,ry-22,2,0,7);x.moveTo(rx-4,ry-24);x.lineTo(rx-1,ry-28);x.lineTo(rx+2,ry-24)};P();x.stroke();
       nlLit(()=>{x.strokeStyle=C;x.lineWidth=1.4;P();x.stroke()});nlGlow(rx,ry-14,18,'#ffe080')}}
   else{sbBush(px+150,G,9,'#3f8a3a','#5fa848',{n:3,s:61,c:'#e8302a'});sbBush(px+190,G,8,'#3f8a3a','#5fa848')}}
-function sbCoral(px,by){const G=by-4;sbCasa(px+20,G,{w:200,h:32,c:'#f49a86',d:'#d87c68',r:'#c8643c',t:'#f6f2ea',k:11,gab:[150,44],po:[40,110],cols:[44,106],win:[[14,14],[130,14],[166,14]],door:[64,'#ffffff'],mec:[[84,'#ffffff'],[96,'#ffffff']],sh:'#ffffff',bask:[52,100]});
-  sbShade(px+236,G,.6,33);sbBuzon(px+8,G+2,'#1a1a1e')}
+function sbCoral(px,by){const G=by-4;sbCasa(px+14,G,{w:236,h:28,rh:15,c:'#f49a86',d:'#d87c68',r:'#c0583a',t:'#f6f2ea',k:11,gab:[194,40],po:[14,152],cols:[16,44,72,100,126,150],win:[[26,12],[106,12],[172,14],[212,14]],door:[60,'#ffffff'],mec:[[80,'#ffffff'],[90,'#ffffff']],sh:'#ffffff',bask:[30,58,114,138],deep:1});
+  sbRocas(px+166,px+248,G+1.4,5);sbShade(px+272,G,.6,33);sbBuzon(px+8,G+2,'#1a1a1e')}
 // the corner and the street that curves uphill under the big trees, with a neighbour watering the plants with a hose
 function sbCamino(px,by){const G=by-4;sbPare(px+20,G,34);sbCalle(px+50,G,'CAMINO DE LAS PALMAS');
   // the uphill street: grey asphalt rising to the right and curving out of sight
@@ -2732,6 +2775,129 @@ function sbCamino(px,by){const G=by-4;sbPare(px+20,G,34);sbCalle(px+50,G,'CAMINO
   // the neighbour with the hose
   {const nx=px+100;sbP(nx,G,6,1,1,0);x.strokeStyle='#2a8a3a';x.lineWidth=1;x.beginPath();x.moveTo(nx+3,G-12);x.quadraticCurveTo(nx-10,G,nx-24,G);x.stroke();
     x.strokeStyle='#bfe6f8';x.lineWidth=.8;x.beginPath();for(let q=0;q<4;q++){const s=1+Math.sin(t/8+q)*.1;x.moveTo(nx+5,G-13);x.quadraticCurveTo(nx+14,G-18-q,nx+22*s+q*2,G-2)}x.stroke();sbBush(nx+28,G,7,'#3f8a3a','#5fa848',{n:3,s:71,c:'#e8302a'})}}
+// ---- sab2: details from the listing photos of Sabanera del Río (Gurabo): the four house models, curved concrete driveways, red croton
+// beds in river rock, the carport wings, the club's arched red doors, the pool furniture. All built things, in the game's flat style.
+// a curved concrete driveway from the house front [a,b] down to the sidewalk, swinging d px sideways
+function sbDrive(a,b,G,d){d=d==null?8:d;if(b+d<-20||a>W+20)return;x.fillStyle='#d8d4c8';x.beginPath();x.moveTo(a,G);x.lineTo(b,G);x.quadraticCurveTo(b+d*.15,G+4.4,b+d,G+6.2);x.lineTo(a+d,G+6.2);x.quadraticCurveTo(a+d*.15,G+4.4,a,G);x.fill();
+  x.fillStyle='#00000012';x.fillRect((a+b)/2+d*.5,G,.6,6.2);x.fillStyle='#ffffff40';x.fillRect(a+1,G,b-a-2,.8)}
+// a red croton / ti plant (the red-leaf shrubs in every Sabanera front yard): a fan of pointed leaves in maroon, red and gold
+function sbCroton(cx,by,s){x.lineCap='round';for(const[c,lw,k]of[['#7a1a26',2.4*s,1],['#d8382a',1.6*s,.8],['#f0a020',.8*s,.5]]){x.strokeStyle=c;x.lineWidth=lw;x.beginPath();
+  for(let f=0;f<7;f++){const a=-Math.PI/2+(f-3)*.36,L=(9+(f%3)*2)*s*k;x.moveTo(cx,by);x.quadraticCurveTo(cx+Math.cos(a)*L*.3,by+Math.sin(a)*L*.7,cx+Math.cos(a)*L,by+Math.sin(a)*L*.85)}x.stroke()}x.lineCap='butt'}
+// a river-rock bed along a house front: a pale band edged with a few big rounded stones, red crotons planted in it
+function sbRocas(a,b,by,k){if(b<-20||a>W+20)return;x.fillStyle='#cfcac0';x.beginPath();x.moveTo(a,by);x.quadraticCurveTo(a+3,by-3.4,a+8,by-3.6);x.lineTo(b-8,by-3.6);x.quadraticCurveTo(b-3,by-3.4,b,by);x.fill();
+  for(let q=a+4,i=0;q<b-3;q+=7,i++){x.fillStyle=i%2?'#9a948a':'#b4aea2';x.beginPath();sbE(q,by-1.2,2.6,1.4);x.fill()}
+  for(let q=a+12,i=0;q<b-8;q+=24,i++)sbCroton(q,by-1.6,.62+((i+k)%2)*.14)}
+// an arched wooden door (the club's dark-red arched doors): cream frame, the arch, planks, a fan transom
+function sbArchDoor(dx,by,w,h,c){const r=w/2,sp=by-h+r;x.fillStyle='#f6f2ea';x.beginPath();x.moveTo(dx-1.4,by);x.lineTo(dx-1.4,sp);x.arc(dx+r,sp,r+1.4,Math.PI,0);x.lineTo(dx+w+1.4,by);x.fill();
+  x.fillStyle=c;x.beginPath();x.moveTo(dx,by);x.lineTo(dx,sp);x.arc(dx+r,sp,r,Math.PI,0);x.lineTo(dx+w,by);x.fill();
+  x.fillStyle='#2a3a40';x.beginPath();x.moveTo(dx+1.4,sp);x.arc(dx+r,sp,r-1.4,Math.PI,0);x.closePath();x.fill();x.strokeStyle=c;x.lineWidth=.6;x.beginPath();for(let i=1;i<4;i++){const a=Math.PI+i*Math.PI/4;x.moveTo(dx+r,sp);x.lineTo(dx+r+Math.cos(a)*r,sp+Math.sin(a)*r)}x.stroke();
+  nlLit(()=>{x.fillStyle='#ffd890';x.beginPath();x.moveTo(dx+1.4,sp);x.arc(dx+r,sp,r-1.4,Math.PI,0);x.closePath();x.fill()});
+  x.fillStyle='#00000030';for(let q=dx+w/4;q<dx+w-1;q+=w/4)x.fillRect(q,sp+1,.6,by-sp-1);x.fillStyle='#ffffff26';x.fillRect(dx,sp+1,1,by-sp-1);x.fillStyle='#e8c060';x.fillRect(dx+r+1.4,by-h*.42,1.2,1.2)}
+// model (a)'s separate carport wing with its own little front gable: white posts, a red-tile hip roof, the gable with an oculus
+function sbCarportWing(cx0,w,G,P){if(cx0>W+30||cx0+w<-30)return;const H=28,top=G-H;x.fillStyle='#00000030';x.fillRect(cx0,top+2,w,H-2);x.fillStyle=P.c;x.fillRect(cx0+4,top+2,w-8,H-10);x.fillStyle='#00000038';x.fillRect(cx0+4,top+2,w-8,H-10);
+  x.fillStyle='#cfc8b8';x.fillRect(cx0,G-2,w,2);if(P.car)sbCar(cx0+w/2,G-1,P.car[0],P.car[1]);
+  for(const q of[cx0+1.6,cx0+w/2,cx0+w-1.6]){nlBox(q-1.6,top+2,3.2,H-2,'#fbf8f2');x.fillStyle='#ddd6c8';x.fillRect(q+.8,top+2,.8,H-2)}
+  sbRoof(cx0-5,cx0+w+5,top+2,15,P.r);const cx=cx0+w/2,ap=top-14;sbF(P.c,()=>{x.moveTo(cx-17,top+2);x.lineTo(cx,ap);x.lineTo(cx+17,top+2);x.closePath()});
+  x.strokeStyle=P.r;x.lineWidth=2.6;x.beginPath();x.moveTo(cx-20,top+3.4);x.lineTo(cx,ap-.6);x.lineTo(cx+20,top+3.4);x.stroke();x.fillStyle='#f6f2ea';x.beginPath();x.arc(cx,top-4,3.4,0,7);x.fill();x.fillStyle='#7a94a0';x.beginPath();x.arc(cx,top-4,2.4,0,7);x.fill();
+  x.strokeStyle='#f6f2ea';x.lineWidth=.6;x.beginPath();x.moveTo(cx-2.4,top-4);x.lineTo(cx+2.4,top-4);x.moveTo(cx,top-6.4);x.lineTo(cx,top-1.6);x.stroke();if(sbN)sbBulbs(cx0-5,cx0+w+5,top+3.4,6)}
+// model (b)'s big modern flat-roof carport: a thin white slab on slim square posts, a white back wall; red and green LED strips at Christmas
+function sbFlatCarport(cx0,w,G){if(cx0>W+30||cx0+w<-30)return;const top=G-30;x.fillStyle='#e8e6e0';x.fillRect(cx0+4,top+4,w-8,26);x.fillStyle='#00000030';x.fillRect(cx0+4,top+4,w-8,26);x.fillStyle='#d8d6d0';x.fillRect(cx0+10,G-20,14,16);x.fillRect(cx0+30,G-20,14,16);
+  x.fillStyle='#cfc8b8';x.fillRect(cx0,G-2,w,2);for(const q of[cx0+3,cx0+w-3]){nlBox(q-2,top+4,4,26,'#fbfaf6');x.fillStyle='#dcdad4';x.fillRect(q+1,top+4,1,26)}
+  nlBox(cx0-4,top,w+8,4.6,'#fbfaf6');x.fillStyle='#dcdad4';x.fillRect(cx0-4,top+3.4,w+8,1.2);x.fillStyle='#00000020';x.fillRect(cx0+4,top+4.6,w-8,2);
+  if(sbN)for(const[q,c]of[[cx0+3,'#e8343a'],[cx0+w-3,'#3ab060']]){x.fillStyle=c;x.fillRect(q-.6,top+8,1.2,18);nlLit(()=>{x.fillStyle=c;x.fillRect(q-1,top+8,2,18)});nlGlow(q,top+17,16,c)}}
+// the tennis court next to the basketball courts (the aerial listing photo shows them): green surround, blue court, white lines,
+// the net, the dark-green windscreen on the chain-link fence, a light pole, and a rally going on
+function sbTenis(t0,t1,G){if(t1<-30||t0>W+30)return;const fx0=t0+2,fx1=t1-2,ft=G-46;
+  x.fillStyle='#2a5a3a';x.fillRect(fx0,G-30,fx1-fx0,18);x.strokeStyle='#7a8088';x.lineWidth=.45;x.beginPath();for(let q=fx0;q<=fx1;q+=5){x.moveTo(q,ft);x.lineTo(q+12,G-30);x.moveTo(q+12,ft);x.lineTo(q,G-30)}x.stroke();
+  x.fillStyle='#6a7078';for(let q=fx0;q<=fx1;q+=46)x.fillRect(q-.8,ft,1.6,G-12-ft);x.fillRect(fx0,ft,fx1-fx0,1.2);
+  x.fillStyle='#3f8a4f';x.fillRect(t0,G-12,t1-t0,12);x.fillStyle='#2f6fb8';x.fillRect(t0+12,G-11,t1-t0-24,10);x.fillStyle='#ffffffd0';x.fillRect(t0+12,G-11,t1-t0-24,.7);x.fillRect(t0+12,G-1.7,t1-t0-24,.7);
+  for(const q of[t0+12,t1-12.7,t0+38,t1-38.7])x.fillRect(q,G-11,.7,10);x.fillRect(t0+38,G-6.4,t1-t0-76,.6);
+  const nx=(t0+t1)/2;x.fillStyle='#2a2a2a';x.fillRect(nx-.7,G-19,1.4,18);x.strokeStyle='#2a2a2a';x.lineWidth=.35;x.beginPath();for(let y=G-17;y<G-1;y+=2){x.moveTo(nx-2,y);x.lineTo(nx+2,y)}x.stroke();x.fillStyle='#ffffff';x.fillRect(nx-2.4,G-19,4.8,1.4);
+  {const lx=t1-6;nlBox(lx-1.2,G-90,2.4,90,'#8a9096');x.fillStyle='#5a6068';x.fillRect(lx-7,G-93,14,4);nlLit(()=>{x.fillStyle='#ffffe8';x.fillRect(lx-7,G-90,14,2.4)});nlGlow(lx,G-86,66,'#e8f0ff')}
+  const ph=(t%110)/110,u=ph<.5?ph*2:2-ph*2,ax=t0+50,bx=t1-50,p1=ax-6+Math.sin(t/37)*4,p2=bx+6-Math.sin(t/41)*4;sbP(p1,G-1,8,1,1,1);sbP(p2,G-1,13,0,1,1);
+  x.strokeStyle='#2a2a2a';x.lineWidth=.8;x.fillStyle='#f4f4f2';for(const[rx,d]of[[p1+4,1],[p2-4,-1]]){x.beginPath();x.moveTo(rx,G-10);x.lineTo(rx+d*2,G-13);x.stroke();x.beginPath();sbE(rx+d*3,G-15,1.8,2.4);x.stroke()}
+  const bx2=ax+(bx-ax)*u,by2=G-16-Math.sin(u*Math.PI)*14;x.fillStyle='#d8f040';x.beginPath();x.arc(bx2,by2,1.4,0,7);x.fill()}
+// the kiddie pool by the big pools: a round shallow pool, light water, a yellow mushroom fountain raining all round, a rubber duck
+function sbKiddie(kx,G){if(kx<-60||kx>W+60)return;sbF('#f4f2ec',()=>{sbE(kx,G-4,34,5.2)});x.fillStyle='#7ad8f0';x.beginPath();sbE(kx,G-4.4,31,3.8);x.fill();x.fillStyle='#b4ecf8';x.beginPath();sbE(kx-8,G-5.4,14,1.2);x.fill();
+  x.fillStyle='#2f8ad6';x.fillRect(kx-1.4,G-24,2.8,20);sbF('#ffd23d',()=>{x.moveTo(kx-14,G-22);x.quadraticCurveTo(kx,G-36,kx+14,G-22);x.closePath()});x.fillStyle='#ff8a3a';for(const u of[-7,0,7])x.fillRect(kx+u-1.6,G-28+Math.abs(u)*.4,3.2,1.6);
+  x.strokeStyle='#d8f0fa';x.lineWidth=.8;x.beginPath();for(let q=-13;q<=13;q+=3.25){const s=(t*.6+q*5)%10/10;x.moveTo(kx+q,G-22+s*8);x.lineTo(kx+q*1.05,G-20+s*8)}x.stroke();
+  {const dx=kx+18+Math.sin(t/40)*4,dy=G-5;x.fillStyle='#ffd23d';x.beginPath();sbE(dx,dy,3,1.6);x.fill();x.beginPath();x.arc(dx+2,dy-2,1.4,0,7);x.fill();x.fillStyle='#ff8a2a';x.fillRect(dx+3,dy-2.2,1.4,.8)}
+  nlGlow(kx,G-6,30,'#7ad8ff')}
+// a park bench, a trash can and a bebedero (drinking fountain)
+function sbBanco(bx,G){x.fillStyle='#2f6a3a';x.fillRect(bx,G-6,18,1.6);x.fillRect(bx,G-11,18,1.4);x.fillRect(bx,G-9,18,1);x.fillStyle='#2a2a2a';x.fillRect(bx+1,G-6,1,6);x.fillRect(bx+16,G-6,1,6);
+  x.fillStyle='#2f6a3a';x.fillRect(bx+24,G-9,6,9);x.fillStyle='#24522d';x.fillRect(bx+23.4,G-10,7.2,1.4);
+  x.fillStyle='#a8acb0';x.fillRect(bx+36,G-10,2.4,10);x.fillRect(bx+34,G-11.4,6.4,1.6);x.fillStyle='#cfeaf6';x.fillRect(bx+38.6,G-13,.8,1.6)}
+// ---- which dog is Luca? ONE-LINE SWAP: 'salchicha' = Luca is the old black-and-tan long-haired dachshund with the red bone tag, and the
+// tan sata is el perro de Titi. Set it to 'sata' if Luca is the sata: then the salchicha lives at Titi's. The drawing and Guayaba's lines follow it.
+const SB_LUCA='salchicha';
+function sbDogLuca(cx,by){if(SB_LUCA==='sata')sbSataWalk(cx,by,1);else sbLuca(cx,by,1,1)}
+function sbDogTiti(cx,by){if(SB_LUCA==='sata')sbLuca(cx,by,-1,0);else sbSataTiti(cx,by);nlOcc(()=>{sbE(cx+1,by-3.4,10,4);sbE(cx+9,by-10,4.4,5)})}
+// the tan sata on her feet, trotting (for the walk at the pocito if she turns out to be Luca)
+function sbSataWalk(cx,by,d){const lg=Math.sin(t*.2)*1.6,wg=Math.sin(t/5)*1.2,tw=Math.sin(t/17)>.85?1:0;x.save();x.translate(cx,by);x.scale(d*1.25,1.25);x.lineCap='round';
+  x.strokeStyle='#b07a3a';x.lineWidth=1.5;x.beginPath();x.moveTo(-5,-5);x.lineTo(-5+lg,0);x.moveTo(-3,-5);x.lineTo(-3-lg,0);x.moveTo(4,-5);x.lineTo(4-lg,0);x.moveTo(6,-5);x.lineTo(6+lg,0);x.stroke();
+  x.fillStyle='#c8904e';x.beginPath();sbE(0,-7,7.4,3.2);x.fill();x.fillStyle='#b07a3a';x.beginPath();sbE(1,-8.4,4.6,1.4);x.fill();x.fillStyle='#e8c494';x.beginPath();sbE(4.4,-5.4,3.2,1.4);x.fill();
+  x.strokeStyle='#c8904e';x.lineWidth=1.6;x.beginPath();x.moveTo(-7,-8);x.quadraticCurveTo(-10,-10+wg,-10.4,-13+wg);x.stroke();
+  x.translate(7.6,-11);x.fillStyle='#c8904e';x.beginPath();sbE(0,0,3,2.6);x.fill();x.beginPath();x.moveTo(1,-.6);x.lineTo(5.4,.2);x.lineTo(5.2,1.8);x.lineTo(1,1.8);x.fill();
+  x.fillStyle='#ecd2a8';x.beginPath();sbE(3.6,1.4,2,.8);x.fill();x.fillStyle='#1a1a1a';x.beginPath();x.arc(5.4,.5,.6,0,7);x.arc(1.4,-.4,.55,0,7);x.fill();
+  x.fillStyle='#c8904e';x.beginPath();x.moveTo(-2,-1.4);x.lineTo(-2.6-tw*.6,-6.4);x.lineTo(-.2,-2.2);x.moveTo(.2,-2);x.lineTo(.8,-6.8+tw*.4);x.lineTo(2,-1.6);x.fill();x.fillStyle='#e8b4a0';x.beginPath();x.moveTo(.5,-2.2);x.lineTo(.9,-5.2);x.lineTo(1.5,-2);x.fill();
+  x.restore();x.lineCap='butt'}
+// a white pool lounger with a coloured cushion, the backrest raised on the d side
+function sbLounger(lx,by,d,cu){x.fillStyle='rgba(0,0,0,.18)';x.beginPath();sbE(lx,by,10,1.2);x.fill();
+  x.fillStyle='#f4f4f2';x.fillRect(lx-9,by-4.2,18,1.6);x.fillStyle='#cfcfca';x.fillRect(lx-8,by-2.6,1,2.6);x.fillRect(lx+7,by-2.6,1,2.6);x.fillStyle=cu;x.fillRect(lx-(d>0?8.6:4.4),by-5.4,13,1.4);
+  x.save();x.translate(lx+d*4.6,by-4.4);x.rotate(-d*.95);x.fillStyle='#f4f4f2';x.fillRect(d>0?0:-8,-.9,8,1.8);x.fillStyle=cu;x.fillRect(d>0?.4:-7.6,-2.2,7.2,1.3);x.restore()}
+// a patio umbrella, panels in two colours
+function sbSombrilla(ux,by,h,C1,C2){x.strokeStyle='#e8e4da';x.lineWidth=1;x.beginPath();x.moveTo(ux,by);x.lineTo(ux,by-h);x.stroke();
+  for(let i=0;i<6;i++){x.fillStyle=i%2?C2:C1;x.beginPath();x.moveTo(ux,by-h-5);x.lineTo(ux-18+i*6,by-h+2);x.quadraticCurveTo(ux-15+i*6,by-h+3.6,ux-12+i*6,by-h+2);x.closePath();x.fill()}
+  x.fillStyle='#f4f4f2';x.fillRect(ux-.6,by-h-7,1.2,2.4)}
+// an inflatable pink flamingo bobbing on the water (with a Santa hat at Christmas)
+function sbFlamenco(fx,fy){const b=Math.sin(t/16)*.7;x.save();x.translate(fx,fy+b);x.fillStyle='#ff8ab8';x.beginPath();sbE(0,0,7,2.6);x.fill();x.fillStyle='#ffb4d2';x.beginPath();sbE(-1,-.9,4.4,1);x.fill();
+  x.strokeStyle='#ff8ab8';x.lineWidth=1.8;x.lineCap='round';x.beginPath();x.moveTo(5,-1);x.quadraticCurveTo(8.4,-7,5.6,-10);x.stroke();x.lineCap='butt';x.fillStyle='#ff8ab8';x.beginPath();x.arc(5.4,-10.6,1.8,0,7);x.fill();
+  x.fillStyle='#ffffff';x.beginPath();x.moveTo(6.6,-11.2);x.lineTo(9.2,-10);x.lineTo(6.8,-9.6);x.fill();x.fillStyle='#1a1a1a';x.beginPath();x.moveTo(8.2,-10.4);x.lineTo(9.2,-10);x.lineTo(8.2,-9.8);x.fill();x.fillRect(5,-11.4,.8,.8);
+  if(sbN){x.fillStyle='#d42a2e';x.beginPath();x.moveTo(3.6,-12);x.lineTo(7.2,-12.2);x.lineTo(4.4,-15.6);x.fill();x.fillStyle='#ffffff';x.fillRect(3.4,-12.4,4,1);x.beginPath();x.arc(4.2,-15.8,.8,0,7);x.fill()}
+  x.restore();nlOcc(()=>{sbE(fx,fy+b,7,2.8);sbE(fx+6,fy+b-6,2,5.4)})}
+// Titi's house, house model (c) of the listings, in grey (her house is grey now): grey stucco with the white base band, white Miami
+// (louvered) windows, the red-tile hip roof with the oculus gable over the main part and a flat-roof wing with a white parapet, a TITI plaque.
+// Beside it, her backyard pool, drawn after the backyard pool in the model (c) listing aerial: a travertine deck behind a black aluminium
+// pool fence, turquoise water with a dark waterline band, a stone waterfall, a pink gazebo with a red-tile roof and a little bar, lounge
+// chairs, an umbrella, a flamingo float, and her dog guarding it all. At night the pool glows and the gazebo's string lights come on.
+function sbTiti(px,by){const G=by-4,nw=nightW();
+  sbRoyal(px+326,G-14,104,41);sbPalm(px+214,G-18,74,-.07,40);
+  // the flat-roof wing (drawn first, the hip roof overlaps it)
+  {const f0=px+148,f1=px+188,ft=G-31;nlBox(f0,ft,f1-f0,31,'#a2a7ab');x.fillStyle='#00000014';x.fillRect(f1-6,ft,6,31);nlBox(f0-1,ft-3,f1-f0+2,3.4,'#f6f4ee');x.fillStyle='#d8d6d0';x.fillRect(f0-1,ft-.6,f1-f0+2,.8);
+    x.fillStyle='#f6f4ee';x.fillRect(f0,G-5,f1-f0,5);sbWin(f0+14,ft+9,12,13,141,'#ffffff','#ffffff')}
+  sbCasa(px+12,G,{w:140,h:34,c:'#a9aeb2',d:'#8d9296',r:'#c8603c',t:'#ffffff',k:13,gab:[88,44],po:[62,118],cols:[66,114],win:[[10,14],[36,14],[124,12]],door:[83,'#2e3a46'],sh:'#ffffff',bask:[74,106],bb:1});
+  // the TITI plaque (a little wooden oval by the porch)
+  {const qx=px+64,qy=G-19;x.fillStyle='#8a5a34';x.beginPath();sbE(qx,qy,8.6,3.6);x.fill();x.strokeStyle='#f6f2ea';x.lineWidth=.6;x.stroke();sbTxt('TITI',qx,qy+.2,13,'700 4.6px Fredoka,Arial,sans-serif','#fff6e0')}
+  // the curved driveway, the croton bed in river rock, her mailbox
+  sbDrive(px+150,px+186,G,6);sbRocas(px+14,px+70,G+1.4,3);sbBuzon(px+6,G+2,'#2e3a46');
+  // the backyard: travertine deck, then the black aluminium pool fence behind it
+  const P0=px+190,P1=px+330;
+  sbF('#eee2c6',()=>{x.moveTo(P0,G);x.lineTo(P0+6,G-18);x.lineTo(P1-4,G-18);x.lineTo(P1,G);x.closePath()});x.fillStyle='#d8ccb0';x.fillRect(P0+6,G-18,P1-P0-10,1.2);
+  x.fillStyle='#00000010';for(let q=P0+14;q<P1-4;q+=12)x.fillRect(q,G-17,.6,17);
+  x.fillStyle='#22252a';x.fillRect(P0+6,G-34,P1-P0-10,1.2);x.fillRect(P0+6,G-21,P1-P0-10,1);for(let q=P0+6;q<=P1-4;q+=3.4)x.fillRect(q,G-34,.6,16);for(const q of[P0+6,P1-4])x.fillRect(q-.8,G-36,1.6,18);
+  // the pink gazebo (red-tile hip roof on pink columns) with a little bar under it, string lights at night
+  {const g0=px+268,g1=px+322,gt=G-44;nlBox(g0+4,gt,3,26,'#f2b6c4');nlBox(g1-7,gt,3,26,'#f2b6c4');x.fillStyle='#d890a2';x.fillRect(g0+6,gt,1,26);x.fillRect(g1-5,gt,1,26);x.fillStyle='#00000018';x.fillRect(g0+4,gt+2,g1-g0-8,3);
+    nlBox(g0+12,G-28,g1-g0-24,10,'#f2b6c4');x.fillStyle='#d890a2';x.fillRect(g0+12,G-21,g1-g0-24,3);x.fillStyle='#f6f2ea';x.fillRect(g0+11,G-29,g1-g0-22,1.6);x.fillStyle='#e8e4da';for(const q of[g0+16,g0+26])x.fillRect(q,G-33,1.4,4);
+    x.fillStyle='#2f8ad6';x.fillRect(g0+34,G-32,2,3);x.fillStyle='#ffd23d';x.fillRect(g0+38,G-31.6,2.4,2.6);
+    sbRoof(g0,g1,gt,14,'#c8603c');if(nw>.05||sbN)sbBulbs(g0+2,g1-2,gt+2.4,4,sbN?null:['#ffe8a0','#fff4c8']);nlGlow((g0+g1)/2,gt+12,34,'#ffd890');
+    if(sbN){x.strokeStyle='#2a7a3a';x.lineWidth=2.4;x.beginPath();x.arc((g0+g1)/2,gt-6,3.4,0,7);x.stroke();x.fillStyle='#d42a2e';x.fillRect((g0+g1)/2-1.6,gt-3.6,3.2,2)}}
+  // the waterfall: stacked boulders with a stone lip, a sheet of water falling into the pool
+  {const wx=px+232;sbF('#8a847a',()=>{sbE(wx-10,G-20,11,9);sbE(wx+8,G-24,10,13);sbE(wx-2,G-34,9,7)});x.fillStyle='#a49c90';x.beginPath();sbE(wx-3,G-39,6,2.4);sbE(wx+9,G-35,5,2);sbE(wx-12,G-27,5,2);x.fill();
+    nlBox(wx-6,G-36,12,2.4,'#cfc8b8');x.fillStyle='#cfeef8';x.fillRect(wx-5,G-33.6,10,20);x.fillStyle='#ffffffa0';for(let q=0;q<4;q++)x.fillRect(wx-4+q*2.6,G-33.6+((t*.9+q*6)%18),1,4);
+    x.fillStyle='#ffffffc0';for(let q=0;q<3;q++){const s=(t*.5+q*7)%12/12;x.beginPath();sbE(wx-6+q*6,G-13-s*2.4,1.6*(1-s)+.4,1*(1-s)+.3);x.fill()}
+    x.fillStyle='#3f8a3a';x.beginPath();for(let f=0;f<5;f++){const a=-Math.PI/2+(f-2)*.5,u=wx+14,v=G-30;x.moveTo(u,v);x.quadraticCurveTo(u+Math.cos(a)*6,v+Math.sin(a)*8,u+Math.cos(a)*10,v+Math.sin(a)*4+3);x.lineTo(u+Math.cos(a)*7,v+Math.sin(a)*3+3)}x.fill();sbAmap(wx+18,G-36,1.8,'#e8302a')}
+  // the pool: white coping, turquoise water with a darker waterline band, a pale reflection, light ripples, the steps
+  {const b0=px+222,b1=px+304,f0=px+212,f1=px+312,top=G-14,bot=G-3,pool=()=>{x.moveTo(f0+2,bot);x.lineTo(b0+2,top+1.6);x.lineTo(b1-2,top+1.6);x.lineTo(f1-2,bot);x.closePath()};
+    sbF('#f8f6f0',()=>{x.moveTo(f0-2,bot+1.6);x.lineTo(b0-1,top);x.lineTo(b1+1,top);x.lineTo(f1+2,bot+1.6);x.closePath()});
+    x.fillStyle='#22b4d2';x.beginPath();pool();x.fill();x.fillStyle='#1a7fa8';x.fillRect(b0+2,top+1.6,b1-b0-4,1.4);x.fillStyle='#6fdcec';x.beginPath();x.moveTo(b0+10,top+4);x.lineTo(b1-14,top+4);x.lineTo(b1-20,top+5.6);x.lineTo(b0+6,top+5.6);x.fill();
+    x.strokeStyle='#b6f2fa';x.lineWidth=.6;x.beginPath();for(let i=0;i<5;i++){const yy=top+5+i*1.4,a=f0+8+i*3,s=(t*.4+i*13)%20;for(let q=a+s;q<f1-10-i*2;q+=20){x.moveTo(q,yy);x.quadraticCurveTo(q+3,yy-.8,q+6,yy)}}x.stroke();
+    x.strokeStyle='#ffffffb0';x.lineWidth=.6;x.beginPath();for(let i=0;i<3;i++){x.moveTo(f0+5+i*2.6,bot-1-i*2.6);x.lineTo(f0+14+i*2,bot-1-i*2.6)}x.stroke();
+    nlLit(()=>{x.globalAlpha*=.85;x.fillStyle='#46e4f8';x.beginPath();pool();x.fill();x.fillStyle='#aaf6ff';x.beginPath();sbE((f0+f1)/2,bot-4,18,2.4);x.fill()});nlGlow((f0+f1)/2,bot-5,62,'#30d8ff');
+    sbFlamenco(px+262+Math.sin(t/110)*26,bot-3.4)}
+  // the deck furniture: the umbrella over a lounger, a second lounger, the sign on the gate, and her dog guarding the pool
+  sbLounger(px+201,G+.4,-1,'#2fb4c8');sbSombrilla(px+201,G,26,'#2fb4c8','#ffffff');sbLounger(px+320,G+.4,1,'#ff8a5a');
+  {const sx=px+250,sy=G-32;x.fillStyle='#f6f4ee';x.fillRect(sx-1,sy,22,8);x.strokeStyle='#22252a';x.lineWidth=.5;x.strokeRect(sx-1,sy,22,8);sbTxt('SOLO CON',sx+10,sy+2.4,19,'700 2.9px Fredoka,Arial,sans-serif','#c8302a');sbTxt('INVITACIÓN',sx+10,sy+5.6,19,'700 2.9px Fredoka,Arial,sans-serif','#c8302a')}
+  sbDogTiti(px+262,G+2);if(px+262>40&&px+262<W-40)sbOn.titi=true}
 // ---- the obstacles: the pórtico's yellow pillar, a utility pole painted pale green at the foot, and a clump of bamboo culms
 function sbObstacle(tr){const{x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed;
   if(sd<.34){const seg=(y0,y1)=>{nlBox(px,y0,TW,y1-y0,'#efc95c');x.fillStyle='#f6dc8a';x.fillRect(px+3,y0,3,y1-y0);x.fillStyle='#d8ae46';x.fillRect(px+TW-7,y0,7,y1-y0);
@@ -2775,19 +2941,20 @@ function sbEgCoqui(g){const hop=Math.abs(Math.sin(g.t/9)),cx=g.x,cy=g.y-hop*8;x.
 const SBL={home:['¡Sabanera del Río! Llegué a casa, mi gente 🏡💚🇵🇷','¡Gurabo, la Ciudad de las Escaleras! Y yo subo volando 😎'],
   entrada:['¡Flamboyanes por todos lados! Esto es otro nivel 🌺','Ese flamboyán está más prendío que yo en Navidad 🔥🌺'],
   portico:['¡Buenas, guardia! Vengo a casa de Titi. No, no tengo el pase 😂','¿Residente o visitante? ¡Cotorra, mi amor, y voy volando! 🛂','El guardia saluda a todo el mundo. Hasta a mí 👋💚','Tres arcos y tremendo techo de tejas. Qué entrada más fina ✨'],
-  pocito:['¡Mira, Luca! Viejito, peludo y más bueno que el pan 🐶💚','Luca, papi, camina despacito que no hay prisa 🐾','¡Peces saltando en el pocito! Pa’ fuera de ahí, Luca 🐟😂'],
-  canchas:['¡Canasta! …bueno, casi. Yo juego con alas 🏀','En estas canchas se juega duro. Hasta yo cojo codazos 🏀😤'],
-  club:['¡El club house! Ahí se reúne la Junta a pelear por la grama 😂','La iguana del techo: ¿pagaste la cuota, mija? 🦎','Fiesta en el club y a mí nadie me invitó. ¡Qué falta de respeto! 🎉'],
-  piscinas:['¡Piscina! Pero ya saben: nada de comida en el área 🏊‍♀️','Esa cascada es más bonita que la de mi tío en la marquesina 💦','El salvavidas mirando el celular. Típico 😂'],
+  pocito:SB_LUCA==='sata'?['¡Mira, Luca! Satito canela y más bueno que el pan 🐶💚','Luca, papi, camina despacito que no hay prisa 🐾','¡Peces saltando en el pocito! Pa’ fuera de ahí, Luca 🐟😂']:['¡Mira, Luca! Viejito, peludo y más bueno que el pan 🐶💚','Luca, papi, camina despacito que no hay prisa 🐾','¡Peces saltando en el pocito! Pa’ fuera de ahí, Luca 🐟😂'],
+  canchas:['¡Canasta! …bueno, casi. Yo juego con alas 🏀','Tenis en Gurabo: la bola va y viene y yo sin raqueta 🎾😂','En estas canchas se juega duro. Hasta yo cojo codazos 🏀😤'],
+  club:['¡El club house! Ahí se reúne la Junta a pelear por la grama 😂','Ese A-frame de madera parece cabaña de Suiza… con iguana 🏔️🦎','La iguana del techo: ¿pagaste la cuota, mija? 🦎','Fiesta en el club y a mí nadie me invitó. ¡Qué falta de respeto! 🎉'],
+  piscinas:['¡Piscina! Pero ya saben: nada de comida en el área 🏊‍♀️','La piscinita de los nenes: ahí el agua está tibia… no pregunten por qué 😬','Esa cascada es más bonita que la de mi tío en la marquesina 💦','El salvavidas mirando el celular. Típico 😂'],
   hacienda:['Esa chimenea es de cuando todo esto era caña. Respeten la historia 🧱','Antes aquí molían caña. Ahora muelen chismes en el club 😂'],
-  letras:['¡SABANERA DEL RÍO en grama! ¿Quién poda eso? ¡Un aplauso! ✂️💚','Letras de arbusto… y yo sin selfie stick 📸'],
+  letras:['¡SABANERA en arbustos! ¿Quién poda eso? ¡Un aplauso! ✂️💚','Letras de arbusto… y yo sin selfie stick 📸'],
   lago:['¡Una garza en el lago! Siempre tan elegante la condená 🤍','Los patos aquí no pagan cuota y viven como reyes 🦆'],
   rio:['¡El Río Gurabo! Se ve tranquilito… hasta que llueve 🌊','Ese bambú suena con la brisa. Qué paz, mano 🎋'],
   parque:['¡Los columpios! Empújame, que yo vuelo sola después 😂','Nenes en el parque y las mamás en el chisme. Perfecto ⚾'],
   casa:['¡La casita verde menta! Bromelias, lucecitas… ¡qué linda! 💚','¡La guagüita azul! Esa Kicks está más limpia que mi plumaje 🚙💙'],
   stormy:['¡Stormy! Bola de pelos negra y más diva que yo 🖤🐈‍⬛','Stormy, mamita, con ese pelo pareces nube de tormenta ⛈️🖤'],
   mushu:['¡Mushu durmiendo en el techo! Vago del carajo, ¡te quiero! 🧡','Mushu, gordito anaranjado, ni se inmuta. Rey del techo 👑🧡'],
-  titi:['¡El perro de Titi! Con esas orejas oye hasta el chisme del club 🐕','Perro de Titi, pórtate bien, que ella te tiene vigilao 🐕💚'],
+  titi:SB_LUCA==='sata'?['¡El perro de Titi! Viejito, peludo y jefe de la piscina 🐶🏊‍♀️','Perro de Titi, pórtate bien, que ella te tiene vigilao 🐕💚']:['¡El perro de Titi! Con esas orejas oye hasta el chisme del club 🐕','Perro de Titi, pórtate bien, que ella te tiene vigilao 🐕💚','El perro de Titi cuidando la piscina. Mejor salvavidas que el del club 🐕🏊‍♀️'],
+  titicasa:['¡La casa de Titi! Gris, finita… ¿y esa piscina? ¡¿Qué es eso?! 🏊‍♀️💦','Titi, mi amor, ¿y mi invitación pa’ la piscina? ¿Se perdió en el correo? 📬😒','Cascada, gazebo rosa y un flamingo. Titi vive en un resort y no avisa 🦩','“Solo con invitación”. Titi, yo soy familia, eso cuenta 😤💚','Esa piscina está más cabrona que la del club. La Junta está celosa 😂'],
   salmon:['Mecedoras en el balcón: ahí se arregla el país 🪑😂','Ese balcón tiene más canastas que una floristería 🌸'],
   flamboyan:['¡FLAMBOYÁN! Rojo, rojo, rojo… ¡qué belleza, carajo! 🌺🔥','Florece en verano y alfombra la calle. ¡Sí señor! 🌺'],
   crema:['Una hamaca en el balcón. Así sí, mano 😌','La trinitaria se quiere comer la casa. Déjala 💗'],
@@ -4997,6 +5164,10 @@ function alFresco(ax){x.fillStyle='#2a2a2e';x.fillRect(ax,GROUND-70,2,74);x.fill
 // ---- Culebra: Playa Flamenco, the bay, the tank, Héctor el Protector ----
 // how visible a thing is next to another it shouldn't overlap: fades out over 40px instead of vanishing at once
 const cbGap=(a0,a1,b0,b1)=>Math.max(0,Math.min(1,(Math.max(b0-a1,a0-b1)+4)/40));
+// a thing that can be there or not (the kiteboarder at night, el nene, the horses near the town) decides it only while it is OFF screen
+// and keeps that decision until it has crossed the whole screen, so nothing ever pops in or out in plain view
+// (pos: its x; a jump of more than 40px, e.g. a new game resetting the scroll, also counts as a fresh decision)
+const cbLat={},cbLatP={},cbLatch=(k,offScr,c,pos)=>{const j=pos===undefined||cbLatP[k]===undefined||Math.abs(pos-cbLatP[k])>40;cbLatP[k]=pos;return offScr||j||cbLat[k]===undefined?(cbLat[k]=!!c):cbLat[k]};
 function cbHills(o,base,P,pts,c){x.fillStyle=c;for(let k=-1;k<2;k++){const sh=k*P-wrap(o,P);x.beginPath();x.moveTo(sh,base+4);for(const[px,py]of pts)x.lineTo(sh+px,base+py);x.lineTo(sh+P,base+4);x.fill()}}
 function bush(cx,cy,r,c1,c2){x.fillStyle=c1;for(let k=0;k<5;k++){x.beginPath();x.arc(cx+(k-2)*r*.55,cy-Math.abs(k-2)*-r*.12-(k%2)*r*.3,r*(.6+.15*(k%2)),0,7);x.fill()}x.fillStyle=c2;x.beginPath();x.arc(cx-r*.3,cy-r*.45,r*.4,0,7);x.fill()}
 const cbBoatX=k=>wrap(k*190+60-t*.05,960)-100;
@@ -5154,9 +5325,11 @@ function papiBoat(bx,by,anc){x.save();x.translate(bx,by);
   x.strokeStyle='#ffffff';x.lineWidth=1.8;x.beginPath();x.moveTo(38,-20.2);x.quadraticCurveTo(42,-30,50,-25);x.stroke();x.strokeStyle='#c8d2dc';x.lineWidth=.5;x.beginPath();x.moveTo(39,-20);x.quadraticCurveTo(43,-28.6,50,-24.2);x.stroke();
   x.fillStyle='#f4f6f8';x.beginPath();x.ellipse(43.6,-28.4,2.8,1.5,0,Math.PI,0);x.fill();x.fillStyle='#d4dae0';x.fillRect(40.8,-28.5,5.6,.6);
   x.strokeStyle='#d0d8e0';x.lineWidth=.45;x.beginPath();x.moveTo(47,-27);x.lineTo(51,-38);x.moveTo(45.6,-28);x.lineTo(47.6,-36);x.stroke();x.fillStyle='#e8343a';x.fillRect(46.4,-29.4,1,1);
-  // cockpit rail and the stern flag staff
+  // cockpit rail
   x.strokeStyle='#d6dee6';x.lineWidth=.4;x.beginPath();x.moveTo(44,-13);x.lineTo(51,-12.4);x.moveTo(47,-13);x.lineTo(47,-9.6);x.moveTo(50.4,-12.6);x.lineTo(50.6,-9.2);x.stroke();
-  x.fillStyle='#c8c8c8';x.fillRect(53.4,-17,.6,8);{const fx=54,fy=-17,fl=Math.sin(t/9)*.3;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#d8282a';x.fillRect(fx,fy+k*.8+fl*k*.2,5,.8)}x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+2.4,fy+2);x.lineTo(fx,fy+4);x.fill();x.fillStyle='#fff';x.fillRect(fx+.6,fy+1.7,.6,.6)}
+  // PR flag at the BOW (front) — the user has asked for this repeatedly; never move it to the stern
+  // (the bow is on the LEFT, the hull starts at x=-11; the staff stands on the bow rail at x=-6.4 and the flag flies forward from it, as in 9325175)
+  x.fillStyle='#c8c8c8';x.fillRect(-6.4,-18.6,.6,8.2);{const fx=-6.4,fy=-18.6,fl=Math.sin(t/9)*.3;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#d8282a';x.fillRect(fx-5,fy+k*.8+fl*k*.2,5,.8)}x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx-2.4,fy+2);x.lineTo(fx,fy+4);x.fill();x.fillStyle='#fff';x.fillRect(fx-1.2,fy+1.7,.6,.6)}
   x.restore()}
 // the Escape at night: cabin windows glowing, the white anchor light up on the arch, green sidelight on the bow
 function cb6EscLights(ex,ey,s){x.save();x.translate(ex,ey);x.scale(s,s);x.fillStyle='#ffe2a0';x.beginPath();x.moveTo(17,-11.8);x.quadraticCurveTo(22,-15.8,31,-15.8);x.lineTo(38,-15.8);x.quadraticCurveTo(37,-13,34,-11.8);x.fill();x.fillStyle='#ffd890';x.fillRect(39,-16.6,3.4,6.2);x.fillRect(9,-6.4,22,1.4);
@@ -5189,28 +5362,37 @@ function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
   cbOn.ferry=false;{const fx=wrap(W+60-t*.14,1500)-80;if(fx>-70&&fx<W+20){cbFerry(fx,303);cbOn.ferry=fx>30&&fx<W-80;nlRect(fx,289,42,19);nlLit(()=>{x.fillStyle='#ffd98a';for(let k=0;k<7;k++)if(hash(k*1.7)<.75)x.fillRect(fx+7+k*4.2,298,2.6,2);x.fillRect(fx+12,294,18,1.2)});nlLit(()=>vl_run(fx+34.1,288.6,fx+2.6,301.4,fx+40.6,301.4,'#ff4a3a'))}}
   for(let k=0;k<4;k++){const bx=cbBoatX(k);if(bx>-30&&bx<W+30){const s=.7+k*.12,sy=322+k*9+(k%2)*6;sailboat(bx,sy,s);nlRect(bx-11*s,sy-22*s,22*s,27*s);nlLit(()=>{x.fillStyle='#fff';x.beginPath();x.arc(bx,sy-22*s,1.1,0,7);x.fill()})}}
   {const cx=wrap(1200-off*.5,2600)-120;if(cx>-120&&cx<W+40){catamaran(cx,392);nlRect(cx-2,374,68,14);nlLit(()=>{x.fillStyle='#ffd98a';for(let k=0;k<6;k++)if(k%3!==1)x.fillRect(cx+9+k*7.5,383,5,4)})}}
-  cbOn.dakiti=false;cbOn.papi=false;{const bx=wrap(780-off*.4,2300)-180;if(bx>-176&&bx<W+20){dakitiBar(bx,372);cbOn.dakiti=bx>30&&bx<W-90;nlRect(bx-2,350,66,26);nlLit(()=>{x.fillStyle='#ffd98a';x.fillRect(bx+24,358,6,5);glow(bx+30,368,1,18,'#ffb0d866','#ffb0d800')})}const ex=bx+96,dx=wrap(350-off*.55,3000)-130;const pa=cbGap(ex-20,ex+70,dx,dx+150);if(ex>-70&&ex<W+20&&mode!=='hurricane'&&pa>0){x.save();x.globalAlpha*=pa;x.translate(ex,386);x.scale(1.3,1.3);papiBoat(0,0,true);x.restore();cbOn.papi=ex>30&&ex<W-70;if(pa>.5)nlRect(ex-15,338,92,52);nlLit(()=>{x.globalAlpha*=pa;cb6EscLights(ex,386,1.3)})}}
-  cbOn.raft=false;{const rx=wrap(1150-off*.4,2300)-110,kx=wrap(900-streetX()*.85,2400)-120,hx=wrap(2275-off*.55,3000)-100;const gw=(b0,b1,P)=>Math.min(...[-P,0,P].map(k=>cbGap(rx-10,rx+120,b0+k,b1+k))),ra=Math.min(gw(kx-10,kx+110,2400),gw(hx-20,hx+140,3000));if(rx>-130&&rx<W+20&&ra>0){x.save();x.globalAlpha*=ra;raftUp(rx,366);x.restore();if(ra>.5)nlOcc(()=>{x.beginPath();x.moveTo(rx-2,350);x.lineTo(rx+108,363);x.lineTo(rx+108,387);x.lineTo(rx-2,373);x.closePath()});nlLit(()=>{x.globalAlpha*=ra;x.fillStyle='#fff';for(const k of[1,4]){x.beginPath();x.arc(rx+k*15+7,366+k*2.2-15,1,0,7);x.fill()}x.fillStyle='#ffe6a8';for(const k of[0,2,3,5])x.fillRect(rx+k*15+3,366+k*2.2-6,8,1.6)});cbOn.raft=ra>.6&&rx>20&&rx<W-110}}
+  cbOn.dakiti=false;cbOn.papi=false;{const bx=wrap(780-off*.4,2300)-180;if(bx>-176&&bx<W+20){dakitiBar(bx,372);cbOn.dakiti=bx>30&&bx<W-90;nlRect(bx-2,350,66,26);nlLit(()=>{x.fillStyle='#ffd98a';x.fillRect(bx+24,358,6,5);glow(bx+30,368,1,18,'#ffb0d866','#ffb0d800')})}const ex=bx+96;// the Escape is solid too: drawn whole from ex-24 to ex+77 (glow to ex+75); the Dinghy Dock is nearer and drawn after it, so it covers it
+    const pa=1;if(ex>-80&&ex<W+26&&mode!=='hurricane'){x.save();x.globalAlpha*=pa;x.translate(ex,386);x.scale(1.3,1.3);papiBoat(0,0,true);x.restore();cbOn.papi=ex>30&&ex<W-70;if(pa>.5)nlRect(ex-15,338,92,52);nlLit(()=>{x.globalAlpha*=pa;cb6EscLights(ex,386,1.3)})}}
+  cbOn.raft=false;{const rx=wrap(1150-off*.4,2300)-110,kx=wrap(900-streetX()*.85,2400)-120,hx=wrap(2275-off*.55,3000)-100;// the raft-up never fades: the tank on the shore is lower on screen than it (no overlap) and Héctor is nearer and drawn after it.
+    // gw (how clear it is of a thing, 0..1) now only decides whether Guayaba talks about it (not while Héctor covers it); it never changes its opacity
+    const gw=(b0,b1,P)=>Math.min(...[-P,0,P].map(k=>cbGap(rx-10,rx+120,b0+k,b1+k))),ra=1;if(rx>-130&&rx<W+20){x.save();x.globalAlpha*=ra;raftUp(rx,366);x.restore();if(ra>.5)nlOcc(()=>{x.beginPath();x.moveTo(rx-2,350);x.lineTo(rx+108,363);x.lineTo(rx+108,387);x.lineTo(rx-2,373);x.closePath()});nlLit(()=>{x.globalAlpha*=ra;x.fillStyle='#fff';for(const k of[1,4]){x.beginPath();x.arc(rx+k*15+7,366+k*2.2-15,1,0,7);x.fill()}x.fillStyle='#ffe6a8';for(const k of[0,2,3,5])x.fillRect(rx+k*15+3,366+k*2.2-6,8,1.6)});cbOn.raft=gw(hx-20,hx+140,3000)>.6&&rx>20&&rx<W-110}}
   {const yx=wrap(1700-off*.4,2300)-100;if(yx>-60&&yx<W+20){yate(yx,352);nlRect(yx-6,322,46,32);nlLit(()=>{x.fillStyle='#ffe6a8';x.fillRect(yx+18,341,10,3);x.fillStyle='#fff';x.beginPath();x.arc(yx+22.4,322,.9,0,7);x.fill()})}}
-  cbOn.kite=false;{const kx=wrap(W+140-t*.42,2900)-100;if(kx>-40&&kx<W+40&&mode!=='hurricane'&&nightW()<.5){
-    // the kiteboarder stays out in open water: fades out near the Dinghy Dock and the floating bar instead of riding through them
-    const dk=wrap(350-off*.55,3000)-130,db=wrap(700-off*.4,2300)-100,g=(b0,b1,P)=>Math.min(...[-P,0,P].map(k=>cbGap(kx-30,kx+30,b0+k,b1+k))),ka=Math.min(g(dk-70,dk+150,3000),g(db-10,db+100,2300));
-    if(ka>0){x.save();x.globalAlpha*=ka;kiteboarder(kx,420);x.restore()}cbOn.kite=ka>.6&&kx>40&&kx<W-40}}
+  let cbKiteF=null;cbOn.kite=false;{const kx=wrap(W+140-t*.42,2900)-100,kOn=cbLatch('kite',!(kx>-40&&kx<W+40),nightW()<.5,kx);if(kx>-40&&kx<W+40&&mode!=='hurricane'&&kOn){
+    // the kiteboarder is solid: no fade. Near the Dinghy Dock it steers in toward the beach and rides past in front of the dinghies
+    // (it is drawn right after the dock); Dakiti is farther out, so the kite simply passes in front of it
+    const dk=wrap(380-off*.55,3000)-160,near=Math.max(...[-3000,0,3000].map(k=>Math.max(0,Math.min(1,(Math.min(kx+34-(dk+k-40),dk+k+154-(kx-34))+60)/60)))),ky=420+24*cb6SS(near);
+    cbKiteF=()=>kiteboarder(kx,ky);cbOn.kite=kx>40&&kx<W-40}}
   cbOn.sabalo=false;{const P=1500,ph=t%P,cyc=(t/P)|0;if(ph<70&&mode!=='hurricane'){const sx=40+hash(cyc*3.7)*220;sabalo(sx,430+hash(cyc*1.9)*16,ph/70);cbOn.sabalo=ph>20}}
   for(let i=0;i<5;i++){const px=wrap(i*23+2200-off*.5,2900)-120;if(px>-20&&px<W+20){const h=26+hash(i*7)*16,tl=(hash(i*3)-.5)*.2;x.save();x.translate(px,440);x.rotate(tl);x.fillStyle='#4a3626';x.fillRect(-3.5,-h,7,h);x.fillStyle='rgba(196,98,40,.7)';x.fillRect(-1,-h+4,2,h*.6);x.fillStyle='#ffffff88';x.fillRect(-6,-1,12,1.4);if(i%2===0)tern(1,-h,i*.3);x.restore();nlRect(px-5,430-h,10,h+12)}}
-  cbOn.hector=false;{const hx=wrap(2275-off*.55,3000)-100,ht0=wrap(2600-streetX()*.85,4200)-900,ha=Math.min(...[-4200,0,4200].map(k=>cbGap(hx-44,hx+58,ht0+k-40,ht0+k+1016)));if(hx>-90&&hx<W+60&&ha>0){x.save();x.globalAlpha*=ha;hector(hx,418);x.restore();cbOn.hector=ha>.6&&hx>30&&hx<W-80;if(ha>.5)nlOcc(()=>{x.beginPath();x.rect(hx-42,406,98,20);x.rect(hx-39,392,86,16);x.rect(hx-22,360,34,34);x.rect(hx+16,346,19,22)});nlLit(()=>{x.globalAlpha*=ha;glow(hx+30,hy0(),1,30,'#ffe9a0ee','#ffe9a000');x.fillStyle='#fff6c8';x.fillRect(hx+27.6,353.2,4.8,7.2)})}}
-  cbOn.dinghy=false;dkVis=false;{const dx=wrap(350-off*.55,3000)-130,t0=wrap(2600-streetX()*.85,4200)-900;const da=Math.min(...[-4200,0,4200].map(k=>cbGap(dx-70,dx+150,t0+k,t0+k+1016)));if(dx>-150&&dx<W+20&&da>0){dkVis=da;x.save();x.globalAlpha*=da;dinghyDock(dx,404);dockDinghies(dx,404);x.restore();if(da>.5)nlRect(dx-37,345,183,60);nlLit(()=>{x.globalAlpha*=da;for(let k=0;k<11;k++){x.fillStyle='#fff0b0';x.beginPath();x.arc(dx+4+k*13,377+Math.sin(k*.9)*1.5,1.3,0,7);x.fill()}x.fillStyle='#ffd98a';for(let k=0;k<7;k++){const ax=dx+5+k*19.5;x.beginPath();x.moveTo(ax,398);x.lineTo(ax,387);x.arc(ax+6,387,6,Math.PI,0);x.lineTo(ax+12,398);x.fill()}x.fillRect(dx+98,353,15,10);x.fillRect(dx+118,353,15,10);x.fillStyle='#fff0b0';x.fillRect(dx-2,378,2,4);x.fillRect(dx+142,378,2,4);glow(dx-1,380,0,8,'#ffd98a99','#ffd98a00');glow(dx+143,380,0,8,'#ffd98a99','#ffd98a00')});cbOn.dinghy=da>.6&&dx>0&&dx<W-140}}
-  cbOn.turtle=false;{const tx=wrap(W+80-t*.32,1700)-60;if(tx>-40&&tx<W+40&&mode!=='hurricane'){
+  cbOn.hector=false;{const hx=wrap(2275-off*.55,3000)-100,ha=1;// Héctor is solid: when the town strip on the beach passes in front of him it covers him (it is drawn after him); no fade
+    if(hx>-90&&hx<W+60){x.save();x.globalAlpha*=ha;hector(hx,418);x.restore();cbOn.hector=hx>30&&hx<W-80;nlOcc(()=>{x.beginPath();x.rect(hx-42,406,98,20);x.rect(hx-39,392,86,16);x.rect(hx-22,360,34,34);x.rect(hx+16,346,19,22)});nlLit(()=>{x.globalAlpha*=ha;glow(hx+30,hy0(),1,30,'#ffe9a0ee','#ffe9a000');x.fillStyle='#fff6c8';x.fillRect(hx+27.6,353.2,4.8,7.2)})}}
+  cbOn.dinghy=false;dkVis=false;{const dx=wrap(380-off*.55,3000)-160;// (it wraps round at dx=-160, past its right end: it never pops out at the left edge)
+    // the Dinghy Dock is a solid thing out in the bay: it is drawn whole whenever any part of it is on screen (the portal reaches dx-37, the
+    // end-lamp glow dx+151) and never fades. The town strip on the beach scrolls at another speed and is drawn after it, so it covers it.
+    if(dx>-156&&dx<W+40){dkVis=1;dinghyDock(dx,404);dockDinghies(dx,404);nlRect(dx-37,345,183,60);nlLit(()=>{for(let k=0;k<11;k++){x.fillStyle='#fff0b0';x.beginPath();x.arc(dx+4+k*13,377+Math.sin(k*.9)*1.5,1.3,0,7);x.fill()}x.fillStyle='#ffd98a';for(let k=0;k<7;k++){const ax=dx+5+k*19.5;x.beginPath();x.moveTo(ax,398);x.lineTo(ax,387);x.arc(ax+6,387,6,Math.PI,0);x.lineTo(ax+12,398);x.fill()}x.fillRect(dx+98,353,15,10);x.fillRect(dx+118,353,15,10);x.fillStyle='#fff0b0';x.fillRect(dx-2,378,2,4);x.fillRect(dx+142,378,2,4);glow(dx-1,380,0,8,'#ffd98a99','#ffd98a00');glow(dx+143,380,0,8,'#ffd98a99','#ffd98a00')});cbOn.dinghy=dx>0&&dx<W-140}}
+  if(cbKiteF)cbKiteF();
+  cbOn.turtle=false;{const tx=wrap(W+80-t*.32,1700)-60;if(tx>-56&&tx<W+40&&mode!=='hurricane'){
     // the turtle and the snorkeler swim farther out while they pass behind a tank, so the tanks never cover them
     const s5=streetX()*.85,near=(a,b)=>{const lo=tx-22,hi=tx+52;return Math.max(0,Math.min(1,(Math.min(hi-a,b-lo)+25)/25))},
       lift=Math.max(near(wrap(900-s5,2400)-130,wrap(900-s5,2400)-10),near(wrap(2000-s5,2400)-130,wrap(2000-s5,2400)-50))*24;
-    const dk=wrap(350-off*.55,3000)-130,ta=Math.min(...[-3000,0,3000].map(k=>cbGap(tx-22,tx+52,dk+k-70,dk+k+150)));
-    // they dive under the Dinghy Dock instead of swimming across it
-    if(ta>0){x.save();x.globalAlpha*=ta;tortuga(tx,438-lift+Math.sin(t/50)*3);snorkel(tx+34,428-lift+Math.sin(t/40)*1.5);x.restore()}cbOn.turtle=ta>.6&&tx>40&&tx<W-60}}
-  cbOn.terribles=false;{const mx=wrap(1300-off*.55,3000)-100,dx=wrap(350-off*.55,3000)-130;const ma=cbGap(mx-10,mx+60,dx,dx+150);if(mx>-60&&mx<W+20&&mode!=='hurricane'&&ma>0){x.save();x.globalAlpha*=ma;mako(mx,446+Math.sin(t/35)*.8);x.restore();if(ma>.5)nlRect(mx-4,428,48,21);nlLit(()=>{x.globalAlpha*=ma;x.fillStyle='#fff';x.beginPath();x.arc(mx+20.5,427,.9,0,7);x.fill()});cbOn.terribles=ma>.6&&mx>30&&mx<W-60}}
+    // near the Dinghy Dock they swim a little closer to the beach and pass in front of the moored dinghies (drawn after the dock); no fade
+    const dk=wrap(380-off*.55,3000)-160,dn=Math.max(...[-3000,0,3000].map(k=>Math.max(0,Math.min(1,(Math.min(tx+56-(dk+k-40),dk+k+154-(tx-26))+40)/40)))),sink=10*cb6SS(dn);
+    tortuga(tx,438-lift+sink+Math.sin(t/50)*3);snorkel(tx+34,428-lift+sink+Math.sin(t/40)*1.5);cbOn.turtle=tx>40&&tx<W-60}}
+  cbOn.terribles=false;{const mx=wrap(1300-off*.55,3000)-100,dx=wrap(380-off*.55,3000)-160;const ma=cbGap(mx-10,mx+60,dx,dx+150);if(mx>-60&&mx<W+20&&mode!=='hurricane'&&ma>0){x.save();x.globalAlpha*=ma;mako(mx,446+Math.sin(t/35)*.8);x.restore();if(ma>.5)nlRect(mx-4,428,48,21);nlLit(()=>{x.globalAlpha*=ma;x.fillStyle='#fff';x.beginPath();x.arc(mx+20.5,427,.9,0,7);x.fill()});cbOn.terribles=ma>.6&&mx>30&&mx<W-60}}
   {const px=wrap(W+60-t*.5,1600)-60,py=262+Math.sin(t/40)*4;if(px<W+40&&mode!=='hurricane'&&rainA<.5)pelican(px,py)}
   cbOn.plane=false;{const ax=wrap(W+60-t*.9,3200)-80;if(ax>-60&&ax<W+40&&mode!=='hurricane'){avioneta(ax,120+Math.sin(t/60)*5);cbOn.plane=ax>40&&ax<W-60}}
-  cbOn.nene=false;neneX=null;{const nx=wrap(2550-off*.55,3000)-100;if(nx>-60&&nx<W+60&&mode!=='hurricane'&&nightW()<.6){x.save();x.translate(nx,452);x.scale(1.3,1.3);x.translate(-nx,-452);nene(nx,452);x.restore();cbOn.nene=nx>40&&nx<W-60;neneX=nx}}
+  cbOn.nene=false;neneX=null;{const nx=wrap(2550-off*.55,3000)-100,nOn=cbLatch('nene',!(nx>-60&&nx<W+60),nightW()<.6,nx);if(nx>-60&&nx<W+60&&mode!=='hurricane'&&nOn){x.save();x.translate(nx,452);x.scale(1.3,1.3);x.translate(-nx,-452);nene(nx,452);x.restore();cbOn.nene=nx>40&&nx<W-60;neneX=nx}}
   // the beach: wet sand, foam that runs up and back
   const so=streetX()*.85,sw=Math.sin(t/45)*3;
   cb6Caustics(so);
@@ -5226,9 +5408,9 @@ function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
   cbOn.tacos=false;cbOn.carts=false;if(tx0>-1150&&tx0<W+40){const by=476;x.fillStyle='#cfc8bb';x.fillRect(tx0-10,by-2,1026,10);
     cb6TownBack(tx0,by);ferryDock(tx0,by);cafePuerto(tx0+100,by);limeHouse(tx0+144,by);kokomo(tx0+204,by);arteKiosk(tx0+276,by);tacos(tx0+318,by);puenteDewey(tx0+388,by);alcaldiaCB(tx0+544,by);casaMadera(tx0+624,by);casaAzul(tx0+692,by);carritos(tx0+760,by);polvorin(tx0+840,by);aeropuerto(tx0+914,by);gcbTown(tx0,by);cb6TownFront(tx0,by);
     const on=a=>a>20&&a<W-80;cbOn.tacos=on(tx0+318);cbOn.puente=on(tx0+420);cbOn.alcaldia=on(tx0+544);cbOn.carts=on(tx0+760);cbOn.museo=on(tx0+840);cbOn.aero=on(tx0+914);cartLX=tx0+760}else cartLX=-999
-  cbOn.horses=false;{const hx=wrap(1500-so*1.0+t*.15,3600)-160;const ha=Math.min(...[-4200,0,4200].map(k=>cbGap(hx,hx+110,tx0+k-60,tx0+k+1016)));if(hx>-120&&hx<W+40&&ha>0&&mode!=='hurricane'){x.save();x.globalAlpha*=ha;const G=[['#5a3a24','#f4f1ea'],['#f0e8dc','#2b6fd8'],['#2a1a12','#f4f1ea'],['#a8784a','#e8508a']];G.forEach(([c,r],k)=>caballo(hx+k*28,468+(k%2)*3,c,r,t/7+k*1.7,k));x.restore();cbOn.horses=ha>.6&&hx>20&&hx<W-110}}
+  cbOn.horses=false;{const hx=wrap(1500-so*1.0+t*.15,3600)-160,ha=1,hOn=cbLatch('horses',!(hx>-120&&hx<W+40),![-4200,0,4200].some(k=>hx-50<tx0+k+1016&&hx+210>tx0+k-60),hx);if(hx>-120&&hx<W+40&&hOn&&mode!=='hurricane'){x.save();x.globalAlpha*=ha;const G=[['#5a3a24','#f4f1ea'],['#f0e8dc','#2b6fd8'],['#2a1a12','#f4f1ea'],['#a8784a','#e8508a']];G.forEach(([c,r],k)=>caballo(hx+k*28,468+(k%2)*3,c,r,t/7+k*1.7,k));x.restore();cbOn.horses=hx>20&&hx<W-110}}
   // the tank at the water's edge
-  cbOn.tank=false;{const kx=wrap(900-so,2400)-120;if(kx>-110&&kx<W+20&&!inTown(kx)&&!inTown(kx+100)){cbTankSurf(kx,465,0);tanque(kx,465);cbTankSurf(kx,465,1);nlRect(kx-4,427,112,52);cbOn.tank=kx>20&&kx<W-100}}
+  cbOn.tank=false;{const kx=wrap(930-so,2400)-150;if(kx>-130&&kx<W+20&&!inTown(kx)&&!inTown(kx+100)){cbTankSurf(kx,465,0);tanque(kx,465);cbTankSurf(kx,465,1);nlRect(kx-4,427,112,52);cbOn.tank=kx>20&&kx<W-100}}
   // the second tank, rustier, half hidden in the brush behind the tree line
   cbOn.tank2=false;{const kx=wrap(2000-so,2400)-120;if(kx>-90&&kx<W+20&&!inTown(kx)&&!inTown(kx+80)){x.save();x.translate(kx,448);x.scale(.6,.6);tanque(0,0,1);x.restore();
     // the sea is up to its tracks: water over the bottom and foam slapping its sides
@@ -5236,7 +5418,7 @@ function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
   // the third tank, faded green, up on the grass at the back of the beach, with a turquoise-and-blue piece outlined in pink
   cbOn.tank3=false;{const kx=wrap(1450-so,2400)-120;if(kx>-80&&kx<W+20&&!inTown(kx-20)&&!inTown(kx+80)){x.fillStyle='#86b850';cb6Blob(kx+30,479,46,5,7.7);x.fill();x.fillStyle='#a2cc64';cb6Blob(kx+24,477.4,32,2.6,8.3);x.fill();x.save();x.translate(kx,476);x.scale(.58,.58);tanque(0,0,2);x.restore();nlRect(kx-4,452,70,30);cbOn.tank3=kx>20&&kx<W-80}}
   // palms and sea grape along the back of the sand, umbrellas and people
-  for(let i=0;i<3;i++){const px=wrap(i*300+120-so*.7,900)-80;if(px>-80&&px<W+80){const fa=Math.min(1,...[-4200,0,4200].map(k=>{const l=tx0+k-40,r=tx0+k+996;return px<l?(l-px)/70:px>r?(px-r)/70:0}),...(()=>{const dx=wrap(350-off*.55,3000)-130,ex=wrap(700-off*.4,2300)-4;return [cbGap(px-34,px+34,dx-70,dx+150),cbGap(px-34,px+34,ex-20,ex+70)]})());if(fa>.01){x.save();x.globalAlpha*=fa;cb6Palm(px,478,i);x.restore();if(fa>.5)nlOcc(()=>{const tx=px+Math.sin([-.28,.22,-.12][i%3])*110;x.beginPath();x.moveTo(px-3,478);x.lineTo(tx-3,360);x.lineTo(tx+3,360);x.lineTo(px+3,478);x.closePath();x.moveTo(tx+38,358);x.ellipse(tx,358,38,18,0,0,7)})}}}
+  for(let i=0;i<3;i++){const px=wrap(i*300+120-so,900)-80;if(px>-80&&px<W+80){const fa=[-4200,0,4200].some(k=>px+74>tx0+k-40&&px-74<tx0+k+996)?0:1;if(fa>.01){x.save();x.globalAlpha*=fa;cb6Palm(px,478,i);x.restore();if(fa>.5)nlOcc(()=>{const tx=px+Math.sin([-.28,.22,-.12][i%3])*110;x.beginPath();x.moveTo(px-3,478);x.lineTo(tx-3,360);x.lineTo(tx+3,360);x.lineTo(px+3,478);x.closePath();x.moveTo(tx+38,358);x.ellipse(tx,358,38,18,0,0,7)})}}}
   for(let i=0;i<4;i++){const ux=wrap(i*230+40-so,920)-60,k3=wrap(1450-so,2400)-90;if(ux>-40&&ux<W+40&&!inTown(ux)&&Math.abs(ux-k3)>52)sombrillaPlaya(ux,478,i,['#c79a6e','#5a3620','#f0c8a0','#8a5a3a'][i%4])}
   // the wooden beach sign at the back of the sand
   {const px=wrap(560-so,2400)-60;if(px>-50&&px<W+20&&!inTown(px)&&!inTown(px+40))gcbBeachSign(px,478)}
