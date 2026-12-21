@@ -4951,31 +4951,43 @@ function cg8_rbS(px,cx,az){const dy=GROUND-26;if(az){cg8_umb(cx,GROUND-17,11,'#1
 
 function cgLmLit(i,cx){x.fillStyle='#ffd98a';if(i===4){x.beginPath();x.arc(cx,432,8,0,7);x.fill();for(const sd2 of[-1,1]){x.beginPath();x.roundRect(cx+sd2*37-5,382,10,14,[5,5,0,0]);x.fill()}x.fillRect(cx-24,455,48,7)}
   else if(i===10){const L=cx-55,bw=110/8;for(let k=0;k<8;k++)if(hash(k+11)<.6)x.fillRect(L+k*bw+bw/2-3.5,445,7,14);if(XMAS)alcXmas(cx)}
-  else if(i===16){for(let k=0;k<4;k++)if(hash(k+5)<.6){x.beginPath();x.roundRect(cx-35+k*21,453,12,17,[6,6,0,0]);x.fill()}}
+  else if(i===16){for(let k=0;k<4;k++)if(hash(k+5)<.6)x.fillRect(cx-35+k*21,450,12,13)}
   else if(i===1){spr('vit',-6,440,52,62,()=>{x.save();x.shadowColor='#ffd98a';x.shadowBlur=6;for(let r=0;r<3;r++)for(let k=0;k<3;k++)vitral(1+k*13,451+r*16,10,12,r*3+k,1);x.restore()},cx)}
   else if(i===7){cx+=25;x.save();x.translate(cx,500);x.scale(1.35,1.35);x.translate(-cx,-500);x.fillRect(cx-10,483,22,17);x.fillStyle='#9fb4ff';for(const sx of[cx-20,cx+20]){x.beginPath();x.arc(sx,458,2.4,0,7);x.fill()}x.restore()}
   else if(i===19){x.fillRect(cx-11,485,22,15);x.save();x.globalAlpha*=.55;x.fillStyle='#bff0e6';x.fillRect(cx-36,448,22,22);x.fillRect(cx+14,448,22,22);x.restore();spr('pcTxt',-32,428,64,38,()=>{x.save();x.fillStyle='#ff4a52';x.shadowColor='#ff3040';x.shadowBlur=8;x.font='italic 700 8px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Plaza',1,440);x.fillText('Centro',-1,454);x.restore()},cx)}
-  else if(i===27){const L=cx-38;for(let k=0;k<3;k++){const wx=L+8+k*21;if(hash(k+40)<.7){x.beginPath();x.roundRect(wx,450,14,14,[7,7,0,0]);x.fill()}if(hash(k+44)<.6)x.fillRect(wx,479,14,16)}}
+  else if(i===27){const L=cx-46;x.beginPath();x.roundRect(L+31,442,13,18,[6.5,6.5,0,0]);x.fill();x.fillRect(L+2,469,26,7);x.fillRect(L+33,477,4,22);x.fillRect(L+38,477,4,22);for(let k=0;k<3;k++){const wx=L+51+k*12.5;if(hash(k+40)<.7){x.beginPath();x.roundRect(wx,452,8,12,[4,4,0,0]);x.fill()}if(hash(k+44)<.6)x.fillRect(wx,465,8,16)}x.strokeStyle='#e8e2d0';x.lineWidth=.5;x.beginPath();x.moveTo(L+37.5,442);x.lineTo(L+37.5,460);x.moveTo(L+31,451);x.lineTo(L+44,451);for(let k=1;k<4;k++){x.moveTo(L+2+k*6.5,469);x.lineTo(L+2+k*6.5,476)}for(let k=0;k<3;k++){const wx=L+51+k*12.5;x.moveTo(wx+4,454);x.lineTo(wx+4,481);x.moveTo(wx,473);x.lineTo(wx+8,473)}x.stroke()}
   else if(i===13||i===25||i===35)cg8_lit(i,cx)
-  else if(i===32){x.fillRect(cx-5,484,10,16);x.save();x.globalAlpha*=.8;x.beginPath();x.roundRect(cx-27,477,6,14,[3,3,0,0]);x.roundRect(cx-16,477,6,14,[3,3,0,0]);x.fill();x.globalAlpha*=.7;x.beginPath();x.roundRect(cx+9,421,5,10,[2.5,2.5,0,0]);x.roundRect(cx+16,421,5,10,[2.5,2.5,0,0]);x.fill();x.restore()}
+  else if(i===32){x.beginPath();x.roundRect(cx+12,481,12,16,[6,6,0,0]);x.fill();x.save();x.globalAlpha*=.8;x.beginPath();x.roundRect(cx-30,468,6,14,[3,3,0,0]);x.roundRect(cx-19,468,6,14,[3,3,0,0]);x.rect(cx+12,446,6,10);x.fill();x.globalAlpha*=.7;x.beginPath();x.roundRect(cx+9,421,5,10,[2.5,2.5,0,0]);x.roundRect(cx+16,421,5,10,[2.5,2.5,0,0]);x.fill();x.restore()}
   else{for(let r=0;r<8;r++)for(let c=0;c<9;c++)if(hash(r*9+c)<.45)x.fillRect(cx-33+c*7.4,407+r*11,5,5);x.fillRect(cx-28,484,28,16);if(nv_navidad())cg8_gobNV(cx)}}
 // La India: a bronze Taína with open arms on a tiled obelisk, bronze pineapples and fountain jets.
 function india(cx,base){x.fillStyle='#b9b2a2';x.beginPath();x.ellipse(cx,base-3,44,7,0,0,7);x.fill();x.fillStyle='#6fb6d0';x.beginPath();x.ellipse(cx,base-4,40,5,0,0,7);x.fill();
-  x.fillStyle='#e9e2d0';x.fillRect(cx-16,base-20,32,15);
-  for(let r=0;r<3;r++)for(let c=0;c<6;c++){x.fillStyle=(r+c)%2?'#2b6fc4':'#f4f1ea';x.fillRect(cx-15+c*5,base-19+r*4.5,4.6,4.1)}
-  x.fillStyle='#d9cfb8';x.beginPath();x.moveTo(cx-9,base-20);x.lineTo(cx-5,base-92);x.lineTo(cx+5,base-92);x.lineTo(cx+9,base-20);x.fill();
-  x.save();x.beginPath();x.moveTo(cx-9,base-20);x.lineTo(cx-5,base-92);x.lineTo(cx+5,base-92);x.lineTo(cx+9,base-20);x.clip();
-  for(let y=base-26;y>base-92;y-=8){x.fillStyle='#2b6fc4';x.beginPath();x.moveTo(cx,y-3.5);x.lineTo(cx+3,y);x.lineTo(cx,y+3.5);x.lineTo(cx-3,y);x.fill();x.fillStyle='#c9a24a';x.fillRect(cx-10,y+3.6,20,.8)}x.restore();
-  x.fillStyle='#c9bfa6';x.fillRect(cx-8,base-96,16,4);
-  for(const s of[-1,1])pina(cx+s*19,base-21);
-  // the Taína, arms open
-  const B='#6e5232',Hi='#9a7448';x.fillStyle=B;x.beginPath();x.moveTo(cx-5,base-96);x.lineTo(cx-3,base-112);x.lineTo(cx+3,base-112);x.lineTo(cx+5,base-96);x.fill();
-  x.fillStyle=Hi;x.fillRect(cx-4,base-104,8,3);
-  x.strokeStyle=B;x.lineWidth=2.4;x.lineCap='round';x.beginPath();x.moveTo(cx-2.5,base-111);x.lineTo(cx-8,base-117);x.lineTo(cx-12,base-124);x.moveTo(cx+2.5,base-111);x.lineTo(cx+8,base-117);x.lineTo(cx+12,base-124);x.stroke();x.lineCap='butt';
-  x.fillStyle=B;x.beginPath();x.arc(cx,base-116,3.4,0,7);x.fill();x.beginPath();x.moveTo(cx-3.4,base-117);x.quadraticCurveTo(cx-4.5,base-110,cx-3,base-106);x.lineTo(cx+3,base-106);x.quadraticCurveTo(cx+4.5,base-110,cx+3.4,base-117);x.fill();
-  x.fillStyle=Hi;x.beginPath();x.arc(cx-1,base-117,1.2,0,7);x.fill();
-  // fountain jets
-  if(mode!=='hurricane'){x.strokeStyle='#d8f1fbcc';x.lineWidth=1.2;x.beginPath();for(let k=0;k<6;k++){const sx=cx-36+k*14.4,h=10+3*Math.sin(t/8+k);if(Math.abs(sx-cx)<12)continue;x.moveTo(sx,base-5);x.quadraticCurveTo(sx+(cx-sx)*.3,base-5-h*2,sx+(cx-sx)*.5,base-6)}x.stroke()}}
+  x.fillStyle='#a8d6e6';x.beginPath();x.ellipse(cx,base-5,40,3.4,0,Math.PI,7);x.fill();
+  // tall vertical jets around the plinth, behind and in front
+  const jet=(sx,h)=>{x.strokeStyle='#e6f6fbdd';x.lineWidth=1.6;x.beginPath();x.moveTo(sx,base-4);x.lineTo(sx+Math.sin(t/9+sx)*.6,base-4-h);x.stroke();x.fillStyle='#ffffffaa';x.beginPath();x.arc(sx,base-4-h,1.3,0,7);x.fill()};
+  const wet=mode!=='hurricane';if(wet)for(const[q,h]of[[-30,16],[30,15],[-23,22],[23,21]])jet(cx+q,h+2*Math.sin(t/7+q));
+  // square stone plinth with block joints and a ledge
+  const st=['#cdb994','#c2ab82','#d6c4a0'];for(let r=0;r<4;r++)for(let c=0;c<4;c++){x.fillStyle=st[(r*3+c)%3];x.fillRect(cx-18+c*9,base-26+r*5.4,9,5.4)}
+  x.fillStyle='#a8916a';x.fillRect(cx+14,base-26,4,21.6);x.fillStyle='#e6dcc2';x.fillRect(cx-21,base-29,42,3.4);x.fillStyle='#bfae88';x.fillRect(cx-21,base-26,42,1);
+  // the bronze piñas on the plinth's corners (back pair first, a little darker)
+  const pn=(px,py,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(px,py-4.6,3.8,5.2,0,0,7);x.fill();x.strokeStyle='#2e2a22';x.lineWidth=.45;x.beginPath();x.moveTo(px-3,py-7.5);x.lineTo(px+3,py-2);x.moveTo(px+3,py-7.5);x.lineTo(px-3,py-2);x.stroke();
+    x.fillStyle=c;for(const a of[-.7,0,.7]){x.beginPath();x.moveTo(px-1,py-9);x.lineTo(px+Math.sin(a)*5,py-15);x.lineTo(px+1,py-9);x.fill()}};
+  pn(cx-9,base-29,'#4a4436');pn(cx+9,base-29,'#4a4436');pn(cx-17,base-28,'#5e5642');pn(cx+17,base-28,'#5e5642');
+  // tapered obelisk of tan stone blocks
+  const ob=()=>{x.beginPath();x.moveTo(cx-9,base-29);x.lineTo(cx-5.5,base-88);x.lineTo(cx+5.5,base-88);x.lineTo(cx+9,base-29);x.closePath()};
+  x.fillStyle='#c9b48c';ob();x.fill();x.save();ob();x.clip();x.fillStyle='#b19a70';x.fillRect(cx+3,base-90,8,62);
+  x.strokeStyle='#a48c64';x.lineWidth=.45;x.beginPath();for(let y=base-35,r=0;y>base-88;y-=6,r++){x.moveTo(cx-10,y);x.lineTo(cx+10,y);const o=r%2?-2.5:2.5;x.moveTo(cx+o,y);x.lineTo(cx+o,y+6)}x.stroke();x.restore();
+  // dark band and the white capital with its frieze
+  x.fillStyle='#46503f';x.fillRect(cx-6.5,base-91,13,3);x.fillStyle='#ece6d6';x.fillRect(cx-8.5,base-97,17,6);x.fillStyle='#d6cdb8';x.fillRect(cx-8.5,base-92,17,1);
+  x.fillStyle='#8a8272';for(let q=cx-7.5;q<cx+7;q+=3){x.beginPath();x.moveTo(q,base-93.5);x.lineTo(q+1.5,base-95.6);x.lineTo(q+3,base-93.5);x.fill()}
+  // the Taína: slender, dark green-grey bronze, arms open wide
+  const B='#3f463e',Hi='#6a7466';x.fillStyle=B;x.strokeStyle=B;x.lineCap='round';
+  x.lineWidth=2.1;x.beginPath();x.moveTo(cx-.6,base-97);x.lineTo(cx-1.3,base-106);x.moveTo(cx+1.2,base-97);x.lineTo(cx+1.6,base-106);x.stroke();
+  x.beginPath();x.moveTo(cx-2.6,base-106);x.quadraticCurveTo(cx-3.2,base-112,cx-2.4,base-117);x.lineTo(cx+2.4,base-117);x.quadraticCurveTo(cx+3.2,base-112,cx+2.6,base-106);x.fill();
+  x.lineWidth=1.6;x.beginPath();x.moveTo(cx-2,base-116);x.lineTo(cx-8,base-117.5);x.lineTo(cx-14,base-120);x.moveTo(cx+2,base-116);x.lineTo(cx+8,base-118);x.lineTo(cx+13.5,base-121.5);x.stroke();x.lineCap='butt';
+  x.beginPath();x.arc(cx,base-120,2.4,0,7);x.fill();x.beginPath();x.moveTo(cx-1.6,base-121.5);x.quadraticCurveTo(cx-3.6,base-117,cx-2.2,base-113);x.lineTo(cx-1,base-117);x.fill();
+  x.fillStyle=Hi;x.fillRect(cx-1.6,base-115,1.2,8);x.beginPath();x.arc(cx-.8,base-120.6,.9,0,7);x.fill();
+  // front jets, over the plinth
+  if(wet)for(const[q,h]of[[-12,12],[12,13],[0,9]])jet(cx+q,h+1.5*Math.sin(t/6+q))}
 function pina(px,py){x.fillStyle='#7a5a2e';x.beginPath();x.ellipse(px,py-4.5,3.6,5,0,0,7);x.fill();x.strokeStyle='#5a4220';x.lineWidth=.5;x.beginPath();x.moveTo(px-3,py-7);x.lineTo(px+3,py-2);x.moveTo(px+3,py-7);x.lineTo(px-3,py-2);x.stroke();
   x.fillStyle='#4d6a3a';for(const a of[-.6,0,.6]){x.beginPath();x.moveTo(px-1,py-9);x.lineTo(px+Math.sin(a)*5,py-15);x.lineTo(px+1,py-9);x.fill()}}
 // Reloj de flores: a big tilted disc with a cream rim, a ring of planted flowers, bronze relief faces and big red hands.
@@ -4983,17 +4995,18 @@ function reloj(cx,base){x.save();x.translate(cx,base);x.scale(.7,.7);x.translate
 function relojB(cx,base){const cy=base-30,rx=36,ry=24,tl=-.12;
   x.fillStyle='#bfb59f';x.fillRect(cx-6,base-12,12,12);x.fillStyle='#d8cdb4';x.beginPath();x.moveTo(cx-16,base);x.lineTo(cx-8,base-14);x.lineTo(cx+8,base-14);x.lineTo(cx+16,base);x.fill();
   x.save();x.translate(cx,cy);x.rotate(tl);
-  x.fillStyle='#d9c7a2';x.beginPath();x.ellipse(0,3,rx+3,ry+3,0,0,7);x.fill(); // rim's thickness
-  x.fillStyle='#f2e6cc';x.beginPath();x.ellipse(0,0,rx+3,ry+3,0,0,7);x.fill();
-  x.fillStyle='#5f8a4a';x.beginPath();x.ellipse(0,0,rx,ry,0,0,7);x.fill();
-  const F=['#ff6b4a','#ffd23d','#ff9fb8','#ffffff','#e8343a'];for(let k=0;k<60;k++){const a=k/60*6.283,r=.84+(k%3)*.05;x.fillStyle=F[k%F.length];x.beginPath();x.arc(Math.cos(a)*rx*r,Math.sin(a)*ry*r,1.1,0,7);x.fill()}
-  x.strokeStyle='#c9b48a';x.lineWidth=.5;x.beginPath();for(let k=0;k<24;k++){const a=k/24*6.283;x.moveTo(Math.cos(a)*rx*.66,Math.sin(a)*ry*.66);x.lineTo(Math.cos(a)*rx*.95,Math.sin(a)*ry*.95)}x.stroke();
-  x.fillStyle='#6e4a30';x.beginPath();x.ellipse(0,0,rx*.64,ry*.64,0,0,7);x.fill();
-  for(let k=0;k<12;k++){const a=k/12*6.283+.2,r=k<9?.42:.16,fx=Math.cos(a)*rx*r*(k<9?1:1.4),fy=Math.sin(a)*ry*r;x.fillStyle='#8a6444';x.beginPath();x.ellipse(fx,fy,2.6,2.2,0,0,7);x.fill();x.fillStyle='#a07854';x.beginPath();x.ellipse(fx-.6,fy-.6,1.3,1.1,0,0,7);x.fill()}
-  const p=dayC%1,ha=p*6.283*2-1.57,ma=p*6.283*24-1.57;x.lineCap='round';
-  x.strokeStyle='#d62828';x.lineWidth=3;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(ha)*rx*.4,Math.sin(ha)*ry*.4);x.stroke();
-  x.lineWidth=2.2;x.beginPath();x.moveTo(-Math.cos(ma)*4,-Math.sin(ma)*3);x.lineTo(Math.cos(ma)*rx*.7,Math.sin(ma)*ry*.7);x.stroke();x.lineCap='butt';
-  x.fillStyle='#d62828';x.beginPath();x.arc(0,0,2.4,0,7);x.fill();x.restore()}
+  x.fillStyle='#cfc8bc';x.beginPath();x.ellipse(0,4.5,rx+4,ry+4,0,0,7);x.fill(); // the rim's thickness
+  x.fillStyle='#f6f3ec';x.beginPath();x.ellipse(0,0,rx+4,ry+4,0,0,7);x.fill();
+  x.fillStyle='#3f6e34';x.beginPath();x.ellipse(0,0,rx,ry,0,0,7);x.fill();
+  for(let k=0;k<46;k++){const a=k/46*6.283,r=.8+(k%3)*.06;x.fillStyle=k%2?'#5a8f44':'#4b7d3a';x.beginPath();x.ellipse(Math.cos(a)*rx*r,Math.sin(a)*ry*r,2.4,1.3,a+1.2,0,7);x.fill()}
+  x.fillStyle='#d8344a';for(let k=0;k<8;k++){const a=k/8*6.283+.3;x.beginPath();x.arc(Math.cos(a)*rx*.86,Math.sin(a)*ry*.86,1,0,7);x.fill()}
+  x.fillStyle='#aaa69e';x.beginPath();x.ellipse(0,0,rx*.66,ry*.66,0,0,7);x.fill();x.fillStyle='#bdb9b1';x.beginPath();x.ellipse(-2,-2,rx*.6,ry*.58,0,0,7);x.fill();
+  for(let k=0;k<11;k++){const a=k/11*6.283+.35,r=k<8?.44:.17,fx=Math.cos(a)*rx*r*(k<8?1:1.5),fy=Math.sin(a)*ry*r;
+    x.fillStyle='#8f8a80';x.beginPath();x.ellipse(fx,fy+2.2,3,1.4,0,Math.PI,7);x.fill();x.beginPath();x.arc(fx,fy-.4,1.9,0,7);x.fill();x.fillStyle='#d2cec6';x.beginPath();x.arc(fx-.6,fy-1,1,0,7);x.fill()}
+  const p=dayC%1,ha=p*6.283*2-1.57,ma=p*6.283*24-1.57,hand=(a,L,w)=>{const c=Math.cos(a),s=Math.sin(a),ex=c*rx*L,ey=s*ry*L;x.lineWidth=w;x.beginPath();x.moveTo(-c*3,-s*2);x.lineTo(ex*.86,ey*.86);x.stroke();
+    const nx=-s*rx,ny=c*ry,nl=Math.hypot(nx,ny)||1;x.beginPath();x.moveTo(ex,ey);x.lineTo(ex*.8+nx/nl*w*1.3,ey*.8+ny/nl*w*1.3);x.lineTo(ex*.8-nx/nl*w*1.3,ey*.8-ny/nl*w*1.3);x.fill()};
+  x.strokeStyle=x.fillStyle='#d8485a';x.lineCap='round';hand(ha,.45,2.8);hand(ma,.78,2);x.lineCap='butt';
+  x.fillStyle='#b83244';x.beginPath();x.arc(0,0,2.4,0,7);x.fill();x.restore()}
 // Café kiosk in the plaza (green, with a peaked roof and arched lattice) next to the old street clock.
 function kiosco(cx,base){const G='#1f5a3a',G2='#2a6e48';
   x.fillStyle='#d8d0c0';x.fillRect(cx-26,base-4,52,4);
@@ -5033,7 +5046,7 @@ function frutas(px){const y=GROUND-3;x.fillStyle='#f2c12e';x.fillRect(px,y-18,46
   fr(px+26,y-21,4,2.6,'#ffb347');fr(px+32,y-20,3.4,2.4,'#7ac043');
   for(const fx of[px+38,px+43]){fr(fx,y-23,2.6,4,'#c98a2a');x.strokeStyle='#8a5a1a';x.lineWidth=.4;x.beginPath();x.moveTo(fx-2,y-25);x.lineTo(fx+2,y-21);x.moveTo(fx+2,y-25);x.lineTo(fx-2,y-21);x.stroke();x.fillStyle='#4f9a3a';for(const a of[-.5,0,.5]){x.beginPath();x.moveTo(fx-.8,y-26.5);x.lineTo(fx+Math.sin(a)*4,y-32);x.lineTo(fx+.8,y-26.5);x.fill()}}}
 // CIMATEC: the specialized science, math and technology high school, grey and white with a big arched window and red balcony.
-function cimatec(cx,base){const L=cx-46,O='#e8542a',Od='#b83c1c',Wt='#f4f3ee',G='#55677a',T=base-64;
+function cimatec(cx,base){const L=cx-46,O='#d2232e',Od='#a01a22',Wt='#f4f3ee',G='#55677a',T=base-64;
   // left wing
   x.fillStyle=Wt;x.fillRect(L,base-40,30,40);x.fillStyle='#e4e2dc';x.fillRect(L,base-40,30,2);
   x.fillStyle=O;x.fillRect(L,base-38,30,4);x.fillRect(L,base-22,30,4);x.fillStyle=G;x.fillRect(L+2,base-33,26,9);x.fillStyle='#8a9aaa';for(let k=1;k<4;k++)x.fillRect(L+2+k*6.5,base-33,.8,9);
@@ -5097,11 +5110,11 @@ function carrusel(cx,base){const sp=t/40;x.fillStyle='#d9d0bc';x.beginPath();x.e
   for(const[dep,hx,k]of H){const hy=base-20+Math.sin(t/12+k*1.3)*3;x.globalAlpha=dep<0?.75:1;x.fillStyle='#d4af37';x.fillRect(hx-.6,base-44,1.2,40);
     x.fillStyle=['#ffffff','#f4d6a0','#c8a0e0'][k%3];x.beginPath();x.ellipse(hx,hy,6,3.2,0,0,7);x.fill();x.beginPath();x.moveTo(hx+4,hy-1);x.lineTo(hx+7,hy-7);x.lineTo(hx+9,hy-5);x.lineTo(hx+6,hy+1);x.fill();
     x.fillStyle='#e8343a';x.fillRect(hx-2,hy-3.6,4,1.4);x.strokeStyle=x.fillStyle=['#ffffff','#f4d6a0','#c8a0e0'][k%3];x.lineWidth=1.2;x.beginPath();x.moveTo(hx-4,hy+2);x.lineTo(hx-6,hy+6);x.moveTo(hx+3,hy+2);x.lineTo(hx+5,hy+6);x.stroke()}x.globalAlpha=1;
-  for(let k=0;k<12;k++){x.fillStyle=k%2?'#ffd23d':'#d62828';x.beginPath();x.moveTo(cx,base-66);x.lineTo(cx-34+k*68/12,base-46);x.lineTo(cx-34+(k+1)*68/12,base-46);x.fill()}
-  x.fillStyle='#ffd23d';x.fillRect(cx-35,base-47.5,70,3);for(let k=0;k<12;k++){x.fillStyle='#e8343a';x.beginPath();x.ellipse(cx-34+(k+.5)*68/12,base-46,1.6,1,0,0,7);x.fill()}
-  for(let k=0;k<12;k++){x.fillStyle=k%2?'#d62828':'#ffd23d';x.beginPath();x.moveTo(cx-34+k*68/12,base-44);x.lineTo(cx-34+(k+1)*68/12,base-44);x.lineTo(cx-34+(k+1)*68/12,base-41);x.arc(cx-34+(k+.5)*68/12,base-41,68/24,0,Math.PI);x.fill()}
+  for(let k=0;k<12;k++){x.fillStyle=k%2?'#f4e6d6':'#d8343a';x.beginPath();x.moveTo(cx,base-66);x.lineTo(cx-34+k*68/12,base-46);x.lineTo(cx-34+(k+1)*68/12,base-46);x.fill()}
+  x.fillStyle='#d4af37';x.fillRect(cx-35,base-47.5,70,3);for(let k=0;k<12;k++){x.fillStyle='#fff6e0';x.beginPath();x.ellipse(cx-34+(k+.5)*68/12,base-46,1.2,.9,0,0,7);x.fill()}
+  for(let k=0;k<12;k++){x.fillStyle=k%2?'#c42a30':'#d8343a';x.beginPath();x.moveTo(cx-34+k*68/12,base-44);x.lineTo(cx-34+(k+1)*68/12,base-44);x.lineTo(cx-34+(k+1)*68/12,base-41);x.arc(cx-34+(k+.5)*68/12,base-41,68/24,0,Math.PI);x.fill()}
   x.fillStyle='#ffd23d';x.beginPath();x.ellipse(cx,base-4,35,5,0,0,Math.PI);x.fill();x.fillStyle='#d62828';for(let k=0;k<9;k++){x.beginPath();x.arc(cx-30+k*7.5,base-1.5,1,0,7);x.fill()}
-  x.fillStyle='#d4af37';x.beginPath();x.arc(cx,base-67,2.4,0,7);x.fill();x.fillRect(cx-.6,base-74,1.2,6)}
+  x.fillStyle='#d4af37';x.beginPath();x.arc(cx,base-67,2.4,0,7);x.fill();x.fillRect(cx-.6,base-76,1.2,8);x.fillStyle='#f6f2ea';x.beginPath();x.ellipse(cx,base-79,3.6,1.8,0,0,7);x.fill();x.beginPath();x.moveTo(cx+2.4,base-80);x.lineTo(cx+4.4,base-84);x.lineTo(cx+5.6,base-83);x.lineTo(cx+3.6,base-79);x.fill();x.strokeStyle='#f6f2ea';x.lineWidth=.8;x.beginPath();x.moveTo(cx-2.4,base-78);x.lineTo(cx-4,base-75.6);x.moveTo(cx+2,base-78);x.lineTo(cx+3.4,base-75.6);x.stroke()}
 // The green octagonal glorieta beside its pond and iron fence.
 function glorieta(cx,base){x.fillStyle='#6fb6d0';x.beginPath();x.ellipse(cx+46,base-3,24,5,0,0,7);x.fill();x.fillStyle='#ffffff55';x.fillRect(cx+36,base-4,10,1);
   x.strokeStyle='#2f6b3e';x.lineWidth=.8;x.beginPath();x.moveTo(cx+22,base-8);x.lineTo(cx+72,base-8);for(let q=cx+22;q<=cx+72;q+=3){x.moveTo(q,base-10);x.lineTo(q,base-1)}x.stroke();
@@ -7183,7 +7196,7 @@ function sabaloSalto(fx0,wy,ph,s=1,dir=1){const J=52*s*dir,Hh=35*s,ex=fx0+J;
   x.restore();x.restore();return true}
 // La Guancha's sábalos: four spots along the east end and the marina, each leaping every ~3 s, staggered so they take turns
 function pcSabalos(l){for(let i=0;i<4;i++){const P=190,tt=t+i*47,c=Math.floor(tt/P),ph=(tt%P)/66;if(ph>=1.45)continue;
-    const dir=hash(c*5.7+i)<.35?-1:1,fx0=l+[598,708,868,1010][i]+(hash(c*7.3+i)-.5)*30-dir*26,s=1.05+hash(c*3.1+i)*.3;if(fx0<-90||fx0>W+90)continue;
+    const dir=hash(c*5.7+i)<.35?-1:1,s=.55+hash(c*3.1+i)*.12,fx0=l+[598,708,868,1010][i]+(hash(c*7.3+i)-.5)*30-dir*26*s;if(fx0<-90||fx0>W+90)continue;
     if(sabaloSalto(fx0,[474,472,476,470][i],ph,s,dir)){const fx=fx0+ph*52*s*dir;if(fx>40&&fx<W-40)pcOn.sabalo=true}}}
 // Castillo Serrallés up close (from photos): cream Spanish Revival castle with red tile roofs, a tall central tower, arched windows with iron grilles,
 // white balustrades with lamp posts, the red-roofed terrace, cypresses, the pink staircase and the terraced gardens with swirls of red-orange ixora
@@ -7821,10 +7834,10 @@ function rnHbRoll(wx,wy,L,u,haze){const s=L/60,dep=s*(12.4-9.4*Math.sin(Math.PI*
   // the water rolling off the back, and the blow from the blowhole
   const vis=Math.sin(Math.PI*u);if(vis>.25){x.save();x.globalAlpha*=Math.min(1,(vis-.25)*3);x.fillStyle='#ffffffcc';x.beginPath();x.ellipse(wx+dx-2*s,wy+.6,(19*vis)*s,1.3*s,0,0,7);x.fill();x.restore()}
   const bx=wx+dx+(-15*Math.cos(th)+7.8*Math.sin(th))*s;rnHbBlow(bx,wy-1.4*s,s,(u-.16)/.62)}
-function rnHbBreach(wx,wy,L,u,haze,sd){const s=L/60,dx=-16*u*s,rise=Math.sin(Math.PI*Math.min(1,u)),cy=L*(.5-.98*Math.pow(rise,.8)),th=1.12+1.0*u,fl=Math.sin(Math.PI*Math.min(1,u*1.1));
+function rnHbBreach(wx,wy,L,u,haze,sd){const s=L/60,dx=-16*u*s,rise=Math.sin(Math.PI*Math.min(1,u)),cy=L*(.5-.98*Math.pow(rise,.8)),th=1.3-1.0*u,fl=Math.sin(Math.PI*Math.min(1,u*1.1));
   if(u<1)rnHbLay(wx+dx,wy,()=>{x.translate(0,cy);x.rotate(th);rnHbBody(L,fl,true)},haze);
   // the white water as she bursts out, and the huge splash when she crashes back down
-  rnHbSplash(wx+dx-2*s,wy,s*.8,u/.42);rnHbSplash(wx+dx+6*s,wy,s*1.15,(u-.78)/.95);rnHbFoam(wx+dx+4*s,wy,s,(u-.9)/1.6)}
+  rnHbSplash(wx+dx-2*s,wy,s*.8,u/.42);rnHbSplash(wx+dx-8*s,wy,s*1.15,(u-.78)/.95);rnHbFoam(wx+dx-6*s,wy,s,(u-.9)/1.6)}
 function rnHbDive(wx,wy,L,u,haze,sd){const s=L/60;
   // first the arch of the back rolling over, then the flukes rise, hang dripping, and slide under
   if(u<.5){const v=u/.5,dep=s*(11-9*Math.sin(Math.PI*Math.min(1,v*1.2))),th=.05-.7*v;rnHbLay(wx-8*v*s,wy,()=>{x.translate(0,dep+v*6*s);x.rotate(th);rnHbBody(L,0,false)},haze);rnHbBlow(wx-8*v*s-15*s,wy-1.4*s,s,v*1.8-.1)}
@@ -7838,10 +7851,12 @@ function rnYubartas(off,HZ,nw,dw){const P=1500,LEN=640,ph=t%P,cyc=(t/P)|0;if(ph>
   const calf=hash(cyc*4.1)<.8,L=70+hash(cyc*5.3)*10,sd=cyc%7,wy=388+hash(cyc*1.7)*8,wx=140+hash(cyc*2.3)*120-(off-rnWhS.o)*.08,cx=wx+L*.95,cy=wy+5,cl=L*.46;
   const haze=nw>.5?'rgba(20,40,70,.25)':dw>.1?'rgba(255,150,110,'+(.12+dw*.1)+')':'rgba(175,210,230,.16)';
   const on=wx>20&&wx<W-20;
-  // the calf, a little closer and always beside her
+  // the pod swims to the right, the same way the shore scrolls past, so the head leads: the animals are drawn head-left, so mirror them about the mother
+  x.save();x.translate(2*wx,0);x.scale(-1,1);
+  // the calf, a little closer and always beside her (mirrored, it trails just behind her)
   if(calf){if(ph>30&&ph<150)rnHbRoll(cx,cy,cl,(ph-30)/120,haze);else if(ph>190&&ph<300)rnHbRoll(cx,cy,cl,(ph-190)/110,haze);else if(ph>=380&&ph<460){rnHbBreach(cx,cy,cl,(ph-380)/62,haze,sd+3)}else if(ph>=500&&ph<630)rnHbDive(cx-4,cy,cl,(ph-500)/130,haze,sd+3)}
   // mother: two breaths, the breach, then the fluke-up dive
-  if(ph<120)rnHbRoll(wx,wy,L,ph/120,haze);else if(ph>=140&&ph<250)rnHbRoll(wx,wy,L,(ph-140)/110,haze);else if(ph>=270&&ph<430)rnHbBreach(wx,wy,L,(ph-270)/86,haze,sd);else if(ph>=450&&ph<640)rnHbDive(wx,wy,L,(ph-450)/190,haze,sd);
+  if(ph<120)rnHbRoll(wx,wy,L,ph/120,haze);else if(ph>=140&&ph<250)rnHbRoll(wx,wy,L,(ph-140)/110,haze);else if(ph>=270&&ph<430)rnHbBreach(wx,wy,L,(ph-270)/86,haze,sd);else if(ph>=450&&ph<640)rnHbDive(wx,wy,L,(ph-450)/190,haze,sd);x.restore();
   if(on){if(ph>270&&ph<620)rnOn.ballena=true;if(calf&&ph>380&&ph<600)rnOn.ballenato=true}}
 // a wave rolling in, with foam on its lip
 function rnWave(wx,wy,w,ph){const lip=Math.sin(ph)*2;const g=x.createLinearGradient(0,wy-20,0,wy);g.addColorStop(0,'#2a9ab8');g.addColorStop(1,'#1a6a8a');x.fillStyle=g;x.beginPath();x.moveTo(wx-w*1.2,wy);x.quadraticCurveTo(wx-w*.3,wy-17-lip,wx+w*.3,wy-19-lip);x.quadraticCurveTo(wx+w*.62,wy-19,wx+w*.7,wy-12);x.quadraticCurveTo(wx+w*.9,wy-3,wx+w*1.1,wy);x.fill();
@@ -8443,10 +8458,13 @@ function rnV_poste(px,by,h,kind){x.fillStyle='#a8a49a';x.beginPath();x.moveTo(px
   x.strokeStyle='#7a7a7a';x.lineWidth=.9;x.beginPath();x.moveTo(px,by-h+20);x.quadraticCurveTo(px+5,by-h+16,px+10,by-h+17);x.stroke();x.fillStyle='#6a6a6e';x.beginPath();x.ellipse(px+10.5,by-h+17.6,2.6,1.1,0,0,7);x.fill();rnLt(px+10.5,by-h+18.6,16,'#ffe2a8');
   x.fillStyle='#d8d4c8';x.fillRect(px-2.6,by-1.4,5.2,1.4)}
 // the wires that sag from pole to pole, a thick phone bundle under them and a coil of spare cable on one span
-function rnV_cables(P,by,h){x.save();x.lineWidth=.5;x.strokeStyle='#2a2a30';x.beginPath();for(let i=0;i+1<P.length;i++){const a=P[i],b=P[i+1],sg=(b-a)*.07+3;
-    for(const[dy,e]of[[1.6,0],[2.8,1.6],[9.5,3.4]]){const y=by-h+dy,o=dy>5?-1:-6+e*2;x.moveTo(a+o,y);x.quadraticCurveTo((a+b)/2,y+sg*2+e,b+o,y)}}x.stroke();
-  x.lineWidth=1.1;x.strokeStyle='#1e1e22';x.beginPath();for(let i=0;i+1<P.length;i++){const a=P[i],b=P[i+1],sg=(b-a)*.09+4,y=by-h+24;x.moveTo(a,y);x.quadraticCurveTo((a+b)/2,y+sg*2,b,y)}x.stroke();
-  if(P.length>1){const a=P[0],b=P[1],cx=a+(b-a)*.3,cy=by-h+24+((b-a)*.09+4)*.84;x.lineWidth=.6;x.beginPath();for(let k=0;k<3;k++)x.ellipse(cx+k*1.2,cy+2.6,2.4,2.6,0,0,7);x.stroke()}
+function rnV_cables(P,by,h){x.save();x.globalAlpha*=.75;x.lineWidth=.55;x.strokeStyle='#3a3a42';x.beginPath();for(let i=0;i+1<P.length;i++){const a=P[i],b=P[i+1],sg=(b-a)*.03+1.2;
+    // the two power lines from the ends of the crossarms (kept above the rooftops, a gentle sag)
+    for(const o of[-6,6]){const y=by-h+2.4;x.moveTo(a+o,y);x.quadraticCurveTo((a+b)/2+o,y+sg*2,b+o,y)}}x.stroke();
+  // the phone/cable bundle, just under the crossarm, a touch thicker
+  x.lineWidth=.8;x.beginPath();for(let i=0;i+1<P.length;i++){const a=P[i],b=P[i+1],sg=(b-a)*.035+1.5,y=by-h+6;x.moveTo(a,y);x.quadraticCurveTo((a+b)/2,y+sg*2,b,y)}x.stroke();
+  // the coil of spare cable hanging by the first pole
+  if(P.length>1){const a=P[0],cx=a+5,cy=by-h+9;x.lineWidth=.5;x.beginPath();for(let k=0;k<2;k++)x.ellipse(cx+k*1.1,cy,1.8,2,0,0,7);x.stroke()}
   x.restore();rnOn.postes=true}
 
 // ACAI BOWLS on the 413 by the Gulf station: turquoise fascia, a balustrade along the upper terrace, the ochre upstairs, surfboards for rent
@@ -13831,6 +13849,8 @@ function bbFaro(fx,fy){
 // the Cabezas de San Juan headland: dry coastal forest, the lighthouse on top
 function bbCabezas(fx){const fy=372;x.fillStyle='#6f9a72';x.beginPath();x.moveTo(fx-120,fy);x.bezierCurveTo(fx-70,fy-20,fx-40,fy-58,fx+4,fy-60);x.bezierCurveTo(fx+46,fy-60,fx+70,fy-30,fx+130,fy);x.fill();
   x.fillStyle='#5d8a62';x.beginPath();x.moveTo(fx+4,fy-60);x.bezierCurveTo(fx+46,fy-60,fx+70,fy-30,fx+130,fy);x.lineTo(fx+30,fy);x.fill(); // the shaded side
+  x.fillStyle='#6f9a72';x.beginPath();x.moveTo(fx-31,fy-50.5);x.quadraticCurveTo(fx-26,fy-58.6,fx-21,fy-58.6);x.lineTo(fx+4,fy-58.6);x.lineTo(fx+4,fy-52);x.fill(); // the knoll the lighthouse stands on
+  x.fillStyle='#5d8a62';x.beginPath();x.moveTo(fx+4,fy-58.6);x.lineTo(fx+29,fy-58.6);x.quadraticCurveTo(fx+34,fy-58.6,fx+39,fy-52);x.lineTo(fx+4,fy-52);x.fill();
   x.fillStyle='#86b07e';for(let k=0;k<16;k++){const u=k/15,px=fx-100+u*220,top=fy-60+Math.pow(Math.abs(u-.47)*2,1.6)*58;x.beginPath();x.arc(px,top+3,5+hash(k*2.1)*3,0,7);x.fill()}
   x.save();x.translate(fx+4,fy-58);x.scale(1.4,1.4);bbFaro(0,0);x.restore()}
 // El Yunque, far away behind Fajardo: its anvil peaks in the haze
@@ -13839,6 +13859,10 @@ function bbYunqueFar(yx){x.fillStyle='#a9c4cc';x.beginPath();x.moveTo(yx-260,372
 // El Conquistador on its cliff over Las Croabas: the cliff face, the hotel with its terracotta roofs, the casitas down the slope, and the funicular to the marina
 function bbConquistador(cx){const by=372;
   x.fillStyle='#7d9a78';x.beginPath();x.moveTo(cx-150,by);x.bezierCurveTo(cx-110,by-30,cx-80,by-62,cx-50,by-66);x.lineTo(cx+60,by-70);x.bezierCurveTo(cx+90,by-66,cx+110,by-40,cx+150,by);x.fill();
+  // the hotel's levelled hilltop terrace: a lawn at the hotel's base, held up by a low stone wall on the slope side, so the hotel and its palms sit on the ground
+  x.beginPath();x.moveTo(cx-60,by-70);x.lineTo(cx+42,by-70);x.lineTo(cx+42,by-61);x.lineTo(cx-60,by-61);x.fill();
+  x.fillStyle='#c2b49a';x.fillRect(cx-62,by-70.6,3.4,8.4);x.fillStyle='#a89a80';x.fillRect(cx-62,by-67.4,3.4,.6);x.fillRect(cx-62,by-64.6,3.4,.6);x.fillRect(cx-60.6,by-70,.6,2.6);x.fillRect(cx-60.2,by-66.8,.6,2.2);
+  x.fillStyle='#e8dcc4';x.fillRect(cx-62.4,by-71.2,104.4,1.4);
   x.fillStyle='#a08a6c';x.beginPath();x.moveTo(cx+40,by-70);x.lineTo(cx+64,by-68);x.lineTo(cx+78,by-40);x.lineTo(cx+70,by-18);x.lineTo(cx+56,by-30);x.lineTo(cx+50,by-52);x.fill(); // bare cliff face
   x.fillStyle='#8a745a';x.beginPath();x.moveTo(cx+64,by-68);x.lineTo(cx+78,by-40);x.lineTo(cx+70,by-18);x.lineTo(cx+68,by-40);x.fill();
   // main building
@@ -13966,6 +13990,15 @@ function bbKayak(kx,ky,clear,q){bbWake(kx-1,ky,q);
   if(!clear&&nightW()>.2){x.fillStyle='#ff3030';x.fillRect(kx+15,ky-2,1.4,1.4);x.fillStyle='#30ff60';x.fillRect(kx-16,ky-1.6,1.4,1.4)}}
 // El Mosquito, the pirate Roberto Cofresí's sloop, as a ghost ship: one mast with a gaff mainsail and a jib (a sloop, like the real one),
 // tattered see-through sails, a pale skull flag, a green lantern at the stern, mist around the hull, flickering in and out
+let bbGhF=1; // the far ghost ship's fade (it fades away while a boat with people is in its stretch of water)
+function bbGhBusy(sx){const a=sx-55,b=sx+60,hit=(l,r)=>r>a&&l<b;let k;
+  k=bbX(330,1.5)+64;if(hit(k-60,k+60))return 1; // Vieques pontoon tour boat
+  k=bbX(2120,1.3);if(hit(k-24,k+3*52+30))return 1; // Fajardo guided kayaks
+  k=bbX(2700,1);if(hit(k-20,k+3*40+24))return 1; // Laguna Grande kayaks
+  k=bbX(4040,1.5);if(hit(k-44,k+72+2*18+12))return 1; // La Parguera boat and swimmers
+  k=bbX(800,1.7);if(hit(k-28,k+2*66+34))return 1; // Vieques clear kayaks
+  if(typeof nv!=='undefined'&&nv&&nv.e&&nv.e.id==='parranda'&&hit(nv.x-30,nv.x+140))return 1; // the parranda's yola
+  return 0}
 function bbCofresi(sx,sy){const rk=Math.sin(t/20)*.04,fl=.78+.16*Math.sin(t/9)+.06*Math.sin(t/3.1),G='#bdfbe6',GE='#7af0c8';
   {const gw=bbGlow();if(gw>.05){x.save();x.globalCompositeOperation='lighter';for(let k=0;k<14;k++){x.globalAlpha=gw*(1-k/14)*.8;x.fillStyle=k%2?'#5af0ff':'#3ad8ff';x.beginPath();x.ellipse(sx-30-k*9,sy+6+Math.sin(t/6+k)*.8,5+k*.7,1.4,0,0,7);x.fill()}x.restore()}}
   x.save();x.globalCompositeOperation='lighter';x.globalAlpha=fl*.7;glow(sx,sy-34,0,80,'#4affc870','#4affc800');x.restore();
@@ -14100,6 +14133,8 @@ function bbBack(off){const o=off*.5,nw=nightW();bbZ=o;bbOn={};bbNL.length=0;bbMi
   // Fajardo: Las Croabas, then the tall mangrove walls of the channel, then Laguna Grande opens up
   {const cx=bbX(1660,1);if(cx>-250&&cx<W+250){x.save();x.translate(cx,376);x.scale(1.35,1.35);x.translate(-cx,-376);bbCroabas(cx);x.restore()}}
   for(const N of[1930,2250]){const px=bbX(N,1)-160;if(px>-340&&px<W+20){spr('bbTall',0,270,320,112,bbTallTile,px);bbSee('canal',px+160,10)}}
+  // the ghost of Cofresí's sloop El Mosquito, now and then on a dark night: far out by the far shore, small and faint, in its own lane behind every boat with people
+  bbOn.cofresi=false;if(nightW()>.4){const sx=wrap(W+100-t*.3,2600)-100;if(sx>-60&&sx<W+60){bbGhF+=((bbGhBusy(sx)?0:1)-bbGhF)*.05;const cl=v=>Math.max(0,Math.min(1,v)),ga=cl((W+60-sx)/170)*cl((sx+60)/140)*cl((nightW()-.4)/.25)*(.82+.18*Math.sin(t/23))*.9*bbGhF;if(ga>.01){x.save();x.globalAlpha*=ga;x.translate(sx,390);x.scale(.7,.7);bbCofresi(0,0);x.restore()}bbOn.cofresi=ga>.45&&sx>30&&sx<W-50}else bbGhF=1}
   {const kx=bbX(2700,1);if(kx>-200&&kx<W+60){for(let q=0;q<4;q++)bbKayak(kx+q*40,396+q*6,0,q);bbSee('laguna',kx+60,20)}}
   // Vieques: a mangrove cay where the fragatas roost
   {const cx=bbX(1180,1.1);if(cx>-110&&cx<W+110)bbFragataCay(cx,394)}
@@ -14115,8 +14150,6 @@ function bbBack(off){const o=off*.5,nw=nightW();bbZ=o;bbOn={};bbNL.length=0;bbMi
     const at=u=>[Sx+(Tx-Sx)*u,377+69*u-(2.6+8.4*u)*.45];{const[a,b]=at(.66);bbPerson(a,b,.8+.4*.66,5,{w:1,c:'#f4d020',bag:'#e8509a'})}{const[a,b]=at(.8);bbPerson(a,b,.8+.4*.8,3,{c:'#e8343a',p:'#2a3a4a',lamp:'#ff5a4a',pfd:1})}{const[a,b]=at(.92);bbPerson(a,b,.8+.4*.92,2,{w:1,c:'#6cc0ee',bag:'#f4e0b0'})}
     if(nightW()<.5){const[px,py0]=at(.42),py=py0+1;x.fillStyle='#8a7a6a';x.beginPath();x.ellipse(px,py-3,5,3.2,-.2,0,7);x.fill();x.fillStyle='#f4ecd8';x.beginPath();x.arc(px-3.6,py-7.4,1.8,0,7);x.fill();x.fillStyle='#d8a050';x.beginPath();x.moveTo(px-4.6,py-7.6);x.lineTo(px-11,py-4.4);x.lineTo(px-4.6,py-6.4);x.fill();x.fillStyle='#1a1a1e';x.fillRect(px-4.2,py-8,.8,.8)} // a brown pelican resting on the pier
     bbSee('mosquito',Tx,30)}}
-  // the ghost of Cofresí's sloop El Mosquito, now and then on a dark night
-  bbOn.cofresi=false;if(nightW()>.4){const sx=wrap(W+100-t*.3,2600)-100;if(sx>-60&&sx<W+60){const cl=v=>Math.max(0,Math.min(1,v)),ga=cl((W+60-sx)/170)*cl((sx+60)/140)*cl((nightW()-.4)/.25)*(.82+.18*Math.sin(t/23));if(ga>.01){x.save();x.globalAlpha*=ga;bbCofresi(sx,446);x.restore()}bbOn.cofresi=ga>.5&&sx>30&&sx<W-50}}
   // Fajardo: a guided group paddling in single file through the channel
   {const kx=bbX(2120,1.3);if(kx>-240&&kx<W+260){for(let q=0;q<4;q++)bbKayak2(kx+q*52,446+(q%2)*3,1.25,0,q+1,1,q===0);bbSee('guia',kx+40,30)}}
   // La Parguera: the boat out in the bay, swimmers next to it
