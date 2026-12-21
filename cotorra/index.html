@@ -19676,17 +19676,41 @@ function tody(tx,ty){x.fillStyle='#3fbf4a';x.beginPath();x.ellipse(tx,ty,5,4,0,0
   x.fillStyle='#e8343a';x.beginPath();x.ellipse(tx+4,ty+.5,1.8,2,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(tx,ty+2,3,1.5,0,0,7);x.fill();
   x.fillStyle='#e87a3a';x.beginPath();x.moveTo(tx+5.5,ty-3.5);x.lineTo(tx+11,ty-2.5);x.lineTo(tx+5.5,ty-1.8);x.fill();
   x.fillStyle='#1a1a1a';x.beginPath();x.arc(tx+4,ty-4,.9,0,7);x.fill();x.fillStyle='#3fbf4a';x.fillRect(tx-7,ty-1,3,2)}
-// (yq7) Cute coquí: round body, two big shiny eyes that blink, a little smile and blush; when it sings its throat sac puffs in and out.
-function coquiFrog(fx,fy,sing){const bl=((t+Math.round(fy*7))%230)<7;
-  x.fillStyle='#c8874a';x.beginPath();x.ellipse(fx,fy,6,5,0,0,7);x.fill();
-  x.beginPath();x.arc(fx+3,fy-4,4.4,0,7);x.fill();x.fillStyle='#e0a870';x.beginPath();x.ellipse(fx+1,fy+1.6,3.6,2.4,0,0,7);x.fill();
-  for(const[dx,r]of[[1.2,1.9],[5,2.3]]){x.fillStyle='#c8874a';x.beginPath();x.arc(fx+dx,fy-7,r+.6,0,7);x.fill();
-    if(bl){x.strokeStyle='#6a4426';x.lineWidth=.7;x.beginPath();x.arc(fx+dx,fy-7.2,r*.8,.2,Math.PI-.2);x.stroke()}
-    else{x.fillStyle='#fff';x.beginPath();x.arc(fx+dx,fy-7,r,0,7);x.fill();x.fillStyle='#222';x.beginPath();x.arc(fx+dx+.5,fy-6.9,r*.58,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(fx+dx+.9,fy-7.6,r*.25,0,7);x.fill()}}
-  x.strokeStyle='#6a4426';x.lineWidth=.6;x.beginPath();x.arc(fx+5.2,fy-3.6,1.4,.3,1.5);x.stroke();x.fillStyle='#ff8a9a70';x.beginPath();x.ellipse(fx+4.6,fy-2.4,1.4,.8,0,0,7);x.fill();
-  x.fillStyle='#a86a36';x.beginPath();x.arc(fx-5,fy+4,2,0,7);x.arc(fx+5,fy+4,2,0,7);x.fill();x.fillStyle='#e8b880';x.beginPath();x.arc(fx-6.6,fy+5.2,.8,0,7);x.arc(fx+6.6,fy+5.2,.8,0,7);x.fill();
-  if(sing){const r=2.4+1.6*(.5+.5*Math.sin(t/2.6));x.fillStyle='#ffe6c4';x.beginPath();x.arc(fx+6,fy-.4,r,0,7);x.fill();x.fillStyle='#ffffff90';x.beginPath();x.arc(fx+5.4,fy-1.2,r*.35,0,7);x.fill();
-    x.font='700 9px Fredoka,sans-serif';x.fillStyle='#fff6e0';x.textAlign='left';x.fillText('co-quí!',fx+9,fy-10)}
+// (coqui) Coquí (Eleutherodactylus coqui), still cute and round: a little tan frog sitting in 3/4 view, rounded snout, modest bulging golden eyes looking ahead,
+// a darker "W" across the shoulders, pale belly, folded "Z" hind leg and little round toe pads; when it sings its throat sac puffs in and out.
+// The frog itself is cached as two small sprites (eyes open / blinking), so it costs one drawImage a frame; only the sac and the words are live.
+function coquiBody(bl){const B='#bf8a52',D='#8e5f34',L='#f0dcb2',P='#f2d6a2',R='#f8ebcd';x.lineCap='round';x.lineJoin='round';
+  // far eye's lid peeks over the head
+  x.fillStyle=B;x.beginPath();x.arc(2.9,-7.0,1.3+.75,0,7);x.fill();
+  // the far front leg
+  x.strokeStyle='#a5733f';x.lineWidth=1.3;x.beginPath();x.moveTo(1.4,1.5);x.lineTo(1.6,5.2);x.stroke();x.fillStyle='#d9ae78';x.beginPath();x.arc(1,5.8,.6,0,7);x.arc(2.1,5.9,.6,0,7);x.fill();
+  // body: an egg leaning up to a rounded snout
+  x.fillStyle=B;x.beginPath();x.moveTo(-6.6,4.6);x.bezierCurveTo(-8.2,0,-5,-5.4,.8,-6.4);x.bezierCurveTo(4.6,-7.2,8.4,-5,8.2,-2.4);x.quadraticCurveTo(8,-.2,5.6,.8);x.quadraticCurveTo(2.6,5.6,-2,5.6);x.quadraticCurveTo(-5.6,5.8,-6.6,4.6);x.fill();
+  // pale belly and throat
+  x.fillStyle=L;x.beginPath();x.moveTo(5.8,.6);x.quadraticCurveTo(3.4,5.4,-1.6,5.5);x.quadraticCurveTo(.6,2.4,5.8,.6);x.fill();
+  // the darker "W" saddle across the shoulders
+  x.fillStyle='#a5733f';x.beginPath();x.moveTo(-5.2,-2.4);x.quadraticCurveTo(-3.6,-.2,-2.6,-.4);x.quadraticCurveTo(-2,-1.6,-1.4,-1.7);x.quadraticCurveTo(-.8,-.4,0,-.6);x.quadraticCurveTo(1.4,-2.4,1.6,-4.6);x.quadraticCurveTo(.6,-3,-.6,-3.2);x.quadraticCurveTo(-1.4,-3.2,-1.6,-3.8);x.quadraticCurveTo(-2.4,-2.8,-3.6,-3.6);x.closePath();x.fill();
+  // hind leg: thigh, the folded shin and the foot (the frog "Z"), toe pads at the end
+  x.fillStyle=B;x.beginPath();x.ellipse(-3.6,2.2,4,2.7,-.5,0,7);x.fill();x.strokeStyle=D;x.lineWidth=.6;x.beginPath();x.ellipse(-3.6,2.2,4,2.7,-.5,-.6,1.9);x.stroke();
+  x.strokeStyle=B;x.lineWidth=2;x.beginPath();x.moveTo(-.4,3.6);x.lineTo(-6.6,5.4);x.stroke();
+  x.lineWidth=1.3;x.beginPath();x.moveTo(-6.6,5.6);x.lineTo(-2.2,6.6);x.stroke();
+  x.fillStyle=P;x.beginPath();x.arc(-1.6,6,.75,0,7);x.arc(-1.2,7.1,.75,0,7);x.arc(-2.6,7.3,.7,0,7);x.fill();
+  // front leg, near side, with three toe pads
+  x.strokeStyle=B;x.lineWidth=1.6;x.beginPath();x.moveTo(3.6,1.4);x.lineTo(4.4,5.4);x.stroke();
+  x.fillStyle=P;x.beginPath();x.arc(3.4,6,.75,0,7);x.arc(4.6,6.3,.75,0,7);x.arc(5.8,5.9,.75,0,7);x.fill();
+  // eyes: modest bulging golden eyes on top/front of the head under a little lid with a pale rim (so they still read at night), dark pupil set toward the snout (looking ahead), tiny shine
+  for(const[ex,ey,r]of[[2.9,-7.0,1.3],[5.5,-6.1,1.8]]){x.fillStyle=B;x.beginPath();x.arc(ex,ey,r+.6,0,7);x.fill();x.fillStyle=R;x.beginPath();x.arc(ex,ey,r+.32,0,7);x.fill();
+    if(bl){x.fillStyle=B;x.beginPath();x.arc(ex,ey,r+.36,0,7);x.fill();x.strokeStyle=D;x.lineWidth=.55;x.beginPath();x.arc(ex,ey-.1,r*.8,.25,Math.PI-.25);x.stroke()}
+    else{x.fillStyle='#efc257';x.beginPath();x.arc(ex,ey,r,0,7);x.fill();x.fillStyle='#1e140c';x.beginPath();x.arc(ex+r*.3,ey+r*.05,r*.66,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(ex+r*.3+r*.12,ey-r*.3,r*.24,0,7);x.fill()}}
+  // smile, nostril and blush
+  x.strokeStyle='#5e3c20';x.lineWidth=.55;x.beginPath();x.moveTo(8,-1.9);x.quadraticCurveTo(6.6,-.6,4.8,-1.6);x.stroke();
+  x.fillStyle='#5e3c20';x.fillRect(7.4,-4.4,.5,.5);x.fillStyle='#ff8a9a60';x.beginPath();x.ellipse(5.4,-2.4,1.2,.7,0,0,7);x.fill();
+}
+function coquiFrog(fx,fy,sing){const bl=((t+Math.round(fy*7))%230)<7,q=qScale;
+  x.save();x.translate(Math.round(fx*q)/q,Math.round(fy*q)/q);spr('cqF'+(bl?1:0),-9,-10,19,19,()=>coquiBody(bl),0);
+  if(sing){const r=2.2+1.5*(.5+.5*Math.sin(t/2.6));x.fillStyle='#f6e6c6';x.beginPath();x.ellipse(6.2,.4,r*1.05,r*.9,0,0,7);x.fill();x.fillStyle='#ffffffa0';x.beginPath();x.arc(5.6,-.3,r*.33,0,7);x.fill()}
+  x.restore();
+  if(sing){x.font='700 9px Fredoka,sans-serif';x.fillStyle='#fff6e0';x.textAlign='left';x.fillText('co-quí!',fx+9,fy-10)}
 }
 // ── Antojitos raros: frutas, dulces típicos y comida criolla que salen de vez en cuando y valen más ──
 // p = points, w = spawn weight inside the rare pool (the +3 "jackpots" are a bit rarer), n = pop label.
