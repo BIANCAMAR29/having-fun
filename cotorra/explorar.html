@@ -1653,13 +1653,143 @@ function prIcon(g,m,cx,cy,r){const F=(c,f)=>{g.fillStyle=c;g.beginPath();f();g.f
     for(const a of[-2.8,2.8]){E('#ffffff',a,1.6,1.8,1.4);E('#1c1a1c',a,1.8,.8,.8)}T('#ffd23d',[[-1,3.4],[1,3.4],[0,6]]);R('#1c1a1c',-3.6,7.4,7.2,2);g.fillStyle='#ffffff';for(let i=0;i<4;i++)g.fillRect(-3.2+i*1.8,7.4,1,1.2)}
   else{E('#e8343a',0,0,6,6)}
   g.restore()}
-function makeMapCard(nb){const c=document.createElement('canvas'),g=c.getContext('2d'),F='Fredoka,sans-serif',CW=720,CH=1040;c.width=CW;c.height=CH;
-  const bg=g.createLinearGradient(0,0,0,CH);bg.addColorStop(0,'#0c3b2c');bg.addColorStop(1,'#14593f');g.fillStyle=bg;g.fillRect(0,0,CW,CH);
-  g.font='700 60px '+F;g.textBaseline='alphabetic';{const w1=g.measureText('¡Vuela, ').width,w2=g.measureText('Guayaba!').width,l=(CW-w1-w2)/2;g.textAlign='left';g.fillStyle='#ffc23d';g.fillText('¡Vuela, ',l,78);g.fillStyle='#e8343a';g.fillText('Guayaba!',l+w1,78)}
-  g.textAlign='center';g.font='500 26px '+F;g.fillStyle='#bfe8cf';g.fillText('Guayaba por Puerto Rico 💚🇵🇷',CW/2,116);
+// the map card rotates between three designs (0 atardecer, 1 día de playa, 2 fiesta): a fresh pick after every game, never the same
+// design twice in a row, and the same pick while that card is on screen (reopen, share) so it does not flicker
+var mcN=0,mcK=-1,mcV=-1;
+function mcPick(){if(mcK!==mcN||mcV<0){mcK=mcN;let v=Math.floor(Math.random()*3);if(v===mcV)v=(v+1+Math.floor(Math.random()*2))%3;mcV=v}return mcV}
+// per map: an accent colour, the stamp's background, and a little stamp motif from that map (flat shapes in a ±28 box)
+const MCP={rincon:['#ff6f61','#ffd9a0'],culebra:['#14a89a','#bff3ef'],arecibo:['#2a9df4','#cdeeff'],ponce:['#e8343a','#fff1cc'],yunque:['#2f9e4f','#d9f5c9'],biobay:['#1fb5c9','#10204f'],
+  camuy:['#8a5a32','#cdeeff'],sanjuan:['#3d6fa8','#bfe9f8'],caguas:['#c2185b','#ffe3ee'],distrito:['#9b6bff','#1c1238'],mayaguez:['#ffa41b','#e6f7d2'],sabanera:['#c27b3e','#d8f0ff']};
+function mcStamp(g,m,cx,cy,r,ac){const P=MCP[m];if(!P)return;
+  const F=(c,f)=>{g.fillStyle=c;g.beginPath();f();g.fill()},E=(x,y,a,b,c,ro)=>F(c,()=>g.ellipse(x,y,a,b,ro||0,0,7)),R=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},
+    T=(c,pts)=>F(c,()=>{pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath()}),S=(c,w,f)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();f();g.stroke()};
+  const sea=(y,c)=>{R(c||'#3b8fd0',-30,y,60,40);S('#ffffffaa',1.6,()=>{for(const x of[-18,4]){g.moveTo(x,y+6);g.quadraticCurveTo(x+4,y+3,x+8,y+6)}})};
+  const MOT={
+    // Rincón: a humpback's tail going down at sunset
+    rincon(){E(0,4,16,16,'#ffb347');sea(6,'#3b7fc4');E(0,6.5,12,2.2,'#ffc86b99');const k=1.05;g.save();g.scale(k,k);
+      F('#24476b',()=>{g.moveTo(-3.5,9);g.quadraticCurveTo(-1.5,-2,-4.5,-8);g.quadraticCurveTo(-16,-14,-25,-9);g.quadraticCurveTo(-13,-7,0,-4);g.quadraticCurveTo(13,-7,25,-9);g.quadraticCurveTo(16,-14,4.5,-8);g.quadraticCurveTo(1.5,-2,3.5,9);g.closePath()});g.restore();
+      S('#ffffffdd',1.8,()=>{g.ellipse(0,10,11,2.6,0,0,Math.PI)})},
+    // Culebra: a sea turtle swimming
+    culebra(){g.fillStyle='#ffffff99';for(const[x,y,q]of[[16,-18,2.2],[20,-11,1.5],[-19,16,1.8]]){g.beginPath();g.arc(x,y,q,0,7);g.fill()}g.save();g.rotate(-.5);
+      for(const[x,y,a,b,ro]of[[-12,-6,9,3.6,-.6],[12,-6,9,3.6,.6],[-8,11,5,2.6,.7],[8,11,5,2.6,-.7]])E(x,y,a,b,'#3f8a5a',ro);E(0,-16,4.6,5.4,'#5aa36d');
+      E(0,2,11,14,'#7a5a2a');E(0,2,9,12,'#a07a3a');g.fillStyle='#c79a52';for(const[x,y,a,b]of[[0,-4,3.4,3],[0,3,3.6,3.2],[0,10,3,2.6],[-5.5,-.5,2.4,3],[5.5,-.5,2.4,3],[-5.5,7,2.4,2.8],[5.5,7,2.4,2.8]]){g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()}
+      F('#1b1b1b',()=>{g.arc(-2,-18,1,0,7);g.arc(2,-18,1,0,7)});g.restore()},
+    // Arecibo: el faro de Los Morrillos on its rocks
+    arecibo(){sea(14);T('#6b6f78',[[-30,30],[-30,16],[-20,11],[-8,13],[6,10],[20,13],[30,17],[30,30]]);
+      F('#ffe27a77',()=>{g.moveTo(0,-19);g.lineTo(-30,-27);g.lineTo(-30,-13);g.closePath();g.moveTo(0,-19);g.lineTo(30,-27);g.lineTo(30,-13);g.closePath()});
+      R('#fffdf4',-17,0,34,12);R('#d7dde2',-17,10,34,2);R('#9fb3c2',-12,4,4,5);R('#9fb3c2',8,4,4,5);R('#7a5a3a',-2,4,4,8);T('#fffdf4',[[-19,0],[19,0],[15,-3],[-15,-3]]);
+      R('#fffdf4',-4.5,-16,9,14);R('#d7dde2',2,-16,2.5,14);R('#2b3a4a',-6,-18,12,2.5);R('#ffe27a',-3.5,-23,7,5);S('#2b3a4a',1.3,()=>{g.rect(-3.5,-23,7,5)});F('#2b3a4a',()=>{g.arc(0,-23,4.4,Math.PI,0)});F('#2b3a4a',()=>{g.arc(0,-28,1.1,0,7)})},
+    // Ponce: el Parque de Bombas, red and black stripes
+    ponce(){R('#bfe9f8',-30,-30,60,40);R('#9aa3a8',-30,18,60,12);g.save();g.beginPath();g.rect(-20,-6,40,24);g.moveTo(-22,-6);g.lineTo(0,-19);g.lineTo(22,-6);g.closePath();g.clip();
+      for(let i=0;i<9;i++)R(i%2?'#1b1b1b':'#e8343a',-22+i*5,-20,5,40);g.restore();S('#fff6e0',1.4,()=>{g.moveTo(-22,-6);g.lineTo(22,-6)});
+      R('#e8343a',-4,-25,8,6);T('#1b1b1b',[[-6,-25],[6,-25],[0,-30]]);R('#ffc23d',-1,-23,2,3);
+      for(const x of[-13,0,13]){F('#2f7a3a',()=>{g.moveTo(x-3.5,18);g.lineTo(x-3.5,6);g.arc(x,6,3.5,Math.PI,0);g.lineTo(x+3.5,18);g.closePath()})}R('#ffc23d',-22,-7,44,1.6)},
+    // El Yunque: un coquí on a leaf
+    yunque(){E(2,8,27,13,'#4cb860',-.35);S('#3a9a4c',1.4,()=>{g.moveTo(-22,17);g.quadraticCurveTo(2,9,26,-2)});
+      const c='#c9874a',d='#9a5e2e';E(-10,15,6,3,c,.3);E(10,15,6,3,c,-.3);E(0,6,11,9,c);for(const[x,y]of[[-4,8],[4,10],[1,3]])E(x,y,1.8,1.4,d);
+      for(const[x,y]of[[-15,17],[-17,14],[15,17],[17,14],[-7,15],[7,15]])F('#e3a868',()=>g.arc(x,y,1.6,0,7));
+      E(0,-5,10,7,c);for(const s of[-1,1]){F(c,()=>g.arc(s*6,-10,4.6,0,7));F('#1b1b1b',()=>g.arc(s*6,-10,3,0,7));F('#ffffff',()=>g.arc(s*6+1,-11,1,0,7))}
+      S(d,1.2,()=>{g.moveTo(-4,-2);g.quadraticCurveTo(0,0,4,-2)})},
+    // Bio Bay: a kayak on water that glows
+    biobay(){F('#ffffffcc',()=>{for(const[x,y,q]of[[-14,-20,1.1],[6,-24,.9],[18,-14,1.2],[-22,-8,.8],[12,-6,.7]]){g.moveTo(x+q,y);g.arc(x,y,q,0,7)}});
+      R('#14306b',-30,2,60,30);g.save();g.shadowColor='#7ff3ff';g.shadowBlur=6;S('#7ff3ffcc',1.8,()=>{for(const[x,y]of[[-22,10],[-6,18],[8,11],[-16,24],[14,22]]){g.moveTo(x,y);g.quadraticCurveTo(x+4,y-3,x+8,y)}});
+      g.fillStyle='#bffbff';for(const[x,y,q]of[[-12,6,1.6],[-2,8,1.3],[9,7,1.8],[18,9,1.2],[-20,15,1.3],[0,14,1.6],[13,16,1.2],[-8,21,1.1],[4,24,1.5],[20,25,1.1],[-24,22,1]]){g.beginPath();g.arc(x,y,q,0,7);g.fill()}g.restore();
+      E(0,2,17,3.4,'#ffc23d');E(0,1,5,2,'#1b2f55');S('#e8e0c8',1.6,()=>{g.moveTo(-10,-10);g.lineTo(10,8)});E(-10,-10,2,3.6,'#e8e0c8',-.8);E(10,8,2,3.6,'#e8e0c8',-.8);F('#ff6a3d',()=>g.arc(0,-4,3,0,7))},
+    // Camuy: the cave mouth with its stalactites and the river
+    camuy(){R('#7ccc63',-30,-30,60,20);T('#a3825a',[[-30,30],[-30,-12],[-18,-20],[-4,-18],[10,-22],[24,-16],[30,-10],[30,30]]);E(-10,-20,10,4,'#4cb860');E(14,-21,11,4,'#4cb860');
+      F('#2a1a10',()=>{g.moveTo(-17,30);g.lineTo(-17,4);g.bezierCurveTo(-17,-16,17,-16,17,4);g.lineTo(17,30);g.closePath()});
+      g.fillStyle='#a3825a';for(const[x,w,h]of[[-9,3,9],[-3,2.4,6],[3,3,10],[9,2.4,6]]){g.beginPath();g.moveTo(x-w,-11);g.lineTo(x+w,-11);g.lineTo(x,-11+h);g.closePath();g.fill()}
+      T('#a3825a',[[-6,30],[-4,22],[-2,30]]);F('#4fb8e2',()=>{g.moveTo(-17,30);g.quadraticCurveTo(-4,20,0,22);g.quadraticCurveTo(6,24,17,30);g.closePath()})},
+    // San Juan: a garita of El Morro over the sea
+    sanjuan(){sea(10,'#2b7fc0');T('#c98f4e',[[-30,30],[-30,14],[30,8],[30,30]]);S('#b07a3c',1,()=>{for(const y of[19,25]){g.moveTo(-30,y);g.lineTo(30,y-4)}});
+      const s='#e8b86a',d='#c98f4e';T(s,[[-9,12],[9,12],[6,18],[-6,18]]);R(s,-8,-6,16,18);R(d,4,-6,4,18);R('#4a3424',-1.5,-1,3,8);R(s,-10,-9,20,3.5);R(d,-10,-6,20,1.2);
+      F(s,()=>g.arc(0,-9,8,Math.PI,0));F(d,()=>{g.arc(0,-9,8,-Math.PI/2.5,0);g.lineTo(0,-9)});R(s,-1.2,-20,2.4,4);F(s,()=>g.arc(0,-21,2.2,0,7))},
+    // Caguas: the town clock
+    caguas(){R('#7ccc63',-30,20,60,10);for(const[x,c]of[[-20,'#ff5fa2'],[-13,'#ffc23d'],[13,'#ff5fa2'],[20,'#ffc23d']])F(c,()=>g.arc(x,21,2.6,0,7));
+      R('#fff6e0',-10,-8,20,30);R('#efe2c4',5,-8,5,30);T('#c0392b',[[-13,-8],[13,-8],[0,-22]]);R('#7a5a3a',-3,12,6,10);
+      F('#ffffff',()=>g.arc(0,1,7.5,0,7));S('#c2185b',1.6,()=>g.arc(0,1,7.5,0,7));g.fillStyle='#4a3424';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.fillRect(Math.cos(a)*5.6-.5,1+Math.sin(a)*5.6-.5,1,1)}
+      S('#1b1b1b',1.3,()=>{g.moveTo(0,1);g.lineTo(-3.6,-1.4);g.moveTo(0,1);g.lineTo(3,-3.4)})},
+    // Distrito: stage lights over the stage
+    distrito(){const H=[[-15,-17,'#b48cff'],[15,-17,'#ffe27a'],[0,-22,'#ff7ab8']];for(const[x,y,c]of H)F(c+'70',()=>{g.moveTo(x-2,y+2);g.lineTo(x*.15-10,17);g.lineTo(x*.15+10,17);g.lineTo(x+2,y+2);g.closePath()});
+      E(0,17,18,4,'#fff6e055');R('#3a2a5e',-30,17,60,14);R('#ffc23d',-30,16,60,2);for(const[x,y,c]of H){F('#3a3a4a',()=>g.arc(x,y,4.4,0,7));F(c,()=>g.arc(x+x*.06,y+2,2.4,0,7))}
+      g.fillStyle='#ffffffcc';for(const[x,y]of[[-22,-2],[22,-4],[-8,-26],[9,-25]]){g.beginPath();g.arc(x,y,1,0,7);g.fill()}},
+    // Mayagüez: a mango
+    mayaguez(){g.save();g.rotate(.35);const gr=g.createLinearGradient(-14,-12,14,16);gr.addColorStop(0,'#ffd23d');gr.addColorStop(.55,'#ffa41b');gr.addColorStop(1,'#e8433a');
+      F(gr,()=>{g.moveTo(0,-14);g.bezierCurveTo(14,-15,17,2,12,12);g.bezierCurveTo(7,20,-8,20,-12,10);g.bezierCurveTo(-16,0,-12,-13,0,-14)});E(-5,-6,3,5,'#fff3b077',.5);g.restore();
+      S('#6b4a2e',2,()=>{g.moveTo(3,-13);g.quadraticCurveTo(4,-18,2,-21)});F('#3f9e4a',()=>{g.moveTo(3,-18);g.quadraticCurveTo(12,-26,22,-20);g.quadraticCurveTo(12,-14,3,-18)});S('#2f7a3a',1,()=>{g.moveTo(4,-18);g.lineTo(20,-20)})},
+    // Sabanera: the pórtico at the entrance
+    sabanera(){R('#7ccc63',-30,14,60,16);T('#e9cf9a',[[-8,30],[8,30],[5,14],[-5,14]]);const c='#fff1d6',sh='#e6d2ac',t='#c0563a';
+      for(const x of[-20,12]){R(c,x,-6,8,22);R(sh,x+5,-6,3,22);R(c,x-1.5,-8,11,3);T(t,[[x-2,-8],[x+10,-8],[x+4,-13]])}
+      S(c,5,()=>{g.moveTo(-12,-2);g.quadraticCurveTo(0,-16,12,-2)});S(t,2.4,()=>{g.moveTo(-13,-6);g.quadraticCurveTo(0,-21,13,-6)});F(t,()=>{g.moveTo(-5,-13);g.lineTo(0,-20);g.lineTo(5,-13);g.closePath()})}
+  };
+  const D=MOT[m];if(!D)return;g.save();g.translate(cx,cy);g.rotate(-.1);
+  g.fillStyle='#00000033';g.beginPath();g.arc(2,4,r,0,7);g.fill();
+  // a postage-stamp edge: a white scalloped disc with an accent ring and a dashed inner line
+  g.fillStyle='#fffdf4';g.beginPath();for(let i=0;i<36;i++){const a=i*Math.PI/18;g.moveTo(Math.cos(a)*r+3,Math.sin(a)*r);g.arc(Math.cos(a)*r,Math.sin(a)*r,3,0,7)}g.arc(0,0,r,0,7);g.fill();
+  g.strokeStyle=ac;g.lineWidth=4;g.beginPath();g.arc(0,0,r-6,0,7);g.stroke();
+  g.fillStyle=P[1];g.beginPath();g.arc(0,0,r-10,0,7);g.fill();
+  g.save();g.beginPath();g.arc(0,0,r-10,0,7);g.clip();const k=(r-10)/28;g.scale(k,k);g.lineCap='round';try{D()}catch(e){}g.restore();
+  g.setLineDash([3,3]);g.strokeStyle=ac+'99';g.lineWidth=1.4;g.beginPath();g.arc(0,0,r-10,0,7);g.stroke();g.setLineDash([]);g.restore()}
+function makeMapCard(nb){const c=document.createElement('canvas'),g=c.getContext('2d'),F='Fredoka,sans-serif',CW=720,CH=1040;c.width=CW;c.height=CH;const V=mcPick();
+  // card decorations (flat): a seeded random, clouds, palms, a flamboyán, boats, a whale tail, fish, sparkles and confetti
+  let sd=29;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+  const cloud=(cx,cy,s,col)=>{g.fillStyle=col;rr(g,cx-1.55*s,cy-.05*s,3.1*s,.62*s,.31*s);g.fill();g.beginPath();for(const[dx,dy,r]of[[-.8,.05,.5],[-.05,-.2,.72],[.85,.08,.46]]){g.moveTo(cx+dx*s+r*s,cy+dy*s);g.arc(cx+dx*s,cy+dy*s,r*s,0,7)}g.fill()};
+  const palm=(x,y,h,lean,tr,lf)=>{const tx=x+lean,ty=y-h;g.strokeStyle=tr;g.lineCap='round';g.lineWidth=h*.075;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+lean*.15,y-h*.55,tx,ty);g.stroke();
+    g.fillStyle=lf;for(const[a,L]of[[-2.75,.62],[-2.2,.55],[-1.55,.42],[-.95,.55],[-.4,.62],[.25,.5],[2.9,.5]]){const ex=tx+Math.cos(a)*h*L,ey=ty+Math.sin(a)*h*L*.75+h*.16,dx=ex-tx,dy=ey-ty;let nx=dy,ny=-dx;if(ny>0){nx=-nx;ny=-ny}const mx=(tx+ex)/2,my=(ty+ey)/2;
+      g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo(mx+nx*.42,my+ny*.42,ex,ey);g.quadraticCurveTo(mx+nx*.12,my+ny*.12,tx,ty);g.fill()}
+    g.fillStyle=tr;g.beginPath();g.arc(tx,ty+h*.02,h*.04,0,7);g.fill()};
+  const flamboyan=(x,y,s,tr)=>{g.strokeStyle=tr;g.lineCap='round';g.lineWidth=s*.12;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+s*.05,y-s*.5,x-s*.1,y-s*.75);g.moveTo(x+s*.02,y-s*.45);g.quadraticCurveTo(x+s*.3,y-s*.6,x+s*.55,y-s*.72);g.stroke();
+    for(const[col,dy]of[['#b8202b',0],['#e8343a',-s*.05],['#ff6a3d',-s*.12]]){g.fillStyle=col;g.beginPath();for(const[dx,yy,r]of[[-.65,-.78,.26],[-.32,-.9,.32],[.08,-.95,.34],[.45,-.9,.3],[.8,-.8,.24],[-.1,-.8,.3],[.35,-.78,.28]]){const r2=r*s*(dy?(dy<-s*.08?.62:.85):1),cx=x+dx*s,cy=y+yy*s+dy;g.moveTo(cx+r2,cy);g.arc(cx,cy,r2,0,7)}g.fill()}};
+  const boat=(x,y,s,hull,sail)=>{g.fillStyle=hull;g.beginPath();g.moveTo(x-s,y);g.lineTo(x+s,y);g.lineTo(x+s*.7,y+s*.38);g.lineTo(x-s*.7,y+s*.38);g.closePath();g.fill();
+    g.strokeStyle='#6b4a2e';g.lineWidth=Math.max(1.5,s*.08);g.beginPath();g.moveTo(x,y);g.lineTo(x,y-s*1.5);g.stroke();g.fillStyle=sail;g.beginPath();g.moveTo(x+s*.08,y-s*1.45);g.quadraticCurveTo(x+s*.75,y-s*.7,x+s*.9,y-s*.12);g.lineTo(x+s*.08,y-s*.12);g.closePath();g.fill();
+    g.beginPath();g.moveTo(x-s*.08,y-s*1.2);g.lineTo(x-s*.08,y-s*.12);g.lineTo(x-s*.7,y-s*.12);g.closePath();g.fill()};
+  const tail=(x,y,s,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(x-s*.12,y);g.quadraticCurveTo(x-s*.05,y-s*.5,x-s*.15,y-s*.75);g.quadraticCurveTo(x-s*.6,y-s*.95,x-s*.95,y-s*.8);g.quadraticCurveTo(x-s*.5,y-s*.72,x,y-s*.6);
+    g.quadraticCurveTo(x+s*.5,y-s*.72,x+s*.95,y-s*.8);g.quadraticCurveTo(x+s*.6,y-s*.95,x+s*.15,y-s*.75);g.quadraticCurveTo(x+s*.05,y-s*.5,x+s*.12,y);g.closePath();g.fill();
+    g.strokeStyle='#ffffffcc';g.lineWidth=2.4;g.lineCap='round';g.beginPath();g.ellipse(x,y+1,s*.42,s*.1,0,0,Math.PI);g.stroke();for(const d of[-1,1]){g.beginPath();g.moveTo(x+d*s*.5,y-s*.05);g.lineTo(x+d*s*.62,y-s*.22);g.stroke()}};
+  const fish=(x,y,s,col,dir)=>{g.fillStyle=col;g.beginPath();g.ellipse(x,y,s,s*.55,0,0,7);g.moveTo(x-dir*s*.8,y);g.lineTo(x-dir*s*1.6,y-s*.55);g.lineTo(x-dir*s*1.6,y+s*.55);g.closePath();g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(x+dir*s*.45,y-s*.1,s*.17,0,7);g.fill()};
+  const spark=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill()};
+  const confetti=(n,area,keep,cols)=>{const[ax,ay,aw,ah]=area;let k=0;for(let t=0;t<n*8&&k<n;t++){const px=ax+rnd()*aw,py=ay+rnd()*ah;if(keep.some(([a,b,w,h])=>px>a&&px<a+w&&py>b&&py<b+h))continue;k++;
+    g.fillStyle=cols[k%cols.length];g.save();g.translate(px,py);g.rotate(rnd()*3);if(k%3)g.fillRect(-6,-3,12,6);else{g.beginPath();g.arc(0,0,4.5,0,7);g.fill()}g.restore()}};
+
+  if(V===0){const HZ=816,bg=g.createLinearGradient(0,0,0,HZ);bg.addColorStop(0,'#2b1d63');bg.addColorStop(.32,'#6a2a86');bg.addColorStop(.62,'#c93f7c');bg.addColorStop(.84,'#f47a4f');bg.addColorStop(1,'#ffbf52');g.fillStyle=bg;g.fillRect(0,0,CW,HZ);
+  for(let i=0;i<26;i++){const sx=rnd()*CW,sy=rnd()*132;if(sx>120&&sx<600&&sy>24)continue;spark(sx,sy,1.5+rnd()*2.6,'#fff3c4'+(rnd()<.5?'cc':'88'))}
+  {const sx=480,sun=g.createRadialGradient(sx,HZ,60,sx,HZ,230);sun.addColorStop(0,'#ffe08a99');sun.addColorStop(1,'#ffe08a00');g.fillStyle=sun;g.fillRect(0,HZ-240,CW,240);
+    const sd2=g.createLinearGradient(0,HZ-118,0,HZ);sd2.addColorStop(0,'#ffe27a');sd2.addColorStop(1,'#ff8f3d');g.fillStyle=sd2;g.beginPath();g.arc(sx,HZ,118,Math.PI,0);g.fill();
+    g.fillStyle='#ff9d4c';for(const[yy,hh]of[[HZ-34,5],[HZ-20,7],[HZ-8,8]]){g.fillRect(sx-120,yy,240,hh)}}
+  cloud(600,640,26,'#ff9fb0');cloud(668,700,18,'#ffb38a');cloud(150,676,16,'#ff9fb0');cloud(330,648,14,'#ffb0a0');
+  g.strokeStyle='#3b1d4f';g.lineWidth=3;g.lineCap='round';for(const[bx2,by2,s]of[[372,606,9],[396,620,7],[640,596,8]]){g.beginPath();g.moveTo(bx2-s,by2-s*.4);g.quadraticCurveTo(bx2-s*.4,by2-s*.8,bx2,by2);g.quadraticCurveTo(bx2+s*.4,by2-s*.8,bx2+s,by2-s*.4);g.stroke()}
+  {const sea=g.createLinearGradient(0,HZ,0,CH);sea.addColorStop(0,'#2a6f9a');sea.addColorStop(.35,'#1b4f78');sea.addColorStop(1,'#122f55');g.fillStyle=sea;g.fillRect(0,HZ,CW,CH-HZ);
+    {const gl=g.createRadialGradient(480,HZ,10,480,HZ,200);gl.addColorStop(0,'#ffc86b77');gl.addColorStop(1,'#ffc86b00');g.fillStyle=gl;g.save();g.translate(480,HZ);g.scale(1,.35);g.translate(-480,-HZ);g.beginPath();g.arc(480,HZ,200,0,Math.PI);g.fill();g.restore()}
+
+    g.strokeStyle='#ffffff2e';g.lineWidth=2.4;for(const[a,b]of[[60,870],[620,880],[90,990],[640,1000],[300,1030]]){g.beginPath();g.arc(a,b,9,Math.PI*1.15,Math.PI*1.85);g.arc(a+16,b,9,Math.PI*1.15,Math.PI*1.85);g.stroke()}}
+  // El Morro's garita on a rock at the right of the horizon, a palm at the left, both in silhouette
+  {const gx=664,c1='#3a1d4f';g.fillStyle=c1;g.beginPath();g.moveTo(600,HZ+2);g.lineTo(612,HZ-30);g.lineTo(720,HZ-38);g.lineTo(720,HZ+2);g.closePath();g.fill();
+    g.fillRect(gx-17,HZ-74,34,46);g.beginPath();g.moveTo(gx-24,HZ-74);g.lineTo(gx+24,HZ-74);g.lineTo(gx+18,HZ-84);g.lineTo(gx-18,HZ-84);g.closePath();g.fill();g.beginPath();g.arc(gx,HZ-84,15,Math.PI,0);g.fill();g.beginPath();g.arc(gx,HZ-100,4,0,7);g.fill();g.fillStyle='#ffbf52';g.fillRect(gx-3,HZ-68,6,14)}
+  palm(24,HZ+4,210,52,'#3a1d4f','#3a1d4f');palm(-8,HZ+4,140,30,'#3a1d4f','#3a1d4f');}else if(V===1){const HZ=700,SND=906,sky=g.createLinearGradient(0,0,0,HZ);sky.addColorStop(0,'#3fa9e6');sky.addColorStop(.55,'#6cc0ee');sky.addColorStop(1,'#bfe9f8');g.fillStyle=sky;g.fillRect(0,0,CW,HZ);
+  {const sx=46,sy=44;g.fillStyle='#ffe27a55';g.beginPath();g.arc(sx,sy,92,0,7);g.fill();g.fillStyle='#ffd23d';g.beginPath();for(let i=0;i<12;i++){const a=i*Math.PI/6+.13;g.moveTo(sx+Math.cos(a-.12)*58,sy+Math.sin(a-.12)*58);g.lineTo(sx+Math.cos(a)*80,sy+Math.sin(a)*80);g.lineTo(sx+Math.cos(a+.12)*58,sy+Math.sin(a+.12)*58)}g.fill();
+    g.fillStyle='#ffc23d';g.beginPath();g.arc(sx,sy,52,0,7);g.fill();g.fillStyle='#ffe27a';g.beginPath();g.arc(sx-8,sy-8,36,0,7);g.fill()}
+  cloud(652,46,22,'#ffffff');cloud(612,92,13,'#ffffffd0');cloud(80,610,20,'#ffffff');cloud(650,628,24,'#ffffff');cloud(560,672,12,'#ffffffd0');
+  {const sea=g.createLinearGradient(0,HZ,0,SND);sea.addColorStop(0,'#2bb3c9');sea.addColorStop(1,'#17a0b8');g.fillStyle=sea;g.fillRect(0,HZ,CW,SND-HZ+20);g.fillStyle='#1f8fb0';g.fillRect(0,HZ,CW,7);
+    g.strokeStyle='#ffffff66';g.lineWidth=2.6;g.lineCap='round';for(const[a,b]of[[40,740],[640,742],[330,760],[600,880],[40,860]]){g.beginPath();g.arc(a,b,9,Math.PI*1.15,Math.PI*1.85);g.arc(a+16,b,9,Math.PI*1.15,Math.PI*1.85);g.stroke()}
+    boat(612,700,13,'#e8343a','#fffdf4');
+    g.fillStyle='#fffdf4';g.beginPath();g.moveTo(0,SND);for(let xx=0;xx<=CW;xx+=40)g.quadraticCurveTo(xx+20,SND-14,xx+40,SND);g.lineTo(CW,SND+12);g.lineTo(0,SND+12);g.fill();
+    const sand=g.createLinearGradient(0,SND,0,CH);sand.addColorStop(0,'#fbe3a6');sand.addColorStop(1,'#f3cd85');g.fillStyle=sand;g.beginPath();g.moveTo(0,SND+8);for(let xx=0;xx<=CW;xx+=60)g.quadraticCurveTo(xx+30,SND-2,xx+60,SND+8);g.lineTo(CW,CH);g.lineTo(0,CH);g.fill();
+    g.fillStyle='#e9bd72';for(const[a,b]of[[110,1000],[612,1010],[80,950],[660,962],[350,1035]]){g.beginPath();g.ellipse(a,b,5,2.4,0,0,7);g.fill()}
+    // a starfish and a little sand castle
+    spark(118,1020,10,'#ff8a3d');}
+  flamboyan(12,1046,112,'#7a4a2b');palm(690,1036,190,-48,'#8a5a32','#2f9e4f');}else{const bg=g.createLinearGradient(0,0,0,CH);bg.addColorStop(0,'#0f2f5c');bg.addColorStop(.5,'#0f4f6e');bg.addColorStop(1,'#0d6a62');g.fillStyle=bg;g.fillRect(0,0,CW,CH);
+  for(const[x2,y2,r,cl]of[[70,640,110,'#ff5fa2'],[650,700,130,'#ffc23d'],[120,960,120,'#6cc0ee'],[640,990,100,'#7ddc6a'],[360,860,150,'#9b6bff'],[690,40,90,'#ff8a3d'],[30,60,80,'#7ddc6a']]){g.fillStyle=cl+'1c';g.beginPath();g.arc(x2,y2,r,0,7);g.fill()}
+  // banderines: two little strings of festival flags hung from the top corners
+  const flags=(x1,y1,x2,y2,sag,n,o)=>{const P2=t=>[x1+(x2-x1)*t,y1+(y2-y1)*t+sag*4*t*(1-t)];g.strokeStyle='#fff6e0aa';g.lineWidth=2;g.beginPath();for(let i=0;i<=20;i++){const[a,b]=P2(i/20);i?g.lineTo(a,b):g.moveTo(a,b)}g.stroke();
+    const cols=['#e8343a','#ffc23d','#6cc0ee','#7ddc6a','#ff5fa2','#ff8a3d','#ffffff'];for(let i=0;i<n;i++){const t0=(i+.12)/n,t1=(i+.88)/n,[a0,b0]=P2(t0),[a1,b1]=P2(t1),[am,bm]=P2((t0+t1)/2);g.fillStyle=cols[(i+o)%cols.length];g.beginPath();g.moveTo(a0,b0);g.lineTo(a1,b1);g.lineTo(am,bm+20);g.closePath();g.fill()}};
+  flags(-6,4,128,10,30,5,0);flags(592,10,726,4,30,5,3);flags(-6,596,150,580,24,5,2);flags(570,580,726,596,24,5,5);}
+  g.font='700 60px '+F;g.textBaseline='alphabetic';{const w1=g.measureText('¡Vuela, ').width,w2=g.measureText('Guayaba!').width,l=(CW-w1-w2)/2;g.textAlign='left';g.lineJoin='round';if(V===0){g.strokeStyle='#2b1d63';g.lineWidth=10;}else if(V===1){g.strokeStyle='#0c3b2c';g.lineWidth=10;}else{g.strokeStyle='#0f2f5c';g.lineWidth=8;}g.strokeText('¡Vuela, ',l,78);g.strokeText('Guayaba!',l+w1,78);g.fillStyle='#ffc23d';g.fillText('¡Vuela, ',l,78);g.fillStyle='#e8343a';g.fillText('Guayaba!',l+w1,78)}
+  g.textAlign='center';g.font='500 26px '+F;if(V===0){g.fillStyle='#ffd6ea';}else if(V===1){g.lineJoin='round';g.strokeStyle='#0c3b2c';g.lineWidth=6;g.strokeText('Guayaba por Puerto Rico 💚🇵🇷',CW/2,116);g.fillStyle='#fff6e0';}else{g.fillStyle='#bff0ff';}g.fillText('Guayaba por Puerto Rico 💚🇵🇷',CW/2,116);
   // the sea panel
-  const MX=24,MY=140,MW=672,MHt=420;g.save();rr(g,MX,MY,MW,MHt,28);g.clip();const sg=g.createLinearGradient(0,MY,0,MY+MHt);sg.addColorStop(0,'#bfe9f8');sg.addColorStop(1,'#86d0ee');g.fillStyle=sg;g.fillRect(MX,MY,MW,MHt);
+  const MX=24,MY=140,MW=672,MHt=420;g.save();rr(g,MX,MY,MW,MHt,28);g.clip();const sg=g.createLinearGradient(0,MY,0,MY+MHt);if(V===0){sg.addColorStop(0,'#cdf1ff');sg.addColorStop(1,'#6cc0ee');}else if(V===1){sg.addColorStop(0,'#d6f5ff');sg.addColorStop(1,'#7fd0f0');}else{sg.addColorStop(0,'#c9f2ff');sg.addColorStop(1,'#6cc0ee');}g.fillStyle=sg;g.fillRect(MX,MY,MW,MHt);
   g.strokeStyle='#ffffff8c';g.lineWidth=3;g.lineCap='round';for(const[a,b]of[[60,196],[140,166],[186,530],[470,535],[612,514]]){g.beginPath();g.arc(a,b,9,Math.PI*1.15,Math.PI*1.85);g.arc(a+16,b,9,Math.PI*1.15,Math.PI*1.85);g.stroke()}
+if(V===0){  boat(566,500,15,'#e8343a','#fffdf4');}else if(V===1){  boat(566,500,15,'#ff8a3d','#fffdf4');}else{  boat(566,500,15,'#9b6bff','#ffc23d');}tail(122,188,30,'#3f6f95');fish(430,514,7,'#ff8a3d',1);fish(452,526,5.5,'#ffc23d',1);fish(214,545,6,'#ff5fa2',-1);
+  g.strokeStyle='#ffffffb0';g.lineWidth=2.4;g.lineCap='round';for(const[a,b]of[[546,514],[530,524]]){g.beginPath();g.moveTo(a,b);g.lineTo(a+22,b);g.stroke()}
   g.font='italic 500 19px '+F;g.fillStyle='#4a9ac0';g.fillText('Océano Atlántico',CW/2+176,172);g.fillText('Mar Caribe',CW/2-40,540);
   const k=300,X0=96,Y0=352,P=(lon,lat)=>prXY(lon,lat,X0,Y0,k);
   // Isla de Mona is ~70 km west of Rincón, off the card: it goes in a small inset box at true scale (bottom left)
@@ -1685,9 +1815,12 @@ function makeMapCard(nb){const c=document.createElement('canvas'),g=c.getContext
   g.save();isl(PR_MONA,0,null,0,MO);g.clip();isl(PR_MONA,0,'#a5c76d',6,MO);g.restore();
   g.save();isl(PR_VQ,0,null,0);g.clip();g.fillStyle='#78c862';sb([[-65.56,18.105],[-65.45,18.118],[-65.36,18.135],[-65.30,18.14],[-65.36,18.15],[-65.47,18.14]]);g.fill();g.restore();
   g.save();isl(PR_MAIN,0,null,0);g.clip();
+  if(V===2){  for(const[col,lo,la,r]of[['#ffa878',-67.17,18.2,120],['#ffd84f',-66.45,17.96,150],['#e8f05a',-66.7,18.47,130],['#5fe0c0',-66.12,18.46,95],['#c3a6ff',-65.68,18.2,105]]){const[a,b]=P(lo,la),gr=g.createRadialGradient(a,b,r*.35,a,b,r);gr.addColorStop(0,col);gr.addColorStop(1,col+'00');g.fillStyle=gr;g.beginPath();g.arc(a,b,r,0,7);g.fill()}}
+  if(V!==2){
   // the dry south coast, drier still from Guánica to Cabo Rojo
   g.fillStyle='#a6d36e';sb([[-67.25,18.02],[-67.05,18.04],[-66.85,18.045],[-66.62,18.03],[-66.4,18.01],[-66.2,17.995],[-66.0,18.0],[-65.86,17.98],[-65.86,17.88],[-67.25,17.87]]);g.fill();g.fillStyle='#c4d87e';sb([[-67.25,18.075],[-67.14,18.055],[-67.0,18.0],[-66.88,17.985],[-66.84,17.95],[-66.95,17.9],[-67.25,17.89]]);g.fill();
   g.fillStyle='#d8d692';sb([[-67.25,18.0],[-67.16,17.995],[-67.15,17.96],[-67.18,17.92],[-67.25,17.92]]);g.fill();
+  }
   // las Salinas de Cabo Rojo, pink
   el(-67.198,17.958,5,2.6,'#f7d5d5',-.3);el(-67.188,17.962,2.4,1.5,'#ffffff',-.3);
   // the Cordillera Central (Maricao → Jayuya → Aibonito → Cayey) and the Sierra de Luquillo: soft flat bands, foothills then the range
@@ -1718,31 +1851,32 @@ function makeMapCard(nb){const c=document.createElement('canvas'),g=c.getContext
   // the little ones get their names in small italics
   {g.font='italic 500 13px '+F;g.fillStyle='#3a86ae';const[a,b]=P(-67.485,18.385);g.textAlign='left';g.fillText('Desecheo',Math.max(MX+8,a-14),b+18);
     const[c2,d2]=P(-65.40,18.13);g.textAlign='center';g.fillText('Vieques',c2+34,d2-17)}
-  g.restore();g.strokeStyle='#ffc23d';g.lineWidth=5;rr(g,MX,MY,MW,MHt,28);g.stroke();
+  g.restore();if(V===0){g.strokeStyle='#ffc23d';g.lineWidth=6;rr(g,MX,MY,MW,MHt,28);g.stroke();g.strokeStyle='#ff9fb066';g.lineWidth=3;rr(g,MX-6,MY-6,MW+12,MHt+12,33);}else if(V===1){g.strokeStyle='#ffffff';g.lineWidth=8;rr(g,MX,MY,MW,MHt,28);g.stroke();g.strokeStyle='#ffc23d';g.lineWidth=4;rr(g,MX+5,MY+5,MW-10,MHt-10,24);}else{g.lineWidth=7;rr(g,MX,MY,MW,MHt,28);{const bd=g.createLinearGradient(MX,0,MX+MW,0);for(const[t,cl]of[[0,'#ff5fa2'],[.25,'#ffc23d'],[.5,'#7ddc6a'],[.75,'#6cc0ee'],[1,'#9b6bff']])bd.addColorStop(t,cl);g.strokeStyle=bd}}g.stroke();
   // little compass
   {const cx=MX+MW-38,cy=MY+44;g.fillStyle='#ffffffcc';g.beginPath();g.arc(cx,cy,18,0,7);g.fill();g.fillStyle='#e8343a';g.beginPath();g.moveTo(cx,cy-14);g.lineTo(cx+5,cy+2);g.lineTo(cx-5,cy+2);g.fill();g.fillStyle='#0c3b2c';g.font='700 14px '+F;g.fillText('N',cx,cy+14)}
   // the pins: stems first, then the heads, then the names
   const L=Object.keys(PRGEO).filter(m=>MAPS.includes(m)),seen=m=>!!PG.maps[m]||m===place,pins=L.map(m=>{const[a,b]=P(...PRGEO[m]),o=PRPIN[m]||[0,-40,'n'];return{m,a,b,hx:a+o[0],hy:b+o[1],d:o[2],v:seen(m),cur:m===place}});
-  for(const p of pins){g.strokeStyle=p.v?'#0c3b2c':'#7a8a90';g.lineWidth=2.4;g.beginPath();g.moveTo(p.a,p.b);g.lineTo(p.hx,p.hy);g.stroke();g.fillStyle=p.v?'#e8343a':'#7a8a90';g.beginPath();g.arc(p.a,p.b,4.2,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.4;g.stroke()}
+  for(const p of pins){g.strokeStyle=p.v?'#0c3b2c':'#7a8a90';g.lineWidth=2.4;g.beginPath();g.moveTo(p.a,p.b);g.lineTo(p.hx,p.hy);g.stroke();if(V<2){g.fillStyle=p.v?'#e8343a':'#7a8a90';}else{g.fillStyle=p.v?['#e8343a','#ff8a3d','#ff5fa2','#9b6bff','#2a9df4','#1fae7a'][MAPS.indexOf(p.m)%6]:'#7a8a90';}g.beginPath();g.arc(p.a,p.b,4.2,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.4;g.stroke()}
   for(const p of pins.sort((u,v)=>u.cur-v.cur)){const r=p.cur?27:22;if(p.cur){const gl=g.createRadialGradient(p.hx,p.hy,r,p.hx,p.hy,r+20);gl.addColorStop(0,'#ffe27acc');gl.addColorStop(1,'#ffe27a00');g.fillStyle=gl;g.beginPath();g.arc(p.hx,p.hy,r+20,0,7);g.fill()}
-    g.fillStyle=p.v?'#fffdf4':'#e4ebee';g.beginPath();g.arc(p.hx,p.hy,r,0,7);g.fill();g.strokeStyle=p.cur?'#ffc23d':p.v?'#e8343a':'#a8b4ba';g.lineWidth=p.cur?6:4;g.stroke();
+    g.fillStyle=p.v?'#fffdf4':'#e4ebee';g.beginPath();g.arc(p.hx,p.hy,r,0,7);g.fill();if(V<2){g.strokeStyle=p.cur?'#ffc23d':p.v?'#e8343a':'#a8b4ba';}else{const PC=['#e8343a','#ff8a3d','#ff5fa2','#9b6bff','#2a9df4','#1fae7a','#e8343a','#ff8a3d','#ff5fa2','#9b6bff','#2a9df4','#1fae7a'];g.strokeStyle=p.cur?'#ffc23d':p.v?PC[MAPS.indexOf(p.m)%PC.length]:'#a8b4ba';}g.lineWidth=p.cur?6:4;g.stroke();
     g.save();if(!p.v){g.globalAlpha=.62;if('filter'in g)g.filter='grayscale(.8)'}prIcon(g,p.m,p.hx,p.hy,r-(p.cur?3:2));g.restore()}
   for(const p of pins){const n=MAPN[p.m]||p.m,r=p.cur?27:22;g.font=(p.cur?'700 21px ':'600 18px ')+F;g.textBaseline='middle';let tx=p.hx,ty=p.hy;
     if(p.d==='n'){ty-=r+14;g.textAlign='center'}else if(p.d==='s'){ty+=r+14;g.textAlign='center'}else if(p.d==='w'){tx-=r+7;g.textAlign='right'}else{tx+=r+7;g.textAlign='left'}
     g.lineJoin='round';g.strokeStyle='#ffffffee';g.lineWidth=5;g.strokeText(n,tx,ty);g.fillStyle=p.cur?'#0c3b2c':p.v?'#1d5a43':'#7a8a90';g.fillText(n,tx,ty)}
+  const AC=(MCP[place]||[])[0];if(AC)mcStamp(g,place,MX+30,MY+12,40,AC);
   g.textBaseline='alphabetic';
   // below the map: a record ribbon, Guayaba, her score and the map name
-  let y0=nb?600:628;if(nb){g.font='700 30px '+F;const s='🏆 ¡Récord nuevo!',w=g.measureText(s).width+48;g.fillStyle='#e8343a';rr(g,CW/2-w/2,y0-30,w,50,25);g.fill();g.fillStyle='#fff6e0';g.textAlign='center';g.fillText(s,CW/2,y0+5);y0+=40}
+  if(V===0){if(nb)confetti(70,[0,0,CW,CH],[[110,18,500,112],[20,134,680,432],[196,560,328,66],[60,640,250,220],[360,650,250,240],[130,900,460,80],[150,985,420,40]],['#ffc23d','#6cc0ee','#ff5fa2','#7ddc6a','#fff6e0','#ff8a3d']);}else if(V===1){if(nb)confetti(60,[0,0,CW,700],[[110,18,500,112],[20,134,680,432],[196,560,328,66],[60,640,250,220],[360,650,250,240],[130,900,460,80],[150,985,420,40]],['#ffc23d','#e8343a','#ff5fa2','#7ddc6a','#ffffff','#ff8a3d','#9b6bff']);}else{if(nb){confetti(90,[0,0,CW,CH],[[110,18,500,112],[20,134,680,432],[196,560,328,66],[60,640,250,220],[360,650,250,240],[130,900,460,80],[150,985,420,40]],['#ffc23d','#6cc0ee','#ff5fa2','#7ddc6a','#fff6e0','#ff8a3d','#e8343a']);for(const[x2,y2,r]of[[180,592,13],[540,588,11],[214,622,7],[508,624,8]])spark(x2,y2,r,'#ffe27a')}}let y0=nb?600:628;if(nb){g.font='700 30px '+F;const s='🏆 ¡Récord nuevo!',w=g.measureText(s).width+48;g.fillStyle='#e8343a';rr(g,CW/2-w/2,y0-30,w,50,25);g.fill();g.fillStyle='#fff6e0';g.textAlign='center';g.fillText(s,CW/2,y0+5);y0+=40}
   {const sx=x,sb=bird,sbs=bs,sst=st;try{x=g;bird={y:0,v:0,a:-.15};bs=1;st='ready';g.save();g.translate(176,y0+130);g.scale(3.3,3.3);g.translate(-BX,0);drawBird();g.restore()}catch(e){}finally{x=sx;bird=sb;bs=sbs;st=sst}}
   g.textAlign='center';g.font='700 118px '+F;g.lineJoin='round';g.lineWidth=12;g.strokeStyle='#0c3b2c';g.strokeText(score,480,y0+150);g.fillStyle='#ffc23d';g.fillText(score,480,y0+150);
-  g.font='600 30px '+F;g.fillStyle='#fff6e0';g.fillText('pts en '+(MAPN[place]||place),480,y0+196);g.font='500 24px '+F;g.fillStyle='#bfe8cf';g.fillText('Récord: '+best+(mode==='hurricane'?' · Huracán 🌀':''),480,y0+232);
-  {const n=MAPS.filter(seen).length,yy=CH-100;g.font='600 26px '+F;g.fillStyle='#fff6e0';g.fillText('🗺️ '+n+' de '+MAPS.length+' mapas visitados',CW/2,yy);
-    const bw=420,bx=(CW-bw)/2;g.fillStyle='#ffffff22';rr(g,bx,yy+14,bw,12,6);g.fill();g.fillStyle='#ffc23d';rr(g,bx,yy+14,Math.max(12,bw*n/MAPS.length),12,6);g.fill()}
-  g.font='500 22px '+F;g.fillStyle='#ffc23d';g.fillText(shareURL().replace(/^https?:\/\//,''),CW/2,CH-26);return c}
+  g.font='600 30px '+F;if(V===0){g.lineJoin='round';g.strokeStyle='#1b2f55';g.lineWidth=7;g.strokeText('pts en '+(MAPN[place]||place),480,y0+196);}else if(V===1){g.lineJoin='round';g.strokeStyle='#0c3b2c';g.lineWidth=6;g.strokeText('pts en '+(MAPN[place]||place),480,y0+196);}else{}g.fillStyle='#fff6e0';g.fillText('pts en '+(MAPN[place]||place),480,y0+196);g.font='500 24px '+F;if(V===0){g.fillStyle='#ffd6a8';}else if(V===1){g.fillStyle='#e9fbff';}else{g.fillStyle='#bff0ff';}g.fillText('Récord: '+best+(mode==='hurricane'?' · Huracán 🌀':''),480,y0+232);
+  {const n=MAPS.filter(seen).length,yy=CH-100;g.font='600 26px '+F;if(V===1){g.fillStyle='#0c3b2c';}else{g.fillStyle='#fff6e0';}g.fillText('🗺️ '+n+' de '+MAPS.length+' mapas visitados',CW/2,yy);
+    const bw=420,bx=(CW-bw)/2;if(V===0){g.fillStyle='#ffffff26';rr(g,bx,yy+14,bw,12,6);g.fill();g.fillStyle='#ffc23d';}else if(V===1){g.fillStyle='#0c3b2c26';rr(g,bx,yy+14,bw,12,6);g.fill();g.fillStyle='#e8343a';}else{g.fillStyle='#ffffff22';rr(g,bx,yy+14,bw,12,6);g.fill();{const bgr=g.createLinearGradient(bx,0,bx+bw,0);for(const[t,cl]of[[0,'#ff5fa2'],[.33,'#ffc23d'],[.66,'#7ddc6a'],[1,'#6cc0ee']])bgr.addColorStop(t,cl);g.fillStyle=bgr}}if(AC&&V<2)g.fillStyle=AC;rr(g,bx,yy+14,Math.max(12,bw*n/MAPS.length),12,6);g.fill()}
+  g.font='500 22px '+F;if(V===1){g.font='600 22px '+F;g.fillStyle='#b8202b';}else{g.fillStyle='#ffc23d';}g.fillText(shareURL().replace(/^https?:\/\//,''),CW/2,CH-26);return c}
 function openPMap(){const S=document.getElementById('pmap'),C=document.getElementById('pmc');if(!S||!C)return;let cv2=null;try{cv2=makeMapCard(evtNB)}catch(e){console.error(e)}if(!cv2)return;cv2.setAttribute('role','img');cv2.setAttribute('aria-label','Mapa de Puerto Rico con los mapas que Guayaba ha visitado');C.replaceChildren(cv2);S.hidden=false;try{document.getElementById('pmsh').focus({preventScroll:true})}catch(e){}}
 function closePMap(){const S=document.getElementById('pmap');if(S&&!S.hidden){S.hidden=true;const b=document.getElementById('mapb');if(b&&!b.hidden)b.focus({preventScroll:true})}}
 // at game over: remember whether it was a record; a new record of 10+ opens the map card by itself (once, a moment later)
-function evtOver(nb){evtNB=!!(nb&&score>0);const b=document.getElementById('mapb');if(b)b.hidden=!(score>0);
+function evtOver(nb){mcN++;evtNB=!!(nb&&score>0);const b=document.getElementById('mapb');if(b)b.hidden=!(score>0);
   if(b){b.classList.toggle('nbg',evtNB);b.textContent=evtNB?'🏆 Mapa del récord':'🗺️ Mapa'}}
 {const S=document.getElementById('pmap'),B=document.getElementById('mapb'),SH=document.getElementById('pmsh');
   if(S){S.addEventListener('pointerdown',e=>e.stopPropagation());S.addEventListener('click',e=>{if(e.target===S||e.target.closest('.shx'))closePMap()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.hidden)closePMap()},true)}
