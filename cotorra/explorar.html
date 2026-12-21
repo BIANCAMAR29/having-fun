@@ -4011,6 +4011,8 @@ function cayTetas(off,dw){const o=off*1.6,u=wrap(8261-o+W*.5+1000,CAYP)-W*.5-100
 // ---- the ground strip: plaza granite in the town, the shoulder of PR-184 in Guavate, grass by the autopista
 function cayStreet(base){const seg=(a0,a1,fn)=>{const a=Math.max(-20,base+a0),b=Math.min(W+20,base+a1);if(b>a)fn(a,b)};
   seg(0,CAYTOWN,(a,b)=>{nlBox(a,484,b-a,16,'#c4c4be');x.fillStyle='#d6d6d0';x.fillRect(a,484,b-a,2);x.fillStyle='#00000014';const i0=Math.ceil((a-base)/18),i1=Math.floor((b-base)/18);for(let i=i0;i<=i1;i++)x.fillRect(base+i*18,486,.7,12);x.fillStyle='#f0efe8';x.fillRect(a,498,b-a,2)});
+  seg(837,4052,(a,b)=>{x.fillStyle='#c27458';x.fillRect(a,486,b-a,12);x.fillStyle='#d08a70';x.fillRect(a,486,b-a,1);x.fillStyle='#a85e46';x.fillRect(a,491.6,b-a,.6);x.fillRect(a,497.2,b-a,.8);
+    const i0=Math.ceil((a-base)/7),i1=Math.floor((b-base)/7);for(let i=i0;i<=i1;i++){x.fillRect(base+i*7,486,.6,5.6);x.fillRect(base+i*7+3.5,492.2,.6,5)}});
   seg(CAYTOWN,CAYGUA,(a,b)=>{nlBox(a,484,b-a,16,'#7a7a74');x.fillStyle='#8e8c84';x.fillRect(a,484,b-a,2);x.fillStyle='#f2c81e';x.fillRect(a,497,b-a,1.2)});
   seg(CAYGUA,CAYP,(a,b)=>{nlBox(a,484,b-a,16,'#6aae4c');x.fillStyle='#7cc552';x.fillRect(a,484,b-a,2);x.fillStyle='#e8e4da';x.fillRect(a,497,b-a,3)})}
 // ---- small helpers
@@ -4057,7 +4059,14 @@ function cayVioleta(px,by){const G=by-4,x0=px+10,w=150,h=74,top=G-h;
   // the violet uplight: a wash rising from the sidewalk on the pilasters only (the windows keep their frames)
   nlLit(()=>{for(let i=0;i<=5;i++){const wx=x0+i*(w-6)/5,g=x.createLinearGradient(0,G,0,top);g.addColorStop(0,'rgba(190,90,255,.55)');g.addColorStop(.6,'rgba(170,80,240,.18)');g.addColorStop(1,'rgba(170,80,240,0)');x.fillStyle=g;x.fillRect(wx,top,6,h)}
     x.fillStyle='rgba(200,110,255,.6)';x.fillRect(x0-3,top-5,w+6,2)});
-  for(let i=0;i<6;i++)nlGlow(x0+3+i*(w-6)/5,G-3,12,'#b060ff')}
+  for(let i=0;i<6;i++)nlGlow(x0+3+i*(w-6)/5,G-3,12,'#b060ff');
+  // open louvred shutters (persianas) beside the upper windows, the iron wall lanterns on the pilasters, a potted palm by two doors
+  for(let i=0;i<5;i++){const wx=x0+11+i*(w-6)/5;for(const sx of[wx-4.6,wx+12])nlBox(sx,top+7,3.6,24,'#3f6a5a');x.fillStyle='#5a8a76';for(const sx of[wx-4.6,wx+12])for(let y=top+9;y<top+30;y+=2.2)x.fillRect(sx+.4,y,2.8,.8)}
+  for(let i=1;i<5;i++){const lx=x0+3+i*(w-6)/5,ly=top+h/2+5;x.fillStyle='#1e1e22';x.fillRect(lx-2,ly,4,5.6);x.fillRect(lx-2.6,ly-.8,5.2,1);x.fillRect(lx-.4,ly-2.6,.8,2);x.fillStyle='#c8a050';x.fillRect(lx-1.2,ly+.9,2.4,3.8);
+    nlOcc(()=>{x.rect(lx-2.6,ly-.8,5.2,6.4)});nlLit(()=>{x.fillStyle='#ffe2a0';x.fillRect(lx-1.2,ly+.9,2.4,3.8)})}
+  for(const q of[x0+3+(w-6)/5*2,x0+3+(w-6)/5*3]){sbF('#e8e4da',()=>{x.moveTo(q-4,G-7);x.lineTo(q+4,G-7);x.lineTo(q+3,G);x.lineTo(q-3,G);x.closePath()});x.fillStyle='#c8c4bc';x.fillRect(q-4,G-7,8,1.2);
+    x.strokeStyle='#3f8a3a';x.lineWidth=1.3;x.beginPath();for(const a of[-1.1,-.6,-.2,.25,.7,1.1]){x.moveTo(q,G-7);x.quadraticCurveTo(q+Math.sin(a)*6,G-17,q+Math.sin(a)*11,G-13+Math.abs(a)*3)}x.stroke()}
+  cayP(x0+w*.22,G,4,1,1,1);cayP(x0+w*.75,G,10,0,.95)}
 // ---- 3) the Casa Alcaldía (the photos): grey with white mouldings, iron balconies with garlands of yellow bows and pascuas,
 // lime-green pots, the US, PR and Cayey flags; at night coloured bulbs along the roof and in the windows
 function cayAlcaldia(px,by){const G=by-4,x0=px+14,w=196,h=70,top=G-h;
@@ -4091,6 +4100,11 @@ function cayAlcaldia(px,by){const G=by-4,x0=px+14,w=196,h=70,top=G-h;
     if(k===0){const X=fx-24,Y=fy-4;for(let q=0;q<5;q++){x.fillStyle=q%2?'#fff':'#e8343a';x.fillRect(X,Y+q*1.4,12,1.4)}x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(X,Y);x.lineTo(X+5.2,Y+3.5);x.lineTo(X,Y+7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(X+1.7,Y+3.5,.8,0,7);x.fill()}else if(k===1){x.fillStyle='#fff';x.fillRect(fx-24,fy-4,12,7);x.fillStyle='#c8202a';for(let q=0;q<4;q++)x.fillRect(fx-24,fy-4+q*1.8,12,.9);x.fillStyle='#2a3a8a';x.fillRect(fx-24,fy-4,5,3.6)}
     else{// the Cayey flag: white with red triangles from both sides and the escudo in a white circle
       x.fillStyle='#ffffff';x.fillRect(fx-24,fy-4,12,7);x.fillStyle='#c8202a';x.beginPath();x.moveTo(fx-24,fy-4);x.lineTo(fx-18,fy-.5);x.lineTo(fx-24,fy+3);x.moveTo(fx-12,fy-4);x.lineTo(fx-18,fy-.5);x.lineTo(fx-12,fy+3);x.fill();x.fillStyle='#ffffff';x.beginPath();x.arc(fx-18,fy-.5,2,0,7);x.fill();x.fillStyle='#c8202a';x.fillRect(fx-18.8,fy-1.2,1.6,1);x.fillStyle='#2f9a4a';x.fillRect(fx-18.8,fy-.2,1.6,.8)}}
+  // the black iron wall lanterns between the ground-floor windows (warm glass at night), geraniums in pots on the balcony rails
+  for(let i=0;i<4;i++){const lx=x0+39.5+i*36,ly=top+h/2+11;x.fillStyle='#1e1e22';x.fillRect(lx-.4,ly-3,.8,3);x.fillRect(lx-2.6,ly-3.4,5.2,.8);x.fillRect(lx-2,ly,4,6);x.fillRect(lx-2.6,ly-.8,5.2,1);
+    x.fillStyle='#c8a050';x.fillRect(lx-1.2,ly+1,2.4,4);nlLit(()=>{x.fillStyle='#ffe2a0';x.fillRect(lx-1.2,ly+1,2.4,4)})}
+  for(let i=0;i<5;i++){const wx=x0+16+i*36;for(const q of[wx+.5,wx+8.5]){x.fillStyle='#b8683e';x.fillRect(q,top+21.4,3,2.6);x.fillStyle='#3f8a3a';x.beginPath();sbE(q+1.5,top+21,2.4,1.3);x.fill();x.fillStyle='#e8343a';x.beginPath();x.arc(q+.6,top+20.4,.8,0,7);x.arc(q+2.4,top+20.2,.8,0,7);x.fill()}}
+  cayP(x0+w*.3,G,13,1,.95,1);cayP(x0+w*.36,G,2,0,.7);cayP(x0+w*.82,G,6,1,1);
   // a green trash bin and a man going in with his papers
   sbF('#2f7a4a',()=>{x.rect(x0+w+8,G-8,8,8)});x.fillStyle='#3f9a5a';x.fillRect(x0+w+7,G-9,10,1.6);
   cayP(x0+w*.62,G,9,0,1,1)}
@@ -4112,28 +4126,130 @@ function cayCasona(px,by){const G=by-4,x0=px+10,w=150,h=66,top=G-h;
     x.fillStyle='#2a1a12';x.fillRect(kx+6,G-26,38,12);nlLit(()=>{x.fillStyle='#ffcf80';x.fillRect(kx+6,G-26,38,12)});x.fillStyle='#a8744a';x.fillRect(kx+4,G-14.6,42,2);
     x.fillStyle='#f4ead8';x.fillRect(kx+8,G-36.6,34,4);cayTxt(lab,kx+25,G-34.6,32,'700 4.4px Fredoka,Arial,sans-serif','#4a2e1e');
     if(cayN){cayBulbs(kx-2,kx+52,G-31,11);x.fillStyle='#d42a2e';x.beginPath();x.moveTo(kx+25,G-29);x.lineTo(kx+21,G-26);x.lineTo(kx+29,G-26);x.fill()}}
+  // the hanging ferns in their baskets along the upper gallery
+  for(let i=1;i<6;i++){const fx=x0+5.3+i*(w-10)/6;x.strokeStyle='#4a3a2a';x.lineWidth=.4;x.beginPath();x.moveTo(fx,top+3);x.lineTo(fx,top+9);x.stroke();x.fillStyle='#8a5a32';x.beginPath();x.arc(fx,top+9.6,2.2,0,Math.PI);x.fill();
+    x.fillStyle='#4f9a3a';x.beginPath();sbE(fx,top+9.4,3.6,1.6);sbE(fx-2.4,top+11.6,1.4,2.6);sbE(fx+2.4,top+11.6,1.4,2.6);sbE(fx,top+12.6,1.2,2.6);x.fill()}
+  // the kiosks: a string of papel picado across both, the vendor at each counter and what they sell (café: the cups and the greca; artesanías:
+  // the vejigante masks, a pava hat, the little cuatro)
+  cayGuirn(px+172,px+294,G-41,3,16,['#e8343a','#ffd23d','#3a9ad8','#4aa84a','#ff7ac0','#ffffff']);
+  for(const[kx,v]of[[px+176,0],[px+240,1]]){const sk=['#8d5a3b','#e8b48a','#c68a5e','#5a3a28'][v*2+1],sh=v?'#e84a9a':'#2f8a8a',vx=kx+(v?16:30);
+    const vend=()=>{x.rect(vx-3.2,G-19,6.4,4.4);x.moveTo(vx+2.3,G-21.6);x.arc(vx,G-21.6,2.3,0,7)};x.fillStyle=sh;x.fillRect(vx-3.2,G-19,6.4,4.4);x.fillStyle=sk;x.beginPath();x.arc(vx,G-21.6,2.3,0,7);x.fill();x.fillStyle='#2a1a12';x.beginPath();x.arc(vx,G-22.6,2.4,Math.PI,0);x.fill();nlOcc(()=>{vend()});
+    if(!v){x.fillStyle='#f6f4ee';for(let i=0;i<4;i++)x.fillRect(kx+9+i*4,G-16.6,2.4,2);x.fillStyle='#8a5a32';for(let i=0;i<4;i++)x.fillRect(kx+9.4+i*4,G-16.4,1.6,.6);x.fillStyle='#b8bcc0';x.fillRect(kx+36,G-19,3.4,4.4);x.fillStyle='#2a2a2e';x.fillRect(kx+35.4,G-20,4.6,1.2);nlOcc(()=>{for(let i=0;i<4;i++)x.rect(kx+9+i*4,G-16.6,2.4,2);x.rect(kx+35.4,G-20,4.6,5.4)})}
+    else{for(const[mx,c]of[[kx+28,'#e8343a'],[kx+34,'#ffd23d'],[kx+40,'#3a9ad8']]){x.fillStyle=c;x.beginPath();x.arc(mx,G-22,1.9,0,7);x.fill();x.beginPath();x.moveTo(mx-1.6,G-23);x.lineTo(mx-2.6,G-26);x.lineTo(mx-.4,G-23.6);x.moveTo(mx+1.6,G-23);x.lineTo(mx+2.6,G-26);x.lineTo(mx+.4,G-23.6);x.fill();x.fillStyle='#2a1a12';x.fillRect(mx-1,G-22.4,.7,.7);x.fillRect(mx+.4,G-22.4,.7,.7)}
+      x.fillStyle='#e8d08a';x.beginPath();sbE(kx+11,G-15.4,3.6,.9);x.fill();x.fillRect(kx+9.4,G-17.6,3.2,2.2);x.fillStyle='#3a2a1e';x.fillRect(kx+9.4,G-16.4,3.2,.6);
+      x.fillStyle='#a8744a';x.beginPath();sbE(kx+40,G-16.4,2.2,1.6);x.fill();x.fillRect(kx+41.6,G-17,4,.8);nlOcc(()=>{for(const mx of[kx+28,kx+34,kx+40]){x.moveTo(mx+1.9,G-22);x.arc(mx,G-22,1.9,0,7)}x.rect(kx+7.4,G-17.6,7.2,2.4);x.rect(kx+37.8,G-18,8,3.4)})}}
+  cayP(px+214,G,7,0,.95);
   for(let k=0;k<3;k++)cayU(px+200+k*14,G+8,(a,b)=>gae_pigeon(a,b,k));
   cayP(px+228,G,2,1,1,1)}
 // ---- 5) the carrusel: navy and gold, the horses go round and bob, bulbs all along the canopy at night
-function cayCarrusel(px,by){const G=by-4,cx=px+120,R=58,top=G-84,ph=t*.012;
-  sbF('#2a3040',()=>{sbE(cx,G-3,R+8,5)});x.fillStyle='#c8a04a';x.fillRect(cx-R-8,G-4,(R+8)*2,1.2);
-  const horses=[];for(let i=0;i<6;i++){const a=ph+i*Math.PI/3;horses.push([cx+Math.sin(a)*R*.85,Math.cos(a),i])}
-  const horse=(hx,c,i)=>{const bob=Math.sin(t/14+i*1.3)*3,hy=G-24+bob,d=c>0?-1:1,sc=.85+.15*c,col=['#f6f2ea','#8a5a3a','#f6f2ea','#d8c8a8','#6a4a32','#f6f2ea'][i];
-    x.fillStyle='#d8b050';x.fillRect(hx-.6,top+22,1.2,G-top-26);
-    x.save();x.translate(hx,hy);x.scale(d*sc,sc);sbF(col,()=>{sbE(0,0,9,4.4);x.moveTo(6,-2);x.lineTo(11,-11);x.lineTo(14,-9);x.lineTo(10,-1);x.closePath()});
-    x.fillStyle=col;x.fillRect(-7,2,2,8);x.fillRect(5,2,2,7);x.fillStyle='#c82a3a';x.fillRect(-3,-4.6,6,2.4);x.fillStyle='#2a1a12';x.fillRect(8,-11,4,2);x.restore()};
-  for(const[hx,c,i]of horses)if(c<0)horse(hx,c,i);
-  nlBox(cx-10,top+18,20,G-top-22,'#1e3a6a');x.fillStyle='#d8b050';x.fillRect(cx-10,top+18,20,2);x.fillRect(cx-10,G-8,20,2);
-  for(const dx of[-5,5]){x.fillStyle='#d8b050';x.beginPath();x.arc(cx+dx,top+36,3.6,0,7);x.fill();x.fillStyle='#bfe0f0';x.beginPath();x.arc(cx+dx,top+36,2.4,0,7);x.fill()}
-  sbF('#22407a',()=>{x.moveTo(cx-R-6,top+18);x.quadraticCurveTo(cx,top-8,cx+R+6,top+18);x.closePath()});
-  x.fillStyle='#1a3060';x.fillRect(cx-R-6,top+14,(R+6)*2,7);
-  x.fillStyle='#d8b050';for(let q=-R-6;q<R+6;q+=8){x.beginPath();x.arc(cx+q+4,top+21,4,0,Math.PI);x.fill()}x.fillRect(cx-R-6,top+13,(R+6)*2,1.6);
-  for(const dx of[-40,-20,0,20,40]){const yy=top+9-(dx?0:5);x.fillStyle='#d8b050';x.beginPath();x.arc(cx+dx,yy,4.2,0,7);x.fill();x.fillStyle='#d8eef8';x.beginPath();x.arc(cx+dx,yy,2.8,0,7);x.fill()}
-  sbF('#d8b050',()=>{x.moveTo(cx-6,top-2);x.lineTo(cx,top-12);x.lineTo(cx+6,top-2);x.closePath()});
-  for(const[hx,c,i]of horses)if(c>=0)horse(hx,c,i);
-  nlLit(()=>{x.fillStyle='#fff2c0';for(let q=-R-4;q<=R+4;q+=6){x.beginPath();x.arc(cx+q,top+20.5,1,0,7);x.fill()}for(let q=-R;q<=R;q+=10){const yy=top+18-Math.sqrt(Math.max(0,1-(q/(R+6))**2))*24;x.beginPath();x.arc(cx+q,yy,.9,0,7);x.fill()}});
-  nlGlow(cx,top+22,40,'#ffd890');
-  cayP(px+26,G,6,1,.95);cayP(px+218,G,11,0,1,1)}
+// ---- 5) the carrusel of the Plaza de Recreo (her photo 35): an ornate Victorian carousel in blue and gold. The round blue platform on its
+// grey ring; the octagonal drum in the middle (blue frames, cream arched panels with oval mirrors, round mirrors above); the carved gold
+// poles; the horses (brown, white, grey, palomino) with colourful saddle blankets going round and up and down on their white posts; the
+// canopy: the dark ceiling with its ribs, the blue scalloped valance with gold beads, the cream-and-gold frieze with the round mirrors and
+// the gold scrolls, a gold crest with a blue cap over every mirror, the blue-and-white striped upper roof, the little blue cupola with the
+// gold crown. At night bulbs all along the frieze, the valance, the crests and the ceiling. The static parts are painted once per scale
+// into offscreen canvases (no per-frame gradients, a handful of drawImage calls); only the horses and their poles are drawn live.
+const CAYCR=70;let cayCrC={},cayCrK=0;
+function cayCrYb(q){return -70+7*Math.pow(q/(CAYCR+8),2)}// the front rim's lower edge (an arch: the near middle sits highest)
+function cayCrYk(q){return -55-8*Math.pow(q/(CAYCR+8),2)}// the back rim's lower edge, seen under the ceiling
+function cayCrYt(q){return cayCrYb(q)-16}
+const CAYCM=[[-58,3.6,6,5,2.6],[-30,6,6.2,9,4.4],[0,8.6,6.6,12,6],[30,6,6.2,9,4.4],[58,3.6,6,5,2.6]];// the frieze mirrors: x, rx, ry, crest half-width, cap half-width
+const cayCrPaint={
+  back(g,R){const S=R+8,E=(cx,cy,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.fill()};
+    E(0,-2.4,R+15,6.4,'#c6cacc');E(0,-3.2,R+13,5.4,'#d8dcdd');// the grey ring of the plaza around it
+    E(0,-5,R+4,6,'#22487e');g.fillStyle='#22487e';g.fillRect(-R-4,-8,2*R+8,3);E(0,-8,R+4,6,'#3d78ba');E(0,-8.8,R-8,4.4,'#4a86c6');
+    g.strokeStyle='#e2bc4e';g.lineWidth=.9;g.beginPath();g.ellipse(0,-8,R+4,6,0,0,Math.PI);g.stroke();g.beginPath();g.ellipse(0,-5,R+4,6,0,.2,Math.PI-.2);g.stroke();
+    // the ceiling: dark blue between the front rim and the back rim, gold ribs running in to the centre
+    g.fillStyle='#173262';g.beginPath();g.moveTo(-S,cayCrYb(-S));for(let q=-S;q<=S;q+=3)g.lineTo(q,cayCrYb(q));for(let q=S;q>=-S;q-=3)g.lineTo(q,cayCrYk(q));g.closePath();g.fill();
+    g.strokeStyle='#7a6c3a';g.lineWidth=.6;g.beginPath();for(let i=-7;i<=7;i++){const a=i/7*S;g.moveTo(a,cayCrYb(a));g.lineTo(a*.5,cayCrYk(a*.5))}g.stroke();
+    // the back valance: the darker scallops hanging under the far rim
+    for(let q=-S+3;q<=S-3;q+=7){const y=cayCrYk(q);g.fillStyle='#1f4a8a';g.beginPath();g.arc(q,y,3.5,0,Math.PI);g.fill();g.fillStyle='#a8883a';g.fillRect(q-.5,y+3,1,1)}},
+  backL(g,R,nav){const S=R+8,C=nav?['#ff5a6a','#7cff8a','#fff1b0','#ffd23d']:['#fff1b0'];let n=0;
+    for(let i=-7;i<=7;i++){const a=i/7*S;for(let j=1;j<4;j++){const f=j/4,q=a+(a*.5-a)*f,y=cayCrYb(a)+(cayCrYk(a*.5)-cayCrYb(a))*f;g.fillStyle=C[n++%C.length];g.beginPath();g.arc(q,y,.8,0,7);g.fill()}}},
+  drum(g){const y0=-9,y1=-57,GO='#e2bc4e',GD='#b08a2c',BL='#2856a0',BD='#1d4384',CR='#f1ead2',CD='#d6ccae';
+    const mir=(mx,my,rx,ry)=>{g.fillStyle=GO;g.beginPath();g.ellipse(mx,my,rx+1.3,ry+1.3,0,0,7);g.fill();g.fillStyle='#cfe4f0';g.beginPath();g.ellipse(mx,my,rx,ry,0,0,7);g.fill();
+      g.fillStyle='#a8c8dc';g.beginPath();g.ellipse(mx+rx*.2,my+ry*.25,rx*.75,ry*.6,0,0,7);g.fill();g.strokeStyle='#ffffff';g.lineWidth=.6;g.beginPath();g.ellipse(mx,my,rx*.7,ry*.7,0,3.4,4.6);g.stroke()};
+    for(const[a,b,sh]of[[-25,-14,1],[14,25,1],[-14,14,0]]){const m=(a+b)/2,w=b-a;g.fillStyle=sh?BD:BL;g.fillRect(a,y1,w,y0-y1);
+      // the lower panel: cream, a gold arched frame, the oval mirror
+      g.fillStyle=GO;g.beginPath();g.moveTo(a+1.4,y0-1.5);g.lineTo(a+1.4,-27);g.quadraticCurveTo(m,-34.5,b-1.4,-27);g.lineTo(b-1.4,y0-1.5);g.closePath();g.fill();
+      g.fillStyle=sh?CD:CR;g.beginPath();g.moveTo(a+2.5,y0-2.4);g.lineTo(a+2.5,-27);g.quadraticCurveTo(m,-32.6,b-2.5,-27);g.lineTo(b-2.5,y0-2.4);g.closePath();g.fill();
+      if(sh)mir(m,-20,w*.2,5.2);else{mir(m,-20,5,6.4);g.fillStyle=GO;g.fillRect(m-9,-12.4,18,1);g.fillRect(m-9,-29,1,17);g.fillRect(m+8,-29,1,17)}
+      // the upper band: round mirrors in gold rings
+      if(sh)mir(m,-44,w*.18,4.6);else{mir(m-7,-44,4.4,4.6);mir(m+7,-44,4.4,4.6)}
+      g.fillStyle=GO;g.fillRect(a,-37,w,1.2);g.fillRect(a,-51,w,1.2);if(sh){g.fillStyle='#00000026';g.fillRect(a,y1,w,y0-y1)}}
+    // the carved gold pilasters on the corners, the cornice with its dentils on top, the gold base
+    for(const q of[-25,-14,14,25]){g.fillStyle=GO;g.fillRect(q-1,y1,2,y0-y1);g.fillStyle=GD;for(let y=y1+1;y<y0;y+=2.4)g.fillRect(q-1,y,2,.7)}
+    g.fillStyle=GO;g.fillRect(-26,y1-1,52,4);g.fillStyle=BD;for(let q=-25;q<25;q+=3)g.fillRect(q,y1+1.4,1.4,1.4);g.fillStyle=GO;g.fillRect(-26,y0-2.5,52,2.5);g.fillStyle=GD;g.fillRect(-26,y0-.8,52,.8)},
+  drumL(g,R,nav){const L=(mx,my,rx,ry)=>{g.fillStyle='rgba(255,236,190,.78)';g.beginPath();g.ellipse(mx,my,rx,ry,0,0,7);g.fill()};
+    L(-19.5,-20,2.2,5.2);L(19.5,-20,2.2,5.2);L(0,-20,5,6.4);L(-7,-44,4.4,4.6);L(7,-44,4.4,4.6);L(-19.5,-44,2,4.6);L(19.5,-44,2,4.6);
+    const C=nav?['#ff5a6a','#7cff8a','#fff1b0']:['#fff1b0'];for(let q=-24,n=0;q<=24;q+=4,n++){g.fillStyle=C[n%C.length];g.beginPath();g.arc(q,-56.2,.8,0,7);g.fill()}},
+  top(g,R){const S=R+8,GO='#e2bc4e',GD='#b08a2c',BL='#2a5aa6',CR='#f3eedb';
+    // the upper roof: blue and white panels running up to the cupola
+    const B=R*.8,n=12,P=i=>-B*Math.cos(Math.PI*i/n);for(let i=0;i<n;i++){const a=P(i),b=P(i+1);g.fillStyle=i%2?'#e4f0fa':'#2e6cc6';g.beginPath();g.moveTo(a*.12,-102);g.lineTo(a,cayCrYt(a)+3);g.lineTo(b,cayCrYt(b)+3);g.lineTo(b*.12,-102);g.closePath();g.fill()}
+    g.fillStyle='#00000018';g.beginPath();g.moveTo(-B*.12,-102);g.lineTo(-B,cayCrYt(-B)+3);g.lineTo(-B*.5,cayCrYt(-B*.5)+3);g.closePath();g.fill();
+    // the cupola: a little blue drum with gold rings and tiny round windows, the gold crown with its points, the finial
+    g.fillStyle=BL;g.fillRect(-9,-110,18,8);g.fillStyle=GO;g.fillRect(-10,-103,20,1.6);g.fillRect(-10,-111,20,1.6);for(const q of[-5,0,5]){g.beginPath();g.arc(q,-106.6,1.7,0,7);g.fill()}g.fillStyle='#cfe4f0';for(const q of[-5,0,5]){g.beginPath();g.arc(q,-106.6,1,0,7);g.fill()}
+    g.fillStyle=GO;g.beginPath();g.moveTo(-9,-111);for(let i=0;i<=6;i++){const q=-9+i*3;g.lineTo(q,-114);g.lineTo(q+1.5,-112.2)}g.lineTo(9,-111);g.closePath();g.fill();
+    g.fillStyle='#2e6cc6';g.beginPath();g.ellipse(0,-112.4,6.4,3.4,0,Math.PI,0);g.fill();g.fillStyle='#ffffff50';g.beginPath();g.ellipse(-2,-113.4,2,1.2,0,0,7);g.fill();
+    g.fillStyle=GO;g.beginPath();g.arc(0,-116.4,1.5,0,7);g.fill();g.fillRect(-.45,-121,.9,4.6);g.fillStyle=GD;g.fillRect(-9,-111.8,18,.8);
+    // the front valance: blue scallops with a gold edge and a gold bead
+    for(let q=-S+4;q<=S-4;q+=8){const y=cayCrYb(q);g.fillStyle=GO;g.beginPath();g.arc(q,y-.2,4.6,0,Math.PI);g.fill();g.fillStyle='#2f6fc4';g.beginPath();g.arc(q,y-.2,3.7,0,Math.PI);g.fill();g.fillStyle=GO;g.beginPath();g.arc(q,y+5.1,.9,0,7);g.fill()}
+    // the frieze: cream band, gold moulding on top, blue band with bulbs below, gold scrolls between the mirrors
+    g.fillStyle=CR;g.beginPath();g.moveTo(-S,cayCrYt(-S));for(let q=-S;q<=S;q+=3)g.lineTo(q,cayCrYt(q));for(let q=S;q>=-S;q-=3)g.lineTo(q,cayCrYb(q));g.closePath();g.fill();
+    const line=(dy,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let q=-S;q<=S;q+=3)q===-S?g.moveTo(q,cayCrYt(q)+dy):g.lineTo(q,cayCrYt(q)+dy);g.stroke()};
+    line(1,2.2,GO);line(2.6,.8,BL);line(13.6,3,BL);line(15.4,1,GO);
+    g.fillStyle='#fffbe8';for(let q=-S+2;q<S;q+=4){g.beginPath();g.arc(q,cayCrYt(q)+13.6,.6,0,7);g.fill()}
+    for(const q of[-72,-44,-15,15,44,72]){const y=cayCrYt(q)+7.6,s=Math.abs(q)>60?.6:1;g.fillStyle=GO;g.beginPath();g.ellipse(q,y,5.4*s,2.6,0,0,7);g.fill();
+      g.strokeStyle=GD;g.lineWidth=.7;g.beginPath();g.arc(q-3.6*s,y-.4,2,.6,5.4);g.moveTo(q+3.6*s+2,y-.4);g.arc(q+3.6*s,y-.4,2,0,4.2,true);g.stroke();g.fillStyle='#f4dc8a';g.beginPath();g.arc(q,y-1,1.2,0,7);g.fill()}
+    // the mirrors in their gold and blue rings, and the crest over each one with its little blue cap and gold ball
+    for(const[m,rx,ry,cw,kw]of CAYCM){const yt=cayCrYt(m),my=yt+7.4;
+      g.fillStyle=GO;g.beginPath();g.moveTo(m-cw,yt+1.5);g.quadraticCurveTo(m-cw,yt-6,m,yt-8.6);g.quadraticCurveTo(m+cw,yt-6,m+cw,yt+1.5);g.closePath();g.fill();
+      g.strokeStyle=GD;g.lineWidth=.6;g.beginPath();g.moveTo(m-cw*.7,yt);g.quadraticCurveTo(m-cw*.5,yt-5,m,yt-6.4);g.quadraticCurveTo(m+cw*.5,yt-5,m+cw*.7,yt);g.stroke();
+      g.fillStyle=BL;g.fillRect(m-kw,yt-12.6,2*kw,4.4);g.fillStyle=GO;g.fillRect(m-kw-.6,yt-8.6,2*kw+1.2,1);g.fillRect(m-kw-.6,yt-13.2,2*kw+1.2,1);g.beginPath();g.arc(m,yt-14.6,1.3,0,7);g.fill();
+      g.fillStyle=GO;g.beginPath();g.ellipse(m,my,rx+2.2,ry+2.2,0,0,7);g.fill();g.fillStyle=BL;g.beginPath();g.ellipse(m,my,rx+1.1,ry+1.1,0,0,7);g.fill();
+      g.fillStyle='#cde3ef';g.beginPath();g.ellipse(m,my,rx,ry,0,0,7);g.fill();g.fillStyle='#a6c6dc';g.beginPath();g.ellipse(m+rx*.22,my+ry*.25,rx*.72,ry*.62,0,0,7);g.fill();
+      g.strokeStyle='#ffffff';g.lineWidth=.7;g.beginPath();g.ellipse(m,my,rx*.68,ry*.68,0,3.4,4.7);g.stroke()}},
+  topL(g,R,nav){const S=R+8,C=nav?['#ff5a6a','#7cff8a','#fff1b0','#ffd23d','#6ab4ff']:['#fff1b0','#ffe08a'];let n=0;const dot=(q,y,r)=>{g.fillStyle=C[n++%C.length];g.beginPath();g.arc(q,y,r,0,7);g.fill()};
+    for(let q=-S+2;q<S;q+=4)dot(q,cayCrYt(q)+13.6,.95);for(let q=-S+3;q<S;q+=6)dot(q,cayCrYt(q)+1,.8);for(let q=-S+4;q<=S-4;q+=8)dot(q,cayCrYb(q)+5.1,1);
+    for(const[m,rx,ry]of CAYCM){const yt=cayCrYt(m);dot(m,yt-14.6,1.2);g.fillStyle='rgba(255,236,190,.5)';g.beginPath();g.ellipse(m,yt+7.4,rx,ry,0,0,7);g.fill()}
+    for(let i=0;i<=6;i++)dot(-9+i*3,-114.2,.8);dot(0,-116.4,1.4)}};
+// each layer's own box in local units [x0,y0,x1,y1] (around the foot of the centre), so the offscreen canvases stay small
+const CAYCB={back:[-86,-77,86,4],backL:[-80,-74,80,-50],drum:[-28,-60,28,-6],drumL:[-27,-59,27,-12],top:[-84,-131,84,-58],topL:[-82,-125,82,-60]};
+function cayCrSpr(id,k,nav){const key=id+(nav?'n':'');let c=cayCrC[key];if(c)return c;const b=CAYCB[id];c=document.createElement('canvas');c.width=Math.ceil((b[2]-b[0])*k);c.height=Math.ceil((b[3]-b[1])*k);
+  const g=c.getContext('2d');g.scale(k,k);g.translate(-b[0],-b[1]);cayCrPaint[id](g,CAYCR,nav);return cayCrC[key]=c}
+// one carousel horse (facing right before the flip): prancing legs, arched neck, mane and tail, the saddle blanket, saddle and gold bridle
+const CAYHC=[['#7a4426','#2a160c','#d0308a'],['#f3efe6','#8a8a90','#7a3ab8'],['#a9b2ba','#4a4e56','#e83a3a'],['#5a3020','#1e100a','#f2c23a'],['#f3efe6','#c8b89a','#2a9ad8'],['#c9a27a','#f2ead8','#ff7a2a'],['#8a5232','#2a160c','#3aa86a'],['#e6e2da','#5a5a60','#e84a9a']];
+function cayCrHorse(hx,hy,d,s,i){const[B,M,S]=CAYHC[i%8],p=()=>{sbE(0,0,8.5,4.2);x.moveTo(4,-3);x.quadraticCurveTo(6,-10,9.5,-12.4);x.lineTo(13,-12.6);x.lineTo(16.4,-8.4);x.lineTo(15.6,-6.6);x.lineTo(12.4,-7.6);x.quadraticCurveTo(10,-5.6,8,-1);x.closePath()};
+  x.save();x.translate(hx,hy);x.scale(d*s,s);x.lineCap='round';x.strokeStyle=B;x.lineWidth=1.9;x.beginPath();
+  for(const L of[[5,2,9.5,4.6,7.6,8],[3.4,2.6,6.4,6.2,5,9.6],[-6,2.4,-7.2,8,-6.4,12],[-4,3,-2.6,8.4,-1.4,11.6]]){x.moveTo(L[0],L[1]);x.lineTo(L[2],L[3]);x.lineTo(L[4],L[5])}x.stroke();
+  x.fillStyle='#2a2420';for(const[a,b]of[[7.6,8],[5,9.6],[-6.4,12],[-1.4,11.6]])x.fillRect(a-1,b-.4,2,1.4);
+  x.strokeStyle=M;x.lineWidth=2.2;x.beginPath();x.moveTo(-8,-1.5);x.quadraticCurveTo(-13.4,0,-12,6.4);x.stroke();
+  x.fillStyle=B;x.beginPath();p();x.fill();x.fillStyle='#00000020';x.beginPath();sbE(.4,2,7.6,2);x.fill();x.fillStyle='#ffffff30';x.beginPath();sbE(-1,-2.4,5,1.2);x.fill();
+  x.lineWidth=2;x.beginPath();x.moveTo(5,-4.6);x.quadraticCurveTo(7,-10.4,10.4,-12.8);x.stroke();
+  x.fillStyle=B;x.beginPath();x.moveTo(10.6,-12.2);x.lineTo(11.2,-15.4);x.lineTo(12.6,-12.4);x.fill();x.fillStyle='#1a1210';x.beginPath();x.arc(13.4,-10.6,.6,0,7);x.fill();
+  x.fillStyle=S;x.beginPath();x.moveTo(-4.8,-3.8);x.lineTo(3.2,-3.8);x.lineTo(3.9,2.8);x.lineTo(-5.4,2.8);x.closePath();x.fill();x.fillStyle='#e2bc4e';x.fillRect(-5.4,2.2,9.3,1);x.fillRect(-4.8,-3.8,8,.7);
+  x.fillStyle='#7a1a22';x.beginPath();sbE(-.6,-4.3,3.6,1.3);x.fill();x.fillStyle='#e2bc4e';x.fillRect(-3.6,-5.6,1.2,1.6);x.fillStyle=S;x.beginPath();x.arc(11.6,-13.8,1.1,0,7);x.fill();
+  x.strokeStyle='#e2bc4e';x.lineWidth=.6;x.beginPath();x.moveTo(15.8,-7.2);x.lineTo(11,-9.6);x.quadraticCurveTo(6,-6,2.4,-4.4);x.moveTo(-.6,-3);x.lineTo(-.6,1.4);x.stroke();x.restore();
+  nlOcc(()=>{x.save();x.translate(hx,hy);x.scale(d*s,s);p();x.rect(-7,2,15,8);x.restore()})}
+function cayCarrusel(px,by){const G=by-4,cx=px+120,R=CAYCR,ph=t*.012,T=x.getTransform(),k=Math.min(8,Math.max(1,Math.ceil(Math.hypot(T.a,T.b)*2)/2));
+  if(k!==cayCrK){for(const q in cayCrC)cayCrC[q].width=0;cayCrC={};cayCrK=k}
+  const put=(id,nv)=>{const b=CAYCB[id];x.drawImage(cayCrSpr(id,k,nv),cx+b[0],G+b[1],b[2]-b[0],b[3]-b[1])},img=id=>put(id,0),lit=id=>{const nv=cayN;nlLit(()=>put(id,nv))},S=R+8;
+  // the horses: eight on the outer ring, four on the inner one; each on its white post with the gold pole up to the ceiling
+  const H=[];for(let i=0;i<12;i++){const inner=i>7,r=inner?R*.5:R*.8,a=ph+(inner?(i-8)*Math.PI/2+.4:i*Math.PI/4),c=Math.cos(a);H.push([cx+Math.sin(a)*r,c*r/(R+4),c,i])}
+  H.sort((a,b)=>a[1]-b[1]);
+  const pole=(hx,z,c,i)=>{const q=hx-cx,yp=G-8+6*z,yt=G+(cayCrYb(q)+cayCrYk(q))/2+z*(cayCrYb(q)-cayCrYk(q))/2,s=.84+.16*z,hy=yp-15*s+Math.sin(t/18+i*1.7)*2.4;
+    x.fillStyle='#e6c255';x.fillRect(hx-.8,yt,1.6,yp-yt);x.strokeStyle='#a8822a';x.lineWidth=.6;x.beginPath();for(let y=yt+1;y<yp;y+=2.4){x.moveTo(hx-.8,y+1);x.lineTo(hx+.8,y)}x.stroke();
+    sbF('#f4f4f0',()=>{x.moveTo(hx-1.9,yp+.6);x.lineTo(hx+1.9,yp+.6);x.lineTo(hx+1,hy+3);x.lineTo(hx-1,hy+3);x.closePath()});x.fillStyle='#d8d8d0';x.fillRect(hx+.3,hy+3,.8,yp-hy-3);x.fillStyle='#e2bc4e';x.fillRect(hx-1.4,hy+2.4,2.8,1);
+    nlOcc(()=>{x.rect(hx-.8,yt,1.6,yp-yt)});cayCrHorse(hx,hy,c>=0?1:-1,s,i)};
+  img('back');nlOcc(()=>{sbE(cx,G-6,R+6,8);x.moveTo(cx-S,G+cayCrYb(-S));for(let q=-S;q<=S;q+=8)x.lineTo(cx+q,G+cayCrYb(q));for(let q=S;q>=-S;q-=8)x.lineTo(cx+q,G+cayCrYk(q));x.closePath()});lit('backL');
+  for(const h of H)if(h[1]<0)pole(...h);
+  img('drum');nlRect(cx-26,G-58,52,49);lit('drumL');
+  for(const h of H)if(h[1]>=0)pole(...h);
+  img('top');nlOcc(()=>{x.moveTo(cx-S,G+cayCrYb(-S)+5);for(let q=-S;q<=S;q+=8)x.lineTo(cx+q,G+cayCrYt(q)-2);x.lineTo(cx+S,G+cayCrYb(S)+5);for(let q=S;q>=-S;q-=8)x.lineTo(cx+q,G+cayCrYb(q)+5);x.closePath();
+    x.moveTo(cx-R*.8,G+cayCrYt(-R*.8)+3);x.lineTo(cx-9,G-103);x.lineTo(cx-9,G-112);x.lineTo(cx,G-121);x.lineTo(cx+9,G-112);x.lineTo(cx+9,G-103);x.lineTo(cx+R*.8,G+cayCrYt(R*.8)+3);x.closePath();
+    for(const[m,,,cw,kw]of CAYCM){const yt=G+cayCrYt(m);x.rect(cx+m-cw,yt-9,2*cw,10);x.rect(cx+m-kw-.6,yt-16,2*kw+1.2,8)}});lit('topL');
+  nlGlow(cx,G-46,36,'#ffd890');
+  cayP(px+26,G,6,1,.95);cayP(px+218,G,11,0,1,1);cayP(px+206,G,3,1,.7)}
 // ---- 6) I ♥ CAYEY (lit from inside at night), El Piragüero Alegre's red cart, and in December the tree of lights on the round bohío
 function cayLove(px,by){const G=by-4;
   if(cayN){const tx=px+152;nlBox(tx-12,G-20,24,20,'#8a5a3a');sbF('#7a4a2e',()=>{sbE(tx,G-20,12,3)});x.fillStyle='#6a3e26';for(let q=tx-10;q<tx+12;q+=4)x.fillRect(q,G-18,.7,18);
@@ -4159,6 +4275,10 @@ function cayPiragua(cx,G){sbF('#c8202a',()=>{x.rect(cx-14,G-30,26,18)});x.fillSt
   cayP(cx-22,G,7,0,1)}
 // ---- 7) the Iglesia Nuestra Señora de la Asunción (light blue and white), its ruins under glass, the saucer lamps
 function cayIglesia(px,by){const G=by-4,cx=px+215,bw=180,bh=60,top=G-bh,LB='#8fc6ea',DB='#5f9ccf',WH='#f8f8f4';
+  {const dx=cx+58,dy=top-6;nlBox(dx-15,dy-10,30,10,WH);x.fillStyle='#dfe4e8';x.fillRect(dx+9,dy-10,6,10);for(let i=0;i<4;i++){x.fillStyle='#5a7488';x.fillRect(dx-11+i*6.4,dy-8,2.6,5);nlLit(()=>{x.fillStyle='#ffd890';x.fillRect(dx-11+i*6.4,dy-8,2.6,5)})}
+    x.fillStyle=WH;x.fillRect(dx-16.5,dy-11.6,33,1.8);sbF(LB,()=>{x.moveTo(dx-15,dy-11.6);x.quadraticCurveTo(dx-15,dy-28,dx,dy-29);x.quadraticCurveTo(dx+15,dy-28,dx+15,dy-11.6);x.closePath()});
+    x.fillStyle='#ffffff50';x.beginPath();x.moveTo(dx-10,dy-13);x.quadraticCurveTo(dx-10,dy-24,dx-3,dy-26.4);x.lineTo(dx-6,dy-13);x.fill();x.strokeStyle=WH;x.lineWidth=.7;x.beginPath();for(const q of[-8,0,8]){x.moveTo(dx+q*1.5,dy-11.6);x.quadraticCurveTo(dx+q*1.2,dy-24,dx+q*.2,dy-28.6)}x.stroke();
+    nlBox(dx-3,dy-35,6,6,WH);sbF(LB,()=>{x.moveTo(dx-3.6,dy-35);x.quadraticCurveTo(dx,dy-40,dx+3.6,dy-35);x.closePath()});x.fillStyle=WH;x.fillRect(dx-.5,dy-44,1,5);x.fillRect(dx-2,dy-42.4,4,1)}
   nlBox(cx-bw/2,top,bw,bh,LB);x.fillStyle=DB;x.fillRect(cx-bw/2,G-16,bw,16);x.fillStyle=WH;x.fillRect(cx-bw/2,G-17,bw,1.6);
   x.fillStyle=WH;x.fillRect(cx-bw/2-2,top-6,bw+4,6);x.fillStyle='#d8dce0';x.fillRect(cx-bw/2-2,top-1.4,bw+4,1.4);
   for(let i=0;i<9;i++){const fx=cx-bw/2+4+i*(bw-8)/8;x.fillStyle=WH;x.fillRect(fx-1.6,top-12,3.2,6);x.beginPath();x.arc(fx,top-13,2,0,7);x.fill()}// the little pinnacles on the parapet
@@ -4186,12 +4306,50 @@ function cayIglesia(px,by){const G=by-4,cx=px+215,bw=180,bh=60,top=G-bh,LB='#8fc
   if(cayN)nlLit(()=>{x.fillStyle='rgba(70,230,110,.42)';x.fillRect(cx-bw/2,G-30,bw,30);x.fillStyle='rgba(255,90,150,.3)';x.fillRect(cx-20,G-110,40,30);x.fillRect(cx-15,G-138,30,25)});
   // small warm uplights at the foot of the white pilasters (the photo)
   for(const fx of[cx-90,cx-78,cx-34,cx+34,cx+78,cx+90])nlGlow(fx,G-2,10,'#ffe8c0');
-  // the ruins: a rubble-stone pit under a glass walkway with a steel rail
-  {const rx=px+8,rw=78,S=['#9a8a72','#7a6a58','#a89a82'];x.fillStyle='#6a5a48';x.fillRect(rx,G-10,rw,10);for(let i=0;i<14;i++){x.fillStyle=S[i%3];x.beginPath();sbE(rx+4+i*5.4,G-5+((i*7)%3-1)*2,3,2);x.fill()}
-    x.fillStyle='rgba(190,230,240,.45)';x.fillRect(rx-2,G-22,rw+4,12);x.fillStyle='#c8ccd0';x.fillRect(rx-2,G-23,rw+4,1.4);for(let q=rx;q<=rx+rw;q+=26)x.fillRect(q,G-22,1.2,12)}
+  // the osamentas (her photos 40 and 43): the old cemetery found under the plaza, shown in its pit under the glass walkway. The rubble-stone
+  // walls, the earth floor with three graves and their little skeletons (small and cute: round skulls with dot eyes, one painted green),
+  // the walkway with its glass railing, steel posts and handrail, the small lamps under the deck; warm light from the pit at night
+  {const rx=px+8,rw=78,S=['#9a8a72','#7a6a58','#a89a82','#8c7e68'],fl=()=>{x.rect(rx+3,G-11.4,rw-6,8.4)},GR=[[rx+6,23,0],[rx+31,22,1],[rx+55,19,2]];
+    const bones=(bx,by2,len,k,lit)=>{const BN=lit?'#fff8e4':'#f2ead2';x.strokeStyle=BN;x.lineWidth=.55;x.lineCap='round';x.beginPath();
+      x.moveTo(bx+1.6,by2);x.lineTo(bx+len*.62,by2);// the spine
+      for(let r=0;r<3;r++){const q=bx+3+r*1.3;x.moveTo(q,by2-1.1);x.lineTo(q,by2+1.1)}// little ribs
+      x.moveTo(bx+len*.62,by2);x.lineTo(bx+len,by2-.9);x.moveTo(bx+len*.62,by2);x.lineTo(bx+len,by2+.9);// the legs
+      x.moveTo(bx+3,by2-1.1);x.lineTo(bx+6.4,by2-2);x.moveTo(bx+3,by2+1.1);x.lineTo(bx+6.4,by2+2);x.stroke();x.lineCap="butt";// the arms
+      x.fillStyle=BN;x.beginPath();sbE(bx+len*.62,by2,1,1.3);x.fill();
+      x.fillStyle=k===1&&!lit?'#9ad8a0':k===1?'#c8ffd0':BN;x.beginPath();x.arc(bx,by2,1.6,0,7);x.fill();x.fillStyle='#5a4632';x.fillRect(bx-.9,by2-.5,.6,.6);x.fillRect(bx-.1,by2-.5,.6,.6)};
+    const graves=lit=>{for(const[gx,gw,k]of GR){x.fillStyle=lit?'#c88a3a':'#8e6c44';x.beginPath();x.moveTo(gx+2,G-10.6);x.lineTo(gx+gw,G-10.6);x.lineTo(gx+gw-2,G-4);x.lineTo(gx,G-4);x.closePath();x.fill();
+      bones(gx+4,G-8.6+(k%2)*1.2,gw-8,k,lit);if(k===0)bones(gx+8,G-5.6,gw-12,3,lit)}};
+    nlBox(rx,G-16,rw,16,'#6a5a48');
+    x.fillStyle='#857560';x.fillRect(rx,G-16,rw,4.6);for(let i=0;i<13;i++){x.fillStyle=S[i%4];x.beginPath();sbE(rx+3+i*6,G-13.8+((i*5)%3-1)*.7,3.2,1.7);x.fill()}
+    x.fillStyle='#b48c58';x.beginPath();fl();x.fill();x.fillStyle='#a07a4a';x.fillRect(rx+3,G-11.4,rw-6,1.2);graves(0);
+    for(let i=0;i<14;i++){x.fillStyle=S[(i+2)%4];x.beginPath();sbE(rx+2.6+i*5.6,G-1.6+((i*7)%3-1)*.4,2.9,1.7);x.fill()}
+    x.fillStyle='#6a5a48';x.fillRect(rx,G-11.4,3,8.4);x.fillRect(rx+rw-3,G-11.4,3,8.4);
+    // warm light from the pit at night: the floor, the graves and the bones, only inside the pit's opening
+    nlLit(()=>{x.fillStyle='#e8a24a';x.beginPath();fl();x.fill();graves(1)});
+    // the walkway: the steel deck, the small lamps under it, the glass railing with its posts and the handrail
+    nlBox(rx-4,G-18.6,rw+8,2.6,'#7e868c');x.fillStyle='#a4acb2';x.fillRect(rx-4,G-18.6,rw+8,.8);
+    for(let q=rx+6;q<rx+rw;q+=14){x.fillStyle='#3a3e42';x.fillRect(q-1,G-16,2,1);nlLit(()=>{x.fillStyle='#fff2c8';x.fillRect(q-1,G-16,2,1)})}
+    cayP(rx+56,G-18.6,8,1,.9);// a visitor on the walkway, looking down (behind the front glass)
+    x.fillStyle='rgba(196,232,240,.38)';x.fillRect(rx-4,G-30,rw+8,11.4);x.fillStyle='rgba(255,255,255,.35)';for(let q=rx;q<rx+rw;q+=13)x.fillRect(q+2,G-29,1.4,9.6);
+    x.fillStyle='#c8ccd0';for(let q=rx-4;q<=rx+rw+4;q+=13)x.fillRect(q,G-30,1.2,11.4);x.fillStyle='#d8dce0';x.fillRect(rx-5,G-31.4,rw+10,1.6);nlRect(rx-5,G-31.4,rw+10,1.6)}
   sbF('#d8302a',()=>{x.moveTo(px+92,G-14);x.lineTo(px+108,G-14);x.lineTo(px+105,G);x.lineTo(px+95,G);x.closePath()});x.fillStyle='#3f8a3a';x.beginPath();sbE(px+100,G-16,9,4);x.fill();x.fillStyle='#e83a4a';for(const q of[-4,1,5]){x.beginPath();x.arc(px+100+q,G-18,1.4,0,7);x.fill()}
   cayDisc(px+122,G,58);cayDisc(px+318,G,58);cayDisc(px+400,G,58);
-  cayP(px+140,G,1,1,1,1);cayP(px+300,G,12,0,1);cayP(px+356,G,7,1,.95,1)}
+  {const ax=px+362,PE='#f2d4a0',PD='#dab47e',BZ='#3f7a66',BH='#62a48c',BS='#2c5a4a',ap=()=>{x.moveTo(ax-8,G);x.lineTo(ax-8,G-19);x.arc(ax,G-19,8,Math.PI,0);x.lineTo(ax+8,G)};
+    nlBox(ax-17,G-36,34,36,PE);x.fillStyle=PD;x.fillRect(ax+13,G-36,4,36);x.fillStyle='#f8e0b4';x.fillRect(ax-18,G-37.6,36,2);
+    x.fillStyle='#b8704e';x.beginPath();ap();x.fill();x.fillStyle='#d08a62';x.fillRect(ax-8,G-19,2.4,19);x.fillStyle='#9aa08a';x.fillRect(ax-6,G-5,12,5);
+    nlBox(ax+9.4,G-17,5.4,4,'#4a4a48');x.fillStyle='#8a8a84';x.fillRect(ax+10,G-16.2,4.2,.5);x.fillRect(ax+10,G-14.8,4.2,.5);
+    // the bronze group on its base (her photo 36): the king kneeling at the left with his gift, the two tall ones standing close, long robes
+    const y0=G-37.6;nlBox(ax-11,y0-2.4,22,2.4,'#3a4a44');
+    const K1=()=>{x.moveTo(ax-10,y0-2.4);x.lineTo(ax-9.6,y0-9);x.quadraticCurveTo(ax-8,y0-15.4,ax-5,y0-15.6);x.lineTo(ax-2.4,y0-12);x.lineTo(ax-2.6,y0-2.4);x.closePath()},
+      K2=()=>{x.moveTo(ax-4,y0-2.4);x.lineTo(ax-3,y0-21);x.quadraticCurveTo(ax-1,y0-24,ax+1.6,y0-21);x.lineTo(ax+3,y0-2.4);x.closePath()},
+      K3=()=>{x.moveTo(ax+1.4,y0-2.4);x.lineTo(ax+2.4,y0-18.4);x.quadraticCurveTo(ax+4.4,y0-22,ax+6.6,y0-19);x.quadraticCurveTo(ax+9,y0-10,ax+10,y0-2.4);x.closePath()};
+    sbF(BZ,K2);sbF(BZ,K3);sbF(BZ,K1);
+    x.fillStyle=BS;for(const[a,b]of[[ax-1,ax+.6],[ax+5,ax+6.4]])x.fillRect(a,y0-18,b-a,15.6);x.fillStyle=BH;x.fillRect(ax-2.6,y0-19,1,16);x.fillRect(ax+2.8,y0-17,1,14);x.fillRect(ax-9,y0-8,1,6);
+    sbF(BZ,()=>{x.arc(ax-1,y0-22.6,2.1,0,7);x.moveTo(ax+6.4,y0-20.2);x.arc(ax+4.4,y0-20.2,2,0,7);x.moveTo(ax-4.6,y0-15.6);x.arc(ax-6.4,y0-15.6,1.9,0,7)});
+    x.fillStyle=BH;for(const[a,b]of[[ax-1,y0-25],[ax+4.4,y0-22.4],[ax-6.4,y0-17.8]]){x.fillRect(a-1.6,b,3.2,1.1);x.fillRect(a-1.6,b-1.2,.8,1.2);x.fillRect(a-.4,b-1.6,.8,1.6);x.fillRect(a+.8,b-1.2,.8,1.2)}
+    x.fillStyle=BH;x.fillRect(ax-3.6,y0-11.6,2.6,2.2);x.fillRect(ax+1,y0-13,2.4,2);
+    nlGlow(ax,G-50,14,'#ffe8c0')}
+  cayP(px+140,G,1,1,1,1);cayP(px+300,G,12,0,1);cayP(px+356,G,7,1,.95,1);cayP(cx+20,G,9,1,1);cayP(cx+26,G,14,0,.72)}
 // ---- 8) Ramón Frade (seated, bronze) at his easel, and the jíbaro standing with his hat and a bundle in each arm, on the white planter
 function cayFrade(px,by){const G=by-4,B='#4c4a46',BL='#6e6a64';
   cayTree(px+110,G-14,1.25,'#3f8a40');cayCortina(px+110,G-14,1.25);
@@ -4689,6 +4847,7 @@ function cayColmado(px,by){const G=by-4,bx=px+8;nlBox(bx,G-58,124,58,'#e8f0f4');
   // inside the open door: the shelves of cans and bottles, a bunch of plátanos hanging; the hand-painted signs: HIELO, LOTERÍA, and the pasteles in December
   x.fillStyle='#2a2a2e';x.fillRect(bx+40,G-30,40,30);nlLit(()=>{x.fillStyle='#ffe0a0';x.fillRect(bx+40,G-30,40,30)});
   for(let r=0;r<3;r++){x.fillStyle='#8a6a48';x.fillRect(bx+41,G-28+r*8,38,1.2);for(let q=0;q<9;q++){x.fillStyle=['#e8343a','#f2c83a','#3a7ad0','#4aa84a','#f6f4ee'][(q+r*2)%5];x.fillRect(bx+42.4+q*4.1,G-31.6+r*8+(q%2),2.6,3.4-(q%2))}}
+  nlLit(()=>{for(let r=0;r<3;r++){x.fillStyle='#a8865a';x.fillRect(bx+41,G-28+r*8,38,1.2);for(let q=0;q<9;q++){x.fillStyle=['#ff5a5a','#ffd84a','#5a9aff','#6ad86a','#fffaf0'][(q+r*2)%5];x.fillRect(bx+42.4+q*4.1,G-31.6+r*8+(q%2),2.6,3.4-(q%2))}}});
   x.strokeStyle='#5a4a3a';x.lineWidth=.5;x.beginPath();x.moveTo(bx+46,G-30);x.lineTo(bx+46,G-24);x.stroke();x.fillStyle='#6aa83a';for(let i=0;i<4;i++){x.beginPath();sbE(bx+46+(i%2?1.6:-1.6),G-23+i*2,1.6,.8);x.fill()}
   cayWin(bx+8,G-28,24,16,'#f6f4ee','#ffd890');cayWin(bx+92,G-28,24,16,'#f6f4ee','#ffd890');
   x.strokeStyle='#2a2a2e';x.lineWidth=.6;x.beginPath();for(const wx of[bx+8,bx+92])for(let q=wx+2;q<wx+24;q+=3){x.moveTo(q,G-28);x.lineTo(q,G-12)}x.stroke();nlOcc(()=>{for(const wx of[bx+8,bx+92])for(let q=wx+2;q<wx+24;q+=3)x.rect(q,G-28,.6,16)});
@@ -6435,7 +6594,7 @@ function gcg_clip(R,cm){for(const r of R){if(r[0]>W+40||r[0]+r[2]<-40)continue;x
   if(cm&&cmX!==null){const a=Math.max(r[0],cmX-48*CGR_K),b=Math.min(r[0]+r[2],cmX+48*CGR_K),c=Math.max(r[1],GROUND-74*CGR_K),d=Math.min(r[1]+r[3],GROUND);if(b>a&&d>c)x.rect(a,c,b-a,d-c)}x.clip('evenodd')}}
 function gcg_skR(i,cx){const b=GROUND;if(i===4)gcg_S.push([cx-30,b-100,60,100],[cx-50,b-130,26,130],[cx+24,b-130,26,130],[cx-38,b-137,2.4,8],[cx+35.6,b-137,2.4,8]);else if(i===22)gcg_S.push([cx-37,b-111,74,111],[cx-51,b-49,26,49]);else if(i===32)gcg_S.push([cx+3,b-92,24,92]);else if(i===35)gcg_S.push([cx-6,b-97,62,97])}
 function gcg_pzR(n,cx){const b=GROUND;return n==='reloj'?[[cx-28,b-42,56,42]]:n==='fuenteCG'?[[cx-11,b-51,22,51],[cx-46,b-17,92,17]]:n==='kiosco'?[[cx-28,b-62,56,62],[cx+36,b-66,16,16],[cx+42,b-52,4,52]]:
-  n==='carrusel'?[[cx-35,b-75,70,34],[cx-3,b-50,6,50],[cx-35,b-9,70,9]]:n==='laurelCG'?[[cx-60,b-124,120,68],[cx-9,b-60,18,60]]:n==='ritmo'?[[cx-40,b-70,80,70]]:n==='glorieta'?[[cx-32,b-83,64,83]]:
+  n==='carrusel'?[[cx-35,b-75,70,34],[cx-3,b-50,6,50],[cx-35,b-9,70,9]]:n==='laurelCG'?[[cx-60,b-124,120,68],[cx-9,b-60,18,60]]:n==='ritmo'?[[cx-40,b-6,80,6],[cx-15,b-69,31,63],[cx-43,b-50,28,44],[cx+16,b-50,29,44]]:n==='glorieta'?[[cx-32,b-83,64,83]]:
   n==='arbolCG'?[[cx-30,b-50,60,50],[cx-21,b-86,42,36],[cx-11,b-124,22,38]]:n==='arcoCG'?[[cx-48,b-66,8,66],[cx+40,b-66,8,66],[cx-50,b-110,100,48]]:n==='granjita'?[[cx-46,b-73,92,20],[cx-41,b-58,3,58],[cx+38,b-58,3,58],[cx-40,b-18,80,18]]:[]}
 // A little person, feet at (px,py), ~18-20px tall. i picks skin (light, trigueño, brown, deep brown), hair (incl. afro and curls) and clothes;
 // even i are women: a dress or a top with a skirt, earrings, a bag and sandals. d=1 faces right, -1 left; wk swings the legs.
@@ -6480,7 +6639,7 @@ function gcg_alPeople(ax){if(mode==='hurricane')return;gcg_person(ax+31,GROUND+3
 function gcg_garPts(ax,ay,nx,ny){const cx=(ax+nx)/2,cy=Math.max(ay,ny)+12,N=Math.max(6,Math.abs(nx-ax)/4|0),P=[];for(let k=0;k<=N;k++){const q=k/N,u=1-q;P.push([u*u*ax+2*u*q*cx+q*q*nx,u*u*ay+2*u*q*cy+q*q*ny+1.4])}return P}
 function gcg_garland(ax,ay,nx,ny){x.save();x.globalAlpha=1;const P=gcg_garPts(ax,ay,nx,ny),BC=['#ff4a5a','#ffd23d','#4fa8ff','#ffffff'];P.forEach(([a,b],k)=>{x.fillStyle=k%2?'#2f7a3a':'#3f8f48';x.beginPath();x.arc(a,b,1.9,0,7);x.fill()});
   P.forEach(([a,b],k)=>{if(k%3)return;x.fillStyle=BC[(k/3|0)%4];x.beginPath();x.arc(a,b+1.2,.9,0,7);x.fill()});x.restore()}
-function gcg_garL(nw){const T=cgR_T(),BC=['#ff6a78','#ffe07a','#7ac0ff','#ffffff'];x.save();cmClip();
+function gcg_garL(nw){const T=cgR_T(),BC=['#ff6a78','#ffe07a','#7ac0ff','#ffffff'];x.save();
   for(let i=0;i<T.length-1;i++){const a=T[i],n=T[i+1];if(!XMAS||hash(a.seed*91)>=.55)continue;const ax=a.x+TW+3,ay=a.g+a.gp+4,nx=n.x-3,ny=n.g+n.gp+4;if(nx<-10||ax>W+10)continue;
     gcg_garPts(ax,ay,nx,ny).forEach(([p,q],k)=>{if(k%3)return;const c=BC[(k/3|0)%4];x.globalAlpha=nw*(.75+.25*Math.sin(t/18+k));glow(p,q+1.2,.5,5,c,c+'00');x.fillStyle=c;x.beginPath();x.arc(p,q+1.2,1,0,7);x.fill()})}x.restore()}
 // ===== Caguas redo (cgR_): Caguas drawn in the style of the newer maps (Ponce, Rincón, Culebra) =====
@@ -6681,8 +6840,21 @@ const CGR_K=1.3;
 function cgR_sky(off,lit){const K=CGR_K,n0=gcg_S.length,n1=cgR_SKT.length;x.save();x.translate(0,500);x.scale(K,K);x.translate(0,-500);cgSkyline(off*1.2,lit);x.restore();
   if(!lit){for(let q=n0;q<gcg_S.length;q++){const r=gcg_S[q];gcg_S[q]=[r[0]*K,500-(500-r[1])*K,r[2]*K,r[3]*K]}for(let q=n1;q<cgR_SKT.length;q++){const r=cgR_SKT[q];cgR_SKT[q]=[r[0]*K,r[1]*K,500-(500-r[2])*K]}if(cmX!==null){cmX*=K;if(cmX<60||cmX>W-60)cmOn=false}}}
 // scale a plaza landmark (and its night lights) about its foot
-function cgR_pz(cx){x.translate(cx,GROUND);x.scale(CGR_K,CGR_K);x.translate(-cx,-GROUND)}
-const cgR_pzS=(R,cx)=>R.map(r=>[cx+(r[0]-cx)*CGR_K,GROUND-(GROUND-r[1])*CGR_K,r[2]*CGR_K,r[3]*CGR_K]);
+var cgQ_K=1.3;const cgQ_Ks=n=>n==='arbolCG'?1:CGR_K;
+function cgR_pz(cx){x.translate(cx,GROUND);x.scale(cgQ_K,cgQ_K);x.translate(-cx,-GROUND)}
+const cgR_pzS=(R,cx)=>R.map(r=>[cx+(r[0]-cx)*cgQ_K,GROUND-(GROUND-r[1])*cgQ_K,r[2]*cgQ_K,r[3]*cgQ_K]);
+// Plaza Palmer vs CIMATEC: since the street row is 1.3x it scrolls almost as fast as the plaza (1.56 vs 1.6 px per oX), so a plaza landmark
+// that met CIMATEC stayed hidden behind it for its whole pass (the kiosco with its street clock, the glorieta...). Each plaza cycle gets a
+// fixed sideways shift, computed only from the cycle number (never from screen x), that moves the landmark out from behind the school.
+// The shift is limited so the landmark still enters and leaves off screen when the cycle changes (no pop).
+var cgQ_c27=null;
+function cgQ_shift(j,n){if(cgQ_c27===null){let a=0;for(let i=0;i<27;i++)a+=cgW(i)+2;cgQ_c27=a+cgW(27)/2}
+  const k=cgQ_Ks(n);let L=0,R=0;for(const r of gcg_pzR(n,0)){L=Math.min(L,r[0]*k);R=Math.max(R,(r[0]+r[2])*k)}
+  const lo=W+14-540-L,hi=100-14-R,PK=CGP*CGR_K,oXm=(240+640*j)/1.6,cm=CGR_K*(cgQ_c27-wrap(oXm*1.2,CGP));
+  let d=180-cm;d=((d%PK)+PK*1.5)%PK-PK/2;const C=48*CGR_K+12;
+  if(!(d+L<C&&d+R>-C))return 0;
+  const ov=s=>Math.max(0,Math.min(d+s+R,C)-Math.max(d+s+L,-C)),cl=s=>Math.max(lo,Math.min(hi,s)),a=cl(C-L-d),b=cl(-C-R-d);
+  return ov(a)<ov(b)||(ov(a)===ov(b)&&Math.abs(a)<Math.abs(b))?a:b}
 // ---- the cables and garlands between buildings: the obstacle that just left the list (x < -100) is kept as a ghost that keeps moving,
 // so the strand from it to the next building stays until it has really left the screen instead of vanishing mid-screen ----
 var cgR_ghost=null;
@@ -6699,7 +6871,9 @@ function cgBack(off){gcg_S=[];gcg_P=[];cgR_SKT=[];
   cgR_pueblo(off);cgR_sky(off,false);
   // Plaza Palmer: one of its landmarks at a time
   {const o=off*1.6,raw=520-o,cyc=Math.floor(raw/640),gx=wrap(raw,640)-160;cgPlaza='';
-    if(gx>-160&&gx<W+100){const O=XMAS?[fuenteCG,kiosco,arbolCG,carrusel,laurelCG,ritmo,arcoCG,glorieta,granjita]:[fuenteCG,kiosco,carrusel,laurelCG,ritmo,glorieta],m=O.length,j=Math.max(0,-cyc),PZ=[O[(pzStart+j-Math.floor(j/4)-1+m*9)%m]],k=0;if(j%4===0)PZ[0]=reloj;cgPlaza=PZ[k].name;cgPlazaX=gx+60;x.save();cmClip();cgR_pz(gx+60);PZ[k](gx+60,GROUND);x.restore();gcg_P=cgR_pzS(gcg_pzR(cgPlaza,gx+60),gx+60)}}
+    {const O=XMAS?[fuenteCG,kiosco,arbolCG,carrusel,laurelCG,ritmo,arcoCG,glorieta,granjita]:[fuenteCG,kiosco,carrusel,laurelCG,ritmo,glorieta],m=O.length,j=Math.max(0,-cyc),PZ=[O[(pzStart+j-Math.floor(j/4)-1+m*9)%m]],k=0;if(j%4===0)PZ[0]=reloj;
+    const nm=PZ[k].name,sh=cgQ_shift(j,nm),cx=gx+60+sh,kk=cgQ_Ks(nm),Rr=gcg_pzR(nm,0);let L0=0,R0=0;for(const r of Rr){L0=Math.min(L0,r[0]*kk);R0=Math.max(R0,(r[0]+r[2])*kk)}
+    if(cx+L0<W+10&&cx+R0>-10){cgPlaza=nm;cgPlazaX=cx;cgQ_K=kk;x.save();cmClip();cgR_pz(cx);PZ[k](cx,GROUND);x.restore();gcg_P=cgR_pzS(gcg_pzR(cgPlaza,cx),cx)}}}
   if(mode!=='hurricane'&&nightW()<.5){const fx=wrap(900-off*2.2,1500)-100;if(fx>-70&&fx<W+20)for(let k=0;k<5;k++)palomaVuela(fx+k*13+(k%2)*5,206+(k*7%15)+Math.sin(t/24+k)*3,k)}}
 const CGP2=[[0,0],[40,-36],[80,-60],[130,-42],[170,-68],[220,-50],[270,-74],[320,-40],[360,0]],cgSurf=xl=>{for(let i=0;i<CGP2.length-1;i++){const[a,ay]=CGP2[i],[b,by]=CGP2[i+1];if(xl>=a&&xl<=b)return 400+ay+(by-ay)*(xl-a)/(b-a)}return 400};
 const CGHC=['#f4efe4','#f6c7a0','#bfe3d0','#a8d8e8','#f4dd8e','#e8a3a0','#cdbde3'],CGHS=[24,34,52,62,90,126,140,158,184,206,232,246,258,284,318,330,344].map((h,i)=>[h,Math.min(398,cgSurf(h)+10+hash(i*7)*16|0),CGHC[i%CGHC.length]]),CGTW=[[150,258],[232,250]];
@@ -7409,7 +7583,7 @@ const CM_SEE=false;// true: CIMATEC shows through obstacles passing in front of 
 function cmOverlay(){if(!CM_SEE||cmX===null||cmX<-60||cmX>W+60)return;const R0=cmX-46,R1=cmX+46,RT=GROUND-72;for(const tr of trees){const b=tr.g+tr.gp,ox=tr.x-4,ox2=tr.x+TW+4;if(ox2<R0||ox>R1)continue;
     const top=Math.max(b-16,RT);x.save();x.beginPath();x.rect(Math.max(ox,R0-4),top,Math.min(ox2,R1+4)-Math.max(ox,R0-4),GROUND-top);x.clip();x.globalAlpha=.8;cimatec(cmX,GROUND);x.restore();
     x.strokeStyle='#2a2f3a';x.lineWidth=1.4;x.setLineDash([3,2]);x.strokeRect(tr.x-2.3,b+1,TW+4.6,GROUND-b-1);x.setLineDash([])}}
-function cgCables(){const T=cgR_T();x.save();cmClip();x.globalAlpha=.75;x.strokeStyle='#2a2a30';x.lineWidth=.7;
+function cgCables(){const T=cgR_T();x.save();x.globalAlpha=.75;x.strokeStyle='#2a2a30';x.lineWidth=.7;
   for(let i=0;i<T.length-1;i++){const a=T[i],n=T[i+1],ax=a.x+TW+3,ay=a.g+a.gp+4,nx=n.x-3,ny=n.g+n.gp+4;if(nx<-10||ax>W+10)continue;
     for(const[d,sg]of[[0,12],[3,16]]){x.beginPath();x.moveTo(ax,ay+d);x.quadraticCurveTo((ax+nx)/2,Math.max(ay,ny)+d+sg,nx,ny+d);x.stroke()}
     if(XMAS&&hash(a.seed*91)<.55)gcg_garland(ax,ay,nx,ny);
@@ -17255,7 +17429,7 @@ function cgLights(nw,off){if(nw<.05)return;x.save();
   if(cgPlaza==='fuenteCG'){x.globalAlpha=nw*.6;const g=x.createRadialGradient(cgPlazaX,GROUND-20,2,cgPlazaX,GROUND-20,44);g.addColorStop(0,'#ffd98a');g.addColorStop(1,'#ffd98a00');x.fillStyle=g;x.fillRect(cgPlazaX-44,GROUND-64,88,64)}
   if(cgPlaza==='carrusel'){x.globalAlpha=nw;x.fillStyle='#ffe6a0';for(let k=0;k<=12;k++){x.beginPath();x.arc(cgPlazaX-34+k*68/12,GROUND-46,1.3,0,7);x.fill()}}
   x.restore();
-  {const so=streetX(),ax=wrap(2000-so,2600)-120;if(ax>-120&&ax<W+20){x.globalAlpha=nw;for(let k=0;k<12;k++){const q=k/11,bx=ax+q*110,by=GROUND-56+Math.sin(q*Math.PI)*8,g=0;glow(bx,by,.5,7,'#fff3c0','#fff3c000')}}}
+  {const so=streetX(),ax=wrap(2000-so,2600)-120;if(ax>-120&&ax<W+20){x.globalAlpha=nw;for(let k=0;k<12;k++){const q=k/11,bx=ax+q*110,by=GROUND-56+Math.sin(q*Math.PI)*8,g=0;glow(bx,by,.5,4.2,'#fff3c0dd','#fff3c000')}}}
   x.restore()}
 function cloud(cx,cy,s){x.fillStyle='#ffffffb0';x.beginPath();x.arc(cx,cy,14*s,0,7);x.arc(cx+16*s,cy-8*s,18*s,0,7);x.arc(cx+36*s,cy,14*s,0,7);x.rect(cx,cy,36*s,14*s);x.fill()}
 // ===== El Yunque depth pass (yqD_): far ridges cooler and hazier, near greens deeper with real shading; a detailed Yokahú tower and waterfalls. =====
