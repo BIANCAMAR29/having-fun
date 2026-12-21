@@ -64,5 +64,9 @@ ENTREGA
 2. Al final dame una tabla con cada archivo, el sitio, si es de día o de noche, el año y el link de donde salió.
 3. Dame una lista de lo que no encontraste.
 
+REGLA DE POLÍTICA
+
+Las banderas, los bustos, los monumentos de figuras históricas y los murales políticos sí van, y hay que sacarles fotos. Eso incluye la Bandera de Lares, el busto de Betances y la bandera de Estados Unidos donde esté de verdad. Lo único prohibido es echarle flores a cualquier político en los textos. No saques nada de las fotos ni de la lista por ser político.
+
 No inicies sesión en ninguna página y no publiques ni escribas nada en ningún sitio. Solo busca, mira y saca screenshots.
 ```
