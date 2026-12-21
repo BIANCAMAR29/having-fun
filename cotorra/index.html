@@ -3793,7 +3793,7 @@ const crashSB=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Me di con el po
 let cayOn={},cayN=false,cayNW=0;
 // [x in the strip, width on screen, key, draw, scale]. The stops are drawn 1.2–1.45x (so they read big, like Ponce or Rincón); the people in
 // them stay life size. Between stops there's always a stretch of street: casitas, the colmado, the panadería, parked cars, vendors, people.
-const CAYP=9079,CAYTOWN=4302,CAYGUA=7508,CAYLAY=[
+const CAYP=9379,CAYTOWN=4602,CAYGUA=7808,CAYLAY=[
   [0,   360,'letras',   (px,by)=>cayLetras(px,by),1.2],    // the white CAYEY letters on the loma, over the foggy valley
   [360, 230,'barrio1',  (px,by)=>cayBarrio(px,by,1),1],     // casitas de cemento (the little triangle on top), a parked car
   [590, 247,'violeta',  (px,by)=>cayVioleta(px,by),1.45],  // the neoclassical casona lit violet at night
@@ -3802,25 +3802,26 @@ const CAYP=9079,CAYTOWN=4302,CAYGUA=7508,CAYLAY=[
   [1291,435,'casona',   (px,by)=>cayCasona(px,by),1.45],   // the cream casona with the red roof and the balcony, the wooden kiosks of the plaza
   [1726,348,'carrusel', (px,by)=>cayCarrusel(px,by),1.45], // the blue and gold carrusel (bulbs at night)
   [2074,266,'love',     (px,by)=>cayLove(px,by),1.4],      // I ♥ CAYEY lit; in December the tree of lights on the round bohío with the red door
-  [2340,220,'colmado',  (px,by)=>cayColmado(px,by),1],      // the colmado with its awning, the dominó table
-  [2560,567,'iglesia',  (px,by)=>cayIglesia(px,by),1.35],  // the Asunción, light blue and white, the ruins under glass, the saucer lamps
-  [3127,305,'frade',    (px,by)=>cayFrade(px,by),1.45],    // Ramón Frade (bronze) at his easel, and the jíbaro with his harvest
-  [3432,200,'barrio2',  (px,by)=>cayBarrio(px,by,2),1],
-  [3632,420,'concha',   (px,by)=>cayConcha(px,by),1.4],    // the white concha acústica with the mural; in December the white nativity on its red base
-  [4052,250,'barrio3',  (px,by)=>cayBarrio(px,by,3),1],     // the panadería, a casita, El Piragüero Alegre
-  [4302,364,'pr52',     (px,by)=>cayPR52(px,by),1.3],      // off PR-52 at Salida 32: bambú, helechos gigantes, neblina
-  [4666,392,'cultural', (px,by)=>cayCultural(px,by),1.4],  // Guavate Cultural: three Taíno columns over the painted flag on its yellow base, the hands, GUAVATE
-  [5058,218,'mural',    (px,by)=>cayMural(px,by),1.45],    // the GUAVATE mural (yellow letters, the pig, the giant pink amapola)
-  [5276,392,'pinos',    (px,by)=>cayPinos(px,by),1.45],    // Lechonera Los Pinos
-  [5668,140,'kioskos',  (px,by)=>cayKioskos(px,by),1],      // a frituras kiosk with its line of people
-  [5808,377,'rancho',   (px,by)=>cayRancho(px,by),1.45],   // El Rancho Original
-  [6185,348,'amigos',   (px,by)=>cayAmigos(px,by),1.45],   // Lechonera Los Amigos
-  [6533,336,'mojito',   (px,by)=>cayMojito(px,by),1.4],    // Lechonera El Mojito
-  [6869,334,'casita',   (px,by)=>cayCasita(px,by),1.45],   // La Casita Guavate
-  [7203,305,'doctor',   (px,by)=>cayDoctor(px,by),1.45],   // Doctor Lechón
-  [7508,416,'autopista',(px,by)=>cayAutopista(px,by),1.3], // back on PR-52: the road cut and the blue MONUMENTO AL JÍBARO sign
-  [7924,648,'jibaro',   (px,by)=>cayJibaro(px,by),1.35],   // the Monumento al Jíbaro Puertorriqueño (Las Tetas rise far behind)
-  [8572,507,'descanso', (px,by)=>cayDescanso(px,by),1.3],  // the rest area: the red flamboyán, a gazebo, picnic tables, the frituras truck
+  [2340,300,'toro',     (px,by)=>cayToro(px,by),1.3],      // plaza: the Reyes Magos on the peach arch, the TORITO PLATA letters and the silver torito, the veterans' soldier
+  [2640, 220,'colmado',  (px,by)=>cayColmado(px,by),1],      // the colmado with its awning, the dominó table
+  [2860, 567,'iglesia',  (px,by)=>cayIglesia(px,by),1.35],  // the Asunción, light blue and white, the ruins under glass, the saucer lamps
+  [3427, 305,'frade',    (px,by)=>cayFrade(px,by),1.45],    // Ramón Frade (bronze) at his easel, and the jíbaro with his harvest
+  [3732, 200,'barrio2',  (px,by)=>cayBarrio(px,by,2),1],
+  [3932, 420,'concha',   (px,by)=>cayConcha(px,by),1.4],    // the white concha acústica with the mural; in December the white nativity on its red base
+  [4352, 250,'barrio3',  (px,by)=>cayBarrio(px,by,3),1],     // the panadería, a casita, El Piragüero Alegre
+  [4602, 364,'pr52',     (px,by)=>cayPR52(px,by),1.3],      // off PR-52 at Salida 32: bambú, helechos gigantes, neblina
+  [4966, 392,'cultural', (px,by)=>cayCultural(px,by),1.4],  // Guavate Cultural: three Taíno columns over the painted flag on its yellow base, the hands, GUAVATE
+  [5358, 218,'mural',    (px,by)=>cayMural(px,by),1.45],    // the GUAVATE mural (yellow letters, the pig, the giant pink amapola)
+  [5576, 392,'pinos',    (px,by)=>cayPinos(px,by),1.45],    // Lechonera Los Pinos
+  [5968, 140,'kioskos',  (px,by)=>cayKioskos(px,by),1],      // a frituras kiosk with its line of people
+  [6108, 377,'rancho',   (px,by)=>cayRancho(px,by),1.45],   // El Rancho Original
+  [6485, 348,'amigos',   (px,by)=>cayAmigos(px,by),1.45],   // Lechonera Los Amigos
+  [6833, 336,'mojito',   (px,by)=>cayMojito(px,by),1.4],    // Lechonera El Mojito
+  [7169, 334,'casita',   (px,by)=>cayCasita(px,by),1.45],   // La Casita Guavate
+  [7503, 305,'doctor',   (px,by)=>cayDoctor(px,by),1.45],   // Doctor Lechón
+  [7808, 416,'autopista',(px,by)=>cayAutopista(px,by),1.3], // back on PR-52: the road cut and the blue MONUMENTO AL JÍBARO sign
+  [8224, 648,'jibaro',   (px,by)=>cayJibaro(px,by),1.35],   // the Monumento al Jíbaro Puertorriqueño (Las Tetas rise far behind)
+  [8872, 507,'descanso', (px,by)=>cayDescanso(px,by),1.3],  // the rest area: the red flamboyán, a gazebo, picnic tables, the frituras truck
 ];
 // the back row: casitas, trees, palms and bamboo standing behind the stops all along the strip, so the street is never empty
 let CAYROW=null;const cayRowMake=(()=>{const R=[];let u=-10,k=0;while(u<CAYP){const h=hash(k*3.7+1.1),h2=hash(k*5.3+2.2);let w,kind;
@@ -3933,7 +3934,7 @@ function cayRainbow(off){if(raining!==cayRbP){if(cayRbP&&!raining&&mode!=='hurri
   const cx=W*.5+40-(off-cayRbO)*.06,cy=480;x.save();x.globalAlpha=a;x.drawImage(cayRbC,cx-R-10,cy-R-10,2*R+20,R-80);x.restore();if(a>.08)cayOn.arcoiris=true}
 // ---- camping on the mountaintop (her photos 09 and 20: a grassy peak with little dome tents in every colour, the PR flag on a tall pole,
 // someone looking out over the valley). It stands in the near-hill layer between the town and Guavate; at night the tents glow from inside.
-const CAYCAMP=4960,CAYTENT=[[-66,12,'#3f8fe0',0,'#b4dcff'],[-52,11,'#eceeea',0,'#fff2cc'],[-38,12,'#e84a50',0,'#ffa894'],[-6,13,'#5fbf4a',0,'#c4f090'],[10,11,'#f2c93a',0,'#ffe48c'],[25,12,'#43a4f0',0,'#b4dcff'],[40,11,'#eceeea','#e84a50','#fff2cc'],[68,10,'#5fbf4a',0,'#c4f090']];
+const CAYCAMP=5260,CAYTENT=[[-66,12,'#3f8fe0',0,'#b4dcff'],[-52,11,'#eceeea',0,'#fff2cc'],[-38,12,'#e84a50',0,'#ffa894'],[-6,13,'#5fbf4a',0,'#c4f090'],[10,11,'#f2c93a',0,'#ffe48c'],[25,12,'#43a4f0',0,'#b4dcff'],[40,11,'#eceeea','#e84a50','#fff2cc'],[68,10,'#5fbf4a',0,'#c4f090']];
 function cayCampY(dx){return 316+100*Math.pow(Math.abs(dx)/(dx<0?172:194),2.4)}
 function cayCamp(off){const o=off*1.6,u=wrap(CAYCAMP-o+W*.5+1600,CAYP)-W*.5-1600,cx=W*.5+(u-W*.5)*.2125;if(cx<-210||cx>W+210)return;
   const pk=()=>{x.moveTo(cx-200,440);for(let d=-172;d<=194;d+=6)x.lineTo(cx+d,cayCampY(d));x.lineTo(cx+200,440);x.closePath()};
@@ -3970,9 +3971,15 @@ function cayFar(off){const fk=cayFogK(),dw=duskW()*(1-nightW());cayRainbow(off);
   // the lomas around the valley: rounded crests, houses scattered on the slopes (lit windows at night)
   {const o=off*.16,R=sbRidge(o,372,26,130,12,51,.4);x.fillStyle='#7fa888';x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=6)x.lineTo(sx,R(sx));x.lineTo(W+20,500);x.fill();
     const j0=Math.floor((o-20)/53),j1=Math.ceil((o+W+20)/53);
-    for(let j=j0;j<=j1;j++){if(hash(j*4.3)<.4)continue;const hx=j*53-o+hash(j*7.1)*30,hy=R(hx)+10+hash(j*2.9)*22;
-      x.fillStyle=['#eef0ec','#f2dcc8','#d8ecf2','#f4eab8'][((j%4)+4)%4];x.fillRect(hx,hy,7,4);x.fillStyle='#b86a50';x.fillRect(hx-.6,hy-1.2,8.2,1.4);
-      nlLit(()=>{x.fillStyle='#ffd890';x.fillRect(hx+1.5,hy+1.4,1.4,1.4);x.fillRect(hx+4.4,hy+1.4,1.4,1.4)})}}
+    // little barrios on the slopes: 1-3 houses stepping down the hill, each with its roof and shaded side, a round tree beside them
+    for(let j=j0;j<=j1;j++){if(hash(j*4.3)<.55)continue;const n=1+(hash(j*6.7)*2.6|0),hx0=j*53-o+hash(j*7.1)*30,hy0=R(hx0)+10+hash(j*2.9)*22;
+      x.fillStyle='#6a9878';x.beginPath();sbE(hx0-5,hy0+3,5,3.6);sbE(hx0+n*9+2,hy0+n*1.6+2,4.4,3.2);x.fill();
+      for(let i=0;i<n;i++){const hx=hx0+i*9,hy=hy0+i*1.8,c=['#eef0ec','#f2dcc8','#d8ecf2','#f4eab8','#f2c8d0'][(((j+i)%5)+5)%5];
+        x.fillStyle=c;x.fillRect(hx,hy,7,4.4);x.fillStyle='#00000018';x.fillRect(hx+5.4,hy,1.6,4.4);
+        x.fillStyle=(j+i)%3?'#b86a50':'#8a8e92';x.beginPath();x.moveTo(hx-.8,hy+.2);x.lineTo(hx+1.6,hy-1.8);x.lineTo(hx+5.4,hy-1.8);x.lineTo(hx+7.8,hy+.2);x.fill();
+        x.fillStyle='#5a6a70';x.fillRect(hx+1.2,hy+1.6,1.2,1.4);x.fillRect(hx+4,hy+1.6,1.2,1.4);
+        nlLit(()=>{if(hash(j*3.1+i)<.75){x.fillStyle='#ffd890';x.fillRect(hx+1.2,hy+1.6,1.4,1.4);x.fillRect(hx+4,hy+1.6,1.4,1.4)}})}}}
+
   cayFog(370,440,.62*fk);
   cayCamp(off);
   // the near hills: flat tree clumps along the crest
@@ -3985,14 +3992,20 @@ function cayFar(off){const fk=cayFogK(),dw=duskW()*(1-nightW());cayRainbow(off);
   {const o=off*.7;x.fillStyle='#6aae4c';x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=8)x.lineTo(sx,474+Math.sin((sx+o)/80)*3);x.lineTo(W+20,500);x.fill()}}
 // Las Tetas de Cayey (Cerro Las Tetas, in Salinas): two steep rocky peaks with grey rock faces and an antenna, often wrapped in cloud,
 // glowing at sunset. They only rise behind the Jíbaro: their screen x follows the monument's place in the strip, slowly (they're far).
-function cayTetas(off,dw){const o=off*1.6,u=wrap(8261-o+W*.5+1000,CAYP)-W*.5-1000,cx=W*.5+(u-W*.5)*.3;if(cx<-160||cx>W+160)return;
-  const B=372,knob=(kx,top,r)=>{x.lineTo(kx-r*1.25,B-50);x.bezierCurveTo(kx-r*1.1,top+r*.9,kx-r*.75,top,kx,top);x.bezierCurveTo(kx+r*.8,top,kx+r*1.15,top+r*.8,kx+r*1.3,B-48)},K=[[cx-24,B-104,22],[cx+26,B-98,24]];
-  // the green mountain under them, with the two rounded knobs on top
+function cayTetas(off,dw){const o=off*1.6,u=wrap(8561-o+W*.5+1000,CAYP)-W*.5-1000,cx=W*.5+(u-W*.5)*.3;if(cx<-160||cx>W+160)return;
+  // (v3) the two peaks are rocky and a bit pointed (her photos): green slopes climb up the rock in tongues, the rock has a lit and a shaded side
+  const B=372,knob=(kx,top,r)=>{x.lineTo(kx-r*1.25,B-50);x.bezierCurveTo(kx-r*1.05,top+r*1.15,kx-r*.5,top+r*.15,kx-r*.12,top);x.lineTo(kx+r*.14,top+.4);x.bezierCurveTo(kx+r*.62,top+r*.3,kx+r*1.1,top+r*1.05,kx+r*1.3,B-48)},K=[[cx-24,B-106,22],[cx+26,B-100,24]];
+  // the green mountain under them
   x.fillStyle='#6f9a6c';x.beginPath();x.moveTo(cx-150,B+8);x.quadraticCurveTo(cx-90,B-40,cx-52,B-52);for(const[kx,tp,r]of K)knob(kx,tp,r);x.quadraticCurveTo(cx+90,B-40,cx+150,B+8);x.closePath();x.fill();
   x.fillStyle='#5f8a5c';x.beginPath();x.moveTo(cx+2,B+8);x.quadraticCurveTo(cx+30,B-40,cx+56,B-50);x.quadraticCurveTo(cx+100,B-30,cx+150,B+8);x.fill();
-  // the bare grey rock faces on the front of each knob (flat, one lit side)
-  for(const[kx,tp,r]of K){x.fillStyle='#a8a69c';x.beginPath();x.moveTo(kx-r*.85,B-58);x.bezierCurveTo(kx-r*.8,tp+r*.6,kx-r*.5,tp+3,kx,tp+3);x.bezierCurveTo(kx+r*.55,tp+3,kx+r*.9,tp+r*.6,kx+r*.8,B-62);x.quadraticCurveTo(kx,B-50,kx-r*.85,B-58);x.fill();
-    x.fillStyle='#8e8c84';x.beginPath();x.moveTo(kx+r*.15,tp+5);x.bezierCurveTo(kx+r*.6,tp+6,kx+r*.85,tp+r*.7,kx+r*.78,B-62);x.quadraticCurveTo(kx+r*.4,B-56,kx+r*.15,B-57);x.fill();}
+  // the bare grey rock faces: the top of each peak, with a ragged lower edge where the green climbs up
+  for(const[kx,tp,r]of K){const Z=[0,-10,-3,-14,-4,-9,-1];
+    x.fillStyle='#a8a69c';x.beginPath();x.moveTo(kx-r*.98,B-62);x.bezierCurveTo(kx-r*.86,tp+r*1.0,kx-r*.42,tp+r*.2,kx-r*.1,tp+2.2);x.lineTo(kx+r*.12,tp+2.6);x.bezierCurveTo(kx+r*.56,tp+r*.36,kx+r*.98,tp+r*1.0,kx+r*1.02,B-64);
+      for(let i=1;i<Z.length;i++)x.lineTo(kx+r*1.02-i*(2*r)/(Z.length-1),B-62+Z[i]);x.closePath();x.fill();
+    x.fillStyle='#8e8c84';x.beginPath();x.moveTo(kx+r*.14,tp+3.4);x.bezierCurveTo(kx+r*.56,tp+r*.4,kx+r*.92,tp+r*1.0,kx+r*.96,B-64);x.lineTo(kx+r*.62,B-71);x.lineTo(kx+r*.3,B-64);x.quadraticCurveTo(kx+r*.2,tp+r*.8,kx+r*.14,tp+3.4);x.fill();
+    x.fillStyle='#bebcb2';x.beginPath();x.moveTo(kx-r*.5,tp+r*.5);x.lineTo(kx-r*.2,tp+r*.3);x.lineTo(kx-r*.34,tp+r*1.3);x.lineTo(kx-r*.62,tp+r*1.5);x.closePath();x.fill();
+    x.fillStyle='#6f9a6c';x.beginPath();x.moveTo(kx-r*.4,B-60);x.lineTo(kx-r*.28,B-76);x.lineTo(kx-r*.14,B-60);x.fill()}
+
   x.fillStyle='#4a4a48';x.fillRect(cx-24.5,B-104-12,1,12);
   if(dw>.02){x.globalAlpha=.42*dw;x.fillStyle='#ffb070';x.beginPath();x.moveTo(cx-52,B-52);for(const[kx,tp,r]of K)knob(kx,tp,r);x.lineTo(cx+56,B-30);x.lineTo(cx-56,B-30);x.closePath();x.fill();x.globalAlpha=1}
   nlLit(()=>{x.fillStyle='#ff3a3a';x.fillRect(cx-25.2,B-104-13,1.6,1.6)});
@@ -4270,7 +4283,51 @@ function cayLove(px,by){const G=by-4;
   lt('CAYEY');x.restore();nlGlow(px+56,G-10,26,'#fff4d0');
   cayP(px+186,G,4,1,.95)}
 // El Piragüero Alegre: the red cart with white stripes and the big spoked wheels
-function cayPiragua(cx,G){sbF('#c8202a',()=>{x.rect(cx-14,G-30,26,18)});x.fillStyle='#ffffff';for(let q=0;q<6;q++){x.fillRect(cx-14+q*4.6,G-30,2.2,1.6);x.fillRect(cx-14+q*4.6,G-13.6,2.2,1.6)}
+// ---- the plaza by the colmado (her photos): the Reyes Magos in green bronze on top of the peach arch, the big white TORITO PLATA letters on
+// the grass (spotlit at night), a silver torito (the bull of Cayey's escudo; Cayey is la Ciudad del Torito), the veterans' memorial soldier
+function cayToro(px,by){const G=by-4;
+  // the paved plaza floor with a grass bed in the middle
+  x.fillStyle='#d8d2c6';x.fillRect(px,G-3,230,3);x.fillStyle='#c4beb2';for(let q=px+3;q<px+230;q+=9)x.fillRect(q,G-3,.6,3);
+  sbF('#5aa04a',()=>{x.moveTo(px+70,G-2);x.quadraticCurveTo(px+74,G-7,px+86,G-7);x.lineTo(px+176,G-7);x.quadraticCurveTo(px+186,G-7,px+188,G-2);x.closePath()});x.fillStyle='#74b85a';x.fillRect(px+80,G-7,98,1);
+  // the peach arch: two piers, the round opening, the cornice; the three Magi on top in green bronze, a gift in their hands
+  {const ax=px+40,P='#f2b48a',PS='#d8966c',a0=ax-26,a1=ax+26,at=G-48,ar=12;
+    const arch=()=>{x.moveTo(a0,G);x.lineTo(a0,at);x.lineTo(a1,at);x.lineTo(a1,G);x.lineTo(ax+ar,G);x.lineTo(ax+ar,G-26);x.arc(ax,G-26,ar,0,Math.PI,true);x.lineTo(ax-ar,G);x.closePath()};
+    sbF(P,arch);x.fillStyle=PS;x.fillRect(a1-5,at,5,48);x.fillRect(ax+ar-2.4,G-26,2.4,26);x.fillStyle='#f8c8a4';x.fillRect(a0,at,2.4,48);
+    x.strokeStyle=PS;x.lineWidth=1.2;x.beginPath();x.arc(ax,G-26,ar+1.4,Math.PI,0);x.stroke();
+    nlBox(a0-3,at-3,a1-a0+6,4,'#f6d4b8');x.fillStyle=PS;x.fillRect(a0-3,at,a1-a0+6,1);nlBox(a0-2,G-4,10,4,'#e0a47c');nlBox(a1-8,G-4,10,4,'#e0a47c');
+    const B='#4f7a68',BL='#76a28c',BD='#335446',ft=at-3,mago=(mx,h,lean,gift)=>{const R=()=>{x.moveTo(mx-6,ft);x.lineTo(mx+6,ft);x.lineTo(mx+3.6+lean,ft-h+5);x.lineTo(mx-3.6+lean,ft-h+5);x.closePath();x.moveTo(mx+lean+3,ft-h+2);x.arc(mx+lean,ft-h+2,3,0,7)};
+      sbF(B,R);x.fillStyle=BL;x.beginPath();x.moveTo(mx-6,ft);x.lineTo(mx-3.6+lean,ft-h+5);x.lineTo(mx-1.6+lean,ft-h+5);x.lineTo(mx-3,ft);x.fill();x.fillStyle=BD;x.beginPath();x.moveTo(mx+6,ft);x.lineTo(mx+3.6+lean,ft-h+5);x.lineTo(mx+2+lean,ft-h+5);x.lineTo(mx+3.4,ft);x.fill();
+      x.fillStyle=B;x.beginPath();x.moveTo(mx-3+lean,ft-h);x.lineTo(mx-3.4+lean,ft-h-3.4);x.lineTo(mx-1.6+lean,ft-h-1.6);x.lineTo(mx+lean,ft-h-3.8);x.lineTo(mx+1.6+lean,ft-h-1.6);x.lineTo(mx+3.4+lean,ft-h-3.4);x.lineTo(mx+3+lean,ft-h);x.fill();
+      x.fillStyle=BD;x.fillRect(mx-4+lean*.6,ft-h*.55,8,1.2);if(gift){x.fillStyle=B;x.fillRect(mx+lean*.6+2,ft-h*.62,4,3.4);x.fillStyle=BL;x.fillRect(mx+lean*.6+2,ft-h*.62,4,.8)}};
+    mago(ax-14,22,-1,1);mago(ax+14,22,1,1);mago(ax,26,0,0);
+    nlLit(()=>{x.fillStyle='rgba(255,226,180,.3)';x.fillRect(a0,at,a1-a0,G-at)});nlGlow(ax,at-8,24,'#ffe0b0')}
+  // TORITO PLATA: big white letters with their grey sides, standing on the grass bed; a spotlight on them at night
+  {const lx=px+129,txt=(s,y,f,c)=>{x.font=f;x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=c;x.fillText(s,lx,y)},F='900 13px Fredoka,Arial,sans-serif',F2='900 12px Fredoka,Arial,sans-serif';
+    const L=c=>{txt('TORITO',G-19,F,c);txt('PLATA',G-6,F2,c)};for(const d of[2,1.2]){x.save();x.translate(d,d*.8);L(d>1.5?'#6a707a':'#9aa0aa');x.restore()}L('#ffffff');
+    nlOcc(()=>{x.rect(lx-27,G-29,55,24)});nlLit(()=>L('#fffaf0'));nlGlow(lx,G-14,34,'#fff4e0');
+    x.fillStyle='#3a3a3e';x.fillRect(lx-40,G-4,4,3);x.fillStyle='#c8ccd2';x.fillRect(lx-40,G-6,3,2)}
+  // the silver torito on its plinth
+  {const tx=px+174,ty=G-12,S='#c8ccd2',SL='#e8ecf0',SD='#8e949c';nlBox(tx-12,ty,24,12,'#e8e4da');x.fillStyle='#d0ccc0';x.fillRect(tx+8,ty,4,12);
+    const bull=()=>{sbE(tx-1,ty-8,8.4,4.4);x.rect(tx-8,ty-6,2.4,6);x.rect(tx-4.4,ty-6,2.4,6);x.rect(tx+2.6,ty-6,2.4,6);x.rect(tx+5.6,ty-6,2.4,6);
+      x.moveTo(tx+6,ty-12);x.lineTo(tx+12,ty-12.4);x.lineTo(tx+13.4,ty-8);x.lineTo(tx+10,ty-6);x.lineTo(tx+6,ty-7);x.closePath();x.moveTo(tx-9,ty-9);x.lineTo(tx-12.4,ty-4);x.lineTo(tx-11.4,ty-3.6);x.lineTo(tx-8.4,ty-7);x.closePath()};
+    sbF(S,bull);x.fillStyle=SL;x.beginPath();sbE(tx-2,ty-10.4,5.6,1.4);x.fill();x.fillStyle=SD;x.beginPath();sbE(tx,ty-5,6.6,1.2);x.fill();
+    x.strokeStyle=SL;x.lineWidth=1;x.beginPath();x.moveTo(tx+7,ty-12);x.quadraticCurveTo(tx+7,ty-15.6,tx+4.6,ty-16);x.moveTo(tx+11,ty-12.2);x.quadraticCurveTo(tx+11.6,ty-15.8,tx+14,ty-16);x.stroke();
+    x.fillStyle='#2a2a2e';x.fillRect(tx+10.6,ty-10.4,.9,.9);nlLit(()=>{x.save();x.beginPath();bull();x.clip();x.drawImage(cayWash('#eef4ff',.4),tx-13,ty-16,28,16);x.restore()})}
+  // the veterans' memorial: the bronze soldier aiming his rifle on a white base with its plaque
+  {const sx=px+208,sy=G-16,B='#7a5a3a',BL='#a07a52',BD='#54402a';nlBox(sx-9,sy,18,16,'#f2efe6');x.fillStyle='#d8d4c8';x.fillRect(sx+5,sy,4,16);x.fillStyle='#e6e2d8';x.fillRect(sx-10,sy-1.6,20,1.6);
+    x.fillStyle='#8a6a3a';x.fillRect(sx-5,sy+5,9,5);x.fillStyle='#b08a4a';x.fillRect(sx-5,sy+5,9,.7);
+    const sol=()=>{x.rect(sx-4,sy-14,3,14);x.rect(sx+.6,sy-14,3,14);x.moveTo(sx-4.6,sy-14);x.lineTo(sx+4.4,sy-14);x.lineTo(sx+4,sy-27);x.lineTo(sx-4,sy-27);x.closePath();x.moveTo(sx+2.8,sy-30);x.arc(sx,sy-30,2.8,0,7);
+      x.moveTo(sx-4,sy-31.4);x.quadraticCurveTo(sx,sy-36,sx+4,sy-31.4);x.closePath();x.moveTo(sx-3,sy-25);x.lineTo(sx+9,sy-28);x.lineTo(sx+9,sy-26);x.lineTo(sx-2,sy-22.6);x.closePath()};
+    sbF(B,sol);x.fillStyle=BL;x.fillRect(sx-4,sy-26,1.6,12);x.fillRect(sx-4,sy-13,1,13);x.fillStyle=BD;x.fillRect(sx+2.4,sy-26,1.6,12);x.fillRect(sx-4.6,sy-15,9,1);
+    x.strokeStyle='#3a2a1e';x.lineWidth=1.1;x.beginPath();x.moveTo(sx-2,sy-23);x.lineTo(sx+15,sy-30);x.stroke();nlOcc(()=>{x.moveTo(sx-2,sy-23.6);x.lineTo(sx+15,sy-30.6);x.lineTo(sx+15,sy-29.4);x.lineTo(sx-2,sy-22.4);x.closePath()});
+    nlLit(()=>{x.save();x.beginPath();sol();x.clip();x.drawImage(cayWash('#ffe8b0',.4),sx-6,sy-36,16,36);x.restore()})}
+  // December: poinsettias in red pots at the foot of the arch
+  if(cayN)for(const q of[px+8,px+72]){nlBox(q-3.4,G-6,6.8,6,'#c8202a');x.fillStyle='#2f7a3a';x.beginPath();sbE(q,G-8,4.6,2.6);x.fill();x.fillStyle='#e8242a';for(let i=0;i<3;i++){x.beginPath();sbE(q-3+i*3,G-9.4-(i%2),1.8,1.2);x.fill()}}
+  // a bench and the people of the plaza
+  {const bx=px+100;x.fillStyle='#2f5a3a';x.fillRect(bx-10,G-8,20,2);x.fillRect(bx-9,G-6,1.6,6);x.fillRect(bx+7.4,G-6,1.6,6)}
+  cayP(px+97,G-2,6,0,.85);cayP(px+20,G,11,1,1,1);cayP(px+64,G,2,0,1);cayP(px+192,G,13,1,.95,1);cayP(px+196,G,8,0,.6)}
+function cayPiragua(cx,G){
+sbF('#c8202a',()=>{x.rect(cx-14,G-30,26,18)});x.fillStyle='#ffffff';for(let q=0;q<6;q++){x.fillRect(cx-14+q*4.6,G-30,2.2,1.6);x.fillRect(cx-14+q*4.6,G-13.6,2.2,1.6)}
   x.fillStyle='#f4f0e6';x.fillRect(cx-10,G-27,10,9);x.fillStyle='#e8343a';x.fillRect(cx-9,G-24,2,5);x.fillStyle='#4ab0e0';x.fillRect(cx-6,G-24,2,5);x.fillStyle='#ffd23d';x.fillRect(cx-3,G-24,2,5);
   sbF('#d42a2e',()=>{x.rect(cx-24,G-40,46,9)});cayTxt('El Piragüero Alegre',cx-1,G-35.5,43,'800 6px Fredoka,Arial,sans-serif','#ffffff');x.fillStyle='#d8d8d0';x.fillRect(cx-22,G-31,1.2,2);x.fillRect(cx+19,G-31,1.2,2);
   x.strokeStyle='#c8202a';x.lineWidth=1;x.beginPath();x.arc(cx+8,G-8,8,0,7);for(let k=0;k<6;k++){x.moveTo(cx+8,G-8);x.lineTo(cx+8+Math.cos(k)*8,G-8+Math.sin(k)*8)}x.moveTo(cx-10,G-12);x.lineTo(cx-10,G);x.stroke();
@@ -4380,6 +4437,8 @@ function cayFrade(px,by){const G=by-4,B='#4c4a46',BL='#7a7366',BD='#363431',PL='
     for(const s of[-1,1]){sbF('#5a5850',()=>{sbE(jx+s*5,jy-28,4,6)});x.fillStyle='#74705e';for(let k=0;k<3;k++)x.fillRect(jx+s*5-3.6,jy-32+k*3.4,7.2,1.4);x.fillStyle=BL;x.fillRect(jx+s*5-3.4,jy-33,1.4,9)}
     nlLit(()=>{x.save();x.beginPath();J1();J2();x.clip();x.drawImage(cayWash('#ffe8b0',.42),jx-8,jy-47,16,47);x.restore()})}
   {const ex=px+110,ey=G-16;x.strokeStyle='#3a3836';x.lineWidth=1.4;x.beginPath();x.moveTo(ex-6,ey);x.lineTo(ex,ey-40);x.lineTo(ex+6,ey);x.moveTo(ex,ey-40);x.lineTo(ex+1,ey);x.stroke();
+    nlOcc(()=>{for(const a of[ex-6,ex+6,ex+1]){x.moveTo(a-.9,ey);x.lineTo(ex-.9,ey-40);x.lineTo(ex+.9,ey-40);x.lineTo(a+.9,ey);x.closePath()}});// the easel legs are solid too: the curtain of lights behind must not show over them
+
     nlBox(ex-8,ey-36,16,20,'#6a6660');x.fillStyle='#55524c';x.fillRect(ex-6,ey-34,12,16);x.fillStyle=BL;x.fillRect(ex-1.6,ey-32,3.2,12);x.beginPath();x.arc(ex,ey-32,1.8,0,7);x.fill();
     x.fillStyle='#8a8478';x.fillRect(ex-8,ey-36,16,1);x.fillRect(ex-8,ey-36,1,20)}
   // Ramón Frade seated on his stool, the brush held out to the canvas
@@ -4496,16 +4555,29 @@ function cayCultural(px,by){const G=by-4,cx=px+140;
   cayP(px+14,G,13,1,.95);cayP(px+268,G,3,0,1,1)}
 // ---- 12) the GUAVATE mural (Krystal Souvenirs): yellow letters, the little pig, the giant pink amapola, green leaves
 function cayMural(px,by){const G=by-4,x0=px+10,w=130,h=44,top=G-h;
+  // the house on top (her photo): beige board walls, two windows, the wooden balcony railing along the front
   nlBox(x0,top-26,w,26,'#e8d8a0');x.fillStyle='#c8b880';for(let q=x0+4;q<x0+w;q+=10)x.fillRect(q,top-24,1,20);x.fillStyle='#8a7a5a';x.fillRect(x0-2,top-28,w+4,2);
   cayWin(x0+20,top-20,14,10,'#f6f2ea','#ffd890');cayWin(x0+90,top-20,14,10,'#f6f2ea','#ffd890');
-  nlBox(x0,top,w,h,'#7ac8e8');x.fillStyle='#e870c0';x.beginPath();x.moveTo(x0,G);x.quadraticCurveTo(x0+40,top+18,x0+70,G);x.fill();
-  x.fillStyle='#3a8a4a';x.beginPath();x.moveTo(x0+20,top+20);x.lineTo(x0+40,top+6);x.lineTo(x0+60,top+18);x.lineTo(x0+76,top+8);x.lineTo(x0+90,top+20);x.fill();
-  x.save();x.font='900 17px Fredoka,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.strokeStyle='#3a2a6a';x.lineWidth=2.4;x.strokeText('GUAVATE',x0+52,top+24);x.fillStyle='#ffd23d';x.fillText('GUAVATE',x0+52,top+24);x.restore();
-  x.fillStyle='#f2a0b0';x.beginPath();sbE(x0+56,top+37,9,3.6);x.fill();x.beginPath();x.arc(x0+46,top+36,3,0,7);x.fill();x.fillStyle='#1a1a1a';x.fillRect(x0+45,top+35,1,1);
+  x.fillStyle='#a07a4a';x.fillRect(x0-2,top-9,w+4,1.6);for(let q=x0;q<=x0+w;q+=4)x.fillRect(q-.4,top-9,.9,8);x.fillStyle='#8a6a3a';x.fillRect(x0-2,top-1.6,w+4,1.6);
+  // the mural (her photos): sky and green mountains, a magenta wave, big leaves, the yellow GUAVATE letters with red shade and a purple edge,
+  // the lechón on its vara under them, the pink amapola (and a smaller yellow one), the little Cayey flag, "Puerto Rico" in script
+  nlBox(x0,top,w,h,'#7ac8e8');x.fillStyle='#9ad8ee';x.fillRect(x0,top,w,8);
+  x.fillStyle='#3a8a4a';x.beginPath();x.moveTo(x0+14,top+21);x.lineTo(x0+34,top+6);x.lineTo(x0+50,top+16);x.lineTo(x0+66,top+5);x.lineTo(x0+84,top+18);x.lineTo(x0+94,top+12);x.lineTo(x0+100,top+21);x.fill();
+  x.fillStyle='#5aa85a';x.beginPath();x.moveTo(x0+30,top+9);x.lineTo(x0+34,top+6);x.lineTo(x0+40,top+10);x.lineTo(x0+34,top+12);x.fill();x.beginPath();x.moveTo(x0+62,top+8);x.lineTo(x0+66,top+5);x.lineTo(x0+72,top+9);x.lineTo(x0+66,top+11);x.fill();
+  x.fillStyle='#e870c0';x.beginPath();x.moveTo(x0,G);x.quadraticCurveTo(x0+24,top+26,x0+52,top+36);x.quadraticCurveTo(x0+80,top+44,x0+96,G);x.fill();x.fillStyle='#b84aa8';x.beginPath();x.moveTo(x0,G);x.quadraticCurveTo(x0+30,top+34,x0+64,G);x.fill();
+  {const lf=(lx,ly,a,s,c)=>{x.save();x.translate(lx,ly);x.rotate(a);x.fillStyle=c;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(6*s,-5*s,16*s,0);x.quadraticCurveTo(6*s,5*s,0,0);x.fill();x.strokeStyle='#2a6a3a';x.lineWidth=.5;x.beginPath();x.moveTo(0,0);x.lineTo(15*s,0);x.stroke();x.restore()};
+    lf(x0+2,top+40,-.9,1.4,'#3a9a4a');lf(x0+4,top+12,.5,1,'#4aaa4a');lf(x0+w-2,top+4,2.5,1.4,'#3a9a4a');lf(x0+w-2,top+42,-2.4,1.6,'#2f8a3a');lf(x0+w-4,top+24,3.3,1.1,'#4aaa4a')}
+  x.save();x.font='900 17px Fredoka,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.strokeStyle='#3a2a6a';x.lineWidth=2.4;x.strokeText('GUAVATE',x0+53.6,top+25.4);x.fillStyle='#e8402a';x.fillText('GUAVATE',x0+53.6,top+25.4);
+    x.strokeText('GUAVATE',x0+52,top+24);x.fillStyle='#ffd23d';x.fillText('GUAVATE',x0+52,top+24);x.fillStyle='#fff2a0';x.font='900 17px Fredoka,Arial,sans-serif';x.globalAlpha=.35;x.fillText('GUAVATE',x0+51.4,top+23);x.restore();
+  cayLechon(x0+52,top+37.4,.42,1);
+  cayTxt('Puerto Rico',x0+24,top+40,26,'italic 700 4.6px Fredoka,Arial,sans-serif','#ffffff');
   x.fillStyle='#3a8a3a';x.beginPath();sbE(x0+104,top+20,14,8);sbE(x0+118,top+34,10,6);x.fill();
-  x.fillStyle='#f48ab0';for(let k=0;k<5;k++){const a=k*Math.PI*.4;x.beginPath();sbE(x0+106+Math.cos(a)*7,top+26+Math.sin(a)*7,6,5);x.fill()}x.fillStyle='#d8406a';x.beginPath();x.arc(x0+106,top+26,3,0,7);x.fill();x.fillStyle='#ffd23d';x.fillRect(x0+105.4,top+18,1.2,8);
+  x.fillStyle='#f48ab0';for(let k=0;k<5;k++){const a=k*Math.PI*.4;x.beginPath();sbE(x0+106+Math.cos(a)*7,top+26+Math.sin(a)*7,6,5);x.fill()}x.fillStyle='#e86a98';for(let k=0;k<5;k++){const a=k*Math.PI*.4;x.beginPath();sbE(x0+106+Math.cos(a)*4,top+26+Math.sin(a)*4,2.6,2);x.fill()}
+  x.fillStyle='#d8406a';x.beginPath();x.arc(x0+106,top+26,3,0,7);x.fill();x.fillStyle='#ffd23d';x.fillRect(x0+105.4,top+18,1.2,8);
+  x.fillStyle='#ffd23d';for(let k=0;k<5;k++){const a=k*Math.PI*.4+.3;x.beginPath();sbE(x0+86+Math.cos(a)*3.4,top+9+Math.sin(a)*3.4,3,2.4);x.fill()}x.fillStyle='#e8802a';x.beginPath();x.arc(x0+86,top+9,1.4,0,7);x.fill();
   x.fillStyle='#ffffff';x.fillRect(x0+4,top+3,10,7);x.fillStyle='#c8202a';x.fillRect(x0+4,top+3,10,2.4);x.fillStyle='#2a8a4a';x.beginPath();x.arc(x0+9,top+7,1.4,0,7);x.fill();
   cayP(px+148,G,14,1,1,1)}
+
 // shared Guavate bits: a lechón en la vara turning over the coals behind glass, a MEDALLA roundel
 // ---- el lechón asado a la vara (her photos of Guavate): the WHOLE pig, head to tail, on the long steel vara. Glossy amber-to-mahogany
 // cuerito with a shine along the back that slides as it turns, darker belly, the snout, the folded ear, the closed eye, and the legs tied
@@ -4652,6 +4724,11 @@ function cayRancho(px,by){const G=by-4,x0=px+16,w=190,top=G-56,cx=x0+w/2;
   {const sx=px+222;nlBox(sx,G-28,32,28,'#f6f2ea');x.fillStyle='#e8e4da';x.fillRect(sx,G-10,32,10);sbF('#2ab0a0',()=>{x.moveTo(sx-4,G-28);x.lineTo(sx+36,G-28);x.lineTo(sx+32,G-35);x.lineTo(sx,G-35);x.closePath()});x.fillStyle='#ffffff';for(let q=sx-2;q<sx+34;q+=6)x.fillRect(q,G-28,3,1.6);
     nlBox(sx+3,G-25,26,7,'#ffd23d');cayTxt('FRAPPÉ',sx+16,G-21.4,24,'800 4.6px Fredoka,Arial,sans-serif','#c8202a');cayTxt('PIÑA COLADA',sx+16,G-15,28,'700 3.4px Fredoka,Arial,sans-serif','#2a8a8a');
     x.fillStyle='#c8ccd0';x.fillRect(sx+5,G-14,4,4);x.fillStyle='#f4f0e6';for(let i=0;i<4;i++){x.fillRect(sx+12+i*4,G-13,2.4,3);x.fillStyle=i%2?'#e85a7a':'#f4f0e6'}}
+  // (v3) the BOHÍO A sign on its wooden post (her photo): the pink pig in a blue cap holding the yellow sign
+  {const bx=px+8;nlBox(bx-1.2,G-24,2.4,24,'#7a5234');nlBox(bx-8,G-24,16,8,'#ffd23d');x.strokeStyle='#c8202a';x.lineWidth=.8;x.strokeRect(bx-7.6,G-23.6,15.2,7.2);cayTxt('BOHÍO A',bx,G-19.8,14,'900 4px Fredoka,Arial,sans-serif','#1a1a1a');
+    sbF('#f4a8c0',()=>{x.arc(bx,G-29,5,0,7)});x.fillStyle='#f4a8c0';x.beginPath();x.moveTo(bx-4.6,G-32);x.lineTo(bx-5.4,G-36.4);x.lineTo(bx-2,G-33.6);x.fill();
+    x.fillStyle='#2a6ad8';x.beginPath();x.arc(bx+.6,G-32.4,4.4,Math.PI,0);x.fill();x.fillRect(bx+.6,G-32.8,6.6,1.4);x.fillStyle='#e87898';x.beginPath();sbE(bx+.6,G-27.4,2.4,1.6);x.fill();
+    x.fillStyle='#1a1a1a';x.fillRect(bx-.2,G-27.8,.7,.8);x.fillRect(bx+1.2,G-27.8,.7,.8);x.fillRect(bx-2.6,G-30.8,.9,.9);x.fillRect(bx+2.2,G-30.8,.9,.9)}
   cayP(px+48,G,14,1,1,1)}
 // ---- 15) Lechonera Los Amigos
 function cayAmigos(px,by){const G=by-4,x0=px+10,w=200,top=G-54;
@@ -4691,37 +4768,83 @@ function cayAmigos(px,by){const G=by-4,x0=px+10,w=200,top=G-54;
     nlLit(()=>{x.fillStyle='rgba(255,220,150,.4)';x.fillRect(sx,sy,34,20);tx()})}
   cayU(px+56,G+4,(a,b)=>sbCar(a,b,'#c8202a',1));cayP(px+178,G,6,1,1,1);cayP(px+150,G-.5,15,0,1)}
 // ---- 16) Lechonera El Mojito
-function cayMojito(px,by){const G=by-4,x0=px+20,w=150,h=80,top=G-h,tx0=x0+w,tw=54;sbBambu(px+8,G,90,41,1);sbBambu(px+236,G,84,42,1);
-  // the salmon two-storey building with the flat roof overhang
+function cayMojito(px,by){const G=by-4,x0=px+20,w=128,h=80,top=G-h,tx0=x0+w,tw=84;sbBambu(px+8,G,90,41,1);sbBambu(px+236,G,84,42,1);
+  // the salmon two-storey building with the flat roof overhang (her photos)
   nlBox(x0,top,w,h,'#f0a88a');x.fillStyle='#f6f2ea';x.fillRect(x0-6,top-6,w+12,6);x.fillStyle='#e0987a';x.fillRect(x0,top,w,2);x.fillStyle='#e8987a';x.fillRect(x0+w-4,top,4,h);
-  for(let i=0;i<3;i++)cayWin(x0+14+i*48,top+5,22,13,'#ffffff',hash(i*5.3+1)<.7?'#ffd890':null);
-  // the dark-blue banner: MEDALLA Light, the flame with the pig, "Lechonera El Mojito" in yellow with a red edge (her photo)
-  nlBox(x0-2,top+21,w+4,17,'#1e2a6a');x.fillStyle='#2a3a8a';x.fillRect(x0-2,top+21,w+4,1.4);
-  const mj=c=>{x.save();x.font='italic 800 9.4px Fredoka,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';const tx=x0+90,ty=top+28.6,mw=w-74,tw2=x.measureText('Lechonera El Mojito').width,sc=Math.min(1,mw/tw2);x.translate(tx,ty);x.scale(sc,1);
-    x.lineWidth=2;x.strokeStyle='#c8202a';x.strokeText('Lechonera El Mojito',0,0);x.fillStyle=c;x.fillText('Lechonera El Mojito',0,0);x.restore()};mj('#ffd23d');nlLit(()=>mj('#ffe680'));
-  cayMedalla(x0+12,top+29.4,8.4);
-  {const fx=x0+31,fy=top+30;sbF('#e8401a',()=>{x.moveTo(fx-6,fy+5);x.quadraticCurveTo(fx-8,fy-3,fx-3,fy-8);x.lineTo(fx-1,fy-4);x.lineTo(fx+1,fy-9);x.lineTo(fx+3,fy-4);x.lineTo(fx+5,fy-7);x.quadraticCurveTo(fx+8,fy-1,fx+6,fy+5);x.closePath()});x.fillStyle='#ffc030';x.beginPath();sbE(fx,fy+2,3.6,3);x.fill();x.fillStyle='#f2a4b4';x.beginPath();x.arc(fx,fy+1.4,2.4,0,7);x.fill()}
-  // the green awning, the grey stone wainscot, the glass door, the menus beside the windows, the ramp with its black railings
-  x.fillStyle='#2f8a4a';x.fillRect(x0-6,top+38,w+12,5);x.fillStyle='#257a3e';for(let q=x0-6;q<x0+w+6;q+=4)x.fillRect(q,top+38,.8,5);
-  x.fillStyle='#8a8680';x.fillRect(x0,G-10,w,10);x.fillStyle='#a8a49c';for(let r=0;r<3;r++)for(let q=0;q<w;q+=7)x.fillRect(x0+q+(r%2)*3.5,G-9.4+r*3.2,6,2.4);
-  x.fillStyle='#2a2a2e';x.fillRect(x0+62,G-32,20,32);nlLit(()=>{x.fillStyle='#ffe0a0';x.fillRect(x0+64,G-30,16,28)});x.fillStyle='#4a5a66';x.fillRect(x0+64,G-30,7,28);x.fillRect(x0+73,G-30,7,28);
-  cayVitrina(x0+6,G-34,46,20,0);cayWin(x0+92,G-34,40,20,'#ffffff','#ffd890');cayMenu(x0+136,G-34,10,14,'MENÚ');
-  x.fillStyle='#1e1e22';x.fillRect(x0+56,G-14,1.2,14);x.fillRect(x0+88,G-14,1.2,14);x.save();x.lineWidth=1.2;x.strokeStyle='#1e1e22';x.beginPath();x.moveTo(x0+56,G-14);x.lineTo(x0+36,G-6);x.moveTo(x0+88,G-14);x.lineTo(x0+108,G-6);x.stroke();x.restore();
-  nlOcc(()=>{x.rect(x0+56,G-14,1.2,14);x.rect(x0+88,G-14,1.2,14)});
-  if(cayN)cayBulbs(x0-6,x0+w+6,top+44,26);
-  // the terrace on the side (her photos): green zinc roof on posts, the mural of the jíbara with the plantains and the flag on the back wall,
-  // the lechón on the vara over the coals at the rail, the dominó table, warm bulbs
-  nlBox(tx0,top+30,tw,h-30,'#f6f2ea');
-  {const mx=tx0+3,my=top+36,mw=tw-6,mh=30;x.fillStyle='#3a8a5a';x.fillRect(mx,my,mw,mh);x.fillStyle='#5ab04a';x.beginPath();sbE(mx+10,my+8,10,6);sbE(mx+38,my+22,12,7);x.fill();
-    for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(mx+mw-14,my+k*mh/5,12,mh/5+.2)}x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(mx+mw-14,my);x.lineTo(mx+mw-6,my+mh/2);x.lineTo(mx+mw-14,my+mh);x.fill();
-    x.fillStyle='#8a5434';x.beginPath();x.arc(mx+20,my+12,3.4,0,7);x.fill();x.fillStyle='#e8d8a0';x.beginPath();sbE(mx+20,my+9,6.4,1.6);x.fill();x.fillRect(mx+17.6,my+5.6,4.8,3.4);
-    x.fillStyle='#f6f2ea';x.fillRect(mx+15,my+16,10,mh-16);x.fillStyle='#4a9a3a';for(let i=0;i<4;i++){x.beginPath();sbE(mx+30,my+10+i*3,2.4,1.4);x.fill()}x.fillStyle='#f2c83a';x.fillRect(mx+29.4,my+8,1.2,3)}
-  cayZinc(tx0-2,tx0+tw+8,top+24,7,'#2f8a4a','#226e3a');x.fillStyle='#6a6e72';x.fillRect(tx0+tw+2,top+31,2,h-31);
-  cayGuirn(tx0,tx0+tw+3,top+33,2,9);
-  cayFogon(tx0+22,G,30,16,2);
-  {const dx=tx0+44,k=1/cayS;cayP(dx-6*k,G+1,7,0,.85);sbF('#2f6a3a',()=>{x.rect(dx-8*k,G-9*k,16*k,2*k);x.rect(dx-1*k,G-7*k,2*k,7*k)});x.fillStyle='#f6f6f2';for(let i=0;i<4;i++)x.fillRect(dx-6*k+i*3*k,G-10*k,2*k,1*k)}
-  const rl=()=>{x.rect(tx0,G-10,tw+4,1.2);for(let q=tx0;q<=tx0+tw+4;q+=5)x.rect(q,G-10,.8,10)};x.fillStyle='#1e1e22';x.beginPath();rl();x.fill();nlOcc(()=>{x.beginPath();rl()});
-  cayP(px+140,G,8,1,1,1)}
+  x.fillStyle='#d8d2c6';x.fillRect(x0-6,top-1.2,w+12,1.2);
+  for(let i=0;i<3;i++)cayWin(x0+11+i*40,top+4,22,12,'#ffffff',hash(i*5.3+1)<.7?'#ffd890':null);
+  // the dark sign band (her photo, 2026): flames at both ends, "Lechonera" in orange script and "El Mojito" in red edged with yellow, the phone below in red
+  nlBox(x0-2,top+19,w+4,20,'#1c1e28');x.fillStyle='#2e3240';x.fillRect(x0-2,top+19,w+4,1.2);x.fillStyle='#0e1016';x.fillRect(x0-2,top+37.8,w+4,1.2);
+  const fl=(fx,fy)=>{sbF('#e8401a',()=>{x.moveTo(fx-5.4,fy+4.6);x.quadraticCurveTo(fx-7.4,fy-3,fx-2.6,fy-7.4);x.lineTo(fx-.8,fy-3.6);x.lineTo(fx+1,fy-8.4);x.lineTo(fx+2.8,fy-3.6);x.lineTo(fx+4.6,fy-6.4);x.quadraticCurveTo(fx+7.4,fy-1,fx+5.4,fy+4.6);x.closePath()});
+    x.fillStyle='#ffb030';x.beginPath();x.moveTo(fx-3,fy+4.4);x.quadraticCurveTo(fx-3.6,fy-1,fx,fy-3.4);x.quadraticCurveTo(fx+3.6,fy-1,fx+3,fy+4.4);x.fill();x.fillStyle='#fff0a0';x.beginPath();sbE(fx,fy+2.4,1.4,1.8);x.fill();
+    x.fillStyle='#3a3e48';x.fillRect(fx-6,fy+4.6,12,1.4)};
+  fl(x0+9,top+28);fl(x0+w-9,top+28);
+  const sg=(lit)=>{x.save();x.textBaseline='middle';x.textAlign='left';const f1='italic 700 7.6px Fredoka,Arial,sans-serif',f2='italic 800 9px Fredoka,Arial,sans-serif';
+    x.font=f1;const a1=x.measureText('Lechonera ').width;x.font=f2;const a2=x.measureText('El Mojito').width,sc=Math.min(1,(w-34)/(a1+a2)),cx=x0+w/2;
+    x.translate(cx,top+26.4);x.scale(sc,1);x.translate(-(a1+a2)/2,0);x.font=f1;x.fillStyle=lit?'#ffc860':'#f6a23a';x.fillText('Lechonera ',0,0);
+    x.font=f2;x.lineWidth=1.6;x.strokeStyle=lit?'#fff080':'#ffd23d';x.strokeText('El Mojito',a1,0);x.fillStyle=lit?'#ff6a4a':'#e8341e';x.fillText('El Mojito',a1,0);x.restore();
+    cayTxt('787-738-8888',x0+w/2,top+34.4,46,'800 4.8px Fredoka,Arial,sans-serif',lit?'#ff8a7a':'#ff4a3a')};
+  sg(0);nlLit(()=>sg(1));
+  // the green trim under the sign, the grey stone wainscot, the glass door, the vitrina and a window, the menu, the ramp with its black railings
+  x.fillStyle='#2f8a4a';x.fillRect(x0-6,top+39,w+12,5);x.fillStyle='#257a3e';for(let q=x0-6;q<x0+w+6;q+=4)x.fillRect(q,top+39,.8,5);
+  x.fillStyle='#8a8680';x.fillRect(x0,G-10,w,10);x.fillStyle='#a8a49c';for(let r=0;r<3;r++)for(let q=0;q<w-4;q+=7)x.fillRect(x0+q+(r%2)*3.5,G-9.4+r*3.2,6,2.4);
+  x.fillStyle='#2a2a2e';x.fillRect(x0+52,G-32,20,32);nlLit(()=>{x.fillStyle='#ffe0a0';x.fillRect(x0+54,G-30,16,28)});x.fillStyle='#4a5a66';x.fillRect(x0+54,G-30,7,28);x.fillRect(x0+63,G-30,7,28);
+  cayVitrina(x0+5,G-34,40,20,0);cayWin(x0+80,G-34,28,20,'#ffffff','#ffd890');cayMenu(x0+113,G-34,10,14,'MENÚ');
+  x.fillStyle='#1e1e22';x.fillRect(x0+48,G-14,1.2,14);x.fillRect(x0+76,G-14,1.2,14);x.save();x.lineWidth=1.2;x.strokeStyle='#1e1e22';x.beginPath();x.moveTo(x0+48,G-14);x.lineTo(x0+30,G-6);x.moveTo(x0+76,G-14);x.lineTo(x0+94,G-6);x.stroke();x.restore();
+  nlOcc(()=>{x.rect(x0+48,G-14,1.2,14);x.rect(x0+76,G-14,1.2,14)});
+  if(cayN)cayBulbs(x0-6,x0+w+6,top+45,24);
+  // the open dining hall on the side under the green steel roof (her photo from inside): the back wall with the long mural of red flamboyanes,
+  // the jíbaro mural (a bohío with plátanos hanging, the flag in a hammock, men singing with a cuatro, gallos), the old jíbara mural with the plantains,
+  // the dog asleep on the floor in front of the mural, mesas full of people, ceiling fans and tubes, the black mesh railing in front, the lechón at the rail
+  const wt=top+18;nlBox(tx0,wt,tw,G-wt,'#e6d2b2');x.fillStyle='#d8c29e';for(let r=wt+16;r<G-10;r+=5)for(let q=tx0+((r/5|0)%2)*4;q<tx0+tw;q+=8)x.fillRect(q,r,7,4.2);
+  x.fillStyle='#cfc2ac';x.fillRect(tx0,G-10,tw,10);
+  {const my=wt+3,mh=11,m0=tx0+2,m1=tx0+tw-2;x.save();x.beginPath();x.rect(m0,my,m1-m0,mh+1);x.clip();x.fillStyle='#8fd0e6';x.fillRect(m0,my,m1-m0,mh);x.fillStyle='#6aae4c';x.fillRect(m0,my+mh-3,m1-m0,3);
+    x.fillStyle='#4a9a3a';x.beginPath();for(let i=0;i<7;i++)sbE(m0+6+i*12,my+mh-3.6,6,2.6);x.fill();
+    x.strokeStyle='#5a3e2a';x.lineWidth=.9;x.beginPath();for(let i=0;i<3;i++){const c=m0+14+i*27;x.moveTo(c,my+mh-2);x.lineTo(c,my+6.4);x.lineTo(c-6,my+4);x.moveTo(c,my+6.4);x.lineTo(c+6,my+3.8)}x.stroke();
+    x.fillStyle='#a8241a';x.beginPath();for(let i=0;i<9;i++)sbE(m0+4+i*9.6,my+3.4+hash(i*3.3)*1.6,6+hash(i*1.7)*2,2.4+hash(i*2.1));x.fill();
+    x.fillStyle='#e0382a';x.beginPath();for(let i=0;i<9;i++)sbE(m0+3+i*9.6,my+2.4+hash(i*3.3)*1.4,4.4+hash(i*1.7)*1.4,1.7);x.fill();
+    x.fillStyle='#ff7a3a';for(let i=0;i<18;i++)x.fillRect(m0+2+i*4.6+hash(i*4.1)*2,my+1.6+hash(i*2.7)*2.6,1.2,.9);
+    x.restore();x.fillStyle='#3a7a3a';x.fillRect(m0,my+mh,m1-m0,.8)}
+  {const mx=tx0+3,my=wt+16,mw=38,mh=G-12-my;// the jíbaro mural
+    x.fillStyle='#e8e2d2';x.fillRect(mx-1,my-1,mw+2,mh+2);x.fillStyle='#b48858';x.fillRect(mx,my,mw,mh);x.fillStyle='#c89a5a';x.fillRect(mx,my,mw,4);x.fillStyle='#a87444';for(let q=mx+1;q<mx+mw;q+=3)x.fillRect(q,my,.7,4);
+    x.fillStyle='#9a6e44';for(let q=mx+4;q<mx+mw;q+=6)x.fillRect(q,my+4,.8,mh-9);x.fillStyle='#8a5a34';x.fillRect(mx,my+mh-5,mw,5);
+    x.fillStyle='#3a9a3a';for(let i=0;i<5;i++){x.beginPath();sbE(mx+7+(i%2)*1.6,my+5.6+i*1.6,1.8,1);x.fill()}x.fillStyle='#6a4a30';x.fillRect(mx+6.6,my+4,.6,2);
+    x.strokeStyle='#5a3a22';x.lineWidth=.5;x.beginPath();x.moveTo(mx+10,my+9);x.quadraticCurveTo(mx+20,my+mh-3,mx+31,my+9);x.stroke();
+    {const hx=mx+12,hy=my+mh-10,hw=17;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.beginPath();x.moveTo(hx,hy+k*1.3);x.quadraticCurveTo(hx+hw/2,hy+3+k*1.3,hx+hw,hy+k*1.3);x.lineTo(hx+hw,hy+(k+1)*1.3);x.quadraticCurveTo(hx+hw/2,hy+3+(k+1)*1.3,hx,hy+(k+1)*1.3);x.fill()}
+      x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+6,hy+4.2);x.lineTo(hx,hy+6.5);x.fill();x.fillStyle='#fff';x.fillRect(hx+1.4,hy+2.8,1.4,1.4)}
+    const fig=(fx,sk,sh,hat)=>{x.fillStyle=sh;x.fillRect(fx-1.6,my+9,3.2,7);x.fillStyle='#2a2a30';x.fillRect(fx-1.4,my+16,2.8,mh-21);x.fillStyle=sk;x.beginPath();x.arc(fx,my+7.6,1.5,0,7);x.fill();if(hat){x.fillStyle='#e8d8a0';x.fillRect(fx-2.4,my+6,4.8,.8);x.fillRect(fx-1.2,my+5,2.4,1.2)}};
+    fig(mx+4,'#8a5a3a','#2a2a36',0);fig(mx+26,'#e0b088','#f4f0e6',1);fig(mx+33,'#6a4028','#2a2a36',0);
+    x.fillStyle='#c8803a';x.beginPath();sbE(mx+28,my+13,2,1.4);x.fill();x.fillRect(mx+29.6,my+12.4,3.6,.7);
+    x.fillStyle='#c83a1e';x.beginPath();sbE(mx+8,my+mh-3,1.8,1.2);x.fill();x.fillStyle='#2a2a26';x.beginPath();sbE(mx+6.2,my+mh-4,1.4,1.6);x.fill();
+    x.fillStyle='#d8a040';x.beginPath();sbE(mx+33,my+mh-3,1.8,1.2);x.fill();x.fillStyle='#e8401a';x.fillRect(mx+34.4,my+mh-5,.9,1.2)}
+  {const mx=tx0+44,my=wt+16,mw=37,mh=G-12-my;// the jíbara mural with the plantains and the flag (her earlier photo)
+    x.fillStyle='#3a8a5a';x.fillRect(mx,my,mw,mh);x.fillStyle='#5ab04a';x.beginPath();sbE(mx+8,my+6,8,5);sbE(mx+26,my+18,10,6);x.fill();
+    for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(mx+mw-11,my+k*mh/5,10,mh/5+.2)}x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(mx+mw-11,my);x.lineTo(mx+mw-4,my+mh/2);x.lineTo(mx+mw-11,my+mh);x.fill();
+    x.fillStyle='#8a5434';x.beginPath();x.arc(mx+15,my+9,3,0,7);x.fill();x.fillStyle='#e8d8a0';x.beginPath();sbE(mx+15,my+6.4,5.6,1.4);x.fill();x.fillRect(mx+13,my+3.4,4,3);
+    x.fillStyle='#f6f2ea';x.fillRect(mx+11,my+12.4,8,mh-12.4);x.fillStyle='#4a9a3a';for(let i=0;i<4;i++){x.beginPath();sbE(mx+24,my+7+i*2.6,2.2,1.3);x.fill()}x.fillStyle='#f2c83a';x.fillRect(mx+23.4,my+5,1.2,3)}
+  nlLit(()=>{x.fillStyle='rgba(255,236,190,.14)';x.fillRect(tx0,wt,tw,G-wt)});
+  // the ceiling seen under the roof: corrugated underside, green steel beams, two tube lights and the fans
+  x.fillStyle='#dfe2dc';x.fillRect(tx0,wt-4,tw,5);x.fillStyle='#c8ccc6';for(let q=tx0;q<tx0+tw;q+=3)x.fillRect(q,wt-4,.7,5);
+  x.fillStyle='#2f7a44';x.fillRect(tx0,wt,tw,1.4);for(let i=0;i<4;i++)x.fillRect(tx0+4+i*25,wt-4,1.4,5);
+  x.fillStyle='#f4f6f2';x.fillRect(tx0+10,wt+1.6,12,1);x.fillRect(tx0+52,wt+1.6,12,1);nlLit(()=>{x.fillStyle='#ffffff';x.fillRect(tx0+10,wt+1.4,12,1.4);x.fillRect(tx0+52,wt+1.4,12,1.4)});
+  for(const fx of[tx0+34,tx0+74]){x.fillStyle='#3a3a3a';x.fillRect(fx-.3,wt+1.4,.6,3.4);const a=Math.abs(Math.cos(t/9));x.fillRect(fx-5*a-.5,wt+4.6,10*a+1,.9);x.beginPath();x.arc(fx,wt+5,1.1,0,7);x.fill()}
+  // the green steel roof, sloping down to the road side, on green posts
+  sbF('#2f8a4a',()=>{x.moveTo(tx0-4,wt-9);x.lineTo(tx0+tw+8,wt-3);x.lineTo(tx0+tw+8,wt+.4);x.lineTo(tx0-4,wt-4);x.closePath()});
+  x.fillStyle='#257a3e';for(let q=tx0-2;q<tx0+tw+8;q+=3){const yy=wt-9+(q-tx0+4)*6/(tw+12);x.fillRect(q,yy,.8,4.4)}x.fillStyle='#ffffff40';x.beginPath();x.moveTo(tx0-4,wt-9);x.lineTo(tx0+tw+8,wt-3);x.lineTo(tx0+tw+8,wt-2.2);x.lineTo(tx0-4,wt-8.2);x.fill();
+  nlBox(tx0+tw+2,wt-2,2.2,G-wt+2,'#2f7a44');nlBox(tx0+41,wt,1.8,G-wt,'#2f7a44');
+  cayGuirn(tx0,tx0+tw+3,wt+7,2,10);
+  {const mk=tx0+36;cayMesa(mk,G,3,'#3a3a3e')}
+  // the dominó table
+  {const dx=tx0+56,k=1/cayS;cayP(dx-6*k,G+1,7,0,.85);sbF('#2f6a3a',()=>{x.rect(dx-8*k,G-9*k,16*k,2*k);x.rect(dx-1*k,G-7*k,2*k,7*k)});x.fillStyle='#f6f6f2';for(let i=0;i<4;i++)x.fillRect(dx-6*k+i*3*k,G-10*k,2*k,1*k)}
+  cayFogon(tx0+74,G,18,16,2);
+  // the black mesh railing along the front
+  const rl=()=>{x.rect(tx0,G-11,tw+4,1.4);for(let q=tx0;q<=tx0+tw+4;q+=14)x.rect(q,G-11,1.2,11)};x.fillStyle='#1e1e22';x.beginPath();rl();x.fill();nlOcc(()=>{x.beginPath();rl()});
+  x.fillStyle='rgba(30,30,34,.45)';for(let q=tx0+1;q<tx0+tw+4;q+=1.6)x.fillRect(q,G-9.6,.5,9.6);x.fillRect(tx0,G-6,tw+4,.5);
+  // the dog asleep on the cool sidewalk in front of the hall, by the jíbaro mural
+  {const dx=tx0+14,dy=G+1.4;sbF('#ecd8b0',()=>{sbE(dx,dy-2.2,7.6,2.4);sbE(dx+8,dy-2.6,2.8,2.2);x.rect(dx+8,dy-1.6,5.4,1.2);x.rect(dx-9.4,dy-1.4,3,1)});
+    x.fillStyle='#dcc298';x.beginPath();sbE(dx+8.6,dy-4.4,1.4,1);x.fill();x.fillStyle='#d4ba8c';x.fillRect(dx-6,dy-.8,9,.8);x.fillStyle='#3a2a20';x.fillRect(dx+9,dy-2.8,1.2,.4);x.fillRect(dx+10.6,dy-2,.8,.7)}
+  cayP(px+138,G,8,1,1,1)}
+// ---- 17) La Casita Guavate
 // ---- 17) La Casita Guavate: the yellow casita, turquoise shutters, the purple wall, the railing of coloured planks,
 // the neon sign and its coloured lights (on every night: it's the one lit up at night; red lights in the tree in December)
 function cayCasita(px,by){const G=by-4,x0=px+24,w=110,h=50,top=G-h;
@@ -4736,8 +4859,8 @@ function cayCasita(px,by){const G=by-4,x0=px+24,w=110,h=50,top=G-h;
     x.fillStyle='#1a9a80';for(let r=0;r<5;r++){x.fillRect(wx-8,top+13+r*3.6,6,.6);x.fillRect(wx+22,top+13+r*3.6,6,.6)}}
   // the open door with the bar inside, the two little signs on the wall: CALLE 18 and VELOCIDAD MÁXIMA 25
   x.fillStyle='#3a2a1e';x.fillRect(x0+46,top+14,18,h-14);nlLit(()=>{x.fillStyle='#ffb0e0';x.fillRect(x0+47,top+15,16,h-37)});x.fillStyle='#d040a0';x.fillRect(x0+47,top+15,16,2);
-  nlBox(x0+3,top+34,14,6,'#f6f6f2');cayTxt('CALLE 18',x0+10,top+37,13,'800 3px Fredoka,Arial,sans-serif','#1a1a1a');
-  nlBox(x0+93,top+33,12,13,'#ffffff');x.strokeStyle='#1a1a1a';x.lineWidth=.5;x.strokeRect(x0+93.5,top+33.5,11,12);cayTxt('VELOCIDAD',x0+99,top+36,10,'700 2.2px Fredoka,Arial,sans-serif','#1a1a1a');cayTxt('MÁXIMA',x0+99,top+38.4,10,'700 2.2px Fredoka,Arial,sans-serif','#1a1a1a');cayTxt('25',x0+99,top+42.6,9,'900 5px Fredoka,Arial,sans-serif','#1a1a1a');
+  // (v3) the CALLE 18 sign moved up under the eave (the coloured railing used to hide it); the speed sign now stands on its own post in front
+  nlBox(x0+3,top+2,18,7,'#f6f6f2');x.strokeStyle='#1a1a1a';x.lineWidth=.4;x.strokeRect(x0+3.4,top+2.4,17.2,6.2);cayTxt('CALLE 18',x0+12,top+5.6,16,'800 4px Fredoka,Arial,sans-serif','#1a1a1a');
   // the neon "casita GUAVATE" on the roof
   nlBox(x0+28,top-14,54,11,'#2a2a2e');const sg=c=>{cayTxt('casita',x0+42,top-8.4,20,'italic 800 5.4px Fredoka,Arial,sans-serif',c);cayTxt('GUAVATE',x0+64,top-8.4,26,'900 5.4px Fredoka,Arial,sans-serif',c)};sg('#ffe680');nlLit(()=>sg('#fff6a0'));
   // the yellow umbrella on the deck with a table under it, the wooden deck, the blue barrel
@@ -4749,6 +4872,8 @@ function cayCasita(px,by){const G=by-4,x0=px+24,w=110,h=50,top=G-h;
   const C=['#2f8ad6','#ff8a2a','#3ab060','#e8343a','#f6d42a'];for(let i=0;i<5;i++){x.fillStyle=C[i];x.fillRect(px+2,G-22+i*3.6,x0-px+w+60,3)}x.fillStyle='#8a6a48';for(let q=px+2;q<x0+w+62;q+=40)x.fillRect(q,G-24,2.4,24);
   nlOcc(()=>{x.rect(px+2,G-22,x0-px+w+60,18)});
   cayBulbs(x0-8,x0+w+62,top-1,28);if(cayN){cayBulbs(px+184,px+216,G-48,8,['#ff3030']);cayBulbs(px+180,px+220,G-38,9,['#ff3030'])}
+  {const sx=px+148;nlBox(sx-.8,G-36,1.6,36,'#9a9ea2');nlBox(sx-8,G-36,16,20,'#ffffff');x.strokeStyle='#1a1a1a';x.lineWidth=.6;x.strokeRect(sx-7.2,G-35.2,14.4,18.4);
+    cayTxt('VELOCIDAD',sx,G-32.2,14,'800 3.2px Fredoka,Arial,sans-serif','#1a1a1a');cayTxt('MÁXIMA',sx,G-28.6,14,'800 3.2px Fredoka,Arial,sans-serif','#1a1a1a');cayTxt('25',sx,G-22,13,'900 7px Fredoka,Arial,sans-serif','#1a1a1a')}
   cayP(px+8,G,10,1,1);cayP(px+214,G,16,0,1,1)}
 // ---- 18) Doctor Lechón
 function cayDoctor(px,by){const G=by-4,x0=px+10,w=170,top=G-52,cx=x0+w/2;
@@ -4779,17 +4904,26 @@ function cayDoctor(px,by){const G=by-4,x0=px+10,w=170,top=G-52,cx=x0+w/2;
 function cayAutopista(px,by){const G=by-4;
   // the road cut: a green loma sliced by the autopista in two benches (the way PR-52 cuts through the hills): red earth and ochre clay in
   // bands, grey rock in the faces, a grey patch of shotcrete, the grass ledge between the benches and the grass lip along the top
-  sbF('#4f8a46',()=>{x.moveTo(px-10,G);x.quadraticCurveTo(px+40,G-70,px+120,G-74);x.quadraticCurveTo(px+200,G-70,px+250,G);x.closePath()});
-  x.fillStyle='#5f9c54';x.beginPath();x.moveTo(px+2,G-24);x.quadraticCurveTo(px+44,G-66,px+120,G-72);x.quadraticCurveTo(px+60,G-58,px+2,G-24);x.fill();
-  const cut=()=>{x.moveTo(px+34,G);x.lineTo(px+52,G-22);x.lineTo(px+62,G-23);x.lineTo(px+76,G-42);x.quadraticCurveTo(px+122,G-48,px+168,G-42);x.lineTo(px+180,G-23);x.lineTo(px+190,G-22);x.lineTo(px+210,G);x.closePath()};
+  // (v3) the loma is long and the cut runs along the road like a wall of terraces carved INTO its foot (not a pyramid in front of it):
+  // the green hill rises above the top edge, the cut ends curve back into the slope
+  sbF('#4f8a46',()=>{x.moveTo(px-24,G);x.quadraticCurveTo(px+30,G-84,px+150,G-94);x.quadraticCurveTo(px+270,G-86,px+334,G);x.closePath()});
+  x.fillStyle='#5f9c54';x.beginPath();x.moveTo(px-6,G-30);x.quadraticCurveTo(px+40,G-84,px+150,G-92);x.quadraticCurveTo(px+70,G-74,px-6,G-30);x.fill();
+  x.fillStyle='#45803e';x.beginPath();sbE(px+60,G-66,14,7);sbE(px+238,G-70,16,7);sbE(px+150,G-82,12,5);x.fill();
+  const TE=[[60,-50],[84,-55],[112,-54],[140,-58],[170,-57],[198,-55],[226,-56],[250,-50]];
+  const 
+    cut=()=>{x.moveTo(px+12,G);x.quadraticCurveTo(px+30,G-12,px+60,G-50);for(const[q,y]of TE)x.lineTo(px+q,G+y);x.quadraticCurveTo(px+282,G-12,px+298,G);x.closePath()};
   sbF('#b8693e',cut);x.save();x.beginPath();cut();x.clip();
-  x.fillStyle='#a4582f';x.fillRect(px+30,G-39,184,4);x.fillRect(px+30,G-20,184,3);x.fillRect(px+30,G-7,184,2.4);
-  x.fillStyle='#cf9454';x.fillRect(px+30,G-33,184,3);x.fillRect(px+30,G-14,184,2.6);
-  for(const[q,y,w,h]of[[60,-19,14,7],[82,-11,18,8],[112,-18,12,6],[138,-12,20,9],[164,-18,12,7],[96,-37,14,6],[128,-40,16,7],[150,-34,10,5]]){const X=px+q,Y=G+y;x.fillStyle='#8a8072';x.beginPath();x.moveTo(X+2.4,Y);x.lineTo(X+w-3,Y+.6);x.lineTo(X+w,Y+3);x.lineTo(X+w-.6,Y+h);x.lineTo(X+.6,Y+h);x.lineTo(X,Y+2.6);x.closePath();x.fill();
+  x.fillStyle='#a4582f';x.fillRect(px,G-52,310,5);x.fillRect(px,G-33,310,3);x.fillRect(px,G-14,310,3);
+  x.fillStyle='#cf9454';x.fillRect(px,G-45,310,3);x.fillRect(px,G-27,310,2.6);x.fillRect(px,G-9,310,2.4);
+  x.fillStyle='#9a9a94';x.beginPath();x.moveTo(px+40,G-20);x.lineTo(px+70,G-22);x.lineTo(px+74,G-4);x.lineTo(px+36,G-3);x.fill();x.fillStyle='#b4b4ae';for(let i=0;i<5;i++)x.fillRect(px+40+i*6.4,G-19+(i%2)*4,2.4,1.2);
+  for(const[q,y,w,h]of[[92,-30,14,7],[120,-12,18,8],[150,-31,12,6],[178,-12,20,9],[208,-30,12,7],[236,-13,14,6],[104,-50,14,6],[160,-52,16,7],[220,-49,10,5],[262,-30,10,6]]){const X=px+q,Y=G+y;x.fillStyle='#8a8072';x.beginPath();x.moveTo(X+2.4,Y);x.lineTo(X+w-3,Y+.6);x.lineTo(X+w,Y+3);x.lineTo(X+w-.6,Y+h);x.lineTo(X+.6,Y+h);x.lineTo(X,Y+2.6);x.closePath();x.fill();
     x.fillStyle='#a49a8a';x.fillRect(X+2.4,Y+.4,w-5.4,1);x.fillStyle='#6e665a';x.fillRect(X+1,Y+h-1.2,w-1.6,1.2)}
+  // the two grass benches across the face, each with the darker step under it
+  for(const y of[G-38,G-19]){x.fillStyle='#8a4a26';x.fillRect(px,y+2.6,310,1.6);x.fillStyle='#5f9c54';x.fillRect(px,y,310,2.8);x.fillStyle='#74b060';x.fillRect(px,y,310,.8)}
   x.restore();
-  x.strokeStyle='#5f9c54';x.lineWidth=2.6;x.lineCap='round';x.beginPath();x.moveTo(px+74,G-43);x.quadraticCurveTo(px+122,G-49,px+170,G-43);x.moveTo(px+51,G-22.6);x.lineTo(px+63,G-23.6);x.moveTo(px+179,G-23.6);x.lineTo(px+191,G-22.6);x.stroke();x.lineCap='butt';
-  x.fillStyle='#5f9c54';for(const q of[86,104,126,148,160]){const y=G-46.6+Math.pow((q-122)/48,2)*5;x.beginPath();x.moveTo(q+px-2.4,y);x.lineTo(q+px,y+4.4);x.lineTo(q+px+2.4,y);x.fill()}
+  x.strokeStyle='#5f9c54';x.lineWidth=2.6;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(px+58,G-51);for(const[q,y]of TE)x.lineTo(px+q,G+y-.6);x.stroke();x.lineCap='butt';x.lineJoin='miter';
+  x.fillStyle='#5f9c54';for(let i=0;i<TE.length-1;i++){const[q,y]=TE[i],[q2,y2]=TE[i+1],m=(q+q2)/2,my=(y+y2)/2;x.beginPath();x.moveTo(px+m-2.4,G+my);x.lineTo(px+m,G+my+4.4);x.lineTo(px+m+2.4,G+my);x.fill()}
+
   x.fillStyle='#c8ccd0';x.fillRect(px,G-10,320,3);x.fillStyle='#9a9ea2';for(let q=px+4;q<px+320;q+=24)x.fillRect(q,G-10,2,10);x.fillStyle='#e8eaec';x.fillRect(px,G-10,320,.8);
   // the green PR-52 sign at the start of the cut: the white shield with 52, SUR, Salinas and Ponce
   {const gx=px+16;nlBox(gx-12,G-44,2,44,'#9a9ea2');nlBox(gx+10,G-44,2,44,'#9a9ea2');nlBox(gx-19,G-66,38,24,'#1f7a3c');x.strokeStyle='#ffffff';x.lineWidth=.8;x.strokeRect(gx-17.6,G-64.6,35.2,21.2);
@@ -4813,13 +4947,32 @@ function cayJibaro(px,by){const G=by-4,cx=px+250,WH='#f2efe6',SH='#d4d0c4';
   {const wx=cx-130,ww=260,wh=30,S=['#8a7e6e','#6e6456','#a09280','#7a6a5a'];nlBox(wx,G-wh,ww,wh,'#5e554a');
     for(let c=0;c<4;c++){x.fillStyle=S[c];x.beginPath();for(let r=0;r<4;r++)for(let i=0;i<22;i++){if((r*5+i*3)%4!==c)continue;const sx=wx+4+i*12+(r%2)*6+(hash(r*31+i)-.5)*3,sy=G-wh+4+r*7.4;if(sx>wx+ww-4)continue;sbE(sx,sy,5.4,3.2)}x.fill()}
     x.fillStyle='#e8e4da';x.fillRect(wx,G-wh-2,ww,2.4)}
-  const pt=G-30-44;nlBox(cx-15,pt,30,44,WH);x.fillStyle=SH;x.fillRect(cx+9,pt,6,44);x.fillStyle='#e0ddd4';x.fillRect(cx-18,pt-3,36,3);x.fillStyle='#4a4a48';x.fillRect(cx-8,pt+12,16,16);
-  {const fy=pt-3;
-    sbF(WH,()=>{x.rect(cx+1,fy-40,9,26);x.rect(cx+1.6,fy-14,3.4,14);x.rect(cx+6,fy-14,3.4,14);x.moveTo(cx+9.4,fy-44);x.arc(cx+5.6,fy-44,3.8,0,7)});x.fillStyle=SH;x.fillRect(cx+7,fy-40,3,40);
-    x.fillStyle='#d8d4c8';x.fillRect(cx+12,fy-52,1.6,52);x.fillStyle=WH;x.beginPath();x.moveTo(cx+12,fy-52);x.lineTo(cx+17,fy-50);x.lineTo(cx+13.6,fy-46);x.fill();
-    sbF(WH,()=>{x.rect(cx+9,fy-32,4,2.6)});
-    sbF(WH,()=>{x.moveTo(cx-14,fy);x.lineTo(cx-12,fy-14);x.lineTo(cx-8,fy-26);x.lineTo(cx,fy-26);x.lineTo(cx+1,fy-14);x.lineTo(cx+3,fy);x.closePath();x.moveTo(cx-.6,fy-29);x.arc(cx-4,fy-29,3.4,0,7)});
-    x.fillStyle=SH;x.beginPath();sbE(cx-5,fy-17,5.4,3);x.fill();x.fillStyle=WH;x.beginPath();x.arc(cx-8,fy-18,1.8,0,7);x.fill()}
+  // the red flowers planted along the foot of the wall (her old postcard)
+  for(const q of[-118,-96,-70,-44,44,70,96,118]){const fxq=cx+q;sbF('#3f7f3a',()=>{sbE(fxq,G-3,8,4)});x.fillStyle='#5a9a4a';x.beginPath();sbE(fxq-2,G-5,4,1.8);x.fill();x.fillStyle='#d8242a';for(let i=0;i<4;i++){x.beginPath();x.arc(fxq-5+i*3.4,G-4.6-(i%2)*1.6,1.1,0,7);x.fill()}}
+  // the tall white pedestal: a stepped foot on the wall, the shaft with its cornice, the carved inscription
+  const pt=G-30-44;nlBox(cx-21,G-36,42,6,'#e8e4da');x.fillStyle=SH;x.fillRect(cx+15,G-36,6,6);x.fillStyle='#f8f6f0';x.fillRect(cx-21,G-36,42,.8);
+  nlBox(cx-15,pt,30,38,WH);x.fillStyle=SH;x.fillRect(cx+9,pt,6,38);x.fillStyle='#e0ddd4';x.fillRect(cx-18,pt-3,36,3);x.fillStyle='#c8c4b8';x.fillRect(cx-18,pt-.6,36,.8);x.fillRect(cx-15,pt+3,30,.6);
+  x.fillStyle='#e4e0d6';x.fillRect(cx-11,pt+9,20,15);x.fillStyle='#d0ccc0';x.fillRect(cx-11,pt+23.4,20,.6);
+  cayTxt('AL JÍBARO',cx-1,pt+13,18,'800 3.4px Fredoka,Arial,sans-serif','#7a7468');cayTxt('PUERTO-',cx-1,pt+17.4,18,'800 3px Fredoka,Arial,sans-serif','#7a7468');cayTxt('RRIQUEÑO',cx-1,pt+21,18,'800 3px Fredoka,Arial,sans-serif','#7a7468');
+  // the family in white stone (her photos): the father standing, a hand on the upright hoe; the mother seated in her headscarf with the baby
+  {const fy=pt-3,MT='#e4e0d4',man=()=>{const m=cx+6;x.rect(m-4.4,fy-24,4,22);x.rect(m+.4,fy-24,4,22);x.moveTo(m-6.4,fy-24);x.lineTo(m+6.4,fy-24);x.lineTo(m+7.4,fy-44);x.lineTo(m-7.4,fy-44);x.closePath();
+      x.rect(m-1.6,fy-47,3.2,3.4);x.moveTo(m+4,fy-50);x.arc(m,fy-50,4,0,7);x.moveTo(m-4.6,fy-1.8);x.ellipse(m-2.6,fy-1.6,2.6,1.4,0,0,7);x.moveTo(m+5,fy-1.8);x.ellipse(m+2.8,fy-1.6,2.6,1.4,0,0,7);
+      x.moveTo(m-7.4,fy-43);x.lineTo(m-9.6,fy-30);x.lineTo(m-7.4,fy-25);x.lineTo(m-5.6,fy-30);x.closePath();x.moveTo(m+6.6,fy-43);x.lineTo(m+10.6,fy-34);x.lineTo(m+9.4,fy-32);x.lineTo(m+5,fy-38);x.closePath()},
+    hoe=()=>{x.rect(cx+15.2,fy-48,1.6,46);x.moveTo(cx+14,fy-2.4);x.lineTo(cx+22,fy-2.4);x.lineTo(cx+21,fy);x.lineTo(cx+14,fy);x.closePath()},
+    mom=()=>{const w0=cx-8;x.rect(cx-18,fy-11,14,11);x.moveTo(w0-6,fy-21);x.lineTo(w0+5,fy-21);x.lineTo(w0+10,fy-12);x.lineTo(w0+11,fy);x.lineTo(w0-11,fy);x.lineTo(w0-9,fy-12);x.closePath();
+      x.moveTo(w0-5,fy-21);x.lineTo(w0+4,fy-21);x.lineTo(w0+3.4,fy-33);x.lineTo(w0-4.4,fy-33);x.closePath();x.rect(w0-1.2,fy-35.4,2.4,3);x.moveTo(w0+3.4,fy-38);x.arc(w0,fy-38,3.4,0,7);
+      x.moveTo(w0-4,fy-39);x.quadraticCurveTo(w0,fy-45,w0+4,fy-39.4);x.lineTo(w0+5.4,fy-34);x.lineTo(w0+3,fy-36);x.closePath()},
+    baby=()=>{const bx=cx-7,byy=fy-23;x.moveTo(bx+6,byy);x.ellipse(bx,byy,6,3,-.15,0,7);x.moveTo(bx+8.4,byy-2.4);x.arc(bx+6,byy-2.4,2.4,0,7)};
+    const ln=p=>{x.strokeStyle='#bcb7aa';x.lineWidth=1.1;x.beginPath();p();x.stroke()};ln(hoe);sbF(WH,hoe);ln(mom);sbF(WH,mom);ln(man);sbF(WH,man);ln(baby);sbF(WH,baby);
+    // shading: light from the left, folds in the cloth
+    x.fillStyle=SH;x.fillRect(cx+8,fy-23,2.4,21);x.beginPath();x.moveTo(cx+10,fy-24);x.lineTo(cx+13.4,fy-24);x.lineTo(cx+12.4,fy-44);x.lineTo(cx+10,fy-44);x.fill();x.fillRect(cx+16,fy-48,.8,46);
+    x.beginPath();x.moveTo(cx+2,fy-24);x.lineTo(cx+3,fy-13);x.lineTo(cx+3,fy);x.lineTo(cx-1,fy);x.lineTo(cx-.4,fy-12);x.fill();x.beginPath();x.arc(cx+7.6,fy-50,2.2,-1.2,1.6);x.fill();x.beginPath();x.arc(cx+6,fy-51.4,4,Math.PI*1.05,Math.PI*1.95);x.fill();
+    x.fillStyle=MT;x.fillRect(cx-.6,fy-40,1,15);x.fillRect(cx+3.6,fy-40,1,15);x.fillRect(cx+.6,fy-26,11,1);x.fillRect(cx+1.4,fy-11,2.4,.8);x.fillRect(cx+6,fy-11,2.4,.8);
+    x.beginPath();x.moveTo(cx-17,fy-5);x.lineTo(cx-13,fy-17);x.lineTo(cx-12,fy-17);x.lineTo(cx-14,fy-4);x.fill();x.beginPath();x.moveTo(cx-6,fy-3);x.lineTo(cx-5,fy-17);x.lineTo(cx-4,fy-17);x.lineTo(cx-4.4,fy-3);x.fill();
+    x.fillStyle='#cdc8bc';x.beginPath();sbE(cx-7,fy-21.6,5,1.1);x.fill();x.beginPath();x.arc(cx-1,fy-25.4,1.6,-1.4,1.4);x.fill();
+    x.fillStyle='#bdb8ac';x.beginPath();x.arc(cx-8.6,fy-37.6,.5,0,7);x.arc(cx+5.2,fy-50.4,.5,0,7);x.fill();
+    nlLit(()=>{x.save();x.beginPath();man();mom();baby();hoe();x.clip();x.drawImage(cayWash('#fff4dc',.38),cx-22,fy-56,46,56);x.restore()});nlGlow(cx,fy-24,30,'#fff0d0')}
+
   {const lx=px+430;nlBox(lx-1.2,G-72,2.4,72,'#8a8e92');x.fillStyle='#5a5e62';x.fillRect(lx-5,G-75,10,4);nlLit(()=>{x.fillStyle='#fff2d0';x.fillRect(lx-4,G-71.6,8,1.4)});nlGlow(lx,G-66,22,'#ffd8a0')}
   sbPalm(px+114,G,62,.06,23);sbPalm(px+400,G,70,-.06,24);
   {const bx=px+446;x.fillStyle='#8a6a48';x.fillRect(bx-12,G-8,24,2.2);x.fillRect(bx-10,G-6,2,6);x.fillRect(bx+8,G-6,2,6);x.fillRect(bx-12,G-14,24,1.6)}
