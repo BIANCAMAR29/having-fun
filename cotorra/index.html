@@ -2831,7 +2831,7 @@ function pcFuente(cx,by){// Fuente de los Leones: white-and-blue bowl with gold 
   x.fillStyle='#f2f2f4';x.fillRect(cx-9,by-38,18,28);x.fillStyle='#3a8ad0';for(const dx of[-6,0,6])x.fillRect(cx+dx-2,by-34,4,18);x.fillStyle='#d8a840';for(const dx of[-6,0,6]){x.beginPath();x.ellipse(cx+dx,by-26,1.2,5,0,0,7);x.fill()}
   x.fillStyle='#f4f4f6';x.beginPath();x.moveTo(cx-26,by-44);x.lineTo(cx+26,by-44);x.lineTo(cx+18,by-36);x.lineTo(cx-18,by-36);x.fill();x.fillStyle='#d0a050';x.fillRect(cx-22,by-40,44,2.6);x.fillStyle='#fafafa';x.fillRect(cx-27,by-46,54,2.6);
   // the water: a tall middle jet, four around it, and spray
-  const jt=(jx,h,wd)=>{const g=x.createLinearGradient(0,by-12-h,0,by-12);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.25,'rgba(240,250,255,.7)');g.addColorStop(1,'rgba(220,240,250,.55)');x.fillStyle=g;x.beginPath();x.moveTo(jx-wd,by-12);x.quadraticCurveTo(jx-wd*.3,by-12-h*.7,jx+Math.sin(t/20+jx)*1,by-12-h);x.quadraticCurveTo(jx+wd*.3,by-12-h*.7,jx+wd,by-12);x.fill()};
+  const jt=(jx,h,wd)=>{const g=x.createLinearGradient(0,by-12-h,0,by-12);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.25,'rgba(240,250,255,.7)');g.addColorStop(1,'rgba(220,240,250,.55)');x.fillStyle=g;x.beginPath();x.moveTo(jx-wd,by-12);x.quadraticCurveTo(jx-wd*.3,by-12-h*.7,jx+Math.sin(t/20+(jx-cx)*.1)*1,by-12-h);x.quadraticCurveTo(jx+wd*.3,by-12-h*.7,jx+wd,by-12);x.fill()};
   jt(cx,86+Math.sin(t/14)*4,5);for(const[dx,h]of[[-40,50],[-22,64],[22,64],[40,50]])jt(cx+dx,h+Math.sin(t/12+dx)*3,3.4);
   x.fillStyle='rgba(240,250,255,.5)';for(let k=0;k<14;k++){const a=hash(k*3.1)*6.28,r=10+hash(k*5.3)*40,sy=by-14-((t*.6+k*13)%26);x.beginPath();x.arc(cx+Math.cos(a)*r,sy,1,0,7);x.fill()}
   for(const[dx,c]of[[-40,'#ff5aa0'],[-22,'#ffb040'],[0,'#60ffb0'],[22,'#ffb040'],[40,'#ff5aa0']])pcLt(cx+dx,by-30-(dx?20:34),dx?20:28,c);
@@ -2889,7 +2889,7 @@ function pcTorre(tx,by){// the observation tower painted like the flag, open dec
   pcLt(tx,by-98,10,'#ffe0a0');if(tx>30&&tx<W-30)pcOn.torre=true}
 function star5(cx,cy,r){x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.42:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
 function pcPalm(px,by,h,s){x.strokeStyle='#7a6248';x.lineWidth=2.4*s;x.beginPath();x.moveTo(px,by);x.quadraticCurveTo(px+6*s,by-h*.6,px+3*s,by-h);x.stroke();
-  const sw=Math.sin(t/40+px*.05)*.08;x.strokeStyle='#3f8a3e';x.lineWidth=2*s;for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.5+sw,ex=px+3*s+Math.cos(a)*22*s,ey=by-h+Math.sin(a)*10*s+8*s;x.beginPath();x.moveTo(px+3*s,by-h);x.quadraticCurveTo(px+3*s+Math.cos(a)*14*s,by-h-8*s,ex,ey);x.stroke()}}
+  const sw=Math.sin(t/60+by*.03)*.08;x.strokeStyle='#3f8a3e';x.lineWidth=2*s;for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.5+sw,ex=px+3*s+Math.cos(a)*22*s,ey=by-h+Math.sin(a)*10*s+8*s;x.beginPath();x.moveTo(px+3*s,by-h);x.quadraticCurveTo(px+3*s+Math.cos(a)*14*s,by-h-8*s,ex,ey);x.stroke()}}
 function pcBoat(bx,by,c){x.fillStyle='#f4f4f0';x.beginPath();x.moveTo(bx-16,by-4);x.lineTo(bx+16,by-4);x.lineTo(bx+12,by+2);x.lineTo(bx-14,by+2);x.fill();x.fillStyle=c;x.fillRect(bx-15,by-2,29,1.2);x.fillStyle='#e8e8e4';x.fillRect(bx-6,by-9,12,5);x.fillStyle='#3a4a5a';x.fillRect(bx-4,by-8,8,2)}
 // Juan Morel Campos, the father of the danza: white marble statue on a Beaux Arts pedestal in Plaza Las Delicias (his remains rest inside it)
 function pcMorel(cx,by){
@@ -3044,7 +3044,7 @@ function pcStrip(off){const o=off*1.6;pcR.length=0;wOff=o;wP=PCP;
       at(hx,px=>pcHouse(px,490,36,40+(sd*18|0),c,'#fbf8f0',sd,['#2f6a5a','#3a5a8a','#fbf8f0','#8a4a3a'][i%4]),40)}
     at(1092,px=>pcWiechers(px,490),80);at(1352,px=>pcArmstrong(px,490),70);at(1616,px=>pcAzul(px,490),70);at(1940,px=>pcMural(px,490),90);
     at(2210,px=>pcSerralles(px,490),300);at(2505,px=>pcJapon(px,490),360);
-    {const gl=base+2870;if(gl<W+20&&gl+1100>-20)pcGuancha(gl,490)}}}
+    {const gl=base+2870;if(gl-100<W+20&&gl+1200>-20)pcGuancha(gl,490)}}}
 
 // --- obstacles: Parque de Bombas towers, or criollo houses with balconies ---
 const PCHC=[['#f2b8c2','#fbf4ee','#c8d0d0'],['#a8d8ea','#fbf8f0','#2f6a5a'],['#f4dd8e','#fbf8f0','#3a5a8a'],['#bfe3c0','#fbf8f0','#8a4a3a'],['#f6c7a0','#fbf8f0','#2f6a5a'],['#e2d4f0','#fbf8f0','#3a5a8a'],['#ece2cc','#d0463a','#2a2422']];
