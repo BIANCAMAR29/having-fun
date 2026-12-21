@@ -1058,21 +1058,31 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
     x.fillStyle='#e8eee9';x.beginPath();x.ellipse(ex,ey-.4,1.3,.8,0,0,7);x.fill();
     x.fillStyle='#ffffff';x.beginPath();x.ellipse(1,-13.6,1.5,.9,0,0,7);x.fill();x.strokeStyle='#0c2c1a';x.lineWidth=.4;x.stroke(); // button
     x.restore()}
-  if(o==='cacica'){ // a Taíno cacica crown: red, yellow and green feathers fanned behind a woven cotton band, and a little gold guanín on the forehead
-    x.save();x.translate(11,-7);x.rotate(-.1);
-    const FC=['#2fb84a','#ffd23d','#e8343a','#2fb84a','#ffd23d','#e8343a','#2fb84a'],FD=['#1d7a30','#c89a10','#a81f26'];
-    for(let k=0;k<7;k++){const a=-2.55+k*.22,bx=-7.5+k*2.3,by=-8.6-Math.sin(k/6*Math.PI)*2.4,L=11+Math.sin(k/6*Math.PI)*4+(dead?0:Math.sin(t*.08+k)*.4);
-      x.save();x.translate(bx,by);x.rotate(a+Math.PI/2);
-      x.fillStyle=FC[k];x.beginPath();x.moveTo(-1.1,0);x.quadraticCurveTo(-2.9,-L*.55,0,-L);x.quadraticCurveTo(2.9,-L*.55,1.1,0);x.closePath();x.fill();x.strokeStyle=FD[[0,1,2,0,1,2,0][k]];x.lineWidth=.5;x.stroke();
-      x.strokeStyle='#ffffffaa';x.lineWidth=.4;x.beginPath();x.moveTo(0,0);x.lineTo(0,-L*.86);x.stroke();x.restore()}
-    // the woven band: natural cotton with a red and brown zigzag
-    const band=()=>{x.beginPath();x.moveTo(-11.8,-3.4);x.quadraticCurveTo(-1,-11.6,10.8,-8.4);x.lineTo(10.6,-5.4);x.quadraticCurveTo(-1,-8.6,-11.6,-.6);x.closePath()};
-    x.fillStyle='#f0dcb4';band();x.fill();x.save();band();x.clip();x.strokeStyle='#b8402a';x.lineWidth=.6;x.beginPath();
-    for(let k=0;k<=12;k++){const u=k/12,px=-11.6+u*22.4,py=(1-u)*(1-u)*-2+2*u*(1-u)*-10.1+u*u*-6.9+(k%2?-1:1)*.9;k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore();
-    x.strokeStyle='#7a4a22';x.lineWidth=.6;band();x.stroke();
-    // the guanín: a small gold disc hanging on the forehead
-    const gg=x.createRadialGradient(8.8,-7.6,.3,9.4,-7,3);gg.addColorStop(0,'#fff6c0');gg.addColorStop(.5,'#f2c440');gg.addColorStop(1,'#b8861a');x.fillStyle=gg;
-    x.beginPath();x.arc(9.4,-7,2.7,0,7);x.fill();x.strokeStyle='#8a5e10';x.lineWidth=.5;x.stroke();x.beginPath();x.arc(9.4,-7,1.3,0,7);x.stroke();
+  if(o==='cacica'){ // Taíno cacica, after the chronicles: a cotton band "corona" with green/red stone and white shell beads (cibas) and a small gold plate,
+    // a short penacho of iguaca (parrot) feathers tucked behind the head, the guanín (gold-copper disc) hung on the chest from a cotton cord, and a dab of bija on the cheek
+    x.save();x.translate(11,-7);
+    const P=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
+    // penacho: three short parrot feathers (green, red, blue) behind the head, under the band
+    for(const[a,L,c,d]of[[-2.95,10,'#2b7de0','#1d4f9e'],[-2.62,12.5,'#e8343a','#a81f26'],[-2.3,10.5,'#2fb84a','#1d7a30']]){const[bx,by]=P(-2.5,10.6),aa=a+(dead?0:Math.sin(t*.08+a*3)*.04);
+      x.save();x.translate(bx,by);x.rotate(aa+Math.PI/2);x.fillStyle=c;x.beginPath();x.moveTo(-1,0);x.quadraticCurveTo(-2.4,-L*.55,0,-L);x.quadraticCurveTo(2.4,-L*.55,1,0);x.closePath();x.fill();
+      x.strokeStyle=d;x.lineWidth=.45;x.stroke();x.strokeStyle='#ffffff99';x.lineWidth=.35;x.beginPath();x.moveTo(0,0);x.lineTo(0,-L*.85);x.stroke();x.restore()}
+    // the band: undyed cotton, woven edges and ticks
+    const A0=-2.78,A1=-1.12,band=()=>{x.beginPath();x.arc(0,0,12.7,A0,A1);x.arc(0,0,9.9,A1,A0,true);x.closePath()};
+    x.fillStyle='#f3e6c8';band();x.fill();x.strokeStyle='#a88a5a';x.lineWidth=.5;band();x.stroke();
+    x.strokeStyle='#c9ae80';x.lineWidth=.3;x.beginPath();for(let k=1;k<18;k++){const a=A0+(A1-A0)*k/18,[p,q]=P(a,10.1),[r,u]=P(a,10.7),[p2,q2]=P(a,11.9),[r2,u2]=P(a,12.5);x.moveTo(p,q);x.lineTo(r,u);x.moveTo(p2,q2);x.lineTo(r2,u2)}x.stroke();
+    // cibas: little shell and stone beads sewn along it
+    const BC=['#fbf8ee','#c8352a','#2e8a5a'];for(let k=0;k<7;k++){const[p,q]=P(-2.62+k*.19,11.3);x.fillStyle=BC[k%3];x.beginPath();x.arc(p,q,.88,0,7);x.fill();x.strokeStyle='#00000055';x.lineWidth=.3;x.stroke()}
+    // a small gold plate on the front of the band
+    {const[p,q]=P(-1.3,11.3);x.save();x.translate(p,q);x.rotate(-1.3+Math.PI/2);const gp=x.createLinearGradient(-1.6,-1.4,1.6,1.4);gp.addColorStop(0,'#fff2b0');gp.addColorStop(.5,'#f0c03a');gp.addColorStop(1,'#b8861a');
+      x.fillStyle=gp;x.beginPath();x.roundRect(-1.7,-1.5,3.4,3,.7);x.fill();x.strokeStyle='#8a5e10';x.lineWidth=.4;x.stroke();x.restore()}
+    // bija: two small red-orange marks on the cheek, under the eye
+    x.strokeStyle='#d0451ecc';x.lineWidth=.9;x.lineCap='round';x.beginPath();x.moveTo(.6,4.4);x.lineTo(3.4,3.6);x.moveTo(.9,6);x.lineTo(3.7,5.2);x.stroke();x.lineCap='butt';
+    x.restore();
+    // the guanín: cotton cord round the neck with a few beads, gold-copper disc resting on the chest
+    x.save();x.translate(9.6,8.6);x.strokeStyle='#a8875a';x.lineWidth=.6;x.beginPath();x.moveTo(-6.2,-6.2);x.quadraticCurveTo(-3.5,-1.6,0,-2.4);x.quadraticCurveTo(3.4,-2.6,6.4,-7.4);x.stroke();
+    for(const[p,q,c]of[[-4.6,-3.9,'#c8352a'],[-2.6,-2.6,'#fbf8ee'],[2.6,-2.9,'#fbf8ee'],[4.6,-4.6,'#2e8a5a']]){x.fillStyle=c;x.beginPath();x.arc(p,q,.6,0,7);x.fill()}
+    const gg=x.createRadialGradient(-.7,-.8,.2,0,0,2.6);gg.addColorStop(0,'#fff0b8');gg.addColorStop(.55,'#e8b43a');gg.addColorStop(1,'#b0702a');x.fillStyle=gg;
+    x.beginPath();x.arc(0,0,2.4,0,7);x.fill();x.strokeStyle='#7a4a12';x.lineWidth=.45;x.stroke();x.strokeStyle='#8a5e1888';x.lineWidth=.35;x.beginPath();x.arc(0,0,1.25,0,7);x.stroke();
     x.restore()}
   if(o==='gorra'){ // a classic Puerto Rico baseball cap: red crown, blue bill, white PR, button on top
     x.save();x.translate(11,-7);x.rotate(-.18);
