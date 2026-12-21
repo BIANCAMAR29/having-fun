@@ -38,17 +38,26 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .cmp figcaption{font-size:14px;text-align:center}
 .cmp .on img{outline:3px solid var(--acc)}
 .rec{color:var(--acc);font-weight:700}
+.vote{margin-top:12px;padding-top:10px;border-top:2px dashed var(--gr)}
+.vote textarea{width:100%;font:inherit;font-size:16px;border-radius:12px;border:2px solid var(--gr);padding:8px;background:var(--bg);color:var(--ink);margin:6px 0}
+button.vt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button.vs{background:var(--gr);color:#fff}
+.vst{font-size:14px}
 </style>
 </head>
 <body>
 <header>
-<h1>Escoge: flamboyanes (y lo que ya escogiste)</h1>
-<p>Cada pantalla es del juego de verdad, a tamaño de teléfono (360×560). Toca una opción y cambia en la misma pantalla para ver la diferencia. Abajo están las 4 una al lado de la otra.</p>
+<h1>Escoge y vota 🗳️</h1>
+<p>Cada pantalla es del juego de verdad, a tamaño de teléfono (360×560). Toca una opción y cambia en la misma pantalla para ver la diferencia. Abajo están todas una al lado de la otra. Vota en cada sección y dale “Guardar voto”: yo lo veo.</p>
 </header>
 <main id="app"></main>
 <script>
 {
 const MAPS=[
+ {id:'isla',name:'Mi mapa: la isla más linda',sub:'Lo que cambia es el dibujo de la isla en la tarjeta de 🗺️ Mi mapa: playita en la orilla, arrecifes turquesa, los verdes de la cordillera y el suroeste más seco. Los pines, los dibujitos y todo lo demás se quedan igual.',
+  opts:[['cur','Ahora','Como está hoy en el juego.'],['A','A · Suave','Playita, arrecifes turquesa y los verdes nuevos; las montañas siguen como franjas lisas. La más parecida a hoy.'],['B','B · Montañitas','Lo de la A, más las montañas como lomitas redondas con luz (Cerro de Punta, Tres Picachos, El Yunque oscurito), Cabo Rojo tan, Mona como mesa de piedra, los cayos y los lagos Dos Bocas, Guajataca y Carite.'],['C','C · Completa','Lo de la B, más los mogotes del norte, 4 ríos, más lagos, Caja de Muertos y las salinas rosadas de Cabo Rojo. Bien pequeñito se ve un chin cargado.']],
+  rec:'B',
+  mom:[['tel','En el teléfono','390/664'],['zoom','Zoom a la isla','1344/840']]},
  {id:'sj',name:'San Juan: las casitas de atrás (escogiste C ✓, ya está en el juego)',sub:'Lo que cambia es la fila de casitas de la calle. El Morro y los sitios grandes (El Convento, la Catedral, La Fortaleza, la Alcaldía) se quedan igual en todas.',
   opts:[['cur','Ahora','Como está hoy: mucho detallito en casitas pequeñitas.'],['A','A · Un chin más grandes','Casitas 12% más grandes, el mismo detalle que hoy.'],['B','B · Más limpias','El mismo tamaño, pero menos rayitas: persianas con 3 tablillas gruesas, una baranda gruesa, una línea entre casa y casa, y luces rosadas más suaves de noche.'],['C','C · Grandes + limpias','Casitas 10% más grandes y con las fachadas limpias de la B.']],
   rec:'C',
@@ -62,7 +71,7 @@ const MAPS=[
   rec:'A',
   mom:[['sanjuan_d0.3_2000','San Juan · día'],['sabanera_d0.3_0','Sabanera · entrada'],['sabanera_d0.3_2675','Sabanera · el grande'],['rincon_d0.3_450','Rincón'],['culebra_d0.3_0','Culebra'],['sabanera_n0.8_0','Sabanera · noche'],['sanjuan_n0.8_2000','San Juan · noche']]}
 ];
-MAPS.unshift(MAPS.pop());
+MAPS.splice(1,0,MAPS.pop()); // isla, flamboyanes, then the ones already chosen
 const st={};
 const src=(m,o,k)=>`img/${m.id}_${o}_${k}.jpg`;
 const app=document.getElementById('app');
@@ -71,20 +80,30 @@ app.innerHTML=MAPS.map(m=>`<section id="${m.id}">
 <div class="row" role="group" aria-label="Opción">${m.opts.map(([k,l])=>`<button class="opt" data-m="${m.id}" data-o="${k}">${l}</button>`).join('')}</div>
 <div class="row" role="group" aria-label="Momento">${m.mom.map(([k,l])=>`<button class="mom" data-m="${m.id}" data-k="${k}">${l}</button>`).join('')}</div>
 <div class="stage"><div class="phone"><img alt="" id="ph-${m.id}"><span class="tag" id="tg-${m.id}"></span></div>
-<div class="desc"><h3 id="dh-${m.id}"></h3><p id="dp-${m.id}"></p><p>Yo voto por la <span class="rec">${m.rec}</span>.</p><p class="hint">Truco: dale a una opción y después a otra, rapidito, para ver qué cambia.</p></div></div>
+<div class="desc"><h3 id="dh-${m.id}"></h3><p id="dp-${m.id}"></p><p>Yo voto por la <span class="rec">${m.rec}</span>.</p><p class="hint">Truco: dale a una opción y después a otra, rapidito, para ver qué cambia.</p>
+<div class="vote"><b>🗳️ Tu voto</b><div class="row" role="group" aria-label="Tu voto">${m.opts.map(([k,l])=>`<button class="vt" data-v="${m.id}" data-o="${k}">${k==='cur'?'Dejarlo como está':l.split(' · ')[0]}</button>`).join('')}</div><textarea id="vn-${m.id}" rows="2" placeholder="¿Algo que cambiarle? (opcional)"></textarea><button class="vs" data-s="${m.id}">Guardar voto</button> <span class="vst" id="vs-${m.id}" role="status"></span></div></div></div>
 <div class="cmp" id="cmp-${m.id}"></div>
 </section>`).join('');
 function draw(m){
  const s=st[m.id],o=m.opts.find(x=>x[0]===s.o),mo=m.mom.find(x=>x[0]===s.k);
- const ph=document.getElementById('ph-'+m.id);ph.src=src(m,s.o,s.k);ph.alt=o[1]+', '+mo[1];
+ const ph=document.getElementById('ph-'+m.id);ph.src=src(m,s.o,s.k);ph.alt=o[1]+', '+mo[1];const ar=mo[2]||'360/560';ph.parentNode.style.aspectRatio=ar;ph.parentNode.style.maxWidth=mo[2]&&eval(mo[2])>1?'100%':'360px';
  document.getElementById('tg-'+m.id).textContent=o[1];
  document.getElementById('dh-'+m.id).textContent=o[1];
  document.getElementById('dp-'+m.id).textContent=o[2];
  document.querySelectorAll(`button[data-m=${m.id}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.o?b.dataset.o===s.o:b.dataset.k===s.k));
- document.getElementById('cmp-'+m.id).innerHTML=m.opts.map(([k,l])=>`<figure class="${k===s.o?'on':''}"><img src="${src(m,k,s.k)}" alt="${l}" data-m="${m.id}" data-o="${k}"><figcaption>${l}</figcaption></figure>`).join('');
+ document.getElementById('cmp-'+m.id).innerHTML=m.opts.map(([k,l])=>`<figure class="${k===s.o?'on':''}"><img src="${src(m,k,s.k)}" alt="${l}" data-m="${m.id}" data-o="${k}" style="aspect-ratio:${ar}"><figcaption>${l}</figcaption></figure>`).join('');
 }
 MAPS.forEach(m=>{st[m.id]={o:'cur',k:m.mom[0][0]};draw(m);
  m.opts.forEach(([k])=>m.mom.forEach(([q])=>{const i=new Image();i.src=src(m,k,q)}))});
+const vote={};let db=null;
+const vpaint=id=>document.querySelectorAll(`button[data-v=${id}]`).forEach(b=>b.setAttribute('aria-pressed',vote[id]?.o===b.dataset.o));
+app.addEventListener('click',async e=>{const v=e.target.closest('[data-v]');if(v){vote[v.dataset.v]={...(vote[v.dataset.v]||{}),o:v.dataset.o};vpaint(v.dataset.v);document.getElementById('vs-'+v.dataset.v).textContent='Dale “Guardar voto” 👇';return}
+ const sv=e.target.closest('[data-s]');if(sv){const id=sv.dataset.s,st2=document.getElementById('vs-'+id),n=document.getElementById('vn-'+id).value.trim();
+  if(!vote[id]?.o&&!n){st2.textContent='Escoge una opción primero';return}
+  if(!db){st2.textContent='No pude guardar aquí. Dímelo en el chat 💚';return}
+  st2.textContent='Guardando…';try{await db.doc('votos/'+id).set({o:vote[id]?.o||'',nota:n.slice(0,1000),at:new Date().toISOString()});st2.textContent='✓ Voto guardado. Claude lo ve.'}catch(er){st2.textContent='No se guardó: '+(er&&er.message||'error')}}});
+(async()=>{try{db=await window.claude?.use?.('db')}catch(e){}if(!db)return;
+ for(const m of MAPS){try{const sn=await db.doc('votos/'+m.id).get();if(sn.exists){const d=sn.data();vote[m.id]={o:d.o};vpaint(m.id);if(d.nota)document.getElementById('vn-'+m.id).value=d.nota;document.getElementById('vs-'+m.id).textContent='✓ Ya votaste'+(d.o?': '+(m.opts.find(x=>x[0]===d.o)||[,d.o])[1]:'')}}catch(e){}}})();
 app.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t)return;const m=MAPS.find(x=>x.id===t.dataset.m);
  if(t.dataset.o)st[m.id].o=t.dataset.o;if(t.dataset.k)st[m.id].k=t.dataset.k;draw(m)});
 }
