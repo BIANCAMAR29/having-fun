@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>¡Vuela, Guayaba!</title>
 <meta name="description" content="Fly Guayaba, a cotorra puertorriqueña, across Puerto Rico. One tap to flap.">
 <meta property="og:type" content="website">
@@ -146,7 +146,12 @@ footer a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowra
 <div id="ofs" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="oft"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="oft">👒 Outfits de Guayaba</h3><p id="ofp"></p><div id="ofg"></div></div></div>
 <footer>Fly Guayaba across Puerto Rico, rain or shine. · <a href="https://biancamar29.github.io/having-fun/cotorra/pedidos.html" target="_blank" rel="noopener">📍 Pide tu pueblo</a></footer>
 <script>
-{const vhSet=()=>{const v=window.visualViewport,h=Math.round(v&&v.scale<=1.01?v.height:innerHeight);document.documentElement.style.setProperty('--vh',h+'px');if(scrollX||scrollY)scrollTo(0,0)};vhSet();addEventListener('resize',vhSet);addEventListener('orientationchange',()=>setTimeout(vhSet,300));window.visualViewport&&visualViewport.addEventListener('resize',vhSet)}
+{const vhSet=()=>{const v=window.visualViewport,h=Math.round(v&&v.scale<=1.01?v.height:innerHeight);document.documentElement.style.setProperty('--vh',h+'px');if(scrollX||scrollY)scrollTo(0,0)};vhSet();addEventListener('resize',vhSet);addEventListener('orientationchange',()=>setTimeout(vhSet,300));window.visualViewport&&visualViewport.addEventListener('resize',vhSet);
+const noZ=e=>e.preventDefault();for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,noZ,{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+const unZoom=()=>{const v=window.visualViewport;if(!v||v.scale<=1.01)return;const m=document.querySelector('meta[name=viewport]');if(!m)return;const c=m.content;m.content=c.replace('maximum-scale=1','maximum-scale=1.0001');setTimeout(()=>{m.content=c;vhSet()},60)};
+window.visualViewport&&visualViewport.addEventListener('resize',unZoom);addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)}
 {
 const cv=document.getElementById('c');let x=cv.getContext('2d');const ov=document.getElementById('ov'),
 T=document.getElementById('t'),M=document.getElementById('m'),S=document.getElementById('s'),B=document.getElementById('best'),HI=document.getElementById('hint');
