@@ -2332,7 +2332,7 @@ function draw(){
   avOn=false;{const ax=wrap(900-off*1.1,2400)-120;if(ax>-120&&ax<W+40){aviary(ax,394);avOn=ax>20&&ax<W-110}}
   // a flamboyán in bloom at the forest edge by the entrance
   if(false){const fx=wrap(330-off*1.1,2400)-120;if(fx>-70&&fx<W+70){yq7_flamboyan(fx,406,1);if(fx>40&&fx<W-40)yq7On.flam=true}}
-  for(let i=0;i<7;i++){const px=((i*62-off*1.6)%434+434)%434-37;yqP_helecho(px,440+(i%3)*6,58*(.7+(i%3)*.15),0)}
+  for(let i=0;i<5;i++){const px=((i*87-off*1.6)%435+435)%435-37;yqP_helecho(px,440+(i%3)*6,58*(.7+(i%3)*.15),0)}
   mist(400,.1);
   x.fillStyle='#1f7a1c';x.fillRect(-20,435,W+40,80);
   canopy(off*1.6,440,'#23851f');
@@ -2343,11 +2343,11 @@ function draw(){
   {const ax=wrap(1100-off*1.6,2800)-140;if(ax>-120&&ax<W+20)yqL_anoleLeaf(ax+40,476,nw)}
   {const bx=wrap(700-off*1.6,2800)-240;if(bx>-220&&bx<W+50){x.save();x.translate(0,-16);yqL_bano(bx);x.restore()}}
   {const jx=wrap(2400-off*1.6,2800)-140;if(jx>-140&&jx<W+20){x.save();x.translate(0,-14);yqL_juanDiego(jx);if(nw<.5&&rainA<.6&&mode!=='hurricane')yqL_iguana(jx+97,478,.9);x.restore()}}
-  mcOn=false;if(nw>.3||mode!=='hurricane'){const ox=wrap(700-off*1.6,1500)-80;if(ox>-80&&ox<W+40){x.save();x.translate(ox,432);x.scale(1.4,1.4);gyq_trunk(-7,50,0);rama(0,0);mucaro(12,-6+6/1.4*0,nw);x.restore();if(nw>.3)mcOn=ox>30&&ox<W-40;else yq7On.mcDay=ox>30&&ox<W-40}}
-  boaOn=false;{const bx2=wrap(2600-off*1.6,4300)-90;if(bx2>-90&&bx2<W+40){x.save();x.translate(bx2,438);x.scale(1.5,1.5);gyq_trunk(-7,43,1);rama(0,0);x.save();x.translate(16,-2);x.scale(.6,.6);boa(0,0);x.restore();x.restore();boaOn=bx2>20&&bx2<W-60}}
+  mcOn=false;if(nw>.3||mode!=='hurricane'){const ox=wrap(1210-off*1.6,1400)-80;if(ox>-80&&ox<W+40){x.save();x.translate(ox,432);x.scale(1.4,1.4);gyq_trunk(-7,50,0);rama(0,0);mucaro(12,-6+6/1.4*0,nw);x.restore();if(nw>.3)mcOn=ox>30&&ox<W-40;else yq7On.mcDay=ox>30&&ox<W-40}}
+  boaOn=false;{const bx2=wrap(1770-off*1.6,1400)-90;if(bx2>-90&&bx2<W+60){x.save();x.translate(bx2,438);x.scale(1.5,1.5);gyq_trunk(-7,43,1);yqB_perch();x.save();x.translate(20,-3);yqB_drape();boa(0,0);x.restore();x.restore();boaOn=bx2>20&&bx2<W-70}}
   yq7_primas(nw);
   // hanging lianas from the top
-  for(let i=0;i<5;i++){const lx=((i*95-off*2.4)%475+475)%475-40;liana(lx,40+(i%3)*30,i)}
+  for(let i=0;i<3;i++){const lx=((i*160-off*2.4)%480+480)%480-40;liana(lx,40+(i%3)*30,i)}
   yqP_top(off*2.4);yqJ_topBranch(off*2.4);
   hDebDraw();for(const tr of trees)palm(tr);
   // forest floor: big leaves + heliconias
@@ -2357,17 +2357,18 @@ function draw(){
   const fn0=Math.floor(sX/48);
   for(let i=-1;i<10;i++){const px=i*48-fo,n=i+fn0,m=((n%6)+6)%6;
     bigLeaf(px+10,GROUND+6,n&1?'#28a51c':'#3ac729',n&1?-.5:.4,22);
-    if(m===0||m===3)heliconia(px+34,GROUND-2);else if(m===1)torchGinger(px+34,GROUND-2,hash(n));else if(m===4)redGinger(px+30,GROUND-2);else miramelinda(px+32,GROUND+2,n);
+    if(m===0)heliconia(px+34,GROUND-2);else if(m===1)torchGinger(px+34,GROUND-2,hash(n));else if(m===4)redGinger(px+30,GROUND-2);else if(m===2)miramelinda(px+32,GROUND+2,n);
     bigLeaf(px+30,GROUND+8,'#40cf31',.1,16)}
   yqJ_front(nw,wrap(900-streetX()*1.15,1700)-80);
   const fg=x.createLinearGradient(0,GROUND,0,H);fg.addColorStop(0,'#1a6c15');fg.addColorStop(1,'#0d4609');x.fillStyle=fg;x.fillRect(-20,GROUND+6,W+40,H-GROUND);
   {const rx=wrap(400-sX*1.15,1900)-280;if(rx>-280&&rx<W+10)yqP_stream(rx)}
   yqP_band();
   const fo2=(sX*1.15)%72;
-  for(let i=-1;i<7;i++){const px=i*72-fo2;
-    x.fillStyle='#4d6b5a';x.beginPath();x.ellipse(px+20,GROUND+34,14,8,0,0,7);x.fill();x.fillStyle='#52c537';x.beginPath();x.ellipse(px+18,GROUND+28,11,4,0,Math.PI,0);x.fill();
+  const fn2=Math.floor(sX*1.15/72);
+  for(let i=-1;i<7;i++){const px=i*72-fo2,hn=hash((i+fn2)*3.17+.4);
+    if(hn<.42){x.fillStyle='#4d6b5a';x.beginPath();x.ellipse(px+20,GROUND+34,14,8,0,0,7);x.fill();x.fillStyle='#52c537';x.beginPath();x.ellipse(px+18,GROUND+28,11,4,0,Math.PI,0);x.fill()}
     bigLeaf(px+48,H+4,'#239219',-.3,24);bigLeaf(px+58,H+4,'#2eb022',.35,20);bigLeaf(px+4,H+6,'#28a51c',.15,18);
-    x.fillStyle='#ff3fa8';flower(px+40,GROUND+42,2.4)}
+    if(hn>.6){x.fillStyle='#ff3fa8';flower(px+40,GROUND+42,2.4)}}
   // caracoles come out after the rain and crawl along the floor
   if(yq7W>.12){const a=Math.min(1,(yq7W-.12)*4);for(let i=0;i<2;i++){const cx=wrap(700+i*900-sX*1.15+t*.05,1800)-60;if(cx>-30&&cx<W+30){yq7_caracol(cx,GROUND+21+i*9,1.45,a);if(cx>30&&cx<W-40&&a>.6)yq7On.snail=true}}}
   {const so=streetX();
@@ -3426,8 +3427,7 @@ function sjBack(off){sjXm=nv_navidad();
   // the old Asilo de Beneficencia, the long yellow building at the edge of the explanada
   // behind it, the Cuartel de Ballajá: three floors of arcades around a big courtyard; the top two rows of arches show over the Asilo
   bjX=null;{const bx=gsjBX(off);if(bx>-150&&bx<W+20){bjX=bx;ballaja(bx)}}
-  {const ax=gsjBX(off)+10;if(ax>-120&&ax<W+20){x.fillStyle='#f0d89a';x.fillRect(ax,322,112,34);x.fillStyle='#fbf6ec';x.fillRect(ax-2,320,116,3);x.fillRect(ax,337,112,1.5);x.fillStyle='#e2c482';x.fillRect(ax+46,314,22,8);x.fillStyle='#fbf6ec';x.fillRect(ax+45,313,24,2);
-    for(let k=0;k<10;k++){x.fillStyle='#8a7a5a';x.fillRect(ax+5+k*11,326,4,7);x.fillRect(ax+5+k*11,341,4,8)}}}
+  {const ax=gsjBX(off)+10;if(ax>-120&&ax<W+20)sjb_asilo(ax)}
   // the lawn (la explanada) with chiringas
   const lo=off*.3;x.fillStyle='#7cc46a';x.beginPath();x.moveTo(-20,430);for(let px=-20;px<=W+20;px+=20)x.lineTo(px,352+6*Math.sin((px+lo)/70)+4*Math.sin((px+lo)/23));x.lineTo(W+20,430);x.fill();
   x.fillStyle='#69b65c';x.beginPath();x.moveTo(-20,430);for(let px=-20;px<=W+20;px+=20)x.lineTo(px,368+5*Math.sin((px+lo)/50+1));x.lineTo(W+20,430);x.fill();sjd_lawn(lo);
@@ -3458,6 +3458,42 @@ function ballajaLit(bx,nw){const w=BJ[0],n=BJ[1],p=w/n,C=XMAS||sjXm?['#ff3030','
   for(let r=0;r<2;r++)for(let k=0;k<n;k++){const ax=bx+p*k+p/2,ay=r?297:283,c=C[(k+r)%C.length];x.globalAlpha=nw*.9;const g=x.createRadialGradient(ax,ay+8,1,ax,ay+6,10);g.addColorStop(0,c);g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(ax-p/2,ay-3,p,15);
     x.globalAlpha=nw*.8;x.fillStyle='#ffd98a';x.beginPath();x.moveTo(ax-2.6,ay+11);x.lineTo(ax-2.6,ay+5);x.arc(ax,ay+5,2.6,Math.PI,0);x.lineTo(ax+2.6,ay+11);x.fill()}
   x.restore()}
+// sjb_: the Antiguo Asilo de Beneficencia (1842, enlarged 1861 and 1897; today the Instituto de Cultura Puertorriqueña), the long
+// yellow neoclassical building at the far end of the Morro lawn, as in the user's video (sj_video1): deeper-yellow end pavilions with
+// quoins and windows with green persianas, a two-storey white arcade (the upper gallery with its railing), the white-columned
+// portico with a pediment in the middle, and the terracotta dome of the chapel with its little white lantern behind it.
+const SJB_W=[[18,45],[69,94]],SJB_P=[0,94]; // arcade wings and pavilions, relative to the left edge
+function sjb_arch(cx,ay,r,h){x.beginPath();x.moveTo(cx-r,ay+h);x.lineTo(cx-r,ay+r);x.arc(cx,ay+r,r,Math.PI,0);x.lineTo(cx+r,ay+h);x.fill()}
+function sjb_asilo(ax){const dc=ax+57;
+  // the chapel dome behind the portico: terracotta, a lit side, ribs and the white lantern
+  x.fillStyle='#c4553a';x.beginPath();x.arc(dc,314,9,Math.PI,0);x.fill();x.fillStyle='#de7656';x.beginPath();x.moveTo(dc,314);x.arc(dc,314,9,Math.PI,Math.PI*1.4);x.fill();
+  x.strokeStyle='#9a3a26';x.lineWidth=.45;x.beginPath();for(const d of[-6,0,6]){x.moveTo(dc+d,314);x.quadraticCurveTo(dc+d*.75,308,dc,305.2)}x.stroke();
+  x.fillStyle='#fbf6ec';x.fillRect(dc-1.6,302,3.2,3.4);x.fillStyle='#c4553a';x.beginPath();x.arc(dc,302,1.8,Math.PI,0);x.fill();x.fillStyle='#fbf6ec';x.fillRect(dc-.3,298.4,.6,2);
+  // the body, cornice, floor band and the attic block (drum) as before
+  x.fillStyle='#f0d89a';x.fillRect(ax,322,112,34);x.fillStyle='#fbf6ec';x.fillRect(ax-2,320,116,3);x.fillRect(ax,337,112,1.5);x.fillStyle='#e2c482';x.fillRect(ax+46,314,22,8);x.fillStyle='#fbf6ec';x.fillRect(ax+45,313,24,2);
+  x.fillStyle='rgba(120,90,40,.18)';x.fillRect(ax,352,112,4);
+  // the two-storey arcade on each wing: white arches with pilasters, the shaded gallery behind, and the upper gallery's railing
+  for(const[a,b]of SJB_W){const l=ax+a,p=(b-a)/3;x.fillStyle='#fbf6ec';for(let k=0;k<=3;k++)x.fillRect(l+p*k-.6,322,1.2,30);
+    for(const ay of[323.4,339.6])for(let k=0;k<3;k++){const cx=l+p*(k+.5);x.fillStyle='#fbf6ec';sjb_arch(cx,ay,3.4,12.4);x.fillStyle='#8a7656';sjb_arch(cx,ay+.9,2.5,11.5);x.fillStyle='rgba(40,30,20,.3)';x.fillRect(cx-2.5,ay+3.2,5,1.4)}
+    x.fillStyle='#fbf6ec';x.fillRect(l,332.4,b-a,.9);x.beginPath();for(let k=0;k<3;k++){const cx=l+p*(k+.5);for(const d of[-1.6,-.5,.6,1.7])x.rect(cx+d-.25,333.3,.5,2.2)}x.fill()}
+  // the end pavilions: deeper yellow, a little taller, white quoins, a cornice, and windows with green persianas under white lintels
+  for(const a of SJB_P){const px=ax+a;x.fillStyle='#f2cd78';x.fillRect(px,316.6,18,39.4);x.fillStyle='#fbf6ec';x.fillRect(px-1,315,20,2.2);x.fillRect(px,337,18,1.5);
+    x.fillStyle='rgba(0,0,0,.1)';x.fillRect(a?px:px+16.6,318,1.4,38);x.fillStyle='#fbf6ec';for(let y=318.4;y<352;y+=4.2){x.fillRect(px,y,1.8,2.4);x.fillRect(px+16.2,y,1.8,2.4)}
+    for(const wy of[323.6,340.4]){const wx=px+6;x.fillStyle='#fbf6ec';x.fillRect(wx-1,wy-1,8,11);x.fillRect(wx-1.8,wy-2.6,9.6,1.2);x.fillStyle='#2f6a4a';x.fillRect(wx,wy,6,9);
+      x.fillStyle='rgba(255,255,255,.22)';for(let ly=wy+1.2;ly<wy+9;ly+=1.6)x.fillRect(wx,ly,6,.4);x.fillStyle='#1d3a2a';x.fillRect(wx+2.8,wy,.4,9)}}
+  // the portico in the middle: four white columns, the entablature and the pediment, a balcony window above and the arched main door
+  x.fillStyle='#f6e3ae';x.fillRect(ax+45,322,24,34);x.fillStyle='#fbf6ec';x.fillRect(dc-4,323.6,8,11.6);x.fillStyle='#2f6a4a';x.fillRect(dc-3,324.6,6,9.6);x.fillStyle='rgba(255,255,255,.22)';for(let ly=325.8;ly<334;ly+=1.6)x.fillRect(dc-3,ly,6,.4);
+  x.fillStyle='#1d1d22';x.fillRect(dc-4.6,333.4,9.2,.7);for(let k=0;k<5;k++)x.fillRect(dc-4.4+k*2.1,333.4,.45,2.4);
+  x.fillStyle='#fbf6ec';sjb_arch(dc,340.6,4,15.4);x.fillStyle='#5a3a24';sjb_arch(dc,341.6,3,14.4);x.fillStyle='rgba(255,255,255,.25)';x.fillRect(dc-.25,345,.5,11);
+  for(const d of[-10,-5,5,10]){const cx=dc+d;x.fillStyle='#fbf6ec';x.fillRect(cx-1.1,323,2.2,30);x.fillRect(cx-1.7,322.6,3.4,1.2);x.fillRect(cx-1.7,351.6,3.4,1.4);x.fillStyle='rgba(0,0,0,.13)';x.fillRect(cx+.5,324,.6,27.6)}
+  x.fillStyle='#fbf6ec';x.fillRect(ax+43.6,320,26.8,2.8);x.beginPath();x.moveTo(ax+43.2,320.4);x.lineTo(dc,313.6);x.lineTo(ax+70.8,320.4);x.fill();
+  x.fillStyle='#ecd290';x.beginPath();x.moveTo(ax+47.2,319.6);x.lineTo(dc,315.2);x.lineTo(ax+66.8,319.6);x.fill();x.fillStyle='#fbf6ec';x.beginPath();x.arc(dc,318.2,.9,0,7);x.fill()}
+// at night: some warm arches in the galleries, a few lit pavilion windows and the open main door
+function sjb_asiloLit(ax,nw){const dc=ax+57;x.globalCompositeOperation='source-over';x.globalAlpha=nw*.85;x.fillStyle='#ffd98a';
+  for(const[a,b]of SJB_W){const l=ax+a,p=(b-a)/3;for(let r=0;r<2;r++)for(let k=0;k<3;k++)if(hash(a*3.1+k*7+r*13)<.6)sjb_arch(l+p*(k+.5),(r?339.6:323.4)+.9,2.5,11.5)}
+  for(const a of SJB_P)for(let r=0;r<2;r++)if(hash(a*1.7+r*5+2)<.55)x.fillRect(ax+a+6,r?340.4:323.6,6,9);
+  sjb_arch(dc,341.6,3,14.4);x.fillRect(dc-3,324.6,6,8.8);
+  x.globalCompositeOperation='lighter';x.globalAlpha=nw*.35;glow(dc,350,1,16,'#ffd98acc','#ffd98a00');x.globalCompositeOperation='source-over';x.globalAlpha=1}
 function elMorro(mx,base){
   x.fillStyle='#4f4a42';x.beginPath();x.moveTo(mx-20,base+8);x.lineTo(mx-6,base-6);x.lineTo(mx+236,base-6);x.lineTo(mx+250,base+8);x.fill(); // rocks
   const lvl=(l,r,yb,yt,c,sd)=>{x.fillStyle=c;x.beginPath();x.moveTo(l,yb);x.lineTo(l+6,yt);x.lineTo(r-6,yt);x.lineTo(r,yb);x.fill();
@@ -4225,7 +4261,8 @@ function sjv_burst(lit){return sjv_spr('u'+lit,11,12,()=>{const R=k=>k%2?3:4.4;x
 function sjv_fit(hy,dr,hh,s){const room=484-hy;if(room<hh*.55)return null;s=Math.min(s,room/hh);return[hy+Math.max(0,Math.min(dr,room-hh*s)),s]}
 // overhead décor over the street, one kind per block; spans hang from house to house like gsjStr (the existing bulb strings stay)
 // which décor each block of the street carries (0 balloons up to La Fortaleza, 1 gold spheres, 2 icicles+starbursts, 3 red drapes); the Catedral–Alcaldía stretch stays clear so its façade reads
-const SJV_BLK=[1,1,1,2,2,-1,-1,2,2,2,0,0,0,0,3,3,3,1,1,1];
+// the gold spheres only hang on two spans (1 and 18), not on every house of that stretch: she found them everywhere
+const SJV_BLK=[-1,1,-1,2,2,-1,-1,2,2,2,0,0,0,0,3,3,3,-1,1,-1];
 function sjv_over(o,lit){if(mode==='hurricane')return;const P=1120;
   for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);if(x0>W+40||x0+P<-80)continue;
     {const fx=x0+908;if(fx>-50&&fx<W+50)sjv_feli(fx,lit)}
@@ -4458,7 +4495,7 @@ function sjLights(nw,off){if(nw<.05)return;
   for(const p of fw){x.globalAlpha=Math.min(1,p.l*1.5)*nw;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.4,0,7);x.fill()}x.globalCompositeOperation='source-over';x.globalAlpha=nw*.85;x.save();gsjClipFront();skyline(off*1.2,true);x.restore();x.save();litClip([]);
   // the warm amber of the street lamps on the old facades
   x.globalCompositeOperation='lighter';x.globalAlpha=nw*.45;{const wg=x.createLinearGradient(0,GROUND,0,GROUND-110);wg.addColorStop(0,'#ff9a3a');wg.addColorStop(.5,'#c8601a66');wg.addColorStop(1,'#c8601a00');x.fillStyle=wg;x.fillRect(-20,GROUND-110,W+40,110)}x.globalCompositeOperation='source-over';x.globalAlpha=nw*.85;x.restore();for(const tr of trees)sjObstacle(tr,true);
-  if(bjX!==null){x.save();gsjClipFar(off);ballajaLit(bjX,nw);x.restore()}
+  if(bjX!==null){x.save();gsjClipFar(off);gsjNot(()=>{x.moveTo(bjX+76.4,314);x.arc(bjX+67,314,9.4,0,Math.PI,true);x.closePath();x.rect(bjX+65,298,4,7)});ballajaLit(bjX,nw);x.restore();x.save();gsjClipFar(off);sjb_asiloLit(bjX+10,nw);x.restore()}
   for(const tr of trees){if(tr.x<-40||tr.x>W+40)continue;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=nw*.5;const cx=tr.x+TW/2;for(let yi=tr.g-24;yi>-30;yi-=40){const g2=x.createRadialGradient(cx,yi,2,cx,yi,30);g2.addColorStop(0,'#fff0c8');g2.addColorStop(1,'#fff0c800');x.fillStyle=g2;x.fillRect(cx-30,yi-30,60,60)}x.restore();x.save();x.globalAlpha=nw*.55;sjUmbrellas(tr);x.restore()}
   for(const tr of trees){if(GROUND-tr.g-tr.gp<=44)continue;const flag=GROUND-tr.g-tr.gp>66&&hash(tr.seed*77)>.8,wood=!flag&&hash(tr.seed*61)<.35,L=wood?[[tr.x+3,GROUND-39],[tr.x+TW-3,GROUND-39]]:[[tr.x+TW+7,GROUND-38]];
     for(const[wx,wy]of L){x.globalAlpha=nw;glow(wx,wy,1,18,'#ffe6a0cc','#ffe6a000')}}
@@ -14482,7 +14519,7 @@ function yqJ_trunk(px,nw){const B=503,T=318,sw=Math.sin(t/70)*1.2;
   else{const fy=T+104,s=(t%150)<40;coquiFrog(px+3,fy,false);if(s){x.fillStyle='#ffe0b8';x.beginPath();x.arc(px+9,fy,2.4+Math.sin(t/3)*1.1,0,7);x.fill()}}}
 // Near layer extras (parallax 1.6): the understory tile and, now and then, the big epiphyte tree (kept clear of La Mina, the múcaro and the boa).
 function yqJ_near(o,nw){
-  {const tx=wrap(1170-o,1500)-100;if(tx>-100&&tx<W+80){let busy=false;for(let L=W+80;L>=-100&&!busy;L-=5){const q=o+tx-L,ax=wrap(900-q/1.6*1.1,2400)-120;busy=[[wrap(1500-q,2800)-140,150],[wrap(700-q,1500)-80,110],[wrap(2600-q,4300)-90,120],[ax+10,130]].some(([v,r])=>Math.abs(v+40-L)<r)}if(!busy)yqJ_trunk(tx,nw)}}
+  {const tx=wrap(1170-o,1500)-100;if(tx>-100&&tx<W+80){let busy=false;for(let L=W+80;L>=-100&&!busy;L-=5){const q=o+tx-L,ax=wrap(900-q/1.6*1.1,2400)-120;busy=[[wrap(1500-q,2800)-140,150],[wrap(1210-q,1400)-80,110],[wrap(1770-q,1400)-90,140],[ax+10,130]].some(([v,r])=>Math.abs(v+40-L)<r)}if(!busy)yqJ_trunk(tx,nw)}}
   for(let k=-1;k<2;k++)spr('yqJn',-40,440,440,68,yqJ_nearTile,k*360-(o%360))}
 // Slow cloud wisps snagging on the ridge.
 function yqJ_wisps(o){x.fillStyle='rgba(238,248,244,.2)';for(let k=0;k<3;k++){const mx=wrap(k*260+t*.08-o*.55,780)-200,my=286+(k%2)*22;x.beginPath();x.ellipse(mx,my,80,7,0,0,7);x.ellipse(mx+40,my-5,46,6,0,0,7);x.ellipse(mx-36,my+3,40,5,0,0,7);x.fill()}}
@@ -14755,6 +14792,14 @@ function mucaro(mx,my,nw){const sl=nw<.3,br=sl?Math.sin(t/45)*.5:0,tl=sl?Math.si
   if(sl){x.font='700 6px Fredoka,sans-serif';x.textAlign='left';for(let k=0;k<2;k++){const p=(t/110+k*.5)%1;x.fillStyle='rgba(30,70,60,'+(Math.sin(p*Math.PI)*.8)+')';x.fillText('z',mx+6+p*6,my-17-p*10)}}}
 // Boa puertorriqueña coiled on a branch.
 // Boa puertorriqueña coiled on a branch: every so often she slowly stretches her neck out to peek, flicks her tongue, and pulls back in.
+// Boa perch (yqB_): a thick pale branch padded with moss (photo 0100: boa coiled on a mossy log), so the brown boa stands out.
+function yqB_perch(){x.lineCap='round';x.strokeStyle='#6e6656';x.lineWidth=5.4;x.beginPath();x.moveTo(-6,5);x.quadraticCurveTo(22,-1,58,3);x.stroke();
+  x.strokeStyle='#a9a490';x.lineWidth=3.6;x.beginPath();x.moveTo(-6,4.4);x.quadraticCurveTo(22,-1.6,57,2.4);x.stroke();
+  x.fillStyle='#5acb37';x.beginPath();for(const[mx,w]of[[2,5],[40,6],[52,4]]){x.ellipse(mx,1.6-(mx>30?.6:0),w,1.6,0,Math.PI,0)}x.fill();
+  x.strokeStyle='#4f9a3a';x.lineWidth=.8;x.beginPath();for(const[dx,l]of[[6,7],[44,9],[50,5]]){x.moveTo(dx,4);x.lineTo(dx+.6,4+l)}x.stroke();x.lineCap='butt'}
+// A loop of the boa's body hanging under the branch (dark edge first so it reads on the green).
+function yqB_drape(){x.lineCap='round';x.strokeStyle='#2a1e12';x.lineWidth=5.6;x.beginPath();x.moveTo(-11,-1);x.bezierCurveTo(-12,8,14,9,16,2);x.stroke();
+  x.strokeStyle='#6a4a2a';x.lineWidth=4;x.stroke();x.strokeStyle='#8a6a3a';x.lineWidth=1;x.setLineDash([1.6,2.4]);x.stroke();x.setLineDash([]);x.lineCap='butt'}
 function boa(bx,by){const C='#6a4a2a',D='#3a2a1a',e=yq7_peek(t+137,640,100,220),hx=bx+13+11*e,hy=by-13-4*e;x.lineCap='round';for(let k=0;k<3;k++){x.strokeStyle=k%2?D:C;x.lineWidth=5-k*.6;x.beginPath();x.ellipse(bx+k*2,by-3-k*3.4,11-k*2,3.4,0,0,7);x.stroke()}
   x.strokeStyle='#8a6a3a';x.lineWidth=1;x.setLineDash([1.6,2.4]);x.beginPath();x.ellipse(bx,by-3,11,3.4,0,0,7);x.stroke();x.setLineDash([]);
   x.strokeStyle=C;x.lineWidth=4;x.beginPath();x.moveTo(bx+9,by-12);x.quadraticCurveTo(bx+13+5*e,by-19-4*e,hx-2,hy);x.stroke();
