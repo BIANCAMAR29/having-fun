@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Pide tu pueblo · ¡Vuela, Guayaba!</title>
 <meta name="description" content="¿Qué pueblo quieres ver en ¡Vuela, Guayaba!? Pídelo aquí.">
 <meta property="og:title" content="Pide tu pueblo · ¡Vuela, Guayaba!">
@@ -55,7 +55,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <section class="box">
   <h2>Ya Guayaba vuela por:</h2>
   <ul class="ya">
-    <li>El Yunque</li><li>Viejo San Juan</li><li>Caguas</li><li>Culebra</li><li>Camuy</li><li>Bio Bay</li><li>Ponce</li><li>Rincón</li>
+    <li>El Yunque</li><li>Viejo San Juan</li><li>Caguas</li><li>Culebra</li><li>Camuy</li><li>Bio Bay</li><li>Ponce</li><li>Rincón</li><li>Distrito T-Mobile</li><li>Mayagüez (¡ya viene!)</li><li>Arecibo (¡ya viene!)</li>
   </ul>
 </section>
 
@@ -85,7 +85,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_gMxlQkH6AFIbGC3nQ4OdVQ_SUbX9LqU';
 const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 // The 78 municipios; the ones Guayaba already flies over are left out
-const YA=['San Juan','Caguas','Culebra','Camuy','Ponce','Rincón'];
+const YA=['San Juan','Caguas','Culebra','Camuy','Ponce','Rincón','Mayagüez','Arecibo'];
 const PUEBLOS=['Adjuntas','Aguada','Aguadilla','Aguas Buenas','Aibonito','Añasco','Arecibo','Arroyo','Barceloneta','Barranquitas','Bayamón','Cabo Rojo','Caguas','Camuy','Canóvanas','Carolina','Cataño','Cayey','Ceiba','Ciales','Cidra','Coamo','Comerío','Corozal','Culebra','Dorado','Fajardo','Florida','Guánica','Guayama','Guayanilla','Guaynabo','Gurabo','Hatillo','Hormigueros','Humacao','Isabela','Jayuya','Juana Díaz','Juncos','Lajas','Lares','Las Marías','Las Piedras','Loíza','Luquillo','Manatí','Maricao','Maunabo','Mayagüez','Moca','Morovis','Naguabo','Naranjito','Orocovis','Patillas','Peñuelas','Ponce','Quebradillas','Rincón','Río Grande','Sabana Grande','Salinas','San Germán','San Juan','San Lorenzo','San Sebastián','Santa Isabel','Toa Alta','Toa Baja','Trujillo Alto','Utuado','Vega Alta','Vega Baja','Vieques','Villalba','Yabucoa','Yauco'];
 const S=document.getElementById('pueblo'),O=document.getElementById('otro'),D=document.getElementById('det'),N=document.getElementById('nom'),M=document.getElementById('msg'),B=document.getElementById('go');
 for(const p of PUEBLOS)if(!YA.includes(p))S.add(new Option(p,p));

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>¡Vuela, Guayaba!</title>
 <meta name="description" content="Fly Guayaba, a cotorra puertorriqueña, across Puerto Rico. One tap to flap.">
 <meta property="og:type" content="website">
@@ -23,6 +23,8 @@
 :root{color-scheme:dark;--bg:#0c3b2c;--ink:#fff6e0;--sun:#ffc23d;--red:#e8343a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html,body{height:var(--vh,100%)}
+.sht,#alb{bottom:auto;height:var(--vh,100%)}
 /* Taps must never select the page (iOS paints it blue, as if copying) */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 input{-webkit-user-select:text;user-select:text}
@@ -38,6 +40,8 @@ header p{margin:0;font-size:15px;opacity:.85}
 main{display:grid;place-items:center;padding:0 12px;min-height:0}
 #wrap{position:relative;height:min(100%,calc((100vw - 24px)*14/9),760px);aspect-ratio:9/14;max-width:100%;border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px #1d5a43,0 20px 60px #0008;container-type:size}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+.shc canvas,#albc canvas{touch-action:pan-y;pointer-events:none}
+.shc,#albc{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 #ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:8px}
 #card{font-size:clamp(10px,2.7cqh,16px);width:min(90%,21em);max-height:100%;background:#0c3b2cec;border:2px solid var(--sun);border-radius:1.2em;padding:.85em 1.05em .9em;box-shadow:0 0 30px #ffc23d44;display:flex;flex-direction:column;gap:.42em}
 #card h2{margin:0;font-size:1.75em;line-height:1.05;color:var(--sun);animation:bob 2s ease-in-out infinite}
@@ -64,12 +68,12 @@ button{-webkit-tap-highlight-color:transparent}
 #ofb{font:700 .85em Fredoka,sans-serif;color:#0c3b2c;background:#9ff0c0;border:0;border-radius:999px;padding:0 1em;min-height:2.5em;cursor:pointer}
 #ofn{font-size:.75em;opacity:.75}
 #albb{font:700 .85em Fredoka,sans-serif;color:#0c3b2c;background:#ffc9e0;border:0;border-radius:999px;padding:0 .9em;min-height:2.5em;cursor:pointer;pointer-events:auto}
-#reto{justify-self:center;pointer-events:auto;font:600 .78em Fredoka,sans-serif;color:#3a2600;background:#ffe9a8;border:0;border-radius:999px;padding:.4em 1em;cursor:pointer;line-height:1.25;max-width:100%}
+#reto{justify-self:center;pointer-events:auto;cursor:default;font:600 .78em Fredoka,sans-serif;color:#3a2600;background:#ffe9a8;border:0;border-radius:999px;padding:.4em 1em;cursor:pointer;line-height:1.25;max-width:100%}
 #reto.done{background:#9ff0c0;color:#0c3b2c}
 #reto:focus-visible,#albb:focus-visible,#albx:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #alb{position:fixed;inset:0;z-index:50;background:#0008;display:grid;place-items:center;padding:12px}
 #alb[hidden]{display:none}
-#albc{position:relative;width:min(100%,26em);max-height:calc(100dvh - 24px);overflow:auto;background:#0c3b2c;border:2px solid var(--sun);border-radius:1.2em;padding:1em 1em 1.2em;font-size:14px;text-align:left;-webkit-user-select:none}
+#albc{position:relative;width:min(100%,26em);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);max-height:calc(var(--vh,100dvh) - 24px);overflow:auto;background:#0c3b2c;border:2px solid var(--sun);border-radius:1.2em;padding:1em 1em 1.2em;font-size:14px;text-align:left;-webkit-user-select:none}
 #albc h3{margin:0 2em .2em 0;color:var(--sun);font-size:1.3em}
 #albc h4{margin:.9em 0 .35em;font-size:1em;color:#ffe08a}
 #albs{margin:0;opacity:.85;font-size:.9em}
@@ -106,8 +110,8 @@ button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){.hint,#card h2{animation:none}}
 footer{text-align:center;font-size:clamp(11px,3.1vw,14px);opacity:.75;padding:6px 10px 10px;white-space:nowrap}
 footer a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowrap}
-.sht{position:fixed;inset:0;z-index:50;background:#0008;display:grid;place-items:center;padding:12px}.sht[hidden]{display:none}
-.shc{position:relative;width:min(100%,26em);max-height:calc(100dvh - 24px);overflow:auto;background:#0c3b2c;border:2px solid var(--sun);border-radius:1.2em;padding:1em 1em 1.2em;font-size:14px;text-align:left;-webkit-user-select:none}
+.sht{position:fixed;inset:0;z-index:50;background:#0008;display:grid;place-items:center;padding:12px;overflow:auto;-webkit-overflow-scrolling:touch}.sht[hidden]{display:none}
+.shc{position:relative;width:min(100%,26em);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);max-height:calc(var(--vh,100dvh) - 24px);overflow:auto;background:#0c3b2c;border:2px solid var(--sun);border-radius:1.2em;padding:1em 1em 1.2em;font-size:14px;text-align:left;-webkit-user-select:none}
 .shc h3{margin:0 2em .2em 0;color:var(--sun);font-size:1.3em}.shc p{margin:.2em 0 .6em;font-size:.85em;opacity:.8}
 .shx{position:absolute;top:.5em;right:.5em;font:700 1em Fredoka,sans-serif;width:2.2em;height:2.2em;border-radius:50%;border:0;background:#ffffff1a;color:var(--ink);cursor:pointer}
 .shc #pl{display:grid;grid-template-columns:1fr 1fr;gap:.45em;background:none;padding:0;border-radius:0;margin-top:.7em}
@@ -125,11 +129,11 @@ footer a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowra
 <body>
 <header><h1>¡Vuela, <span>Guayaba</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
-<div id="ov"><div id="card"><h2 id="t">¡Vuela, <span>Guayaba</span>!</h2><p id="q" hidden></p><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p id="s" class="fact"></p><button id="reto" type="button"></button>
-<button id="plb" type="button">🌳 El Yunque · cambiar ›</button>
+<div id="ov"><div id="card"><h2 id="t">¡Vuela, <span>Guayaba</span>!</h2><p id="q" hidden></p><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p id="s" class="fact"></p><button id="plb" type="button">🌳 El Yunque · cambiar ›</button>
 <div id="lv" role="group" aria-label="Level"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button><button type="button" data-m="hurricane">Huracán</button></div>
-<div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="albb" type="button">📖 Álbum</button><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button></div>
 <p class="hint" id="hint">✦ tap to start ✦</p>
+<button id="reto" type="button"></button>
+<div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="albb" type="button">📖 Álbum</button><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button></div>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
 <div id="lb" hidden><div id="lbh"><h3 id="lbt">Leaderboard</h3><div id="per" hidden><button type="button" data-p="all" aria-pressed="true">All time</button><button type="button" data-p="week" aria-pressed="false">This week</button></div></div><ol id="lbl"></ol><div id="lbf"><span id="lbn"></span><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
 <div id="alb" hidden><div id="albc" role="dialog" aria-modal="true" aria-labelledby="albt"><button id="albx" type="button" aria-label="Cerrar">✕</button><h3 id="albt">📖 El álbum de Guayaba</h3><p id="albs"></p><h4>Medallas</h4><div id="albm" class="chips"></div><div id="albl"></div></div></div>
@@ -137,6 +141,7 @@ footer a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowra
 <div id="ofs" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="oft"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="oft">👒 Outfits de Guayaba</h3><p id="ofp"></p><div id="ofg"></div></div></div>
 <footer>Fly Guayaba across Puerto Rico, rain or shine. · <a href="https://biancamar29.github.io/having-fun/cotorra/pedidos.html" target="_blank" rel="noopener">📍 Pide tu pueblo</a></footer>
 <script>
+{const vhSet=()=>{const v=window.visualViewport,h=Math.round(v&&v.scale<=1.01?v.height:innerHeight);document.documentElement.style.setProperty('--vh',h+'px');if(scrollX||scrollY)scrollTo(0,0)};vhSet();addEventListener('resize',vhSet);addEventListener('orientationchange',()=>setTimeout(vhSet,300));window.visualViewport&&visualViewport.addEventListener('resize',vhSet)}
 {
 const cv=document.getElementById('c');let x=cv.getContext('2d');const ov=document.getElementById('ov'),
 T=document.getElementById('t'),M=document.getElementById('m'),S=document.getElementById('s'),B=document.getElementById('best'),HI=document.getElementById('hint');
@@ -275,7 +280,7 @@ function flap(){
   if(st==='play'){bird.v=FLAP;whoosh()}
   else if(st==='over'&&t>30){reset();ov.classList.remove('off');show('¡Vuela, Guayaba!',msg(),fact())}
 }
-function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),talk.s)}M.textContent=b;S.textContent=c;HI.hidden=st==='over';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh}
+function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),talk.s)}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ tap pa\' seguir ↻':'✦ tap to start ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh}
 
 let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
 // Wake audio inside a tap: create/resume the context, and ask iOS to play even with the silent switch on.
@@ -424,7 +429,7 @@ function pgMerge(a,b){if(!b)return a;const S=(p,q)=>{const r={...(p||{})};for(co
   const re=(rb.day||'')>(ra.day||'')?{...rb}:(ra.day||'')>(rb.day||'')?{...ra}:{day:ra.day,done:!!(ra.done||rb.done),best:Math.max(ra.best||0,rb.best||0)};
   return{...b,...a,alb:S(a.alb,b.alb),med:S(a.med,b.med),maps:S(a.maps,b.maps),streak:st,reto:re}}
 const pgRead=()=>{try{return JSON.parse(localStorage.getItem('cotorraProg')||'null')}catch(e){return null}};
-const pgSave=()=>{PG=pgMerge(PG,pgRead());try{localStorage.setItem('cotorraProg',JSON.stringify(PG))}catch(e){}};
+const pgSave=()=>{PG=pgMerge(PG,pgRead());try{localStorage.setItem('cotorraProg',JSON.stringify(PG))}catch(e){}try{cloudSave()}catch(e){}};
 addEventListener('storage',e=>{if(e.key==='cotorraProg'){PG=pgMerge(PG,pgRead());try{paintReto()}catch(er){}}});
 addEventListener('visibilitychange',()=>{if(!document.hidden){PG=pgMerge(PG,pgRead());try{paintReto()}catch(er){}}});
 // days run on Puerto Rico time (UTC-4)
@@ -5176,7 +5181,12 @@ reset();fit();S.textContent=fact();M.textContent=msg();requestAnimationFrame(loo
 // ---- leaderboard (shared through the artifact's database; only for people signed in to Claude) ----
 document.getElementById('rename').addEventListener('pointerdown',e=>e.stopPropagation());
 const NF=document.getElementById('nf'),NI=document.getElementById('nick'),LB=document.getElementById('lb'),LBL=document.getElementById('lbl'),LBN=document.getElementById('lbn'),RN=document.getElementById('rename');
-let db=null,me=null,nick='',myBest=0,rows=[],sb=false,myDoc={},unsub=null;
+let db=null,me=null,nick='',myBest=0,rows=[],sb=false,myDoc={},unsub=null,cloudT=0;
+// saved on the player's own leaderboard doc (in the Claude app); a few seconds after the last change, never mid-flap
+function cloudSave(){if(!db||!me)return;clearTimeout(cloudT);cloudT=setTimeout(async()=>{try{let o='none';try{o=localStorage.getItem('cotorraOutfit')||'none'}catch(e){}myDoc={...myDoc,prog:JSON.stringify(PG),outfit:o,top:Math.max(+myDoc.top||0,topBest())};await db.doc('scores/'+me).set(myDoc)}catch(e){}},2500)}
+function cloudLoad(v){try{if(v.prog){PG=pgMerge(PG,JSON.parse(v.prog));try{localStorage.setItem('cotorraProg',JSON.stringify(PG))}catch(e){}}
+    let m=+v.top||0;for(const k in MODES){const f=MODES[k].field;if(f&&+v[f]>m)m=+v[f]}if(m>(+localStorage.getItem('cotorraBoardBest')||0))localStorage.setItem('cotorraBoardBest',m);
+    if(v.outfit&&!localStorage.getItem('cotorraOutfit'))localStorage.setItem('cotorraOutfit',v.outfit)}catch(e){}try{paintOf();paintReto()}catch(e){}}
 // Outside Claude (e.g. GitHub Pages) scores go to Supabase. This publishable key is meant to be public;
 // the database only lets it read names/scores and call submit_score.
 const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_gMxlQkH6AFIbGC3nQ4OdVQ_SUbX9LqU';
@@ -5188,7 +5198,8 @@ function countGame(){if(!sb)return;try{fetch(SB_URL+'/rest/v1/rpc/contar_partida
 let period='all';
 // Weeks start Monday, Puerto Rico time (UTC-4, no daylight saving).
 function weekStart(){const d=new Date(Date.now()-4*3600e3);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
-async function sbLoad(){try{const tbl=period==='week'?'weekly_scores':'scores',q='/rest/v1/'+tbl+'?select=name,best&order=best.desc,updated_at.asc&limit=40'+(period==='week'?'&week=eq.'+weekStart():'');
+async function sbMine(){if(!nick)return;try{const q=nick.trim().replace(/[*%_\\,()]/g,'');if(!q)return;const r=await fetch(SB_URL+'/rest/v1/scores?select=best&order=best.desc&limit=1&name=ilike.'+encodeURIComponent(q),{headers:sbH});if(!r.ok)return;const j=await r.json();if(j[0]&&+j[0].best>(+localStorage.getItem('cotorraBoardBest')||0)){localStorage.setItem('cotorraBoardBest',+j[0].best);paintOf()}}catch(e){}}
+async function sbLoad(){sbMine();try{const tbl=period==='week'?'weekly_scores':'scores',q='/rest/v1/'+tbl+'?select=name,best&order=best.desc,updated_at.asc&limit=40'+(period==='week'?'&week=eq.'+weekStart():'');
   let r=await fetch(SB_URL+q+'&mode=eq.'+mode,{headers:sbH});if(!r.ok&&mode==='medium'&&period==='all')r=await fetch(SB_URL+q,{headers:sbH});if(!r.ok)throw 0;
   let mine=false;rows=(await r.json()).map(x=>{const m=!mine&&nick&&String(x.name||'').trim().toLowerCase()===nick.trim().toLowerCase();if(m){mine=true;try{if(+x.best>(+localStorage.getItem('cotorraBoardBest')||0)){localStorage.setItem('cotorraBoardBest',+x.best);paintOf()}}catch(e){}}return{id:m?me:'',name:x.name,best:x.best}});renderBoard()}
   catch(e){if(!rows.length)LBN.textContent='The leaderboard could not load.'}}
@@ -5227,7 +5238,7 @@ RN.addEventListener('click',()=>{RN.hidden=true;askName();NI.focus()});
   db=await window.claude.use('db');if(!db)return;const u=await window.claude.use('user');me=u?await u.id():null;
   LB.hidden=false;LBN.textContent='Loading leaderboard…';
   const tm=setTimeout(()=>{if(!rows.length)LBN.textContent='The leaderboard is taking a while to load.'},10000);
-  if(me){try{const d=await db.doc('scores/'+me).get();if(d.exists){const v=d.data();myDoc={...v};myBest=+v[MODES[mode].field]||0;if(!nick&&v.name){nick=String(v.name).slice(0,16)}}}catch(e){}}
+  if(me){try{const d=await db.doc('scores/'+me).get();if(d.exists){const v=d.data();myDoc={...v};cloudLoad(v);myBest=+v[MODES[mode].field]||0;if(!nick&&v.name){nick=String(v.name).slice(0,16)}}}catch(e){}}
   if(me&&!nick)askName();else if(me)RN.hidden=false;
   clearTimeout(tm);watchDb()}catch(e){}})();
 function watchDb(){if(!db)return;try{if(typeof unsub==='function')unsub()}catch(e){}const f=MODES[mode].field;
@@ -5235,7 +5246,7 @@ function watchDb(){if(!db)return;try{if(typeof unsub==='function')unsub()}catch(
     ()=>{LBN.textContent='The leaderboard could not load.'})}
 // --- level picker
 const OFB=document.getElementById('ofb'),OFN=document.getElementById('ofn');
-function paintOf(){const tb=topBest(),cur=OUTFITS.find(o=>o.id===outfit);if(cur.need>tb){outfit='none'}
+function paintOf(){const tb=topBest();let w='none';try{w=localStorage.getItem('cotorraOutfit')||outfit}catch(e){w=outfit}if(w==='pava')w='jibaro';const ww=OUTFITS.find(o=>o.id===w)||OUTFITS[0];outfit=ww.need<=tb?ww.id:'none'
   OFB.textContent='Outfit: '+OUTFITS.find(o=>o.id===outfit).label+' ›';const nx=OUTFITS.find(o=>o.need>tb);OFN.textContent=nx?('Next one at '+nx.need+' pts'):'All unlocked!'}
 paintOf();
 OFB.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -5246,7 +5257,7 @@ function ofThumb(id,lock){const c=document.createElement('canvas'),K=2;c.width=1
 function openOf(){const tb=topBest();document.getElementById('ofp').textContent='Tu mejor puntuación: '+tb+' pts. Cada outfit se desbloquea con puntos en cualquier mapa.';
   OFG.replaceChildren(...OUTFITS.map(o=>{const b=document.createElement('button');b.type='button';const lock=o.need>tb;b.disabled=lock;b.setAttribute('aria-pressed',o.id===outfit);
     const l=document.createElement('span');l.textContent=o.id==='none'?'Sin nada':o.label;const sm=document.createElement('small');sm.textContent=lock?'🔒 '+o.need+' pts':o.id===outfit?'✓ puesto':o.need?o.need+' pts':'';
-    b.append(ofThumb(o.id),l,sm);b.addEventListener('click',()=>{outfit=o.id;try{localStorage.setItem('cotorraOutfit',outfit)}catch(e){}paintOf();OFS.hidden=true;OFB.focus()});return b}));
+    b.append(ofThumb(o.id),l,sm);b.addEventListener('click',()=>{outfit=o.id;try{localStorage.setItem('cotorraOutfit',outfit)}catch(e){}cloudSave();paintOf();OFS.hidden=true;OFB.focus()});return b}));
   OFS.hidden=false;(OFG.querySelector('[aria-pressed=true]')||OFS.querySelector('.shx')).focus()}
 OFB.addEventListener('click',()=>{if(st!=='play')openOf()});
 const PER=document.getElementById('per');
@@ -5264,7 +5275,7 @@ LV.addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if
   if(sb)sbLoad();else watchDb();e.target.blur()});
 const PL=document.getElementById('pl');
 const PLB=document.getElementById('plb'),MPS=document.getElementById('mps');
-function paintPl(){for(const b of PL.children)b.setAttribute('aria-pressed',b.dataset.p===place);const cb=PL.querySelector('[data-p="'+place+'"]');PLB.textContent=(cb?cb.querySelector('b').textContent+' '+cb.dataset.n:'Mapa')+' · cambiar ›'}
+function paintPl(){for(const b of PL.children)b.setAttribute('aria-pressed',b.dataset.p===place);const cb=PL.querySelector('[data-p="'+place+'"]');PLB.textContent='📍 Mapa: '+(cb?cb.querySelector('b').textContent+' '+cb.dataset.n:'')+' · cambiar ›'}
 PLB.addEventListener('pointerdown',e=>e.stopPropagation());PLB.addEventListener('click',()=>{if(st==='play')return;MPS.hidden=false;(PL.querySelector('[aria-pressed=true]')||PL.firstElementChild).focus()});
 paintPl();
 PL.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -5279,8 +5290,7 @@ function paintReto(){const r=retoHoy(),R=retoState(),n=racha();RT.classList.togg
   AB.textContent='📖 '+albCount()+'/'+ALBN}
 paintReto();setInterval(()=>{if(!ov.classList.contains('off'))paintReto()},1500);
 for(const el of[RT,AB])el.addEventListener('pointerdown',e=>e.stopPropagation());
-RT.addEventListener('click',()=>{if(st==='play')return;const r=retoHoy();if(place!==r.m)PL.querySelector('[data-p="'+r.m+'"]')?.click();
-  const want=r.ty===2?'hurricane':r.ty===3?'hard':(r.ty===0||r.ty===1)&&mode==='easy'?'medium':null;if(want&&mode!==want)LV.querySelector('[data-m="'+want+'"]')?.click();paintReto();RT.blur()});
+RT.addEventListener('click',()=>{if(st==='play')return;paintReto();RT.blur()});
 function chip(e,n,sub,ok){const d=document.createElement('div');d.className='chip'+(ok?'':' no');const b=document.createElement('b');b.textContent=ok?e:'❓';const s=document.createElement('span');s.textContent=ok?n:'???';if(sub){const m=document.createElement('small');m.textContent=sub;s.append(m)}d.append(b,s);return d}
 function openAlb(){const S=PG.streak,M=document.getElementById('albm'),L=document.getElementById('albl');
   document.getElementById('albs').textContent=albCount()+' de '+ALBN+' cositas · 🔥 racha de '+racha()+' · '+(S.total||0)+' retos cumplidos';
