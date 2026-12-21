@@ -167,7 +167,9 @@ html{width:var(--vw,auto)}
 document.addEventListener('gesturechange',e=>{if(e.scale>1)e.preventDefault()},{passive:false});
 document.addEventListener('touchmove',e=>{const v=window.visualViewport;if(e.touches&&e.touches.length>1&&(!v||v.scale<=1.01))e.preventDefault()},{passive:false});
 const unZoom=()=>{const v=window.visualViewport;if(!v||v.scale<=1.01)return;const m=document.querySelector('meta[name=viewport]');if(!m)return;const c=m.content;m.content=c.replace('maximum-scale=1','maximum-scale=1.0001');setTimeout(()=>{m.content=c;vhSet()},60)};
-window.visualViewport&&visualViewport.addEventListener('resize',unZoom);addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)
+window.visualViewport&&visualViewport.addEventListener('resize',unZoom);
+const zFix=()=>{const v=window.visualViewport;if(!v||v.scale<=1.05)return;let n=0;try{n=+sessionStorage.getItem('cotZFix')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('cotZFix',n+1)}catch(e){}const u=new URL(location.href);u.searchParams.set('z',Date.now().toString(36));location.replace(u.toString())};
+addEventListener('load',()=>setTimeout(zFix,400));addEventListener('pageshow',e=>{if(e.persisted)setTimeout(zFix,400)});addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)
 /* iOS guard: if the page is laid out wider than the visible screen, pin the page (and sheets) to the visible width */
 let fw=0;const fitW=()=>{const v=window.visualViewport,de=document.documentElement;if(!v||v.scale>1.01)return;const w=Math.round(v.width);
 if(fw&&Math.abs(w-fw)>2){de.style.removeProperty('--vw');fw=0}
@@ -450,7 +452,7 @@ function rooster(){try{if(!sound||!ac||ac.state!=='running')return;const s=ac.cu
     o.connect(bp).connect(g).connect(lp);o.start(s+t0);v.start(s+t0);o.stop(s+t0+d+.02);v.stop(s+t0+d+.02)};
   seg(0,.12,520,560,540);seg(.17,.12,560,600,580);seg(.34,.16,620,700,680);seg(.56,.75,720,860,600)}catch(e){}}
 // ---- outfits, unlocked by the best score on any level
-const OUTFITS=[{id:'none',label:'none',need:0},{id:'jibaro',label:'Jíbaro',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'santa',label:'Gorrito de Santa boricua',need:20},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:35},{id:'maga',label:'Flor de maga',need:40},{id:'surf',label:'Tabla de surf',need:45},{id:'gorra',label:'Gorra',need:50},{id:'zip',label:'Casco de zipline',need:55},{id:'dubi',label:'Dubi',need:60},{id:'vejigante',label:'Careta de vejigante',need:65},{id:'anyo',label:'Diadema Happy New Year',need:70},{id:'pina',label:'Piña colada',need:80},{id:'corona',label:'Corona de Miss Universe',need:100}];
+const OUTFITS=[{id:'none',label:'none',need:0},{id:'jibaro',label:'Jíbaro',need:10},{id:'gafas',label:'Gafitas de playa',need:15},{id:'santa',label:'Gorrito de Santa boricua',need:20},{id:'flag',label:'Bandera',need:25},{id:'corbata',label:'Uniforme CIMATEC',need:30},{id:'casco',label:'Casco de cueva',need:35},{id:'maga',label:'Flor de maga',need:40},{id:'surf',label:'Tabla de surf',need:45},{id:'gorra',label:'Gorra',need:50},{id:'zip',label:'Casco de zipline',need:55},{id:'dubi',label:'Dubi',need:60},{id:'vejigante',label:'Careta de vejigante',need:65},{id:'anyo',label:'Diadema Happy New Year',need:70},{id:'pina',label:'Piña colada',need:80},{id:'birrete',label:'Birrete del Colegio',need:85},{id:'cacica',label:'Corona taína',need:90},{id:'corona',label:'Corona de Miss Universe',need:100}];
 let outfit='none';try{let o=localStorage.getItem('cotorraOutfit');if(o==='pava')o='jibaro';if(OUTFITS.some(x=>x.id===o))outfit=o}catch(e){}
 function topBest(){let m=0;for(const k of['cotorraBest','cotorraBest_easy','cotorraBest_hard','cotorraBest_hurricane','cotorraBoardBest'])try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}return m}
 // ---- Reto del día, racha, álbum, medallas y el coquí dorado (all saved on this device)
@@ -729,6 +731,40 @@ function drawOutfit(dead){const o=outfit;x.lineJoin='round';
   if(o==='maga'){ // flor de maga behind the eye: pink-red petals, dark heart, yellow stamen column
     x.save();x.translate(4,-16);for(let k=0;k<5;k++){x.rotate(1.2566);x.fillStyle='#e0456a';x.beginPath();x.ellipse(0,-4.2,2.8,4.4,0,0,7);x.fill()}
     x.fillStyle='#8a1530';x.beginPath();x.arc(0,0,1.8,0,7);x.fill();x.strokeStyle='#ffd23d';x.lineWidth=1.2;x.beginPath();x.moveTo(0,0);x.lineTo(3,-3);x.stroke();x.restore()}
+  if(o==='birrete'){ // the Colegio graduation cap: dark green skull cap with a tiny white paw, the flat board on top, a white tassel swinging off the side
+    x.save();x.translate(11,-7);x.rotate(-.14);
+    const cap=()=>{x.beginPath();x.moveTo(-11.6,-2.2);x.bezierCurveTo(-12,-10,-6,-12.6,0,-12.6);x.bezierCurveTo(6,-12.6,10.8,-10,10.8,-5);x.quadraticCurveTo(0,-7,-11.6,-2.2);x.closePath()};
+    const cg=x.createLinearGradient(0,-13,0,-3);cg.addColorStop(0,'#2a7a4e');cg.addColorStop(1,'#16492e');x.fillStyle=cg;cap();x.fill();x.strokeStyle='#0c2c1a';x.lineWidth=.9;x.stroke();
+    x.fillStyle='#ffffff';x.beginPath();x.ellipse(-3.4,-6.6,1.5,1.2,0,0,7);x.fill(); // the paw: a pad and four toes
+    for(const[a,b]of[[-5.4,-8.4],[-4,-9.5],[-2.4,-9.5],[-1.1,-8.4]]){x.beginPath();x.arc(a,b,.62,0,7);x.fill()}
+    const brd=()=>{x.beginPath();x.moveTo(-15.5,-13.2);x.lineTo(1.5,-17.6);x.lineTo(17.5,-13.6);x.lineTo(.5,-9.6);x.closePath()};
+    x.fillStyle='#0f3a24';x.beginPath();x.moveTo(-15.5,-13.2);x.lineTo(.5,-9.6);x.lineTo(17.5,-13.6);x.lineTo(17.5,-12.2);x.lineTo(.5,-8.1);x.lineTo(-15.5,-11.8);x.closePath();x.fill(); // board edge
+    x.fillStyle='#1e5b3a';brd();x.fill();x.strokeStyle='#0c2c1a';x.lineWidth=.8;x.stroke();
+    x.strokeStyle='#ffffff30';x.lineWidth=.6;x.beginPath();x.moveTo(-13,-13.4);x.lineTo(1.5,-17);x.stroke();
+    // the tassel: cord from the button to the corner, then hanging down, swaying a little (still when she crashes)
+    const sw=dead?0:Math.sin(t*.09)*1.3,ex=17+sw,ey=-4.5;
+    x.strokeStyle='#ffffff';x.lineWidth=.9;x.beginPath();x.moveTo(1,-13.6);x.quadraticCurveTo(10,-14.6,17,-13.4);x.quadraticCurveTo(17.2+sw*.5,-9,ex,ey);x.stroke();
+    x.fillStyle='#ffffff';x.beginPath();x.moveTo(ex-1.1,ey-.4);x.lineTo(ex+1.1,ey-.4);x.lineTo(ex+1.9,ey+4.4);x.lineTo(ex-1.9,ey+4.4);x.closePath();x.fill();x.strokeStyle='#c8d0cc';x.lineWidth=.4;x.stroke();
+    x.strokeStyle='#d8dedb';x.lineWidth=.35;x.beginPath();for(let k=-1;k<=1;k++){x.moveTo(ex+k*.8,ey+1);x.lineTo(ex+k*1.2,ey+4.2)}x.stroke();
+    x.fillStyle='#e8eee9';x.beginPath();x.ellipse(ex,ey-.4,1.3,.8,0,0,7);x.fill();
+    x.fillStyle='#ffffff';x.beginPath();x.ellipse(1,-13.6,1.5,.9,0,0,7);x.fill();x.strokeStyle='#0c2c1a';x.lineWidth=.4;x.stroke(); // button
+    x.restore()}
+  if(o==='cacica'){ // a Taíno cacica crown: red, yellow and green feathers fanned behind a woven cotton band, and a little gold guanín on the forehead
+    x.save();x.translate(11,-7);x.rotate(-.1);
+    const FC=['#2fb84a','#ffd23d','#e8343a','#2fb84a','#ffd23d','#e8343a','#2fb84a'],FD=['#1d7a30','#c89a10','#a81f26'];
+    for(let k=0;k<7;k++){const a=-2.55+k*.22,bx=-7.5+k*2.3,by=-8.6-Math.sin(k/6*Math.PI)*2.4,L=11+Math.sin(k/6*Math.PI)*4+(dead?0:Math.sin(t*.08+k)*.4);
+      x.save();x.translate(bx,by);x.rotate(a+Math.PI/2);
+      x.fillStyle=FC[k];x.beginPath();x.moveTo(-1.1,0);x.quadraticCurveTo(-2.9,-L*.55,0,-L);x.quadraticCurveTo(2.9,-L*.55,1.1,0);x.closePath();x.fill();x.strokeStyle=FD[[0,1,2,0,1,2,0][k]];x.lineWidth=.5;x.stroke();
+      x.strokeStyle='#ffffffaa';x.lineWidth=.4;x.beginPath();x.moveTo(0,0);x.lineTo(0,-L*.86);x.stroke();x.restore()}
+    // the woven band: natural cotton with a red and brown zigzag
+    const band=()=>{x.beginPath();x.moveTo(-11.8,-3.4);x.quadraticCurveTo(-1,-11.6,10.8,-8.4);x.lineTo(10.6,-5.4);x.quadraticCurveTo(-1,-8.6,-11.6,-.6);x.closePath()};
+    x.fillStyle='#f0dcb4';band();x.fill();x.save();band();x.clip();x.strokeStyle='#b8402a';x.lineWidth=.6;x.beginPath();
+    for(let k=0;k<=12;k++){const u=k/12,px=-11.6+u*22.4,py=(1-u)*(1-u)*-2+2*u*(1-u)*-10.1+u*u*-6.9+(k%2?-1:1)*.9;k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore();
+    x.strokeStyle='#7a4a22';x.lineWidth=.6;band();x.stroke();
+    // the guanín: a small gold disc hanging on the forehead
+    const gg=x.createRadialGradient(8.8,-7.6,.3,9.4,-7,3);gg.addColorStop(0,'#fff6c0');gg.addColorStop(.5,'#f2c440');gg.addColorStop(1,'#b8861a');x.fillStyle=gg;
+    x.beginPath();x.arc(9.4,-7,2.7,0,7);x.fill();x.strokeStyle='#8a5e10';x.lineWidth=.5;x.stroke();x.beginPath();x.arc(9.4,-7,1.3,0,7);x.stroke();
+    x.restore()}
   if(o==='gorra'){ // a classic Puerto Rico baseball cap: red crown, blue bill, white PR, button on top
     x.save();x.translate(11,-7);x.rotate(-.18);
     x.fillStyle='#1f4fa8';x.beginPath();x.moveTo(7,-7);x.quadraticCurveTo(17,-9.5,21.5,-5.4);x.quadraticCurveTo(15,-2.8,6.5,-3);x.fill(); // bill
