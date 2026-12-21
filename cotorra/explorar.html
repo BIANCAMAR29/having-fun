@@ -124,6 +124,7 @@ footer a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowra
 .shc #pl button b{font-size:1.5em;font-weight:400}.shc #pl button small{display:block;font-size:.72em;font-weight:500;opacity:.75}
 .shc #pl button[aria-pressed=true]{background:var(--sun);color:#0c3b2c}.shc #pl button[aria-pressed=true] small{opacity:.85}
 #plb{justify-self:center;pointer-events:auto;font:700 .9em Fredoka,sans-serif;color:#0c3b2c;background:var(--sun);border:0;border-radius:999px;padding:0 1.3em;min-height:2.5em;cursor:pointer}
+#pmc canvas{display:block;width:auto;height:auto;max-width:100%;max-height:calc(var(--vh,100dvh) - 150px);margin:.5em auto 0;border-radius:.9em}.pmb{display:flex;justify-content:center;margin-top:.6em}.pmb .sh{font-size:1em}
 #ofg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}
 #ofg button{display:flex;flex-direction:column;align-items:center;gap:.15em;background:#ffffff14;border:0;border-radius:.9em;padding:.35em .2em .5em;color:var(--ink);font:600 .78em Fredoka,sans-serif;line-height:1.1;cursor:pointer;text-align:center}
 #ofg button canvas{width:76px;height:62px}#ofg button small{font-size:.85em;opacity:.75;font-weight:500}
@@ -158,11 +159,12 @@ body{grid-template-columns:minmax(0,1fr)}header,main,footer{min-width:0;max-widt
 <div id="lv" role="group" aria-label="Level"><button type="button" data-m="easy">Easy</button><button type="button" data-m="medium">Medium</button><button type="button" data-m="hard">Hard</button><button type="button" data-m="hurricane">Huracán</button></div>
 <p class="hint" id="hint">✦ tap to start ✦</p>
 <button id="reto" type="button"></button>
-<div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="albb" type="button">📖 Álbum</button><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button></div>
+<div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="albb" type="button">📖 Álbum</button><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button><button id="mapb" class="sh" type="button" hidden>🗺️ Mapa</button></div>
 <form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div></form>
 <div id="lb" hidden><div id="lbh"><h3 id="lbt">Leaderboard</h3><div id="per" hidden><button type="button" data-p="all" aria-pressed="true">All time</button><button type="button" data-p="week" aria-pressed="false">This week</button></div></div><ol id="lbl"></ol><div id="lbf"><span id="lbn"></span><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
 <div id="alb" hidden><div id="albc" role="dialog" aria-modal="true" aria-labelledby="albt"><button id="albx" type="button" aria-label="Cerrar">✕</button><h3 id="albt">📖 El álbum de Guayaba</h3><p id="albs"></p><h4>Medallas</h4><div id="albm" class="chips"></div><div id="albl"></div></div></div>
 <div id="mps" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="mpt"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="mpt">📍 ¿Pa' dónde vamos?</h3><div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque" data-n="El Yunque"><b>🌳</b><span>El Yunque<small>coquíes, cascadas y el aviario</small></span></button><button type="button" data-p="sanjuan" data-n="Viejo San Juan"><b>🏰</b><span>Viejo San Juan<small>El Morro, garitas y piragüeros</small></span></button><button type="button" data-p="caguas" data-n="Caguas"><b>⛪</b><span>Caguas<small>Plaza Palmer y el reloj de flores</small></span></button><button type="button" data-p="culebra" data-n="Culebra"><b>🏝️</b><span>Culebra<small>Flamenco, el tanque y el ferry</small></span></button><button type="button" data-p="camuy" data-n="Camuy"><b>🦇</b><span>Camuy<small>cuevas, murciélagos y el río</small></span></button><button type="button" data-p="biobay" data-n="Bio Bay"><b>✨</b><span>Bio Bay<small>el agua brilla cuando la tocas</small></span></button><button type="button" data-p="ponce" data-n="Ponce"><b>🦁</b><span>Ponce<small>Parque de Bombas y los leones</small></span></button><button type="button" data-p="rincon" data-n="Rincón"><b>🌅</b><span>Rincón<small>surfers, ballenas y el sunset</small></span></button><button type="button" data-p="distrito" data-n="Distrito T-Mobile"><b>🎡</b><span>Distrito T-Mobile<small>zipline, pantallas y música</small></span></button><button type="button" data-p="mayaguez" data-n="Mayagüez"><b>🥭</b><span>Mayagüez<small>Tarzán, Plaza Colón y el mangó</small></span></button><button type="button" data-p="arecibo" data-n="Arecibo"><b>🦖</b><span>Arecibo<small>el faro, la Cueva del Indio y murales</small></span></button><button type="button" data-p="sabanera" data-n="Sabanera del Río"><b>🌺</b><span>Sabanera del Río<small>flamboyanes, el pórtico y el lago</small></span></button></div></div></div>
+<div id="pmap" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="pmt"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="pmt">🗺️ Mi mapa</h3><div id="pmc"></div><div class="pmb"><button id="pmsh" class="sh" type="button">📤 Compartir</button></div></div></div>
 <div id="ofs" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="oft"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="oft">👒 Outfits de Guayaba</h3><p id="ofp"></p><div id="ofg"></div></div></div>
 <footer>Fly Guayaba across Puerto Rico, rain or shine. · <a href="https://biancamar29.github.io/having-fun/cotorra/pedidos.html" target="_blank" rel="noopener">📍 Pide tu pueblo</a></footer>
 <style>#ov,#pl,#hud,.hud{display:none!important}
@@ -409,7 +411,7 @@ function trHit(tr){const B=birdHits();if(place==='camuy')return cyHit(tr,B);cons
 function atTrack(tr){if(place==='camuy'||tr.done||!(BX+12*bs>tr.x&&BX-12*bs<tr.x+TW))return;let c=99;for(const q of birdHits())if(q[0]+q[2]>tr.x&&q[0]-q[2]<tr.x+TW)c=Math.min(c,q[1]-q[2]-tr.g,tr.g+tr.gp-q[1]-q[2]);tr.mc=Math.min(tr.mc??99,c)}
 function atPass(tr){if(place==='camuy'||atDone)return;atN=tr.mc!=null&&tr.mc>=0&&tr.mc<10?atN+1:0;
   if(atN>=3){atN=0;if(Math.random()<(window.__atP??.05)){atDone=true;say(['¡Atrévete-te-te! …te… …te… 💚🇵🇷'],210);try{tone(988,1175,.09,.06,'triangle');tone(1175,1175,.07,.035,'triangle',.2);tone(1175,1175,.07,.018,'triangle',.38)}catch(e){}}}}
-function reset(){atN=0;atDone=false;if(mode!=='hurricane'){raining=false;rainT=(place==='yunque'?900:1800)+Math.random()*1200}hDeb=[];rodT=-1;tkPaint=Math.random()*4|0;rnWhale=Math.random()<.55;rnVerde=Math.random()<.35;rnFlashT=-1;talkEnd=-999;items=[];pw={caf:0,coq:0,pit:0,med:0,gua:0};slowK=1;pops=[];bs=1;blk=0;blkV=0;blkDone=place==='biobay'||Math.random()>=.25;eyeS=0;eyeT=0;eyeV=0;star=null;starDone=false;egg=null;eggOk={};for(const m in EGGS)for(const k of EGGS[m])eggOk[k.id]=Math.random()<(PG.alb[k.id]?.45:.75);chRun=null;chDone=place!=='camuy'||Math.random()<.35;vjRun=null;vjDone=place!=='ponce'||Math.random()<.2;anSaid=false;anNight=sanse||Math.random()<.3;gySaid=false;gyGone=Math.random()<.4;cbSaid={};rodSaid=false;rlSaid=false;lbSaid=false;apagon=0;apgDone=Math.random()<.35;afSaid=false;mjSaid=false;pzStart=(gameN*5)%9;pinkDay=Math.random()<.35;pkSaid=false;ppSaid=false;wiSaid=false;pgSaid=false;arSaid=false;gjSaid=false;vcSaid=false;lauSaid=false;singSaid=false;rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?0:1800;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;avSaid=false;inSaid=false;cgSignX=230;esSaid=false;cmSaid=false;rtSaid=false;homeSaid=false;xmSaid=false;trSaid=false;mlSaid=false;stSaid=false;zbSaid=false;mcSaid=false;boaSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=place==='biobay'?.64:place==='distrito'?.7:place==='mayaguez'?MZDAY:0;dayN=0;dtShow=DTSHOWS[Math.random()*DTSHOWS.length|0];dtCeil=Math.random()*3|0;dtBig=null;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
+function reset(){atN=0;atDone=false;if(mode!=='hurricane'){raining=false;rainT=(place==='yunque'?900:1800)+Math.random()*1200}hDeb=[];rodT=-1;tkPaint=Math.random()*4|0;rnWhale=Math.random()<.55;rnVerde=Math.random()<.35;rnFlashT=-1;talkEnd=-999;items=[];pw={caf:0,coq:0,pit:0,med:0,gua:0};slowK=1;pops=[];bs=1;blk=0;blkV=0;blkDone=place==='biobay'||Math.random()>=.25;eyeS=0;eyeT=0;eyeV=0;star=null;starDone=false;egg=null;eggOk={};for(const m in EGGS)for(const k of EGGS[m])eggOk[k.id]=Math.random()<(PG.alb[k.id]?.45:.75);chRun=null;chDone=place!=='camuy'||Math.random()<.35;vjRun=null;vjDone=place!=='ponce'||Math.random()<.2;anSaid=false;anNight=sanse||Math.random()<.3;gySaid=false;gyGone=Math.random()<.4;cbSaid={};rodSaid=false;rlSaid=false;lbSaid=false;apagon=0;apgDone=Math.random()<.35;apgX=Math.random()<.11;afSaid=false;mjSaid=false;pzStart=(gameN*5)%9;pinkDay=Math.random()<.35;pkSaid=false;ppSaid=false;wiSaid=false;pgSaid=false;arSaid=false;gjSaid=false;vcSaid=false;lauSaid=false;singSaid=false;rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?0:1800;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;avSaid=false;inSaid=false;cgSignX=230;esSaid=false;cmSaid=false;rtSaid=false;homeSaid=false;xmSaid=false;trSaid=false;mlSaid=false;stSaid=false;zbSaid=false;mcSaid=false;boaSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=place==='biobay'?.64:place==='distrito'?.7:place==='mayaguez'?MZDAY:0;dayN=0;dtShow=DTSHOWS[Math.random()*DTSHOWS.length|0];dtCeil=Math.random()*3|0;dtBig=null;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
 // Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
 function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
 function speed(){const M=MODES[mode];return (M.speed+M.dSpeed*level())*slowK}
@@ -425,7 +427,7 @@ function flap(){
   if(st==='play'){bird.v=FLAP*(pw.med>0?.86:1)*slowK;whoosh()}
   else if(st==='over'&&t>30){reset();ov.classList.remove('off');show('¡Vuela, Guayaba!',msg(),fact())}
 }
-function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),talk.s)}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ tap pa\' seguir ↻':'✦ tap to start ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh}
+function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),talk.s)}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ tap pa\' seguir ↻':'✦ tap to start ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh;{const mb=document.getElementById('mapb');if(mb)mb.hidden=sh}}
 
 let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
 // Wake audio inside a tap: create/resume the context, and ask iOS to play even with the silent switch on.
@@ -812,13 +814,13 @@ function howl(){const on=sound&&mode==='hurricane'&&st!=='over';
   if(t%5===0){const w=Math.min(1,Math.abs(wind)*4+.15*(1+Math.sin(t/70)));hwG.gain.setTargetAtTime(on?(.01+.05*w)*(eyeS===1?.15:1):0,ac.currentTime,.5);hwBP.frequency.setTargetAtTime(380+w*700,ac.currentTime,.5)}}
 // Volume of each tune (none louder than the plena). Nature maps sit lower but stay in the range a phone speaker can play.
 const TUNEV={sanjuanD:.7,sanjuanN:.55,caguasD:.7,aguinaldoCG:.6,yunqueD:.5,yunqueN:.55,culebraD:.6,culebraN:.58,camuyD:.45,camuyN:.5,biobayD:.55,biobayN:.7,
-  ponceD:.7,ponceN:.6,rinconD:.6,rinconN:.65,distritoD:.45,distritoN:.4,mayaguezD:.65,mayaguezN:.6,areciboD:.6,areciboN:.5,sabaneraD:.6,sabaneraN:.55,parrandaSJ:.5,villancicoAE:.6,guarachaMZ:.5,hur:.45};
+  ponceD:.7,ponceN:.6,rinconD:.6,rinconN:.65,distritoD:.45,distritoN:.4,mayaguezD:.65,mayaguezN:.6,areciboD:.6,areciboN:.5,sabaneraD:.6,sabaneraN:.55,parrandaSJ:.5,villancicoAE:.6,guarachaMZ:.5,parrandaEV:.36,hur:.45};
 // Each map has a day tune and a night tune (switching at dusk, with a fade). In December and January some maps take turns
 // with Puerto Rican Christmas music: it alternates every game and every minute and a half or so.
 const TUNES={sanjuanD:plena,sanjuanN:chachaSJ,caguasD:bomba,yunqueD:seisYQ,yunqueN:valsYQ,culebraD:reggaeCB,culebraN:fiestaCB,camuyD:cuevaCY,camuyN:ocarinaCY,
   biobayD:barcaBB,biobayN:bahiaBB,ponceD:danza,ponceN:()=>salsaMZ(1),rinconD:surfRN,rinconN:bossaRN,distritoD:playaDT,distritoN:popDT,mayaguezD:tunaMZ,mayaguezN:bugaMZ,
-  areciboD:boleroAE,areciboN:pulsarAE,sabaneraD:guarachaSB,sabaneraN:trovaSB,hur:hurTune,aguinaldoCG,parrandaSJ,villancicoAE,guarachaMZ};
-function tuneFor(){if(mode==='hurricane')return'hur';const P=place,N=nightOn=P==='caguas'?nightW()>.55:nightOn?duskW()>.3:duskW()>.5;
+  areciboD:boleroAE,areciboN:pulsarAE,sabaneraD:guarachaSB,sabaneraN:trovaSB,hur:hurTune,aguinaldoCG,parrandaSJ,villancicoAE,guarachaMZ,parrandaEV:parrandaSJ};
+function tuneFor(){if(mode==='hurricane')return'hur';if(nvParOn())return'parrandaEV';const P=place,N=nightOn=P==='caguas'?nightW()>.55:nightOn?duskW()>.3:duskW()>.5;
   if(nv_navidad()&&(gameN+(ac.currentTime/90|0))%2===1){if(P==='caguas'&&!N)return'aguinaldoCG';if(N&&P==='sanjuan')return'parrandaSJ';if(N&&P==='arecibo')return'villancicoAE';if(N&&P==='mayaguez')return'guarachaMZ'}
   return P+(N?'N':'D')}
 // Master bus: everything goes through a gentle low-pass (takes the edge off) and a soft compressor, so when the music,
@@ -846,7 +848,7 @@ function salsa(){if(!ac||ac.state!=='running')return;mixInit();amb();howl();
 let regG=null,regT=0,regBar=0,regK=0,regB=0,noiseB=null;
 function rn(f1,f2,at,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,at);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(regG);o.start(at);o.stop(at+d+.02)}
 // In Caguas the bomba hands over to reggaeton once it gets dark, and it plays all night.
-function cgNightReg(){return place==='caguas'&&nightW()>.55}
+function cgNightReg(){return place==='caguas'&&nightW()>.55&&!nvParOn()}
 function reggaeton(){if(!ac||ac.state!=='running')return;const dark=nightW()>.4,cgn=cgNightReg();if(dark&&regLeft>0&&st==='play'&&!cgn)regLeft--;
   const on=sound&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&place!=='ponce'&&place!=='distrito'&&st!=='over'&&mode!=='hurricane'&&cgn;
   if(!regG){if(!on)return;try{regG=ac.createGain();regG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;regG.connect(lp).connect(ac.destination);
@@ -1235,10 +1237,11 @@ const NV_PAR=[{w:1,c:'#e8343a',sk2:'#f4f0e6',hem:'#e8343a',neck:'#ffffff',sk:NV_
   {w:1,c:'#1f8a4a',sk2:'#1f8a4a',sash:'#ffd23d',fold:'#156a38',sk:NV_SK[5],hr:'#120c08',hs:'bun',fl:'#ffd23d',in:'pandero'},
   {w:0,c:'#6cc0ee',gy:'#4aa0d0',sk:NV_SK[2],hr:'#1a1210',hs:'curly',pt:'#e8e0cc',sh:'#5a3a1a',in:'guiro'},
   {w:1,c:'#ffd23d',sk2:'#e8343a',dots:'#ffffff',sk:NV_SK[4],hr:'#5a3018',hs:'long',fl:'#e8343a',in:'maracas',sing:1},
+  {w:1,c:'#ff8ac0',sk2:'#2a5aa8',hem:'#ffffff',sk:NV_SK[6],hr:'#3a2214',hs:'long',fl:'#ffffff',bag:'#e8b04a',in:'coquito',sing:1},
   {w:0,kid:1,c:'#ff8a3a',stripe:'#ffffff',sk:NV_SK[1],hr:'#120c08',hs:'curly',pt:'#2a5a9a',sh:'#f4f4f4',in:'farol'}];
-function nv_parranda(gx,fy,tt){
+function nv_parranda(gx,fy,tt){if(place==='biobay')nv_parBote(gx,fy);
   for(let i=0;i<NV_PAR.length;i++){const o=Object.assign({i},NV_PAR[i]),px=gx+i*15+(i%2)*2-(o.kid?2:0),f=fy+(i%2)*1.5;if(px<-24||px>W+24)continue;
-    x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(px,f,o.kid?4:5,1.3,0,0,7);x.fill();const ty=nv_person(px,f,o);nv_inst(o.in,px,ty,i,o)}
+    x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(px,f,o.kid?4:5,1.3,0,0,7);x.fill();const ty=nv_person(px,f,o);if(o.in==='coquito')nv_coquito(px,ty,i,o);else nv_inst(o.in,px,ty,i,o)}
   nv_notes(gx+30,fy-30,70,7,2);
   if(tt>30&&tt<330)nv_bub('¡Abre la puerta, que llegó la parranda! 🎶',gx+30,fy-31)}
 // ── 3. los Reyes Magos — in Puerto Rico they come on horseback. As in the island's santos de palo: Melchor, the dark-skinned king,
@@ -1397,10 +1400,10 @@ function nv_flock(g){const DX=[0,15,50,64],DY=[0,8,-7,1];for(let i=0;i<4;i++){co
 const NVEV=[
   {id:'guagua',roll:.55,p:.0015,min:4,ok:()=>nv_navidad()&&NV_ROAD[place]&&rainA<.5,v:1.6,
     l:['¡La guagua del chinchorreo! ¡Espérenme, puñeta! 🎶','Parada uno: pinchos. Parada dos: una Medalla 🍢🍺','¡Esa guagua viene con plena y lucecitas! 🎄🎶','¡Wepa! ¡Súbeme, que yo pago el pon! 🚐💚']},
-  {id:'parranda',roll:.6,p:.0015,min:4,ok:()=>nv_navidad()&&nightW()>.45&&rainA<.4&&place!=='camuy'&&place!=='biobay'&&place!=='culebra',v:.55,
-    l:['¡Asalto! Abran la puerta, que traemos güiro 🎶','Si me dan pasteles, dénmelos calientes 🎶','Asómate al balcón, que llegó la parranda 🎄','¡Parranda! Que alguien prenda la luz del balcón 🎶']},
-  {id:'reyes',roll:1,p:.003,min:3,ok:()=>nv_reyes()&&place!=='camuy'&&place!=='biobay',v:.6,
-    l:['En PR los Reyes vienen a caballo, mi amor 👑🐎','Recoge yerba pa\' los caballos de los Reyes 🌿','Mi cajita de yerba está lista. ¿Y la tuya? 👑']},
+  {id:'parranda',roll:.6,p:.0015,min:4,ok:()=>nv_navidad()&&nightW()>.45&&rainA<.4,v:.55,
+    l:['¡Asalto! Abran la puerta, que traemos güiro 🎶','Si me dan pasteles, dénmelos calientes 🎶','Asómate al balcón, que llegó la parranda 🎄','¡Parranda! Que alguien prenda la luz del balcón 🎶','¡Parranda! ¿Y el coquito? Pásenme la botella 🥥🎶','Las 2 de la mañana y con maracas. ¡Eso es Navidad boricua! 😂🎶','La del coquito es la que manda en la parranda 🥥👑']},
+  {id:'reyes',roll:1,p:.003,min:3,ok:()=>nv_reyesOn()&&place!=='camuy'&&place!=='biobay',v:.6,
+    l:['En PR los Reyes vienen a caballo, mi amor 👑🐎','Recoge yerba pa\' los caballos de los Reyes 🌿','Mi cajita de yerba está lista. ¿Y la tuya? 👑','¡Los Reyes! Melchor, mi amor, ¿me trajiste algo? 👑🎁','Yo me porté bien… más o menos 😇👑','¡Camellos ná! Aquí los Reyes llegan a caballo 🐎👑']},
   {id:'coro',roll:.6,p:.002,min:3,ok:()=>place==='yunque'&&nightW()>.6,
     l:['¿Oyes ese coro? Coquíes. Sin Auto-Tune, mano 🐸','Co-quí, co-quí… mejor que una canción de cuna 🐸💚']},
   {id:'iguacas',roll:.45,p:.0015,min:3,ok:()=>place==='yunque'&&nightW()<.4&&rainA<.5,
@@ -1422,7 +1425,7 @@ const NVL={
   all:['No cojas lucha, que esto es un mamey 😌','Ahorita llego. (Ahorita boricua = nunca) 😂','¡Diache! Casi me estrello, mano 😅','Bendición, abuela. —Dios te bendiga, mi amor 💚']},
   NVL_XMAS=['¿Coquito de tu tía? El de la mía es mejor. Punto 🥥','Coquito con canelita… uno más y me voy 🥥','Pasteles con kétchup. Sí, lo dije. Peleen 😂','No es Navidad sin pelea por el último pastel 🎄','Arroz con gandules, pernil… y una siesta 😴','Tembleque de la abuela. Respeten 🍮','Navidad boricua: de Acción de Gracias a la SanSe 🎄','Huele a lechón. Ya sé dónde voy a parar 🐖'],
   NVL_REYES=['¡Mañana vienen los Reyes! A buscar yerba 🌿','Los Reyes a caballo, como Dios manda 👑🐎'];
-function nv_step(){if(nvG!==gameN){nvG=gameN;nv=null;nvDid={};nvSaid={};nvChat=0;nvRoll={};for(const e of NVEV)nvRoll[e.id]=Math.random()<e.roll}
+function nv_step(){if(nvG!==gameN){nvG=gameN;nv=null;nvDid={};nvSaid={};nvChat=0;nvRoll={};nvParT=0;for(const e of NVEV)nvRoll[e.id]=Math.random()<e.roll}
   if(st!=='play'){nv=null;return}
   if(nv){const g=nv;g.t++;const e=g.e;
     if(e.id==='iguacas'){g.x+=2.4-speed()*.3}else if(e.id==='coro'){g.x-=speed();if(g.t>420&&g.x+320<0)nv=null}else{g.x-=speed()+e.v;if(g.bx!==undefined)g.bx-=speed()}
@@ -1430,7 +1433,7 @@ function nv_step(){if(nvG!==gameN){nvG=gameN;nv=null;nvDid={};nvSaid={};nvChat=0
     if(e.id==='iguacas'?g.x>W+110:e.id==='coro'?g.t>900:g.x<-130)nv=null;return}
   if(blk||apagon||mode==='hurricane'||egg||(star&&star.cx!==undefined)||vjRun||chRun)return;
   for(const e of NVEV)if(nvRoll[e.id]&&!nvDid[e.id]&&score>=e.min&&e.ok()&&Math.random()<e.p){nvDid[e.id]=1;
-    nv={e,t:0,said:0,x:e.id==='iguacas'?-30:e.id==='coro'?W*.05:W+45,y:e.id==='iguacas'?120+Math.random()*50:GROUND+41};if(e.id==='coro'){nv.said=1;say(e.l,160)}if(e.id==='reyes')nv.bx=nv.x-40;return}
+    nv={e,t:0,said:0,x:e.id==='iguacas'?-30:e.id==='coro'?W*.05:W+45,y:e.id==='iguacas'?120+Math.random()*50:GROUND+41};if(e.id==='coro'){nv.said=1;say(e.l,160)}if(e.id==='reyes')nv.bx=nv.x-40;if(e.id==='parranda')nvParT=t;return}
   // a spare line now and then
   if(quiet()&&nvChat<2&&score>=6&&Math.random()<.0016){const P=(NVL[place]||[]).concat(NVL.all,nv_navidad()?NVL_XMAS:[],nv_reyes()?NVL_REYES:[]).filter(s=>!nvSaid[s]);
     if(P.length){const s=P[Math.random()*P.length|0];nvSaid[s]=1;nvChat++;say([s],150)}}}
@@ -1438,6 +1441,171 @@ function nv_draw(){if(!nv||st!=='play')return;nvK=place==='distrito'?0:nightW()*
   // nv_draw runs after drawBird: keep Guayaba in front by leaving her silhouette out of the event layer
   x.save();x.beginPath();x.rect(-40,-40,W+80,H+80);x.ellipse(BX-1,bird.y+1,29*bs,16*bs,bird.a*.5,0,Math.PI*2,true);x.clip();
   if(id==='guagua')nv_guagua(g.x,g.y);else if(id==='parranda')nv_parranda(g.x,g.y,g.t);else if(id==='reyes')nv_reyesDraw(g);else if(id==='coro')nv_coro(g);else if(id==='iguacas')nv_flock(g);x.restore();nvK=0}
+// ══ evt_: game-wide fun (Dec 2026). The parranda's soft music and its coquito, the Reyes' cajitas de yerba,
+// a coquí dorado hidden in every map (it goes in the album), a rare apagón in any town at night, and the
+// "Guayaba por Puerto Rico" map card. Dates follow window.nvDate through nv_date(), like the rest of the Navidad code.
+let hcq=null,hcqRoll=false,hcqAt=99,hcqG=-1,nvParT=0,rcSaid=false,rcOn=false,apgX=false,evtNB=false;
+// the parranda's music plays for ~12 s from the moment the group shows up, then the map's own tune comes back
+const nvParOn=()=>nvParT>0&&st==='play'&&mode!=='hurricane'&&t-nvParT>=0&&t-nvParT<720;
+// Reyes: all of January 6, and the víspera (the evening of the 5th, when the kids put out the cajitas)
+function nv_reyesOn(){const d=nv_date();if(d.getMonth()!==0)return false;if(d.getDate()===6)return true;return d.getDate()===5&&(d.getHours()>=16||nightW()>.4)}
+// a woman in the parranda carrying the coquito: a glass bottle with a red bow held up high, and her little shoulder bag
+function nv_coquito(px,ty,i,o){const SK=nc(o.sk),SL=nc(o.c),shx=px-.4,shy=ty+1.6,sw=Math.sin(t/8+i)*.8;x.lineCap='round';
+  // the bag on its strap, hanging at her hip (behind the far arm)
+  x.strokeStyle=nc('#6a3e22');x.lineWidth=.45;x.beginPath();x.moveTo(px-1.6,ty+.4);x.lineTo(px+2.8,ty+6.4);x.stroke();
+  x.fillStyle=nc(o.bag||'#e8b04a');x.beginPath();x.roundRect(px+1.4,ty+5.6,3.6,2.8,.8);x.fill();x.fillStyle=nc('#8a5a2a');x.fillRect(px+1.4,ty+5.6,3.6,.7);
+  // the near arm raises the bottle
+  const bx=px-4.2,by=ty-4.6+sw;nv_arm(shx-.2,shy,bx+.6,by+3.4,SL,SK,-1);
+  x.save();x.translate(bx,by);x.rotate(-.18+sw*.05);
+  x.fillStyle=nc('#e9e2cf');x.beginPath();x.moveTo(-1.5,4);x.lineTo(-1.5,-.6);x.quadraticCurveTo(-1.5,-1.8,-.55,-2.4);x.lineTo(-.55,-4);x.lineTo(.55,-4);x.lineTo(.55,-2.4);x.quadraticCurveTo(1.5,-1.8,1.5,-.6);x.lineTo(1.5,4);x.closePath();x.fill();// the cream coquito inside
+  x.fillStyle=nc('#ffffff');x.globalAlpha=.55;x.fillRect(-1.1,-.6,.5,4);x.globalAlpha=1;
+  x.fillStyle=nc('#8a5a2a');x.fillRect(-.55,-4.8,1.1,.9);// cork
+  x.fillStyle=nc('#e8343a');x.beginPath();x.moveTo(0,-2.4);x.lineTo(-1.7,-3.2);x.lineTo(-1.5,-1.8);x.closePath();x.moveTo(0,-2.4);x.lineTo(1.7,-3.2);x.lineTo(1.5,-1.8);x.closePath();x.fill();// the bow
+  x.fillStyle=nc('#c8955a');x.fillRect(-1.5,1.6,3,.5);// a cinnamon-coloured label
+  x.restore();x.lineCap='butt'}
+// ── the coquí dorado hidden in every map: once in a while it sits on something near the ground between two palms.
+// Fly down low over it to find it: it counts in the album (one per map) and gives 3 points.
+const HCQ_P={yunque:'hoja',sanjuan:'maceta',caguas:'maceta',culebra:'concha',camuy:'roca',biobay:'mangle',ponce:'hidrante',rincon:'tabla',distrito:'cono',mayaguez:'mango',arecibo:'uva'},
+  HCQ_HINT=['¿Y ese brillito allá abajo? 👀✨','Algo dorado brilla cerca del piso… 👀','Psst… mira abajo. ¿Eso brilla? ✨'],
+  HCQ_FOUND=['¡Te encontré, coquí dorado! 🌟','¡Coquí dorado! Escondío como mi ex 😂🌟','¡Co-quí! …en oro de 14 kilates 🌟💚','¡Que nadie le diga a LUMA, que lo ponen a dar luz! 😂🌟','¡Un coquí DORADO! Pa\'l álbum, mi amor 📖🌟'];
+function hcqStep(){if(hcqG!==gameN){hcqG=gameN;hcq=null;hcqRoll=Math.random()<(PG.alb['cdor_'+place]?.3:.5);hcqAt=5+(Math.random()*18|0);rcSaid=false}
+  if(st!=='play')return;
+  if(hcq){const h=hcq;h.x-=speed();h.t++;
+    if(!h.found){if(!h.hint&&h.x<W-30&&h.x>BX+90&&quiet()&&!PG.alb['cdor_'+h.m]&&Math.random()<.05){h.hint=1;say(HCQ_HINT,130)}
+      if(Math.abs(h.x-BX)<30&&bird.y>h.y-112){h.found=1;h.ft=0;score+=3;pop=1;pops.push({x:h.x,y:h.y-34,s:'+3 🌟',l:1.6});burst(h.x,h.y-10,22,['#ffd23d','#fff2a0','#ffb020'],2.4);
+        try{tone(1046,1568,.12,.05,'triangle');tone(1568,2093,.16,.04,'triangle',.1)}catch(e){}say(HCQ_FOUND,170);gotAlb('cdor_'+h.m,'🌟','Coquí dorado escondido')}}
+    else h.ft++;
+    if(h.x<-40)hcq=null;return}
+  if(hcqRoll&&score>=hcqAt&&HCQ_P[place]&&trees.length){const b=trees[trees.length-1],hx=b.x+TW+(SPACING-TW)/2;if(hx>W+16){hcqRoll=false;hcq={x:hx,y:GROUND+(place==='biobay'?12:24),m:place,t:0,found:0}}}}
+// the little golden frog (about 10 px), facing left
+function hcqFrog(cx,cy,blink){const G='#f2c230',D='#c8901a',L='#fff2a0';
+  nv_el(cx+2.6,cy+.6,2.4,1.5,-.2,D);x.fillStyle=D;for(const d of[0,1,2]){x.beginPath();x.arc(cx+4.4+d*.8,cy+1.9,.5,0,7);x.fill()}
+  nv_el(cx+.4,cy-1,3.8,2.5,-.12,G);nv_el(cx-2.7,cy-1.9,2.4,1.8,.1,G);nv_el(cx-.4,cy-2.2,1.8,.8,-.2,L);
+  x.fillStyle=D;x.fillRect(cx-2.6,cy+.2,.8,1.8);x.beginPath();x.arc(cx-2.6,cy+2.1,.55,0,7);x.fill();
+  x.fillStyle='#1a1208';x.beginPath();x.arc(cx-3.2,cy-2.6,1.05,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(cx-3.5,cy-2.9,.38,0,7);x.fill();
+  if(blink){x.fillStyle=G;x.fillRect(cx-4.3,cy-3.1,2.2,1.1)}}
+// what it hides on, one per map (drawn at the ground point px,py; returns where the frog sits)
+function hcqProp(k,px,py){x.lineCap='round';
+  if(k==='hoja'){x.fillStyle=nc('#2f8a2a');x.beginPath();x.moveTo(px-14,py-2);x.quadraticCurveTo(px-4,py-15,px+13,py-6);x.quadraticCurveTo(px+2,py+2,px-14,py-2);x.fill();
+    x.fillStyle=nc('#45b23a');x.beginPath();x.moveTo(px-12,py-3);x.quadraticCurveTo(px-3,py-13,px+11,py-6.4);x.quadraticCurveTo(px-2,py-6,px-12,py-3);x.fill();
+    x.strokeStyle=nc('#1f6a1e');x.lineWidth=.6;x.beginPath();x.moveTo(px-13,py-2.4);x.quadraticCurveTo(px-2,py-7,px+12,py-6.2);x.stroke();return[px+1,py-8.6]}
+  if(k==='maceta'){x.fillStyle=nc('#2f8a3a');for(const[a,r]of[[-5,4],[0,5],[5,4]]){x.beginPath();x.ellipse(px+a,py-13+(a?1.5:0),r,3.2,a*.08,0,7);x.fill()}
+    x.fillStyle=nc('#ff5a8a');x.beginPath();x.arc(px-5,py-15,1.4,0,7);x.arc(px+5.4,py-14.4,1.3,0,7);x.fill();
+    x.fillStyle=nc('#c8643a');x.beginPath();x.moveTo(px-7,py-10);x.lineTo(px+7,py-10);x.lineTo(px+5,py);x.lineTo(px-5,py);x.closePath();x.fill();x.fillStyle=nc('#a84e2a');x.fillRect(px-7.6,py-11,15.2,2.4);x.fillStyle=nc('#e08a5a');x.fillRect(px-4,py-8,1.2,7);return[px+1,py-15.4]}
+  if(k==='concha'){x.fillStyle=nc('#f2b8a8');x.beginPath();x.moveTo(px-10,py);x.quadraticCurveTo(px-9,py-10,px,py-12);x.quadraticCurveTo(px+9,py-11,px+11,py-2);x.lineTo(px+6,py);x.closePath();x.fill();
+    x.fillStyle=nc('#ffd8c8');x.beginPath();x.moveTo(px+2,py-1);x.quadraticCurveTo(px+8,py-5,px+10,py-2);x.lineTo(px+6,py);x.fill();
+    x.strokeStyle=nc('#d88a7a');x.lineWidth=.6;x.beginPath();for(let k2=0;k2<3;k2++){x.moveTo(px-8+k2*4,py-1);x.quadraticCurveTo(px-6+k2*4,py-7,px-2+k2*3,py-10)}x.stroke();return[px-1,py-12.6]}
+  if(k==='roca'){x.fillStyle=nc('#7a6a58');x.beginPath();x.moveTo(px-12,py);x.quadraticCurveTo(px-11,py-10,px-2,py-11);x.quadraticCurveTo(px+10,py-10,px+12,py);x.closePath();x.fill();
+    x.fillStyle=nc('#9a8a74');x.beginPath();x.moveTo(px-9,py-3);x.quadraticCurveTo(px-8,py-9,px-2,py-9.6);x.quadraticCurveTo(px-4,py-5,px-9,py-3);x.fill();return[px,py-11.4]}
+  if(k==='mangle'){x.strokeStyle=nc('#6a3e22');x.lineWidth=2;for(const a of[-9,-3,4,10]){x.beginPath();x.moveTo(px+a,py+2);x.quadraticCurveTo(px+a*.6,py-10,px,py-13);x.stroke()}
+    x.fillStyle=nc('#2f7a3a');x.beginPath();x.ellipse(px+2,py-16,9,4,0,0,7);x.fill();return[px+1,py-19.6]}
+  if(k==='hidrante'){x.fillStyle=nc('#1a1a1e');x.fillRect(px-6,py-2,12,2);for(let b=0;b<4;b++){x.fillStyle=nc(b%2?'#1a1a1e':'#d8202a');x.fillRect(px-4,py-2-(b+1)*3.2,8,3.2)}
+    x.fillStyle=nc('#d8202a');x.beginPath();x.arc(px,py-14.8,4,Math.PI,0);x.fill();x.fillRect(px-6.4,py-10.6,2.4,2.6);x.fillRect(px+4,py-10.6,2.4,2.6);x.fillStyle=nc('#ffd23d');x.fillRect(px-1,py-19.6,2,1.4);return[px,py-19.4]}
+  if(k==='tabla'){x.save();x.translate(px,py);x.rotate(-.12);x.fillStyle=nc('#6cc0ee');x.beginPath();x.moveTo(-4,0);x.lineTo(-4,-20);x.quadraticCurveTo(0,-29,4,-20);x.lineTo(4,0);x.closePath();x.fill();
+    x.fillStyle=nc('#ffffff');x.fillRect(-.6,-24,1.2,24);x.fillStyle=nc('#ff8a3a');x.fillRect(-4,-9,8,2);x.restore();x.fillStyle=nc('#e8d8a8');x.beginPath();x.ellipse(px,py,8,2,0,0,7);x.fill();return[px-2.8,py-25]}
+  if(k==='cono'){x.fillStyle=nc('#ff7a1a');x.beginPath();x.moveTo(px-2,py-16);x.lineTo(px+2,py-16);x.lineTo(px+6,py-2);x.lineTo(px-6,py-2);x.closePath();x.fill();
+    x.fillStyle=nc('#ffffff');x.beginPath();x.moveTo(px-3.6,py-10);x.lineTo(px+3.6,py-10);x.lineTo(px+4.4,py-7);x.lineTo(px-4.4,py-7);x.closePath();x.fill();x.fillStyle=nc('#3a3a40');x.fillRect(px-8,py-2,16,2);return[px,py-16.6]}
+  if(k==='mango'){const mg=x.createLinearGradient(px-6,py-10,px+6,py);mg.addColorStop(0,nc('#e8343a'));mg.addColorStop(.5,nc('#ff9a30'));mg.addColorStop(1,nc('#ffd23d'));x.fillStyle=mg;x.beginPath();x.ellipse(px,py-5,8,5.4,.15,0,7);x.fill();
+    x.fillStyle=nc('#2f9e44');x.beginPath();x.moveTo(px+6,py-9);x.quadraticCurveTo(px+12,py-14,px+15,py-9);x.quadraticCurveTo(px+10,py-7,px+6,py-9);x.fill();return[px-1,py-10.2]}
+  // uva playa: round leathery sea-grape leaves, a little bunch of grapes
+  x.fillStyle=nc('#3a8a3a');for(const[a,b,r]of[[-8,-6,6],[6,-7,6.4],[-1,-12,6.4]]){x.beginPath();x.arc(px+a,py+b,r,0,7);x.fill()}
+  x.strokeStyle=nc('#c8404a');x.lineWidth=.6;for(const[a,b,r]of[[-8,-6,6],[6,-7,6.4],[-1,-12,6.4]]){x.beginPath();x.moveTo(px+a,py+b+r*.6);x.lineTo(px+a,py+b-r*.6);x.stroke()}
+  x.fillStyle=nc('#6a2a6a');for(let g=0;g<4;g++){x.beginPath();x.arc(px+9+(g%2)*1.6,py-1-g*1.2,1,0,7);x.fill()}return[px-1,py-18]}
+function hcqDraw(){const h=hcq;if(!h||h.x<-40||h.x>W+40||(st!=='play'&&st!=='over'))return;const nw=nightW();nvK=place==='distrito'?0:nw*.42;
+  x.save();x.fillStyle='rgba(0,0,0,.16)';x.beginPath();x.ellipse(h.x,h.y+1,12,2,0,0,7);x.fill();
+  const[fx,fy]=hcqProp(HCQ_P[h.m]||'maceta',h.x,h.y);nvK=0;
+  let ox=0,oy=0,al=1;if(h.found){const k=Math.min(1,h.ft/50);ox=-k*26;oy=-Math.sin(Math.min(1,h.ft/24)*Math.PI)*22-k*6;al=1-Math.max(0,(h.ft-30)/30)}
+  if(al>0){x.globalAlpha=Math.max(0,al);if(nw>.2||h.found)nv_glow(fx+ox,fy+oy-1,12,'#ffe27a',.25+nw*.35);
+    x.save();x.translate(fx+ox,fy+oy);x.scale(1.15,1.15);hcqFrog(0,0,(h.t%170)<8);x.restore();
+    // its twinkle, so a sharp eye can spot it
+    const tw=(h.t%80)/80;if(tw<.3||h.found){const a=h.found?1:Math.sin(tw/.3*Math.PI);x.globalAlpha=a*Math.max(0,al);x.fillStyle='#fffbe0';star4(fx+ox-4,fy+oy-6,2.6+a*1.6)}}
+  x.restore()}
+// ── the Reyes' cajitas: on the víspera and on the 6th the kids' shoeboxes with yerba and a cup of water sit along the ground
+function rcDraw(){rcOn=false;if(!nv_reyesOn()||place==='camuy'||place==='biobay'||(st!=='play'&&st!=='over'))return;const cx=wrap(420-sX,820)-80;if(cx<-80||cx>W+40)return;
+  nvK=place==='distrito'?0:nightW()*.42;for(const[dx,s]of[[0,1.8],[30,1.6],[58,1.75]]){x.save();x.translate(cx+dx,GROUND+34);x.scale(s,s);nv_cajita(0,0);x.restore()}nvK=0;rcOn=cx>40&&cx<W-120}
+const RC_L=['¡Cajitas con yerba pa\' los caballos de los Reyes! 🌿👑','¿Y la cajita mía? Los Reyes también le traen a las cotorras 👑💚','Los nenes dejaron agüita y yerba. ¡Esos caballos comen mejor que yo! 😂🐎','Yerba pa\' los caballos, agua pa\' los Reyes… ¿y pa\' mí un guineíto? 🍌👑'];
+// ── the apagón in any town at night: rare (about 1 night game in 9); Caguas keeps its own LUMA apagón exactly as it was.
+// (Distrito T-Mobile is left out: the whole complex runs on its own plantas.)
+const APG_K={sanjuan:[0,1.2],culebra:[1,.85],ponce:[0,1.6],rincon:[0,1.3],mayaguez:[0,1.3],arecibo:[0,1.3]},
+  APG_L={sanjuan:(n,o)=>sjLights(n,o),culebra:(n,o)=>cbLights(n,o),ponce:(n,o)=>pcLights(n,o),rincon:(n,o)=>rnLights(n,o),mayaguez:(n,o)=>mzLights(n,o),arecibo:(n,o)=>aeLights(n,o)},
+  APG_GO=['¡Se fue la luz! Y el vecino con planta, presumiendo 😒🔌','¡Apagón! LUMA no discrimina: oscuridad pa\' todo el mundo 🕯️','¡Otra vez sin luz! Saquen las velas y el dominó 🕯️😂','¡Se fue la luz! El de la planta ahora es el más popular del barrio 😂🔌','¡LUMA, mi amor, ¿otra vez?! 🕯️🙄'],
+  APG_END=['¡Llegó la luz! Ahora a reiniciar el router 😂💡','¡Volvió la luz! Que nadie prenda la secadora todavía 😂💡','¡Luz! Apaguen las velas antes que se queme algo 🕯️💡'];
+function apgLights(nw,off){const K=APG_K[place],o=(K[0]?sX:off)*K[1];
+  if(apagon<45&&apagon%10<4){APG_L[place](nw,off);return}// the lights come back flickering
+  if(nw>.05){x.fillStyle='rgba(4,6,18,'+(.34*nw)+')';x.fillRect(-20,-20,W+40,H+40)}
+  // the few houses with a planta (generator) keep their lights on: two narrow stretches of the street
+  x.save();x.beginPath();for(const[a,w]of[[150,54],[620,42]]){const bx=wrap(a-o,900)-60;x.rect(bx,-20,w,H+40)}x.clip();try{APG_L[place](nw,off)}finally{x.restore()}
+  // candles: velitas in glass jars on the curb, flickering
+  const cx=wrap(260-sX,540)-50;if(cx>-50&&cx<W+20)for(let k=0;k<3;k++){const vx=cx+k*11+(k===1?2:0),vy=GROUND+26+(k%2)*3,fl=.75+.25*Math.sin(t/3.3+k*2.1)*Math.sin(t/7+k);
+    nv_glow(vx,vy-8,22,'#ffb84a',.32*fl*nw);x.fillStyle='rgba(255,236,190,.5)';x.fillRect(vx-2.4,vy-7,4.8,7);x.fillStyle='#f4ecd8';x.fillRect(vx-1.6,vy-5.4,3.2,5.4);
+    x.fillStyle='#ffd27a';x.beginPath();x.ellipse(vx,vy-7.4,1+fl*.3,2+fl*.6,0,0,7);x.fill();x.fillStyle='#fff6d8';x.beginPath();x.ellipse(vx,vy-7,.5,1,0,0,7);x.fill()}}
+function evt_step(){hcqStep();
+  if(st==='play'&&rcOn&&!rcSaid&&quiet()){rcSaid=true;say(RC_L,150)}}
+function evt_draw(){hcqDraw();rcDraw()}
+// ── "Guayaba por Puerto Rico": a card with the island, a pin at each map's real spot (visited ones lit up), her score
+const PRGEO={yunque:[-65.785,18.295],sanjuan:[-66.116,18.466],caguas:[-66.036,18.234],culebra:[-65.318,18.330],camuy:[-66.823,18.346],biobay:[-65.444,18.098],ponce:[-66.614,18.012],rincon:[-67.251,18.340],distrito:[-66.091,18.454],mayaguez:[-67.140,18.201],arecibo:[-66.716,18.474],sabanera:[-65.973,18.254],loiza:[-65.880,18.432]},
+  // where each pin's head sits from the real spot (dx, dy) and which side its name goes, so the San Juan area doesn't pile up
+  PRPIN={rincon:[0,-44,'n'],mayaguez:[-22,44,'s'],camuy:[-6,-42,'w'],arecibo:[0,-46,'n'],sanjuan:[-30,-52,'w'],distrito:[30,-52,'e'],caguas:[0,-36,'s'],sabanera:[26,-26,'e'],loiza:[34,-34,'e'],yunque:[10,-40,'e'],culebra:[0,-42,'n'],biobay:[0,44,'s'],ponce:[0,44,'s']},
+  PR_MAIN=[[-67.27,18.37],[-67.22,18.39],[-67.17,18.42],[-67.16,18.48],[-67.13,18.515],[-67.05,18.52],[-66.95,18.49],[-66.85,18.49],[-66.78,18.49],[-66.70,18.485],[-66.60,18.48],[-66.50,18.48],[-66.40,18.49],[-66.30,18.48],[-66.22,18.465],[-66.14,18.47],[-66.08,18.47],[-66.00,18.45],[-65.92,18.45],[-65.85,18.43],[-65.78,18.40],[-65.70,18.38],[-65.63,18.385],[-65.62,18.36],[-65.63,18.30],[-65.62,18.24],[-65.67,18.22],[-65.73,18.18],[-65.77,18.13],[-65.80,18.08],[-65.84,18.03],[-65.88,17.99],[-65.92,17.97],[-66.00,17.97],[-66.10,17.95],[-66.20,17.94],[-66.30,17.95],[-66.40,17.95],[-66.50,17.97],[-66.60,17.98],[-66.70,17.98],[-66.78,17.98],[-66.88,17.95],[-66.96,17.95],[-67.05,17.96],[-67.13,17.95],[-67.19,17.93],[-67.21,17.96],[-67.18,18.01],[-67.20,18.08],[-67.19,18.13],[-67.16,18.18],[-67.17,18.22],[-67.19,18.27],[-67.23,18.30],[-67.25,18.33]],
+  PR_VQ=[[-65.58,18.12],[-65.54,18.145],[-65.46,18.155],[-65.38,18.155],[-65.30,18.145],[-65.27,18.12],[-65.31,18.10],[-65.40,18.09],[-65.48,18.085],[-65.56,18.095]],
+  PR_CU=[[-65.34,18.30],[-65.33,18.33],[-65.29,18.345],[-65.25,18.33],[-65.23,18.31],[-65.26,18.29],[-65.30,18.285]];
+const prXY=(lon,lat,X0,Y0,k)=>[X0+(lon+67.32)*.95*k,Y0-(lat-18.22)*k];
+function prMapIcon(m){const b=document.querySelector('#pl [data-p="'+m+'"] b');return b?b.textContent:'📍'}
+function makeMapCard(nb){const c=document.createElement('canvas'),g=c.getContext('2d'),F='Fredoka,sans-serif',CW=720,CH=1040;c.width=CW;c.height=CH;
+  const bg=g.createLinearGradient(0,0,0,CH);bg.addColorStop(0,'#0c3b2c');bg.addColorStop(1,'#14593f');g.fillStyle=bg;g.fillRect(0,0,CW,CH);
+  g.font='700 60px '+F;g.textBaseline='alphabetic';{const w1=g.measureText('¡Vuela, ').width,w2=g.measureText('Guayaba!').width,l=(CW-w1-w2)/2;g.textAlign='left';g.fillStyle='#ffc23d';g.fillText('¡Vuela, ',l,78);g.fillStyle='#e8343a';g.fillText('Guayaba!',l+w1,78)}
+  g.textAlign='center';g.font='500 26px '+F;g.fillStyle='#bfe8cf';g.fillText('Guayaba por Puerto Rico 💚🇵🇷',CW/2,116);
+  // the sea panel
+  const MX=24,MY=140,MW=672,MHt=420;g.save();rr(g,MX,MY,MW,MHt,28);g.clip();const sg=g.createLinearGradient(0,MY,0,MY+MHt);sg.addColorStop(0,'#bfe9f8');sg.addColorStop(1,'#86d0ee');g.fillStyle=sg;g.fillRect(MX,MY,MW,MHt);
+  g.strokeStyle='#ffffff8c';g.lineWidth=3;g.lineCap='round';for(const[a,b]of[[70,190],[560,178],[120,520],[470,535],[640,470],[300,170]]){g.beginPath();g.arc(a,b,9,Math.PI*1.15,Math.PI*1.85);g.arc(a+16,b,9,Math.PI*1.15,Math.PI*1.85);g.stroke()}
+  g.font='italic 500 19px '+F;g.fillStyle='#4a9ac0';g.fillText('Océano Atlántico',CW/2,172);g.fillText('Mar Caribe',CW/2-40,540);
+  const k=330,X0=36,Y0=352,P=(lon,lat)=>prXY(lon,lat,X0,Y0,k);
+  const isl=(pts,dy,fill,line)=>{g.beginPath();pts.forEach(([lo,la],i)=>{const[a,b]=P(lo,la);i?g.lineTo(a,b+dy):g.moveTo(a,b+dy)});g.closePath();if(fill===null)return;if(line){g.strokeStyle=fill;g.lineWidth=line;g.lineJoin='round';g.stroke()}else{g.fillStyle=fill;g.fill()}};
+  for(const pts of[PR_MAIN,PR_VQ,PR_CU]){isl(pts,7,'#3f8e5a',0);isl(pts,0,'#fff3d2',7)}for(const pts of[PR_MAIN,PR_VQ,PR_CU])isl(pts,0,'#86d46a',0);
+  // the cordillera: one flat darker band along the middle, El Yunque a small dark peak
+  g.save();isl(PR_MAIN,0,null,0);g.clip();g.fillStyle='#74c860';g.beginPath();
+  for(const[lo,la,rx,ry]of[[-66.62,18.165,.52,.05],[-66.12,18.115,.24,.045],[-66.92,18.19,.2,.045]]){const[a,b]=P(lo,la);g.moveTo(a+rx*.95*k,b);g.ellipse(a,b,rx*.95*k,ry*k,-.04,0,7)}g.fill();
+  {const[a,b]=P(-65.79,18.30);g.fillStyle='#5cb454';g.beginPath();g.ellipse(a,b,30,13,0,0,7);g.fill()}g.restore();
+  g.restore();g.strokeStyle='#ffc23d';g.lineWidth=5;rr(g,MX,MY,MW,MHt,28);g.stroke();
+  // little compass
+  {const cx=MX+MW-38,cy=MY+44;g.fillStyle='#ffffffcc';g.beginPath();g.arc(cx,cy,18,0,7);g.fill();g.fillStyle='#e8343a';g.beginPath();g.moveTo(cx,cy-14);g.lineTo(cx+5,cy+2);g.lineTo(cx-5,cy+2);g.fill();g.fillStyle='#0c3b2c';g.font='700 14px '+F;g.fillText('N',cx,cy+14)}
+  // the pins: stems first, then the heads, then the names
+  const L=Object.keys(PRGEO).filter(m=>MAPS.includes(m)),seen=m=>!!PG.maps[m]||m===place,pins=L.map(m=>{const[a,b]=P(...PRGEO[m]),o=PRPIN[m]||[0,-40,'n'];return{m,a,b,hx:a+o[0],hy:b+o[1],d:o[2],v:seen(m),cur:m===place}});
+  for(const p of pins){g.strokeStyle=p.v?'#0c3b2c':'#7a8a90';g.lineWidth=2.4;g.beginPath();g.moveTo(p.a,p.b);g.lineTo(p.hx,p.hy);g.stroke();g.fillStyle=p.v?'#e8343a':'#7a8a90';g.beginPath();g.arc(p.a,p.b,4.2,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.4;g.stroke()}
+  for(const p of pins.sort((u,v)=>u.cur-v.cur)){const r=p.cur?24:19;if(p.cur){const gl=g.createRadialGradient(p.hx,p.hy,r,p.hx,p.hy,r+20);gl.addColorStop(0,'#ffe27acc');gl.addColorStop(1,'#ffe27a00');g.fillStyle=gl;g.beginPath();g.arc(p.hx,p.hy,r+20,0,7);g.fill()}
+    g.fillStyle=p.v?'#fffdf4':'#e4ebee';g.beginPath();g.arc(p.hx,p.hy,r,0,7);g.fill();g.strokeStyle=p.cur?'#ffc23d':p.v?'#e8343a':'#a8b4ba';g.lineWidth=p.cur?6:4;g.stroke();
+    g.save();g.globalAlpha=p.v?1:.35;g.font=(p.cur?26:21)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(prMapIcon(p.m),p.hx,p.hy+1);g.restore()}
+  for(const p of pins){const n=MAPN[p.m]||p.m,r=p.cur?24:19;g.font=(p.cur?'700 21px ':'600 18px ')+F;g.textBaseline='middle';let tx=p.hx,ty=p.hy;
+    if(p.d==='n'){ty-=r+14;g.textAlign='center'}else if(p.d==='s'){ty+=r+14;g.textAlign='center'}else if(p.d==='w'){tx-=r+7;g.textAlign='right'}else{tx+=r+7;g.textAlign='left'}
+    g.lineJoin='round';g.strokeStyle='#ffffffee';g.lineWidth=5;g.strokeText(n,tx,ty);g.fillStyle=p.cur?'#0c3b2c':p.v?'#1d5a43':'#7a8a90';g.fillText(n,tx,ty)}
+  g.textBaseline='alphabetic';
+  // below the map: a record ribbon, Guayaba, her score and the map name
+  let y0=nb?600:628;if(nb){g.font='700 30px '+F;const s='🏆 ¡Récord nuevo!',w=g.measureText(s).width+48;g.fillStyle='#e8343a';rr(g,CW/2-w/2,y0-30,w,50,25);g.fill();g.fillStyle='#fff6e0';g.textAlign='center';g.fillText(s,CW/2,y0+5);y0+=40}
+  {const sx=x,sb=bird,sbs=bs,sst=st;try{x=g;bird={y:0,v:0,a:-.15};bs=1;st='ready';g.save();g.translate(176,y0+130);g.scale(3.3,3.3);g.translate(-BX,0);drawBird();g.restore()}catch(e){}finally{x=sx;bird=sb;bs=sbs;st=sst}}
+  g.textAlign='center';g.font='700 118px '+F;g.lineJoin='round';g.lineWidth=12;g.strokeStyle='#0c3b2c';g.strokeText(score,480,y0+150);g.fillStyle='#ffc23d';g.fillText(score,480,y0+150);
+  g.font='600 30px '+F;g.fillStyle='#fff6e0';g.fillText('pts en '+(MAPN[place]||place),480,y0+196);g.font='500 24px '+F;g.fillStyle='#bfe8cf';g.fillText('Récord: '+best+(mode==='hurricane'?' · Huracán 🌀':''),480,y0+232);
+  {const n=MAPS.filter(seen).length,yy=CH-100;g.font='600 26px '+F;g.fillStyle='#fff6e0';g.fillText('🗺️ '+n+' de '+MAPS.length+' mapas visitados',CW/2,yy);
+    const bw=420,bx=(CW-bw)/2;g.fillStyle='#ffffff22';rr(g,bx,yy+14,bw,12,6);g.fill();g.fillStyle='#ffc23d';rr(g,bx,yy+14,Math.max(12,bw*n/MAPS.length),12,6);g.fill()}
+  g.font='500 22px '+F;g.fillStyle='#ffc23d';g.fillText(shareURL().replace(/^https?:\/\//,''),CW/2,CH-26);return c}
+function openPMap(){const S=document.getElementById('pmap'),C=document.getElementById('pmc');if(!S||!C)return;let cv2=null;try{cv2=makeMapCard(evtNB)}catch(e){console.error(e)}if(!cv2)return;cv2.setAttribute('role','img');cv2.setAttribute('aria-label','Mapa de Puerto Rico con los mapas que Guayaba ha visitado');C.replaceChildren(cv2);S.hidden=false;try{document.getElementById('pmsh').focus({preventScroll:true})}catch(e){}}
+function closePMap(){const S=document.getElementById('pmap');if(S&&!S.hidden){S.hidden=true;const b=document.getElementById('mapb');if(b&&!b.hidden)b.focus({preventScroll:true})}}
+// at game over: remember whether it was a record; a new record of 10+ opens the map card by itself (once, a moment later)
+function evtOver(nb){evtNB=!!(nb&&score>0);const b=document.getElementById('mapb');if(b)b.hidden=!(score>0);
+  if(nb&&score>=10){const g0=gameN;setTimeout(()=>{if(st==='over'&&gameN===g0&&!ov.classList.contains('off')){const S=document.getElementById('pmap');if(S&&S.hidden)openPMap()}},1100)}}
+{const S=document.getElementById('pmap'),B=document.getElementById('mapb'),SH=document.getElementById('pmsh');
+  if(S){S.addEventListener('pointerdown',e=>e.stopPropagation());S.addEventListener('click',e=>{if(e.target===S||e.target.closest('.shx'))closePMap()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.hidden)closePMap()},true)}
+  if(B){B.addEventListener('pointerdown',e=>e.stopPropagation());B.addEventListener('click',()=>{if(st!=='play')openPMap()})}
+  if(SH)SH.addEventListener('click',()=>shareCard('map'))}
+// Bio Bay has no street: there the parranda goes by on a little yola, "La Parrandera", with lights on a string
+function nv_parBote(gx,fy){const nw=nightW(),bb=Math.sin(t/16)*.8,y=fy+1+bb,L=gx-16,R=gx+108;
+  nv_glow((L+R)/2,y+4,70,'#3ac8ff',.18+nw*.25);
+  x.fillStyle=nc('#7a4a2a');x.beginPath();x.moveTo(L-6,y-6);x.lineTo(R+10,y-7);x.quadraticCurveTo(R+4,y+6,R-6,y+7);x.lineTo(L+4,y+7);x.quadraticCurveTo(L-3,y+4,L-6,y-6);x.closePath();x.fill();
+  x.fillStyle=nc('#6cc0ee');x.fillRect(L-4,y-4.4,R-L+12,2.2);x.fillStyle=nc('#f4f0e6');x.fillRect(L-5,y-7,R-L+15,1.6);
+  x.fillStyle=nc('#ffffff');x.font='700 5.4px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LA PARRANDERA',(L+R)/2+6,y+2.2);
+  x.strokeStyle=nc('#8a8f98');x.lineWidth=.7;x.beginPath();x.moveTo(R+4,y-7);x.lineTo(R+4,y-34);x.moveTo(L-2,y-6);x.lineTo(L-2,y-26);x.stroke();
+  const LC=['#ff3a3a','#3ae06a','#ffd23d','#3a8aff'];x.strokeStyle=nc('#1f4a24');x.lineWidth=.5;x.beginPath();x.moveTo(L-2,y-26);x.quadraticCurveTo((L+R)/2,y-20,R+4,y-34);x.stroke();
+  for(let i=1;i<12;i++){const q=i/12,lx=L-2+(R+6-L)*q,ly=(1-q)*(1-q)*(y-26)+2*q*(1-q)*(y-20)+q*q*(y-34),on=(i+(t/14|0))%3;x.fillStyle=on?LC[i%4]:nc('#55555a');x.beginPath();x.arc(lx,ly+1.2,.9,0,7);x.fill();if(on)nv_glow(lx,ly+1.2,5,LC[i%4],.2+nw*.5)}
+  x.strokeStyle='rgba(140,230,255,'+(.35+nw*.4)+')';x.lineWidth=1;for(let k=0;k<3;k++){x.beginPath();x.moveTo(R+8+k*6,y+5+k);x.lineTo(R+22+k*10,y+6+k*1.4);x.stroke()}}
 function eggStep(){if(st!=='play')return;const L=EGGS[place];if(!L)return;
   if(egg){const g=egg;g.t++;
     if(g.k.drip){g.x-=speed();if(!g.land){g.vy+=.22;g.y+=g.vy;if(g.y>=g.k.y){g.y=g.k.y;g.land=g.t;g.said=1;cbSaid['egg'+g.k.id]=1;say(g.k.l,150)}}else if(g.t-g.land>50)egg=null;return}
@@ -1528,6 +1696,7 @@ function vx_bocina(g){vxK=nightW()*.42;const cx=g.x,fy=g.y,nav=vx_nav(),wr=-g.t*
     x.strokeStyle='#1c1c22';x.lineWidth=.7;x.beginPath();x.moveTo(wx+Math.cos(wr)*2,fy-4.4+Math.sin(wr)*2);x.lineTo(wx-Math.cos(wr)*2,fy-4.4-Math.sin(wr)*2);x.stroke()}
   x.restore();vxK=0;if(g.t%150<80)vx_bub(nav?'¡Pasteles, pasteles! ¡Hay pasteles!':'¡Aguacates, aguacates!',cx-16,fy-40)}
 function eggDraw(){if(egg&&egg.k.d&&EGGS[place]&&EGGS[place].includes(egg.k))egg.k.d(egg)}
+for(const m of MAPS)if(ALB[m])ALB[m].push(['cdor_'+m,'🌟','Coquí dorado escondido',()=>!!(hcq&&hcq.found&&hcq.m===m)]);
 const ALBN=Object.values(ALB).reduce((a,l)=>a+l.length,0)+1; // +1: the coquí dorado
 const albCount=()=>Object.keys(PG.alb).length;
 const MEDALS=[['trota','🗺️','Trotamundos','Juega los '+MAPS.length+' mapas',()=>MAPS.every(m=>PG.maps[m])],['noche','🌙','Nocturna','Aguanta hasta que salga la luna',()=>st==='play'&&nightW()>.6],
@@ -1883,7 +2052,7 @@ function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,
 function die(){takeSnap();st='over';t=0;sX=0;oX=0;shake=14;flash=1;squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:place==='ponce'?crashPC:place==='rincon'?crashRN:place==='distrito'?crashDT:place==='mayaguez'?crashMZ:place==='arecibo'?crashAE:place==='sabanera'?crashSB:crashYQ,9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best;try{paintOf()}catch(e){}}
   submitScore(score);progDie();countGame();
-  ov.classList.remove('off');show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?'¡Ay, bendito!':'Doña Guayaba se jodió'),'Score '+score+'  ·  Récord '+best,fact())}
+  ov.classList.remove('off');show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?'¡Ay, bendito!':'Doña Guayaba se jodió'),'Score '+score+'  ·  Récord '+best,fact());try{evtOver(nb)}catch(e){}}
 
 function step(){
   t++;{const k0=slowK;slowK+=((st==='play'&&pw.gua>0?.65:1)-slowK)*.06;if(slowK>.998)slowK=1;if(st==='play')bird.v*=slowK/k0}
@@ -1908,9 +2077,10 @@ function step(){
   if(nightW()<.1)nightSaid=false;
   rainA+=((raining?1:0)-rainA)*.01;
   dayC=VW.d;if(st==='play'&&Math.floor(dayC)>dayN){dayN=Math.floor(dayC);rooster()}
-  rainSound();waveSound();caveSound();salsa();reggaeton();
-  if(apagon>0){apagon--;if(apagon===0&&st==='play')say(['¡Wow, era verdad que tenían planta entonces! 😂🔌'],240)}
+  rainSound();waveSound();caveSound();salsa();reggaeton();evt_step();
+  if(apagon>0){apagon--;if(apagon===0&&st==='play')say(place==='caguas'?['¡Wow, era verdad que tenían planta entonces! 😂🔌']:APG_END,240)}
   else if(st==='play'&&place==='caguas'&&!apgDone&&nightW()>.85&&score>=3&&Math.random()<.004){apgDone=true;apagon=600;say(['¡Se fue la luz! ¡LUMA, me cago en tu madre! 🤬🔌','¡Puñeta, LUMA! ¿Otra vez sin luz? 🤬','¡LUMA del carajo! ¡Se fue la luz otra vez! 🕯️🤬','¡Coño, LUMA! ¡Me quedé a oscuras! 🤬'],260)}
+  else if(st==='play'&&apgX&&APG_K[place]&&!blk&&nightW()>.85&&score>=3&&Math.random()<.004){apgX=false;apagon=600;try{tone(180,50,.35,.05,'sawtooth')}catch(e){}say(APG_GO,260)}
   if(st==='play'){
     if(!blk&&!blkDone&&!apagon&&score>=8&&score<=45&&Math.random()<.004){blkDone=true;blk=600;say(nightW()>.5||place==='camuy'?['¡Se fue la luz! 😱 Menos mal que traje linterna 🔦','¡Apagón! ¿Alguien tiene una planta? 🔦😩','¡Otra vez sin luz! Prendan las velas 🕯️🔦']:['¡Se fue la luz… y LUMA se llevó hasta el sol! 🔦😂','¡Apagón en pleno día! ¿Cómo lo hicieron? 🔦😂','¡Se fue la luz! Menos mal que traje linterna 🔦'],200)}
     if(blk>0&&--blk===0)say(['¡Volvió la luz! 💡 ¡Wepa!','¡Llegó la luz! Que nadie toque nada 💡😂','¡Luz! Corran a cargar los celulares 🔌😂'],150)}
@@ -2077,9 +2247,9 @@ function draw(){
     x.strokeStyle='rgba(230,240,245,.35)';x.lineWidth=1;x.beginPath();for(let i=0;i<14;i++){const sx=(W+40)-((t*9+i*53)%(W+80)),sy=(i*43)%H;x.moveTo(sx,sy);x.lineTo(sx-26,sy+wind*60)}x.stroke()}
   landLight(SP);skyBehind(SP,nw);
   if(dust&&place!=='yunque'&&place!=='camuy'&&place!=='biobay'&&mode!=='hurricane'){const a=.14*(1-nw)*(1-rainA);if(a>.005){x.fillStyle='rgba(228,198,150,'+a+')';x.fillRect(-30,-30,W+60,H+60)}}
-  if(place==='sanjuan')sjLights(nw,off);else if(place==='culebra')cbLights(nw,off);else if(place==='camuy')cyLights(nw,off);else if(place==='biobay')bbLights(nw,off);else if(place==='ponce')pcLights(nw,off);else if(place==='rincon')rnLights(nw,off);else if(place==='distrito')dtLights(nw,off);else if(place==='mayaguez')mzLights(nw,off);else if(place==='arecibo')aeLights(nw,off);else if(place==='sabanera')sbLights(nw,off);else if(place==='caguas'){if(!apagon||(apagon<45&&apagon%10<4))cgLights(nw,off);if(apagon&&nw>.05){x.fillStyle='rgba(4,6,18,'+(.3*nw)+')';x.fillRect(-20,-20,W+40,H+40)}}else if(nw>.1)for(let i=0;i<10;i++){const fx=(i*73+t*.15*(i%3+1))%(W+20)-10,fy=140+(i*61)%340+Math.sin(t/60+i)*12,a=nw*(.65+.35*Math.sin(t/90+i*1.7));
+  if(apagon&&APG_K[place])apgLights(nw,off);else if(place==='sanjuan')sjLights(nw,off);else if(place==='culebra')cbLights(nw,off);else if(place==='camuy')cyLights(nw,off);else if(place==='biobay')bbLights(nw,off);else if(place==='ponce')pcLights(nw,off);else if(place==='rincon')rnLights(nw,off);else if(place==='distrito')dtLights(nw,off);else if(place==='mayaguez')mzLights(nw,off);else if(place==='arecibo')aeLights(nw,off);else if(place==='sabanera')sbLights(nw,off);else if(place==='caguas'){if(!apagon||(apagon<45&&apagon%10<4))cgLights(nw,off);if(apagon&&nw>.05){x.fillStyle='rgba(4,6,18,'+(.3*nw)+')';x.fillRect(-20,-20,W+40,H+40)}}else if(nw>.1)for(let i=0;i<10;i++){const fx=(i*73+t*.15*(i%3+1))%(W+20)-10,fy=140+(i*61)%340+Math.sin(t/60+i)*12,a=nw*(.65+.35*Math.sin(t/90+i*1.7));
     x.globalAlpha=a*.35;x.fillStyle='#d8ff7a';x.beginPath();x.arc(fx,fy,6,0,7);x.fill();x.globalAlpha=a;x.beginPath();x.arc(fx,fy,1.7,0,7);x.fill()}x.globalAlpha=1;
-  hurricaneEye();drawItems();
+  hurricaneEye();evt_draw();drawItems();
   for(const m of motes){x.globalAlpha=.5+.4*Math.sin(t/25+m.p);x.fillStyle=m.c;x.beginPath();x.arc(m.x,m.y+Math.sin(t/30+m.p)*6,1.4,0,7);x.fill()}x.globalAlpha=1;
   for(const p of parts){x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;if(p.f){x.save();x.translate(p.x,p.y);x.rotate(p.l*6);x.beginPath();x.ellipse(0,0,p.r*1.6,p.r*.8,0,0,7);x.fill();x.restore()}else star4(p.x,p.y,p.r*(.6+p.l*.6))}x.globalAlpha=1;
   drawBird();
@@ -14788,7 +14958,7 @@ let snapC=null;function takeSnap(){snapY=bird.y;try{snapC=snapC||document.create
 function rr(g,a,b,w,h,r){g.beginPath();g.moveTo(a+r,b);g.arcTo(a+w,b,a+w,b+h,r);g.arcTo(a+w,b+h,a,b+h,r);g.arcTo(a,b+h,a,b,r);g.arcTo(a,b,a+w,b,r);g.closePath()}
 function shareURL(){const m=document.querySelector('meta[property="og:url"]');return (m&&m.content)||location.href}
 function outfitName(){const o=OUTFITS.find(o=>o.id===outfit);return o&&o.id!=='none'?o.label:''}
-function makeCard(photo){const c=document.createElement('canvas'),g=c.getContext('2d'),F='Fredoka,sans-serif',pn=PLACE_N[place]||place;
+function makeCard(photo){if(photo==='map')return makeMapCard(evtNB);const c=document.createElement('canvas'),g=c.getContext('2d'),F='Fredoka,sans-serif',pn=PLACE_N[place]||place;
   if(photo){c.width=720;c.height=860;g.fillStyle='#fffdf6';g.fillRect(0,0,720,860);g.save();g.shadowColor='#0003';g.shadowBlur=30;g.fillStyle='#fffdf6';g.fillRect(40,40,640,780);g.restore();
     if(snap){const s=snap.width/W,by=Math.max(0,Math.min(H-300,bird.y-150));g.drawImage(snap,0,by*s,300*s,300*s,70,70,580,580);
       // she flew off the top of the screen: bring her back into the picture, peeking in from the top
@@ -14802,9 +14972,9 @@ function makeCard(photo){const c=document.createElement('canvas'),g=c.getContext
   g.strokeStyle='#ffc23d';g.lineWidth=6;rr(g,px,py,pw2,ph,26);g.stroke();
   g.fillStyle='#fff6e0';g.font='700 40px '+F;g.fillText('Guayaba llegó a '+score+' pts',360,py+ph+66);g.font='500 30px '+F;g.fillStyle='#bfe8cf';g.fillText('en '+pn+(mode==='hurricane'?' · ¡en pleno huracán! 🌀':''),360,py+ph+108);
   if(outfitName()){g.fillText('con '+outfitName(),360,py+ph+146)}g.font='500 24px '+F;g.fillStyle='#ffc23d';g.fillText(shareURL().replace(/^https?:\/\//,''),360,1150);return c}
-async function shareCard(photo){const c=makeCard(photo),pn=PLACE_N[place]||place,url=shareURL(),text=photo?'Guayaba en '+pn+' 📸💚🇵🇷':'¡Guayaba llegó a '+score+' pts en '+pn+'! ¿Me ganas? 💚🇵🇷';
+async function shareCard(photo){const c=makeCard(photo),pn=PLACE_N[place]||place,url=shareURL(),text=photo==='map'?'¡Guayaba volando por Puerto Rico! '+score+' pts en '+pn+' 💚🇵🇷':photo?'Guayaba en '+pn+' 📸💚🇵🇷':'¡Guayaba llegó a '+score+' pts en '+pn+'! ¿Me ganas? 💚🇵🇷';
   const blob=await new Promise(r=>{try{c.toBlob(r,'image/png')}catch(e){r(null)}});
-  if(blob){const f=new File([blob],photo?'guayaba-foto.png':'guayaba-'+score+'.png',{type:'image/png'});
+  if(blob){const f=new File([blob],photo==='map'?'guayaba-mapa.png':photo?'guayaba-foto.png':'guayaba-'+score+'.png',{type:'image/png'});
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:text+' '+url,title:'¡Vuela, Guayaba!'});return}}catch(e){if(e&&e.name==='AbortError')return}
     try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return}catch(e){}}
   try{if(navigator.share){await navigator.share({text,url,title:'¡Vuela, Guayaba!'});return}}catch(e){}
