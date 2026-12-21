@@ -129,9 +129,26 @@ footer a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowra
 #ofg button canvas{width:76px;height:62px}#ofg button small{font-size:.85em;opacity:.75;font-weight:500}
 #ofg button[aria-pressed=true]{background:var(--sun);color:#0c3b2c}#ofg button:disabled{cursor:default}#ofg button:disabled canvas{filter:grayscale(1) brightness(.55)}
 #plb:focus-visible,.shx:focus-visible,#ofg button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Phone fit, by construction: the page has ONE column exactly as wide as the screen; nothing inside can push it wider */
+body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;width:100%}
+header{grid-row:2}main{grid-row:3}footer{grid-row:4}
+header,main,footer{min-width:0;max-width:100%}
+header{max-width:min(560px,100%)}
+footer{width:100%}
+@supports (width:1cqw){
+main{container-type:size;width:100%}
+#wrap{height:auto;width:min(100cqw,calc(100cqh*9/14),489px);max-height:100cqh;aspect-ratio:9/14}
+}
+/* If iOS still lays the page out wider than what you can see, JS sets --vw to the visible width */
+html{width:var(--vw,auto)}
+.sht,#alb{right:auto;width:var(--vw,100%);max-width:100%}
+#dbg{position:fixed;top:0;left:0;z-index:999;max-width:300px;background:#000d;color:#9f9;font:10px/1.3 ui-monospace,monospace;padding:4px 6px;white-space:pre-wrap;word-break:break-all;pointer-events:none;-webkit-user-select:text;user-select:text}
+/* Updates banner: to remove, delete the #upd element (and this rule) */
+#upd{grid-row:1;min-width:0;text-align:center;font-size:11px;line-height:1.3;padding:3px 8px;background:#ffc23d22;color:#ffe08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
+<div id="upd">🛠️ Estamos haciendo updates — si algo se ve raro, ya mismo se arregla 💚🇵🇷</div>
 <header><h1>¡Vuela, <span>Guayaba</span>!</h1><div class="hr"><button id="snd" type="button" aria-pressed="true">Sound on</button><p>Récord: <b id="best">0</b></p></div></header>
 <main><div id="wrap"><canvas id="c" aria-label="Game: tap or press space to flap"></canvas>
 <div id="ov"><div id="card"><h2 id="t">¡Vuela, <span>Guayaba</span>!</h2><p id="q" hidden></p><p id="m">Help Guayaba, a cotorra puertorriqueña, fly across Puerto Rico.</p><p id="s" class="fact"></p><button id="plb" type="button">🌳 El Yunque · cambiar ›</button>
@@ -151,7 +168,21 @@ const noZ=e=>e.preventDefault();for(const ev of['gesturestart','gesturechange','
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 const unZoom=()=>{const v=window.visualViewport;if(!v||v.scale<=1.01)return;const m=document.querySelector('meta[name=viewport]');if(!m)return;const c=m.content;m.content=c.replace('maximum-scale=1','maximum-scale=1.0001');setTimeout(()=>{m.content=c;vhSet()},60)};
-window.visualViewport&&visualViewport.addEventListener('resize',unZoom);addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)}
+window.visualViewport&&visualViewport.addEventListener('resize',unZoom);addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)
+/* iOS guard: if the page is laid out wider than the visible screen, pin the page (and sheets) to the visible width */
+let fw=0;const fitW=()=>{const v=window.visualViewport,de=document.documentElement;if(!v||v.scale>1.01)return;const w=Math.round(v.width);
+if(fw&&Math.abs(w-fw)>2){de.style.removeProperty('--vw');fw=0}
+if(!fw&&w>200&&(de.clientWidth>w+1||de.scrollWidth>w+1)){fw=w;de.style.setProperty('--vw',w+'px')}
+if(scrollX||v.offsetLeft)scrollTo(0,scrollY)};
+fitW();addEventListener('load',fitW);addEventListener('resize',fitW);addEventListener('pageshow',fitW);addEventListener('orientationchange',()=>setTimeout(fitW,350));
+window.visualViewport&&visualViewport.addEventListener('resize',fitW);document.fonts&&document.fonts.ready.then(fitW);for(const t of[150,600,1500,3000])setTimeout(fitW,t);
+/* ?dbg in the URL: a small box with the screen numbers, to see on the phone what is too wide */
+if(/[?&]dbg/.test(location.search)){const d=document.createElement('div');d.id='dbg';const put=()=>{if(!document.body)return;if(!d.isConnected)document.body.appendChild(d);
+const v=window.visualViewport||{},de=document.documentElement,f=n=>Math.round(n*10)/10,a=[];
+for(const e of document.querySelectorAll('body *')){if(e===d||d.contains(e))continue;const r=e.getBoundingClientRect();if(r.width)a.push([r.right+scrollX,e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):'')+' w'+f(r.width)])}
+a.sort((x,y)=>y[0]-x[0]);
+d.textContent='inner '+innerWidth+'x'+innerHeight+'\nvv '+f(v.width)+'x'+f(v.height)+' s'+f(v.scale*100)/100+' oL'+f(v.offsetLeft)+' pL'+f(v.pageLeft)+'\nde cw'+de.clientWidth+' sw'+de.scrollWidth+' body sw'+document.body.scrollWidth+'\nscreen '+screen.width+'x'+screen.height+' dpr'+devicePixelRatio+' --vw '+(de.style.getPropertyValue('--vw')||'-')+' scrollX '+scrollX+'\n'+a.slice(0,5).map(x=>'r'+f(x[0])+' '+x[1]).join('\n')};
+addEventListener('load',put);setInterval(put,1000);window.visualViewport&&visualViewport.addEventListener('resize',put)}}
 {
 const cv=document.getElementById('c');let x=cv.getContext('2d');const ov=document.getElementById('ov'),
 T=document.getElementById('t'),M=document.getElementById('m'),S=document.getElementById('s'),B=document.getElementById('best'),HI=document.getElementById('hint');
