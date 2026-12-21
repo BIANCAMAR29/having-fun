@@ -11613,7 +11613,7 @@ function lqBack(off){lqOn={};lqN=lq_nav();{const d=(window.nvDate?new Date(windo
 const LQS=1.6;let LQVW=W;
 function lqStrip(off){const o=off*1.6,S=LQS;LQVW=W/S;x.save();x.translate(0,500);x.scale(S,S);x.translate(0,-500);const n0=nlQ.length,T=x.getTransform();
   for(let k=-1;k<2;k++){const base=k*LQP-wrap(o,LQP);if(base>LQVW+20||base+LQP<-20)continue;
-    lqGround(base);
+    lqB=base;lqGround(base);
     for(const[lx,w,key,fn]of LQLAY){const px=base+lx;if(px>LQVW+40||px+w<-40)continue;fn(px,490);if(px+w*.5>40&&px+w*.5<LQVW-40)lqOn[key]=true}
     lqLamps(base);lqTraffic(base);lqRoadEnds(base)}
   lqCaravana(o);
@@ -11704,7 +11704,8 @@ function lqStool(sx,by,c){x.fillStyle=c||'#f2c21b';x.fillRect(sx-2.4,by-11,4.8,1
 function lqBox(px,by,w,h,c,band,bc){nlBox(px,by-h,w,h,c);if(band){nlBox(px-1,by-h-band,w+2,band,bc||c)}x.fillStyle='#00000018';x.fillRect(px,by-3,w,3)}
 // an opening of a kiosko: dark inside by day; at night lit in colour, with what's inside (counter, stools) drawn on top in silhouette
 // an open counter: with no custom inside, one or two people work behind a counter (night: dark silhouettes inside the lit opening)
-function lqStaff(ox,oy,w,h){const k=Math.abs(Math.round(ox*7+w*13))%97,n=w>44?2:1;return m=>{for(let j=0;j<n;j++)lqPin(ox+w*(n===1?.5:(j?.72:.3))+(k%5-2),oy+h-3,k+j*3,m);x.fillStyle=m?'#2a1e22':'#e8dcc8';x.fillRect(ox,oy+h-5,w,5);x.fillStyle=m?'#2a1e22':'#b8a890';x.fillRect(ox,oy+h-5,w,1.2)}}
+let lqB=0;
+function lqStaff(ox,oy,w,h){const k=Math.abs(Math.round(ox-lqB)*7+Math.round(w*13))%97,n=w>44?2:1;return m=>{for(let j=0;j<n;j++)lqPin(ox+w*(n===1?.5:(j?.72:.3))+(k%5-2),oy+h-3,k+j*3,m);x.fillStyle=m?'#2a1e22':'#e8dcc8';x.fillRect(ox,oy+h-5,w,5);x.fillStyle=m?'#2a1e22':'#b8a890';x.fillRect(ox,oy+h-5,w,1.2)}}
 function lqOpen(ox,oy,w,h,nc,inside){if(!inside&&w>=18&&h>=18)inside=lqStaff(ox,oy,w,h);x.fillStyle='#3a302c';x.fillRect(ox,oy,w,h);x.fillStyle='#5a4a40';x.fillRect(ox,oy,w,2);if(inside)inside(0);
   nlLit(()=>{const g=x.createLinearGradient(0,oy,0,oy+h);g.addColorStop(0,nc[0]);g.addColorStop(1,nc[1]||nc[0]);x.fillStyle=g;x.fillRect(ox,oy,w,h);if(inside)inside(1)})}
 function lqWin(wx,wy,w,h,k,c,tr){if(tr){x.fillStyle=tr;x.fillRect(wx-1,wy-1,w+2,h+2)}x.fillStyle=c||'#4a5a62';x.fillRect(wx,wy,w,h);x.fillStyle='#ffffff30';x.fillRect(wx,wy,w*.3,h);
