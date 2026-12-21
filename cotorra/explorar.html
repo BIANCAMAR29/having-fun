@@ -1468,7 +1468,7 @@ function nv_coquito(px,ty,i,o){const SK=nc(o.sk),SL=nc(o.c),shx=px-.4,shy=ty+1.6
   x.restore();x.lineCap='butt'}
 // ── the coquí dorado hidden in every map: once in a while it sits on something near the ground between two palms.
 // Fly down low over it to find it: it counts in the album (one per map) and gives 3 points.
-const HCQ_P={yunque:'hoja',sanjuan:'maceta',caguas:'maceta',culebra:'concha',camuy:'roca',biobay:'mangle',ponce:'hidrante',rincon:'tabla',distrito:'cono',mayaguez:'mango',arecibo:'uva'},
+const HCQ_P={yunque:'hoja',sanjuan:'maceta',caguas:'maceta',culebra:'concha',camuy:'roca',biobay:'mangle',ponce:'hidrante',rincon:'tabla',distrito:'cono',mayaguez:'mango',arecibo:'uva',sabanera:'bromelia'},
   HCQ_HINT=['¿Y ese brillito allá abajo? 👀✨','Algo dorado brilla cerca del piso… 👀','Psst… mira abajo. ¿Eso brilla? ✨'],
   HCQ_FOUND=['¡Te encontré, coquí dorado! 🌟','¡Coquí dorado! Escondío como mi ex 😂🌟','¡Co-quí! …en oro de 14 kilates 🌟💚','¡Que nadie le diga a LUMA, que lo ponen a dar luz! 😂🌟','¡Un coquí DORADO! Pa\'l álbum, mi amor 📖🌟'];
 function hcqStep(){if(hcqG!==gameN){hcqG=gameN;hcq=null;hcqRoll=Math.random()<(PG.alb['cdor_'+place]?.3:.5);hcqAt=5+(Math.random()*18|0);rcSaid=false}
@@ -1508,6 +1508,10 @@ function hcqProp(k,px,py){x.lineCap='round';
     x.fillStyle=nc('#ffffff');x.fillRect(-.6,-24,1.2,24);x.fillStyle=nc('#ff8a3a');x.fillRect(-4,-9,8,2);x.restore();x.fillStyle=nc('#e8d8a8');x.beginPath();x.ellipse(px,py,8,2,0,0,7);x.fill();return[px-2.8,py-25]}
   if(k==='cono'){x.fillStyle=nc('#ff7a1a');x.beginPath();x.moveTo(px-2,py-16);x.lineTo(px+2,py-16);x.lineTo(px+6,py-2);x.lineTo(px-6,py-2);x.closePath();x.fill();
     x.fillStyle=nc('#ffffff');x.beginPath();x.moveTo(px-3.6,py-10);x.lineTo(px+3.6,py-10);x.lineTo(px+4.4,py-7);x.lineTo(px-4.4,py-7);x.closePath();x.fill();x.fillStyle=nc('#3a3a40');x.fillRect(px-8,py-2,16,2);return[px,py-16.6]}
+  if(k==='bromelia'){x.fillStyle=nc('#ecebe4');x.beginPath();x.ellipse(px,py-.6,13,2.6,0,0,7);x.fill();x.fillStyle=nc('#c8c6bc');x.beginPath();x.ellipse(px,py+.6,13,1.4,0,0,Math.PI);x.fill();
+    for(const[a,l,c]of[[-1.25,13,'#b8862a'],[1.25,13,'#b8862a'],[-.85,16,'#d89a30'],[.85,16,'#d89a30'],[-.45,18,'#e8b040'],[.45,18,'#e8b040'],[-.15,15,'#d0602a'],[.15,15,'#d0602a']]){const ex=px+Math.sin(a)*l,ey=py-2-Math.cos(a)*l,nx=Math.cos(a)*1.8,ny=Math.sin(a)*1.8;
+      x.fillStyle=nc(c);x.beginPath();x.moveTo(px-nx,py-2-ny);x.quadraticCurveTo((px+ex)/2-nx*.6,(py-2+ey)/2-ny*.6,ex,ey);x.quadraticCurveTo((px+ex)/2+nx*.6,(py-2+ey)/2+ny*.6,px+nx,py-2+ny);x.closePath();x.fill()}
+    x.fillStyle=nc('#c8402a');x.beginPath();x.ellipse(px,py-5,2.4,3,0,0,7);x.fill();return[px+1,py-9]}
   if(k==='mango'){const mg=x.createLinearGradient(px-6,py-10,px+6,py);mg.addColorStop(0,nc('#e8343a'));mg.addColorStop(.5,nc('#ff9a30'));mg.addColorStop(1,nc('#ffd23d'));x.fillStyle=mg;x.beginPath();x.ellipse(px,py-5,8,5.4,.15,0,7);x.fill();
     x.fillStyle=nc('#2f9e44');x.beginPath();x.moveTo(px+6,py-9);x.quadraticCurveTo(px+12,py-14,px+15,py-9);x.quadraticCurveTo(px+10,py-7,px+6,py-9);x.fill();return[px-1,py-10.2]}
   // uva playa: round leathery sea-grape leaves, a little bunch of grapes
@@ -2712,9 +2716,13 @@ function sbBuzon(bx,by,c){if(bx<-20||bx>W+20)return;nlBox(bx-.8,by-12,1.6,12,'#5
 function sbBolardos(x0,x1,by,step){const n=Math.floor((x1-x0)/step);x.strokeStyle='#f2c81e';x.lineWidth=1;x.beginPath();for(let i=0;i<n;i++){const a=x0+i*step,b=a+step;x.moveTo(a,by-9);x.quadraticCurveTo((a+b)/2,by-3+Math.sin(t/40+i)*.6,b,by-9)}x.stroke();
   for(let i=0;i<=n;i++){const bx=x0+i*step;if(bx<-10||bx>W+10)continue;nlBox(bx-1.3,by-12,2.6,12,'#1d4a34');x.fillStyle='#2f6a4c';x.fillRect(bx-1.3,by-12,.8,12);x.fillStyle='#1d4a34';x.beginPath();x.arc(bx,by-12,1.6,Math.PI,0);x.fill();x.fillStyle='#f2c81e';x.fillRect(bx-1.3,by-10,2.6,.8)}}
 // ---- built things
-function sbWin(wx,wy,w,h,k,tr,sh){x.fillStyle=tr||'#f6f2ea';x.fillRect(wx-1.2,wy-1.2,w+2.4,h+2.4);x.fillStyle='#8aa2ac';x.fillRect(wx,wy,w,h);x.fillStyle='#c9d4d8';for(let yy=wy+1;yy<wy+h;yy+=2)x.fillRect(wx,yy,w,.8);x.fillStyle='#ffffff60';x.fillRect(wx,wy,w*.35,h);
-  if(sh){x.fillStyle=sh;x.fillRect(wx-1.2-w*.5,wy-1.2,w*.5,h+2.4);x.fillRect(wx+w+1.2,wy-1.2,w*.5,h+2.4);x.fillStyle='#00000026';for(let yy=wy;yy<wy+h;yy+=1.8){x.fillRect(wx-1.2-w*.5,yy,w*.5,.6);x.fillRect(wx+w+1.2,yy,w*.5,.6)}}
-  if(hash(k*7.31+.4)<.66)nlLit(()=>{x.fillStyle=hash(k*3.1)<.5?'#ffd98a':'#ffe7b0';x.fillRect(wx,wy,w,h);x.fillStyle='#b8823a';for(let yy=wy+1;yy<wy+h;yy+=2)x.fillRect(wx,yy,w,.6)})}
+// a Sabanera window: the ventana Miami (white aluminium louvres in a white frame, split down the middle, a white sill under it)
+// with its reja (simple iron grille: bars and one rail) in the colour sh (white sh means the usual black reja)
+function sbWin(wx,wy,w,h,k,tr,sh){x.fillStyle=tr||'#f6f2ea';x.fillRect(wx-1.2,wy-1.2,w+2.4,h+2.4);x.fillStyle='#5e7078';x.fillRect(wx,wy,w,h);x.fillStyle='#e6eae6';for(let yy=wy+.5;yy<wy+h;yy+=1.9)x.fillRect(wx,yy,w,1.1);
+  x.fillStyle='#00000030';x.fillRect(wx+w/2-.3,wy,.6,h);x.fillStyle='#ffffff40';x.fillRect(wx,wy,w*.3,h);x.fillStyle=tr||'#f6f2ea';x.fillRect(wx-2.2,wy+h+1,w+4.4,1.4);x.fillStyle='#00000020';x.fillRect(wx-2.2,wy+h+2.4,w+4.4,.5);
+  const rj=sh?(sh==='#ffffff'?'#55585c':sh):null,nb=Math.max(2,Math.round(w/4.4)),rb=()=>{for(let i=0;i<nb;i++)x.fillRect(wx+w*(i+.5)/nb-.25,wy-.4,.5,h+.8);x.fillRect(wx-.4,wy+h*.5-.25,w+.8,.5)};
+  if(rj){x.fillStyle=rj;rb()}
+  if(hash(k*7.31+.4)<.66)nlLit(()=>{x.fillStyle=hash(k*3.1)<.5?'#ffd98a':'#ffe7b0';x.fillRect(wx,wy,w,h);x.fillStyle='#b8823a';for(let yy=wy+1;yy<wy+h;yy+=1.9)x.fillRect(wx,yy,w,.6);if(rj){x.fillStyle='#4a3a28';rb()}})}
 function sbDoor(dx,by,w,h,c){x.fillStyle='#f6f2ea';x.fillRect(dx-1.2,by-h-1.2,w+2.4,h+1.2);x.fillStyle=c;x.fillRect(dx,by-h,w,h);x.fillStyle='#00000030';x.fillRect(dx+w/2-.3,by-h,.6,h);
   x.fillStyle='#a8c4d0';x.fillRect(dx+1.4,by-h+2,w/2-2.6,h*.45);x.fillRect(dx+w/2+1.2,by-h+2,w/2-2.6,h*.45);x.fillStyle='#e8c24a';x.fillRect(dx+w/2-1.6,by-h*.45,.8,1.6);x.fillRect(dx+w/2+.8,by-h*.45,.8,1.6);
   if(sbN){x.strokeStyle='#2a7a3a';x.lineWidth=2;x.beginPath();x.arc(dx+w/2,by-h+h*.32,3,0,7);x.stroke();x.fillStyle='#d42a2e';x.beginPath();x.moveTo(dx+w/2,by-h+h*.32+2.6);x.lineTo(dx+w/2-2,by-h+h*.32+5);x.lineTo(dx+w/2+2,by-h+h*.32+5);x.fill()}
@@ -2759,17 +2767,28 @@ function sbCasa(px,by,P){if(px>W+30||px+P.w<-30)return;const w=P.w,H=P.h||32,top
   if(P.cp){const[a,cw]=P.cp;for(const cx of[a+1.6,a+cw-1.6]){nlBox(px+cx-1.6,top+2,3.2,H-2,'#fbf8f2');x.fillStyle='#ddd6c8';x.fillRect(px+cx+.8,top+2,.8,H-2)}}
   for(const bx of P.bask||[])sbCanasta(px+bx,top+3,bx);
   if(P.pl&&P.po)sbBulbs(px+P.po[0]+2,px+P.po[1]-2,top+6.4,k0+2,['#ffe8a0','#fff4c8','#ffd890']);
-  // the roof: a red-tile hip roof, rows of tiles, white fascia and the shadow under the eaves
+  // the roof: a coral clay-tile hip roof drawn flat and clean (lit side, shaded hip), white fascia and the shadow under the eaves
   const L=px+rh*1.25,R=px+w-rh*1.25;sbF(rc,()=>{x.moveTo(px-ov,top+2);x.lineTo(px+w+ov,top+2);x.lineTo(R,top-rh);x.lineTo(L,top-rh);x.closePath()});
-  x.fillStyle='#00000022';for(let yy=top-rh+3.5;yy<top+1;yy+=3.5){const q=(yy-(top-rh))/(rh+2),l=L+(px-ov-L)*q,r=R+(px+w+ov-R)*q;x.fillRect(l,yy,r-l,.8)}
   x.fillStyle='#00000026';x.beginPath();x.moveTo(px+w+ov,top+2);x.lineTo(R,top-rh);x.lineTo(R-4,top+2);x.fill();x.fillStyle='#ffffff26';x.beginPath();x.moveTo(px-ov,top+2);x.lineTo(L,top-rh);x.lineTo(L+3,top-rh);x.lineTo(px-ov+5,top+2);x.fill();
   x.fillStyle='#e8885a';x.fillRect(L,top-rh,R-L,1.4);x.fillStyle='#f6f2ea';x.fillRect(px-ov,top+1.4,w+ov*2,2);x.fillStyle='#00000028';x.fillRect(px,top+3.4,w,1.6);
+  if(P.ge){const[a,b]=P.ge,x0=px+a-ov*.6,x1=px+b+ov*.6,cx=(x0+x1)/2,ap=top-rh-3;x.fillStyle='#0000001c';x.fillRect(px+b,top+2,2.4,H-5.5);
+    sbF(P.c,()=>{x.moveTo(x0+1,top+2);x.lineTo(cx,ap+1.4);x.lineTo(x1-1,top+2);x.closePath()});x.fillStyle='#00000014';x.beginPath();x.moveTo(cx,ap+1.4);x.lineTo(x1-1,top+2);x.lineTo(cx,top+2);x.fill();
+    x.strokeStyle='#00000022';x.lineWidth=2.4;x.beginPath();x.moveTo(x0+4.4,top+2);x.lineTo(cx,ap+5.6);x.lineTo(x1-4.4,top+2);x.stroke();
+    x.strokeStyle='#f6f2ea';x.lineWidth=2.4;x.beginPath();x.moveTo(x0+.4,top+2.4);x.lineTo(cx,ap+2.4);x.lineTo(x1-.4,top+2.4);x.stroke();
+    x.strokeStyle=rc;x.lineWidth=2.8;x.beginPath();x.moveTo(x0-3.6,top+4);x.lineTo(cx,ap);x.lineTo(x1+3.6,top+4);x.stroke();x.strokeStyle='#00000030';x.lineWidth=.8;x.stroke();
+    x.fillStyle='#f6f2ea';x.fillRect(x0+2,top+1.2,x1-x0-4,1.6);
+    const oy=(ap+top)/2+2.6;x.fillStyle='#f6f2ea';x.beginPath();x.ellipse(cx,oy,3.6,4.8,0,0,7);x.fill();x.fillStyle='#6e828c';x.beginPath();x.ellipse(cx,oy,2.5,3.7,0,0,7);x.fill();
+    x.fillStyle='#e6eae6';for(let yy=oy-3;yy<oy+3.4;yy+=1.5){const hw=2.5*Math.sqrt(Math.max(0,1-((yy+.35-oy)/3.7)**2));x.fillRect(cx-hw,yy,hw*2,.8)}}
   if(P.gab){const[gx,gw]=P.gab,cx=px+gx,ap=top-rh-4;
-    sbF(P.c,()=>{x.moveTo(cx-gw/2,top+2);x.lineTo(cx,ap);x.lineTo(cx+gw/2,top+2);x.closePath()});x.fillStyle='#00000014';x.beginPath();x.moveTo(cx,ap);x.lineTo(cx+gw/2,top+2);x.lineTo(cx,top+2);x.fill();
-    x.strokeStyle='#f6f2ea';x.lineWidth=1.6;x.beginPath();x.moveTo(cx-gw/2+2,top+1.6);x.lineTo(cx,ap+2.4);x.lineTo(cx+gw/2-2,top+1.6);x.stroke();
-    x.strokeStyle=rc;x.lineWidth=3;x.beginPath();x.moveTo(cx-gw/2-4,top+3.6);x.lineTo(cx,ap-.6);x.lineTo(cx+gw/2+4,top+3.6);x.stroke();x.strokeStyle='#00000030';x.lineWidth=.8;x.stroke();
-    const oy=(ap+top)/2+2.5,orr=Math.min(5.5,(top-ap)*.22);x.fillStyle='#f6f2ea';x.beginPath();x.arc(cx,oy,orr+1.4,0,7);x.fill();x.fillStyle='#7a94a0';x.beginPath();x.arc(cx,oy,orr,0,7);x.fill();
-    nlLit(()=>{x.fillStyle='#ffe0a0';x.beginPath();x.arc(cx,oy,orr,0,7);x.fill()});x.strokeStyle='#f6f2ea';x.lineWidth=.8;x.beginPath();x.moveTo(cx-orr,oy);x.lineTo(cx+orr,oy);x.moveTo(cx,oy-orr);x.lineTo(cx,oy+orr);x.stroke()}
+    sbF(P.og?'#e4e0d8':P.c,()=>{x.moveTo(cx-gw/2,top+2);x.lineTo(cx,ap);x.lineTo(cx+gw/2,top+2);x.closePath()});x.fillStyle='#00000014';x.beginPath();x.moveTo(cx,ap);x.lineTo(cx+gw/2,top+2);x.lineTo(cx,top+2);x.fill();
+    if(P.og){x.fillStyle='#0000001a';x.beginPath();x.moveTo(cx-gw/2+4,top+2);x.lineTo(cx,ap+6);x.lineTo(cx+gw/2-4,top+2);x.closePath();x.fill();x.strokeStyle='#c8c4bc';x.lineWidth=.7;x.beginPath();for(let i=1;i<6;i++){x.moveTo(cx,ap+3);x.lineTo(cx-gw/2+4+(gw-8)*i/6,top+2)}x.stroke()}
+    // el triángulo: the soffit's shadow on the face, the deep white fascia (the trim every Sabanera gable has), the coral tile rake on top
+    x.strokeStyle='#00000022';x.lineWidth=2.4;x.beginPath();x.moveTo(cx-gw/2+3.4,top+2);x.lineTo(cx,ap+4.6);x.lineTo(cx+gw/2-3.4,top+2);x.stroke();
+    x.strokeStyle='#f6f2ea';x.lineWidth=2.4;x.beginPath();x.moveTo(cx-gw/2-.6,top+2.4);x.lineTo(cx,ap+1.6);x.lineTo(cx+gw/2+.6,top+2.4);x.stroke();
+    x.strokeStyle=rc;x.lineWidth=2.8;x.beginPath();x.moveTo(cx-gw/2-4.6,top+4);x.lineTo(cx,ap-.8);x.lineTo(cx+gw/2+4.6,top+4);x.stroke();x.strokeStyle='#00000030';x.lineWidth=.8;x.stroke();
+    x.fillStyle='#f6f2ea';x.fillRect(cx-gw/2+1,top+1.2,gw-2,1.6);
+    if(!P.og){const oy=(ap+top)/2+2.5,orr=Math.min(5.5,(top-ap)*.22);x.fillStyle='#f6f2ea';x.beginPath();x.arc(cx,oy,orr+1.4,0,7);x.fill();x.fillStyle='#7a94a0';x.beginPath();x.arc(cx,oy,orr,0,7);x.fill();
+    nlLit(()=>{x.fillStyle='#ffe0a0';x.beginPath();x.arc(cx,oy,orr,0,7);x.fill()});x.strokeStyle='#f6f2ea';x.lineWidth=.8;x.beginPath();x.moveTo(cx-orr,oy);x.lineTo(cx+orr,oy);x.moveTo(cx,oy-orr);x.lineTo(cx,oy+orr);x.stroke()}}
   if(P.door){const lx=px+P.door[0]+13,ly=top+10;x.fillStyle='#3a3a3a';x.fillRect(lx-1,ly-2,2,4);x.fillStyle='#f4ecc8';x.fillRect(lx-.8,ly-1,1.6,2.4);nlGlow(lx,ly,22,'#ffd890')}
   if(sbN)sbBulbs(px-ov,px+w+ov,top+3.4,k0)}
 // a string of Christmas bulbs along an eave
@@ -2821,8 +2840,8 @@ function sbSataTiti(cx,by){const tw=Math.sin(t/17)>.85?1:0,wg=Math.sin(t/5)*1.2;
   x.fillStyle='#ecd2a8';x.beginPath();sbE(3.6,1.4,2,.8);x.fill();x.fillStyle='#1a1a1a';x.beginPath();x.arc(5.4,.5,.6,0,7);x.arc(1.4,-.4,.55,0,7);x.fill();
   x.fillStyle='#c8904e';x.beginPath();x.moveTo(-2,-1.4);x.lineTo(-2.6-tw*.6,-6.4);x.lineTo(-.2,-2.2);x.moveTo(.2,-2);x.lineTo(.8,-6.8+tw*.4);x.lineTo(2,-1.6);x.fill();x.fillStyle='#e8b4a0';x.beginPath();x.moveTo(.5,-2.2);x.lineTo(.9,-5.2);x.lineTo(1.5,-2);x.fill();x.restore()}
 // a red-tile hip roof over [x0,x1] whose eave sits at y, rh tall (rows of tiles, light and shadow sides, white fascia)
-function sbRoof(x0,x1,y,rh,rc){const L=x0+rh*1.25,R=x1-rh*1.25;sbF(rc||'#c8643c',()=>{x.moveTo(x0,y);x.lineTo(x1,y);x.lineTo(R,y-rh);x.lineTo(L,y-rh);x.closePath()});
-  x.fillStyle='#00000022';for(let yy=y-rh+3.5;yy<y-1;yy+=3.5){const q=(yy-(y-rh))/rh,l=L+(x0-L)*q,r=R+(x1-R)*q;x.fillRect(l,yy,r-l,.8)}
+function sbRoof(x0,x1,y,rh,rc,fl){const L=x0+rh*1.25,R=x1-rh*1.25;sbF(rc||'#c8643c',()=>{x.moveTo(x0,y);x.lineTo(x1,y);x.lineTo(R,y-rh);x.lineTo(L,y-rh);x.closePath()});
+  x.fillStyle='#00000022';if(!fl)for(let yy=y-rh+3.5;yy<y-1;yy+=3.5){const q=(yy-(y-rh))/rh,l=L+(x0-L)*q,r=R+(x1-R)*q;x.fillRect(l,yy,r-l,.8)}
   x.fillStyle='#00000026';x.beginPath();x.moveTo(x1,y);x.lineTo(R,y-rh);x.lineTo(R-4,y);x.fill();x.fillStyle='#ffffff26';x.beginPath();x.moveTo(x0,y);x.lineTo(L,y-rh);x.lineTo(L+3,y-rh);x.lineTo(x0+5,y);x.fill();
   x.fillStyle='#e8885a';x.fillRect(L,y-rh,R-L,1.4);x.fillStyle='#f6f2ea';x.fillRect(x0,y-.6,x1-x0,2);x.fillStyle='#00000028';x.fillRect(x0+4,y+1.4,x1-x0-8,1.6)}
 // a terracotta pot (the red and orange planters at the entrance) with a bromelia or a little shrub
@@ -3085,7 +3104,7 @@ function sbParque(px,by){const G=by-4;sbFlamb(px+30,G,.85,24);sbPetals(px+30,G,.
 // ---- the casitas, with her own: the mint-green house with the bromelia beds, the little garden lights, her blue Lexus convertible and the silver MINI;
 // Stormy watching from the porch and Mushu asleep on the carport roof (el perro de Titi lives next door now, at Titi's house)
 function sbCasaMenta(px,by){const G=by-4;sbFlamb(px+278,G,.8,25);sbPetals(px+278,G,.8,25);
-  sbCasa(px+20,G,{w:210,h:34,c:'#b8e0c8',d:'#98c4aa',r:'#c8503c',t:'#ffffff',k:3,gab:[130,46],po:[100,160],cols:[104,156],win:[[20,14],[60,14],[176,14]],door:[124,'#ffffff'],sh:'#ffffff',bask:[112,148]});
+  sbCasa(px+20,G,{w:210,h:34,c:'#b8e0c8',d:'#98c4aa',r:'#c8503c',t:'#ffffff',k:3,gab:[130,46],og:1,po:[100,160],cols:[104,156],win:[[20,14],[60,14],[176,14]],door:[124,'#ffffff'],sh:'#ffffff',bask:[112,148]});
   // driveway, bromelia beds with white pebbles and the garden lights, the MINI and the Lexus convertible parked, the amapola hedge
   x.fillStyle='#d4d0c4';x.beginPath();x.moveTo(px+14,G);x.lineTo(px+96,G);x.lineTo(px+102,G+4);x.lineTo(px+8,G+4);x.fill();sbLux('mini',px+32,G+1.6,1,.92,'#c4c8cc');sbLux('lexc',px+72,G+2.4,1,.88,'#2a5ac0');
   sbBush(px+244,G,9,'#2f7a34','#4f9a40',{n:5,s:71,c:'#d8302a',r:2.2});sbBush(px+262,G,8,'#2f7a34','#4f9a40',{n:4,s:83,c:'#d8302a',r:2.2});
@@ -3099,7 +3118,7 @@ function sbSalmon(px,by){const G=by-4;sbCasa(px+10,G,{w:200,h:32,c:'#f4b49a',d:'
   sbCarportWing(px+218,78,G,{c:'#f4b49a',r:'#c8643c',car:['#f2f2ee',1]});sbDrive(px+220,px+294,G,10);sbRocas(px+22,px+200,G+1.4,1);
   sbBush(px+318,G,10,'#3f8a3a','#5fa848',{n:4,s:51,c:'#ff5aa0'});sbBuzon(px+6,G+2)}
 function sbFlambSolo(px,by){const G=by-4;sbFlamb(px+70,G,1.2,30);sbPetals(px+70,G,1.2,30);x.fillStyle='#e8402a';for(let i=0;i<14;i++){const u=hash(i*3.7+.5)*110-55;x.beginPath();x.ellipse(px+70+u,G+1+hash(i*1.9)*3,1.6,.9,i,0,7);x.fill()}}
-function sbCrema(px,by){const G=by-4;sbCasa(px+20,G,{w:190,h:32,c:'#f6e6a6',d:'#dcc884',r:'#c8503c',t:'#ffffff',k:7,po:[96,150],cols:[100,146],win:[[20,14],[58,14],[164,14]],door:[118,'#2f6a8a'],sh:'#ffffff',ham:[104,142]});
+function sbCrema(px,by){const G=by-4;sbCasa(px+20,G,{w:190,h:32,c:'#f6e6a6',d:'#dcc884',r:'#c8503c',t:'#ffffff',k:7,ge:[0,78],po:[96,150],cols:[100,146],win:[[20,14],[58,14],[164,14]],door:[118,'#2f6a8a'],sh:'#ffffff',ham:[104,142]});
   // a trinitaria spilling over the wall, and a red car parked
   sbF('#3f8a3a',()=>{sbE(px+16,G-30,14,10);sbE(px+8,G-18,10,12)});x.fillStyle='#d8308a';x.beginPath();for(let i=0;i<9;i++){const u=hash(i*5.3+7)*26-13,v=hash(i*2.9+1)*24;sbE(px+12+u,G-36+v,3,2.2)}x.fill();
   sbDrive(px+204,px+246,G,8);sbRocas(px+24,px+92,G+1.4,7);sbLux('cay',px+225,G+2,1,.8,'#c82a2a')}
@@ -3150,12 +3169,18 @@ function sbArchDoor(dx,by,w,h,c){const r=w/2,sp=by-h+r;x.fillStyle='#f6f2ea';x.b
 function sbCarportWing(cx0,w,G,P){if(cx0>W+30||cx0+w<-30)return;const H=28,top=G-H;x.fillStyle='#00000030';x.fillRect(cx0,top+2,w,H-2);x.fillStyle=P.c;x.fillRect(cx0+4,top+2,w-8,H-10);x.fillStyle='#00000038';x.fillRect(cx0+4,top+2,w-8,H-10);
   x.fillStyle='#cfc8b8';x.fillRect(cx0,G-2,w,2);if(P.car)sbCar(cx0+w/2,G-1,P.car[0],P.car[1]);
   for(const q of[cx0+1.6,cx0+w/2,cx0+w-1.6]){nlBox(q-1.6,top+2,3.2,H-2,'#fbf8f2');x.fillStyle='#ddd6c8';x.fillRect(q+.8,top+2,.8,H-2)}
-  sbRoof(cx0-5,cx0+w+5,top+2,15,P.r);const cx=cx0+w/2,ap=top-14;sbF(P.c,()=>{x.moveTo(cx-17,top+2);x.lineTo(cx,ap);x.lineTo(cx+17,top+2);x.closePath()});
-  x.strokeStyle=P.r;x.lineWidth=2.6;x.beginPath();x.moveTo(cx-20,top+3.4);x.lineTo(cx,ap-.6);x.lineTo(cx+20,top+3.4);x.stroke();x.fillStyle='#f6f2ea';x.beginPath();x.arc(cx,top-4,3.4,0,7);x.fill();x.fillStyle='#7a94a0';x.beginPath();x.arc(cx,top-4,2.4,0,7);x.fill();
+  sbRoof(cx0-5,cx0+w+5,top+2,15,P.r,1);const cx=cx0+w/2,ap=top-14;sbF(P.c,()=>{x.moveTo(cx-17,top+2);x.lineTo(cx,ap);x.lineTo(cx+17,top+2);x.closePath()});
+  x.strokeStyle='#f6f2ea';x.lineWidth=1.8;x.beginPath();x.moveTo(cx-17.4,top+2.4);x.lineTo(cx,ap+1.2);x.lineTo(cx+17.4,top+2.4);x.stroke();x.strokeStyle=P.r;x.lineWidth=2.6;x.beginPath();x.moveTo(cx-20,top+3.4);x.lineTo(cx,ap-.6);x.lineTo(cx+20,top+3.4);x.stroke();x.fillStyle='#f6f2ea';x.beginPath();x.arc(cx,top-4,3.4,0,7);x.fill();x.fillStyle='#7a94a0';x.beginPath();x.arc(cx,top-4,2.4,0,7);x.fill();
   x.strokeStyle='#f6f2ea';x.lineWidth=.6;x.beginPath();x.moveTo(cx-2.4,top-4);x.lineTo(cx+2.4,top-4);x.moveTo(cx,top-6.4);x.lineTo(cx,top-1.6);x.stroke();if(sbN)sbBulbs(cx0-5,cx0+w+5,top+3.4,6)}
-// model (b)'s big modern flat-roof carport: a thin white slab on slim square posts, a white back wall; red and green LED strips at Christmas
+// model (b)'s big marquesina (the listing photo of the white house): a white gable roof on slim square posts; from the street you see
+// its open triangle, the white underside with the rafters in shade, the white tie beam; a white back wall; red and green LED strips at Christmas
 function sbFlatCarport(cx0,w,G){if(cx0>W+30||cx0+w<-30)return;const top=G-30;x.fillStyle='#e8e6e0';x.fillRect(cx0+4,top+4,w-8,26);x.fillStyle='#00000030';x.fillRect(cx0+4,top+4,w-8,26);x.fillStyle='#d8d6d0';x.fillRect(cx0+10,G-20,14,16);x.fillRect(cx0+30,G-20,14,16);
   x.fillStyle='#cfc8b8';x.fillRect(cx0,G-2,w,2);for(const q of[cx0+3,cx0+w-3]){nlBox(q-2,top+4,4,26,'#fbfaf6');x.fillStyle='#dcdad4';x.fillRect(q+1,top+4,1,26)}
+  {const cx=cx0+w/2,ap=top-19;sbF('#fbfaf6',()=>{x.moveTo(cx0-7,top+4);x.lineTo(cx,ap-2.4);x.lineTo(cx0+w+7,top+4);x.closePath()});
+    x.fillStyle='#d2d0ca';x.beginPath();x.moveTo(cx0+2,top+1);x.lineTo(cx,ap+3.4);x.lineTo(cx0+w-2,top+1);x.closePath();x.fill();
+    x.fillStyle='#00000016';x.beginPath();x.moveTo(cx,ap+3.4);x.lineTo(cx0+w-2,top+1);x.lineTo(cx,top+1);x.closePath();x.fill();
+    x.strokeStyle='#bcbab4';x.lineWidth=.6;x.beginPath();for(let i=1;i<5;i++){x.moveTo(cx,ap+3.4);x.lineTo(cx0+2+(w-4)*i/5,top+1)}x.stroke();
+    x.strokeStyle='#00000024';x.lineWidth=1;x.beginPath();x.moveTo(cx0-7,top+4.6);x.lineTo(cx,ap-1.8);x.lineTo(cx0+w+7,top+4.6);x.stroke()}
   nlBox(cx0-4,top,w+8,4.6,'#fbfaf6');x.fillStyle='#dcdad4';x.fillRect(cx0-4,top+3.4,w+8,1.2);x.fillStyle='#00000020';x.fillRect(cx0+4,top+4.6,w-8,2);
   if(sbN)for(const[q,c]of[[cx0+3,'#e8343a'],[cx0+w-3,'#3ab060']]){x.fillStyle=c;x.fillRect(q-.6,top+8,1.2,18);nlLit(()=>{x.fillStyle=c;x.fillRect(q-1,top+8,2,18)});nlGlow(q,top+17,16,c)}}
 // the tennis court next to the basketball courts (the aerial listing photo shows them): green surround, blue court, white lines,
@@ -3193,13 +3218,25 @@ function sbHill(o,R){const Hs=[],Tr=[];
   x.fillStyle='#00000022';x.beginPath();for(const[hx,hy,ww,hh]of Hs)x.rect(hx+ww*.62,hy,ww*.38,hh);x.fill();
   x.fillStyle='#8a9aa0';x.beginPath();for(const[hx,hy,ww,hh,c,q]of Hs){x.rect(hx+ww*.18,hy+hh*.3,ww*.18,hh*.35);if(q>.4)x.rect(hx+ww*.62,hy+hh*.3,ww*.16,hh*.35)}x.fill();
   for(const[rc,lo,hi]of[['#c46a46',0,.7],['#a8583c',.7,1.01]]){x.fillStyle=rc;x.beginPath();for(const[hx,hy,ww,hh,c,q]of Hs){if(q<lo||q>=hi)continue;x.moveTo(hx-.8,hy+.4);x.lineTo(hx+ww*.22,hy-hh*.6);x.lineTo(hx+ww*.78,hy-hh*.6);x.lineTo(hx+ww+.8,hy+.4);x.closePath()}x.fill()}
+  // el triángulo: each casita's front gable standing up from the tile roof, white trim and the stucco face inside
+  const GB=(hx,ww,q)=>hx+ww*(q<.5?.34:.66);
+  x.fillStyle='#f6f2ea';x.beginPath();for(const[hx,hy,ww,hh,c,q]of Hs){const gx=GB(hx,ww,q),g=ww*.2+.4;x.moveTo(gx-g,hy+.5);x.lineTo(gx,hy-hh*.7-.4);x.lineTo(gx+g,hy+.5);x.closePath()}x.fill();
+  x.fillStyle='#ece4d4';x.beginPath();for(const[hx,hy,ww,hh,c,q]of Hs){const gx=GB(hx,ww,q),g=ww*.2-.3;x.moveTo(gx-g,hy+.5);x.lineTo(gx,hy-hh*.7+.4);x.lineTo(gx+g,hy+.5);x.closePath()}x.fill();
   nlLit(()=>{x.fillStyle='#ffd890';for(const[hx,hy,ww,hh,c,q]of Hs){if(q<.25)continue;x.fillRect(hx+ww*.18,hy+hh*.3,ww*.18,hh*.35);if(q>.55)x.fillRect(hx+ww*.62,hy+hh*.3,ww*.16,hh*.35)}
     if(sbN){const C=['#ff4a4a','#4ad06a','#ffd23d','#4aa8ff'];for(const[hx,hy,ww,hh,c,q,k]of Hs){if(q>.72)continue;for(let d=0;d<3;d++){x.fillStyle=C[(k+d)&3];x.fillRect(hx+d*ww*.42-.2,hy-.2,.9,.9)}}}})}
-// a casita up on the hill by the uphill street (small, flat, red-tile hip roof, a door, a window lit at night)
-function sbHillCasa(cx,gy,w,h,c,k){if(cx+w<-30||cx-w>W+30)return;const L=cx-w/2,top=gy-h;nlBox(L,top,w,h,c);x.fillStyle='#00000018';x.fillRect(L+w*.66,top,w*.34,h);
-  x.fillStyle='#7a5a42';x.fillRect(L+w*.62,gy-h*.62,w*.13,h*.62);x.fillStyle='#8aa0a8';x.fillRect(L+w*.16,top+h*.3,w*.22,h*.34);x.fillStyle='#ffffff';x.fillRect(L+w*.16,top+h*.3+h*.17-.3,w*.22,.6);
-  sbF(k===1?'#a8583c':'#c46a46',()=>{x.moveTo(L-2,top+.6);x.lineTo(L+w*.2,top-h*.55);x.lineTo(L+w*.8,top-h*.55);x.lineTo(L+w+2,top+.6);x.closePath()});x.fillStyle='#f6f2ea';x.fillRect(L-2,top,w+4,1);
-  nlLit(()=>{x.fillStyle='#ffd88a';x.fillRect(L+w*.16,top+h*.3,w*.22,h*.34)});if(sbN)sbBulbs(L-2,L+w+2,top+.4,k)}
+// a casita up on the hill by the uphill street: the Sabanera model in small. Stucco walls with the light base band, the porch under the
+// front gable (white trim, coral rake, the little round window), a dark wood door, a Miami window, the flat coral hip roof; lit at night.
+// Three models by k%3: 0 the porch gable, 1 the gable-end (model B), 2 the open gable over the marquesina (the mint house)
+function sbHillCasa(cx,gy,w,h,c,k){if(cx+w<-30||cx-w>W+30)return;const L=cx-w/2,top=gy-h,rc=k===1?'#a8583c':'#c46a46',M=k%3,gx=L+w*(M===1?.25:M===2?.64:.36),gw=w*(M===1?.31:.25),ap=top-h*(M===1?.7:.78),wx=L+w*(M===2?.12:.7),wy=top+h*.3,ww=w*.18,wh=h*.36;
+  nlBox(L,top,w,h,c);x.fillStyle='#00000018';x.fillRect(L+w*.66,top,w*.34,h);x.fillStyle='#f6f2ea';x.fillRect(L,gy-1.4,w,1.4);
+  x.fillStyle='#00000026';x.fillRect(gx-gw*.8,top+1,gw*1.6,h-2.4);x.fillStyle='#6a4a32';x.fillRect(gx-w*.06,gy-h*.62,w*.12,h*.62-1.4);x.fillStyle='#fbf8f2';x.fillRect(gx-gw*.8,top+1,1,h-1.4);x.fillRect(gx+gw*.8-1,top+1,1,h-1.4);
+  x.fillStyle='#f6f2ea';x.fillRect(wx-.6,wy-.6,ww+1.2,wh+1.2);x.fillStyle='#5e7078';x.fillRect(wx,wy,ww,wh);x.fillStyle='#e6eae6';for(let yy=wy+.3;yy<wy+wh;yy+=1.3)x.fillRect(wx,yy,ww,.7);
+  sbF(rc,()=>{x.moveTo(L-2,top+.6);x.lineTo(L+w*.2,top-h*.55);x.lineTo(L+w*.8,top-h*.55);x.lineTo(L+w+2,top+.6);x.closePath()});x.fillStyle='#00000020';x.beginPath();x.moveTo(L+w+2,top+.6);x.lineTo(L+w*.8,top-h*.55);x.lineTo(L+w*.74,top+.6);x.fill();x.fillStyle='#f6f2ea';x.fillRect(L-2,top,w+4,1);
+  sbF(M===2?'#e4e0d8':c,()=>{x.moveTo(gx-gw,top+.8);x.lineTo(gx,ap);x.lineTo(gx+gw,top+.8);x.closePath()});x.fillStyle=M===2?'#00000022':'#00000012';x.beginPath();x.moveTo(gx,ap);x.lineTo(gx+gw,top+.8);x.lineTo(gx,top+.8);x.fill();
+  x.strokeStyle='#f6f2ea';x.lineWidth=.9;x.beginPath();x.moveTo(gx-gw-.4,top+1.1);x.lineTo(gx,ap+.6);x.lineTo(gx+gw+.4,top+1.1);x.stroke();
+  x.strokeStyle=rc;x.lineWidth=1.3;x.beginPath();x.moveTo(gx-gw-1.8,top+1.6);x.lineTo(gx,ap-.5);x.lineTo(gx+gw+1.8,top+1.6);x.stroke();
+  const oy=(ap+top)/2+1;if(M!==2){x.fillStyle='#f6f2ea';x.beginPath();x.arc(gx,oy,1.3,0,7);x.fill();x.fillStyle='#7a94a0';x.beginPath();x.arc(gx,oy,.8,0,7);x.fill()}
+  nlLit(()=>{x.fillStyle='#ffd88a';x.fillRect(wx,wy,ww,wh);if(M!==2){x.beginPath();x.arc(gx,oy,.8,0,7);x.fill()}});if(sbN)sbBulbs(L-2,L+w+2,top+.4,k)}
 // the street-name signs at the corners of the casitas' streets (real streets of Sabanera del Río; strip x of the pole, on the verge)
 const SB_CALLES=[[3866,'CAMINO LOS CAOBOS'],[4244,'CAMINO DEL MANGO'],[4876,'CAMINO DE LOS LIRIOS'],[5596,'CAMINO LAS AZUCENAS']];
 function sbSigns(off){const o=off*1.6;for(const[u,s]of SB_CALLES){const sx=wrap(u-o+100,SBP)-100;if(sx>-50&&sx<W+50)sbCalle(sx,490,s)}}
