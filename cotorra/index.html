@@ -9915,18 +9915,21 @@ function aeCueva(px,by){const A=r=>aeK_abs(px,by,r);
     // (arc3) the left wall slab, lighter where the light reaches it: pitted, mossy at the foot
     aeK_fill(A([298,-6,297,-22,300,-36,306,-44,313,-46,314,-30,312,-14,313,-6]),'#7a7266');x.fillStyle='#5e7a3a';x.fillRect(px+298,by-9,15,2.4);
     x.fillStyle='#5a5448';for(let i=0;i<9;i++)x.fillRect(px+299+hash(i*3.1)*13,by-44+hash(i*5.7)*34,.9,.9);
-    // petroglyphs: pecked light lines, never filled: round faces with dot/ring eyes and small mouths, one with rays, and a spiral
-    x.strokeStyle='#d9d2c4';x.lineWidth=.9;x.fillStyle='#d9d2c4';x.beginPath();x.arc(px+345,by-38,5.2,0,7);x.moveTo(px+343,by-35.5);x.lineTo(px+347,by-35.5);
-    for(let i=0;i<7;i++){const a=-Math.PI*.95+i*Math.PI*.9/6;x.moveTo(px+345+Math.cos(a)*6.4,by-38+Math.sin(a)*6.4);x.lineTo(px+345+Math.cos(a)*8.6,by-38+Math.sin(a)*8.6)}
-    x.moveTo(px+364.5,by-27);x.arc(px+360,by-27,4.5,0,7);x.moveTo(px+359,by-28.5);x.arc(px+358.5,by-28.5,.9,0,7);x.moveTo(px+362.3,by-28.5);x.arc(px+361.6,by-28.5,.9,0,7);x.moveTo(px+358.5,by-25);x.quadraticCurveTo(px+360,by-24,px+361.5,by-25);
-    x.moveTo(px+360,by-22.5);x.lineTo(px+360,by-19);x.moveTo(px+363.5,by-15.5);x.arc(px+360,by-15.5,3.5,0,7);
-    // (arc3) more of them, after the real wall: the smiling round face with dot eyes, the tall oval head with two dots, and one with a striped "body" under it
-    x.moveTo(px+309.6,by-33);x.arc(px+306,by-33,3.6,0,7);x.moveTo(px+304,by-31.6);x.quadraticCurveTo(px+306,by-30,px+308,by-31.6);
-    x.moveTo(px+307.4,by-20);x.ellipse(px+305.4,by-20,2.2,4,0,0,7);
-    x.moveTo(px+346+4.2,by-24);x.ellipse(px+346,by-24,4.2,3.4,0,0,7);x.moveTo(px+342.4,by-24.6);x.lineTo(px+349.6,by-24.6);x.moveTo(px+342.6,by-23);x.lineTo(px+349.4,by-23);
-    x.stroke();x.fillRect(px+343,by-40,1.3,1.3);x.fillRect(px+346,by-40,1.3,1.3);
-    x.fillRect(px+304.6,by-34.6,1,1);x.fillRect(px+306.6,by-34.6,1,1);x.fillRect(px+304.6,by-22,.9,.9);x.fillRect(px+305.6,by-22,.9,.9);
-    x.beginPath();for(let i=0;i<=26;i++){const a=i*.65,r=.4+i*.185;i?x.lineTo(px+346+Math.cos(a)*r,by-16+Math.sin(a)*r):x.moveTo(px+346,by-16)}x.stroke();
+    // (arc4) petroglyphs, after the real Cueva del Indio walls: pecked grooves in the limestone (a dark channel with its lower-right lip catching the
+    // light that falls from the shaft), never filled, never cartoon smiles: round heads with ring eyes and small oval mouths, the rayed "sun" face,
+    // a head with ear loops on a neck and round body, a small head with a two-prong headdress, the tall oval head, the striped body and the spiral
+    {const inc=(fn,lw,dk,lt,o)=>{x.save();x.lineCap=x.lineJoin='round';x.translate(o,o);x.strokeStyle=lt;x.lineWidth=lw*.7;x.beginPath();fn();x.stroke();x.translate(-o,-o);x.strokeStyle=dk;x.lineWidth=lw;x.beginPath();fn();x.stroke();x.restore()},
+      E=(q,y,rx,ry)=>{x.moveTo(px+q+rx,by+y);x.ellipse(px+q,by+y,rx,ry,0,0,Math.PI*2)},L=(a,b,c,d)=>{x.moveTo(px+a,by+b);x.lineTo(px+c,by+d)};
+      inc(()=>{E(345,-38,5.2,5.4);for(let i=0;i<7;i++){const a=-Math.PI*.95+i*Math.PI*.9/6;L(345+Math.cos(a)*6.6,-38+Math.sin(a)*6.8,345+Math.cos(a)*8.8,-38+Math.sin(a)*9)}
+        E(343,-39.3,1.35,1.35);E(347.1,-39.3,1.35,1.35);E(345.05,-35.5,1.5,.8);
+        E(360,-27,4.5,4.7);x.moveTo(px+355.5,by-25.8);x.arc(px+355.5,by-27,1.2,Math.PI*.5,Math.PI*1.5);x.moveTo(px+364.5,by-28.2);x.arc(px+364.5,by-27,1.2,-Math.PI*.5,Math.PI*.5);
+        E(358.3,-28.2,1.05,1.05);E(361.7,-28.2,1.05,1.05);L(358.9,-24.8,361.1,-24.8);L(360,-22.3,360,-19);E(360,-15.5,3.5,3.5);
+        E(306,-33,3.6,3.9);E(304.6,-33.7,.85,.85);E(307.4,-33.7,.85,.85);E(306,-31.1,1,.55);L(304.6,-36.7,303.5,-38.8);L(307.4,-36.7,308.5,-38.8);
+        E(305.4,-20,2.2,4);E(346,-24,4.2,3.4);L(342.4,-24.6,349.6,-24.6);L(342.6,-23,349.4,-23);
+        for(let i=0;i<=26;i++){const a=i*.65,r=.4+i*.185;i?x.lineTo(px+346+Math.cos(a)*r,by-16+Math.sin(a)*r):x.moveTo(px+346,by-16)}},1,'#433e37','#cfc8b8',.45);
+      // the pecked pupils: a dark pit each, a glint on the lit lip
+      for(const[q,y,r]of[[343,-39.3,.55],[347.1,-39.3,.55],[358.3,-28.2,.45],[361.7,-28.2,.45],[304.6,-33.7,.35],[307.4,-33.7,.35],[304.7,-21.4,.45],[306.1,-21.4,.45]]){
+        x.fillStyle='#cfc8b8';x.beginPath();x.arc(px+q+.3,by+y+.3,r,0,7);x.fill();x.fillStyle='#3a352f';x.beginPath();x.arc(px+q,by+y,r,0,7);x.fill()}}
     // (arc3) jagged rim of the mouth: rock teeth hanging over the dark
     x.fillStyle='#a8956a';x.beginPath();for(const[q,y,h]of[[304,-51,4],[309,-55,5],[318,-58,3],[338,-56,4],[345,-58,6],[352,-55,3],[360,-51,5],[366,-43,4]]){x.moveTo(px+q-2,by+y);x.lineTo(px+q,by+y+h);x.lineTo(px+q+2,by+y)}x.fill();
     // the crooked rustic wooden ladder down the shaft
@@ -9968,26 +9971,33 @@ function aeCueva(px,by){const A=r=>aeK_abs(px,by,r);
   nlLit(()=>{x.globalAlpha*=.8;x.fillStyle='#e4ecff';for(let i=0;i<F.length;i++){const[q,yy,r]=F[i];x.beginPath();x.arc(px+q-r*.3,by+yy-r*.3,r*.6,0,7);x.fill()}
     x.globalAlpha*=.6;x.fillStyle='#cfe0ff';for(let i=0;i<7;i++)x.fillRect(px+20+i*36+Math.sin(t/50+i)*2,by-6+hash(i*1.3)*4,7,.8);
     x.globalAlpha=.18;x.fillStyle='#dfe8ff';SPR(26,-12,300,0,40);SPR(236,-12,340,150,30)});
-  // the carved Taíno face in the jungle cliff: calm, heavy-lidded eyes, broad nose, full lips, a fern/moss cap; a half-sun carving at its base
+  // (arc4) the Taíno face in the jungle cliff, now a real petroglyph: a big pecked face on a pale limestone boulder (no sculpted Moai head):
+  // double-ring head under a crown of rays, ear loops, ring eyes with pecked pupils, an oval mouth, a spiral beside it; a half-sun carving at its base
   {const J=A([396,0,397,-40,399,-62]);aeK_jag(J,px+418,by-96,5,7,91);aeK_jag(J,px+452,by-98,5,7,97);aeK_jag(J,px+470,by-70,4,7,103);J.push(px+471,by-30,px+470,by);aeK_poly(J,'#3f6f32');
     x.fillStyle='#4f8a3a';x.beginPath();for(let i=0;i<12;i++)aeK_c(px+402+hash(i*3.9)*64,by-80-hash(i*2.1)*14,4+hash(i*1.1)*3);x.fill();
     for(const c of[0,1]){x.fillStyle=c?'#355f2c':'#5a9a44';x.beginPath();for(let i=0;i<14;i++)if(!!(i%3)==!!c)aeK_e(px+399+(i%2)*64+hash(i*4.5)*5,by-8-i*5.6,2+hash(i*2.2)*2.5,1.6+hash(i*1.3)*1.5,hash(i)*3);x.fill()}
     const fx=px+434,fy=by-46;
     // the rock the head is cut from, then the face itself (smooth oval), shade on the right, a few lichen blotches
     const HD=[fx-18,by,fx-17,fy+10,fx-19,fy-8,fx-17,fy-22,fx-10,fy-31,fx+2,fy-34,fx+12,fy-30,fx+18,fy-20,fx+19,fy-4,fx+17,fy+12,fx+19,by];aeK_poly(HD,'#b5ad9b');
-    x.save();aeK_path(HD);x.clip();x.fillStyle='#c6bfad';x.beginPath();x.ellipse(fx,fy-1,13.5,21,0,0,7);x.fill();
-    x.fillStyle='#a39b88';x.beginPath();x.ellipse(fx+12,fy+2,6,24,0,0,7);x.fill();x.fillStyle='#9e9684';x.fillRect(fx-18,fy+19,36,30);
-    x.fillStyle='#5e5a5026';x.beginPath();for(let i=0;i<7;i++)aeK_e(fx+(i%2?-15:15)+hash(i*3.7)*3,fy-12+hash(i*2.9)*44,1.5+hash(i)*2.5,2.5+hash(i*1.5)*3,0);x.fill();x.restore();
-    // brow ridge, heavy calm lids, broad nose, full closed lips
-    x.fillStyle='#aaa290';x.beginPath();x.ellipse(fx-6,fy-10,5.5,1.6,.08,0,7);x.ellipse(fx+6,fy-10,5.5,1.6,-.08,0,7);x.fill();
-    x.fillStyle='#8f8776';for(const sx of[-1,1]){x.beginPath();x.moveTo(fx+sx*2,fy-7);x.quadraticCurveTo(fx+sx*6,fy-10,fx+sx*10,fy-7);x.quadraticCurveTo(fx+sx*6,fy-5.4,fx+sx*2,fy-7);x.fill()}
-    x.strokeStyle='#5e584c';x.lineWidth=.9;x.beginPath();for(const sx of[-1,1]){x.moveTo(fx+sx*2,fy-7);x.quadraticCurveTo(fx+sx*6,fy-9.6,fx+sx*10,fy-7)}x.stroke();
-    x.fillStyle='#b0a894';x.beginPath();x.moveTo(fx-1.6,fy-8);x.lineTo(fx+1.6,fy-8);x.lineTo(fx+4.8,fy+3);x.quadraticCurveTo(fx,fy+5.5,fx-4.8,fy+3);x.fill();
-    x.fillStyle='#958d7b';x.beginPath();x.moveTo(fx+1.4,fy-7);x.lineTo(fx+4.8,fy+3);x.lineTo(fx+2,fy+3.4);x.fill();
-    x.fillStyle='#4e483e';x.beginPath();x.ellipse(fx-2.2,fy+3,1.2,.8,0,0,7);x.ellipse(fx+2.2,fy+3,1.2,.8,0,0,7);x.fill();
-    x.fillStyle='#ada591';x.beginPath();x.ellipse(fx,fy+8.5,5.6,1.7,0,Math.PI,0);x.fill();x.beginPath();x.ellipse(fx,fy+9,5,2.2,0,0,Math.PI);x.fill();
-    x.strokeStyle='#6a6356';x.lineWidth=.8;x.beginPath();x.moveTo(fx-5.6,fy+8.8);x.quadraticCurveTo(fx,fy+9.8,fx+5.6,fy+8.8);x.stroke();
-    x.strokeStyle='#9a927f';x.lineWidth=.8;x.beginPath();x.moveTo(fx-4,fy+15);x.quadraticCurveTo(fx,fy+17,fx+4,fy+15);x.stroke();
+    // the boulder: lit upper-left planes, the shaded right flank, a darker foot, lichen blotches, a couple of cracks
+    x.save();aeK_path(HD);x.clip();x.fillStyle='#c4bdab';x.beginPath();x.ellipse(fx-4,fy-4,14,25,-.12,0,7);x.fill();
+    x.fillStyle='#ccc6b5';x.beginPath();x.ellipse(fx-8,fy-14,7,10,-.3,0,7);x.fill();
+    x.fillStyle='#a39b88';x.beginPath();x.ellipse(fx+14,fy+2,6,26,0,0,7);x.fill();x.fillStyle='#9e9684';x.fillRect(fx-18,fy+19,36,30);
+    x.fillStyle='#5e5a5026';x.beginPath();for(let i=0;i<7;i++)aeK_e(fx+(i%2?-15:15)+hash(i*3.7)*3,fy-12+hash(i*2.9)*44,1.5+hash(i)*2.5,2.5+hash(i*1.5)*3,0);x.fill();
+    x.fillStyle='#8f877580';for(let i=0;i<16;i++)x.fillRect(fx-14+hash(i*4.1)*28,fy-14+hash(i*6.7)*40,.8,.8);
+    x.strokeStyle='#857d6c';x.lineWidth=.6;x.beginPath();x.moveTo(fx+15,fy-18);x.lineTo(fx+12.5,fy-9);x.lineTo(fx+14,fy-2);x.moveTo(fx-16,fy+14);x.lineTo(fx-12,fy+19);x.stroke();
+    // the petroglyph, pecked into the stone: each line a dark groove whose lower-right lip catches the sun from the left
+    {const inc=(fn,lw,dk,lt,o)=>{x.save();x.lineCap=x.lineJoin='round';x.translate(o,o);x.strokeStyle=lt;x.lineWidth=lw*.7;x.beginPath();fn();x.stroke();x.translate(-o,-o);x.strokeStyle=dk;x.lineWidth=lw;x.beginPath();fn();x.stroke();x.restore()},
+      E=(cx,cy,rx,ry,r=0)=>{x.moveTo(cx+rx*Math.cos(r),cy+rx*Math.sin(r));x.ellipse(cx,cy,rx,ry,r,0,Math.PI*2)},cy=fy-2;
+      inc(()=>{E(fx,cy,11,12.4,.04);E(fx+.2,cy+.2,8.4,9.6,-.05);
+        for(let i=0;i<9;i++){const a=-Math.PI*.9+i*Math.PI*.8/8;x.moveTo(fx+Math.cos(a)*12.6,cy+Math.sin(a)*14.1);const k=15.4+hash(i*2.3+1)*1.8;x.lineTo(fx+Math.cos(a)*k,cy+Math.sin(a)*k*1.11)}
+        x.moveTo(fx-11,cy+2.6);x.arc(fx-11,cy,2.6,Math.PI*.5,Math.PI*1.5);x.moveTo(fx+11,cy-2.6);x.arc(fx+11,cy,2.6,-Math.PI*.5,Math.PI*.5);
+        E(fx-3.8,cy-2.6,2.5,2.4);E(fx+3.9,cy-2.5,2.4,2.5);E(fx,cy+4.4,2.6,1.5);
+        x.moveTo(fx-2.6,cy+12.2);x.lineTo(fx-2.6,cy+16.5);x.moveTo(fx+2.6,cy+12.2);x.lineTo(fx+2.6,cy+16.5);
+        for(let i=0;i<=24;i++){const a=i*.6,r=.4+i*.16;i?x.lineTo(fx+9+Math.cos(a)*r,cy+25+Math.sin(a)*r):x.moveTo(fx+9,cy+25)}},1.35,'#6a6256','#ebe5d6',.55);
+      for(const sx of[-1,1]){x.fillStyle='#ebe5d6';x.beginPath();x.arc(fx+sx*3.8+.4,cy-2.2,.95,0,7);x.fill();x.fillStyle='#5a5348';x.beginPath();x.arc(fx+sx*3.8,cy-2.6,.95,0,7);x.fill()}}
+    // the shade of the right flank falls over the carving too
+    x.fillStyle='#5a524430';x.beginPath();x.ellipse(fx+15,fy+2,5.5,26,0,0,7);x.fill();x.restore();
     // moss and fern "hair" cap with drooping fronds
     x.fillStyle='#3f6a2e';x.beginPath();x.moveTo(fx-19,fy-12);x.quadraticCurveTo(fx-21,fy-34,fx,fy-37);x.quadraticCurveTo(fx+21,fy-34,fx+19,fy-12);x.quadraticCurveTo(fx+14,fy-24,fx,fy-23);x.quadraticCurveTo(fx-14,fy-24,fx-19,fy-12);x.fill();
     x.fillStyle='#55803a';x.beginPath();for(let i=0;i<7;i++)aeK_c(fx-14+i*4.7,fy-30+Math.abs(i-3)*1.6,2.6);x.fill();
