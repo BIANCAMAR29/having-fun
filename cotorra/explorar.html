@@ -152,6 +152,14 @@ body{grid-template-columns:minmax(0,1fr)}header,main,footer{min-width:0;max-widt
 /* Updates banner: to remove, delete the #upd element (and this rule) */
 #upd{grid-row:1;min-width:0;text-align:center;font-size:11px;line-height:1.3;padding:3px 8px;background:#ffc23d22;color:#ffe08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mapb.nbg{background:#e8343a;color:#fff6e0;animation:nbg 1.4s ease-in-out infinite}@keyframes nbg{0%,100%{box-shadow:0 0 0 0 #e8343a99}50%{box-shadow:0 0 0 7px #e8343a00}}@media (prefers-reduced-motion:reduce){#mapb.nbg{animation:none}}
+/* Síguenos: TikTok + Instagram pill (start / game-over overlay only, sits in the band under the card) */
+#fol{position:absolute;right:6px;bottom:3px;display:flex;align-items:center;gap:3px;box-sizing:border-box;height:24px;padding:0 2px 0 8px;border-radius:999px;background:#0c3b2ce8;border:1.5px solid var(--sun);box-shadow:0 1px 5px #0007;pointer-events:auto;z-index:2;font:700 10px/1 Fredoka,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#fol>span{margin-right:2px;white-space:nowrap}
+#fol a{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#1d5a43;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#fol a:active{transform:scale(.88)}#fol a:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#fol svg{display:block;width:13px;height:13px}
+#folt{position:absolute;right:112px;bottom:3px;box-sizing:border-box;height:24px;max-width:calc(100% - 124px);overflow:hidden;text-overflow:ellipsis;font:700 11px/24px Fredoka,sans-serif;color:#0c3b2c;background:var(--sun);border-radius:999px;padding:0 10px;pointer-events:none;z-index:3;box-shadow:0 2px 8px #0007;white-space:nowrap}
+#folt[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -19665,6 +19673,28 @@ function openAlb(){const S=PG.streak,M=document.getElementById('albm'),L=documen
 AB.addEventListener('click',()=>{if(st!=='play')openAlb()});
 const closeAlb=()=>{AL.hidden=true;AB.focus()};document.getElementById('albx').addEventListener('click',closeAlb);
 AL.addEventListener('click',e=>{if(e.target===AL)closeAlb()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!AL.hidden)closeAlb()},true);
+// Síguenos: small TikTok / Instagram icons on the start and game-over overlay (never during play)
+{const FURL={tt:'https://www.tiktok.com/@vuelaguayabapr',ig:'https://www.instagram.com/vuelaguayabapr/'};
+const note='<path d="M13 3.5v11.2a3.3 3.3 0 1 1-2.4-3.2V3.5H13zM13 3.5c.4 2.3 2.1 3.9 4.6 4.2v2.4c-1.8-.1-3.4-.8-4.6-1.9"/>';
+const svgTT='<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(-.9 -.6)" fill="#5ee0e6">'+note+'</g><g transform="translate(.9 .6)" fill="#ff4f7b">'+note+'</g><g fill="#fff">'+note+'</g></svg>';
+const svgIG='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r=".6" fill="#fff" stroke-width="1.2"/></svg>';
+const FO=document.createElement('div');FO.id='fol';FO.setAttribute('role','group');FO.setAttribute('aria-label','Síguenos');{const l=document.createElement('span');l.textContent='Síguenos';FO.append(l)}
+for(const [k,n,g] of[['tt','TikTok',svgTT],['ig','Instagram',svgIG]]){const a=document.createElement('a');a.href=FURL[k];a.target='_blank';a.rel='noopener';a.dataset.f=k;a.title='Síguenos en '+n;a.setAttribute('aria-label','Síguenos en '+n);a.innerHTML=g;FO.append(a)}
+const FT=document.createElement('div');FT.id='folt';FT.hidden=true;FT.setAttribute('role','status');ov.append(FO,FT);
+let ftT=0;const fToast=s=>{FT.textContent=s;FT.style.right=(FO.offsetWidth+12)+'px';FT.hidden=false;clearTimeout(ftT);ftT=setTimeout(()=>{FT.hidden=true},2600)};
+FO.addEventListener('pointerdown',e=>e.stopPropagation());
+FO.addEventListener('keydown',e=>{if(e.key!=='Tab'&&e.key!=='Escape')e.stopPropagation()});
+FO.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();e.stopPropagation();if(st==='play')return;
+  let w=null;try{w=window.open(a.href,'_blank')}catch(er){}
+  if(w){try{w.opener=null}catch(er){}return}
+  // popup blocked (e.g. a sandboxed iframe): copy the link and say so
+  const h='@vuelaguayabapr',ok=()=>fToast('Link copiado · '+h),no=()=>fToast('Búscanos: '+h+' 💚');
+  try{navigator.clipboard.writeText(a.href).then(ok,no)}catch(er){no()}});
+// hide them if a tall card would ever cover the corner (never overlap the menu)
+const CDf=document.getElementById('card'),folFit=()=>{if(ov.classList.contains('off'))return;const c=CDf.getBoundingClientRect(),f=FO.getBoundingClientRect();if(!c.width)return;
+  const hit=f.left<c.right-2&&f.right>c.left+2&&f.top<c.bottom-2&&f.bottom>c.top+2;FO.style.visibility=hit?'hidden':''};
+try{const ro=new ResizeObserver(folFit);ro.observe(CDf);ro.observe(ov)}catch(er){addEventListener('resize',folFit)}
+new MutationObserver(folFit).observe(ov,{attributes:true,attributeFilter:['class']})}
 window.claude?.hot?.snapshot?.(()=>({best}));
 }
 </script>
