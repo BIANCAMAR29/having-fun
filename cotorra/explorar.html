@@ -2355,7 +2355,7 @@ function draw(){
   {const bx=wrap(700-off*1.6,2800)-240;if(bx>-220&&bx<W+50){x.save();x.translate(0,-16);yqL_bano(bx);x.restore()}}
   {const jx=wrap(2400-off*1.6,2800)-140;if(jx>-140&&jx<W+20){x.save();x.translate(0,-14);yqL_juanDiego(jx);if(nw<.5&&rainA<.6&&mode!=='hurricane')yqL_iguana(jx+97,478,.9);x.restore()}}
   mcOn=false;if(nw>.3||mode!=='hurricane'){const ox=wrap(1210-off*1.6,1400)-80;if(ox>-80&&ox<W+40){x.save();x.translate(ox,432);x.scale(1.4,1.4);gyq_trunk(-7,50,0);rama(0,0);mucaro(12,-6+6/1.4*0,nw);x.restore();if(nw>.3)mcOn=ox>30&&ox<W-40;else yq7On.mcDay=ox>30&&ox<W-40}}
-  boaOn=false;{const bx2=wrap(1770-off*1.6,1400)-90;if(bx2>-90&&bx2<W+60){x.save();x.translate(bx2,438);x.scale(1.5,1.5);gyq_trunk(-7,43,1);yqB_perch();x.save();x.translate(20,-3);yqB_drape();boa(0,0);x.restore();x.restore();boaOn=bx2>20&&bx2<W-70}}
+  boaOn=false;{const bx2=wrap(1770-off*1.6,1400)-90;if(bx2>-90&&bx2<W+60){x.save();x.translate(bx2,438);x.scale(1.5,1.5);gyq_trunk(-7,43,1);yqB_perch();x.save();x.translate(18,-2);x.scale(.62,.62);yqB_drape();boa(0,0);x.restore();x.restore();boaOn=bx2>20&&bx2<W-70}}
   yq7_primas(nw);
   // hanging lianas from the top
   for(let i=0;i<3;i++){const lx=((i*160-off*2.4)%480+480)%480-40;liana(lx,40+(i%3)*30,i)}
@@ -5733,13 +5733,17 @@ function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
     // end-lamp glow dx+151) and never fades. The town strip on the beach scrolls at another speed and is drawn after it, so it covers it.
     if(dx>-156&&dx<W+40){dkVis=1;dinghyDock(dx,404);dockDinghies(dx,404);nlRect(dx-37,345,183,60);nlLit(()=>{for(let k=0;k<11;k++){x.fillStyle='#fff0b0';x.beginPath();x.arc(dx+4+k*13,377+Math.sin(k*.9)*1.5,1.3,0,7);x.fill()}x.fillStyle='#ffd98a';for(let k=0;k<7;k++){const ax=dx+5+k*19.5;x.beginPath();x.moveTo(ax,398);x.lineTo(ax,387);x.arc(ax+6,387,6,Math.PI,0);x.lineTo(ax+12,398);x.fill()}x.fillRect(dx+98,353,15,10);x.fillRect(dx+118,353,15,10);x.fillStyle='#fff0b0';x.fillRect(dx-2,378,2,4);x.fillRect(dx+142,378,2,4);glow(dx-1,380,0,8,'#ffd98a99','#ffd98a00');glow(dx+143,380,0,8,'#ffd98a99','#ffd98a00')});cbOn.dinghy=dx>0&&dx<W-140}}
   if(cbKiteF)cbKiteF();
-  cbOn.turtle=false;{const tx=wrap(W+80-t*.32,1700)-60;if(tx>-56&&tx<W+40&&mode!=='hurricane'){
+  cbOn.turtle=false;{const tx=wrap(1220-t*.42*17/29,1700)-60;if(tx>-56&&tx<W+40&&mode!=='hurricane'){
+    // the turtle's loop takes exactly as long as the kiteboarder's (2900/.42 frames) and its pass is set halfway between his passes,
+    // so the kiteboarder never rides over the turtle and the snorkeler (they are never on screen at the same time)
     // the turtle and the snorkeler swim farther out while they pass behind a tank, so the tanks never cover them
     const s5=streetX()*.85,near=(a,b)=>{const lo=tx-22,hi=tx+52;return Math.max(0,Math.min(1,(Math.min(hi-a,b-lo)+25)/25))},
-      lift=Math.max(near(wrap(900-s5,2400)-130,wrap(900-s5,2400)-10),near(wrap(2000-s5,2400)-130,wrap(2000-s5,2400)-50))*24;
+      mk=wrap(1300-off*.55,3000)-100,mkA=cbGap(mk-10,mk+60,wrap(380-off*.55,3000)-160,wrap(380-off*.55,3000)-10),
+      lift=Math.max(near(wrap(900-s5,2400)-130,wrap(900-s5,2400)-10),near(wrap(2000-s5,2400)-130,wrap(2000-s5,2400)-50),near(mk-12,mk+46)*mkA)*24;
     // near the Dinghy Dock they swim a little closer to the beach and pass in front of the moored dinghies (drawn after the dock); no fade
     const dk=wrap(380-off*.55,3000)-160,dn=Math.max(...[-3000,0,3000].map(k=>Math.max(0,Math.min(1,(Math.min(tx+56-(dk+k-40),dk+k+154-(tx-26))+40)/40)))),sink=10*cb6SS(dn);
-    tortuga(tx,438-lift+sink+Math.sin(t/50)*3);snorkel(tx+34,428-lift+sink+Math.sin(t/40)*1.5);cbOn.turtle=tx>40&&tx<W-60}}
+    // they swim in one straight line; behind a tank or the Mako they dive (fade) instead of moving up and down
+    {const dv=Math.min(1,lift/24);x.save();x.globalAlpha*=1-dv*.9;tortuga(tx,438);snorkel(tx+34,428);x.restore();void sink;cbOn.turtle=tx>40&&tx<W-60&&dv<.5}}}
   cbOn.terribles=false;{const mx=wrap(1300-off*.55,3000)-100,dx=wrap(380-off*.55,3000)-160;const ma=cbGap(mx-10,mx+60,dx,dx+150);if(mx>-60&&mx<W+20&&mode!=='hurricane'&&ma>0){x.save();x.globalAlpha*=ma;mako(mx,446+Math.sin(t/35)*.8);x.restore();if(ma>.5)nlRect(mx-4,428,48,21);nlLit(()=>{x.globalAlpha*=ma;x.fillStyle='#fff';x.beginPath();x.arc(mx+20.5,427,.9,0,7);x.fill()});cbOn.terribles=ma>.6&&mx>30&&mx<W-60}}
   {const px=wrap(W+60-t*.5,1600)-60,py=262+Math.sin(t/40)*4;if(px<W+40&&mode!=='hurricane'&&rainA<.5)pelican(px,py)}
   cbOn.plane=false;{const ax=wrap(W+60-t*.9,3200)-80;if(ax>-60&&ax<W+40&&mode!=='hurricane'){avioneta(ax,120+Math.sin(t/60)*5);cbOn.plane=ax>40&&ax<W-60}}
