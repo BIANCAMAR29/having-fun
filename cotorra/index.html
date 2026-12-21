@@ -858,7 +858,7 @@ const ALB={yunque:[['zumbador','🐦','Zumbador',()=>zbSaid],['mucaro','🦉','M
   sanjuan:[['gingy','🍪','Gingy',()=>gySaid],['anibal','🥤','El del vasito rojo',()=>anSaid],['diablo','😈','Garita del Diablo',()=>gdSaid],['mariposas','🦋','Mariposas rosadas',()=>pkSaid],['sanse','🎉','La SanSe',()=>sanseSaid||!!(star&&star.k==='sanse')],['sereno','👵','«¡Que te coge el sereno!»',()=>cbSaid.eggsereno]],
   caguas:[['luma','💡','Apagón de LUMA',()=>apagon>0],['limbers','🍧','Limbers a peso',()=>lbSaid],['lamesa','⭐','La estrella de La Mesa',()=>esSaid],['estadio','⚾','Luces del estadio',()=>stSaid],['palomas','🕊️','Las palomas de la plaza',()=>pgSaid],['bocina','📢','El carro de la bocina',()=>cbSaid.eggbocina]],
   culebra:[['tanque','🎨','El tanque de Flamenco',()=>cbSaid.tank],['carey','🐢','El carey',()=>cbSaid.turtle],['terribles','🚤','Los Terribles',()=>cbSaid.terribles],['avioneta','🛩️','La avionetita',()=>cbSaid.plane],['caballos','🐴','Caballos en la playa',()=>cbSaid.horses],['flamenco','🦩','Un flamenco en Flamenco',()=>cbSaid.eggflamenco]],
-  camuy:[['chupa','👹','¿El chupacabras?',()=>cbSaid.cychupa],['murcielagos','🦇','Murciélagos',()=>cbSaid.cybats],['taino','🪶','La cara del taíno',()=>cbSaid.cytaino],['bruja','🧙‍♀️','La bruja de piedra',()=>cbSaid.cybruja],['perlas','🤍','Perlas de cueva',()=>cbSaid.cyperlas],['gota','💧','La gotita',()=>cbSaid.egggota],['eco','🗣️','El eco de la cueva',()=>cbSaid.eggeco],['cangrejo','🦀','El cangrejo de río',()=>cbSaid.cycangrejo]],
+  camuy:[['chupa','👹','¿El chupacabras?',()=>cbSaid.cychupa],['murcielagos','🦇','Murciélagos',()=>cbSaid.cybats],['taino','🪶','La cara del taíno',()=>cbSaid.cytaino],['bruja','🧙‍♀️','La bruja de piedra',()=>cbSaid.cybruja],['perlas','🤍','Perlas de cueva',()=>cbSaid.cyperlas],['gota','💧','La gotita',()=>cbSaid.egggota],['eco','🗣️','El eco de la cueva',()=>cbSaid.eggeco],['cangrejo','🦀','El cangrejo de río',()=>cbSaid.cycangrejo],['dinocy','🦖','El dinosaurio perdido',()=>cbSaid.cydino],['pinky','🦩','El recuerdo de Pinky',()=>cbSaid.cypinky]],
   biobay:[['manati','💙','Mamá manatí',()=>cbSaid.bbmanati],['cofresi','🏴‍☠️','El barco fantasma de Cofresí',()=>cbSaid.bbcofresi],['raya','✨','La raya que brilla',()=>cbSaid.bbray],['iguana','🦎','Las iguanas de Magueyes',()=>cbSaid.bbiguana],['fragata','🐦‍⬛','La fragata',()=>cbSaid.bbfragata],['delfin','🐬','El delfín',()=>cbSaid.eggdelfin],['aguja','🐟','El pez aguja que brilla',()=>cbSaid.eggaguja]],
   ponce:[['vejigantes','🎭','Vejigantes corriendo',()=>!!vjRun||!!(star&&star.k==='carnaval')],['leones','🦁','Los leones pintados',()=>cbSaid.pcleones],['trencito','🚂','El chu-chu tren',()=>cbSaid.pctren],['helado','🍦','Helado frente a la plaza',()=>cbSaid.pchelado],['tibes','🪨','El batey de Tibes',()=>cbSaid.pctibes],['bomba','🚒','La bomba antigua',()=>cbSaid.eggbomba],['pasofino','🐎','El paso fino',()=>cbSaid.eggpasofino],['sato','🐕','Un sato del barrio',()=>cbSaid.eggsato]],
   rincon:[['ballena','🐋','La ballena jorobada',()=>cbSaid.rnballena],['ballenato','🐳','El ballenato',()=>cbSaid.rnballenato],['verde','🟢','El rayo verde',()=>cbSaid.rnverde],['tortuga','🐢','Tortuga en el arrecife',()=>cbSaid.rntortuga],['artwalk','🎨','Jueves de Art Walk',()=>cbSaid.rnartwalk],['gallo','🐓','El gallo suelto',()=>cbSaid.egggallo]],
@@ -1874,7 +1874,7 @@ function step(){
   if(st==='play'&&place==='biobay'&&bbJelly!==null&&bird.y>GROUND-48&&!cbSaid.sting){cbSaid.sting=1;shake=5;say(['¡AY! ¡Me picó un aguaviva! 😭','¡Ay, ay, ay, me picó! ¡Tráiganme vinagre! 😭','¡Aguaviva traicionera! 😭'],150)}
   if(st==='play'&&place==='biobay'&&quiet()){const L={mosquito:['¡Bahía Mosquito en Vieques, la más brillante del mundo! 💙','¡El bote del tour en su muellecito! 🛥️'],clear:['¡Kayaks transparentes! Se ve el brillo por debajo ✨','¡Qué lindo brilla debajo del kayak! 💙'],faro:['¡El Faro de Las Cabezas de San Juan! 🗼','¡Llegamos a Fajardo, Laguna Grande! 🌿'],laguna:['¡Los kayaks saliendo del canal de mangle! 🛶','¡Remen, que brilla el agua! 🛶✨'],casetas:['¡Las casetas de La Parguera! 🏠🌊','¡Llegamos a La Parguera, Lajas! 🏠'],parguera:['¡En La Parguera sí se puede nadar! 🏊‍♀️✨','¡Mira cómo brillan los que nadan! 💙'],skim:['¡Wepa, el agua brilla cuando paso! ✨💙','¡Mira mi estela azul! 💙'],ray:['¡Una raya! Mira cómo brilla por donde pasa ✨','¡Una raya nadando! 💙'],aguaviva:['¡Aguavivas! Que no me piquen otra vez 😭','¡Cuidao con las aguavivas, que pican! 😬','Mira las aguavivas… lindas pero traicioneras 👀'],fragata:['¡Una fragata volando alto! 🐦‍⬛'],yaboa:['¡Una yaboa en el mangle, despierta de noche! 👀'],hand:['¡Metió la mano y brilla! ✋💙','¡Mira la mano brillando en el agua! ✨'],sign:['¡Las bahías bioluminiscentes! Hoy hay luna nueva 🌑✨'],cofresi:['¡El barco fantasma de Cofresí! 👻🏴‍☠️','Dicen que el fantasma de Cofresí todavía cuida su tesoro… 👻💰','¡El barco de Cofresí! Por eso se llama Bahía Mosquito, no por los mimes 🏴‍☠️','¡Pirata Cofresí a la vista! 🏴‍☠️ Que no se lleve la luz','¡Es El Mosquito, con el fantasma de Cofresí al timón! 👻⚔️'],iguana:['¡Isla Magueyes, la isla de las iguanas! 🦎','¡Mira las iguanas tomando sol! 🦎😎'],manati:['¡Un manatí! Hola, vaca marina 🥹','¡Mamá manatí con su bebé! 💙'],cangrejo:['¡Un cangrejito en las raíces! 🦀'],croabas:['¡Las Croabas, Fajardo! Mira las yolas de los pescadores 🚣','¡De Las Croabas salen los kayaks pa Laguna Grande! 🛶'],conquistador:['¡El Conquistador allá arriba en el risco! Qué vista 😍','¡Mira el funicular de El Conquistador! 🚡'],canal:['¡El canal de mangle! Agáchense, que hay ramas 🌿','¡Qué oscurito el canal de mangle! 🌿🛶'],guia:['¡La guía va alante con su lucecita roja! 🔴🛶','¡Remen en fila, que el canal es estrechito! 🛶'],cristal:['¡La lancha Fondo de Cristal! Se ve el fondo del mar 🐠','¡El muelle de La Parguera! Aquí salen las lanchas 🛥️'],lanchas:['¡Mira esa lancha con lucecitas de colores! 🌈🛥️','¡Las lanchas de La Parguera de noche son un party! 🎶🛥️'],via:['¡La Vía Láctea! Sin luna se ven toítas las estrellas 🌌','¡Qué cielo más lindo, sin luz de la ciudad! 🌌✨']};
     if(!cbSaid.bbhome&&t>60){cbSaid.bbhome=1;say(['¡Las bahías bioluminiscentes! 💙✨','¡Wepa, a ver el agua brillar! ✨'],150)}else for(const k in bbOn)if(bbOn[k]&&!cbSaid['bb'+k]&&L[k]&&(k!=='skim'||bbGlow()>.3)){cbSaid['bb'+k]=1;say(L[k],140);break}}
-  if(st==='play'&&place==='camuy'&&quiet()){const L={chupa:['¿Eso es el chupacabras?! 😱','¡Unos ojos rojos en el hoyo! Chupacabras, yo no tengo cabras 😳'],perlas:['¡Perlitas de cueva en la pocita! 🤍','¡Mira las perlas de cueva! Se hacen gota a gota 💧'],popotes:['¡Mira esas pajillas de piedra con su gotita! 💧','Cada gotita hace crecer la estalactita 💧'],mouth:['¡La boca de Cueva Clara! 🌿☀️','¡Mira cómo entra la luz por la cueva! ✨'],beam:['¡Qué rayo de luz más lindo! ☀️','¡Un hueco en el techo! Se ve el cielo 🌤️'],mound:['¡Qué estalagmita más grandota! 😮','¡Esa tiene miles de años creciendo! 💧'],drape:['¡Parecen cortinas de piedra! 🪨'],bats:['¡Murciélagos! 🦇 Se comen los mosquitos','¡Hola, murciélagos! 🦇'],hats:['¡Todos con su casco verde! ⛑️','¡Saludos a los del tour! 👋'],trolley:['¡El trolley anaranjado! 🚋','¡Ahí baja el trolley pa la cueva! 🚋'],river:['¡El Río Camuy corriendo bajo tierra! 🌊','¡Tubing en el Río Camuy! 🛟'],sign:['¡Las Cavernas de Camuy! Qué fresquito aquí adentro 🦇'],bridge:['¡El puente de piedra con musgo! 🌿🌉','¡El trolley pasa por debajo del puentecito! 🚋'],kayak:['¡Kayak con casco y linterna! 🛶🔦','¡Remen, remen! 🛶'],taino:['¡Mira, la cara del taíno en la piedra! 🪶','¿Tú ves la cara del cacique? 👀'],bruja:['¡Ay, la bruja de piedra! 🧙‍♀️😂','¡Esa formación parece una bruja! 🧙‍♀️'],pueblos:['¡El Sumidero Tres Pueblos! Camuy, Hatillo y Lares 🕳️','¡400 pies pa abajo! 😱'],guaba:['¡Un guabá! Tranqui, no hace na 🕷️'],golondrinas:['¡Las golondrinas tienen sus nidos de fango en la cueva! 🐦','¡Mira las golondrinas entrando y saliendo! 🐦'],bronce:['¡El gongolí y la arañita de bronce! 🐛🕷️','¡Esculturas de bronce! Qué cute 🥹'],bronzecoqui:['¡El coquí de bronce con sus ojotes! 🐸✨'],rio:['¡El río subterráneo, verde turquesa! 💚','¡Un kayak con linterna en el río! 🛶'],cangrejo:['¡Un cangrejo de río en la piedra! 🦀','Mira los camaroncitos de cueva, transparentes 🦐'],coqui:['¡Coquí, coquí! 🐸']};
+  if(st==='play'&&place==='camuy'&&quiet()){const L={chupa:['¿Eso es el chupacabras?! 😱','¡Unos ojos rojos en el hoyo! Chupacabras, yo no tengo cabras 😳'],perlas:['¡Perlitas de cueva en la pocita! 🤍','¡Mira las perlas de cueva! Se hacen gota a gota 💧'],popotes:['¡Mira esas pajillas de piedra con su gotita! 💧','Cada gotita hace crecer la estalactita 💧'],mouth:['¡La boca de Cueva Clara! 🌿☀️','¡Mira cómo entra la luz por la cueva! ✨'],beam:['¡Qué rayo de luz más lindo! ☀️','¡Un hueco en el techo! Se ve el cielo 🌤️'],mound:['¡Qué estalagmita más grandota! 😮','¡Esa tiene miles de años creciendo! 💧'],drape:['¡Parecen cortinas de piedra! 🪨'],bats:['¡Murciélagos! 🦇 Se comen los mosquitos','¡Hola, murciélagos! 🦇'],hats:['¡Todos con su casco verde! ⛑️','¡Saludos a los del tour! 👋'],trolley:['¡El trolley anaranjado! 🚋','¡Ahí baja el trolley pa la cueva! 🚋'],river:['¡El Río Camuy corriendo bajo tierra! 🌊','¡Tubing en el Río Camuy! 🛟'],sign:['¡Las Cavernas de Camuy! Qué fresquito aquí adentro 🦇'],bridge:['¡El puente de piedra con musgo! 🌿🌉','¡El trolley pasa por debajo del puentecito! 🚋'],kayak:['¡Kayak con casco y linterna! 🛶🔦','¡Remen, remen! 🛶'],taino:['¡Mira, la cara del taíno en la piedra! 🪶','¿Tú ves la cara del cacique? 👀'],bruja:['¡Ay, la bruja de piedra! 🧙‍♀️😂','¡Esa formación parece una bruja! 🧙‍♀️'],pueblos:['¡El Sumidero Tres Pueblos! Camuy, Hatillo y Lares 🕳️','¡400 pies pa abajo! 😱'],guaba:['¡Un guabá! Tranqui, no hace na 🕷️'],golondrinas:['¡Las golondrinas tienen sus nidos de fango en la cueva! 🐦','¡Mira las golondrinas entrando y saliendo! 🐦'],bronce:['¡El gongolí y la arañita de bronce! 🐛🕷️','¡Esculturas de bronce! Qué cute 🥹'],bronzecoqui:['¡El coquí de bronce con sus ojotes! 🐸✨'],rio:['¡El río subterráneo, verde turquesa! 💚','¡Un kayak con linterna en el río! 🛶'],cangrejo:['¡Un cangrejo de río en la piedra! 🦀','Mira los camaroncitos de cueva, transparentes 🦐'],coqui:['¡Coquí, coquí! 🐸'],plaza:['¡La plaza de Camuy! Un cafecito en K-FE D\'AQUÍ y pa\' la fuente ☕⛲','¡Mira la fuente de la plaza! Camuy, la Ciudad del Sol Taíno ☀️'],silla:['¡La silla gigante de CAMUY! Foto obligatoria 📸','¡Esa silla es de mi tamaño! Bueno… casi 😂🪑'],penon:['¡Peñón Amador! Esas olas no son pa\' bañarse 🌊','¡Mira la crucecita en la roca! Aquí el mar no juega 🌊'],dino:['¿Un dinosaurio en el monte?! 🦖 Es del parque de dinosaurios abandonado','¡Ese T-rex ya tiene más musgo que yo! 🦖🌿'],pinky:['¿Pinky?! 🦩… Ay no, es un recuerdo. Pinky ya no vive en Camuy. ¡Te extrañamos, Pinky! 💚🇵🇷','Antes aquí vivía un flamenco rosado, Pinky 🦩 Ojalá esté feliz donde esté 💚🇵🇷']};
     if(!cbSaid.cyhome&&t>60){cbSaid.cyhome=1;say(['¡Las Cavernas del Río Camuy! 🦇','¡Wepa, a la cueva! Qué fresquito 🦇'],150)}else for(const k in cyOn)if(cyOn[k]&&!cbSaid['cy'+k]&&L[k]){cbSaid['cy'+k]=1;say(L[k],140);break}}
   if(place==='ponce'&&st==='play'){if(!vjRun&&!vjDone&&score>=5&&Math.random()<.003){vjDone=true;const VC=[['#f0d020','#e8343a','#3a6ad0'],['#ff4fa0','#f0d020','#3ab060'],['#3a6ad0','#f4f4f0','#e8343a'],['#e8343a','#f4f4f0','#f0d020'],['#1c1517','#d42a2e','#f4f4f0'],['#3ab060','#f08a20','#f4f4f0']],i=Math.random()*VC.length|0;vjRun={x:W+60,said:0,c:VC[i],c2:Math.random()<.75?VC[(i+1+(Math.random()*(VC.length-1)|0))%VC.length]:null}}
     if(vjRun){vjRun.x-=speed()+1.6;if(!vjRun.said&&vjRun.x<W-70){vjRun.said=1;say(vjRun.c2?['¡Dos vejigantes! ¡Esto es Carnaval Ponceño! 🎭🎭','¡Vejigante a la boya, pan y cebolla! 🎭🎭','¡Corran, que vienen los vejigantes! 🎈🎭']:['¡Un vejigante! ¡Vejigante a la boya, pan y cebolla! 🎭','¡Llegó el Carnaval Ponceño! 🎭','¡Cuidao con la vejiga, que pega! 🎈😂','¡Mira esos cuernos! ¡Wepa, vejigante! 🎭'],170)}if(vjRun.x+(vjRun.c2?58:0)<-70)vjRun=null}}
@@ -4810,13 +4810,15 @@ function sombrillaPlaya(ux,uy,i,sk){const C=[['#e8343a','#fff'],['#2b7de0','#ffd
 const BOYA=['#e8343a','#ffd23d','#f4f6f8','#2b7de0','#ff8a3d','#2ec4b6'];
 // ---- Las Cavernas del Río Camuy: inside Cueva Clara, with the big mouth to the forest, a skylight, a window to the trolley road,
 // golden-lit formations, the walkway with its railings, visitors in green hard hats, bats, and the underground river.
-const CYP=2300;
+const CYP=3200;
 function cyHoles(o){const wp=new Path2D();wp.rect(-20,-20,W+40,GROUND+30);const H2=[];
   for(let k=-1;k<2;k++){const base=k*CYP-wrap(o,CYP);
     {const mx=base+300;if(mx>-140&&mx<W+280){H2.push(['mouth',mx]);wp.moveTo(mx-114,474);wp.quadraticCurveTo(mx-124,330,mx-84,196);for(let i=0;i<=16;i++){const xx=mx-84+i*10.5,deep=i%2?14+hash(i*3.1)*16:0;wp.lineTo(xx,170+Math.abs(i-8)*1.6+deep)}wp.quadraticCurveTo(mx+120,300,mx+114,474);wp.closePath()}}
     {const sx=base+1150;if(sx>-220&&sx<W+140){H2.push(['beam',sx]);for(let i=0;i<=24;i++){const a=i/24*6.283,rr=1+(hash(i*1.9)-.5)*.25;const px=sx+Math.cos(a)*60*rr,py=8+Math.sin(a)*46*rr;i?wp.lineTo(px,py):wp.moveTo(px,py)}wp.closePath()}}
     {const wx=base+1560;if(wx>-100&&wx<W+100){H2.push(['window',wx]);wp.moveTo(wx-72,474);wp.lineTo(wx-74,330);wp.quadraticCurveTo(wx-70,292,wx-30,286);for(let i=0;i<=6;i++)wp.lineTo(wx-30+i*10,286+(i%2?12:0));wp.quadraticCurveTo(wx+70,292,wx+74,330);wp.lineTo(wx+72,474);wp.closePath()}}
-    {const px=base+1950;if(px>-140&&px<W+140){H2.push(['pueblos',px]);wp.moveTo(px-110,474);wp.lineTo(px-118,300);wp.quadraticCurveTo(px-116,170,px-84,132);for(let i=0;i<=17;i++){const xx=px-84+i*10.2,deep=i%2?10+hash(i*4.3+1)*18:0;wp.lineTo(xx,118+Math.abs(i-8)*2+deep)}wp.quadraticCurveTo(px+118,170,px+118,300);wp.lineTo(px+110,474);wp.closePath()}}}
+    {const px=base+1950;if(px>-140&&px<W+140){H2.push(['pueblos',px]);wp.moveTo(px-110,474);wp.lineTo(px-118,300);wp.quadraticCurveTo(px-116,170,px-84,132);for(let i=0;i<=17;i++){const xx=px-84+i*10.2,deep=i%2?10+hash(i*4.3+1)*18:0;wp.lineTo(xx,118+Math.abs(i-8)*2+deep)}wp.quadraticCurveTo(px+118,170,px+118,300);wp.lineTo(px+110,474);wp.closePath()}}
+    {const px=base+2620;if(px>-160&&px<W+160){H2.push(['plaza',px]);gcy_hole(wp,px,150,130)}}
+    {const px=base+2990;if(px>-160&&px<W+160){H2.push(['playa',px]);gcy_hole(wp,px,140,135)}}}
   return [wp,H2]}
 // Sumidero Tres Pueblos seen from the cave: green cliffs dropping 400 ft to the river, with the lookout platforms of Camuy, Hatillo and Lares on the rim
 function cyPueblos(px){x.fillStyle='#3e4a36';x.fillRect(px-125,226,250,250);const sg=x.createLinearGradient(0,110,0,474);sg.addColorStop(0,'#bfe6f0');sg.addColorStop(1,'#e8f4e0');x.fillStyle=sg;x.fillRect(px-125,105,250,121);
@@ -4874,7 +4876,7 @@ function cyBack(off){const o=off*.5,[wp,H2]=cyHoles(o);cyOn={};
     x.fillStyle='#5fae4e';for(let k=0;k<5;k++){x.beginPath();x.arc(mx-30+k*15,430-h*.35+Math.abs(k-2)*8-hash(i*5+k)*6,5,0,7);x.fill()}}
   x.fillStyle='#36993a';x.beginPath();x.moveTo(-20,480);for(let px=-20;px<=W+20;px+=14)x.lineTo(px,418-10*Math.sin((px+o*.6)/23)-6*Math.sin((px+o*.6)/9));x.lineTo(W+20,480);x.fill();
   x.fillStyle='#217a2f';x.beginPath();x.moveTo(-20,480);for(let px=-20;px<=W+20;px+=12)x.lineTo(px,446-8*Math.sin((px+o)/17));x.lineTo(W+20,480);x.fill();
-  for(const[n,hx]of H2)if(n==='pueblos'){cyPueblos(hx);gcy_sinkBats(hx)}else if(n==='window'){x.fillStyle='#8a8a80';x.fillRect(hx-80,452,160,8);const tx=hx-110+((t*.45)%260);cyTrolley(tx,452);if(tx>hx-60&&tx<hx+40)cyOn.trolley=true;cyBridge(hx+6,452);if(hx>60&&hx<W-60)cyOn.bridge=true}
+  for(const[n,hx]of H2)if(n==='pueblos'){cyPueblos(hx);gcy_sinkBats(hx)}else if(n==='window'){x.fillStyle='#8a8a80';x.fillRect(hx-80,452,160,8);const tx=hx-110+((t*.45)%260);cyTrolley(tx,452);if(tx>hx-60&&tx<hx+40)cyOn.trolley=true;if(gcy_dinoOn()){gcy_dino(hx-20,440);if(hx>60&&hx<W-60)cyOn.dino=true}cyBridge(hx+6,452);gcy_bridgeMoss(hx+6,452);if(hx>60&&hx<W-60)cyOn.bridge=true}else if(n==='plaza')gcy_plaza(hx);else if(n==='playa')gcy_playa(hx)
   // the cave wall, with its openings cut out
   // the rock (its colour gradient, limestone layers, cracks and streaks) is painted once into a seamless strip and slid along
   x.save();x.clip(wp,'evenodd');
@@ -4889,7 +4891,7 @@ function cyBack(off){const o=off*.5,[wp,H2]=cyHoles(o);cyOn={};
     // y la bruja, with her pointy nose and chin
     {const fx=base+1785;if(fx>-70&&fx<W+70){cyFace(fx,250,1);if(fx>50&&fx<W-50)cyOn.bruja=true}}
     // bat colonies hanging from the ceiling
-    for(const[bx,n]of[[base+470,7],[base+1080,9],[base+1700,6],[base+2200,8]]){if(bx<-40||bx>W+40)continue;for(let q=0;q<n;q++)cyHang(bx+(q%5)*7-14+(q>4?3:0),(q>4?16:6)+hash(q*3.1)*3,q)}
+    for(const[bx,n]of[[base+470,7],[base+1080,9],[base+1700,6],[base+2200,8],[base+2805,7]]){if(bx<-40||bx>W+40)continue;for(let q=0;q<n;q++)cyHang(bx+(q%5)*7-14+(q>4?3:0),(q>4?16:6)+hash(q*3.1)*3,q)}
     // two red eyes blinking in a dark crack... ¿el chupacabras?
     {const ex=base+1150,ey=410;if(ex>-30&&ex<W+30){x.fillStyle='#0a0604';x.beginPath();x.ellipse(ex,ey,16,9,0,0,7);x.fill();if((t%400)<300&&(t%90)>6){x.fillStyle='#ff3030';x.beginPath();x.ellipse(ex-4,ey,1.6,1.1,.2,0,7);x.ellipse(ex+4,ey,1.6,1.1,-.2,0,7);x.fill();x.fillStyle='#ff303044';x.beginPath();x.arc(ex,ey,8,0,7);x.fill()}if(ex>40&&ex<W-40)cyOn.chupa=true}}
     // a guabá on the wall
@@ -4916,7 +4918,7 @@ function cyBack(off){const o=off*.5,[wp,H2]=cyHoles(o);cyOn={};
   for(let i=0;i<40;i++){const sx=wrap(i*23-o,W+60)-30,l=10+hash(i*1.7)*34;x.fillStyle=i%2?'#7a6044':'#94785a';x.beginPath();x.moveTo(sx-4-l*.1,-2);x.quadraticCurveTo(sx-1.2,l*.55,sx,l);x.quadraticCurveTo(sx+1.2,l*.55,sx+4+l*.1,-2);x.fill();x.fillStyle='#c8a87a55';x.fillRect(sx-2-l*.05,-2,1.2,l*.4)}
   x.restore();
   // the green mound of mossy rocks in the mouth, and light pouring in
-  for(const[n,hx]of H2){if(n==='mouth'){cyMossy(hx,474);if(hx>40&&hx<W-40)cyOn.mouth=true;cyRays(hx-40,190,hx-170,474,5,.13)}
+  for(const[n,hx]of H2){if(n==='mouth'){cyMossy(hx,474);gcy_mouthTites(hx);if(hx>40&&hx<W-40)cyOn.mouth=true;cyRays(hx-40,190,hx-170,474,5,.13)}
     if(n==='mouth'){gcy_emerge(hx);cyFerns(hx);cyCoqui(hx+50,474-58);cyNests(hx);if(hx>40&&hx<W-40&&nightW()<.5)cyOn.golondrinas=true}
     if(n==='beam'){gcy_shaft(hx);gcy_roots(hx);cyRays(hx-20,40,hx+40,474,4,.16);cyRiver(hx+40,478,170);if(hx>40&&hx<W-40)cyOn.beam=true}}
   // the walkway with its railings, the visitors in green hard hats, and bats
@@ -4934,6 +4936,7 @@ function gcy_grotto(gx){const ay=262,by=474,hw=96,A=()=>{x.beginPath();x.moveTo(
   // the gallery going back, each arch a little lighter and greener
   for(const[s,c]of[[.72,'#173430'],[.46,'#1f4c46']]){x.save();x.translate(gx+10*s,by-6);x.scale(s,s*.9);x.translate(-gx,-by);A();x.fillStyle=c;x.fill();x.restore()}
   {const q=x.createRadialGradient(gx+8,by-18,4,gx+8,by-18,110);q.addColorStop(0,'rgba(80,230,210,.55)');q.addColorStop(1,'rgba(80,230,210,0)');x.fillStyle=q;x.fillRect(gx-hw-10,ay-10,hw*2+20,by-ay+10)}
+  gcy_luzfall(gx,ay,by-30);
   for(let k=0;k<13;k++){const sx=gx-hw+10+k*(hw*2-20)/12+hash(k*2.3)*4,d=(sx-gx)/hw,top=ay-4+d*d*84,l=12+hash(k*3.9)*30*(1-Math.abs(d)*.6);
     x.fillStyle=k%2?'#4a3424':'#5e4430';x.beginPath();x.moveTo(sx-4,top-8);x.quadraticCurveTo(sx-1.2,top+l*.6,sx,top+l);x.quadraticCurveTo(sx+1.2,top+l*.6,sx+4,top-8);x.fill();x.fillStyle='rgba(120,240,220,.4)';x.fillRect(sx-.5,top+l*.4,1,l*.5)}
   const wy=by-30;{const q=x.createLinearGradient(0,wy,0,by);q.addColorStop(0,'#3ee0cc');q.addColorStop(.35,'#1fa89a');q.addColorStop(1,'#0c5a56');x.fillStyle=q;x.fillRect(gx-hw-10,wy,hw*2+20,by-wy)}
@@ -5099,6 +5102,193 @@ function cyFront(){const so=streetX();
 // rocks and pebbles along the river pool's banks, with a wet shine
 function gcy_banks(rx){for(let k=0;k<7;k++){const y=GROUND+9+k*9,r=4+hash(k*1.7)*3.5;for(const[bx,d]of[[rx-1-k*1.45,1],[rx+182+k*1.15,-1]]){x.fillStyle=k%2?'#5a4632':'#6e5842';x.beginPath();x.ellipse(bx+d*hash(k*3.1)*3,y,r,r*.62,0,0,7);x.fill();x.fillStyle='#a8906a66';x.beginPath();x.ellipse(bx+d*hash(k*3.1)*3-r*.3,y-r*.3,r*.45,r*.18,0,0,7);x.fill()}}
   x.fillStyle='#5a463288';x.beginPath();x.ellipse(rx+90,GROUND+9,92,2.4,0,0,7);x.fill()}
+// ---- out of the cave and down to the town: two more openings past the river gallery look out on el pueblo de Camuy
+// (the plaza with its fountain and the green K-FE D'AQUÍ kiosk) and on the coast at Peñón Amador (the cross on the rock,
+// the waves on the limestone and the giant green CAMUY chair with the Taíno sun)
+function gcy_hole(p,cx,top,hw){p.moveTo(cx-hw,474);p.quadraticCurveTo(cx-hw-12,320,cx-hw+26,top+34);const n=14,st=(hw*2-52)/n;
+  for(let i=0;i<=n;i++){const xx=cx-hw+26+i*st,deep=i%2?10+hash(i*5.1+hw)*16:0;p.lineTo(xx,top+Math.abs(i-n/2)*2.6+deep)}p.quadraticCurveTo(cx+hw+12,320,cx+hw,474);p.closePath()}
+// fit sign text inside its box: shrink the font until it fits
+function gcy_fit(s,cx,cy,mw,px,w){let f=px;x.font=w+' '+f+'px Fredoka,sans-serif';const m=x.measureText(s).width;if(m>mw){f*=mw/m;x.font=w+' '+f+'px Fredoka,sans-serif'}x.fillText(s,cx,cy)}
+// soft cloud, haystack hill and round tree clump in the game's flat style
+function gcy_cloud(cx,cy,s){x.fillStyle='#ffffffd8';x.beginPath();x.ellipse(cx,cy,20*s,6*s,0,0,7);x.ellipse(cx+9*s,cy-5*s,10*s,7*s,0,0,7);x.ellipse(cx-8*s,cy-3*s,9*s,5.4*s,0,0,7);x.fill()}
+function gcy_tree(tx,ty,s,C){x.fillStyle='#6a4a30';x.fillRect(tx-1.6*s,ty-28*s,3.2*s,28*s);x.fillStyle='#4a3020';x.fillRect(tx+.4*s,ty-28*s,1.2*s,28*s);x.fillStyle=C[0];x.beginPath();x.arc(tx-9*s,ty-34*s,10*s,0,7);x.arc(tx+9*s,ty-35*s,11*s,0,7);x.arc(tx,ty-43*s,12*s,0,7);x.fill();
+  x.fillStyle=C[1];x.beginPath();x.arc(tx-11*s,ty-37*s,6.4*s,0,7);x.arc(tx-2*s,ty-47*s,7*s,0,7);x.fill();x.fillStyle=C[2];x.beginPath();x.ellipse(tx+6*s,ty-29*s,11*s,4*s,0,0,7);x.fill()}
+// el escudo de Camuy, tiny: green field, the wavy silver band broken in the middle (the river going underground), the gold Taíno sun
+function gcy_escudo(ex,ey,s){x.fillStyle='#f4c21a';x.beginPath();x.moveTo(ex-3*s,ey-4*s);x.lineTo(ex+3*s,ey-4*s);x.lineTo(ex+3*s,ey+1*s);x.quadraticCurveTo(ex+3*s,ey+4*s,ex,ey+5*s);x.quadraticCurveTo(ex-3*s,ey+4*s,ex-3*s,ey+1*s);x.closePath();x.fill();
+  x.fillStyle='#1f8a3a';x.beginPath();x.moveTo(ex-2.3*s,ey-3.3*s);x.lineTo(ex+2.3*s,ey-3.3*s);x.lineTo(ex+2.3*s,ey+1*s);x.quadraticCurveTo(ex+2.3*s,ey+3.4*s,ex,ey+4.2*s);x.quadraticCurveTo(ex-2.3*s,ey+3.4*s,ex-2.3*s,ey+1*s);x.closePath();x.fill();
+  x.fillStyle='#f4f4f0';x.fillRect(ex-2.3*s,ey+.6*s,1.8*s,.8*s);x.fillRect(ex+.5*s,ey+.6*s,1.8*s,.8*s);x.fillStyle='#f4c21a';x.beginPath();x.arc(ex,ey-1.4*s,1.2*s,0,7);x.fill()}
+const GCY_B=[[-150,58,62,'#f2dca8','#d8b878'],[-92,46,48,'#f4f0e4','#c8c0ac'],[-46,52,56,'#f2c4b0','#d09a84'],[6,44,46,'#cfe6dc','#9cc4b4'],[50,56,60,'#f4e6b8','#d4bc84'],[106,50,50,'#e8dcf0','#bcaccc']];
+function gcy_plaza(P){
+  let g=x.createLinearGradient(0,120,0,440);g.addColorStop(0,'#86ccf0');g.addColorStop(1,'#e2f4f2');x.fillStyle=g;x.fillRect(P-150,110,300,370);
+  gcy_cloud(P-74,196,1);gcy_cloud(P+70,172,.8);gcy_cloud(P+10,226,.6);
+  // the hills south of town, hazy
+  for(let k=0;k<6;k++){const mx=P-150+k*58+hash(k*3.3)*14,h=34+hash(k*2.1)*26;x.fillStyle=k%2?'#a6d2a2':'#b4dcae';x.beginPath();x.moveTo(mx-34,392);x.bezierCurveTo(mx-30,392-h,mx+30,392-h,mx+34,392);x.fill()}
+  x.fillStyle='#9ccb96';x.fillRect(P-150,386,300,10);
+  // the old houses around the plaza: two storeys, balconies, tall doors with persianas
+  for(const[dx,w,h,c,d]of GCY_B){const bx=P+dx,by=432;x.fillStyle=c;x.fillRect(bx,by-h,w,h);x.fillStyle=d;x.fillRect(bx,by-h,w,3.4);x.fillRect(bx+w-3,by-h,3,h);x.fillStyle='#ffffff66';x.fillRect(bx,by-h+3.4,w-3,1);
+    x.fillStyle='#00000018';x.fillRect(bx,by-h/2-1,w-3,1.4);
+    const n=Math.max(2,Math.round(w/14)),sp=(w-3)/n;for(let i=0;i<n;i++){const wx2=bx+sp*i+sp/2;
+      x.fillStyle=d;x.fillRect(wx2-3.4,by-h+9,6.8,h/2-14);x.fillStyle='#5a6a7a';x.fillRect(wx2-2.6,by-h+10,5.2,h/2-15.6);x.fillStyle='#ffffff40';for(let q=0;q<3;q++)x.fillRect(wx2-2.6,by-h+12+q*3.4,5.2,.6);
+      x.fillStyle=d;x.fillRect(wx2-3.6,by-h/2+4,7.2,h/2-4);x.fillStyle='#6a4a32';x.fillRect(wx2-2.8,by-h/2+5,5.6,h/2-5)}
+    x.strokeStyle='#4a4a44';x.lineWidth=.6;x.beginPath();x.moveTo(bx+2,by-h/2-2);x.lineTo(bx+w-4,by-h/2-2);for(let q=bx+4;q<bx+w-4;q+=3){x.moveTo(q,by-h/2-2);x.lineTo(q,by-h/2+3)}x.moveTo(bx+2,by-h/2+3);x.lineTo(bx+w-4,by-h/2+3);x.stroke()}
+  // shade trees: a yellow roble on one side, green on the other
+  gcy_tree(P-100,452,1.1,['#e8b020','#ffd84a','#c8901a']);gcy_tree(P+124,452,1.05,['#3f8a3a','#5fae4a','#2f6a2e']);gcy_tree(P-40,442,.7,['#4f9a40','#6cc04e','#3a7a32']);
+  // the plaza floor
+  x.fillStyle='#e6d8bc';x.fillRect(P-150,432,300,48);x.fillStyle='#d4c4a4';x.fillRect(P-150,432,300,2.4);x.fillStyle='#f0e6d0';x.beginPath();x.ellipse(P-16,460,70,11,0,0,7);x.fill();
+  // green park lamps and benches
+  for(const lx of[P-82,P+52]){x.fillStyle='#1f5a34';x.fillRect(lx-.9,412,1.8,36);x.fillRect(lx-2.4,446,4.8,2.6);x.fillRect(lx-4,413,8,1.2);x.fillStyle='#f8f6ec';x.beginPath();x.arc(lx-3.4,410,2.4,0,7);x.arc(lx+3.4,410,2.4,0,7);x.arc(lx,407,2.6,0,7);x.fill()}
+  for(const bx of[P-128,P+18]){x.fillStyle='#1f6a3a';x.fillRect(bx,446,22,1.8);x.fillRect(bx,440,22,1.4);x.fillRect(bx+1,446,1.4,5);x.fillRect(bx+19.6,446,1.4,5);x.fillStyle='#2f8a4a';x.fillRect(bx,442.4,22,1.2)}
+  gcy_fountain(P-16,458);
+  // the town flag on its pole
+  cyFlag(P-138,398);
+  // palomas looking for crumbs
+  for(let k=0;k<3;k++){const px=P-66+k*14+Math.sin(t/60+k)*3,py=466+(k%2)*3,pk=Math.sin(t/9+k*2)>.7?1.4:0;x.fillStyle='#8a8e9a';x.beginPath();x.ellipse(px,py,2.8,1.8,0,0,7);x.fill();x.fillStyle='#6a6e7a';x.beginPath();x.arc(px+2.4,py-1.4+pk,1.2,0,7);x.fill();x.fillStyle='#e88a3a';x.fillRect(px+3.4,py-1.4+pk,1,.5);x.fillStyle='#5aa88a';x.fillRect(px+1.4,py-.8,1.2,.8)}
+  gcy_folk(P-58+Math.sin(t/200)*16,462,0,Math.cos(t/200)>0?1:-1);gcy_folk(P+30,458,1,1);gcy_folk(P+60,466,2,1);
+  gcy_kfe(P+86,470);
+  if(P>60&&P<W-60)cyOn.plaza=true}
+// people out in the plaza (no hard hats out here): a woman in a sundress with earrings and her bag, one in a top and skirt, a man in a guayabera
+function gcy_folk(px,py,k,d){const K=['#8a5a3a','#e2b48c','#5a3420'][k],HC=['#1a120c','#6a3a1e','#2a1a10'][k],s=.85;x.save();x.translate(px,py);x.scale(d*s,s);const sw=Math.sin(t/8+k)*.8;
+  if(k<2){x.fillStyle=K;x.fillRect(-1.6,-6,1.2,6);x.fillRect(.6,-6,1.2,6);x.fillStyle=k?'#e8343a':'#f4c21a';x.fillRect(-2.2,-.7,2,.7);x.fillRect(.4,-.7,2,.7);
+    if(k===0){x.fillStyle='#ff6fa0';x.beginPath();x.moveTo(-2.2,-14);x.lineTo(2.4,-14);x.lineTo(3.8,-5);x.lineTo(-3.6,-5);x.closePath();x.fill();x.fillStyle='#ffffff66';x.fillRect(-2.6,-8,6,.6)}
+    else{x.fillStyle='#f4f4ee';x.fillRect(-2.4,-14,4.8,5);x.fillStyle='#2b6fd8';x.beginPath();x.moveTo(-2.4,-9);x.lineTo(2.4,-9);x.lineTo(3.4,-5);x.lineTo(-3.4,-5);x.closePath();x.fill()}
+    x.fillStyle=K;x.fillRect(-3.2,-13.4+sw*.2,1,5);x.fillStyle=k?'#2a2a30':'#c8823a';x.fillRect(2.4,-10,2.6,2.4);x.strokeStyle=x.fillStyle;x.lineWidth=.4;x.beginPath();x.moveTo(1.8,-13.6);x.lineTo(3.6,-10);x.stroke()}
+  else{x.fillStyle='#4a4a5a';x.fillRect(-2,-7,1.6,7);x.fillRect(.6,-7,1.6,7);x.fillStyle='#1a1410';x.fillRect(-2.4,-1,2.4,1);x.fillRect(.4,-1,2.4,1);x.fillStyle='#f2ead4';x.fillRect(-2.6,-14,5.4,7.4);x.fillStyle='#d8ccae';x.fillRect(-1.6,-13,.5,6);x.fillRect(1.4,-13,.5,6);x.fillStyle=K;x.fillRect(2.8,-13,1,4.6)}
+  x.fillStyle=HC;x.beginPath();x.arc(-.2,-16.2,2.8,0,7);x.fill();if(k===0){x.beginPath();x.ellipse(-2.6,-14.4,1.2,2.6,.2,0,7);x.fill()}else if(k===1){x.beginPath();x.arc(-2.4,-17.6,1.5,0,7);x.fill()}
+  x.fillStyle=K;x.beginPath();x.arc(.3,-16,2.2,0,7);x.fill();if(k<2){x.fillStyle='#ffd23d';x.fillRect(-.9,-15,.8,.8)}x.restore()}
+// the plaza fountain: white, three tiers, water spilling from each bowl
+function gcy_fountain(fx,fy){x.fillStyle='#3f8a3a';x.beginPath();x.ellipse(fx,fy+1,40,6.4,0,0,7);x.fill();x.fillStyle='#e8343a';for(let k=0;k<9;k++){const a=k/9*6.283;x.beginPath();x.arc(fx+Math.cos(a)*36,fy+1+Math.sin(a)*5.4,1.1,0,7);x.fill()}
+  x.fillStyle='#d8d4c8';x.beginPath();x.ellipse(fx,fy-1,32,5.4,0,0,7);x.fill();x.fillStyle='#f4f2ea';x.fillRect(fx-32,fy-5,64,4);x.beginPath();x.ellipse(fx,fy-5,32,5,0,0,7);x.fill();x.fillStyle='#7ac8d8';x.beginPath();x.ellipse(fx,fy-5,29,3.8,0,0,7);x.fill();
+  x.fillStyle='#e8e4d8';x.fillRect(fx-3,fy-30,6,26);x.fillStyle='#c8c4b8';x.fillRect(fx+1.4,fy-30,1.6,26);
+  const bowl=(by,r)=>{x.fillStyle='#f4f2ea';x.beginPath();x.moveTo(fx-r,by);x.quadraticCurveTo(fx,by+r*.5,fx+r,by);x.closePath();x.fill();x.beginPath();x.ellipse(fx,by,r,r*.16,0,0,7);x.fill();x.fillStyle='#8ad0dc';x.beginPath();x.ellipse(fx,by,r*.85,r*.11,0,0,7);x.fill();x.fillStyle='#d4d0c4';x.beginPath();x.moveTo(fx-r,by);x.quadraticCurveTo(fx,by+r*.5,fx+r,by);x.quadraticCurveTo(fx,by+r*.28,fx-r,by);x.fill()};
+  // water sheets falling from the bowls
+  x.fillStyle='rgba(200,236,248,.7)';for(const[by,r,ly]of[[fy-30,18,fy-6],[fy-44,10,fy-31]]){for(const d of[-1,1]){x.beginPath();x.moveTo(fx+d*r,by);x.quadraticCurveTo(fx+d*(r+3),by+2,fx+d*(r+3.4),ly);x.lineTo(fx+d*(r+1.4),ly);x.quadraticCurveTo(fx+d*(r+1.2),by+3,fx+d*(r-1),by+.6);x.fill()}}
+  bowl(fy-30,18);x.fillStyle='#e8e4d8';x.fillRect(fx-1.8,fy-44,3.6,14);bowl(fy-44,10);x.fillStyle='#f4f2ea';x.beginPath();x.arc(fx,fy-49,2,0,7);x.fill();x.fillRect(fx-.8,fy-53,1.6,4);
+  x.fillStyle='rgba(220,244,255,.85)';for(let k=0;k<6;k++){const u=wrap(t*.03+k/6,1),d=k%2?1:-1;x.beginPath();x.arc(fx+d*u*8,fy-54-Math.sin(u*Math.PI)*5+u*9,.8,0,7);x.fill()}
+  x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=.6;x.beginPath();for(let k=0;k<3;k++){const r=(t*.2+k*9)%27;x.ellipse(fx,fy-5,Math.min(28,r+2),Math.min(3.6,(r+2)*.13),0,0,7)}x.stroke()}
+// K-FE D'AQUÍ, the green wooden coffee kiosk in the plaza: scalloped roof, its sign up top, the town shield on the panels,
+// an orange umbrella and white plastic chairs out front
+function gcy_kfe(kx,ky){const G='#1f7a3e',Gd='#14552a',Gl='#3aa456';
+  // umbrella, table and chairs
+  x.fillStyle='#f4f2ec';for(const cx of[kx-48,kx-28]){x.fillRect(cx-3,ky-7,6,1.4);x.fillRect(cx-3,ky-12,1.2,12);x.fillRect(cx+1.8,ky-7,1.2,7);x.fillRect(cx-3,ky-12,6,1)}
+  x.fillStyle='#4a4a4a';x.fillRect(kx-41,ky-8,10,1.4);x.fillRect(kx-36.6,ky-8,1.2,8);x.fillStyle='#d8d4cc';x.fillRect(kx-36.4,ky-34,.9,26);
+  x.fillStyle='#f08a1a';x.beginPath();x.moveTo(kx-56,ky-28);x.quadraticCurveTo(kx-36,ky-44,kx-16,ky-28);x.lineTo(kx-21,ky-26.6);x.lineTo(kx-26,ky-28);x.lineTo(kx-31,ky-26.6);x.lineTo(kx-36,ky-28);x.lineTo(kx-41,ky-26.6);x.lineTo(kx-46,ky-28);x.lineTo(kx-51,ky-26.6);x.closePath();x.fill();
+  x.fillStyle='#d86a10';x.beginPath();x.moveTo(kx-36,ky-37);x.quadraticCurveTo(kx-24,ky-35,kx-16,ky-28);x.lineTo(kx-21,ky-26.6);x.lineTo(kx-26,ky-28);x.lineTo(kx-31,ky-26.6);x.quadraticCurveTo(kx-33,ky-32,kx-36,ky-37);x.fill();
+  // the kiosk body: front and a sliver of side in shade
+  x.fillStyle=Gd;x.beginPath();x.moveTo(kx+16,ky);x.lineTo(kx+16,ky-40);x.lineTo(kx+25,ky-43);x.lineTo(kx+25,ky-3);x.closePath();x.fill();
+  x.fillStyle=G;x.fillRect(kx-22,ky-40,38,40);x.fillStyle='#d8d0c0';x.fillRect(kx-23,ky-1.4,49,2);
+  // the open window: shelves of coffee bags, the espresso machine and a barista
+  x.fillStyle='#3a2a1e';x.fillRect(kx-19,ky-37,32,15);x.fillStyle='#5a4230';x.fillRect(kx-19,ky-30,32,1);
+  for(let k=0;k<7;k++){x.fillStyle=['#e8343a','#f4c21a','#8a5a2a','#f4f2ec','#2fa84a'][k%5];x.fillRect(kx-18+k*2.6,ky-34.6,1.8,4.4)}
+  x.fillStyle='#a8acb0';x.fillRect(kx+3,ky-29,8,6);x.fillStyle='#d8dce0';x.fillRect(kx+3,ky-29,8,1.4);
+  x.fillStyle='#2a1a10';x.beginPath();x.arc(kx-3,ky-28,2.6,0,7);x.fill();x.fillStyle='#8a5a3a';x.beginPath();x.arc(kx-2.6,ky-27.4,2.1,0,7);x.fill();x.fillStyle='#f4f2ec';x.fillRect(kx-5.4,ky-25,5.4,3);
+  x.fillStyle='#e8dcc4';x.fillRect(kx-21,ky-22.4,36,2);x.fillStyle='#f4f2ec';x.fillRect(kx-14,ky-25,2,2.6);x.fillRect(kx+.4,ky-25,2,2.6);
+  // panels with the town shield
+  x.strokeStyle=Gd;x.lineWidth=.8;x.strokeRect(kx-19.6,ky-18,16,15);x.strokeRect(kx-1.6,ky-18,16,15);gcy_escudo(kx-11.6,ky-10.6,1.1);gcy_escudo(kx+6.4,ky-10.6,1.1);
+  x.fillStyle=Gl;x.fillRect(kx-22,ky-40,38,1.2);x.fillRect(kx-22,ky-20.4,38,1);
+  // the side awning flap propped open
+  x.fillStyle=Gl;x.beginPath();x.moveTo(kx+16,ky-38);x.lineTo(kx+30,ky-30);x.lineTo(kx+30,ky-27);x.lineTo(kx+16,ky-33);x.fill();x.fillStyle=Gd;x.fillRect(kx+29,ky-30,.8,9);
+  // the roof with its scalloped green trim
+  x.fillStyle=Gd;x.beginPath();x.moveTo(kx-26,ky-40);x.lineTo(kx-12,ky-52);x.lineTo(kx+20,ky-53);x.lineTo(kx+29,ky-43);x.lineTo(kx+20,ky-40);x.closePath();x.fill();
+  x.fillStyle=G;x.beginPath();x.moveTo(kx-26,ky-40);x.lineTo(kx-12,ky-52);x.lineTo(kx+10,ky-52);x.lineTo(kx+20,ky-40);x.closePath();x.fill();
+  x.fillStyle=Gl;x.beginPath();for(let k=0;k<8;k++){const sx=kx-25+k*5.6;x.moveTo(sx,ky-40);x.arc(sx+2.8,ky-40,2.8,0,Math.PI)}x.fill();
+  // the sign on top, text kept inside its board
+  x.fillStyle='#4a4a4a';x.fillRect(kx-12,ky-55,1.2,4);x.fillRect(kx+8,ky-55,1.2,4);
+  x.fillStyle='#2a1a14';x.beginPath();x.roundRect(kx-22,ky-68,42,13,1.6);x.fill();x.strokeStyle='#c8a060';x.lineWidth=.6;x.stroke();
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#e8343a';gcy_fit("K-FE D' AQUÍ",kx-1,ky-63.4,38,6.4,'700');x.fillStyle='#f4c21a';gcy_fit('Coffee Shop',kx-1,ky-58.2,26,2.8,'600')}
+function gcy_playa(P){
+  let g=x.createLinearGradient(0,110,0,330);g.addColorStop(0,'#6cc0ee');g.addColorStop(1,'#d4eef6');x.fillStyle=g;x.fillRect(P-150,108,300,226);
+  gcy_cloud(P-60,170,1.1);gcy_cloud(P+80,200,.7);gcy_cloud(P+20,150,.6);
+  // the Atlantic: deep blue far out, turquoise over the sand
+  g=x.createLinearGradient(0,328,0,474);g.addColorStop(0,'#2a78b8');g.addColorStop(.45,'#2fa0c4');g.addColorStop(1,'#78d8cc');x.fillStyle=g;x.fillRect(P-150,328,300,152);
+  x.fillStyle='#bfe6f4';x.fillRect(P-150,328,300,1.2);
+  // the coast running east toward Hatillo, low and green
+  x.fillStyle='#7ab87a';x.beginPath();x.moveTo(P+40,330);x.quadraticCurveTo(P+100,322,P+150,320);x.lineTo(P+150,331);x.closePath();x.fill();x.fillStyle='#f0e0b0';x.fillRect(P+60,329.4,90,1.4);
+  x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=.8;x.beginPath();for(let k=0;k<16;k++){const fy=338+(k%6)*12+(k>>3)*4,fx=P-150+wrap(k*41+t*.18*(1+fy/400),300);x.moveTo(fx,fy);x.lineTo(fx+8+(fy-330)*.06,fy)}x.stroke();
+  // the little rock with the white cross, for the ones the sea took
+  {const rx=P-70,ry=372;x.fillStyle='#6a4a32';x.beginPath();x.moveTo(rx-22,ry+6);x.quadraticCurveTo(rx-18,ry-12,rx-4,ry-16);x.quadraticCurveTo(rx+12,ry-18,rx+18,ry-6);x.lineTo(rx+24,ry+6);x.closePath();x.fill();
+    x.fillStyle='#9a6a42';x.beginPath();x.moveTo(rx-18,ry-4);x.quadraticCurveTo(rx-12,ry-14,rx-2,ry-16);x.quadraticCurveTo(rx-4,ry-8,rx-12,ry-2);x.closePath();x.fill();
+    x.fillStyle='#f8f6f0';x.fillRect(rx-1,ry-32,2,16);x.fillRect(rx-5,ry-28,10,2);
+    x.fillStyle='#4a3020';x.beginPath();x.moveTo(rx-26,ry+8);x.lineTo(rx-22,ry+4);x.lineTo(rx+24,ry+4);x.lineTo(rx+30,ry+8);x.closePath();x.fill();
+    const sp=Math.max(0,Math.sin(t/26));x.fillStyle='rgba(255,255,255,'+(.9*sp)+')';x.beginPath();x.moveTo(rx-30,ry+8);x.quadraticCurveTo(rx-32,ry-2-sp*8,rx-22,ry-4-sp*4);x.quadraticCurveTo(rx-22,ry+2,rx-16,ry+8);x.fill();x.beginPath();x.moveTo(rx+34,ry+8);x.quadraticCurveTo(rx+34,ry-sp*6,rx+24,ry-2-sp*3);x.quadraticCurveTo(rx+24,ry+3,rx+20,ry+8);x.fill();
+    x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1;x.beginPath();x.moveTo(rx-34,ry+8.6);x.quadraticCurveTo(rx,ry+11,rx+36,ry+8.6);x.stroke()}
+  // a breaking wave rolling in
+  {const wv=Math.sin(t/30);x.fillStyle='#ffffffdd';x.beginPath();x.moveTo(P-150,412+wv*2);for(let k=0;k<=12;k++){const fx=P-150+k*25;x.quadraticCurveTo(fx+6,404+wv*2-(k%2)*3,fx+12.5,410+wv*2);x.quadraticCurveTo(fx+19,416+wv*2,fx+25,412+wv*2)}x.lineTo(P+150,418+wv*2);x.lineTo(P-150,418+wv*2);x.fill();x.fillStyle='#bfeef0aa';x.fillRect(P-150,418+wv*2,300,4)}
+  // the sand, with its wet edge
+  x.fillStyle='#d8c08a';x.beginPath();x.moveTo(P-150,438);x.quadraticCurveTo(P-60,428,P+40,436);x.lineTo(P+40,480);x.lineTo(P-150,480);x.fill();
+  x.fillStyle='#f2deae';x.beginPath();x.moveTo(P-150,442);x.quadraticCurveTo(P-60,433,P+40,441);x.lineTo(P+40,480);x.lineTo(P-150,480);x.fill();
+  {const sw=(Math.sin(t/30)+1)*3;x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1.2;x.beginPath();x.moveTo(P-150,437-sw*.3);x.quadraticCurveTo(P-60,427-sw,P+40,435-sw*.3);x.stroke()}
+  // the limestone shelf of Peñón Amador, waves exploding against it
+  {const R=[[P+10,474],[P+16,430],[P+30,414],[P+52,408],[P+70,398],[P+92,402],[P+108,392],[P+130,396],[P+150,388],[P+150,474]];
+    x.fillStyle='#8a4e28';x.beginPath();R.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill();
+    x.fillStyle='#c27a40';x.beginPath();x.moveTo(P+16,430);for(let i=2;i<9;i++)x.lineTo(R[i][0],R[i][1]);x.lineTo(P+150,398);for(let i=8;i>=2;i--)x.lineTo(R[i][0]+2,R[i][1]+9+(i%2)*3);x.lineTo(P+18,436);x.closePath();x.fill();
+    x.fillStyle='#e0a868';x.beginPath();x.moveTo(P+30,414);x.lineTo(P+52,408);x.lineTo(P+70,398);x.lineTo(P+74,403);x.lineTo(P+50,413);x.lineTo(P+34,418);x.closePath();x.fill();
+    x.fillStyle='#5a2e16';for(const[a,b,r]of[[P+46,440,6],[P+88,430,5],[P+120,446,7],[P+70,458,4]]){x.beginPath();x.ellipse(a,b,r,r*.45,0,0,7);x.fill()}
+    x.fillStyle='#3a8a6a';x.beginPath();x.ellipse(P+100,410,10,2,0,0,7);x.fill();
+    const c=wrap(t,140)/140,b=Math.sin(c*Math.PI);{x.fillStyle='rgba(255,255,255,'+(.9*b)+')';x.beginPath();x.ellipse(P+14,424-b*12,5+b*7,4+b*6,0,0,7);x.ellipse(P+24,414-b*18,4+b*5,3+b*6,0,0,7);x.ellipse(P+6,430-b*6,4+b*4,3+b*3,0,0,7);x.fill()}
+    x.fillStyle='rgba(255,255,255,.7)';x.fillRect(P+4,444,10,2);x.beginPath();x.ellipse(P+12,446,12,3,0,0,7);x.fill()}
+  // a palm and sea grapes on the sand
+  {const px=P-128,py=470;x.strokeStyle='#8a6a42';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+2,py-40,px+12,py-74);x.stroke();x.lineCap='butt';
+    for(let k=0;k<7;k++){const a=-2.9+k*.5+Math.sin(t/50+k)*.04,l=22+(k%2)*4;x.fillStyle=k%2?'#3f9a3a':'#2f7a30';x.beginPath();x.moveTo(px+12,py-74);x.quadraticCurveTo(px+12+Math.cos(a)*l*.6,py-74+Math.sin(a)*l*.6-6,px+12+Math.cos(a)*l,py-74+Math.sin(a)*l+6);x.quadraticCurveTo(px+12+Math.cos(a)*l*.5,py-74+Math.sin(a)*l*.5,px+12,py-72);x.fill()}
+    x.fillStyle='#6a4a2a';x.beginPath();x.arc(px+11,py-71,2,0,7);x.arc(px+14,py-72,2,0,7);x.fill()}
+  x.fillStyle='#3f8a3a';x.beginPath();x.arc(P-146,462,12,0,7);x.arc(P-132,466,9,0,7);x.fill();x.fillStyle='#5fae4a';x.beginPath();x.arc(P-148,458,7,0,7);x.arc(P-134,462,5,0,7);x.fill();
+  if(gcy_pinkyOn())gcy_pinky(P-4,452);
+  gcy_silla(P-48,468);
+  if(P>60&&P<W-60){cyOn.silla=true;cyOn.penon=true;if(gcy_pinkyOn())cyOn.pinky=true}}
+// la silla gigante de CAMUY: a giant green Adirondack chair, CAMUY across the top and the yellow Taíno sun on a white band
+function gcy_silla(cx,cy){const G='#2fb44a',Gd='#1d8034',Gl='#6ad874';
+  x.fillStyle='#00000022';x.beginPath();x.ellipse(cx+6,cy+1,36,4,0,0,7);x.fill();
+  // back legs and the back slats
+  x.fillStyle=Gd;x.fillRect(cx-18,cy-30,3,30);x.fillRect(cx+15,cy-30,3,30);
+  for(let k=0;k<5;k++){const sx=cx-16+k*6.6;x.fillStyle=k%2?G:'#28a644';x.fillRect(sx,cy-70,5.6,44);x.fillStyle=Gl;x.fillRect(sx,cy-70,1,44)}
+  // the crest board with CAMUY, and the white band with the sun
+  x.fillStyle=G;x.beginPath();x.moveTo(cx-19,cy-70);x.quadraticCurveTo(cx,cy-82,cx+19,cy-70);x.lineTo(cx+19,cy-66);x.lineTo(cx-19,cy-66);x.closePath();x.fill();x.fillStyle=Gd;x.fillRect(cx-19,cy-66.6,38,1);
+  x.fillStyle='#ffffff';x.textAlign='center';x.textBaseline='middle';x.strokeStyle=Gd;x.lineWidth=1;x.font='700 7px Fredoka,sans-serif';{const m=x.measureText('CAMUY').width;if(m>34)x.font='700 '+(7*34/m)+'px Fredoka,sans-serif'}x.strokeText('CAMUY',cx,cy-71.6);x.fillText('CAMUY',cx,cy-71.6);
+  x.fillStyle='#f8f8f2';x.fillRect(cx-17,cy-62,34,9);x.fillStyle='#d8d8cc';x.fillRect(cx-17,cy-53.6,34,.8);
+  {const sx=cx,sy=cy-57.6;x.fillStyle='#f4a21a';for(let k=0;k<12;k++){const a=k/12*6.283;x.beginPath();x.arc(sx+Math.cos(a)*3.6,sy+Math.sin(a)*3.6,1.2,0,7);x.fill()}x.fillStyle='#ffd23d';x.beginPath();x.arc(sx,sy,3,0,7);x.fill();x.fillStyle='#c8641a';x.fillRect(sx-1.4,sy-.9,.8,.7);x.fillRect(sx+.6,sy-.9,.8,.7);x.fillRect(sx-.9,sy+1,1.8,.5)}
+  // seat, arms and front legs
+  x.fillStyle=Gd;x.beginPath();x.moveTo(cx-18,cy-28);x.lineTo(cx+18,cy-28);x.lineTo(cx+22,cy-20);x.lineTo(cx-22,cy-20);x.closePath();x.fill();x.fillStyle=G;x.fillRect(cx-22,cy-20,44,4);
+  for(const d of[-1,1]){x.fillStyle=G;x.fillRect(cx+d*19-(d<0?10:0),cy-37,10,3.4);x.fillStyle=Gl;x.fillRect(cx+d*19-(d<0?10:0),cy-37,10,.9);x.fillStyle=Gd;x.fillRect(cx+d*24-1.6,cy-34,3.2,34);x.fillStyle=G;x.fillRect(cx+d*24-1.6,cy-34,1.4,34)}
+  x.fillStyle=Gd;x.fillRect(cx-22,cy-16,44,1.6)}
+// Pinky, the flamingo who lived in a pond in Camuy from 2009. Pinky is not there anymore: on some days Guayaba remembers Pinky
+function gcy_pinkyOn(){return hash(gameN*7.31+.4)<.3}
+function gcy_pinky(px,py){const a=.55+.25*Math.sin(t/40);x.save();x.globalAlpha*=a;
+  {const q=x.createRadialGradient(px,py-14,2,px,py-14,22);q.addColorStop(0,'rgba(255,200,220,.6)');q.addColorStop(1,'rgba(255,200,220,0)');x.fillStyle=q;x.fillRect(px-22,py-36,44,44)}
+  x.fillStyle='#8ad8d0';x.beginPath();x.ellipse(px,py+1,10,2,0,0,7);x.fill();
+  x.strokeStyle='#e86a8a';x.lineWidth=.8;x.beginPath();x.moveTo(px-1,py);x.lineTo(px-.6,py-12);x.moveTo(px+1.6,py-12);x.lineTo(px+3,py-7);x.lineTo(px+.6,py-5);x.stroke();
+  x.fillStyle='#f480a4';x.beginPath();x.ellipse(px,py-14,6,3.6,-.15,0,7);x.fill();x.fillStyle='#e05a86';x.beginPath();x.ellipse(px-2.6,py-13.4,3.4,2,-.3,0,7);x.fill();
+  x.strokeStyle='#f480a4';x.lineWidth=1.8;x.lineCap='round';x.beginPath();x.moveTo(px+4,py-15);x.bezierCurveTo(px+9,py-20,px+2,py-24,px+5,py-29);x.stroke();x.lineCap='butt';
+  x.fillStyle='#f480a4';x.beginPath();x.arc(px+5.6,py-29.6,1.8,0,7);x.fill();x.fillStyle='#f4ece4';x.beginPath();x.moveTo(px+7,py-30.4);x.lineTo(px+9.6,py-28.6);x.lineTo(px+7,py-28.4);x.fill();x.fillStyle='#1a1418';x.beginPath();x.moveTo(px+8.6,py-29.2);x.lineTo(px+9.8,py-28.2);x.lineTo(px+8.4,py-28.2);x.fill();x.fillRect(px+5.6,py-30.6,.7,.7);
+  x.fillStyle='#ff9ab8';for(const[hx,hy,s]of[[px-8,py-26,1],[px+12,py-36,.8]]){const f=Math.sin(t/30+hx)*1.5;x.beginPath();x.arc(hx-1*s,hy+f,1.2*s,0,7);x.arc(hx+1*s,hy+f,1.2*s,0,7);x.moveTo(hx-2.2*s,hy+f+.4);x.lineTo(hx,hy+f+2.8*s);x.lineTo(hx+2.2*s,hy+f+.4);x.fill()}
+  x.restore()}
+// an old concrete dinosaur from the abandoned dinosaur park in Camuy's woods, mossy and half lost in the jungle, peeking over the bridge
+function gcy_dinoOn(){return hash(gameN*3.17+.9)<.4}
+function gcy_dino(dx,dy){const C='#7c8a6c',Cd='#5c6a50',M='#4f8a36';
+  x.fillStyle=Cd;x.beginPath();x.moveTo(dx-16,dy);x.quadraticCurveTo(dx-14,dy-20,dx-2,dy-28);x.lineTo(dx+4,dy-40);x.quadraticCurveTo(dx+8,dy-48,dx+18,dy-48);x.lineTo(dx+26,dy-45);x.lineTo(dx+26,dy-41);x.lineTo(dx+16,dy-40);x.lineTo(dx+24,dy-37);x.lineTo(dx+22,dy-34);x.lineTo(dx+12,dy-35);x.quadraticCurveTo(dx+8,dy-26,dx+10,dy);x.closePath();x.fill();
+  x.fillStyle=C;x.beginPath();x.moveTo(dx-12,dy);x.quadraticCurveTo(dx-10,dy-18,dx,dy-27);x.lineTo(dx+5,dy-39);x.quadraticCurveTo(dx+9,dy-46,dx+18,dy-46);x.lineTo(dx+25,dy-44);x.lineTo(dx+16,dy-42);x.quadraticCurveTo(dx+8,dy-40,dx+6,dy-30);x.quadraticCurveTo(dx+2,dy-16,dx+4,dy);x.closePath();x.fill();
+  x.fillStyle='#f4f0d0';x.beginPath();x.arc(dx+15,dy-44,1.4,0,7);x.fill();x.fillStyle='#1a1a14';x.beginPath();x.arc(dx+15.4,dy-44,.7,0,7);x.fill();
+  x.fillStyle='#f4f0e0';for(let k=0;k<3;k++){x.beginPath();x.moveTo(dx+17+k*2.4,dy-41);x.lineTo(dx+18.2+k*2.4,dy-39.4);x.lineTo(dx+19.4+k*2.4,dy-41);x.fill()}
+  x.fillStyle=Cd;x.beginPath();x.moveTo(dx+4,dy-22);x.lineTo(dx+10,dy-19);x.lineTo(dx+8,dy-17);x.closePath();x.fill();
+  x.fillStyle=M;x.beginPath();x.ellipse(dx+10,dy-47,5,1.8,0,0,7);x.ellipse(dx-6,dy-18,4,6,.3,0,7);x.ellipse(dx+2,dy-6,5,3,0,0,7);x.fill()}
+// the moss-covered stone bridge over the park road: jungle growing on top, ferns and vines spilling over the arch
+function gcy_bridgeMoss(bx,by){
+  for(const[cx,cy,r,c]of[[bx-52,by-56,12,'#2f7a30'],[bx-36,by-60,10,'#3f9a3a'],[bx+40,by-58,12,'#2f7a30'],[bx+56,by-54,10,'#3f9a3a'],[bx+28,by-56,7,'#5fae4a'],[bx-46,by-64,6,'#5fae4a']]){x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+  x.fillStyle='#3f8a34';x.beginPath();x.moveTo(bx-62,by-44);for(let k=0;k<=12;k++){const xx=bx-62+k*10.3;x.lineTo(xx,by-44+(k%2?4+hash(k*2.3)*5:1))}x.lineTo(bx+62,by-44);x.closePath();x.fill();
+  x.strokeStyle='#3f7a34';x.lineWidth=.8;x.beginPath();for(const[vx,l]of[[bx-14,14],[bx-6,20],[bx+8,16],[bx+15,11],[bx-40,24],[bx+44,20]]){const sw=Math.sin(t/60+vx)*1;x.moveTo(vx,by-43);x.quadraticCurveTo(vx+1.5,by-43+l*.5,vx+sw,by-43+l)}x.stroke();
+  x.fillStyle='#5fae4a';for(const[vx,l]of[[bx-14,14],[bx-6,20],[bx+8,16],[bx+15,11]]){x.beginPath();x.ellipse(vx,by-43+l,1.6,2.4,0,0,7);x.fill()}
+  for(const[fx,d]of[[bx-22,-1],[bx+22,1]]){x.fillStyle='#4f9a3a';for(let k=0;k<4;k++){x.beginPath();x.ellipse(fx+d*(3+k*3),by-3-k*4,5-k*.6,1.6,d*(.5+k*.15),0,7);x.fill()}}}
+// the river gallery's waterfall of light: a skylight at the back lets the sun down onto a thin cascade
+function gcy_luzfall(gx,ay,wy){const dw=1-nightW(),fx=gx+34;
+  x.fillStyle='#3f9a5a';x.beginPath();x.ellipse(fx,ay+34,16,6,0,0,7);x.fill();x.fillStyle='#8ae0a0';x.beginPath();x.ellipse(fx,ay+33,10,3.4,0,0,7);x.fill();
+  if(dw>.05){x.save();x.globalCompositeOperation='lighter';const q=x.createLinearGradient(0,ay+34,0,wy);q.addColorStop(0,'rgba(230,255,220,'+(.42*dw)+')');q.addColorStop(1,'rgba(200,255,230,'+(.06*dw)+')');x.fillStyle=q;x.beginPath();x.moveTo(fx-9,ay+34);x.lineTo(fx+9,ay+34);x.lineTo(fx+22,wy);x.lineTo(fx-18,wy);x.fill();x.restore()}
+  x.fillStyle='rgba(225,250,245,.75)';x.beginPath();x.moveTo(fx-2.4,ay+36);x.quadraticCurveTo(fx-3.4,(ay+wy)/2,fx-4.4,wy);x.lineTo(fx+4.4,wy);x.quadraticCurveTo(fx+3.4,(ay+wy)/2,fx+2.4,ay+36);x.fill();
+  x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=.6;x.beginPath();for(let k=0;k<4;k++){const yy=ay+40+wrap(t*1.6+k*22,wy-ay-44);x.moveTo(fx-2+k%2,yy);x.lineTo(fx-2+k%2,yy+7)}x.stroke();
+  x.fillStyle='rgba(255,255,255,.85)';for(let k=0;k<5;k++){const s=1.6+Math.sin(t/6+k*1.3)*.8;x.beginPath();x.ellipse(fx-8+k*4,wy+1,s+1.4,s,0,0,7);x.fill()}}
+// Cueva Clara's big mouth: dark stalactites hanging in front of the green light
+function gcy_mouthTites(hx){for(let i=0;i<7;i++){const sx=hx-76+i*25+hash(i*3.9)*8,top=176+Math.abs(i-3)*3,l=24+hash(i*6.1)*34,w=3+hash(i*1.3)*2.4;x.fillStyle='#2a1a10';x.beginPath();x.moveTo(sx-w,top-6);x.quadraticCurveTo(sx-w*.3,top+l*.6,sx,top+l);x.quadraticCurveTo(sx+w*.3,top+l*.6,sx+w,top-6);x.fill();x.fillStyle='#8ad86a66';x.fillRect(sx+w*.3,top,.9,l*.6)}}
+// night in town: the plaza lamps and the kiosk window, kept inside the opening and above the walkway
+function gcy_townLit(o){for(let k=-1;k<2;k++){const P=k*CYP-wrap(o,CYP)+2620;if(P<-160||P>W+160)continue;x.save();x.beginPath();gcy_hole(x,P,150,130);x.clip();x.beginPath();x.rect(-30,-30,W+60,482);{const ix=wrap(380-o*1.6,1300)-60;if(ix>-40&&ix<W+40)x.rect(ix-22,430,44,50)}x.clip('evenodd');
+    for(const[lx,ly,r,c]of[[P-82,409,18,'255,236,170'],[P+52,409,18,'255,236,170'],[P+83,437,22,'255,200,120'],[P-16,440,30,'170,230,255']]){const g=x.createRadialGradient(lx,ly,1,lx,ly,r);g.addColorStop(0,'rgba('+c+',.6)');g.addColorStop(1,'rgba('+c+',0)');x.fillStyle=g;x.fillRect(lx-r,ly-r,r*2,r*2)}
+    x.fillStyle='rgba(255,207,122,.75)';GCY_B.forEach(([dx,w,h],j)=>{const n=Math.max(2,Math.round(w/14)),sp=(w-3)/n;for(let i=0;i<n;i++){if(hash(j*5.3+i*1.7+.2)<.45)continue;x.fillRect(P+dx+sp*i+sp/2-2.6,432-h+10,5.2,h/2-15.6)}});x.restore()}}
 // the old shepherd's-crook lamp posts with flower shades along the path, and the park's reminder sign
 function cyLamp(lx,ly){x.strokeStyle='#7a8a78';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(lx,ly);x.lineTo(lx-3,ly-50);x.bezierCurveTo(lx-8,ly-84,lx+26,ly-92,lx+28,ly-66);x.lineTo(lx+28,ly-58);x.stroke();x.lineCap='butt';x.strokeStyle='#5a8a4a88';x.lineWidth=1.2;x.beginPath();x.moveTo(lx-2,ly-20);x.lineTo(lx-3,ly-40);x.stroke();
   x.fillStyle='#6a7a66';x.beginPath();x.moveTo(lx+28,ly-60);for(let k=0;k<=10;k++){const a=Math.PI*k/10,r=16+(k%2)*2;x.lineTo(lx+28-Math.cos(a)*r,ly-53+Math.sin(a)*3-(k%2)*1.4)}x.closePath();x.fill();x.fillStyle='#4a5a48';x.beginPath();x.ellipse(lx+28,ly-52,15,2.6,0,0,7);x.fill();x.fillStyle='#8a9a86';x.beginPath();x.ellipse(lx+28,ly-58,4,2.4,0,0,7);x.fill();
@@ -5121,6 +5311,7 @@ function cyLights(nw,off){if(nw<.05)return;x.save();gcy_clip();x.globalAlpha=nw;
   for(let k=-1;k<2;k++){const gx=k*CYP-wrap(o,CYP)+2235;if(gx<-140||gx>W+140)continue;const g=x.createRadialGradient(gx,452,6,gx,440,130);g.addColorStop(0,'rgba(70,230,210,.45)');g.addColorStop(1,'rgba(70,230,210,0)');x.fillStyle=g;x.fillRect(gx-130,310,260,152)}
   for(let i=0;i<10;i++){const px=wrap(i*48-wo,W+60)-30,g=x.createRadialGradient(px,477,.5,px,477,8);g.addColorStop(0,'#ffd98a66');g.addColorStop(1,'#ffd98a00');x.fillStyle=g;x.fillRect(px-16,460,32,32)}
   for(let i=0;i<3;i++){const gx=wrap(i*520+200-wo+t*.12,1560)-100;if(gx<-60||gx>W+60)continue;for(let k=0;k<4;k++){const hx=gx+k*13+3,hy=474-17.4,g=x.createLinearGradient(hx,hy,hx+30,hy+10);g.addColorStop(0,'#fff6b066');g.addColorStop(1,'#fff6b000');x.fillStyle=g;x.beginPath();x.moveTo(hx,hy-1);x.lineTo(hx+30,hy+4);x.lineTo(hx+30,hy+14);x.lineTo(hx,hy+1);x.fill()}}
+  gcy_townLit(o);
   x.restore();if(cgSignX>-120&&cgSignX<W+200){x.save();x.globalAlpha=nw*.8;cySign(cgSignX,GROUND+48);x.restore()}}
 // the cave behind the obstacles: everything above the floor line, minus each stalactite/stalagmite silhouette (same curves as cyObstacle)
 function gcy_clip(){x.beginPath();x.rect(-30,-30,W+60,GROUND+30);x.clip();const L=CYL;
