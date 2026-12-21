@@ -1,17 +1,25 @@
--- ¡Vuela, Guayaba!: guarda el reto, la racha, el álbum y las medallas con el NOMBRE del jugador,
--- igual que el leaderboard, pa' que se vea en cualquier teléfono o browser.
--- Pégalo completo en Supabase → SQL Editor → Run. Se puede correr más de una vez sin problema.
--- Ojo: igual que el leaderboard, esto va por NOMBRE (sin login). Alguien que use tu mismo nombre
--- podría AÑADIRTE cosas al álbum, pero nunca borrarte nada: la unión solo suma, y prog_clean
--- deja pasar solo las claves que existen en el juego, fechas reales y números con tope.
--- Lo que ya está guardado se vuelve a limpiar al guardar, así que claves viejas inventadas se caen.
--- "Bianca" y "bianca" son el mismo jugador a propósito.
+-- ¡Vuela, Guayaba!: guarda el reto, la racha, el álbum y las medallas con el NOMBRE del jugador
+-- y un CÓDIGO secreto, pa' que se vea en cualquier teléfono o browser.
+-- Pégalo completo en Supabase → SQL Editor → Run (no se lo pases al asistente). Se puede correr más de una vez.
+--
+-- Seguridad (sin login):
+-- * Cada browser inventa un código secreto al azar (16 letras/números, ~80 bits) y lo guarda en el teléfono.
+-- * El primer browser que guarda un nombre se queda con él; la base guarda solo el sha256 del código, nunca el código.
+-- * Para LEER o GUARDAR el progreso de un nombre hay que mandar ese código. Sin el código no se puede
+--   ni ver ni tocar el progreso de nadie. Para usar tu progreso en otro teléfono, copias tu código allá.
+-- * Nadie lee ni escribe la tabla directo: solo por save_prog/get_prog, que validan y limpian todo.
+-- * prog_clean deja pasar solo claves que existen en el juego, fechas reales y números con tope.
+-- "Bianca" y "bianca" son el mismo nombre a propósito.
 
 create table if not exists public.progreso (
   name_key   text primary key,
   prog       jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
+alter table public.progreso add column if not exists clave_hash text;
+-- filas viejas sin código (de la versión sin código) se borran: nadie podría probar que son suyas
+delete from public.progreso where clave_hash is null;
+alter table public.progreso alter column clave_hash set not null;
 alter table public.progreso enable row level security;
 -- nadie lee ni escribe la tabla directo: solo por las dos funciones de abajo
 revoke all on public.progreso from anon, authenticated;
@@ -95,22 +103,38 @@ begin
   return r;
 end $$;
 
--- guarda de un golpe (sin carreras): si dos teléfonos guardan a la vez, se unen los dos
-create or replace function public.save_prog(p_name text, p_prog jsonb) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare k text := lower(btrim(p_name)); clean jsonb; nxt jsonb;
+-- las versiones viejas (sin código) se borran
+drop function if exists public.save_prog(text, jsonb);
+drop function if exists public.get_prog(text);
+
+-- el código: 4 grupos de 4 letras/números sin 0/O/1/I. Devuelve el sha256 o null si no es válido.
+create or replace function public.prog_hash(p_clave text) returns text
+language sql immutable as $$
+  select case when p_clave ~ '^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$'
+              then encode(sha256(convert_to(p_clave,'UTF8')),'hex') end;
+$$;
+
+-- guarda de un golpe (sin carreras). Nombre nuevo: se queda con este código.
+-- Nombre con dueño: solo se une si el código es el mismo; si no, contesta {"error":"otro"} y no toca nada.
+create or replace function public.save_prog(p_name text, p_clave text, p_prog jsonb) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare k text := lower(btrim(p_name)); h text := prog_hash(p_clave); clean jsonb; nxt jsonb;
 begin
-  if k is null or k = '' or length(k) > 16 or p_prog is null or length(p_prog::text) > 20000 then return null; end if;
+  if k is null or k = '' or length(k) > 16 or h is null
+     or p_prog is null or length(p_prog::text) > 20000 then return null; end if;
   clean := prog_clean(p_prog);
-  insert into progreso as t (name_key, prog, updated_at) values (k, clean, now())
+  insert into progreso as t (name_key, clave_hash, prog, updated_at) values (k, h, clean, now())
     on conflict (name_key) do update set prog = prog_merge(prog_clean(t.prog), excluded.prog), updated_at = now()
+    where t.clave_hash = h
     returning prog into nxt;
+  if nxt is null then return '{"error":"otro"}'::jsonb; end if;
   return nxt;
 end $$;
 
-create or replace function public.get_prog(p_name text) returns jsonb
-language sql security definer set search_path = public as $$
-  select prog from progreso where name_key = lower(btrim(p_name));
+-- lee solo con el código correcto; si no, null (no dice nada del progreso de nadie)
+create or replace function public.get_prog(p_name text, p_clave text) returns jsonb
+language sql stable security definer set search_path = public, pg_temp as $$
+  select prog from progreso where name_key = lower(btrim(p_name)) and clave_hash = prog_hash(p_clave);
 $$;
 
 -- Postgres le da EXECUTE a PUBLIC por defecto: se lo quito y solo lo tienen anon/authenticated
@@ -119,7 +143,8 @@ revoke all on function public.prog_clean(jsonb) from public;
 revoke all on function public.prog_keys(text) from public;
 revoke all on function public.prog_int(jsonb, int) from public;
 revoke all on function public.prog_day(jsonb) from public;
-revoke all on function public.save_prog(text, jsonb) from public;
-revoke all on function public.get_prog(text) from public;
-grant execute on function public.save_prog(text, jsonb) to anon, authenticated;
-grant execute on function public.get_prog(text) to anon, authenticated;
+revoke all on function public.prog_hash(text) from public;
+revoke all on function public.save_prog(text, text, jsonb) from public;
+revoke all on function public.get_prog(text, text) from public;
+grant execute on function public.save_prog(text, text, jsonb) to anon, authenticated;
+grant execute on function public.get_prog(text, text) to anon, authenticated;
