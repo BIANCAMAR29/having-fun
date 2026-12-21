@@ -169,16 +169,17 @@ body{grid-template-columns:minmax(0,1fr)}header,main,footer{min-width:0;max-widt
 {const kbOpen=()=>{const a=document.activeElement;return !!a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')};const vhSet=()=>{if(kbOpen()&&document.documentElement.style.getPropertyValue('--vh'))return;const v=window.visualViewport,h=Math.round(v&&v.scale<=1.01?v.height:innerHeight);document.documentElement.style.setProperty('--vh',h+'px');if(scrollX||scrollY)scrollTo(0,0)};vhSet();addEventListener('resize',vhSet);document.addEventListener('focusout',()=>setTimeout(()=>{vhSet();scrollTo(0,0)},350));addEventListener('orientationchange',()=>setTimeout(vhSet,300));window.visualViewport&&visualViewport.addEventListener('resize',vhSet);
 document.addEventListener('gesturechange',e=>{if(e.scale>1)e.preventDefault()},{passive:false});
 document.addEventListener('touchmove',e=>{const v=window.visualViewport;if(e.touches&&e.touches.length>1&&(!v||v.scale<=1.01))e.preventDefault()},{passive:false});
-const unZoom=()=>{const v=window.visualViewport;if(!v||v.scale<=1.01)return;const m=document.querySelector('meta[name=viewport]');if(!m)return;const c=m.content;m.content=c.replace('maximum-scale=1','maximum-scale=1.0001');setTimeout(()=>{m.content=c;vhSet()},60)};
+let uzT=0;const unZoom=()=>{const v=window.visualViewport;if(!v||v.scale<=1.005||kbOpen())return;const n=Date.now();if(n-uzT<400)return;uzT=n;const m=document.querySelector('meta[name=viewport]');if(!m)return;const c=m.content;m.content=c.replace('maximum-scale=1','maximum-scale=1.0001');setTimeout(()=>{const f=document.createElement('meta');f.name='viewport';f.content=c;m.replaceWith(f);setTimeout(()=>{vhSet();if(scrollX)scrollTo(0,scrollY)},80)},60)};
+addEventListener('load',()=>{unZoom();setTimeout(unZoom,700)});document.addEventListener('touchend',()=>setTimeout(unZoom,350),{passive:true});
 window.visualViewport&&visualViewport.addEventListener('resize',unZoom);
 // iOS: block double-tap zoom with CSS touch-action (see style), never by eating taps (that made taps on the card fail)
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
-const zFix=()=>{const v=window.visualViewport;if(!v||v.scale<=1.05)return;let n=0;try{n=+sessionStorage.getItem('cotZFix')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('cotZFix',n+1)}catch(e){}const u=new URL(location.href);u.searchParams.set('z',Date.now().toString(36));location.replace(u.toString())};
+const zFix=()=>{const v=window.visualViewport;if(!v||v.scale<=1.02)return;let n=0;try{n=+sessionStorage.getItem('cotZFix')||0}catch(e){}if(n>=2)return;try{sessionStorage.setItem('cotZFix',n+1)}catch(e){}const u=new URL(location.href);u.searchParams.set('z',Date.now().toString(36));location.replace(u.toString())};
 addEventListener('load',()=>setTimeout(zFix,400));addEventListener('pageshow',e=>{if(e.persisted)setTimeout(zFix,400)});addEventListener('pageshow',unZoom);document.addEventListener('visibilitychange',unZoom)
 /* iOS guard: if the page is laid out wider than the visible screen, pin the page (and sheets) to the visible width */
 let fw=0;const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const scrW=()=>{const a=screen.width,b=screen.height,l=matchMedia('(orientation: landscape)').matches;return l?Math.max(a,b):Math.min(a,b)};
-const fitW=()=>{const v=window.visualViewport,de=document.documentElement;if(IOS&&!(v&&v.scale>1.01)){const w=Math.min(scrW(),Math.round(v?v.width:innerWidth));if(w>200&&w!==fw){fw=w;de.style.setProperty('--vw',w+'px')}if(scrollX||v&&v.offsetLeft)scrollTo(0,scrollY);return}if(!v||v.scale>1.01)return;const w=Math.round(v.width);
+const fitW=()=>{const v=window.visualViewport,de=document.documentElement;if(IOS){const w=Math.min(scrW(),Math.round(v&&v.scale<=1.01?v.width:innerWidth));if(w>200&&w!==fw){fw=w;de.style.setProperty('--vw',w+'px')}if(scrollX||v&&v.offsetLeft)scrollTo(0,scrollY);return}if(!v||v.scale>1.01)return;const w=Math.round(v.width);
 if(fw&&Math.abs(w-fw)>2){de.style.removeProperty('--vw');fw=0}
 if(!fw&&w>200&&(de.clientWidth>w+1||de.scrollWidth>w+1)){fw=w;de.style.setProperty('--vw',w+'px')}
 if(scrollX||v.offsetLeft)scrollTo(0,scrollY)};
@@ -406,8 +407,8 @@ function caveSound(){if(!ac||ac.state!=='running')return;const on=sound&&place==
     const src=ac.createBufferSource();src.buffer=b;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;caveG=ac.createGain();caveG.gain.value=0;src.connect(lp).connect(caveG).connect(ac.destination);src.start()}catch(e){return}}
   if(t%10===0)caveG.gain.setTargetAtTime(on?.045:0,ac.currentTime,.6);
   if(!on)return;
-  if(Math.random()<.022){const f=1000+Math.random()*1500;try{tone(f,f*1.6,.05,.03,'sine');tone(f,f*1.6,.05,.012,'sine',.2);tone(f,f*1.6,.05,.005,'sine',.4)}catch(e){}}
-  if(nightW()>.3&&Math.random()<.005){try{tone(5200,6600,.025,.008,'sine');tone(5600,7000,.025,.006,'sine',.07)}catch(e){}}}
+  if(Math.random()<.004){const f=900+Math.random()*900;try{tone(f,f*1.5,.05,.018,'sine');tone(f,f*1.5,.05,.007,'sine',.22)}catch(e){}}
+  if(nightW()>.3&&Math.random()<.0012){try{tone(5200,6600,.025,.008,'sine');tone(5600,7000,.025,.006,'sine',.07)}catch(e){}}}
 // A pigeon from Parque de las Palomas: a soft, low "hoo-HOO-hoo".
 function coo(){try{tone(330,360,.16,.03,'sine');tone(400,350,.3,.04,'sine',.2);tone(340,300,.22,.025,'sine',.55)}catch(e){}}
 // Salsa drifting down from a balcony at night: 2-3 son clave, tumbao bass and a piano montuno, soft and far away.
@@ -648,7 +649,7 @@ const ALB={yunque:[['zumbador','🐦','Zumbador',()=>zbSaid],['mucaro','🦉','M
   sanjuan:[['gingy','🍪','Gingy',()=>gySaid],['anibal','🥤','El del vasito rojo',()=>anSaid],['diablo','😈','Garita del Diablo',()=>gdSaid],['mariposas','🦋','Mariposas rosadas',()=>pkSaid],['sanse','🎉','La SanSe',()=>sanseSaid||!!(star&&star.k==='sanse')],['sereno','👵','«¡Que te coge el sereno!»',()=>cbSaid.eggsereno]],
   caguas:[['luma','💡','Apagón de LUMA',()=>apagon>0],['limbers','🍧','Limbers a peso',()=>lbSaid],['lamesa','⭐','La estrella de La Mesa',()=>esSaid],['estadio','⚾','Luces del estadio',()=>stSaid],['palomas','🕊️','Las palomas de la plaza',()=>pgSaid],['bocina','📢','El carro de la bocina',()=>cbSaid.eggbocina]],
   culebra:[['tanque','🎨','El tanque de Flamenco',()=>cbSaid.tank],['carey','🐢','El carey',()=>cbSaid.turtle],['terribles','🚤','Los Terribles',()=>cbSaid.terribles],['avioneta','🛩️','La avionetita',()=>cbSaid.plane],['caballos','🐴','Caballos en la playa',()=>cbSaid.horses],['flamenco','🦩','Un flamenco en Flamenco',()=>cbSaid.eggflamenco]],
-  camuy:[['chupa','👹','¿El chupacabras?',()=>cbSaid.cychupa],['murcielagos','🦇','Murciélagos',()=>cbSaid.cybats],['taino','🪶','La cara del taíno',()=>cbSaid.cytaino],['bruja','🧙‍♀️','La bruja de piedra',()=>cbSaid.cybruja],['perlas','🤍','Perlas de cueva',()=>cbSaid.cyperlas],['gota','💧','La gotita',()=>cbSaid.egggota],['eco','🗣️','El eco de la cueva',()=>cbSaid.eggeco]],
+  camuy:[['chupa','👹','¿El chupacabras?',()=>cbSaid.cychupa],['murcielagos','🦇','Murciélagos',()=>cbSaid.cybats],['taino','🪶','La cara del taíno',()=>cbSaid.cytaino],['bruja','🧙‍♀️','La bruja de piedra',()=>cbSaid.cybruja],['perlas','🤍','Perlas de cueva',()=>cbSaid.cyperlas],['gota','💧','La gotita',()=>cbSaid.egggota],['eco','🗣️','El eco de la cueva',()=>cbSaid.eggeco],['cangrejo','🦀','El cangrejo de río',()=>cbSaid.cycangrejo]],
   biobay:[['manati','💙','Mamá manatí',()=>cbSaid.bbmanati],['cofresi','🏴‍☠️','El barco fantasma de Cofresí',()=>cbSaid.bbcofresi],['raya','✨','La raya que brilla',()=>cbSaid.bbray],['iguana','🦎','Las iguanas de Magueyes',()=>cbSaid.bbiguana],['fragata','🐦‍⬛','La fragata',()=>cbSaid.bbfragata],['delfin','🐬','El delfín',()=>cbSaid.eggdelfin],['aguja','🐟','El pez aguja que brilla',()=>cbSaid.eggaguja]],
   ponce:[['vejigantes','🎭','Vejigantes corriendo',()=>!!vjRun||!!(star&&star.k==='carnaval')],['leones','🦁','Los leones pintados',()=>cbSaid.pcleones],['trencito','🚂','El chu-chu tren',()=>cbSaid.pctren],['helado','🍦','Helado frente a la plaza',()=>cbSaid.pchelado],['tibes','🪨','El batey de Tibes',()=>cbSaid.pctibes],['bomba','🚒','La bomba antigua',()=>cbSaid.eggbomba],['pasofino','🐎','El paso fino',()=>cbSaid.eggpasofino],['sato','🐕','Un sato del barrio',()=>cbSaid.eggsato]],
   rincon:[['ballena','🐋','La ballena jorobada',()=>cbSaid.rnballena],['ballenato','🐳','El ballenato',()=>cbSaid.rnballenato],['verde','🟢','El rayo verde',()=>cbSaid.rnverde],['tortuga','🐢','Tortuga en el arrecife',()=>cbSaid.rntortuga],['artwalk','🎨','Jueves de Art Walk',()=>cbSaid.rnartwalk],['gallo','🐓','El gallo suelto',()=>cbSaid.egggallo]],
@@ -725,7 +726,7 @@ const EGGS={
       l:['«¡Entra, que te coge el sereno!» Ya voy, abuela 👵','La doña en bata y rolos. Esa manda en la calle 👵💚','El sereno asusta más que la chancleta de abuela 🩴😂']}],
   caguas:[{id:'bocina',v:.8,y:547,p:.004,min:3,ok:()=>nightW()<.5&&rainA<.5,d:vx_bocina,
       get l(){return vx_nav()?['¡El carro de los pasteles! Guárdame dos, porfa 📢','¡Pasteles con bocina y to\'! Esto es Navidad 📢🎄','Ese pregón se oye hasta en Gurabo 📢😂']:['¡Aguacates, aguacates! ¿A cómo, mano? 🥑📢','Ese pregón se oye hasta en Gurabo 📢😂','¡El carro de la bocina! Ya despertó al barrio 📢']}}],
-  rincon:[{id:'gallo',v:.3,y:553,p:.004,min:2,ok:()=>nightW()<.5,d:vx_gallo,
+  rincon:[{id:'gallo',v:.3,y:553,p:.004,min:2,ok:()=>nightW()<.5&&cgSignX<-260,d:vx_gallo,
       l:['¡Kikirikí! En Rincón los gallos andan sueltos 🐓','¡Gallo del carajo, que no son ni las seis! 🐓😤','Ese gallo canta a la hora que le da la gana 🐓']}],
   arecibo:[{id:'ceti',sky:1,v:1.2,y:190,p:.004,min:3,ok:()=>rainA<.5,d:g=>wEgCeti(g),
       l:['¡Un enjambre de cetí volando! ¿Quieren ser cotorras? 🐟😂','¡Cetí! Pa’ empanadilla, por favor 🥟🤤','¡Cetí volando! Esto es la Capital del Cetí, mano 🐟✨']},
@@ -1660,12 +1661,12 @@ function step(){
   if(st==='play'&&place==='biobay'&&bbJelly!==null&&bird.y>GROUND-48&&!cbSaid.sting){cbSaid.sting=1;shake=5;say(['¡AY! ¡Me picó un aguaviva! 😭','¡Ay, ay, ay, me picó! ¡Tráiganme vinagre! 😭','¡Aguaviva traicionera! 😭'],150)}
   if(st==='play'&&place==='biobay'&&quiet()){const L={mosquito:['¡Bahía Mosquito en Vieques, la más brillante del mundo! 💙','¡El bote del tour en su muellecito! 🛥️'],clear:['¡Kayaks transparentes! Se ve el brillo por debajo ✨','¡Qué lindo brilla debajo del kayak! 💙'],faro:['¡El Faro de Las Cabezas de San Juan! 🗼','¡Llegamos a Fajardo, Laguna Grande! 🌿'],laguna:['¡Los kayaks saliendo del canal de mangle! 🛶','¡Remen, que brilla el agua! 🛶✨'],casetas:['¡Las casetas de La Parguera! 🏠🌊','¡Llegamos a La Parguera, Lajas! 🏠'],parguera:['¡En La Parguera sí se puede nadar! 🏊‍♀️✨','¡Mira cómo brillan los que nadan! 💙'],skim:['¡Wepa, el agua brilla cuando paso! ✨💙','¡Mira mi estela azul! 💙'],ray:['¡Una raya! Mira cómo brilla por donde pasa ✨','¡Una raya nadando! 💙'],aguaviva:['¡Aguavivas! Que no me piquen otra vez 😭','¡Cuidao con las aguavivas, que pican! 😬','Mira las aguavivas… lindas pero traicioneras 👀'],fragata:['¡Una fragata volando alto! 🐦‍⬛'],yaboa:['¡Una yaboa en el mangle, despierta de noche! 👀'],hand:['¡Metió la mano y brilla! ✋💙','¡Mira la mano brillando en el agua! ✨'],sign:['¡Las bahías bioluminiscentes! Hoy hay luna nueva 🌑✨'],cofresi:['¡El barco fantasma de Cofresí! 👻🏴‍☠️','Dicen que el fantasma de Cofresí todavía cuida su tesoro… 👻💰','¡El barco de Cofresí! Por eso se llama Bahía Mosquito, no por los mimes 🏴‍☠️','¡Pirata Cofresí a la vista! 🏴‍☠️ Que no se lleve la luz','¡Es El Mosquito, con el fantasma de Cofresí al timón! 👻⚔️'],iguana:['¡Isla Magueyes, la isla de las iguanas! 🦎','¡Mira las iguanas tomando sol! 🦎😎'],manati:['¡Un manatí! Hola, vaca marina 🥹','¡Mamá manatí con su bebé! 💙'],cangrejo:['¡Un cangrejito en las raíces! 🦀']};
     if(!cbSaid.bbhome&&t>60){cbSaid.bbhome=1;say(['¡Las bahías bioluminiscentes! 💙✨','¡Wepa, a ver el agua brillar! ✨'],150)}else for(const k in bbOn)if(bbOn[k]&&!cbSaid['bb'+k]&&L[k]&&(k!=='skim'||bbGlow()>.3)){cbSaid['bb'+k]=1;say(L[k],140);break}}
-  if(st==='play'&&place==='camuy'&&quiet()){const L={chupa:['¿Eso es el chupacabras?! 😱','¡Unos ojos rojos en el hoyo! Chupacabras, yo no tengo cabras 😳'],perlas:['¡Perlitas de cueva en la pocita! 🤍','¡Mira las perlas de cueva! Se hacen gota a gota 💧'],popotes:['¡Mira esas pajillas de piedra con su gotita! 💧','Cada gotita hace crecer la estalactita 💧'],mouth:['¡La boca de Cueva Clara! 🌿☀️','¡Mira cómo entra la luz por la cueva! ✨'],beam:['¡Qué rayo de luz más lindo! ☀️','¡Un hueco en el techo! Se ve el cielo 🌤️'],mound:['¡Qué estalagmita más grandota! 😮','¡Esa tiene miles de años creciendo! 💧'],drape:['¡Parecen cortinas de piedra! 🪨'],bats:['¡Murciélagos! 🦇 Se comen los mosquitos','¡Hola, murciélagos! 🦇'],hats:['¡Todos con su casco verde! ⛑️','¡Saludos a los del tour! 👋'],trolley:['¡El trolley anaranjado! 🚋','¡Ahí baja el trolley pa la cueva! 🚋'],river:['¡El Río Camuy corriendo bajo tierra! 🌊','¡Tubing en el Río Camuy! 🛟'],sign:['¡Las Cavernas de Camuy! Qué fresquito aquí adentro 🦇'],bridge:['¡El puente de piedra con musgo! 🌿🌉','¡El trolley pasa por debajo del puentecito! 🚋'],kayak:['¡Kayak con casco y linterna! 🛶🔦','¡Remen, remen! 🛶'],taino:['¡Mira, la cara del taíno en la piedra! 🪶','¿Tú ves la cara del cacique? 👀'],bruja:['¡Ay, la bruja de piedra! 🧙‍♀️😂','¡Esa formación parece una bruja! 🧙‍♀️'],pueblos:['¡El Sumidero Tres Pueblos! Camuy, Hatillo y Lares 🕳️','¡400 pies pa abajo! 😱'],guaba:['¡Un guabá! Tranqui, no hace na 🕷️'],golondrinas:['¡Las golondrinas tienen sus nidos de fango en la cueva! 🐦','¡Mira las golondrinas entrando y saliendo! 🐦'],bronce:['¡El gongolí y la arañita de bronce! 🐛🕷️','¡Esculturas de bronce! Qué cute 🥹'],bronzecoqui:['¡El coquí de bronce con sus ojotes! 🐸✨'],coqui:['¡Coquí, coquí! 🐸']};
+  if(st==='play'&&place==='camuy'&&quiet()){const L={chupa:['¿Eso es el chupacabras?! 😱','¡Unos ojos rojos en el hoyo! Chupacabras, yo no tengo cabras 😳'],perlas:['¡Perlitas de cueva en la pocita! 🤍','¡Mira las perlas de cueva! Se hacen gota a gota 💧'],popotes:['¡Mira esas pajillas de piedra con su gotita! 💧','Cada gotita hace crecer la estalactita 💧'],mouth:['¡La boca de Cueva Clara! 🌿☀️','¡Mira cómo entra la luz por la cueva! ✨'],beam:['¡Qué rayo de luz más lindo! ☀️','¡Un hueco en el techo! Se ve el cielo 🌤️'],mound:['¡Qué estalagmita más grandota! 😮','¡Esa tiene miles de años creciendo! 💧'],drape:['¡Parecen cortinas de piedra! 🪨'],bats:['¡Murciélagos! 🦇 Se comen los mosquitos','¡Hola, murciélagos! 🦇'],hats:['¡Todos con su casco verde! ⛑️','¡Saludos a los del tour! 👋'],trolley:['¡El trolley anaranjado! 🚋','¡Ahí baja el trolley pa la cueva! 🚋'],river:['¡El Río Camuy corriendo bajo tierra! 🌊','¡Tubing en el Río Camuy! 🛟'],sign:['¡Las Cavernas de Camuy! Qué fresquito aquí adentro 🦇'],bridge:['¡El puente de piedra con musgo! 🌿🌉','¡El trolley pasa por debajo del puentecito! 🚋'],kayak:['¡Kayak con casco y linterna! 🛶🔦','¡Remen, remen! 🛶'],taino:['¡Mira, la cara del taíno en la piedra! 🪶','¿Tú ves la cara del cacique? 👀'],bruja:['¡Ay, la bruja de piedra! 🧙‍♀️😂','¡Esa formación parece una bruja! 🧙‍♀️'],pueblos:['¡El Sumidero Tres Pueblos! Camuy, Hatillo y Lares 🕳️','¡400 pies pa abajo! 😱'],guaba:['¡Un guabá! Tranqui, no hace na 🕷️'],golondrinas:['¡Las golondrinas tienen sus nidos de fango en la cueva! 🐦','¡Mira las golondrinas entrando y saliendo! 🐦'],bronce:['¡El gongolí y la arañita de bronce! 🐛🕷️','¡Esculturas de bronce! Qué cute 🥹'],bronzecoqui:['¡El coquí de bronce con sus ojotes! 🐸✨'],rio:['¡El río subterráneo, verde turquesa! 💚','¡Un kayak con linterna en el río! 🛶'],cangrejo:['¡Un cangrejo de río en la piedra! 🦀','Mira los camaroncitos de cueva, transparentes 🦐'],coqui:['¡Coquí, coquí! 🐸']};
     if(!cbSaid.cyhome&&t>60){cbSaid.cyhome=1;say(['¡Las Cavernas del Río Camuy! 🦇','¡Wepa, a la cueva! Qué fresquito 🦇'],150)}else for(const k in cyOn)if(cyOn[k]&&!cbSaid['cy'+k]&&L[k]){cbSaid['cy'+k]=1;say(L[k],140);break}}
   if(place==='ponce'&&st==='play'){if(!vjRun&&!vjDone&&score>=5&&Math.random()<.003){vjDone=true;const VC=[['#f0d020','#e8343a','#3a6ad0'],['#ff4fa0','#f0d020','#3ab060'],['#3a6ad0','#f4f4f0','#e8343a'],['#e8343a','#f4f4f0','#f0d020'],['#1c1517','#d42a2e','#f4f4f0'],['#3ab060','#f08a20','#f4f4f0']],i=Math.random()*VC.length|0;vjRun={x:W+60,said:0,c:VC[i],c2:Math.random()<.75?VC[(i+1+(Math.random()*(VC.length-1)|0))%VC.length]:null}}
     if(vjRun){vjRun.x-=speed()+1.6;if(!vjRun.said&&vjRun.x<W-70){vjRun.said=1;say(vjRun.c2?['¡Dos vejigantes! ¡Esto es Carnaval Ponceño! 🎭🎭','¡Vejigante a la boya, pan y cebolla! 🎭🎭','¡Corran, que vienen los vejigantes! 🎈🎭']:['¡Un vejigante! ¡Vejigante a la boya, pan y cebolla! 🎭','¡Llegó el Carnaval Ponceño! 🎭','¡Cuidao con la vejiga, que pega! 🎈😂','¡Mira esos cuernos! ¡Wepa, vejigante! 🎭'],170)}if(vjRun.x+(vjRun.c2?58:0)<-70)vjRun=null}}
   eggStep();starStep();nv_step();
-  if(st==='play'&&place==='ponce'&&quiet()){const L={letras:['¡Las letras de PONCE! Foto obligatoria 📸'],vigia:['¡La Cruceta del Vigía y el Castillo Serrallés allá en la loma! 🏰','¡Mira la Cruceta allá arriba! Desde ahí se ve todo Ponce'],catedral:['¡La Catedral de Guadalupe con sus dos torres! ⛪','¡Qué linda la catedral! ⛪'],bombas:['¡El Parque de Bombas, rojo y negro desde 1882! 🚒','¡El Parque de Bombas! Lo más retratado de Ponce 📸🚒'],fuente:['¡La Fuente de los Leones! 🦁⛲','¡Los leones de la fuente! Grrr 🦁'],leones:['¡Los leones pintados! Ponce es la Ciudad de los Leones 🦁🎨','¡Wepa, ese león está más pintao que yo! 🦁'],tren:['¡Chu-chu! ¡Ahí va el trencito de la plaza! 🚂','¡Súbanse al chu-chu tren! 🚂'],helado:['¡Helado de coco frente a la plaza! 🥥🍦','En Ponce se dice helado, no mantecado. ¡Ponce es Ponce! 🍦','¿Mantecado? ¡Aquí es helado, mija! 🍦🦁','Un helado de coco pa\' este calor del sur 🥥🥵'],wiechers:['¡La casa rosada con su glorieta! 💗'],armstrong:['¡Qué casona más señorial! Por algo es la Ciudad Señorial 🎩'],azul:['¡Los flamencos rosados! 🦩💙'],mural:['¡Ponce es Ley! 🖤🇵🇷'],guancha:['¡La Guancha! Vamos pa\'l tablado 🌴','¡Al malecón de La Guancha! 🌊'],torre:['¡La torre de la bandera en La Guancha! 🇵🇷'],morel:['¡Juan Morel Campos, el papá de la danza! 🎼','¡Don Juan Morel Campos! Ponce es tierra de danza 🎼💃'],lavoe:['¡Héctor Lavoe! El Cantante de los Cantantes era de Ponce 🎤','Mi gente… ¡Lavoe es de aquí! 🎤🎺','¡Todo tiene su final… pero Lavoe es eterno! 🎤'],sabalo:['¡Un sábalo brincando! En La Guancha la gente les tira pescaíto 🐟','¡Mira ese sábalo! Está más grande que yo 🐟😳'],castillo:['¡El Castillo Serrallés! Qué jardines más lindos 🏰🌺','Ese castillo es más grande que mi casa y la de abuela juntas 😂🏰','¡Mira las ixoras en remolino del Castillo Serrallés! 🌺'],japon:['¡El Jardín Japonés del Vigía! 🎋','¡Mira los peces koi y el puentecito rojo! 🎏','Shhh… modo zen en Ponce 🧘‍♀️🎋'],tibes:['¡El batey taíno de Tibes! 🪨','Aquí jugaban batey los taínos 🪨']},
+  if(st==='play'&&place==='ponce'&&quiet()){const L={letras:['¡Las letras de PONCE! Foto obligatoria 📸'],vigia:['¡La Cruceta del Vigía y el Castillo Serrallés allá en la loma! 🏰','¡Mira la Cruceta allá arriba! Desde ahí se ve todo Ponce'],catedral:['¡La Catedral de Guadalupe con sus dos torres! ⛪','¡Qué linda la catedral! ⛪'],bombas:['¡El Parque de Bombas, rojo y negro desde 1882! 🚒','¡El Parque de Bombas! Lo más retratado de Ponce 📸🚒'],fuente:['¡La Fuente de los Leones! 🦁⛲','¡Los leones de la fuente! Grrr 🦁'],leones:['¡Los leones pintados! Ponce es la Ciudad de los Leones 🦁🎨','¡Wepa, ese león está más pintao que yo! 🦁'],tren:['¡Chu-chu! ¡Ahí va el trencito de la plaza! 🚂','¡Súbanse al chu-chu tren! 🚂'],helado:['¡Helado de coco frente a la plaza! 🥥🍦','En Ponce se dice helado, no mantecado. ¡Ponce es Ponce! 🍦','¿Mantecado? ¡Aquí es helado, mija! 🍦🦁','Un helado de coco pa\' este calor del sur 🥥🥵'],wiechers:['¡La casa rosada con su glorieta! 💗'],armstrong:['¡Qué casona más señorial! Por algo es la Ciudad Señorial 🎩'],azul:['¡Los flamencos rosados! 🦩💙'],mural:['¡Ponce es Ley! 🖤🇵🇷'],guancha:['¡La Guancha! Vamos pa\'l tablado 🌴','¡Al malecón de La Guancha! 🌊'],torre:['¡La torre de la bandera en La Guancha! 🇵🇷'],morel:['¡Juan Morel Campos, el papá de la danza! 🎼','¡Don Juan Morel Campos! Ponce es tierra de danza 🎼💃'],lavoe:['¡Héctor Lavoe! El Cantante de los Cantantes era de Ponce 🎤','Mi gente… ¡Lavoe es de aquí! 🎤🎺','¡Todo tiene su final… pero Lavoe es eterno! 🎤'],sabalo:['¡Un sábalo brincando! En La Guancha la gente les tira pescaíto 🐟','¡Mira ese sábalo! Está más grande que yo 🐟😳'],castillo:['¡El Castillo Serrallés! Qué jardines más lindos 🏰🌺','Ese castillo es más grande que mi casa y la de abuela juntas 😂🏰','¡Mira las ixoras en remolino del Castillo Serrallés! 🌺'],japon:['¡El Jardín Japonés del Vigía! 🎋','¡Mira los peces koi y el puentecito rojo! 🎏','Shhh… modo zen en Ponce 🧘‍♀️🎋'],tibes:['¡El batey taíno de Tibes! 🪨','Aquí jugaban batey los taínos 🪨'],campioni:['¡Campioni en la Calle Isabel! Pizza y tapas 🍕','¡Mira las luces de colores de Campioni! 🌈'],quenepas:['¡QUENEPAS! Ponce es la Ciudad de las Quenepas 💚','¡Un mazo de quenepas, por favor! Y que estén dulces 💚','Las quenepas se chupan, no se muerden. ¡Cuidao con la semilla! 😂'],caja:['¡Allá afuera está Caja de Muertos con su faro! 🏝️','Caja de Muertos… suena feo, pero esa playa es un paraíso 🏝️'],veleros:['¡Los veleros del Club Náutico! ⛵']},
     X=[['calor','¡Qué calor hace en el sur! 🥵','Aquí no llueve como en El Yunque 😂☀️'],['olla','¿Olla o caldero? En Ponce es olla, mija 🍲'],['quenepa','Ponce, la Ciudad de las Quenepas 💚']];
     if(!cbSaid.pchome&&t>60){cbSaid.pchome=1;say(['¡Ponce es Ponce y lo demás es parking! 🦁🅿️'],170)}else{let did=false;for(const k in pcOn)if(pcOn[k]&&!cbSaid['pc'+k]&&L[k]){cbSaid['pc'+k]=1;say(L[k],140);did=true;break}
       if(!did&&score>=6&&Math.random()<.004){const q=X.find(a=>!cbSaid['pc'+a[0]]&&(a[0]!=='calor'||nightW()<.3&&!raining));if(q){cbSaid['pc'+q[0]]=1;say(q.slice(1),140)}}}}
@@ -1736,24 +1737,24 @@ function draw(){
   if(place==='sanjuan'){sjBack(off);hDebDraw();for(const tr of trees)sjObstacle(tr,false);sjFront()}else if(place==='caguas'){cgBack(off);hDebDraw();for(const tr of trees)cgObstacle(tr,false);cmOverlay();cgCables();cgFront()}else if(place==='culebra'){cbBack(off);hDebDraw();for(const tr of trees)cbObstacle(tr);cbFront()}else if(place==='camuy'){cyBack(off);hDebDraw();for(const tr of trees)cyObstacle(tr);cyFront()}else if(place==='biobay'){bbBack(off);hDebDraw();for(const tr of trees)bbObstacle(tr);bbFront()}else if(place==='ponce'){pcBack(off);hDebDraw();for(const tr of trees)pcObstacle(tr);pcFront()}else if(place==='rincon'){rnBack(off);hDebDraw();for(const tr of trees)rnObstacle(tr);rnFront()}else if(place==='distrito'){dtBack(off);hDebDraw();for(const tr of trees)dtObstacle(tr);dtFront()}else if(place==='mayaguez'){mzBack(off);hDebDraw();for(const tr of trees)mzObstacle(tr);mzFront()}else if(place==='arecibo'){aeBack(off);hDebDraw();for(const tr of trees)aeObstacle(tr);aeFront()}else{
   // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
   {const sg=x.createLinearGradient(0,226,0,252);sg.addColorStop(0,'#9cc8d4');sg.addColorStop(1,'#6fa8bc');x.fillStyle=sg;x.fillRect(-20,228,W+40,24);x.fillStyle='#ffffff70';x.fillRect(-20,228,W+40,1)}
-  x.fillStyle='#8cbf9c';peaks(off*.3,250,[[0,0],[40,-25],[80,-70],[95,-96],[112,-104],[130,-100],[150,-108],[170,-112],[188,-106],[205,-110],[222,-98],[240,-72],[290,-40],[330,-20],[360,0]]);
+  yqD_mtFill(off*.3);for(let k=-1;k<2;k++)spr('yqDm',-40,130,440,125,yqD_mtTile,k*360-((off*.3)%360));
   {const o=off*.3;for(let k=-1;k<2;k++)britton(k*360-(o%360)+95,156)}
   capCloud(off*.3,140);
   mist(200,.7);mist(250,.55);
   // ridge with waterfall and lookout tower
   const ro=off*.55;
-  x.fillStyle='#5aa36c';peaks(ro,330,[[0,0],[40,-30],[90,-55],[130,-40],[170,-75],[210,-50],[260,-65],[310,-30],[360,0]]);
-  for(let k=-1;k<2;k++){const sx=k*360-(ro%360);elfin(sx,[[40,300],[90,275],[130,290],[170,255],[210,280],[260,265],[310,300]]);waterfall(sx+150,268,334);x.save();x.translate(sx+260,295);x.scale(1.75,1.75);x.translate(-(sx+260),-295);tower(sx+260,265);x.restore()}
+  yqD_rgFill(ro);
+  for(let k=-1;k<2;k++){const sx=k*360-(ro%360);spr('yqDr',-40,236,440,140,yqD_rgTile,sx);elfin(sx,[[40,300],[90,275],[130,290],[170,255],[210,280],[260,265],[310,300]]);yqD_fall(sx+150,268,334);yqD_tower(sx+260,295)}
   for(let k=-1;k<2;k++)spr('yqR',-40,236,440,140,yqP_ridgeTile,k*360-(ro%360));for(let k=-1;k<2;k++)spr('yqJr',-40,236,440,124,yqJ_ridgeTile,k*360-(ro%360));yqJ_wisps(off);
   mist(352,.36);
   // canopy layer with tree ferns
   tabonuco(off*1.1,380);x.fillStyle='#36a130';canopy(off*1.1,380,'#36a130');
-  {const o=off*1.1;for(let k=-1;k<2;k++)spr('yqC',-40,300,440,130,yqP_canopyTile,k*360-(o%360));for(let k=-1;k<2;k++)spr('yqJc',-40,300,440,110,yqJ_canopyTile,k*360-(o%360))}
+  {const o=off*1.1;for(let k=-1;k<2;k++)spr('yqC',-40,300,440,130,yqP_canopyTile,k*360-(o%360));for(let k=-1;k<2;k++)spr('yqJc',-40,300,440,110,yqJ_canopyTile,k*360-(o%360));yqD_canopyFoot()}
   avOn=false;{const ax=wrap(900-off*1.1,2400)-120;if(ax>-120&&ax<W+40){aviary(ax,394);avOn=ax>20&&ax<W-110}}
   for(let i=0;i<7;i++){const px=((i*62-off*1.6)%434+434)%434-37;treeFern(px,440+(i%3)*6,.7+(i%3)*.15)}
-  mist(400,.2);
-  x.fillStyle='#23821e';x.fillRect(-20,435,W+40,80);
-  canopy(off*1.6,440,'#268b20');
+  mist(400,.1);
+  x.fillStyle='#1b7019';x.fillRect(-20,435,W+40,80);
+  canopy(off*1.6,440,'#1e7a1b');
   {const o=off*1.6;for(let k=-1;k<2;k++)spr('yqN',-40,380,440,126,yqP_nearTile,k*360-(o%360));
     const ug=x.createLinearGradient(0,462,0,500);ug.addColorStop(0,'rgba(12,52,16,0)');ug.addColorStop(1,'rgba(12,52,16,.45)');x.fillStyle=ug;x.fillRect(-20,462,W+40,38);
     yqP_under(o);yqJ_near(o,nw);yqP_rays(nw,off);yqP_mistDrip(o)}
@@ -1812,7 +1813,7 @@ function draw(){
     x.strokeStyle='rgba(225,240,245,'+(.55*rainA)+')';x.lineWidth=1.2;x.beginPath();
     for(const d of drops){x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+d.l)}x.stroke()}
   // low foreground mist drifting
-  const fm=x.createLinearGradient(0,GROUND-40,0,GROUND+10);fm.addColorStop(0,'#ffffff00');fm.addColorStop(1,'rgba(235,248,240,'+((.35+.15*Math.sin(t/90))*(1-.7*nightW())*(place==='yunque'?.6:1))+')');x.fillStyle=fm;
+  const fm=x.createLinearGradient(0,GROUND-40,0,GROUND+10);fm.addColorStop(0,'#ffffff00');fm.addColorStop(1,'rgba(235,248,240,'+((.35+.15*Math.sin(t/90))*(1-.7*nightW())*(place==='yunque'?.38:1))+')');x.fillStyle=fm;
   // the mist goes around El Yunque's sign so its top doesn't look see-through
   if(place==='yunque'&&cgSignX>-90&&cgSignX<W+20){const sx=cgSignX,bs=GROUND+40;x.save();x.beginPath();x.rect(-20,GROUND-40,W+40,50);x.moveTo(sx-3,bs-53);x.lineTo(sx+45,bs-49);x.lineTo(sx+41,bs-17);x.lineTo(sx+5,bs-17);x.closePath();x.rect(sx+44,bs-31,17,22);x.clip('evenodd');x.fillRect(-20,GROUND-40,W+40,50);x.restore()}else x.fillRect(-20,GROUND-40,W+40,50);
   if(chRun&&place==='camuy')chupacabras(chRun.x,GROUND+42);if(vjRun&&place==='ponce'){pcVejigante(vjRun.x,GROUND+40,vjRun.c);if(vjRun.c2)pcVejigante(vjRun.x+58,GROUND+40,vjRun.c2,1.7)}starDraw();eggDraw();nv_draw();
@@ -3151,33 +3152,171 @@ const cbGap=(a0,a1,b0,b1)=>Math.max(0,Math.min(1,(Math.max(b0-a1,a0-b1)+4)/40));
 function cbHills(o,base,P,pts,c){x.fillStyle=c;for(let k=-1;k<2;k++){const sh=k*P-wrap(o,P);x.beginPath();x.moveTo(sh,base+4);for(const[px,py]of pts)x.lineTo(sh+px,base+py);x.lineTo(sh+P,base+4);x.fill()}}
 function bush(cx,cy,r,c1,c2){x.fillStyle=c1;for(let k=0;k<5;k++){x.beginPath();x.arc(cx+(k-2)*r*.55,cy-Math.abs(k-2)*-r*.12-(k%2)*r*.3,r*(.6+.15*(k%2)),0,7);x.fill()}x.fillStyle=c2;x.beginPath();x.arc(cx-r*.3,cy-r*.45,r*.4,0,7);x.fill()}
 const cbBoatX=k=>wrap(k*190+60-t*.05,960)-100;
-function cbBack(off){nlStart();
+// ---- Culebra detail pass: a real Caribbean sky, layered cays and hills with shade, turquoise water with depth, white Flamenco sand ----
+const cb6C={};
+// static layers are painted once into an offscreen canvas (2x) and blitted every frame
+function cb6Cache(key,w,h,y0,fn){let c=cb6C[key];if(c)return c;c=document.createElement('canvas');c.width=Math.ceil(w*2);c.height=Math.ceil(h*2);const g=c.getContext('2d');g.setTransform(2,0,0,2,0,-y0*2);const x0=x;try{x=g;fn()}finally{x=x0}c.y0=y0;c.w=w;c.h=h;return cb6C[key]=c}
+function cb6Blit(c,o,P){for(let k=-1;k<2;k++){const sh=k*P-wrap(o,P);if(sh>W+2||sh+c.w<-2)continue;x.drawImage(c,sh,c.y0,c.w,c.h)}}
+const cb6SS=q=>{q=Math.max(0,Math.min(1,q));return q*q*(3-2*q)};
+// how much of the clear blue Caribbean day is showing (none at dawn, sunset, night, rain or hurricane)
+function cb6Day(){const p=dayC%1;return mode==='hurricane'?0:cb6SS((p-.1)/.08)*(1-cb6SS((p-.44)/.1))*(1-Math.min(1,rainA*1.4))}
+// a smooth ridge through the hill profile points
+function cb6RY(pts,px,P){px=wrap(px,P);for(let i=1;i<pts.length;i++){const[a,ay]=pts[i-1],[b,by]=pts[i];if(px<=b){const q=(px-a)/(b-a||1),s=q*q*(3-2*q);return ay+(by-ay)*s}}return 0}
+function cb6Blob(cx,cy,rx,ry,sd){const N=12,P=[];for(let k=0;k<N;k++){const a=k/N*6.283,r=.78+.36*hash(sd*7.3+k*1.91);P.push([cx+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r])}x.beginPath();const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let s0=m(P[N-1],P[0]);x.moveTo(s0[0],s0[1]);for(let k=0;k<N;k++){const e=m(P[k],P[(k+1)%N]);x.quadraticCurveTo(P[k][0],P[k][1],e[0],e[1])}x.closePath()}
+// the sky over Flamenco: deep blue up high, paler toward the horizon, the sun bright under the clouds
+function cb6Sky(off){const dw=cb6Day();cb6DW=dw;if(dw<.01)return;const SP=sunPos();
+  x.save();x.globalCompositeOperation='destination-over';
+  if(SP.v){x.globalAlpha=dw;x.fillStyle='#fffdf2';x.beginPath();x.arc(SP.x,SP.y,13,0,7);x.fill();glow(SP.x,SP.y,8,70,'#fff8dcee','#fff8dc00');glow(SP.x,SP.y,20,150,'#fff6d466','#fff6d400')}
+  x.globalAlpha=dw*.94;const g=x.createLinearGradient(0,0,0,300);g.addColorStop(0,'#1c78d6');g.addColorStop(.3,'#3593e4');g.addColorStop(.62,'#6cb8ef');g.addColorStop(.86,'#b4e0f7');g.addColorStop(1,'#e2f5fb');x.fillStyle=g;x.fillRect(-30,-30,W+60,332);
+  x.restore();
+  // the cumulus bank that always sits on the horizon behind the cays
+  x.save();x.globalAlpha=dw;for(let i=0;i<6;i++){const cx=wrap(i*197+40-off*.03-t*.02,W+380)-190,cy=276-(i%3)*7,w=40+hash(i*3.3)*40;
+    x.save();x.beginPath();x.rect(cx-w*1.6,cy-60,w*3.2,60+3);x.clip();
+    for(let pass=0;pass<2;pass++){x.fillStyle=pass?'#ffffff':'#c6d8ea';x.beginPath();for(let k=0;k<11;k++){const q=k/10-.5,dome=1-4*q*q,r=(5+hash(i*5+k)*5+dome*9)*(w/60),px=cx+q*w*1.9+(pass?-1.2:1),py=cy-dome*w*.16-r*.35+(pass?-1.6:1);x.moveTo(px+r,py);x.arc(px,py,r,0,7)}x.fill()}
+    x.fillStyle='#dfe9f3';x.beginPath();x.ellipse(cx,cy+1,w*1.05,3.4,0,0,7);x.fill();x.restore()}
+  x.restore()}
+let cb6DW=0;
+// far islands on the horizon (Cayo Norte, St. Thomas far off): pale, almost the colour of the sky
+function cb6Far(off){const P=1500,o=off*.06;x.fillStyle='#9ebfd3';for(let k=-1;k<2;k++){const s=k*P-wrap(o,P);for(const[a,w,h]of[[60,150,13],[300,70,7],[560,260,18],[930,110,9],[1180,190,14]]){const sx=s+a;if(sx>W||sx+w<0)continue;x.beginPath();x.moveTo(sx,301);x.quadraticCurveTo(sx+w*.25,300-h*1.3,sx+w*.5,300-h);x.quadraticCurveTo(sx+w*.78,300-h*.7,sx+w,301);x.fill()}}}
+// a hill layer, painted once: smooth forested ridge, shade on the slopes facing away from the sun, canopy texture, haze at the foot, beaches in the coves
+function cb6Hill(s,P,base,pts,C){const ry=px=>base+cb6RY(pts,px,P),path=()=>{x.beginPath();x.moveTo(s,base+4);for(let px=0;px<=P;px+=3)x.lineTo(s+px,ry(px));x.lineTo(s+P,base+4);x.closePath()};
+  const top=base+Math.min(...pts.map(p=>p[1]));const g=x.createLinearGradient(0,top,0,base);g.addColorStop(0,C.top);g.addColorStop(1,C.bot);x.fillStyle=g;path();x.fill();
+  // tree crowns poking out of the ridge line
+  for(let px=0;px<P;px+=2.6){const r=1.2+hash(px*.37+P*.01+base)*1.6;x.fillStyle=C.top;x.beginPath();x.arc(s+px,ry(px)+r*.55,r,0,7);x.fill()}
+  x.save();path();x.rect(s-4,top-6,P+8,8);x.clip();
+  // slope light: sunlit faces lighter, the faces turned away darker
+  for(let px=0;px<P;px+=2){const d=ry(px+3)-ry(px-3);if(Math.abs(d)<.15)continue;x.fillStyle=d>0?C.sh:C.hi;x.globalAlpha=Math.min(d>0?.6:.35,Math.abs(d)*.12);x.fillRect(s+px,ry(px)-4,2,base-ry(px)+8)}x.globalAlpha=1;
+  // canopy texture: lit tops up-left, shaded down-right
+  const n=P*(C.n||.9)|0;for(let k=0;k<n;k++){const px=hash(k*1.13+base)*P,y0=ry(px),y=y0+3+Math.pow(hash(k*2.71+base),.8)*(base-y0),r=(1.6+hash(k*4.1)*2.6)*(C.r||1);x.fillStyle=C.d;x.beginPath();x.arc(s+px+.7,y+.8,r,0,7);x.fill();x.fillStyle=hash(k*9.7)<.12?C.dry:C.l;x.beginPath();x.arc(s+px-.3,y-.3,r*.78,0,7);x.fill()}
+  // haze at the foot of the hills (atmospheric perspective)
+  const hz=x.createLinearGradient(0,base-26,0,base);hz.addColorStop(0,C.hz+'00');hz.addColorStop(1,C.hz+'aa');x.fillStyle=hz;x.fillRect(s,base-26,P,30);
+  x.restore();
+  // white beaches in the coves, rocks on the points
+  for(let px=0;px<P;px+=2){const h=cb6RY(pts,px,P);if(h>-9){x.fillStyle='#f6f1df';x.fillRect(s+px,297.6,2.2,2.6)}else if(hash(px*.71+base)<.18){x.fillStyle=C.rk;x.fillRect(s+px,298.2,2.2,2)}}}
+const CB6H1=[[0,0],[60,-22],[120,-46],[170,-38],[230,-58],[300,-30],[360,-8],[420,-14],[470,-40],[520,-62],[580,-44],[640,-20],[720,0]],
+  CB6H2=[[0,0],[50,-12],[110,-30],[150,-24],[210,-8],[280,-2],[330,-20],[390,-34],[450,-16],[560,0]];
+function cb6Hills(off){
+  cb6Blit(cb6Cache('h1',720,82,226,()=>{for(const s of[-720,0,720])cb6Hill(s,720,300,CB6H1,{top:'#6f9f86',bot:'#8db7a0',sh:'#4f7f6e',hi:'#cfe6d4',d:'#6a9882',l:'#80ad93',dry:'#9fb08e',hz:'#b6d6d0',rk:'#8f9a98',n:1.6,r:.6})}),off*.12,720);
+  cb6Blit(cb6Cache('h2',560,50,260,()=>{for(const s of[-560,0,560])cb6Hill(s,560,302,CB6H2,{top:'#3f8a42',bot:'#5c9c56',sh:'#2a6334',hi:'#d4efb0',d:'#33743a',l:'#55a04c',dry:'#a8a35e',hz:'#9cc8b4',rk:'#8a8274',n:1.5,r:.8})}),off*.18,560)}
+// the turquoise water: deep royal blue out by the horizon, azure, then turquoise and glassy aqua over the white sand
+function cb6Sea(off){const sg=x.createLinearGradient(0,300,0,462);sg.addColorStop(0,'#0b4c98');sg.addColorStop(.1,'#1262b4');sg.addColorStop(.26,'#1a86cf');sg.addColorStop(.42,'#14a9d2');sg.addColorStop(.58,'#1fc6cf');sg.addColorStop(.74,'#4fdcd2');sg.addColorStop(.88,'#9aeedf');sg.addColorStop(1,'#cdf7ea');x.fillStyle=sg;x.fillRect(-20,300,W+40,170);
+  // dark seagrass meadows where the bottom drops off, pale sand pockets in the shallows
+  for(let i=0;i<6;i++){const bx=wrap(i*131-off*.3,780)-100,by=322+(i*19)%26;x.fillStyle='rgba(14,72,126,.26)';cb6Blob(bx,by,44+(i%3)*16,5+(i%2)*2,i+.3);x.fill()}
+  for(let i=0;i<6;i++){const bx=wrap(i*149+60-off*.5,900)-100,by=420+(i*13)%22;x.fillStyle='rgba(214,255,244,.3)';cb6Blob(bx,by,40+(i%3)*14,4.5+(i%2)*2,i+5.1);x.fill()}
+  // sun glitter on the water
+  const dw=cb6DW;if(dw>.02){const SP=sunPos();x.fillStyle='#ffffff';for(let i=0;i<54;i++){const u=hash(i*3.71+.4),v=hash(i*1.93+.2),gx=wrap(u*(W+60)-t*.06*(1+v),W+60)-30,gy=304+v*v*130,nr=Math.max(0,1-Math.abs(gx-SP.x)/150),tw=Math.sin(t/(5+i%7)+i*2.1);if(tw<.35)continue;
+    x.globalAlpha=dw*(.22+.7*nr)*(tw-.35)/.65;const s=.7+nr*1.5+v*.8;x.fillRect(gx-s*1.8,gy-.3,s*3.6,.6);if(nr>.6&&tw>.85)x.fillRect(gx-.3,gy-s*.8,.6,s*1.6)}x.globalAlpha=1}}
+// caustics: the light net dancing on the sand under the shallow water
+function cb6Caustics(so){x.save();x.strokeStyle='rgba(255,255,255,.3)';x.lineWidth=.6;for(let r=0;r<6;r++){const y0=430+r*4.6;x.beginPath();for(let px=-20;px<=W+20;px+=5){const w=px+so,y=y0+Math.sin(w/9+t/22+r*1.7)*1.6+Math.sin(w/4.1-t/27+r)*.8;px>-20?x.lineTo(px,y):x.moveTo(px,y)}x.stroke()}x.restore()}
+// a coconut palm with real fronds (same crown as before so the night cut-outs still fit)
+function cb6Palm(px,py,i,sc){sc=sc||1;const lean=[-.28,.22,-.12][i%3],sl=Math.sin(lean)*110*sc,tx=px+sl,ty=py-118*sc,cx=px+sl*.27,cy=py-70*sc,Q=q=>[(1-q)*(1-q)*px+2*(1-q)*q*cx+q*q*tx,(1-q)*(1-q)*py+2*(1-q)*q*cy+q*q*ty];
+  x.lineCap='round';for(let k=0;k<22;k++){const[a,b]=Q(k/22),[c,d]=Q((k+1)/22),w=(5.8-k/22*2.4)*sc;x.strokeStyle=k%2?'#8c785a':'#9c8866';x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.strokeStyle='#c8b48a';x.lineWidth=w*.32;x.beginPath();x.moveTo(a-w*.26,b);x.lineTo(c-w*.26,d);x.stroke()}
+  x.strokeStyle='#5e4e38';x.lineWidth=.7;for(let k=1;k<14;k++){const[a,b]=Q(k/14),w=(5.8-k/14*2.4)*sc*.5;x.beginPath();x.moveTo(a-w,b-.4);x.lineTo(a+w,b+.6);x.stroke()}
+  const sw=Math.sin(t/40+i)*.06;
+  // two dry brown fronds hanging under the crown
+  x.strokeStyle='#a48a58';x.lineWidth=1.6*sc;for(const a of[.5*Math.PI-.5,.5*Math.PI+.4]){x.beginPath();x.moveTo(tx,ty);x.quadraticCurveTo(tx+Math.cos(a)*14*sc,ty+8*sc,tx+Math.cos(a)*18*sc,ty+30*sc);x.stroke()}
+  for(let pass=0;pass<2;pass++)for(let k=0;k<11;k++){const back=k%2===0;if((pass===0)!==back)continue;const a=-Math.PI+k*Math.PI/10+sw+(back?.08:0),len=(36+(k%3)*6)*sc,ex=tx+Math.cos(a)*len,ey=ty+Math.sin(a)*len*.5+Math.abs(Math.cos(a))*18*sc,mx=tx+Math.cos(a)*len*.5,my=ty+Math.sin(a)*len*.5-7*sc,
+      F=q=>[(1-q)*(1-q)*tx+2*(1-q)*q*mx+q*q*ex,(1-q)*(1-q)*ty+2*(1-q)*q*my+q*q*ey];
+    {const L=[],Rr=[];for(let j=0;j<=10;j++){const q=j/10,[a1,b1]=F(q),[a2,b2]=F(Math.min(1,q+.05)),dx=a2-a1,dy=b2-b1,dl=Math.hypot(dx,dy)||1,nx=-dy/dl,ny=dx/dl,wd=(1-q)*(.4+q*2.2)*4.6*sc;L.push([a1+nx*wd,b1+ny*wd+wd*.5]);Rr.push([a1-nx*wd,b1-ny*wd+wd*.5])}
+      x.fillStyle=back?'#27652f':'#3f9440';x.beginPath();x.moveTo(tx,ty);for(const p of L)x.lineTo(p[0],p[1]);for(let j=Rr.length-1;j>=0;j--)x.lineTo(Rr[j][0],Rr[j][1]);x.closePath();x.fill()}
+    x.strokeStyle=back?'#2f7a3a':'#4fa246';x.lineWidth=1.3*sc;x.beginPath();x.moveTo(tx,ty);x.quadraticCurveTo(mx,my,ex,ey);x.stroke();
+    x.lineWidth=1.1*sc;x.strokeStyle=back?'#2a6a34':'#5cb44e';x.beginPath();for(let j=1;j<16;j++){const q=j/16,[a1,b1]=F(q),[a2,b2]=F(Math.min(1,q+.04)),dx=a2-a1,dy=b2-b1,dl=Math.hypot(dx,dy)||1,nx=-dy/dl,ny=dx/dl,L=(10-q*6)*sc;
+      for(const sd of[-1,1]){x.moveTo(a1,b1);x.lineTo(a1+nx*sd*L*.7-dx/dl*L*.35,b1+ny*sd*L*.7-dy/dl*L*.35+L*.45)}}x.stroke();
+    if(!back){x.strokeStyle='#8fd07a';x.lineWidth=.5*sc;x.beginPath();x.moveTo(tx,ty);x.quadraticCurveTo(mx,my-.6,ex,ey);x.stroke()}}
+  x.lineCap='butt';
+  for(let k=0;k<4;k++){const a=tx-4.5*sc+k*3*sc,b=ty+3*sc+(k%2)*1.6*sc;x.fillStyle='#5a4a22';x.beginPath();x.arc(a,b,2.5*sc,0,7);x.fill();x.fillStyle='#8a7a3a';x.beginPath();x.arc(a-.7*sc,b-.7*sc,.9*sc,0,7);x.fill()}}
+// uva de playa (sea grape): big round leaves, some turning red
+function cb6Uva(cx,cy,r,sd){for(let k=0;k<15;k++){const a=hash(sd*3.1+k*1.7)*Math.PI+Math.PI,d=hash(sd+k*2.3)*r,lx=cx+Math.cos(a)*d*1.3,ly=cy+Math.sin(a)*d*.9,lr=r*.3+hash(k*5.1+sd)*r*.14,red=hash(k*7.3+sd)<.12;
+    x.fillStyle=red?'#b8503a':k%3?'#4f9a3c':'#3a7c30';x.beginPath();x.arc(lx,ly,lr,0,7);x.fill();x.fillStyle=red?'#d87a52':'#74bc58';x.beginPath();x.arc(lx-lr*.25,ly-lr*.25,lr*.55,0,7);x.fill();x.strokeStyle=red?'#f0b090':'#c84a4a88';x.lineWidth=.45;x.beginPath();x.moveTo(lx,ly+lr*.8);x.lineTo(lx,ly-lr*.6);x.stroke()}
+  x.fillStyle='#8ab84a';for(let k=0;k<5;k++){x.beginPath();x.arc(cx-r*.4+k*2,cy-r*.1+(k%2)*2.4,1,0,7);x.fill()}}
+// a flamboyán in full bloom (the red tree by the canal in Dewey)
+function cb6Flamboyan(fx,by,sc){x.strokeStyle='#5a4030';x.lineWidth=3*sc;x.lineCap='round';x.beginPath();x.moveTo(fx,by);x.lineTo(fx,by-30*sc);x.moveTo(fx,by-24*sc);x.lineTo(fx-16*sc,by-40*sc);x.moveTo(fx,by-26*sc);x.lineTo(fx+18*sc,by-42*sc);x.stroke();x.lineCap='butt';
+  for(let k=0;k<26;k++){const q=hash(k*1.7)*2-1,ax=fx+q*36*sc,ay=by-44*sc-(1-q*q)*10*sc+hash(k*3.3)*8*sc,r=(5+hash(k*2.2)*4)*sc;x.fillStyle=k%4?'#3e8a36':'#2f6e2c';x.beginPath();x.arc(ax,ay+2*sc,r,0,7);x.fill()}
+  for(let k=0;k<44;k++){const q=hash(k*4.9+1)*2-1,ax=fx+q*36*sc,ay=by-46*sc-(1-q*q)*10*sc+hash(k*6.1)*9*sc;x.fillStyle=k%3?'#f0421e':k%5?'#ff7a2a':'#c8241a';x.beginPath();x.arc(ax,ay,(1.8+hash(k*8.1)*1.6)*sc,0,7);x.fill()}}
+// buganvilla spilling over walls and fences
+function cb6Bugan(bx,by,w,h,sd){for(let k=0;k<Math.round(w*h/14);k++){const ax=bx+hash(sd+k*1.31)*w,ay=by-hash(sd*2+k*2.17)*h*(1-Math.abs(ax-bx-w/2)/w*.6);x.fillStyle=hash(sd+k*3.7)<.3?'#3e8a36':k%3?'#e0309a':'#ff5ab8';x.beginPath();x.arc(ax,ay,1.3+hash(k*4.3+sd)*1.2,0,7);x.fill()}}
+// palms and the flamboyán seen over the rooftops of Dewey
+function cb6TownBack(tx0,by){for(const[a,i,s]of[[170,0,.62],[262,1,.7],[606,2,.66],[770,1,.6],[930,0,.62]]){const px=tx0+a;if(px<-90||px>W+90)continue;cb6Palm(px,by,i,s);const lean=[-.28,.22,-.12][i],tx=px+Math.sin(lean)*110*s,ty=by-118*s;nlOcc(()=>{x.beginPath();x.ellipse(tx,ty+4,26*s*1.4,12*s*1.4,0,0,7)})}
+  {const fx=tx0+484;if(fx>-60&&fx<W+60){cb6Flamboyan(fx,by,1);nlOcc(()=>{x.beginPath();x.ellipse(fx,by-48,38,16,0,0,7)})}}}
+function cb6TownFront(tx0,by){for(const[a,w,h]of[[138,8,16],[196,10,12],[562,10,20],[628,9,14],[697,8,18],[850,9,12]]){const bx=tx0+a;if(bx<-20||bx>W+20)continue;cb6Bugan(bx,by,w,h,a*.1);nlRect(bx,by-h,w,h)}}
+// the family boat, the Escape: a white Meridian flybridge motor yacht (drone shots 0205–0208), bow to the left
+function papiBoat(bx,by,anc){x.save();x.translate(bx,by);
+  const hull=()=>{x.beginPath();x.moveTo(-11,-10.5);x.quadraticCurveTo(14,-9.6,50,-9);x.lineTo(52,-1.4);x.quadraticCurveTo(30,3.6,6,2.4);x.quadraticCurveTo(-5,1,-11,-10.5);x.closePath()};
+  // reflection and the water line
+  x.save();x.globalAlpha*=.28;x.scale(1,-.55);hull();x.fillStyle='#ffffff';x.fill();x.restore();
+  x.fillStyle='rgba(255,255,255,.4)';for(let k=0;k<5;k++)x.fillRect(-6+k*11+Math.sin(t/20+k)*1.5,3.4+k%2*1.6,7,.5);
+  if(anc){x.strokeStyle='#ffffffaa';x.lineWidth=.45;x.beginPath();x.moveTo(-9,-8);x.quadraticCurveTo(-14,-2,-18,5);x.stroke();x.fillStyle='#ffffff66';x.fillRect(-14,2.6,74,.9)}
+  else{for(let k=0;k<16;k++){const q=k/15,wx=54+q*74,sp=2+q*8,al=(1-q)*.85;x.fillStyle='rgba(255,255,255,'+al.toFixed(2)+')';x.beginPath();x.ellipse(wx,1-sp*.5,3+q*2.4,1,0,0,7);x.ellipse(wx,2+sp*.5,3+q*2.4,1,0,0,7);x.ellipse(wx+2,1.5+Math.sin(t/4+k)*sp*.3,2.6,1.4,0,0,7);x.fill()}
+    x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=1.1;x.beginPath();x.moveTo(-10,-2);x.quadraticCurveTo(-15,1,-12,4);x.stroke()}
+  // hull: white topsides, shaded toward the water, a thin grey boot stripe
+  {const g=x.createLinearGradient(0,-10,0,3);g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#f1f4f7');g.addColorStop(1,'#cfd8e0');x.fillStyle=g;hull();x.fill()}
+  x.save();hull();x.clip();x.fillStyle='#3a4250';x.beginPath();x.moveTo(-6,-.6);x.quadraticCurveTo(24,2.4,54,-2.6);x.lineTo(54,4);x.lineTo(-6,4);x.fill();x.fillStyle='#ffffff';x.fillRect(-12,-10.6,66,.8);x.restore();
+  x.strokeStyle='#b8c2cc';x.lineWidth=.35;x.beginPath();x.moveTo(-10.4,-10);x.quadraticCurveTo(-3,-1.6,7,1.6);x.stroke();
+  // the long sweeping hull windows with their stainless trim
+  x.fillStyle='#1a2433';x.beginPath();x.moveTo(5,-6.2);x.quadraticCurveTo(18,-7.6,33,-7);x.quadraticCurveTo(35,-5.6,33,-4.4);x.quadraticCurveTo(18,-4.2,7,-4.6);x.quadraticCurveTo(4,-5.2,5,-6.2);x.fill();
+  x.fillStyle='#5a7088';x.fillRect(9,-6.5,18,.5);x.fillStyle='#e8eef4';for(const q of[13,19,25])x.fillRect(q,-7,.5,2.6);
+  x.fillStyle='#1a2433';for(const q of[0,2.6])x.beginPath(),x.ellipse(q,-6.4,.7,.45,0,0,7),x.fill();
+  // the name on the stern quarter, with its little sunset
+  {const nx=42,ny=-4.6;x.fillStyle='#f28a2a';x.beginPath();x.arc(nx+6.4,ny,1.7,Math.PI,0);x.fill();x.fillStyle='#e8508a';x.fillRect(nx+4.4,ny+.2,4,.45);x.fillStyle='#6cc0ee';x.fillRect(nx+4.4,ny+.8,4,.45);
+    x.fillStyle='#1d2a44';x.font='italic 700 3.1px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Escape',nx-1.4,ny+.1)}
+  // swim platform, transom steps and the boarding ladder
+  x.fillStyle='#c79a62';x.fillRect(50,-2.2,8,1.4);x.fillStyle='#8a6a42';x.fillRect(50,-.8,8,.5);x.strokeStyle='#c8d0d8';x.lineWidth=.35;x.beginPath();for(let k=0;k<3;k++){x.moveTo(56,-.8+k*.9);x.lineTo(58,-.8+k*.9)}x.stroke();
+  x.fillStyle='#e4e9ee';for(let k=0;k<3;k++)x.fillRect(48.4-k*1.2,-4.4-k*1.6,2.6,1.6);
+  // main deck house: raked windshield, long dark side window, cockpit door
+  x.fillStyle='#fbfcfd';x.beginPath();x.moveTo(5,-10.2);x.quadraticCurveTo(9,-16.4,17,-18);x.lineTo(43,-18.4);x.lineTo(44,-10);x.fill();
+  x.fillStyle='#e2e8ee';x.fillRect(5,-11,39,.9);
+  x.fillStyle='#16202e';x.beginPath();x.moveTo(8.6,-11.6);x.quadraticCurveTo(11.6,-15.6,17.6,-16.2);x.lineTo(21,-16.2);x.quadraticCurveTo(17,-13.6,15,-11.6);x.fill();
+  x.beginPath();x.moveTo(17,-11.8);x.quadraticCurveTo(22,-15.8,31,-15.8);x.lineTo(38,-15.8);x.quadraticCurveTo(37,-13,34,-11.8);x.fill();
+  x.fillStyle='#ffffff2a';x.beginPath();x.moveTo(20,-12.6);x.lineTo(25,-15.4);x.lineTo(27,-15.4);x.lineTo(22,-12.6);x.fill();
+  x.fillStyle='#2a3646';x.fillRect(39,-16.6,3.4,6.2);x.fillStyle='#8aa0b4';x.fillRect(39.6,-16,1,5);
+  // stainless bow rail with stanchions
+  x.strokeStyle='#d6dee6';x.lineWidth=.45;x.beginPath();x.moveTo(-10.6,-13);x.quadraticCurveTo(-2,-12.8,7,-13.6);x.stroke();x.beginPath();for(const q of[-8,-4,0,4])x.moveTo(q,-12.9),x.lineTo(q,-10.4);x.stroke();
+  x.strokeStyle='#9aa6b2';x.lineWidth=.6;x.beginPath();x.moveTo(-9.6,-10.6);x.lineTo(-11.4,-9.4);x.stroke();
+  // flybridge: deck, helm, navy bimini top over clear side curtains
+  x.fillStyle='#f6f8fa';x.beginPath();x.moveTo(13,-18);x.lineTo(46,-18.6);x.lineTo(46,-20.2);x.lineTo(15,-20);x.fill();
+  x.fillStyle='rgba(196,214,226,.72)';x.fillRect(17,-26.4,22,6.4);x.strokeStyle='#1f2a44';x.lineWidth=.45;x.strokeRect(17,-26.4,22,6.4);x.beginPath();for(const q of[22.5,28,33.5])x.moveTo(q,-26.4),x.lineTo(q,-20);x.stroke();
+  x.fillStyle='#2a3448';x.fillRect(19,-23,3,2.6);x.fillStyle='#d8c8a8';x.fillRect(24,-22.6,9,2.4);
+  x.fillStyle='#1f2a44';x.beginPath();x.moveTo(15.6,-25.6);x.quadraticCurveTo(26,-30.4,40.6,-27);x.lineTo(40.2,-25.4);x.quadraticCurveTo(27,-28.4,16.4,-24.6);x.fill();x.fillStyle='#34446a';x.beginPath();x.moveTo(18,-26.4);x.quadraticCurveTo(26,-29.4,36,-27.6);x.lineTo(36,-27);x.quadraticCurveTo(26,-28.6,18,-25.8);x.fill();
+  x.strokeStyle='#f6f8fa';x.lineWidth=.5;x.beginPath();x.moveTo(14,-20);x.lineTo(44,-20.6);x.stroke();
+  // the swooping radar arch over the cockpit, radar dome, antennas
+  x.strokeStyle='#ffffff';x.lineWidth=1.8;x.beginPath();x.moveTo(38,-20.2);x.quadraticCurveTo(42,-30,50,-25);x.stroke();x.strokeStyle='#c8d2dc';x.lineWidth=.5;x.beginPath();x.moveTo(39,-20);x.quadraticCurveTo(43,-28.6,50,-24.2);x.stroke();
+  x.fillStyle='#f4f6f8';x.beginPath();x.ellipse(43.6,-28.4,2.8,1.5,0,Math.PI,0);x.fill();x.fillStyle='#d4dae0';x.fillRect(40.8,-28.5,5.6,.6);
+  x.strokeStyle='#d0d8e0';x.lineWidth=.45;x.beginPath();x.moveTo(47,-27);x.lineTo(51,-38);x.moveTo(45.6,-28);x.lineTo(47.6,-36);x.stroke();x.fillStyle='#e8343a';x.fillRect(46.4,-29.4,1,1);
+  // cockpit rail and the stern flag staff
+  x.strokeStyle='#d6dee6';x.lineWidth=.4;x.beginPath();x.moveTo(44,-13);x.lineTo(51,-12.4);x.moveTo(47,-13);x.lineTo(47,-9.6);x.moveTo(50.4,-12.6);x.lineTo(50.6,-9.2);x.stroke();
+  x.fillStyle='#c8c8c8';x.fillRect(53.4,-17,.6,8);{const fx=54,fy=-17,fl=Math.sin(t/9)*.3;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#d8282a';x.fillRect(fx,fy+k*.8+fl*k*.2,5,.8)}x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+2.4,fy+2);x.lineTo(fx,fy+4);x.fill();x.fillStyle='#fff';x.fillRect(fx+.6,fy+1.7,.6,.6)}
+  x.restore()}
+// the Escape at night: cabin windows glowing, the white anchor light up on the arch, green sidelight on the bow
+function cb6EscLights(ex,ey,s){x.save();x.translate(ex,ey);x.scale(s,s);x.fillStyle='#ffe2a0';x.beginPath();x.moveTo(17,-11.8);x.quadraticCurveTo(22,-15.8,31,-15.8);x.lineTo(38,-15.8);x.quadraticCurveTo(37,-13,34,-11.8);x.fill();x.fillStyle='#ffd890';x.fillRect(39,-16.6,3.4,6.2);x.fillRect(9,-6.4,22,1.4);
+  x.fillStyle='#fff';x.beginPath();x.arc(51,-38,1,0,7);x.fill();x.fillStyle='#4cff8a';x.beginPath();x.arc(3,-12,.9,0,7);x.fill();x.restore();
+  glow(ex+51*s,ey-38*s,0,9,'#ffffffcc','#ffffff00');glow(ex+3*s,ey-12*s,0,6,'#4cff8aaa','#4cff8a00');glow(ex+30*s,ey-14*s,0,22,'#ffd89066','#ffd89000');
+  x.fillStyle='rgba(255,220,150,.35)';for(let k=0;k<4;k++)x.fillRect(ex+(20+k*4)*s,ey+(3+k*1.6)*s,6*s,.7)}
+function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
   // far side of the bay: rolling dry-forest hills and headlands
-  cbHills(off*.12,300,720,[[0,0],[60,-22],[120,-46],[170,-38],[230,-58],[300,-30],[360,-8],[420,-14],[470,-40],[520,-62],[580,-44],[640,-20],[720,0]],'#93a979');
-  cbHills(off*.18,302,560,[[0,0],[50,-12],[110,-30],[150,-24],[210,-8],[280,-2],[330,-20],[390,-34],[450,-16],[560,0]],'#6f8f58');
+  cb6Hills(off);
   {const vx=wrap(820-off*.18,1400)-120;if(vx>-120&&vx<W+20)for(let k=0;k<11;k++){const a=vx+(k%6)*15+(k>5?8:0),b=286+(k>5?-8:0)+hash(k*2.3)*4;x.fillStyle='#f6f4ee';x.fillRect(a,b,10,5);x.fillStyle='#e8703a';x.fillRect(a-1,b-1.6,12,1.8);x.fillStyle='#9aa8b0';x.fillRect(a+2,b+2,6,.8)}}
   if(nlOn){const vx=wrap(820-off*.18,1400)-120;if(vx>-120&&vx<W+20)nlLit(()=>{for(let k=0;k<11;k++){const a=vx+(k%6)*15+(k>5?8:0),b=286+(k>5?-8:0)+hash(k*2.3)*4;if(hash(k*5.3)<.75){x.fillStyle='#ffe29a';x.fillRect(a+2,b+1.6,2,2);x.fillRect(a+6,b+1.6,2,2);glow(a+5,b+2.5,0,7,'#ffd98a99','#ffd98a00')}}})}
-  for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40;x.fillStyle=i%2?'#5f8150':'#7d9a62';x.beginPath();x.arc(sh,296-(i*13%17),5+(i%3)*2,0,7);x.fill()}
+  for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40;const cy=296-(i*13%17),r=5+(i%3)*2;for(let k=0;k<3;k++){const ax=sh+(k-1)*r*.7,ay=cy+(k===1?-r*.25:r*.15),rr=r*(k===1?.75:.6);x.fillStyle='#2c6a34';x.beginPath();x.arc(ax+.8,ay+.8,rr,0,7);x.fill();x.fillStyle=i%2?'#3f8a42':'#4f9a48';x.beginPath();x.arc(ax-.3,ay-.3,rr*.82,0,7);x.fill()}x.fillStyle='#7cc066';x.beginPath();x.arc(sh-r*.25,cy-r*.45,r*.28,0,7);x.fill()}
   nlOcc(()=>{x.beginPath();for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40,r=5+(i%3)*2,cy=296-(i*13%17);x.moveTo(sh+r,cy);x.arc(sh,cy,r,0,7)}});
   // the sea: deep blue at the horizon, turquoise over sand, aqua at the shore
-  const sg=x.createLinearGradient(0,300,0,462);sg.addColorStop(0,'#1d6aa8');sg.addColorStop(.3,'#1d9fc2');sg.addColorStop(.62,'#2fcfc8');sg.addColorStop(1,'#a4f2e4');x.fillStyle=sg;x.fillRect(-20,300,W+40,170);
-  x.fillStyle='#ffffff80';x.fillRect(-20,300,W+40,1);
+  cb6Sea(off);
+  x.fillStyle='#0a3d7c';x.fillRect(-20,300,W+40,1.4);x.fillStyle='#ffffff66';x.fillRect(-20,300,W+40,.6);
   nlLit(()=>{const a0=x.globalAlpha;x.globalCompositeOperation='lighter';for(const r of rockets){x.fillStyle='#fff3c0';x.fillRect(r.x-.6,r.y,1.2,4)}for(const p of fw){const al=Math.min(1,p.l*1.5)*a0;x.fillStyle=p.c;x.globalAlpha=al*.25;x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill();x.globalAlpha=al;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();x.strokeStyle=p.c;x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*5,p.y-p.vy*5);x.stroke();if(p.y<300){x.globalAlpha*=.3;x.fillRect(p.x-1.5,600-p.y,3,.8)}}x.globalCompositeOperation='source-over';
     x.fillStyle='#fff6d0';for(let k=0;k<10;k++){const w=10+hash(k)*24,y=312+k*13;x.globalAlpha=a0*(.35-k*.025);x.fillRect(260-w/2+Math.sin(t/30+k)*6,y,w,1.4)}});
   // Culebrita and its old lighthouse out on the horizon
-  cbOn.faro=false;{const fx=wrap(500-off*.12,1300)-160;if(fx>-160&&fx<W+40){x.fillStyle='#7d9a62';x.beginPath();x.moveTo(fx,302);x.quadraticCurveTo(fx+30,284,fx+70,288);x.quadraticCurveTo(fx+110,280,fx+140,302);x.fill();x.fillStyle='#5fd8d0';x.beginPath();x.ellipse(fx+96,301,16,3.4,0,Math.PI,0);x.fill();x.strokeStyle='#f8f4e6';x.lineWidth=1.4;x.beginPath();x.ellipse(fx+96,301,16,3.4,0,Math.PI,0);x.stroke();
+  cbOn.faro=false;{const fx=wrap(500-off*.12,1300)-160;if(fx>-160&&fx<W+40){{const cg=x.createLinearGradient(0,280,0,302);cg.addColorStop(0,'#6f9c7e');cg.addColorStop(1,'#93bba0');x.fillStyle=cg}x.beginPath();x.moveTo(fx,302);x.quadraticCurveTo(fx+30,284,fx+70,288);x.quadraticCurveTo(fx+110,280,fx+140,302);x.fill();x.fillStyle='#5a8a6e88';x.beginPath();x.moveTo(fx+104,284.4);x.quadraticCurveTo(fx+124,290,fx+140,302);x.lineTo(fx+112,302);x.quadraticCurveTo(fx+110,292,fx+104,284.4);x.fill();x.fillStyle='#7aa88a';for(let k=0;k<16;k++){const a=fx+8+hash(k*2.9)*124,b=297-hash(k*1.3)*9*Math.sin((a-fx)/140*Math.PI);x.beginPath();x.arc(a,b,1.6+hash(k*5.1),0,7);x.fill()}x.fillStyle='#5fd8d0';x.beginPath();x.ellipse(fx+96,301,16,3.4,0,Math.PI,0);x.fill();x.strokeStyle='#f8f4e6';x.lineWidth=1.4;x.beginPath();x.ellipse(fx+96,301,16,3.4,0,Math.PI,0);x.stroke();
     x.fillStyle='#9a3a32';x.fillRect(fx+50,278,30,10);x.fillStyle='#b8574a';x.fillRect(fx+50,278,30,1.6);x.fillStyle='#3a2a24';for(let k=0;k<5;k++)x.fillRect(fx+52+k*5.6,281,2.4,5);x.fillStyle='#6a6058';for(let k=0;k<8;k++)x.fillRect(fx+51+hash(k*3.1)*27,279+hash(k*1.7)*7,1.4,1);x.fillStyle='#9a3a32';x.fillRect(fx+44,282,7,6);x.fillStyle='#b8574a';x.fillRect(fx+44,282,7,1);
     x.fillStyle='#5a5450';x.fillRect(fx+62,262,6,18);x.fillStyle='#7a7470';x.fillRect(fx+62,262,2,18);x.fillStyle='#c8b8a8';x.fillRect(fx+61,261,8,1.6);x.strokeStyle='#1a1a1a';x.lineWidth=.6;x.strokeRect(fx+62.4,255,5.2,6);x.beginPath();x.moveTo(fx+65,255);x.lineTo(fx+65,261);x.stroke();cbOn.faro=fx>40&&fx<W-150;nlOcc(()=>{x.beginPath();x.moveTo(fx,302);x.quadraticCurveTo(fx+30,284,fx+70,288);x.quadraticCurveTo(fx+110,280,fx+140,302);x.closePath();x.rect(fx+44,278,36,10);x.rect(fx+61,254,8,26)})}}
   // reef and seagrass patches under the water
-  for(let i=0;i<7;i++){const rx=wrap(i*97-off*.45,680)-80,ry=360+(i*37)%70;x.fillStyle=i%2?'rgba(40,90,80,.32)':'rgba(220,240,210,.28)';x.beginPath();x.ellipse(rx,ry,26+(i%3)*12,6+(i%2)*3,0,0,7);x.fill();
-    if(i%2){for(let k=0;k<6;k++){const cx=rx-18+k*7+hash(i*9+k)*3,cy=ry+1+hash(k*5+i)*3;x.fillStyle=['rgba(150,90,200,.55)','rgba(230,190,60,.55)','rgba(230,120,150,.5)'][k%3];x.beginPath();x.moveTo(cx,cy+2);x.arc(cx,cy,2.6+(k%2),Math.PI*1.1,Math.PI*1.9);x.fill()}
+  for(let i=0;i<7;i++){const rx=wrap(i*97-off*.45,680)-80,ry=360+(i*37)%70;if(i%2){x.fillStyle='rgba(18,84,104,.28)';cb6Blob(rx,ry+1,32+(i%3)*13,8+(i%2)*3,i);x.fill();x.fillStyle='rgba(24,96,96,.32)';cb6Blob(rx+2,ry+1,24+(i%3)*10,5.5,i+.5);x.fill()}else{x.fillStyle='rgba(226,255,244,.26)';cb6Blob(rx,ry,26+(i%3)*12,6+(i%2)*3,i+.2);x.fill()}
+    if(i%2){for(let k=0;k<6;k++){const cx=rx-18+k*7+hash(i*9+k)*3,cy=ry+1+hash(k*5+i)*3;x.fillStyle=['rgba(160,90,210,.62)','rgba(240,190,50,.6)','rgba(240,110,150,.58)'][k%3];x.beginPath();x.moveTo(cx,cy+2);x.arc(cx,cy,2.6+(k%2),Math.PI*1.1,Math.PI*1.9);x.fill()}
       for(let k=0;k<4;k++){const fx2=wrap(rx+k*9+t*.2*(k%2?1:-1)-rx,40)+rx-20;x.fillStyle='rgba(255,230,120,.7)';x.fillRect(fx2,ry-3+k*1.4,2,.7)}}}
   x.strokeStyle='#ffffff55';x.lineWidth=1;x.beginPath();for(let i=0;i<16;i++){const px=wrap(i*57-t*.12*(1+i%3),420)-30,py=310+(i*23)%140;x.moveTo(px,py);x.lineTo(px+5+(i%3)*2,py)}x.stroke();
   // the ferry from Ceiba and sailboats anchored in the bay
   cbOn.ferry=false;{const fx=wrap(W+60-t*.14,1500)-80;if(fx>-70&&fx<W+20){cbFerry(fx,303);cbOn.ferry=fx>30&&fx<W-80;nlRect(fx,289,42,19);nlLit(()=>{x.fillStyle='#ffd98a';for(let k=0;k<7;k++)if(hash(k*1.7)<.75)x.fillRect(fx+7+k*4.2,298,2.6,2);x.fillRect(fx+12,294,18,1.2)})}}
   for(let k=0;k<4;k++){const bx=cbBoatX(k);if(bx>-30&&bx<W+30){const s=.7+k*.12,sy=322+k*9+(k%2)*6;sailboat(bx,sy,s);nlRect(bx-11*s,sy-22*s,22*s,27*s);nlLit(()=>{x.fillStyle='#fff';x.beginPath();x.arc(bx,sy-22*s,1.1,0,7);x.fill()})}}
   {const cx=wrap(1200-off*.5,2600)-120;if(cx>-120&&cx<W+40){catamaran(cx,392);nlRect(cx-2,374,68,14);nlLit(()=>{x.fillStyle='#ffd98a';for(let k=0;k<6;k++)if(k%3!==1)x.fillRect(cx+9+k*7.5,383,5,4)})}}
-  cbOn.dakiti=false;cbOn.papi=false;{const bx=wrap(700-off*.4,2300)-100;if(bx>-90&&bx<W+20){dakitiBar(bx,372);cbOn.dakiti=bx>30&&bx<W-90;nlRect(bx-2,350,66,26);nlLit(()=>{x.fillStyle='#ffd98a';x.fillRect(bx+24,358,6,5);glow(bx+30,368,1,18,'#ffb0d866','#ffb0d800')})}const ex=bx+96,dx=wrap(350-off*.55,3000)-130;const pa=cbGap(ex-20,ex+70,dx,dx+150);if(ex>-70&&ex<W+20&&mode!=='hurricane'&&pa>0){x.save();x.globalAlpha*=pa;x.translate(ex,384);x.scale(1.15,1.15);papiBoat(0,0,true);x.restore();cbOn.papi=ex>30&&ex<W-70;if(pa>.5)nlRect(ex-12,351,72,40);nlLit(()=>{x.globalAlpha*=pa;x.fillStyle='#ffe6a8';x.fillRect(ex+39.4,367,5.2,6.4);x.fillStyle='#fff';x.beginPath();x.arc(ex+56.3,345,1,0,7);x.fill()})}}
+  cbOn.dakiti=false;cbOn.papi=false;{const bx=wrap(700-off*.4,2300)-100;if(bx>-90&&bx<W+20){dakitiBar(bx,372);cbOn.dakiti=bx>30&&bx<W-90;nlRect(bx-2,350,66,26);nlLit(()=>{x.fillStyle='#ffd98a';x.fillRect(bx+24,358,6,5);glow(bx+30,368,1,18,'#ffb0d866','#ffb0d800')})}const ex=bx+96,dx=wrap(350-off*.55,3000)-130;const pa=cbGap(ex-20,ex+70,dx,dx+150);if(ex>-70&&ex<W+20&&mode!=='hurricane'&&pa>0){x.save();x.globalAlpha*=pa;x.translate(ex,386);x.scale(1.3,1.3);papiBoat(0,0,true);x.restore();cbOn.papi=ex>30&&ex<W-70;if(pa>.5)nlRect(ex-15,338,92,52);nlLit(()=>{x.globalAlpha*=pa;cb6EscLights(ex,386,1.3)})}}
   cbOn.raft=false;{const rx=wrap(1150-off*.4,2300)-110,kx=wrap(900-streetX()*.85,2400)-120,hx=wrap(1700-off*.55,3000)-100;const gw=(b0,b1,P)=>Math.min(...[-P,0,P].map(k=>cbGap(rx-10,rx+120,b0+k,b1+k))),ra=Math.min(gw(kx-10,kx+110,2400),gw(hx-20,hx+140,3000));if(rx>-130&&rx<W+20&&ra>0){x.save();x.globalAlpha*=ra;raftUp(rx,366);x.restore();if(ra>.5)nlOcc(()=>{x.beginPath();x.moveTo(rx-2,350);x.lineTo(rx+108,363);x.lineTo(rx+108,387);x.lineTo(rx-2,373);x.closePath()});nlLit(()=>{x.globalAlpha*=ra;x.fillStyle='#fff';for(const k of[1,4]){x.beginPath();x.arc(rx+k*15+7,366+k*2.2-15,1,0,7);x.fill()}x.fillStyle='#ffe6a8';for(const k of[0,2,3,5])x.fillRect(rx+k*15+3,366+k*2.2-6,8,1.6)});cbOn.raft=ra>.6&&rx>20&&rx<W-110}}
   {const yx=wrap(1700-off*.4,2300)-100;if(yx>-60&&yx<W+20){yate(yx,352);nlRect(yx-6,322,46,32);nlLit(()=>{x.fillStyle='#ffe6a8';x.fillRect(yx+18,341,10,3);x.fillStyle='#fff';x.beginPath();x.arc(yx+22.4,322,.9,0,7);x.fill()})}}
   cbOn.kite=false;{const kx=wrap(W+140-t*.42,2900)-100;if(kx>-40&&kx<W+40&&mode!=='hurricane'&&nightW()<.5){
@@ -3201,15 +3340,18 @@ function cbBack(off){nlStart();
   cbOn.nene=false;neneX=null;{const nx=wrap(2550-off*.55,3000)-100;if(nx>-60&&nx<W+60&&mode!=='hurricane'&&nightW()<.6){x.save();x.translate(nx,452);x.scale(1.3,1.3);x.translate(-nx,-452);nene(nx,452);x.restore();cbOn.nene=nx>40&&nx<W-60;neneX=nx}}
   // the beach: wet sand, foam that runs up and back
   const so=streetX()*.85,sw=Math.sin(t/45)*3;
-  x.fillStyle='#e2d3ad';x.beginPath();x.moveTo(-20,GROUND+2);for(let px=-20;px<=W+20;px+=10)x.lineTo(px,458+sw+2*Math.sin((px+so)/37));x.lineTo(W+20,GROUND+2);x.fill();
-  x.fillStyle='#f6efda';x.beginPath();x.moveTo(-20,GROUND+2);for(let px=-20;px<=W+20;px+=10)x.lineTo(px,464+1.5*Math.sin((px+so)/53));x.lineTo(W+20,GROUND+2);x.fill();
+  cb6Caustics(so);
+  x.fillStyle='#e6d6b0';x.beginPath();x.moveTo(-20,GROUND+2);for(let px=-20;px<=W+20;px+=10)x.lineTo(px,458+sw+2*Math.sin((px+so)/37));x.lineTo(W+20,GROUND+2);x.fill();
+  x.fillStyle='rgba(150,236,224,.45)';x.beginPath();x.moveTo(-20,470);for(let px=-20;px<=W+20;px+=10)x.lineTo(px,458+sw+2*Math.sin((px+so)/37));for(let px=W+20;px>=-20;px-=10)x.lineTo(px,460.5+sw*.4+2*Math.sin((px+so)/37)+Math.sin((px+so)/13)*.8);x.fill();
+  x.fillStyle='#ffffff55';for(let px=-20;px<=W+20;px+=10)x.fillRect(px+3,461.5+sw*.3+2*Math.sin((px+so)/37),5,.6);
+  x.fillStyle='#fbf6e8';x.beginPath();x.moveTo(-20,GROUND+2);for(let px=-20;px<=W+20;px+=10)x.lineTo(px,464+1.5*Math.sin((px+so)/53));x.lineTo(W+20,GROUND+2);x.fill();
   x.strokeStyle='#ffffffdd';x.lineWidth=2;x.beginPath();for(let px=-20;px<=W+20;px+=8){const y=457+sw+2*Math.sin((px+so)/37)+1.2*Math.sin(px/9+t/12);px>-20?x.lineTo(px,y):x.moveTo(px,y)}x.stroke();
   nlRect(-20,463,W+40,GROUND-461);
   if(neneX!==null)neneFriends(neneX);
   // the town of Dewey: ferry dock, shops, the red drawbridge, the alcaldía, El Polvorín and the little airport
   const tx0=wrap(2600-so,4200)-900,inTown=a=>[-4200,0,4200].some(k=>a>tx0+k-60&&a<tx0+k+960);cbOn.puente=false;cbOn.alcaldia=false;cbOn.museo=false;cbOn.aero=false;
   cbOn.tacos=false;cbOn.carts=false;if(tx0>-960&&tx0<W+40){const by=476;x.fillStyle='#cfc8bb';x.fillRect(tx0-10,by-2,970,10);
-    ferryDock(tx0,by);cafePuerto(tx0+100,by);limeHouse(tx0+144,by);kokomo(tx0+204,by);arteKiosk(tx0+276,by);tacos(tx0+318,by);puenteDewey(tx0+388,by);alcaldiaCB(tx0+488,by);casaMadera(tx0+568,by);casaAzul(tx0+636,by);carritos(tx0+704,by);polvorin(tx0+784,by);aeropuerto(tx0+858,by);gcbTown(tx0,by);
+    cb6TownBack(tx0,by);ferryDock(tx0,by);cafePuerto(tx0+100,by);limeHouse(tx0+144,by);kokomo(tx0+204,by);arteKiosk(tx0+276,by);tacos(tx0+318,by);puenteDewey(tx0+388,by);alcaldiaCB(tx0+488,by);casaMadera(tx0+568,by);casaAzul(tx0+636,by);carritos(tx0+704,by);polvorin(tx0+784,by);aeropuerto(tx0+858,by);gcbTown(tx0,by);cb6TownFront(tx0,by);
     const on=a=>a>20&&a<W-80;cbOn.tacos=on(tx0+318);cbOn.puente=on(tx0+388);cbOn.alcaldia=on(tx0+488);cbOn.carts=on(tx0+704);cbOn.museo=on(tx0+784);cbOn.aero=on(tx0+858);cartLX=tx0+704}else cartLX=-999
   cbOn.horses=false;{const hx=wrap(1500-so*1.0+t*.15,3600)-160;const ha=Math.min(...[-4200,0,4200].map(k=>cbGap(hx,hx+110,tx0+k-60,tx0+k+960)));if(hx>-120&&hx<W+40&&ha>0&&mode!=='hurricane'){x.save();x.globalAlpha*=ha;const G=[['#5a3a24','#f4f1ea'],['#f0e8dc','#2b6fd8'],['#2a1a12','#f4f1ea'],['#a8784a','#e8508a']];G.forEach(([c,r],k)=>caballo(hx+k*28,468+(k%2)*3,c,r,t/7+k*1.7,k));x.restore();cbOn.horses=ha>.6&&hx>20&&hx<W-110}}
   // the tank at the water's edge
@@ -3219,7 +3361,7 @@ function cbBack(off){nlStart();
     // the sea is up to its tracks: water over the bottom and foam slapping its sides
     x.fillStyle='rgba(120,226,214,.9)';x.beginPath();x.moveTo(kx-6,447);for(let q=0;q<=74;q+=4)x.lineTo(kx-6+q,447+Math.sin(q/6+t/14)*.8);x.lineTo(kx+68,454);x.lineTo(kx-6,454);x.fill();x.fillStyle='#ffffffcc';x.beginPath();x.ellipse(kx-3+Math.sin(t/22)*2,448,8,1.6,0,0,7);x.ellipse(kx+63+Math.sin(t/19)*2,448,9,1.8,0,0,7);x.fill();x.strokeStyle='#ffffff99';x.lineWidth=.8;x.beginPath();x.moveTo(kx,449);x.lineTo(kx+60,449);x.stroke();nlRect(kx-4,424,66,28);cbOn.tank2=kx>20&&kx<W-80}}
   // palms and sea grape along the back of the sand, umbrellas and people
-  for(let i=0;i<3;i++){const px=wrap(i*300+120-so*.7,900)-80;if(px>-80&&px<W+80){const fa=Math.min(1,...[-4200,0,4200].map(k=>{const l=tx0+k-40,r=tx0+k+940;return px<l?(l-px)/70:px>r?(px-r)/70:0}),...(()=>{const dx=wrap(350-off*.55,3000)-130,ex=wrap(700-off*.4,2300)-4;return [cbGap(px-34,px+34,dx-70,dx+150),cbGap(px-34,px+34,ex-20,ex+70)]})());if(fa>.01){x.save();x.globalAlpha*=fa;coco(px,478,i);x.restore();if(fa>.5)nlOcc(()=>{const tx=px+Math.sin([-.28,.22,-.12][i%3])*110;x.beginPath();x.moveTo(px-3,478);x.lineTo(tx-3,360);x.lineTo(tx+3,360);x.lineTo(px+3,478);x.closePath();x.moveTo(tx+38,358);x.ellipse(tx,358,38,18,0,0,7)})}}}
+  for(let i=0;i<3;i++){const px=wrap(i*300+120-so*.7,900)-80;if(px>-80&&px<W+80){const fa=Math.min(1,...[-4200,0,4200].map(k=>{const l=tx0+k-40,r=tx0+k+940;return px<l?(l-px)/70:px>r?(px-r)/70:0}),...(()=>{const dx=wrap(350-off*.55,3000)-130,ex=wrap(700-off*.4,2300)-4;return [cbGap(px-34,px+34,dx-70,dx+150),cbGap(px-34,px+34,ex-20,ex+70)]})());if(fa>.01){x.save();x.globalAlpha*=fa;cb6Palm(px,478,i);x.restore();if(fa>.5)nlOcc(()=>{const tx=px+Math.sin([-.28,.22,-.12][i%3])*110;x.beginPath();x.moveTo(px-3,478);x.lineTo(tx-3,360);x.lineTo(tx+3,360);x.lineTo(px+3,478);x.closePath();x.moveTo(tx+38,358);x.ellipse(tx,358,38,18,0,0,7)})}}}
   for(let i=0;i<4;i++){const ux=wrap(i*230+40-so,920)-60;if(ux>-40&&ux<W+40&&!inTown(ux))sombrillaPlaya(ux,478,i,['#c79a6e','#5a3620','#f0c8a0','#8a5a3a'][i%4])}
   // the wooden beach sign at the back of the sand
   {const px=wrap(560-so,2400)-60;if(px>-50&&px<W+20&&!inTown(px)&&!inTown(px+40))gcbBeachSign(px,478)}
@@ -3359,30 +3501,6 @@ function caballo(hx,hy,c,rc,ph,q){const l=Math.sin(ph)*2.4;x.strokeStyle=c;x.lin
   x.strokeStyle=c==='#f0e8dc'?'#b8a890':'#2a1a12';x.lineWidth=1.4;x.beginPath();x.moveTo(hx-7,hy-8);x.quadraticCurveTo(hx-11,hy-5,hx-10,hy);x.moveTo(hx+7,hy-10);x.lineTo(hx+11,hy-16);x.stroke();
   x.fillStyle=rc;x.fillRect(hx-1,hy-17,4.4,8);x.fillStyle=q===undefined?'#c8946a':['#f0c8a0','#c8946a','#6a4026','#a8703f'][q%4];x.beginPath();x.arc(hx+1.2,hy-19,2,0,7);x.fill();x.fillStyle='#2a1a12';if(q===undefined||q%2===0)x.fillRect(hx-1,hy-21.6,4.4,1.4);else{x.fillStyle='#1a1210';x.beginPath();x.arc(hx+.6,hy-20.4,2.6,Math.PI*.8,Math.PI*2.1);x.fill();x.beginPath();x.arc(hx-1.4,hy-19,1.2,0,7);x.fill()}x.fillStyle='#3a2a1a';x.fillRect(hx,hy-10,2,5)}
 // easter egg: Stassi's dad's boat, the Escapa, cruising the bay (white flybridge cruiser)
-function papiBoat(bx,by,anc){if(anc){x.fillStyle='#ffffff55';x.fillRect(bx-10,by+3,66,1);x.strokeStyle='#ffffff99';x.lineWidth=.5;x.beginPath();x.moveTo(bx-7,by-4);x.lineTo(bx-16,by+6);x.stroke()}else for(let k=0;k<14;k++){const q=k/13,wx=bx+46+q*70,sp=2+q*7,al=(1-q)*.8;x.fillStyle='rgba(255,255,255,'+al.toFixed(2)+')';x.beginPath();x.ellipse(wx,by+2-sp,3+q*2,1,0,0,7);x.ellipse(wx,by+3+sp*.6,3+q*2,1,0,0,7);x.ellipse(wx+2,by+2.5+Math.sin(t/4+k)*sp*.3,2.4,1.4,0,0,7);x.fill()}
-  if(!anc){x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1;x.beginPath();x.moveTo(bx-4,by+2);x.quadraticCurveTo(bx-9,by+5,bx-6,by+8);x.stroke()}
-  // hull: raked bow, rounded stern with a swim platform
-  x.fillStyle='#f6f8fa';x.beginPath();x.moveTo(bx-8,by-7);x.lineTo(bx+44,by-9);x.quadraticCurveTo(bx+50,by-6,bx+48,by-1);x.lineTo(bx+52,by-1);x.lineTo(bx+52,by+1);x.lineTo(bx+46,by+2);x.quadraticCurveTo(bx+20,by+5,bx+4,by+3);x.quadraticCurveTo(bx-4,by,bx-8,by-7);x.fill();
-  x.fillStyle='#2a2a30';x.beginPath();x.moveTo(bx+4,by+2.2);x.quadraticCurveTo(bx+20,by+4.4,bx+46,by+1.4);x.lineTo(bx+46,by+2.4);x.quadraticCurveTo(bx+20,by+5.6,bx+4,by+3.2);x.fill();
-  x.strokeStyle='#c8d0d8';x.lineWidth=.6;x.beginPath();x.moveTo(bx-2,by-3);x.quadraticCurveTo(bx+24,by-1,bx+47,by-4);x.stroke();
-  x.strokeStyle='#d8dee4';x.lineWidth=.5;x.beginPath();x.moveTo(bx-6,by-9);x.lineTo(bx+10,by-10);x.stroke();for(let k=0;k<4;k++){x.beginPath();x.moveTo(bx-4+k*4,by-9.2+k*-.2);x.lineTo(bx-4+k*4,by-7.4);x.stroke()}
-  // cabin with the long dark sweeping window
-  x.fillStyle='#f6f8fa';x.beginPath();x.moveTo(bx+8,by-8);x.quadraticCurveTo(bx+12,by-16,bx+22,by-17);x.lineTo(bx+40,by-17);x.lineTo(bx+42,by-8);x.fill();
-  x.fillStyle='#1a2230';x.beginPath();x.moveTo(bx+11,by-10);x.quadraticCurveTo(bx+15,by-14.4,bx+24,by-14);x.lineTo(bx+33,by-14);x.quadraticCurveTo(bx+28,by-11,bx+24,by-10);x.fill();x.fillRect(bx+34,by-15,5,6);
-  x.fillStyle='#e8ecf0';x.fillRect(bx+16,by-12.4,9,1);
-  // flybridge with a beige, clear-sided enclosure and the swooping arch
-  x.fillStyle='#eef2f6';x.fillRect(bx+20,by-19,20,2.4);x.fillStyle='rgba(200,216,224,.7)';x.fillRect(bx+20,by-25,15,6);x.strokeStyle='#26262a';x.lineWidth=.6;x.strokeRect(bx+20,by-25,15,6);x.beginPath();x.moveTo(bx+25,by-25);x.lineTo(bx+25,by-19);x.moveTo(bx+30,by-25);x.lineTo(bx+30,by-19);x.stroke();
-  x.fillStyle='#1c1c20';x.beginPath();x.moveTo(bx+18,by-24.4);x.quadraticCurveTo(bx+27,by-28.4,bx+37,by-25.6);x.lineTo(bx+36,by-23.8);x.quadraticCurveTo(bx+27,by-26.4,bx+18.6,by-23.6);x.fill();
-  x.strokeStyle='#f6f8fa';x.lineWidth=1.6;x.beginPath();x.moveTo(bx+35,by-19);x.quadraticCurveTo(bx+40,by-28,bx+48,by-24);x.stroke();
-  x.strokeStyle='#c8d0d8';x.lineWidth=.6;x.beginPath();x.moveTo(bx+40,by-17);x.lineTo(bx+41,by-19);x.moveTo(bx+42,by-9);x.quadraticCurveTo(bx+45,by-13,bx+44,by-17);x.stroke();
-  // radar dome and antennas on the arch, portholes, stern ladder
-  x.fillStyle='#f6f8fa';x.beginPath();x.ellipse(bx+42,by-26.4,2.6,1.4,0,Math.PI,0);x.fill();x.strokeStyle='#d0d6dc';x.lineWidth=.5;x.beginPath();x.moveTo(bx+46,by-25);x.lineTo(bx+49,by-34);x.moveTo(bx+44.4,by-26);x.lineTo(bx+46,by-33);x.stroke();
-  x.fillStyle='#1a2230';for(const q of[2,6,10])x.beginPath(),x.ellipse(bx+q,by-5,.9,.6,0,0,7),x.fill();x.strokeStyle='#c8d0d8';x.lineWidth=.4;x.beginPath();for(let k=0;k<3;k++){x.moveTo(bx+50,by-1+k*.8);x.lineTo(bx+52,by-1+k*.8)}x.stroke();
-  // tiny Puerto Rico flag at the bow
-  x.fillStyle='#c8c8c8';x.fillRect(bx-6.4,by-17,.7,8);{const fx=bx-6.4,fy=by-17,fl=Math.sin(t/9)*.3;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#d8282a';x.fillRect(fx-5,fy+k*.8+fl*k*.2,5,.8)}x.fillStyle='#5ab4f0';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx-2.4,fy+2);x.lineTo(fx,fy+4);x.fill()}
-  // the name, ESCAPE, with its little sunset
-  {const nx=bx+30,ny=by-3.6;x.fillStyle='#f28a2a';x.beginPath();x.arc(nx+8,ny+.8,2,Math.PI,0);x.fill();x.fillStyle='#e8508a';x.fillRect(nx+5.6,ny+.6,4.8,.5);x.fillStyle='#2b6fd8';x.fillRect(nx+5.6,ny+1.2,4.8,.5);
-    x.fillStyle='#1d2a44';x.font='italic 700 3.2px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Escape',nx,ny+.4)}}
 function snorkel(sx,sy){const k=Math.sin(t/6)*2;x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(sx,sy+1,16,2,0,0,7);x.fill();
   x.fillStyle='#e8343a';x.beginPath();x.ellipse(sx,sy,8,2.6,0,0,7);x.fill();x.fillStyle='#c8946a';x.beginPath();x.arc(sx-9,sy-.5,2.4,0,7);x.fill();x.fillStyle='#2ec4e0';x.fillRect(sx-11.5,sy-1.8,3,1.6);
   x.strokeStyle='#ffd23d';x.lineWidth=.9;x.beginPath();x.moveTo(sx-8,sy-2);x.lineTo(sx-7.4,sy-6);x.stroke();x.strokeStyle='#c8946a';x.lineWidth=1.4;x.beginPath();x.moveTo(sx+7,sy);x.lineTo(sx+13,sy-1+k*.4);x.moveTo(sx+7,sy+1);x.lineTo(sx+13,sy+1-k*.4);x.stroke();
@@ -3503,7 +3621,7 @@ function tanque(kx,ky,v=0){x.save();x.translate(kx,ky);const R='#8a4a26',RD='#5a
     x.save();hull();x.clip();for(let k=0;k<5;k++){x.fillStyle=['#f0d03a','#2f9a4a','#f0d03a','#e8343a','#f0d03a'][k];x.fillRect(-4+k*6,-22,6,14)}x.restore();
     x.fillStyle='#ff6fb0';x.strokeStyle='#fff';x.lineWidth=.6;x.font='italic 800 7px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.strokeText('XELPANCHO',58,-13.6);x.fillText('XELPANCHO',58,-13.6);
     x.strokeStyle='#fff';x.lineWidth=1;x.beginPath();x.moveTo(96,-10);x.lineTo(84,-10);x.moveTo(87,-12.6);x.lineTo(84,-10);x.lineTo(87,-7.4);x.stroke();
-    clipT(()=>{const fx=46,fy=-34;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(fx,fy+k*2.6,20,2.6)}x.fillStyle='#2b6fd8';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+9,fy+6.5);x.lineTo(fx,fy+13);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(fx+3,fy+6.5,1.2,0,7);x.fill()});
+    clipT(()=>{const fx=46,fy=-34;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(fx,fy+k*2.6,20,2.6)}x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+9,fy+6.5);x.lineTo(fx,fy+13);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(fx+3,fy+6.5,1.2,0,7);x.fill()});
     x.fillStyle='#f0d03a';for(const[cx,cy]of[[38,-27],[41,-31]]){x.beginPath();x.arc(cx,cy,2.2,0,7);x.fill()}x.fillStyle='#141414';x.fillRect(37,-27.6,.8,.8);x.fillRect(39,-27.6,.8,.8)}
   else if(P===3){// a big graffiti piece: teal bubble letters on coral, tags all over the turret
     band('#e8806a');x.save();hull();x.clip();x.font='900 11px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='#1a2a3a';x.lineWidth=3;x.strokeText('PESO',52,-14);x.strokeStyle='#fff';x.lineWidth=1.4;x.strokeText('PESO',52,-14);x.fillStyle='#3ad0d8';x.fillText('PESO',52,-14);x.fillStyle='#2b8ad8';x.fillRect(-4,-12,110,1.2);x.restore();
@@ -3567,17 +3685,40 @@ function cyPueblos(px){x.fillStyle='#3e4a36';x.fillRect(px-125,226,250,250);cons
   if(px>60&&px<W-60)cyOn.pueblos=true}
 const CYTP=440;let cyTile=null,cyTileSc=0;
 function cyTex(){const sc=cv.width/W;if(cyTile&&cyTileSc===sc)return cyTile;if(cyTile)cyTile.width=cyTile.height=0;cyTileSc=sc;const c=cyTile=document.createElement('canvas');c.width=Math.ceil((W+CYTP)*sc);c.height=Math.ceil((GROUND+30)*sc);
-  const g=c.getContext('2d');g.setTransform(sc,0,0,sc,0,20*sc);const P=2*Math.PI/CYTP,TW2=W+CYTP;const wg=g.createLinearGradient(0,0,0,GROUND);wg.addColorStop(0,'#24180f');wg.addColorStop(.45,'#4a3422');wg.addColorStop(1,'#3a2818');g.fillStyle=wg;g.fillRect(-20,-20,TW2+40,GROUND+30);
-  for(let i=0;i<9;i++){const yy=40+i*50+hash(i*2.2)*14;g.strokeStyle=i%2?'#1a100830':'#d8b88a18';g.lineWidth=2+i%3;g.beginPath();for(let px=-20;px<=TW2+20;px+=20)g.lineTo(px,yy+5*Math.sin(px*P*2+i)+3*Math.sin(px*P*5));g.stroke()}
+  const g=c.getContext('2d');g.setTransform(sc,0,0,sc,0,20*sc);const P=2*Math.PI/CYTP,TW2=W+CYTP,R=[-CYTP,0,CYTP];
+  // warm Cueva Clara limestone: dark up at the ceiling, cream-and-caramel in the middle where the floodlights reach
+  const wg=g.createLinearGradient(0,0,0,GROUND);wg.addColorStop(0,'#1e1209');wg.addColorStop(.22,'#43291a');wg.addColorStop(.5,'#6a4528');wg.addColorStop(.8,'#5c3c22');wg.addColorStop(1,'#3a2614');g.fillStyle=wg;g.fillRect(-20,-20,TW2+40,GROUND+30);
+  const RG=(px,py,r,c0,c1)=>{const q=g.createRadialGradient(px,py,0,px,py,r);q.addColorStop(0,c0);q.addColorStop(1,c1);g.fillStyle=q;g.fillRect(px-r,py-r,r*2,r*2)};
+  // big patches in the rock: orange iron stains, pale calcite, grey damp
+  for(let i=0;i<12;i++){const p=hash(i*5.3+.2)*CYTP,y=30+hash(i*2.9)*420,r=50+hash(i*1.1)*80,cc=['rgba(214,120,48,.2)','rgba(244,214,160,.13)','rgba(110,120,104,.14)'][i%3];for(const o of R)RG(p+o,y,r,cc,cc.replace(/[\d.]+\)$/,'0)'))}
+  // limestone beds: each ledge lit on top with a shadow tucked under it
+  for(let i=0;i<9;i++){const yy=40+i*50+hash(i*2.2)*14,Y=px=>yy+5*Math.sin(px*P*2+i)+3*Math.sin(px*P*5);
+    g.strokeStyle='#0e070344';g.lineWidth=5+i%3*2;g.beginPath();for(let px=-20;px<=TW2+20;px+=20)g.lineTo(px,Y(px)+4);g.stroke();
+    g.strokeStyle='#f2d4a42a';g.lineWidth=1.4;g.beginPath();for(let px=-20;px<=TW2+20;px+=20)g.lineTo(px,Y(px));g.stroke()}
   g.strokeStyle='#120a0640';g.lineWidth=1;g.beginPath();for(let i=0;i<14;i++)for(const off of[0,CYTP]){let cx=(i*97)%CYTP+off,cy=60+hash(i*3.3)*360;g.moveTo(cx,cy);for(let k=0;k<4;k++){cx+=(hash(i*7+k)-.5)*10;cy+=12;g.lineTo(cx,cy)}}g.stroke();
   for(let i=0;i<34;i++)for(const off of[0,CYTP]){const sx=(i*53)%CYTP+off;g.strokeStyle=i%3?'#6a4e3410':'#c8a87a16';g.lineWidth=1.5+i%3;g.beginPath();g.moveTo(sx,0);g.bezierCurveTo(sx+8,120,sx-6,260,sx+4,GROUND);g.stroke()}
+  // flowstone: broad flat bulges of calcite hugging the ledges, lit from below-left, each with a soft shadow and a few drips
+  for(let i=0;i<16;i++){const p=hash(i*3.7+.4)*CYTP,y=48+(i%9)*50+hash(i*2.2)*10+8,rw=26+hash(i*6.1)*40,rh=7+hash(i*8.8)*7;for(const o of R){const px=p+o;if(px<-90||px>TW2+90)continue;
+    g.fillStyle='#120a0430';g.beginPath();g.ellipse(px+2,y+rh*.6,rw*.95,rh*.7,0,0,7);g.fill();
+    const q=g.createRadialGradient(px-rw*.3,y-rh*.5,1,px,y,rw);q.addColorStop(0,'rgba(246,214,160,.36)');q.addColorStop(.6,'rgba(176,124,74,.22)');q.addColorStop(1,'rgba(70,44,24,0)');g.fillStyle=q;g.beginPath();g.ellipse(px,y,rw,rh,0,0,7);g.fill();
+    g.fillStyle='rgba(206,160,104,.3)';for(let k=0;k<4;k++){const dx=px-rw*.6+k*rw*.4+hash(i*9+k)*6,l=5+hash(i*4+k)*14;g.beginPath();g.moveTo(dx-2,y+rh*.7);g.quadraticCurveTo(dx-.5,y+rh*.7+l*.6,dx,y+rh*.7+l);g.quadraticCurveTo(dx+.5,y+rh*.7+l*.6,dx+2,y+rh*.7);g.fill()}}}
+  // dark holes in the rock with a lit lip
+  for(let i=0;i<6;i++){const p=hash(i*9.1+.7)*CYTP,y=80+hash(i*3.3+.5)*340,r=5+hash(i*1.9)*8;for(const o of R){const px=p+o;g.fillStyle='#0c060377';g.beginPath();g.ellipse(px,y,r,r*.55,0,0,7);g.fill();g.strokeStyle='rgba(240,200,140,.35)';g.lineWidth=1.2;g.beginPath();g.ellipse(px,y-1,r*1.05,r*.6,0,Math.PI*1.05,Math.PI*1.95);g.stroke()}}
+  // water seeping down the wall: short dark wet runs with a couple of shiny beads
+  for(let i=0;i<9;i++){const p=hash(i*4.1+.3)*CYTP,y0=60+hash(i*7.7)*300,l=30+hash(i*2.6)*60,w=hash(i*5.5)*12-6;for(const o of R){const sx=p+o;
+    g.strokeStyle='rgba(30,18,8,.2)';g.lineWidth=4+i%3;g.lineCap='round';g.beginPath();g.moveTo(sx,y0);g.bezierCurveTo(sx+w,y0+l*.3,sx-w,y0+l*.7,sx+w*.5,y0+l);g.stroke();g.lineCap='butt';
+    g.fillStyle='rgba(255,255,255,.55)';for(let k=1;k<3;k++){g.beginPath();g.arc(sx+(k%2?w*.4:-w*.2)-.6,y0+l*k/2.6,.9,0,7);g.fill()}}}
+  // green lampenflora growing on the rock near the walkway lights
+  for(let i=0;i<10;i++){const p=hash(i*6.7+.9)*CYTP,y=430+hash(i*2.1)*40;for(const o of R)RG(p+o,y,18+hash(i)*16,'rgba(110,170,70,.24)','rgba(110,170,70,0)')}
   return c}
 function cyBack(off){const o=off*.5,[wp,H2]=cyHoles(o);cyOn={};
   // outside, seen through the openings: haystack mogotes of the karst country, the forest, the trolley road
-  for(let i=0;i<9;i++){const mx=wrap(i*95-o*.4,860)-60,h=60+hash(i*2.3)*40;x.fillStyle=i%2?'#6f9e58':'#5f8f4a';x.beginPath();x.moveTo(mx-50,430);x.bezierCurveTo(mx-44,430-h,mx+44,430-h,mx+50,430);x.fill()}
-  x.fillStyle='#3f7a34';x.beginPath();x.moveTo(-20,480);for(let px=-20;px<=W+20;px+=14)x.lineTo(px,418-10*Math.sin((px+o*.6)/23)-6*Math.sin((px+o*.6)/9));x.lineTo(W+20,480);x.fill();
-  x.fillStyle='#2f6a2c';x.beginPath();x.moveTo(-20,480);for(let px=-20;px<=W+20;px+=12)x.lineTo(px,446-8*Math.sin((px+o)/17));x.lineTo(W+20,480);x.fill();
-  for(const[n,hx]of H2)if(n==='pueblos')cyPueblos(hx);else if(n==='window'){x.fillStyle='#8a8a80';x.fillRect(hx-80,452,160,8);const tx=hx-110+((t*.45)%260);cyTrolley(tx,452);if(tx>hx-60&&tx<hx+40)cyOn.trolley=true;cyBridge(hx+6,452);if(hx>60&&hx<W-60)cyOn.bridge=true}
+  for(let i=0;i<9;i++){const mx=wrap(i*95-o*.4,860)-60,h=60+hash(i*2.3)*40;x.fillStyle=i%2?'#86c872':'#74ba64';x.beginPath();x.moveTo(mx-50,430);x.bezierCurveTo(mx-44,430-h,mx+44,430-h,mx+50,430);x.fill();
+    x.fillStyle='#4f9a4a';x.beginPath();x.moveTo(mx+6,430-h*.74);x.bezierCurveTo(mx+30,430-h*.7,mx+44,430-h*.4,mx+50,430);x.lineTo(mx+10,430);x.quadraticCurveTo(mx+20,430-h*.4,mx+6,430-h*.74);x.fill();x.fillStyle='#b4e68888';x.beginPath();x.ellipse(mx-12,430-h*.7,16,5,-.2,0,7);x.fill();
+    x.fillStyle='#5fae4e';for(let k=0;k<5;k++){x.beginPath();x.arc(mx-30+k*15,430-h*.35+Math.abs(k-2)*8-hash(i*5+k)*6,5,0,7);x.fill()}}
+  x.fillStyle='#36993a';x.beginPath();x.moveTo(-20,480);for(let px=-20;px<=W+20;px+=14)x.lineTo(px,418-10*Math.sin((px+o*.6)/23)-6*Math.sin((px+o*.6)/9));x.lineTo(W+20,480);x.fill();
+  x.fillStyle='#217a2f';x.beginPath();x.moveTo(-20,480);for(let px=-20;px<=W+20;px+=12)x.lineTo(px,446-8*Math.sin((px+o)/17));x.lineTo(W+20,480);x.fill();
+  for(const[n,hx]of H2)if(n==='pueblos'){cyPueblos(hx);gcy_sinkBats(hx)}else if(n==='window'){x.fillStyle='#8a8a80';x.fillRect(hx-80,452,160,8);const tx=hx-110+((t*.45)%260);cyTrolley(tx,452);if(tx>hx-60&&tx<hx+40)cyOn.trolley=true;cyBridge(hx+6,452);if(hx>60&&hx<W-60)cyOn.bridge=true}
   // the cave wall, with its openings cut out
   // the rock (its colour gradient, limestone layers, cracks and streaks) is painted once into a seamless strip and slid along
   x.save();x.clip(wp,'evenodd');
@@ -3611,6 +3752,8 @@ function cyBack(off){const o=off*.5,[wp,H2]=cyHoles(o);cyOn={};
     for(let i=0;i<16;i++){const gx=base+hash(i*4.7+(k+Math.floor(o/CYP))*11)*CYP,gy=60+hash(i*8.3)*360;if(gx<-6||gx>W+6)continue;const tw=Math.max(0,Math.sin(t/(14+i%5)+i*1.7));if(tw<.2)continue;x.fillStyle='rgba(255,250,225,'+(tw*.8)+')';const r=1+tw*2.2;x.beginPath();x.moveTo(gx,gy-r*1.8);x.lineTo(gx+r*.4,gy-r*.4);x.lineTo(gx+r*1.8,gy);x.lineTo(gx+r*.4,gy+r*.4);x.lineTo(gx,gy+r*1.8);x.lineTo(gx-r*.4,gy+r*.4);x.lineTo(gx-r*1.8,gy);x.lineTo(gx-r*.4,gy-r*.4);x.fill()}
     // grillos de cueva: pale cave crickets on the rock, feelers twitching
     for(const[cx,cy,q]of[[base+840,380,0],[base+1250,250,1],[base+2050,330,2]]){if(cx<-20||cx>W+20)continue;gcy_cricket(cx,cy,q)}
+    // the underground river in its side gallery
+    {const rx=base+2235;if(rx>-120&&rx<W+120){gcy_grotto(rx);if(rx>50&&rx<W-50){cyOn.rio=true;cyOn.cangrejo=true}}}
     // moss and ferns around the mouth
     {const mx=base+300;if(mx>-200&&mx<W+200){const g=x.createRadialGradient(mx,330,60,mx,330,190);g.addColorStop(0,'#5f9a3a66');g.addColorStop(1,'#5f9a3a00');x.fillStyle=g;x.fillRect(mx-190,140,380,340)}}}
   // little stalactites all along the ceiling
@@ -3618,15 +3761,62 @@ function cyBack(off){const o=off*.5,[wp,H2]=cyHoles(o);cyOn={};
   x.restore();
   // the green mound of mossy rocks in the mouth, and light pouring in
   for(const[n,hx]of H2){if(n==='mouth'){cyMossy(hx,474);if(hx>40&&hx<W-40)cyOn.mouth=true;cyRays(hx-40,190,hx-170,474,5,.13)}
-    if(n==='mouth'){cyFerns(hx);cyCoqui(hx+50,474-58);cyNests(hx);if(hx>40&&hx<W-40&&nightW()<.5)cyOn.golondrinas=true}
-    if(n==='beam'){gcy_roots(hx);cyRays(hx-20,40,hx+40,474,4,.16);cyRiver(hx+40,478,170);if(hx>40&&hx<W-40)cyOn.beam=true}}
+    if(n==='mouth'){gcy_emerge(hx);cyFerns(hx);cyCoqui(hx+50,474-58);cyNests(hx);if(hx>40&&hx<W-40&&nightW()<.5)cyOn.golondrinas=true}
+    if(n==='beam'){gcy_shaft(hx);gcy_roots(hx);cyRays(hx-20,40,hx+40,474,4,.16);cyRiver(hx+40,478,170);if(hx>40&&hx<W-40)cyOn.beam=true}}
   // the walkway with its railings, the visitors in green hard hats, and bats
-  const wo=off*.8;x.fillStyle='#6a6258';x.fillRect(-20,474,W+40,8);x.fillStyle='#8a8276';x.fillRect(-20,474,W+40,1.4);
-  x.strokeStyle='#a8aca8';x.lineWidth=1;x.beginPath();x.moveTo(-20,462);x.lineTo(W+20,462);x.moveTo(-20,468);x.lineTo(W+20,468);for(let i=0;i<20;i++){const px=wrap(i*24-wo,W+40)-20;x.moveTo(px,462);x.lineTo(px,475)}x.stroke();
+  const wo=off*.8;gcy_rim(wo);x.fillStyle='#6a6258';x.fillRect(-20,474,W+40,8);x.fillStyle='#8a8276';x.fillRect(-20,474,W+40,1.4);
+  x.strokeStyle='#c4302a';x.lineWidth=1.4;x.beginPath();x.moveTo(-20,462);x.lineTo(W+20,462);x.moveTo(-20,468);x.lineTo(W+20,468);for(let i=0;i<16;i++){const px=wrap(i*25-wo,W+40)-20;x.moveTo(px,462);x.lineTo(px,475)}x.stroke();x.strokeStyle='#ff8a6a';x.lineWidth=.5;x.beginPath();x.moveTo(-20,461.4);x.lineTo(W+20,461.4);x.moveTo(-20,467.4);x.lineTo(W+20,467.4);x.stroke();
   {const ix=wrap(380-wo,1300)-60;if(ix>-40&&ix<W+40)gcy_info(ix,474)}
   for(let i=0;i<3;i++){const gx=wrap(i*520+200-wo+t*.12,1560)-100;if(gx<-60||gx>W+60)continue;for(let k=0;k<4;k++)cyVisitor(gx+k*13,474,i*4+k);cyGuide(gx-14,474,i);if(gx>40&&gx<W-90)cyOn.hats=true}
   for(let i=0;i<10;i++){const px=wrap(i*48-wo,W+60)-30;x.fillStyle='#2a2420';x.fillRect(px-2.4,476,4.8,3);x.fillStyle='#ffc86a';x.fillRect(px-1.6,476,3.2,1.2);const g=x.createRadialGradient(px,477,.5,px,477,6);g.addColorStop(0,'#ffd98a55');g.addColorStop(1,'#ffd98a00');x.fillStyle=g;x.fillRect(px-6,471,12,12)}
-  const nb=6+Math.round(14*duskW());for(let i=0;i<nb;i++){const bx=wrap(i*83-t*(.9+(i%3)*.35),W+120)-60,by=70+(i*47)%230+Math.sin(t/14+i)*10;cyBat(bx,by,t/3+i);if(i===0&&bx>40&&bx<W-40&&score>=1)cyOn.bats=true}}
+  const nb=3+Math.round(9*duskW()+14*nightW());for(let i=0;i<nb;i++){const bx=wrap(i*83-t*(.9+(i%3)*.35),W+120)-60,by=70+(i*47)%230+Math.sin(t/14+i)*10+Math.sin(t/4.3+i*2.7)*3;cyBat(bx,by,t/3+i);if(i===0&&bx>40&&bx<W-40&&score>=1)cyOn.bats=true}}
+// Río Camuy running underground: a side gallery where the river glows turquoise under its stalactites, with a kayak tour, see-through cave shrimp and a river crab
+function gcy_grotto(gx){const ay=262,by=474,hw=96,A=()=>{x.beginPath();x.moveTo(gx-hw,by);x.bezierCurveTo(gx-hw-8,by-130,gx-74,ay,gx,ay-4);x.bezierCurveTo(gx+74,ay,gx+hw+8,by-130,gx+hw,by);x.closePath()};
+  x.save();x.translate(gx,by);x.scale(1.09,1.07);x.translate(-gx,-by);A();x.fillStyle='#140b0599';x.fill();x.restore();
+  A();const ig=x.createLinearGradient(0,ay,0,by);ig.addColorStop(0,'#0a0605');ig.addColorStop(.5,'#10201d');ig.addColorStop(1,'#1f6a62');x.fillStyle=ig;x.fill();
+  x.save();A();x.clip();
+  // the gallery going back, each arch a little lighter and greener
+  for(const[s,c]of[[.72,'#173430'],[.46,'#1f4c46']]){x.save();x.translate(gx+10*s,by-6);x.scale(s,s*.9);x.translate(-gx,-by);A();x.fillStyle=c;x.fill();x.restore()}
+  {const q=x.createRadialGradient(gx+8,by-18,4,gx+8,by-18,110);q.addColorStop(0,'rgba(80,230,210,.55)');q.addColorStop(1,'rgba(80,230,210,0)');x.fillStyle=q;x.fillRect(gx-hw-10,ay-10,hw*2+20,by-ay+10)}
+  for(let k=0;k<13;k++){const sx=gx-hw+10+k*(hw*2-20)/12+hash(k*2.3)*4,d=(sx-gx)/hw,top=ay-4+d*d*84,l=12+hash(k*3.9)*30*(1-Math.abs(d)*.6);
+    x.fillStyle=k%2?'#4a3424':'#5e4430';x.beginPath();x.moveTo(sx-4,top-8);x.quadraticCurveTo(sx-1.2,top+l*.6,sx,top+l);x.quadraticCurveTo(sx+1.2,top+l*.6,sx+4,top-8);x.fill();x.fillStyle='rgba(120,240,220,.4)';x.fillRect(sx-.5,top+l*.4,1,l*.5)}
+  const wy=by-30;{const q=x.createLinearGradient(0,wy,0,by);q.addColorStop(0,'#3ee0cc');q.addColorStop(.35,'#1fa89a');q.addColorStop(1,'#0c5a56');x.fillStyle=q;x.fillRect(gx-hw-10,wy,hw*2+20,by-wy)}
+  x.fillStyle='rgba(10,40,40,.35)';for(let k=0;k<9;k++){const rx=gx-hw+20+k*20+hash(k*5.3)*6,wb=Math.sin(t/20+k)*1.2;x.fillRect(rx+wb,wy+3,2.4,8+hash(k)*10)}
+  x.strokeStyle='rgba(220,255,250,.7)';x.lineWidth=.8;x.beginPath();for(let k=0;k<12;k++){const fx=gx-hw+wrap(k*17+t*.35,hw*2),fy=wy+3+(k%5)*5;x.moveTo(fx,fy);x.lineTo(fx+6-(k%5),fy)}x.stroke();
+  x.fillStyle='rgba(220,255,250,.85)';x.fillRect(gx-hw,wy,hw*2,1.2);
+  for(let k=0;k<4;k++){const sx=gx-60+k*34+Math.sin(t/50+k*2)*8,sy=wy+13+(k%2)*8;x.strokeStyle='rgba(255,236,230,.8)';x.lineWidth=1.3;x.beginPath();x.arc(sx,sy,2.6,Math.PI*.15,Math.PI*1.05);x.stroke();x.lineWidth=.4;x.beginPath();x.moveTo(sx+2.6,sy);x.lineTo(sx+7,sy-2);x.moveTo(sx+2.6,sy+.4);x.lineTo(sx+7,sy+1);x.stroke()}
+  x.save();x.translate(gx-20+Math.sin(t/70)*22,wy+9);x.scale(.95,.95);cyKayak(0,0);x.restore();
+  x.restore();
+  // the wet lip of the arch: warm on top, turquoise where the water lights it
+  A();const lg=x.createLinearGradient(0,ay,0,by);lg.addColorStop(0,'rgba(240,204,150,.75)');lg.addColorStop(.6,'rgba(200,150,100,.4)');lg.addColorStop(1,'rgba(110,230,215,.7)');x.strokeStyle=lg;x.lineWidth=2.6;x.stroke();
+  for(const[rx,ry,r]of[[gx-hw+4,by-4,14],[gx-hw+24,by-1,9],[gx+hw-8,by-6,16],[gx+hw-30,by-2,10]]){const q=x.createRadialGradient(rx-r*.35,ry-r*.5,1,rx,ry,r);q.addColorStop(0,'#c49a68');q.addColorStop(.6,'#7a5434');q.addColorStop(1,'#3a2616');x.fillStyle=q;x.beginPath();x.ellipse(rx,ry,r,r*.62,0,Math.PI,0);x.fill();x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.ellipse(rx-r*.35,ry-r*.42,r*.3,r*.08,-.2,0,7);x.fill();x.fillStyle='rgba(90,220,200,.35)';x.fillRect(rx-r,ry-1.2,r*2,1.2)}
+  gcy_crab(gx+hw-9,by-14)}
+// cangrejo de río (Epilobocera sinuatifrons), the island's freshwater crab: purple-brown shell, orange legs, waving a claw
+function gcy_crab(cx,cy){const wv=Math.max(0,Math.sin(t/18))*2.2;x.strokeStyle='#d8602a';x.lineWidth=1;x.lineCap='round';x.beginPath();for(const d of[-1,1])for(let k=0;k<3;k++){x.moveTo(cx+d*3.4,cy+.4+k*.9);x.lineTo(cx+d*(6.4+k*.6),cy-1.2+k*1.6);x.lineTo(cx+d*(7.6+k*.6),cy+2.4+k*.8)}x.stroke();
+  x.strokeStyle='#e06a2a';x.lineWidth=1.2;x.beginPath();x.moveTo(cx-3,cy-1);x.lineTo(cx-5.4,cy-3);x.moveTo(cx+3,cy-1);x.lineTo(cx+5.6,cy-3.2-wv);x.stroke();x.lineCap='butt';
+  x.fillStyle='#e06a2a';x.beginPath();x.ellipse(cx-6,cy-3.4,2.2,1.5,-.5,0,7);x.fill();x.beginPath();x.ellipse(cx+6.2,cy-3.8-wv,2.4,1.6,.5-wv*.15,0,7);x.fill();
+  const q=x.createRadialGradient(cx-1.2,cy-1.6,.5,cx,cy,5);q.addColorStop(0,'#8a5a7a');q.addColorStop(1,'#3a1e34');x.fillStyle=q;x.beginPath();x.ellipse(cx,cy,4.6,3.2,0,0,7);x.fill();
+  x.fillStyle='#f4e8d0';x.fillRect(cx-1.8,cy-3.8,1,1);x.fillRect(cx+.8,cy-3.8,1,1);x.fillStyle='#1a1010';x.fillRect(cx-1.6,cy-3.6,.6,.6);x.fillRect(cx+1,cy-3.6,.6,.6)}
+// the sunbeam through the skylight: leaves around the rim, a bright shaft with dust floating in it, and a pool of light on the floor
+function gcy_shaft(hx){for(let k=0;k<14;k++){const a=.25+k*.2,px=hx+Math.cos(a)*58,py=8+Math.sin(a)*44;x.fillStyle=['#3f9a34','#6cc23e','#2a7a2c','#8ad84e'][k%4];x.beginPath();x.ellipse(px,py+2,7+hash(k*1.3)*5,3.4,a-1.57+.6*(k%2?1:-1),0,7);x.fill()}
+  const dw=1-nightW();if(dw<.05)return;x.save();x.globalCompositeOperation='lighter';
+  let q=x.createLinearGradient(0,36,0,474);q.addColorStop(0,'rgba(255,248,210,'+(.34*dw)+')');q.addColorStop(.7,'rgba(255,236,180,'+(.13*dw)+')');q.addColorStop(1,'rgba(255,236,180,'+(.04*dw)+')');x.fillStyle=q;x.beginPath();x.moveTo(hx-30,40);x.lineTo(hx+26,40);x.lineTo(hx+110,474);x.lineTo(hx+4,474);x.fill();
+  q=x.createLinearGradient(0,36,0,474);q.addColorStop(0,'rgba(255,252,230,'+(.3*dw)+')');q.addColorStop(1,'rgba(255,252,230,0)');x.fillStyle=q;x.beginPath();x.moveTo(hx-12,40);x.lineTo(hx+8,40);x.lineTo(hx+72,474);x.lineTo(hx+34,474);x.fill();
+  for(let k=0;k<22;k++){const f=hash(k*3.1),yy=60+wrap(hash(k*7.3)*400+t*(.15+f*.2),410),xx=hx-4+(yy-40)*.13+(hash(k*5.9)-.5)*(30+(yy-40)*.14)+Math.sin(t/40+k)*3;x.fillStyle='rgba(255,250,220,'+(.6*dw*(.4+f*.6))+')';x.fillRect(xx,yy,1.3,1.3)}
+  x.translate(hx+56,474);x.scale(1,.22);q=x.createRadialGradient(0,0,2,0,0,70);q.addColorStop(0,'rgba(255,240,190,'+(.45*dw)+')');q.addColorStop(1,'rgba(255,240,190,0)');x.fillStyle=q;x.fillRect(-70,-70,140,140);x.restore()}
+// the near lip of the cave ceiling, closer to us than the wall: dark rock with drippy stalactites lit from below
+function gcy_rim(wo){const Y=px=>16+7*Math.sin((px+wo)/41)+5*Math.sin((px+wo)/13+1);
+  x.fillStyle='#1a1009';x.beginPath();x.moveTo(-20,-20);for(let px=-20;px<=W+20;px+=6)x.lineTo(px,Y(px));x.lineTo(W+20,-20);x.fill();
+  x.strokeStyle='rgba(214,170,116,.55)';x.lineWidth=1.4;x.beginPath();for(let px=-20;px<=W+20;px+=6)x.lineTo(px,Y(px)-1);x.stroke();
+  for(let i=0;i<13;i++){const sx=wrap(i*62-wo,806)-60;if(sx<-20||sx>W+20)continue;const l=14+hash(i*2.3)*(i%4?26:52),top=Y(sx)-4,w=5+hash(i*1.7)*4;
+    const q=x.createLinearGradient(sx-w,0,sx+w,0);q.addColorStop(0,'#a07a50');q.addColorStop(.35,'#5a3e26');q.addColorStop(1,'#1a1009');x.fillStyle=q;x.beginPath();x.moveTo(sx-w,top);x.quadraticCurveTo(sx-w*.3,top+l*.6,sx,top+l);x.quadraticCurveTo(sx+w*.3,top+l*.6,sx+w,top);x.fill();
+    const dp=(t+i*41)%160;x.fillStyle='rgba(210,240,255,'+(.5+.4*Math.min(1,dp/80))+')';x.beginPath();x.ellipse(sx,top+l+1,1,1.5,0,0,7);x.fill()}}
+// at dusk the bats pour out: from roosts all over the walls they stream toward the mouth and shrink away into the green light (fewer keep coming all night)
+function gcy_batE(){return duskW()*(1-.55*nightW())}
+function gcy_emerge(hx){const n=Math.round(30*gcy_batE());for(let k=0;k<n;k++){const u=wrap(t*(.006+hash(k*1.3)*.004)+hash(k*7.1),1);if(u>.95)continue;const e=u*u*(3-2*u),sx=hx+(hash(k*2.9)-.5)*300,sy=90+hash(k*4.4)*220,ex=hx+(hash(k*5.7)-.5)*110,ey=220+hash(k*3.2)*140,
+    bx=sx+(ex-sx)*e+Math.sin(t/4+k)*4*(1-u)+Math.sin(t/7+k*3)*2,by=sy+(ey-sy)*e+Math.cos(t/5+k*2)*3*(1-u),s=1-.68*u;x.save();x.translate(bx,by);x.scale(s,s);cyBat(0,0,t/1.6+k);x.restore()}}
+// and out of the Tres Pueblos sinkhole they spiral up into the evening sky
+function gcy_sinkBats(px){const n=Math.round(26*gcy_batE());for(let k=0;k<n;k++){const u=wrap(t*(.005+hash(k*2.1)*.003)+hash(k*6.3),1),by=450-u*350,bx=px+Math.sin(u*9+k)*(16+u*44)+(hash(k*3.9)-.5)*30,s=.42+.18*(1-u);x.save();x.translate(bx,by);x.scale(s,s);cyBat(0,0,t/1.5+k);x.restore()}}
 function cyFace(fx,fy,witch){const g=x.createRadialGradient(fx,fy,4,fx,fy,70);g.addColorStop(0,'#ffc86a44');g.addColorStop(1,'#ffc86a00');x.fillStyle=g;x.fillRect(fx-70,fy-70,140,140);
   const fg=x.createLinearGradient(fx-34,0,fx+28,0);fg.addColorStop(0,'#4a342200');fg.addColorStop(.45,'#b89064');fg.addColorStop(.8,'#c8a070');fg.addColorStop(1,'#7a5a3a');x.fillStyle=fg;x.beginPath();
   if(!witch){x.moveTo(fx-26,fy-60);x.quadraticCurveTo(fx+10,fy-66,fx+14,fy-40);x.lineTo(fx+16,fy-26);x.lineTo(fx+26,fy-12);x.lineTo(fx+16,fy-8);x.quadraticCurveTo(fx+20,fy,fx+14,fy+4);x.quadraticCurveTo(fx+18,fy+10,fx+12,fy+16);x.quadraticCurveTo(fx+10,fy+34,fx-6,fy+40);x.quadraticCurveTo(fx-40,fy+50,fx-50,fy+30);x.quadraticCurveTo(fx-40,fy-10,fx-50,fy-50);x.quadraticCurveTo(fx-40,fy-64,fx-26,fy-60);x.closePath()}
@@ -3676,7 +3866,7 @@ function cyDrape(dx,dy){for(let k=0;k<9;k++){const fx=dx-50+k*12,l=120+hash(k*3.
 function cyColumn(cx,w){const g=x.createLinearGradient(cx-w/2,0,cx+w/2,0);g.addColorStop(0,'#d8bc8a');g.addColorStop(.5,'#a88458');g.addColorStop(1,'#5a4028');x.fillStyle=g;x.beginPath();x.moveTo(cx-w,0);x.lineTo(cx+w,0);x.quadraticCurveTo(cx+w*.3,200,cx+w*.25,260);x.quadraticCurveTo(cx+w*.4,360,cx+w*1.1,474);x.lineTo(cx-w*1.1,474);x.quadraticCurveTo(cx-w*.4,360,cx-w*.25,260);x.quadraticCurveTo(cx-w*.3,200,cx-w,0);x.fill();
   x.strokeStyle='#ffffff22';x.lineWidth=.8;for(let y=20;y<470;y+=16){x.beginPath();x.ellipse(cx,y,w*.5,2,0,0,Math.PI);x.stroke()}}
 function cyMossy(mx,by){x.fillStyle='#4a3626';x.beginPath();x.moveTo(mx-112,by);x.bezierCurveTo(mx-90,by-50,mx-40,by-78,mx,by-80);x.bezierCurveTo(mx+40,by-78,mx+90,by-46,mx+112,by);x.fill();
-  for(let k=0;k<16;k++){const ax=mx-90+hash(k*2.7)*180,ay=by-8-hash(k*1.3)*Math.max(4,60-Math.abs(ax-mx)*.4);x.fillStyle=k%4===0?'#8a4a32':k%3?'#5f9a3a':'#7fbf4a';x.beginPath();x.ellipse(ax,ay,7+hash(k)*7,4+hash(k*5)*3,0,0,7);x.fill()}
+  for(let k=0;k<16;k++){const ax=mx-90+hash(k*2.7)*180,ay=by-8-hash(k*1.3)*Math.max(4,60-Math.abs(ax-mx)*.4);x.fillStyle=k%4===0?'#8a4a32':k%3?'#5fb03a':'#8fd655';x.beginPath();x.ellipse(ax,ay,7+hash(k)*7,4+hash(k*5)*3,0,0,7);x.fill()}
   x.fillStyle='#2a2018';for(let k=0;k<6;k++){x.beginPath();x.ellipse(mx-80+k*32,by-4,8,4,0,0,7);x.fill()}}
 function cyRays(x0,y0,x1,y1,n,a){const dw=1-nightW();if(dw<.05)return;x.save();x.globalCompositeOperation='lighter';for(let k=0;k<n;k++){const q=k/(n-1)-.5,g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(255,244,200,'+(a*dw)+')');g.addColorStop(1,'rgba(255,244,200,0)');x.fillStyle=g;x.beginPath();x.moveTo(x0+q*60-6,y0);x.lineTo(x0+q*60+6,y0);x.lineTo(x1+q*150+22,y1);x.lineTo(x1+q*150-22,y1);x.fill()}x.restore()}
 function cyRiver(rx,ry,w){x.fillStyle='#2f5a54';x.beginPath();x.ellipse(rx,ry+8,w,12,0,0,7);x.fill();x.fillStyle='#4a8a7e';x.beginPath();x.ellipse(rx,ry+6,w*.9,7,0,0,7);x.fill();
@@ -3742,6 +3932,7 @@ function cyFront(){const so=streetX();
         x.fillStyle=['#c8946a','#7a4a2a','#e2b48c'][k];x.beginPath();x.arc(tx-6,ty-4,2.4,0,7);x.fill();x.fillStyle='#2fa8c8';x.beginPath();x.arc(tx-6,ty-4.8,2.8,Math.PI,0);x.fill();x.strokeStyle=['#c8946a','#7a4a2a','#e2b48c'][k];x.lineWidth=1.4;x.beginPath();x.moveTo(tx+2,ty-2);x.lineTo(tx+10,ty-4);x.stroke()}
       x.fillStyle='#f4eee4bb';for(let k=0;k<5;k++){const sx=rx+20+wrap(k*37+t*.2*(k%2?1:-1),140),sy=GROUND+20+(k*11)%30;x.beginPath();x.ellipse(sx,sy,2.4,.9,0,0,7);x.fill();x.strokeStyle='#f4eee488';x.lineWidth=.3;x.beginPath();x.moveTo(sx+2.2,sy);x.lineTo(sx+5,sy-1.4);x.moveTo(sx+2.2,sy);x.lineTo(sx+5,sy+.6);x.stroke()}
       if(rx>-60&&rx<W-100)cyOn.river=true}}
+  {const cx=wrap(620-so,1700)-80+Math.sin(t/30)*6;if(cx>-20&&cx<W+20)gcy_crab(cx,GROUND+46)}
   {const bx=wrap(1400-so,2600)-120;if(bx>-60&&bx<W+60){cyBronzeBugs(bx,GROUND+34);if(bx>40&&bx<W-60)cyOn.bronce=true}}
   if(cgSignX>-120&&cgSignX<W+260)cyBronzeCoqui(cgSignX+210,GROUND+40);
   if(cgSignX>-120&&cgSignX<W+200){cySign(cgSignX,GROUND+48);cyOn.sign=cgSignX>40&&cgSignX<W-60;cyLamp(cgSignX+96,GROUND+52);cyRecuerda(cgSignX+150,GROUND+50)}}
@@ -3767,6 +3958,7 @@ function cySign(cx,fy){x.save();x.translate(cx,fy);x.scale(1.22,1.22);x.translat
 function cyLights(nw,off){if(nw<.05)return;x.save();gcy_clip();x.globalAlpha=nw;x.globalCompositeOperation='lighter';const wo=off*.8,o=off*.5;
   gcy_nightLit(o,wo);
   for(let k=-1;k<2;k++){const base=k*CYP-wrap(o,CYP);for(const[gx,gy,gr,a]of[[base+700,420,140,.5],[base+940,200,120,.4],[base+1330,330,120,.4],[base+60,300,100,.3],[base+1150,420,120,.25],[base+520,290,70,.35],[base+1785,250,70,.35]]){if(gx<-gr||gx>W+gr)continue;const g=x.createRadialGradient(gx,gy,4,gx,gy,gr);g.addColorStop(0,'rgba(255,190,100,'+a+')');g.addColorStop(1,'rgba(255,190,100,0)');x.fillStyle=g;x.fillRect(gx-gr,gy-gr,gr*2,gr*2)}}
+  for(let k=-1;k<2;k++){const gx=k*CYP-wrap(o,CYP)+2235;if(gx<-140||gx>W+140)continue;const g=x.createRadialGradient(gx,452,6,gx,440,130);g.addColorStop(0,'rgba(70,230,210,.45)');g.addColorStop(1,'rgba(70,230,210,0)');x.fillStyle=g;x.fillRect(gx-130,310,260,152)}
   for(let i=0;i<10;i++){const px=wrap(i*48-wo,W+60)-30,g=x.createRadialGradient(px,477,.5,px,477,8);g.addColorStop(0,'#ffd98a66');g.addColorStop(1,'#ffd98a00');x.fillStyle=g;x.fillRect(px-16,460,32,32)}
   for(let i=0;i<3;i++){const gx=wrap(i*520+200-wo+t*.12,1560)-100;if(gx<-60||gx>W+60)continue;for(let k=0;k<4;k++){const hx=gx+k*13+3,hy=474-17.4,g=x.createLinearGradient(hx,hy,hx+30,hy+10);g.addColorStop(0,'#fff6b066');g.addColorStop(1,'#fff6b000');x.fillStyle=g;x.beginPath();x.moveTo(hx,hy-1);x.lineTo(hx+30,hy+4);x.lineTo(hx+30,hy+14);x.lineTo(hx,hy+1);x.fill()}}
   x.restore();if(cgSignX>-120&&cgSignX<W+200){x.save();x.globalAlpha=nw*.8;cySign(cgSignX,GROUND+48);x.restore()}}
@@ -3820,19 +4012,59 @@ function pcScallop(x0,x1,y,d,up){x.fillStyle=PCK;x.fillRect(x0,up?y-d*.6:y,x1-x0
 function pcFan(cx,cy,r){x.fillStyle=PCK;x.beginPath();x.arc(cx,cy,r+1,Math.PI,0);x.fill();x.fillStyle='#e9e4d8';x.beginPath();x.arc(cx,cy,r,Math.PI,0);x.fill();x.strokeStyle=PCR;x.lineWidth=Math.max(.6,r*.16);x.beginPath();for(let k=0;k<=6;k++){const a=Math.PI+k*Math.PI/6;x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.stroke();
   x.beginPath();x.arc(cx,cy,r*.35,Math.PI,0);x.stroke();x.fillStyle=PCR;x.fillRect(cx-r,cy,r*2,Math.max(1,r*.25))}
 
-// --- far: El Vigía with the Cruceta and Castillo Serrallés, and the hills of the south ---
+// --- far: the Cordillera behind, the dry southern foothills, El Vigía with the Cruceta and Castillo Serrallés ---
+// noise along a range, seeded by where it is on the range (never the screen), and periodic in P
+function pcN(f,P,sc,sd){const n=Math.round(P/sc),u=f/sc,j=Math.floor(u),q=u-j,a=hash(wrap(j,n)*1.37+sd),b=hash(wrap(j+1,n)*1.37+sd);return a+(b-a)*q*q*(3-2*q)}
+const PCF1=1440,PCF2=1080,PCF3=1260;
+function pcY1(f){const s=f/PCF1*6.2832;return 372-14*Math.sin(s*3+.6)-9*Math.sin(s*7+2.1)-24*pcN(f,PCF1,48,1)-4*pcN(f,PCF1,12,2)}
+function pcY2(f){const s=f/PCF2*6.2832;return 410-11*Math.sin(s*4+1.3)-7*Math.sin(s*9+.2)-18*pcN(f,PCF2,60,3)-3*pcN(f,PCF2,15,4)}
+function pcY3(f){const s=f/PCF3*6.2832;return 446-7*Math.sin(s*5+.8)-6*Math.sin(s*11+2.6)-16*pcN(f,PCF3,70,5)-3*pcN(f,PCF3,14,6)}
+// one range: a body with atmospheric colour, the faces turned from the sun in shadow, sunlit ridges, tree crowns,
+// the dry tan pasture of the south coast, and barrios of little houses that light up at night (cut by anything nearer)
+function pcRange(o,Y,P,top,b0,b1,shade,lite,tree,tree2,dry,hc,hs,sd,dn=1){const st=5,j0=Math.floor((o-25)/st),j1=Math.ceil((o+W+25)/st),pts=[];
+  for(let j=j0;j<=j1;j++){const f=j*st;pts.push([f-o,Y(f)])}
+  const path=()=>{x.beginPath();x.moveTo(pts[0][0],504);for(const p of pts)x.lineTo(p[0],p[1]);x.lineTo(pts[pts.length-1][0],504);x.closePath()};
+  const g=x.createLinearGradient(0,top,0,top+110);g.addColorStop(0,b0);g.addColorStop(1,b1);x.fillStyle=g;path();x.fill();nlOcc(path);
+  x.save();path();x.clip();
+  // dry pasture patches (the south is drier than the rest of the island)
+  if(dry){x.fillStyle=dry;for(let j=Math.floor((o-40)/34);j<(o+W+40)/34;j++){const f=j*34,h=hash(wrap(j,P/34)*2.17+sd);if(h>.32)continue;const y=Y(f);x.beginPath();x.ellipse(f-o+h*20,y+14+h*30,14+h*18,2.4+h*3,-.08,0,7);x.fill()}}
+  // shadow: every face that slopes down to the right, fading down the slope
+  const sg=x.createLinearGradient(0,top,0,top+100);sg.addColorStop(0,shade);sg.addColorStop(1,shade.slice(0,7)+'00');x.fillStyle=sg;x.beginPath();
+  for(let i=0;i<pts.length-1;i++){const[a,ya]=pts[i],[b,yb]=pts[i+1];if(yb>ya+.4){x.moveTo(a,ya);x.lineTo(b,yb);x.lineTo(b+10,yb+90);x.lineTo(a+10,ya+90);x.closePath()}}x.fill();
+  // gullies: soft darker lines running down from the dips
+  x.strokeStyle=shade;x.lineWidth=1.2;x.beginPath();for(let i=1;i<pts.length-1;i++){const[a,ya]=pts[i];if(ya>pts[i-1][1]+.2&&ya>=pts[i+1][1]){x.moveTo(a,ya);x.quadraticCurveTo(a+3,ya+14,a+1,ya+30)}}x.stroke();
+  // tree crowns: darker clumps on the slopes, lighter ones catching the sun on the ridge
+  x.fillStyle=tree2;for(let j=Math.floor((o-20)/9);j<(o+W+20)/9;j++){const f=j*9,h=hash(wrap(j,P/9)*.91+sd),h2=hash(wrap(j,P/9)*3.7+sd);if(h>.6)continue;const y=Y(f)+4+h2*40;x.beginPath();x.arc(f-o+h*5,y,1.6+h*2.4,0,7);x.fill()}
+  x.fillStyle=tree;for(let j=Math.floor((o-20)/7);j<(o+W+20)/7;j++){const f=j*7,h=hash(wrap(j,P/7)*1.37+sd+4);if(h>.55)continue;x.beginPath();x.arc(f-o+h*4,Y(f)+1+h*2,1.8+h*2.2,0,7);x.fill()}
+  x.restore();
+  x.strokeStyle=lite;x.lineWidth=1.3;x.beginPath();for(let i=0;i<pts.length-1;i++){const[a,ya]=pts[i],[b,yb]=pts[i+1];if(yb<ya-.4){x.moveTo(a,ya+.6);x.lineTo(b,yb+.6)}}x.stroke();
+  if(!hc)return;
+  // barrios up the slopes, in clusters
+  const L=[];for(let j=Math.floor((o-10)/hs);j<(o+W+10)/hs;j++){const f=j*hs,jj=wrap(j,Math.round(P/hs)),h1=hash(jj*.37+sd),h2=hash(jj*1.91+sd*2),cl=pcN(f,P,P/30,sd+9);if(h1>cl*cl*dn)continue;
+    const y=Y(f),hx=f-o+h2*4,hy=y+5+h1*Math.min(40,470-y)*.8;if(hy>474)continue;const w=hs>8?4.6:3.4,hh=hs>8?3.4:2.4;
+    x.fillStyle=hc[(jj*7+(h2*9|0))%hc.length];x.fillRect(hx,hy,w,hh);x.fillStyle=hs>8?'#b86a4a':'#9aa8a4';x.fillRect(hx-.3,hy-.8,w+.6,.9);x.fillStyle='#00000030';x.fillRect(hx+w*.6,hy,w*.4,hh);if(h2<.7)L.push([hx+w*.2,hy+hh*.35,jj])}
+  if(L.length)nlLit(()=>{const z=hs>8?1.6:1.1;for(const[lx,ly,j]of L){x.fillStyle=hash(j*.77)<.2?'#e8f4ff':'#ffc860';x.fillRect(lx,ly,z,z);x.globalAlpha*=.3;x.fillRect(lx-1,ly-1,z+2,z+2);x.globalAlpha/=.3}})}
 function pcHills(off){const o=off*.25;
-  x.fillStyle='#a8b78e';peaks(o*.6,412,[[0,0],[40,-30],[90,-58],[140,-44],[190,-74],[240,-60],[290,-38],[330,-22],[360,0]]);
-  mist(392,.28);
-  {const vx=wrap(260-o,1500)-200;if(vx>-200&&vx<W+200){// Cerro del Vigía
-    x.fillStyle='#7a9866';x.beginPath();x.moveTo(vx-170,446);x.bezierCurveTo(vx-110,404,vx-60,378,vx,376);x.bezierCurveTo(vx+60,378,vx+120,404,vx+180,446);x.fill();
-    x.fillStyle='#5f8a52';for(let k=0;k<16;k++){const tx=vx-130+k*17,ty=432-Math.max(0,50-Math.abs(tx-vx)*.42)+hash(k*3.1)*8;x.beginPath();x.arc(tx,ty,5,0,7);x.fill()}
-    pcCruceta(vx-34,380);pcCastillo(vx+44,392);if(vx>20&&vx<W-20)pcOn.vigia=true}}
-  x.fillStyle='#86a070';peaks(o,446,[[0,0],[50,-24],[100,-36],[160,-20],[210,-40],[270,-26],[320,-14],[360,0]]);
+  // the Cordillera Central far behind: hazy blue, lighter, the least saturated
+  pcRange(off*.12,pcY1,PCF1,330,'#a9c2c8','#9cb8b2','#6a84984a','#d4e4e4','#93b0ae','#86a4a6',null,['#dfe6e4','#e8dcd4','#d0dee4'],12,1,.45);
+  mist(392,.32);
+  // the foothills: olive green with dry tan pasture and barrios climbing them
+  pcRange(off*.2,pcY2,PCF2,370,'#9ab67a','#86a466','#4a6a4a5c','#c4d89a','#7a9a5c','#6a8a50','#b4b484',['#f2ece0','#f4cdb8','#cfe4ec','#f2e2a8','#e4d0e4'],10,3,.8);
+  {const vx=wrap(260-o,1500)-200;if(vx>-200&&vx<W+200){// Cerro del Vigía, green and wooded, sunlit on its left, in shade on its right
+    const hill=()=>{x.beginPath();x.moveTo(vx-170,452);x.bezierCurveTo(vx-110,404,vx-60,374,vx,372);x.bezierCurveTo(vx+60,374,vx+120,404,vx+180,452);x.closePath()};
+    const hg=x.createLinearGradient(vx-170,0,vx+180,0);hg.addColorStop(0,'#8ab86a');hg.addColorStop(.45,'#76a85a');hg.addColorStop(1,'#4f8044');x.fillStyle=hg;hill();x.fill();nlOcc(hill);
+    x.save();hill();x.clip();const vg=x.createLinearGradient(0,372,0,452);vg.addColorStop(0,'#ffffff00');vg.addColorStop(1,'#2a4a2a30');x.fillStyle=vg;x.fillRect(vx-180,370,370,84);
+    for(let k=0;k<40;k++){const h=hash(k*3.1+.4),h2=hash(k*7.7+.2),tx=vx-150+h*300,ty=380+h2*70;if(ty<372+Math.abs(tx-vx)*.42-6)continue;x.fillStyle=tx>vx+20?'#3f6e3a':h2>.5?'#5f9450':'#6fa45a';x.beginPath();x.arc(tx,ty,2.6+h2*3,0,7);x.arc(tx+3,ty+1,2+h*2,0,7);x.fill()}
+    x.restore();
+    x.fillStyle='#4f8a46';for(let k=0;k<18;k++){const tx=vx-140+k*16.5,ty=436-Math.max(0,56-Math.abs(tx-vx)*.42)+hash(k*3.1)*8;x.beginPath();x.arc(tx,ty,4+hash(k*1.3)*2,0,7);x.fill()}
+    x.fillStyle='#a8d080';x.beginPath();x.moveTo(vx-120,414);x.bezierCurveTo(vx-80,388,vx-40,375,vx,373);x.lineTo(vx,375);x.bezierCurveTo(vx-40,378,vx-80,392,vx-120,416);x.fill();
+    x.save();x.translate(vx-34,380);x.scale(1.3,1.3);x.translate(-(vx-34),-380);pcM=[vx-34,380,1.3];pcCruceta(vx-34,380);pcM=null;x.restore();pcCastillo(vx+46,394);if(vx>20&&vx<W-20)pcOn.vigia=true}}
+  // the near hills, rich green, just behind the city
+  pcRange(o,pcY3,PCF3,410,'#7aac58','#5f9248','#30583060','#a8d07a','#4f8a40','#3f7434','#b4ac72',null,0,5);
   // the city's rooftops between the hills and the plaza
   const so=off*.55;for(let k=-1;k<2;k++){const sh=k*360-wrap(so,360);for(let i=0;i<18;i++){const hx=sh+i*20,hh=10+hash(i*3.3)*14|0,c=['#f2e6d0','#f4c8b8','#bfe0e8','#f6e2a0','#d8e8c8','#e8d0e8'][i%6];
-    if(i%5===2){x.fillStyle='#5f8f4e';x.beginPath();x.arc(hx+10,470-hh,9,0,7);x.arc(hx+4,474-hh,7,0,7);x.fill();continue}
-    x.fillStyle=c;x.fillRect(hx,472-hh,19,hh+20);x.fillStyle='#ffffff90';x.fillRect(hx-.5,472-hh,20,1.4);x.fillStyle='#00000030';for(let q=0;q<3;q++)x.fillRect(hx+3+q*5.4,476-hh,2,3);if(hash(i*7.1)>.6){x.fillStyle='#4a5560';x.fillRect(hx+13,468-hh,4,4)}}}}
+    if(i%5===2){x.fillStyle='#4f8a46';x.beginPath();x.arc(hx+10,470-hh,9,0,7);x.arc(hx+4,474-hh,7,0,7);x.fill();x.fillStyle='#6fa85a';x.beginPath();x.arc(hx+7,467-hh,4,0,7);x.fill();continue}
+    x.fillStyle=c;x.fillRect(hx,472-hh,19,hh+20);x.fillStyle='#ffffff90';x.fillRect(hx-.5,472-hh,20,1.4);x.fillStyle='#00000018';x.fillRect(hx+13,472-hh,6,hh+20);x.fillStyle='#00000030';for(let q=0;q<3;q++)x.fillRect(hx+3+q*5.4,476-hh,2,3);if(hash(i*7.1)>.6){x.fillStyle='#4a5560';x.fillRect(hx+13,468-hh,4,4)}}}}
 function pcCruceta(cx,by){const C='#c9c4b4',D='#a8a294';// the cross with its sky-bridge arms
   x.fillStyle=D;x.fillRect(cx-16,by-3,32,4);x.fillStyle=C;x.fillRect(cx-3,by-52,6,50);x.fillStyle=D;x.fillRect(cx+1.6,by-52,1.4,50);
   x.fillStyle=C;x.fillRect(cx-19,by-40,38,5);x.fillStyle='#4a5058';x.fillRect(cx-17,by-38.6,13,1.8);x.fillRect(cx+4,by-38.6,13,1.8);x.fillStyle='#8a3a2a';x.fillRect(cx-1.2,by-41,2.4,7);
@@ -3896,6 +4128,41 @@ function pcFuente(cx,by){// Fuente de los Leones: white-and-blue bowl with gold 
   x.fillStyle='rgba(240,250,255,.5)';for(let k=0;k<14;k++){const a=hash(k*3.1)*6.28,r=10+hash(k*5.3)*40,sy=by-14-((t*.6+k*13)%26);x.beginPath();x.arc(cx+Math.cos(a)*r,sy,1,0,7);x.fill()}
   for(const[dx,c]of[[-40,'#ff5aa0'],[-22,'#ffb040'],[0,'#60ffb0'],[22,'#ffb040'],[40,'#ff5aa0']])pcLt(cx+dx,by-30-(dx?20:34),dx?20:28,c);
   if(cx>40&&cx<W-40)pcOn.fuente=true}
+// Campioni, the corner on Calle Isabel: navy blue with cream pilasters and tall arches; at night its walls wash in rainbow light
+function pcCampioni(cx,by){const l=cx-38,w=76,h=60,N='#26386a',Nd='#1a2850',Cr='#f0e8d2';pcCut(l-2,by-h-15,w+4,h+15);
+  x.fillStyle=N;x.fillRect(l,by-h,w,h);x.fillStyle=Nd;x.fillRect(l+w-12,by-h,12,h);
+  x.fillStyle=Cr;x.fillRect(l-2,by-h-4,w+4,5);x.fillRect(l-1,by-h+5,w+2,1.4);x.fillRect(l-1,by-7,w+2,7);x.fillStyle='#00000022';x.fillRect(l-2,by-h+1,w+4,1.4);
+  x.fillStyle=Cr;x.fillRect(l-2,by-h-9,w+4,1.6);for(let q=l;q<l+w;q+=3.6)x.fillRect(q,by-h-8,1.5,4);x.beginPath();x.roundRect(cx-15,by-h-15,30,8,[4,4,0,0]);x.fill();
+  x.fillStyle=N;x.font='700 5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CAMPIONI',cx,by-h-10.6);
+  const P=[l,l+18,l+36,l+54,l+72],U=['#3aff7a','#ff3a4a','#ffd23a','#3a8aff','#c050ff'];
+  for(const px of P){x.fillStyle=Cr;x.fillRect(px,by-h,4,h);x.fillStyle='#00000018';x.fillRect(px+3,by-h,1,h);x.fillStyle=Cr;x.fillRect(px-1,by-h+8,6,2)}
+  for(let k=0;k<4;k++){const wx=l+4+k*18+7,dr=k===1;x.fillStyle=Cr;x.beginPath();x.roundRect(wx-6,by-50,12,dr?43:36,[6,6,0,0]);x.fill();x.fillStyle=dr?'#4a2a1a':'#18223e';x.beginPath();x.roundRect(wx-4.4,by-48.4,8.8,dr?41.4:34.4,[4.4,4.4,0,0]);x.fill();
+    x.fillStyle=dr?'#6a3e26':'#ffffff20';x.fillRect(wx-3.6,by-42,dr?3:2,dr?34:26);x.fillStyle=Cr;x.fillRect(wx-.4,by-48.4,.8,dr?41:34);if(!dr){x.fillRect(wx-4.4,by-32,8.8,.8);x.fillRect(wx-7,by-13.4,14,2)}
+    if(!dr)nlLit(()=>{x.fillStyle='#ffc870';x.beginPath();x.roundRect(wx-4.4,by-48.4,8.8,34.4,[4.4,4.4,0,0]);x.fill();x.fillStyle='#e89a40';x.fillRect(wx-.4,by-48.4,.8,34)})}
+  // a little lantern over the door and a chalkboard with the menu
+  x.fillStyle='#1e1e22';x.fillRect(l+28,by-54,4,4);x.fillStyle='#fff2c0';x.fillRect(l+28.8,by-53.2,2.4,2.4);pcLt(l+30,by-52,10,'#ffd890');
+  x.fillStyle='#2a2a2e';x.fillRect(l+44,by-16,9,11);x.fillStyle='#8a6a4a';x.fillRect(l+44,by-5,1,5);x.fillRect(l+52,by-5,1,5);x.fillStyle='#f4f0e8';x.fillRect(l+45.6,by-14,5,.7);x.fillRect(l+45.6,by-12,6,.7);x.fillRect(l+45.6,by-10,4,.7);x.fillStyle='#ff6a4a';x.fillRect(l+45.6,by-8,3,.7);
+  // night: coloured uplights wash every pilaster, from the sidewalk up
+  if(nlOn){P.forEach((px,k)=>{const c=U[k];nlLit(()=>{const g=x.createLinearGradient(0,by,0,by-h-6);g.addColorStop(0,c+'c0');g.addColorStop(.6,c+'50');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(px-2,by-h-6,8,h+6)});nlGlow(px+2,by-3,14,c)})}
+  if(cx>40&&cx<W-40)pcOn.campioni=true}
+// a quenepa stand by the road: an old pickup with the tailgate down, bunches of quenepas piled up and hanging, a hand-painted sign
+function pcQuenepa(qx,qy,r){x.fillStyle='#5f9a32';x.beginPath();x.arc(qx,qy,r,0,7);x.fill();x.fillStyle='#9ad05a';x.beginPath();x.arc(qx-r*.35,qy-r*.35,r*.4,0,7);x.fill()}
+function pcQuenepas(cx,by){pcCut(cx-30,by-36,74,36);const R='#d0382e',Rd='#9a2420';
+  // the truck: bed on the left, cab on the right
+  x.fillStyle=R;x.fillRect(cx-26,by-15,40,8);x.fillStyle=Rd;x.fillRect(cx-26,by-9,40,2);x.fillStyle=R;x.beginPath();x.moveTo(cx+14,by-7);x.lineTo(cx+14,by-24);x.lineTo(cx+27,by-24);x.lineTo(cx+32,by-15);x.lineTo(cx+38,by-14);x.lineTo(cx+39,by-7);x.closePath();x.fill();
+  x.fillStyle='#bfe0ee';x.beginPath();x.moveTo(cx+18,by-22);x.lineTo(cx+26,by-22);x.lineTo(cx+30,by-15.6);x.lineTo(cx+18,by-15.6);x.fill();x.fillStyle='#ffffff80';x.fillRect(cx+19,by-21,2,5);
+  x.fillStyle='#d8d8d8';x.fillRect(cx+37,by-10,3,2.4);x.fillRect(cx-28,by-9,3,2);x.fillStyle='#ffe8a0';x.fillRect(cx+37,by-14,2,2);
+  x.fillStyle=Rd;x.fillRect(cx-32,by-7,8,1.6);// the tailgate, down
+  x.fillStyle='#1a1a1e';for(const wx of[cx-17,cx+27]){x.beginPath();x.arc(wx,by-5,4.6,0,7);x.fill();x.fillStyle='#c8c8c8';x.beginPath();x.arc(wx,by-5,1.8,0,7);x.fill();x.fillStyle='#1a1a1e'}
+  // two poles with a rope, the bunches hanging from it
+  x.fillStyle='#7a5a3a';x.fillRect(cx-25,by-34,1.4,20);x.fillRect(cx+11,by-34,1.4,20);x.strokeStyle='#d8c8a0';x.lineWidth=.5;x.beginPath();x.moveTo(cx-24,by-33);x.quadraticCurveTo(cx-6,by-30,cx+12,by-33);x.stroke();
+  for(let k=0;k<5;k++){const hx=cx-20+k*7.4,hy=by-31.6+Math.sin(k/4*Math.PI)*1.2;x.strokeStyle='#4a6a2a';x.lineWidth=.5;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+.4,hy+4);x.stroke();for(let j=0;j<7;j++)pcQuenepa(hx-1.6+(j%3)*1.6,hy+4+(j/3|0)*1.8+(j%2)*.4,1.05)}
+  // the pile in the bed
+  for(let j=0;j<34;j++)pcQuenepa(cx-24+hash(j*1.7)*36,by-16-hash(j*2.9)*(5-Math.abs(hash(j*1.7)-.5)*6),1.15);
+  // the sign, on cardboard, in marker
+  x.fillStyle='#d8b880';x.save();x.translate(cx-34,by-20);x.rotate(-.06);x.fillRect(-12,-7,24,13);x.fillStyle='#c8a46a';x.fillRect(-12,4,24,2);x.fillStyle='#1a1a1e';x.font='700 4.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('QUENEPAS',0,-3);x.fillStyle='#d0282a';x.font='700 4.4px Fredoka,sans-serif';x.fillText('$3 EL MAZO',0,2.4);x.restore();
+  x.fillStyle='#7a5a3a';x.fillRect(cx-35,by-14,1.4,14);
+  pcP_person(cx-44,by,19);if(cx>40&&cx<W-40)pcOn.quenepas=true}
 function pcPlazaTree(tx,by,s){pcCut(tx-2,by-26*s,4,26*s);for(const[dx,dy,r]of[[0,-40,18],[-14,-32,13],[14,-33,14],[-6,-48,12],[8,-46,12]])pcCutO(tx+dx*s,by+dy*s,r*s,r*s);x.fillStyle='#5a4632';x.fillRect(tx-2,by-26*s,4,26*s);x.fillStyle='#2f7a3e';for(const[dx,dy,r]of[[0,-40,18],[-14,-32,13],[14,-33,14],[-6,-48,12],[8,-46,12]]){x.beginPath();x.arc(tx+dx*s,by+dy*s,r*s,0,7);x.fill()}x.fillStyle='#4a9a4a';for(const[dx,dy,r]of[[-8,-46,7],[6,-50,6],[12,-38,6]]){x.beginPath();x.arc(tx+dx*s,by+dy*s,r*s,0,7);x.fill()}}
 function pcHouse(hx,by,w,h,c,tr,sd,shut){// a criollo house of the centro: pastel walls, white trim, tall shuttered doors, iron balcony
   pcCut(hx-1,by-h-8,w+2,h+8);x.fillStyle=c;x.fillRect(hx,by-h,w,h);pcP_houseWall(hx,by,w,h,c);x.fillStyle=tr;x.fillRect(hx-1,by-h-3,w+2,4);x.fillRect(hx,by-h/2-1,w,2);x.fillRect(hx,by-6,w,6);x.fillStyle='#00000018';x.fillRect(hx,by-h+1,w,2);
@@ -3946,7 +4213,10 @@ function pcTorre(tx,by){pcCut(tx-15,by-24,30,24);pcCut(tx-13,by-102,26,78);pcCut
   x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(tx-11,by-82);x.lineTo(tx+11,by-82);x.lineTo(tx,by-60);x.fill();x.fillStyle='#fff';star5(tx,by-75,3.6);
   x.fillStyle='#f0d860';x.fillRect(tx-13,by-86,26,4);x.strokeStyle='#4a4a4a';x.lineWidth=.6;x.beginPath();for(let q=tx-13;q<=tx+13;q+=3){x.moveTo(q,by-86);x.lineTo(q,by-94)}x.moveTo(tx-13,by-94);x.lineTo(tx+13,by-94);x.stroke();
   x.fillStyle='#e8e0d0';x.fillRect(tx-12,by-102,2,8);x.fillRect(tx+10,by-102,2,8);x.fillStyle='#2f7a5a';x.beginPath();x.moveTo(tx-17,by-100);x.lineTo(tx,by-108);x.lineTo(tx+17,by-100);x.fill();
-  pcP_torre(tx,by);pcLt(tx,by-98,10,'#ffe0a0');if(tx>30&&tx<W-30)pcOn.torre=true}
+  {// the stone base in blocks, white top band with little windows, and the antenna with a flag flying on top
+  x.fillStyle='#b8ae9a';for(let k=0;k<14;k++){const q=hash(k*2.3+.7),r=hash(k*5.1+.3),yy=by-22+r*20,ww=(24-(by-yy)*.25);x.fillRect(tx-ww/2+q*(ww-6),yy,4+q*3,2.4)}
+  x.fillStyle='#f4f2ea';x.fillRect(tx-11,by-86,22,4);x.fillStyle='#3a4a5a';x.fillRect(tx-7,by-85,3,2);x.fillRect(tx+4,by-85,3,2);
+}pcP_torre(tx,by);pcLt(tx,by-98,10,'#ffe0a0');if(tx>30&&tx<W-30)pcOn.torre=true}
 function star5(cx,cy,r){x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.42:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
 function pcPalm(px,by,h,s,i=0){pcCut(px-1.5*s,by-h,7*s,h);pcCutO(px+3*s,by-h+3*s,17*s,8*s);x.strokeStyle='#7a6248';x.lineWidth=2.4*s;x.beginPath();x.moveTo(px,by);x.quadraticCurveTo(px+6*s,by-h*.6,px+3*s,by-h);x.stroke();
   const sw=Math.sin(t/60+i*1.7)*.08;x.strokeStyle='#3f8a3e';x.lineWidth=2*s;for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.5+sw,ex=px+3*s+Math.cos(a)*22*s,ey=by-h+Math.sin(a)*10*s+8*s;x.beginPath();x.moveTo(px+3*s,by-h);x.quadraticCurveTo(px+3*s+Math.cos(a)*14*s,by-h-8*s,ex,ey);x.stroke()}}
@@ -4080,7 +4350,20 @@ function pcGuancha(gx,by){// La Guancha: the sea, the marina, the boardwalk with
   x.strokeStyle='#ffffffb0';x.lineWidth=1.4;for(const e of[eL,eR]){x.beginPath();for(let i=0;i<=N;i++){const u=i/N;x.lineTo(e(u)+(e===eL?3:-3)+Math.sin(t/30+u*6),446+54*u)}x.stroke()}x.fillStyle='#bfe8f0';x.globalAlpha=.5;x.fillRect(l-90,446,1290,1.4);x.globalAlpha=1;
   x.strokeStyle='#ffffff30';x.lineWidth=1;x.beginPath();for(let i=0;i<30;i++){const yy=452+(i*7)%40,xx=l+(i*137+t*.2)%1100;x.moveTo(xx,yy);x.lineTo(xx+8+yy/30,yy)}x.stroke();
   // Caja de Muertos far out on the horizon
-  x.fillStyle='#8aa490';x.beginPath();x.ellipse(l+520,447,60,4,0,Math.PI,0);x.fill();
+  // Caja de Muertos far out on the horizon (it drifts slowly, it's far): long and low, a hill at its east end with the old lighthouse on top
+  {const ix=W*.5+(l+560-W*.5)*.22;x.fillStyle='#7f9e96';x.beginPath();x.moveTo(ix-74,447);x.quadraticCurveTo(ix-46,444.6,ix-14,444);x.quadraticCurveTo(ix+2,437,ix+18,436.4);x.quadraticCurveTo(ix+34,437.6,ix+46,443.6);x.quadraticCurveTo(ix+60,445.6,ix+72,447);x.fill();
+    x.fillStyle='#6a8a82';x.beginPath();x.moveTo(ix+18,436.4);x.quadraticCurveTo(ix+34,437.6,ix+46,443.6);x.lineTo(ix+20,446);x.fill();x.fillStyle='#e8e2c8';x.fillRect(ix-60,445.6,40,1.2);
+    x.fillStyle='#f2f0ea';x.fillRect(ix+13,434,8,3);x.fillRect(ix+16,429,2.2,5);x.fillStyle='#4a4a4a';x.fillRect(ix+15.6,428,3,1.4);
+    if((t%140)<70)pcLt(ix+17.1,428.6,12,'#fff2c0');if(ix>30&&ix<W-30)pcOn.caja=true}
+  // sailboats of the Club Náutico, moored out past the piers, masts swaying
+  for(const[dx,s,c]of[[812,1,'#2b6fd8'],[880,.85,'#e8343a'],[952,1.1,'#f4f4f0'],[1030,.9,'#2a9a6a']]){const bx=l+dx,by2=461,sw=Math.sin(t/50+dx)*.04;if(bx<-40||bx>W+40)continue;
+    x.fillStyle='#f4f4f0';x.beginPath();x.moveTo(bx-14*s,by2-3*s);x.lineTo(bx+15*s,by2-3*s);x.lineTo(bx+11*s,by2+1.6*s);x.lineTo(bx-12*s,by2+1.6*s);x.fill();x.fillStyle=c==='#f4f4f0'?'#1e3a6a':c;x.fillRect(bx-13*s,by2-1.6*s,26*s,1*s);
+    x.fillStyle='#e8e8e2';x.fillRect(bx-4*s,by2-6*s,9*s,3*s);x.fillStyle='#3a4a5a';x.fillRect(bx-2.6*s,by2-5.4*s,6*s,1.2*s);
+    x.save();x.translate(bx,by2-3*s);x.rotate(sw);x.fillStyle='#dcdcd8';x.fillRect(-.5,-40*s,1,40*s);x.strokeStyle='#9a9a98';x.lineWidth=.3;x.beginPath();x.moveTo(0,-39*s);x.lineTo(-13*s,0);x.moveTo(0,-39*s);x.lineTo(14*s,0);x.stroke();
+    x.fillStyle=c==='#f4f4f0'?'#2a5a9a':'#e8e4d8';x.fillRect(.5,-9*s,12*s,2.4*s);x.fillStyle='#a8a8a4';x.fillRect(.5,-7*s,13*s,.8);x.restore();
+    pcLt(bx+Math.sin(sw)*40*s,by2-3*s-40*s,5,'#fff6e0')}
+  if(l+812<W-30&&l+1030>30)pcOn.veleros=true;
+
   // marina piers with boats
   x.fillStyle='#8a6a48';for(let k=0;k<3;k++)x.fillRect(l+780+k*80,470,4,20),x.fillRect(l+760+k*80,470,60,2.4);
   for(let k=0;k<5;k++)pcBoat(l+790+k*44+(k%2)*10,466+(k%2)*14,['#2b6fd8','#e8343a','#2a9a6a'][k%3]);
@@ -4093,7 +4376,12 @@ function pcGuancha(gx,by){// La Guancha: the sea, the marina, the boardwalk with
   for(let k=0;k<7;k++){const lx=l+100+k*96;pcCut(lx-1,446,2,40);pcCut(lx-7,444,14,6);x.fillStyle='#2aa89a';x.fillRect(lx-1,446,2,40);x.fillRect(lx-5,446,10,1.4);x.fillStyle='#fff4d0';for(const d of[-5,5]){x.beginPath();x.arc(lx+d,448,1.6,0,7);x.fill();pcLt(lx+d,448,12,'#ffd27a')}}
   pcP_guancha(l);
   pcSabalo(l+700,478);
-  x.restore();if(l<W-60&&r>60)pcOn.guancha=true}
+  x.restore();pcTorreTop(l+640,488);if(l<W-60&&r>60)pcOn.guancha=true}
+// the antenna on top of the flag tower with a little flag flying (drawn outside the sea's clip so it can reach above it)
+function pcTorreTop(tx,by){if(tx<-30||tx>W+30)return;
+  x.strokeStyle='#5a5a5a';x.lineWidth=.7;x.beginPath();x.moveTo(tx,by-108);x.lineTo(tx,by-124);for(let q=by-111;q>by-124;q-=3.4){x.moveTo(tx-1.6,q);x.lineTo(tx+1.6,q)}x.stroke();
+  const wv=Math.sin(t/12)*1.2;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.beginPath();x.moveTo(tx+.4,by-124+k*1.6);x.lineTo(tx+12,by-124+k*1.6+wv);x.lineTo(tx+12,by-122.4+k*1.6+wv);x.lineTo(tx+.4,by-122.4+k*1.6);x.fill()}
+  x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(tx+.4,by-124);x.lineTo(tx+6.4,by-120+wv*.4);x.lineTo(tx+.4,by-116);x.fill();x.fillStyle='#fff';star5(tx+2.4,by-120,1.3);pcCut(tx-2,by-125,15,18);if(t%90<45)pcLt(tx,by-125,6,'#ff4a3a')}
 // ---- Ponce polish (pcP_): the little details (mouldings, louvred shutters, iron balconies, awnings, plants, lamps, people) ----
 // Night: every piece first records its solid shape as a cut (pcCut / pcCutO / pcCutP), then its own lights. So a light only
 // survives where nothing nearer was drawn over it, the same as the nl* layer of the other maps.
@@ -4271,9 +4559,9 @@ function pcStrip(off){const o=off*1.6;pcR.length=0;wOff=o;wP=PCP;
     at(40,px=>pcPlazaTree(px,490,1.1),60);at(150,px=>pcCatedral(px,490),120);at(390,px=>pcBombas(px,490),100);
     at(530,px=>pcPlazaTree(px,490,1),60);at(660,px=>{x.save();x.translate(px,490);x.scale(1.3,1.3);x.translate(-px,-490);pcM=[px,490,1.3];pcFuente(px,490);pcM=null;x.restore()},90);at(800,px=>pcPlazaTree(px,490,1.15),60);at(853,px=>pcMorel(px,490),40);pcP_plaza(at);
     // the centro: rows of criollo houses with the special ones in between
-    for(let i=0;i<34;i++){const hx=900+i*38;if([4,5,11,12,18,19,26,27,28].includes(i))continue;const sd=hash(i*5.7),c=['#f2b8c2','#a8d8ea','#f4dd8e','#bfe3c0','#f6c7a0','#e2d4f0','#fbe8d8'][i%7];
+    for(let i=0;i<34;i++){const hx=900+i*38;if([4,5,11,12,18,19,22,23,26,27,28].includes(i))continue;const sd=hash(i*5.7),c=['#f2b8c2','#a8d8ea','#f4dd8e','#bfe3c0','#f6c7a0','#e2d4f0','#fbe8d8'][i%7];
       at(hx,px=>pcHouse(px,490,36,40+(sd*18|0),c,'#fbf8f0',sd,['#2f6a5a','#3a5a8a','#fbf8f0','#8a4a3a'][i%4]),40)}
-    at(1092,px=>pcWiechers(px,490),80);at(1352,px=>pcArmstrong(px,490),70);at(1616,px=>pcAzul(px,490),70);at(1940,px=>pcMural(px,490),90);pcP_centro(at);
+    at(1092,px=>pcWiechers(px,490),80);at(1352,px=>pcArmstrong(px,490),70);at(1616,px=>pcAzul(px,490),70);at(1773,px=>pcCampioni(px,490),70);at(2086,px=>pcQuenepas(px,490),80);at(1940,px=>pcMural(px,490),90);pcP_centro(at);
     at(2210,px=>pcSerralles(px,490),300);at(2505,px=>pcJapon(px,490),360);
     {const gl=base+2870;if(gl-100<W+20&&gl+1200>-20)pcGuancha(gl,490)}}}
 
@@ -4408,7 +4696,7 @@ function rnP_per(px,by,c,ph,s,id){s=s||1;id=id|0;const sk=rnP_SK[id%6],hr=rnP_HR
 function rnP_pot(px,by,s,fl){x.fillStyle='#b8603a';x.beginPath();x.moveTo(px-3*s,by-5*s);x.lineTo(px+3*s,by-5*s);x.lineTo(px+2.2*s,by);x.lineTo(px-2.2*s,by);x.fill();x.fillStyle='#d07a4a';x.fillRect(px-3.3*s,by-5.6*s,6.6*s,1.2*s);
   for(let k=0;k<6;k++){x.fillStyle=k%2?'#3f8a3a':'#57a84a';x.beginPath();x.arc(px+(hash(k*2.3+s)-.5)*7*s,by-7*s-hash(k*1.7)*4*s,2.2*s,0,7);x.fill()}if(fl){x.fillStyle=fl;for(let k=0;k<4;k++){x.beginPath();x.arc(px+(hash(k*3.9)-.5)*6*s,by-8*s-hash(k*4.4)*3*s,1*s,0,7);x.fill()}}}
 // an opaque painted sign with bold text
-function rnP_sign(cx,cy,w,h,bg,fg,s,fz,bd){x.fillStyle=bd||'#2a2a2e';x.fillRect(cx-w/2-.8,cy-h/2-.8,w+1.6,h+1.6);x.fillStyle=bg;x.fillRect(cx-w/2,cy-h/2,w,h);x.fillStyle=fg;x.font='bold '+fz+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,cx,cy+.4);x.textBaseline='alphabetic'}
+function rnP_sign(cx,cy,w,h,bg,fg,s,fz,bd){x.fillStyle=bd||'#2a2a2e';x.fillRect(cx-w/2-.8,cy-h/2-.8,w+1.6,h+1.6);x.fillStyle=bg;x.fillRect(cx-w/2,cy-h/2,w,h);x.fillStyle=fg;x.font='bold '+fz+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,cx,cy+.4,w-1.6);x.textBaseline='alphabetic'}
 // a black colonial lantern on its post, like the ones on the plaza
 function rnP_lamp(lx,by,h,s){if(s){x.save();x.translate(lx,by);x.scale(s,s);x.translate(-lx,-by);rnP_lamp(lx,by,h);x.restore();return}x.fillStyle='#1e1e22';x.fillRect(lx-.9,by-h,1.8,h);x.fillRect(lx-2.6,by-3,5.2,3);x.fillRect(lx-1.6,by-h*.4,3.2,1.2);x.beginPath();x.moveTo(lx-3.6,by-h-1);x.lineTo(lx+3.6,by-h-1);x.lineTo(lx+2.4,by-h-9);x.lineTo(lx-2.4,by-h-9);x.fill();x.beginPath();x.moveTo(lx-4,by-h-9);x.lineTo(lx,by-h-13);x.lineTo(lx+4,by-h-9);x.fill();x.fillRect(lx-.5,by-h-15,1,2);
   x.fillStyle='#f6ecc8';x.fillRect(lx-2.2,by-h-8,4.4,6);x.fillStyle='#1e1e22';x.fillRect(lx-.3,by-h-8,.6,6);rnP_lit(()=>{x.fillStyle='#ffe6a0';x.fillRect(lx-2.2,by-h-8,4.4,6)});rnP_glow(lx,by-h-5,14,'#ffd890')}
@@ -4446,10 +4734,17 @@ function rnSea(off){const HZ=352,dw=duskW(),nw=nightW();
     // the whole sea catching the colors
     x.save();x.globalAlpha=sv*.6;const og2=x.createLinearGradient(0,HZ,0,GROUND);og2.addColorStop(0,'#ff7a3a');og2.addColorStop(.4,'#c03a7a');og2.addColorStop(1,'#5a2a7a00');x.fillStyle=og2;x.fillRect(-20,HZ,W+40,GROUND-HZ);x.restore();
     rnSun=[sx,sv,sy]}else rnSun=null}
-  const sg=x.createLinearGradient(0,HZ,0,GROUND);sg.addColorStop(0,nw>.5?'#1c3a5a':'#3a8ec8');sg.addColorStop(.45,nw>.5?'#1a4a62':'#2aa6c4');sg.addColorStop(1,nw>.5?'#1a5a66':'#4ad0c8');x.fillStyle=sg;x.fillRect(-20,HZ,W+40,GROUND-HZ);
+  const sg=x.createLinearGradient(0,HZ,0,GROUND);sg.addColorStop(0,nw>.5?'#1c3a5a':'#1f62aa');sg.addColorStop(.12,nw>.5?'#1c3e5c':'#2a80c2');sg.addColorStop(.5,nw>.5?'#1a4a62':'#22a4c8');sg.addColorStop(.85,nw>.5?'#1a5464':'#36c4cc');sg.addColorStop(1,nw>.5?'#1a5a66':'#66dcd0');x.fillStyle=sg;x.fillRect(-20,HZ,W+40,GROUND-HZ);
+  // depth: dark reef and light sand patches in the near water, a soft haze on the horizon, the sun glittering on the swell
+  if(nw<.6){const dk=1-nw/.6;x.save();x.globalAlpha=dk;for(let i=0;i<9;i++){const xx=wrap(i*97-off*.55,W+160)-80,yy=446+hash(i*3.7)*34,rx=26+hash(i*1.3)*34;x.fillStyle=i%3?'rgba(16,96,120,.2)':'rgba(170,250,230,.22)';x.beginPath();x.ellipse(xx,yy,rx,2.4+(yy-440)*.08,0,0,7);x.fill()}
+    x.fillStyle='rgba(230,246,250,.5)';x.fillRect(-20,HZ,W+40,1.6);x.fillStyle='rgba(230,246,250,.22)';x.fillRect(-20,HZ+1.6,W+40,3);
+    x.fillStyle='#ffffff';for(let k=0;k<16;k++){const tw=Math.sin(t/11+k*2.3);if(tw<.4)continue;const yy=HZ+6+hash(k*5.1)*60,xx=wrap(k*61-off*(.25+(yy-HZ)/300),W+40)-20;x.globalAlpha=dk*(tw-.4)*1.2;x.fillRect(xx,yy,2+yy/90,.9)}x.restore()}
   if(dw>.05){x.save();x.globalAlpha=dw*.7;const og=x.createLinearGradient(0,HZ,0,HZ+110);og.addColorStop(0,'#ff8a4a');og.addColorStop(.5,'#c8507a88');og.addColorStop(1,'#ff8a4a00');x.fillStyle=og;x.fillRect(-20,HZ,W+40,110);x.restore()}
   // Desecheo on the horizon
-  {const dx=wrap(250-off*.04,W+260)-120;x.fillStyle=nw>.5?'#22344a':'#6a8a9a';x.beginPath();x.moveTo(dx-26,HZ+.5);x.quadraticCurveTo(dx-14,HZ-7,dx,HZ-8);x.quadraticCurveTo(dx+14,HZ-6,dx+28,HZ+.5);x.fill();if(dx>30&&dx<W-30)rnOn.desecheo=true}
+  {const dx=wrap(250-off*.04,W+260)-120;x.fillStyle=nw>.5?'#22344a':'#86a6b8';x.beginPath();x.moveTo(dx-38,HZ+.5);x.bezierCurveTo(dx-32,HZ-2,dx-24,HZ-6,dx-14,HZ-8.4);x.quadraticCurveTo(dx-6,HZ-12,dx+3,HZ-11.4);x.quadraticCurveTo(dx+10,HZ-11,dx+16,HZ-8);x.bezierCurveTo(dx+24,HZ-5.6,dx+32,HZ-2,dx+40,HZ+.5);x.fill();
+  // Desecheo: the far side in a slightly greener haze, a lit flank, the white line of surf at its foot
+  if(nw<.5){x.fillStyle='rgba(120,160,140,.35)';x.beginPath();x.moveTo(dx-20,HZ+.5);x.quadraticCurveTo(dx-8,HZ-10,dx+3,HZ-11.2);x.quadraticCurveTo(dx-2,HZ-4,dx-6,HZ+.5);x.fill();x.fillStyle='rgba(255,255,255,.2)';x.beginPath();x.moveTo(dx+3,HZ-11.2);x.quadraticCurveTo(dx+12,HZ-10,dx+18,HZ-7);x.bezierCurveTo(dx+26,HZ-5,dx+32,HZ-2,dx+40,HZ+.5);x.lineTo(dx+14,HZ+.5);x.fill();x.fillStyle='rgba(255,255,255,.55)';x.fillRect(dx-34,HZ-.3,72,.8)}
+  if(dx>30&&dx<W-30)rnOn.desecheo=true}
   // the sun path at sunset
   if(dw>.1){const px0=rnSun?rnSun[0]:250;x.save();x.globalAlpha=dw*.85*(rnSun?Math.max(.4,rnSun[1]):1);for(let k=0;k<40;k++){const yy=HZ+1+k*3.3,w=(14+k*3.6)*(.7+.3*Math.sin(t/15+k*1.7));x.fillStyle=k<8?'#fff0b0':'#ffc060';x.globalAlpha=dw*.85*(rnSun?Math.max(.4,rnSun[1]):1)*(.55+.45*Math.sin(t/9+k*2.3));x.fillRect(px0-w/2+Math.sin(t/20+k)*3,yy,w,1.6+k*.05);if(k%3===0){x.fillStyle='#ffffffcc';x.fillRect(px0-w*.3+Math.sin(t/9+k*2)*w*.3,yy,2,1.2)}}x.restore();rnOn.sunset=true}
   x.strokeStyle='#ffffff40';x.lineWidth=1;x.beginPath();for(let i=0;i<30;i++){const yy=HZ+4+(i*9)%110,xx=wrap(i*67-off*(.3+yy/900),W+80)-40,l=8+yy/20;x.moveTo(xx,yy);x.lineTo(xx+l,yy)}x.stroke();
@@ -4503,7 +4798,7 @@ function rnCasa(hx,by,w,h,c,tr,sd){rnP_cutR(hx,by-h,w,h);x.fillStyle=c;x.fillRec
   rnP_pot(hx+5,by-h/2-1,.55,'#e84a8a');rnP_pot(hx+w-5,by-h/2-1,.55,hash(sd*5)>.5?'#f4c21a':'#e8343a');
   if(sd>.3){for(let k=0;k<9;k++){const bx=hx+8+k*1.6+(k>4?w-24:0),bl=3+hash(sd*11+k)*6;x.fillStyle=k%3?'#3f8a3a':'#2f7a32';x.fillRect(bx,by-h/2+1,1.2,bl);x.fillStyle=k%2?'#e8408a':'#d82a7a';x.beginPath();x.arc(bx+.6,by-h/2+bl,1.1,0,7);x.fill()}}
   // shop sign between the floors
-  {const N=['CAFÉ','SURF','COLMADO','HELADOS','TIENDA','BARBERÍA','PIZZA','BAR'];const nm=N[(sd*977|0)%N.length],sw=Math.min(w*.5,nm.length*3.2+5);rnP_sign(hx+w-3-sw/2,by-h/2-1+(h/2-13)/2-2.5,sw,7,'#f8f4e8',['#2b5fa8','#c8302a','#2a7a3a'][(sd*53|0)%3],nm,4.6,tr)}
+  {const N=['CAFÉ','SURF','COLMADO','HELADOS','TIENDA','BARBERÍA','PIZZA','BAR'];const nm=rnNm||N[(sd*977|0)%N.length],sw=Math.min(rnNm?w-6:w*.5,nm.length*3.2+5);rnP_sign(hx+w-3-sw/2,by-h/2-1+(h/2-13)/2-2.5,sw,7,'#f8f4e8',['#2b5fa8','#c8302a','#2a7a3a'][(sd*53|0)%3],nm,4.6,tr)}
   // shop door with panels and a lamp beside it, the shop window
   x.fillStyle=tr;x.beginPath();x.roundRect(hx+w/2-4,by-14,8,14,[4,4,0,0]);x.fill();x.fillStyle='#6a4a32';x.beginPath();x.roundRect(hx+w/2-3,by-13,6,13,[3,3,0,0]);x.fill();
   x.fillStyle='#4a321e';x.fillRect(hx+w/2-2.2,by-10,1.8,3.6);x.fillRect(hx+w/2+.4,by-10,1.8,3.6);x.fillRect(hx+w/2-2.2,by-5.4,1.8,3.6);x.fillRect(hx+w/2+.4,by-5.4,1.8,3.6);x.fillStyle='#d8b060';x.fillRect(hx+w/2+1.6,by-7,.8,.8);
@@ -4556,7 +4851,7 @@ function rnBar(bx,by){// the wooden deck out front, planks running toward the se
   // surfboards leaning on the wall downstairs
   for(let k=0;k<3;k++){const sx=bx+60+k*7,c=RNB[(k*3+2)%RNB.length];x.save();x.translate(sx,by);x.rotate(-.1+k*.03);x.fillStyle=c;x.beginPath();x.ellipse(0,-12,2.8,12,0,0,7);x.fill();x.fillStyle=k%2?'#ffffff90':'#1a1a2240';x.fillRect(-2.6,-15,5.2,1.4);x.strokeStyle='#00000030';x.lineWidth=.4;x.beginPath();x.moveTo(0,-23);x.lineTo(0,-2);x.stroke();x.restore()}
   // the sign over the roof on two posts
-  x.fillStyle='#6a4a2e';x.fillRect(bx+28,by-70,1.6,12);x.fillRect(bx+60,by-70,1.6,12);rnP_cutR(bx+21,by-76,48,10);rnP_sign(bx+45,by-71,46,9,'#2b8ab0','#fff4c8','BEACH BAR',6,'#f4c21a');rnP_lit(()=>{x.globalAlpha*=.5;x.fillStyle='#fff4c8';x.font='bold 6px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('BEACH BAR',bx+45,by-70.6)});
+  x.fillStyle='#6a4a2e';x.fillRect(bx+28,by-70,1.6,12);x.fillRect(bx+60,by-70,1.6,12);rnP_cutR(bx+21,by-76,48,10);rnP_sign(bx+45,by-71,46,9,'#2b8ab0','#fff4c8','THE BEACH HOUSE',5.4,'#f4c21a');rnP_lit(()=>{x.globalAlpha*=.5;x.fillStyle='#fff4c8';x.font='bold 5.4px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('THE BEACH HOUSE',bx+45,by-70.6,44)});
   // bulbs along the eave, like the photo at night
   rnP_bulbs(bx-9,by-52,bx+99,by-52,1.6,15);
   // outside stairs
@@ -4592,9 +4887,14 @@ function rnFaro(cx,by){// the rocky cliff dropping into the sea
   x.fillStyle='#4f8a3e';for(let k=0;k<40;k++)x.fillRect(cx-148+k*7.4,by-54-hash(k*2.9)*1.6,1,1.6+hash(k*2.9)*1.4);
   // the low white wall with a rail along the edge of the park
   x.fillStyle='#e8e4dc';x.fillRect(cx-150,by-50,300,2);x.fillStyle='#d8d4c8';for(let q=cx-148;q<cx+150;q+=12)x.fillRect(q,by-53,1.2,3)
-  // Domes: the old dome of the BONUS reactor among the trees
-  {const dx=cx+120;x.fillStyle='#3f7a3a';x.beginPath();x.arc(dx-24,by-58,12,0,7);x.arc(dx+26,by-58,13,0,7);x.fill();rnP_cut(()=>x.arc(dx,by-54,22,Math.PI,0));x.fillStyle='#e4ecea';x.beginPath();x.arc(dx,by-54,22,Math.PI,0);x.fill();
-    x.strokeStyle='#c8d4d0';x.lineWidth=.5;x.beginPath();for(const a of[-.6,-.3,0,.3,.6]){x.moveTo(dx+a*30,by-54);x.quadraticCurveTo(dx+a*26,by-70,dx,by-76)}x.stroke();x.fillStyle='#a8b4b0';x.fillRect(dx-3,by-60,6,6);x.fillStyle='#5a6a6a';x.fillRect(dx-2,by-59,4,5);x.fillStyle='#c8d4d0';x.beginPath();x.arc(dx+6,by-54,16,Math.PI*1.3,0);x.fill();x.strokeStyle='#b0bcb8';x.lineWidth=.5;x.beginPath();x.arc(dx,by-54,15,Math.PI,0);x.moveTo(dx-22,by-60);x.lineTo(dx+22,by-60);x.stroke();if(dx>20&&dx<W-20)rnOn.domes=true}
+  // Domes: the old BONUS reactor, a smooth concrete dome on a round drum among the trees, with its little annex
+  {const dx=cx+120,dy=by-54,R=20;x.fillStyle='#3f7a3a';x.beginPath();x.arc(dx-28,dy-4,12,0,7);x.arc(dx+30,dy-4,13,0,7);x.fill();x.fillStyle='#5aa64a';x.beginPath();x.arc(dx-25,dy-9,7,0,7);x.arc(dx+33,dy-10,7.5,0,7);x.fill();
+    rnP_cut(()=>{x.rect(dx-R-1,dy-9,2*R+2,9);x.arc(dx,dy-9,R,Math.PI,0)});
+    const dg=x.createLinearGradient(dx-R,0,dx+R,0);dg.addColorStop(0,'#f6f6f2');dg.addColorStop(.5,'#e6e8e4');dg.addColorStop(1,'#b8bebb');x.fillStyle=dg;x.fillRect(dx-R-1,dy-9,2*R+2,9);
+    const hg=x.createRadialGradient(dx-7,dy-23,2,dx,dy-9,R+2);hg.addColorStop(0,'#ffffff');hg.addColorStop(.55,'#eceeea');hg.addColorStop(1,'#b0b8b4');x.fillStyle=hg;x.beginPath();x.arc(dx,dy-9,R,Math.PI,0);x.fill();
+    x.fillStyle='#9aa4a0';x.fillRect(dx-R-1.4,dy-9.8,2*R+2.8,1.2);x.fillStyle='#00000014';x.fillRect(dx+6,dy-22,1.2,13);x.fillRect(dx-12,dy-17,1,8);
+    x.fillStyle='#e8e4d8';x.fillRect(dx+R-2,dy-7,13,7);x.fillStyle='#c8c4b8';x.fillRect(dx+R-2.6,dy-7.8,14.2,1);x.fillStyle='#5a5a54';x.fillRect(dx+R+4,dy-5,3,5);
+    if(dx>20&&dx<W-20)rnOn.domes=true}
   // red-roofed gazebos
   for(const gx of[cx-90,cx+60,cx-140]){x.fillStyle='#e8d8c0';x.fillRect(gx-11,by-64,2,12);x.fillRect(gx+9,by-64,2,12);x.fillStyle='#c25a32';x.beginPath();x.moveTo(gx-15,by-62);x.lineTo(gx,by-74);x.lineTo(gx+15,by-62);x.fill();x.fillStyle='#a84a28';x.fillRect(gx-15,by-63,30,2);x.fillStyle='#8a6a4a';x.fillRect(gx-6,by-58,12,1.4)}
   // benches with people watching the sea, and the park lamps
@@ -4604,7 +4904,7 @@ function rnFaro(cx,by){// the rocky cliff dropping into the sea
   [cx-60,cx+30,cx+95].forEach((px,j)=>{x.save();x.translate(px,by-52);x.scale(.55,.55);x.translate(-px,-(by-52));coco(px,by-52,j%2);x.restore()})
   // the lighthouse
   const lx=cx-10,b=by-52;rnP_cut(()=>{x.rect(lx-12,b-9,24,9);x.moveTo(lx-8,b-9);x.lineTo(lx-6,b-77);x.lineTo(lx+6,b-77);x.lineTo(lx+8,b-9);x.closePath();x.rect(lx-9,b-90,18,14)});x.fillStyle='#e8e4dc';x.fillRect(lx-12,b-6,24,6);x.fillRect(lx-10,b-9,20,3);
-  x.fillStyle='#f8f8f4';x.beginPath();x.moveTo(lx-8,b-9);x.lineTo(lx-6,b-74);x.lineTo(lx+6,b-74);x.lineTo(lx+8,b-9);x.fill();x.fillStyle='#e0e0da';x.beginPath();x.moveTo(lx+3,b-9);x.lineTo(lx+3.5,b-74);x.lineTo(lx+6,b-74);x.lineTo(lx+8,b-9);x.fill();
+  {const tg=x.createLinearGradient(lx-8,0,lx+8,0);tg.addColorStop(0,'#e4e4de');tg.addColorStop(.3,'#ffffff');tg.addColorStop(.62,'#f0f0ea');tg.addColorStop(1,'#c4c4bc');x.fillStyle=tg;x.beginPath();x.moveTo(lx-8,b-9);x.lineTo(lx-6,b-74);x.lineTo(lx+6,b-74);x.lineTo(lx+8,b-9);x.fill()}
   x.fillStyle='#2a2a2e';x.fillRect(lx-2,b-58,4,5);x.fillRect(lx-2,b-26,4,5);
   // its stone courses, a cornice under the gallery, the arched door and the plaque on the base
   x.fillStyle='#00000010';for(let q=b-16;q>b-72;q-=7)x.fillRect(lx-7,q,14,.6);x.fillStyle='#e8e4dc';x.fillRect(lx-7.4,b-75,14.8,1.6);x.fillRect(lx-8.4,b-10,16.8,1.2);
@@ -4613,7 +4913,7 @@ function rnFaro(cx,by){// the rocky cliff dropping into the sea
   x.fillStyle='#6a6a6e';x.fillRect(lx-9,b-77,18,3);x.strokeStyle='#4a4a4e';x.lineWidth=.6;x.beginPath();for(let q=lx-8;q<=lx+8;q+=2.6){x.moveTo(q,b-77);x.lineTo(q,b-81)}x.moveTo(lx-9,b-81);x.lineTo(lx+9,b-81);x.stroke();
   x.fillStyle='#ffe9a0';x.fillRect(lx-4.6,b-86,9.2,9);x.strokeStyle='#2a2a2e';x.lineWidth=.8;x.strokeRect(lx-4.6,b-86,9.2,9);x.beginPath();x.moveTo(lx,b-86);x.lineTo(lx,b-77);x.stroke();
   x.fillStyle='#2a2a2e';x.beginPath();x.arc(lx,b-86,5.4,Math.PI,0);x.fill();x.fillRect(lx-.6,b-94,1.2,3);x.beginPath();x.arc(lx,b-95,1.2,0,7);x.fill();
-  rnLt(lx,b-82,26,'#fff2b0');[rnFaroX,rnFaroY]=rnM(lx,b-82);if(lx>20&&lx<W-20)rnOn.faro=true}
+  if(t%240>=48)rnLt(lx,b-82,26,'#fff2b0');[rnFaroX,rnFaroY]=rnM(lx,b-82);if(lx>20&&lx<W-20)rnOn.faro=true}
 let rnFaroX=-999,rnFaroY=0;
 // Steps Beach: the old concrete steps sitting out in the water, and the reef of Tres Palmas
 function rnSteps(sx,sy){x.fillStyle='#2a6a7a66';for(let k=0;k<6;k++){x.beginPath();x.ellipse(sx-60+k*28,sy-14+hash(k*4.4)*8,14,4,0,0,7);x.fill()}
@@ -4846,29 +5146,74 @@ function rnP_413(px,by){x.fillStyle='#d8d8d0';x.fillRect(px-1,by-40,2,40);
   // red hibiscus on the bush
   x.fillStyle='#3f8a3a';for(let k=0;k<6;k++){x.beginPath();x.arc(px-8+k*3.2,by-3-hash(k*2.9)*4,3.4,0,7);x.fill()}for(let k=0;k<4;k++){const hx=px-7+k*4.6,hy=by-6-hash(k*5.3)*4;x.fillStyle='#e8243a';for(let p=0;p<5;p++){x.beginPath();x.arc(hx+Math.cos(p*1.26)*1.3,hy+Math.sin(p*1.26)*1.3,1.1,0,7);x.fill()}x.fillStyle='#f4d03a';x.fillRect(hx-.3,hy-.3,.6,.6)}
   if(px>20&&px<W-20)rnOn.r413=true}
+// the green hills of Rincón in layers: a hazy far ridge, then the near hill lit from above and shaded at its foot,
+// tree crowns with light and shadow in many greens, flamboyanes in bloom, palms on the ridge, and houses with their tinacos
+const RNG=['#4f9e44','#3e8c3c','#5cae4c','#2f7c38','#67b850','#478f3e'];
+function rnHills(base,h0,h1){const a=base+h0,b2=base+h1;if(b2<-20||a>W+20)return;
+  const E=q=>{const u=(q-a)/(b2-a);return Math.max(0,Math.min(1,u*6,(1-u)*6))},Y=q=>486-E(q)*(70+22*Math.sin((q-base)*.013)+10*Math.sin((q-base)*.05)),
+    EF=q=>{const u=(q-a)/(b2-a);return Math.max(0,Math.min(1,u*4.5,(1-u)*4.5))},YF=q=>486-EF(q)*(92+16*Math.sin((q-base)*.009+1.3)+7*Math.sin((q-base)*.033)),
+    lo=Math.max(a,-60),hi=Math.min(b2,W+60),st=(s)=>a+Math.max(0,Math.ceil((lo-a)/s))*s;
+  // the far ridge, pale and blue-green with distance
+  {const g=x.createLinearGradient(0,380,0,486);g.addColorStop(0,'#a3cdb4');g.addColorStop(1,'#7fb296');x.fillStyle=g;x.beginPath();x.moveTo(lo,486);for(let q=st(8);q<=hi;q+=8)x.lineTo(q,YF(q));x.lineTo(hi,486);x.fill();
+    x.fillStyle='#93c2a6';for(let q=st(11);q<=hi;q+=11){const e=EF(q);if(e<.3)continue;x.beginPath();x.arc(q,YF(q)+3,4+hash((q-base)*.29)*2.5,0,7);x.fill()}
+    // a few far houses catching the light
+    for(let q=st(53);q<=hi;q+=53){const e=EF(q);if(e<.6||hash((q-base)*.41)<.45)continue;const hy=YF(q)+8+hash((q-base)*.7)*10;x.fillStyle='#e8eee6';x.fillRect(q,hy,4,3);x.fillStyle='#c9a08a';x.fillRect(q-.5,hy-.8,5,.9)}}
+  // the near hill: brighter on top, deep green at its foot
+  {const g=x.createLinearGradient(0,392,0,486);g.addColorStop(0,'#6cbc54');g.addColorStop(.55,'#4c9a46');g.addColorStop(1,'#2e7238');x.fillStyle=g;x.beginPath();x.moveTo(lo,486);for(let q=st(6);q<=hi;q+=6)x.lineTo(q,Y(q));x.lineTo(hi,486);x.fill();
+    x.strokeStyle='#8fd46a';x.lineWidth=1.2;x.beginPath();let f=1;for(let q=st(6);q<=hi;q+=6){const e=E(q);if(e<.2){f=1;continue}f?x.moveTo(q,Y(q)+.6):x.lineTo(q,Y(q)+.6);f=0}x.stroke()}
+  // royal palms and coconut palms poking over the ridge
+  for(let q=st(37);q<=hi;q+=37){const e=E(q),hs=hash((q-base)*.53);if(e<.5||hs<.55)continue;const py=Y(q)+3,h=12+hs*7,lean=(hash((q-base)*.17)-.5)*4;x.strokeStyle='#6a6a52';x.lineWidth=1.1;x.beginPath();x.moveTo(q,py);x.quadraticCurveTo(q+lean*.3,py-h*.6,q+lean,py-h);x.stroke();
+    x.strokeStyle='#3e8a3a';x.lineWidth=1.3;x.beginPath();for(let k=0;k<6;k++){const an=-Math.PI/2+(k-2.5)*.55+Math.sin(t/60+q)*.04;x.moveTo(q+lean,py-h);x.quadraticCurveTo(q+lean+Math.cos(an)*4,py-h+Math.sin(an)*4-1.5,q+lean+Math.cos(an)*7,py-h+Math.sin(an)*7+2.5)}x.stroke()}
+  // rows of tree crowns, back to front: shadow under each, a highlight where the sun hits
+  const row=r=>{const sp=10+r*2;for(let q=st(sp)+(r%2)*sp/2;q<=hi;q+=sp){const e=E(q);if(e<.18)continue;const hq=hash((q-base)*.37+r*5.1),cy=Y(q)+(4+r*9)*Math.max(.45,e)+hq*4,rr=4.6+r*.8+hq*2.6;if(cy>484)continue;
+    const fl=r>1&&hash((q-base)*.61+r)>.965,c=fl?'#d23a26':RNG[(hq*60|0)%RNG.length];
+    x.fillStyle='rgba(20,60,30,.35)';x.beginPath();x.arc(q-1.4,cy+1.8,rr,0,7);x.fill();x.fillStyle=c;x.beginPath();x.arc(q,cy,rr,0,7);x.fill();
+    x.fillStyle=fl?'#e8542e':'rgba(200,240,150,.28)';x.beginPath();x.arc(q+rr*.28,cy-rr*.35,rr*.55,0,7);x.fill();if(fl){x.fillStyle='#3e8c3c';x.beginPath();x.arc(q-rr*.5,cy+rr*.4,rr*.4,0,7);x.fill()}}};
+  row(0);row(1);
+  // houses scattered on the slopes: concrete with a flat roof and black tinaco, or a red gable roof
+  for(let q=st(34)+30;q<b2-30&&q<=hi;q+=34){const e=E(q);if(e<.5)continue;const hy=486-e*(58+22*Math.sin((q-base)*.013))+hash((q-base)*.1)*16,ty=hash((q-base)*.21),c=['#f4f2ec','#f4dd8e','#a8d8ea','#f6c7a0','#f4b8c8','#c8e8b0'][((q-base)/34|0)%6];
+    x.fillStyle='rgba(20,50,25,.35)';x.fillRect(q-1.2,hy+1.4,10,6);x.fillStyle=c;x.fillRect(q,hy,9,6.5);x.fillStyle='rgba(0,0,0,.14)';x.fillRect(q+6.6,hy,2.4,6.5);
+    if(ty<.55){x.fillStyle='#e8e4dc';x.fillRect(q-.6,hy-1.2,10.2,1.3);x.fillStyle='#26262a';x.fillRect(q+6,hy-3.4,2.4,2.2)}else{x.fillStyle='#c0503a';x.beginPath();x.moveTo(q-1.2,hy);x.lineTo(q+4.5,hy-3.6);x.lineTo(q+10.2,hy);x.fill()}
+    x.fillStyle='#4a6a82';x.fillRect(q+1.6,hy+2,2,2);x.fillRect(q+4.6,hy+2,1.6,3.6);rnW(q+2,hy+2,2,2)}
+  row(2);row(3)}
+
+// real downtown names (Calle Muñoz Rivera / Calle Cambija), one per house
+let rnNm=null;const RNN=['CAFÉ 413','LA CAMBIJA','HELADOS','COLMADO','','','DESECHEO SURF','RINCÓN BEER CO.','CARIBBEAN TRADING','BARBERÍA'];
+
+function rnLagoon(cx,cy,over){if(!over){x.fillStyle='rgba(130,236,220,.5)';x.beginPath();x.ellipse(cx,cy-8,112,20,0,0,7);x.fill();x.fillStyle='rgba(240,226,180,.45)';x.beginPath();x.ellipse(cx+10,cy+1,104,4,0,0,7);x.fill();return}
+  // the clear water over the reef: a turquoise veil and the light ripples on top, so the coral reads as underwater
+  x.save();x.beginPath();x.rect(cx-130,cy-40,260,42);x.clip();const g=x.createRadialGradient(cx,cy-12,10,cx,cy-12,104);g.addColorStop(0,'rgba(70,200,210,.3)');g.addColorStop(1,'rgba(70,200,210,0)');x.fillStyle=g;x.beginPath();x.ellipse(cx,cy-12,104,30,0,0,7);x.fill();
+  x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=.7;x.beginPath();for(let k=0;k<9;k++){const rx=cx-84+k*21+Math.sin(t/40+k)*4,ry=cy-30+hash(k*2.7)*8;x.moveTo(rx,ry);x.quadraticCurveTo(rx+5,ry-1.6,rx+10,ry)}x.stroke();x.restore()}
+// Banana Dang, the coffee shack on the 413 in Puntas: a yellow hand-painted sign with a banana
+function rnBananaDang(px,by){x.fillStyle='#6a4a2e';x.fillRect(px-1,by-34,2,34);x.fillRect(px+21,by-34,2,34);rnP_cutR(px-4,by-46,30,14);
+  x.fillStyle='#2a2a2e';x.fillRect(px-4.6,by-46.6,31.2,13.2);x.fillStyle='#f6d23a';x.fillRect(px-4,by-46,30,12);x.fillStyle='#e8a020';x.fillRect(px-4,by-35.6,30,1.6);
+  x.fillStyle='#2a6a3a';x.font='bold 4.2px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('BANANA',px+13,by-42.4,22);x.fillText('DANG',px+13,by-38.2,22);x.textBaseline='alphabetic';
+  x.strokeStyle='#f4d020';x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.arc(px+.4,by-45,3.4,.3,2.2);x.stroke();x.strokeStyle='#6a4a2e';x.lineWidth=.8;x.beginPath();x.moveTo(px+3.4,by-44);x.lineTo(px+4.2,by-45);x.stroke();x.lineCap='butt';
+  // the coffee cup with its steam on a little chalkboard below
+  x.fillStyle='#2a3a32';x.fillRect(px+2,by-24,18,12);x.fillStyle='#f4f2ea';x.fillRect(px+7,by-20,6,5);x.fillRect(px+13,by-19,1.6,2.6);x.font='bold 2.6px sans-serif';x.textAlign='center';x.fillText('CAFÉ',px+11,by-21.4);
+  x.strokeStyle='#ffffff90';x.lineWidth=.5;x.beginPath();for(const d of[-1.4,1.4]){x.moveTo(px+10+d,by-21);x.quadraticCurveTo(px+11+d+Math.sin(t/20)*1,by-23,px+10+d,by-24)}x.stroke();
+  if(px>20&&px<W-20)rnOn.bananadang=true}
 function rnStrip(off){const o=off*1.3;rnR.length=0;wOff=o;wP=RNP;rnFaroX=-999;
   for(let k=-1;k<2;k++){const base=k*RNP-wrap(o,RNP);if(base>W+20||base+RNP<-20)continue;const at=(lx,fn,w)=>{const px=base+lx;if(px>-w&&px<W+w)fn(px)};
     const sc=(lx,by,k,fn,w)=>at(lx,px=>{x.save();x.translate(px,by);x.scale(k,k);x.translate(-px,-by);rnS=[px,by,k];fn(px);rnS=null;x.restore()},w*k);
     // the green hills of Rincón behind the town and El Faro, dotted with houses
-    for(const[h0,h1]of[[-120,1180],[1120,1720],[3240,4320]]){const a=base+h0,b2=base+h1;if(b2<-20||a>W+20)continue;x.fillStyle='#4f8a4a';x.beginPath();x.moveTo(a,486);for(let q=a;q<=b2;q+=12){const u=(q-a)/(b2-a),e=Math.min(1,u*6,(1-u)*6);x.lineTo(q,486-e*(70+22*Math.sin((q-base)*.013)+10*Math.sin((q-base)*.05)))}x.lineTo(b2,486);x.fill();
-      x.fillStyle='#3f7a3e';for(let q=a+20;q<b2-20;q+=26){const u=(q-a)/(b2-a),e=Math.min(1,u*6,(1-u)*6);x.beginPath();x.arc(q,486-e*(62+22*Math.sin((q-base)*.013))+6,8,0,7);x.fill()}
-      for(let q=a+30;q<b2-30;q+=34){const u=(q-a)/(b2-a),e=Math.min(1,u*6,(1-u)*6),hy=486-e*(58+22*Math.sin((q-base)*.013))+hash((q-base)*.1)*16;if(e<.5)continue;x.fillStyle=['#f4f2ec','#f4dd8e','#a8d8ea','#f6c7a0'][((q-a)/34|0)%4];x.fillRect(q,hy,8,6);x.fillStyle='#b8573a';x.fillRect(q-1,hy-1.4,10,1.6);rnW(q+2,hy+2,2,2)}}
+    for(const[h0,h1]of[[-120,1180],[1120,1720],[3240,4320]])rnHills(base,h0,h1);
     at(3800,px=>{const q=px,a=base+3240,u=(q-a)/1080,e=Math.min(1,u*6,(1-u)*6),cy=486-e*(70+22*Math.sin((q-base)*.013)+10*Math.sin((q-base)*.05))+8;x.save();x.translate(px,cy);x.scale(1.5,1.5);x.translate(-px,-cy);rnCastillo(px,cy);x.restore()},40);
     // downtown: the street and the colorful buildings, with the arch in the middle
     {const a=Math.max(-20,base-30),b2=Math.min(W+20,base+640);if(b2>a){x.fillStyle='#5a5a62';x.fillRect(a,484,b2-a,8);x.fillStyle='#f2c232';x.fillRect(a,483,b2-a,1.4);x.fillStyle='#d8d0c0';x.fillRect(a,488,b2-a,4)}}
     const C=[['#f4dd8e','#d8302a'],['#f2f0ea','#2f6aa8'],['#f6c7a0','#8a4a3a'],['#a8d8ea','#f2f0ea'],['#e8343a','#f2f0ea'],['#bfe3c0','#3a7a4a']];
-    for(let i=0;i<10;i++){if(i===4||i===5)continue;const[c,tr]=C[i%6],sd=hash(i*3.9);sc(i*68,486,1.35,px=>rnCasa(px,486,50,54+(sd*16|0),c,tr,sd),60)}
+    for(let i=0;i<10;i++){if(i===4||i===5)continue;const[c,tr]=C[i%6],sd=hash(i*3.9);sc(i*68,486,1.35,px=>{rnNm=RNN[i];rnCasa(px,486,50,54+(sd*16|0),c,tr,sd);rnNm=null},60)}
     for(let i=0;i<9;i++)at(34+i*68,px=>rnNeon(px,488,i),20);
     sc(300,486,1.45,px=>{rnArco(px,486);if(px>40&&px<W-40)rnOn.arco=true},90);
     // people out on the sidewalk downtown, every shade, strolling back and forth (t only)
     for(const[lx,c,id]of[[96,'#f4c21a',18],[150,'#2b6fd8',19],[452,'#e8343a',20],[520,'#f4f4f0',21],[606,'#6ad06a',23]])at(lx,px=>rnP_per(px+Math.sin(t/240+id)*10,490,c,id,1,id),20);
     // the beach bars on the road down to the sea
     sc(860,488,1.45,px=>rnBar(px,488),130);
-    at(1000,px=>{rnUva(px,486,14);rnUva(px+30,488,10)},40);sc(1078,490,1.3,px=>rnP_413(px,490),30);
+    at(1000,px=>{rnUva(px,486,14);rnUva(px+30,488,10)},40);sc(1078,490,1.3,px=>rnP_413(px,490),30);sc(1032,490,1.15,px=>rnBananaDang(px,490),40);
     // El Faro and Domes
     sc(1420,492,1.45,px=>rnFaro(px,492),240);
     // Steps Beach with the sea grapes and palms
-    if(mode!=='hurricane')sc(1840,472,1.3,px=>{rnCoral(px+10,482);snorkel(px+50+Math.sin(t/40)*10,452);if(px>30&&px<W-40)rnOn.coral=true},90);sc(1840,478,1.4,px=>rnSteps(px,478),80);at(1700,px=>rnUva(px,488,16),30);at(1950,px=>{coco(px,488,2);rnUva(px+24,488,12)},60);
+    if(mode!=='hurricane')sc(1840,472,1.3,px=>{rnLagoon(px+10,482,0);rnCoral(px+10,482);rnLagoon(px+10,482,1);snorkel(px+50+Math.sin(t/40)*10,452);if(px>30&&px<W-40)rnOn.coral=true},90);sc(1840,478,1.4,px=>rnSteps(px,478),80);at(1700,px=>rnUva(px,488,16),30);at(1950,px=>{coco(px,488,2);rnUva(px+24,488,12)},60);
     sc(2120,488,1.3,px=>rnCasaPR(px,488),140);at(2300,px=>{coco(px,488,0);coco(px+60,488,1)},120);sc(2440,490,1.3,px=>rnTablas(px,490),160);at(2660,px=>{sombrillaPlaya(px,488,0);sombrillaPlaya(px+70,488,2)},120);
     at(2700,px=>rnUva(px,488,18),30);sc(2900,488,1.3,px=>rnVilla(px,488),130);at(2880,px=>{coco(px,488,1);coco(px+150,488,2)},170);at(3150,px=>{rnUva(px,488,14);coco(px+40,488,2)},80);sc(3046,490,1.05,px=>rnP_bienv(px,490),100);
     // the plaza with Santa Rosa de Lima, the painted bus stop, the yolas and Tres Palmas
@@ -4877,10 +5222,10 @@ function rnStrip(off){const o=off*1.3;rnR.length=0;wOff=o;wP=RNP;rnFaroX=-999;
     at(3368,px=>{x.fillStyle='#5a4a32';x.fillRect(px-2.4,442,4.8,44);x.fillRect(px-6,462,4,1.6);for(let k=0;k<14;k++){x.fillStyle=k%3?'#3f8a3a':'#57a84a';x.beginPath();x.arc(px+(hash(k*2.7)-.5)*44,436-hash(k*1.9)*26,9+hash(k*3.1)*5,0,7);x.fill()}x.fillStyle='#8a5a32';x.fillRect(px+6,478,18,2);x.fillRect(px+6,473,18,1.4);x.fillStyle='#2a2a2e';x.fillRect(px+7,480,1.2,6);x.fillRect(px+22,480,1.2,6);rnP_per(px+15,486,'#e8408a',0,.95,25)},40);
     at(3320,px=>coco(px,486,0),40);sc(3470,486,1.35,px=>rnIglesia(px,486),90);sc(3470,489,1.5,px=>rnFuente(px,489),60);
     sc(3700,490,1.3,px=>rnParada(px,490),110);at(3420,px=>{rnP_per(px,490,'#3ab0c8',1,1,26);rnP_per(px+122,490,'#ff8a3a',3,1,27)},140);
-    sc(3860,488,1.5,px=>{rnYola(px,488,'#f4c21a','#6ad06a',false,'');rnYola(px+92,490,'#e8343a','#f4c21a',true,'GUAYABA')},200);
+    sc(3860,488,1.15,px=>{rnYola(px,488,'#f4c21a','#6ad06a',false,'');rnYola(px+92,490,'#e8343a','#f4c21a',true,'GUAYABA')},200);
     sc(4060,490,1.1,px=>rnTresPalmas(px,490),200);
     sc(4360,490,1.4,px=>rnRosadas(px,490),240);at(4340,px=>coco(px,488,0),20);
-    sc(4660,488,1.4,px=>rnKiosko(px,488,false),160);at(4840,px=>coco(px,488,1),40);sc(4900,488,1.4,px=>rnKiosko(px,488,true),160);at(5140,px=>rnUva(px,488,16),30);
+    sc(4660,488,1.2,px=>rnKiosko(px,488,false),160);at(4840,px=>coco(px,488,1),40);sc(4900,488,1.2,px=>rnKiosko(px,488,true),160);at(5140,px=>rnUva(px,488,16),30);
     sc(5220,490,1.25,px=>rnBalneario(px,490),540);at(5200,px=>coco(px,488,2),20);
     sc(1290,490,1.3,px=>rnRotulos(px,490,['DOMES','MARÍA\'S','STEPS','TRES PALMAS']),70);sc(2600,490,1.3,px=>rnRotulos(px,490,['SANDY BEACH','POOLS','PUNTAS','CÓRCEGA']),70);
     sc(3568,486,1.1,px=>rnArtWalk(px,486),130)}}
@@ -4938,7 +5283,7 @@ function rnLights(nw,off){if(rnSun){const p=dayC%1,k=rnSun[1]*Math.min(1,.3+Math
   if(rnSun&&rnSun[2]<366){const[sx,sv,sy]=rnSun;x.save();x.globalCompositeOperation='lighter';x.beginPath();x.rect(-20,0,W+40,352);x.clip();x.globalAlpha=sv*.9;glow(sx,sy,0,34,'#ffe8a0ff','#ff803000');glow(sx,sy,10,150,'#ff904060','#ff604000');x.restore()}
   // every window, bulb and lamp, cut away wherever something solid stands in front of it (buildings, obstacles, the statue)
   nlDraw(nw);if(nw<.05){rnL.length=0;return}x.save();x.globalCompositeOperation='lighter';
-  if(rnFaroX>-200){const a=t/40,len=260,dx=Math.cos(a);x.globalAlpha=.28*nw*(.4+.6*Math.abs(dx));x.fillStyle='#fff4c0';x.beginPath();x.moveTo(rnFaroX,rnFaroY);x.lineTo(rnFaroX+dx*len,rnFaroY-8+Math.sin(a)*6);x.lineTo(rnFaroX+dx*len,rnFaroY+8+Math.sin(a)*6);x.fill()}
+  // El Faro de Punta Higüero is an active light, but an occulting one (Oc W 4s): a steady white light that blinks off, no sweeping beam (see rnFaro)
   x.restore();rnL.length=0}
 
 
@@ -9707,14 +10052,14 @@ function tern(tx,ty,sd){const f=sd>.5?1:-1;x.save();x.translate(tx,ty);x.scale(f
   x.fillStyle='#1a1a1a';x.beginPath();x.arc(5.5,-9,2.6,Math.PI*.9,Math.PI*2.1);x.fill();x.fillStyle='#f4f4f0';x.beginPath();x.arc(6,-8.4,2.2,0,Math.PI);x.fill();x.fillStyle='#ff8a2a';x.beginPath();x.moveTo(7.6,-8.6);x.lineTo(13,-8);x.lineTo(7.6,-7.4);x.fill();
   x.fillStyle='#1a1a1a';x.fillRect(-1,-3,1,3);x.fillRect(1,-3,1,3);x.restore()}
 function cbFront(){const so=streetX();
-  const sg=x.createLinearGradient(0,GROUND,0,H);sg.addColorStop(0,'#f6efda');sg.addColorStop(1,'#e8d8b2');x.fillStyle=sg;x.fillRect(-20,GROUND,W+40,H-GROUND);nlRect(-20,GROUND,W+40,H-GROUND);
+  const sg=x.createLinearGradient(0,GROUND,0,H);sg.addColorStop(0,'#fbf6e8');sg.addColorStop(1,'#efe2c0');x.fillStyle=sg;x.fillRect(-20,GROUND,W+40,H-GROUND);nlRect(-20,GROUND,W+40,H-GROUND);
   for(let i=0;i<40;i++){const dx=wrap(i*37-so,W+60)-30,dy=GROUND+6+(i*17)%52;x.fillStyle=i%3?'#d8c8a066':'#ffffff88';x.fillRect(dx,dy,1.6,1.2)}
   for(let i=0;i<6;i++){const fx=wrap(i*60-so,720)-40,fy=GROUND+20+(i%2)*10;x.fillStyle='#d6c49a';x.beginPath();x.ellipse(fx,fy,2.2,3.4,.3,0,7);x.ellipse(fx+9,fy+6,2.2,3.4,.3,0,7);x.fill()}
   {const sx=wrap(300-so,800)-40;x.fillStyle='#ff8a5a';x.save();x.translate(sx,GROUND+38);for(let k=0;k<5;k++){x.rotate(Math.PI*2/5);x.beginPath();x.ellipse(0,-4,1.6,4,0,0,7);x.fill()}x.restore()}
   {const sx=wrap(560-so,800)-40;x.fillStyle='#fbe3ea';x.beginPath();x.moveTo(sx-5,GROUND+30);x.quadraticCurveTo(sx,GROUND+20,sx+5,GROUND+30);x.fill();x.strokeStyle='#e0a8b8';x.lineWidth=.5;x.beginPath();for(let k=-3;k<4;k+=2){x.moveTo(sx,GROUND+22);x.lineTo(sx+k,GROUND+30)}x.stroke()}
   {const bx=wrap(1300-so,2200)-150;if(bx>-150&&bx<W+20)boardwalk(bx)}
   for(let i=0;i<3;i++){const ux=wrap(i*260+180-so,780)-60;if(ux>-40&&ux<W+40){const c=['#e8343a','#2b7de0','#ffd23d'][i];x.fillStyle=c;x.fillRect(ux,GROUND+42,26,8);x.fillStyle='#ffffff88';x.fillRect(ux+2,GROUND+44,22,1.2);x.fillRect(ux+2,GROUND+47,22,1.2)}}
-  for(let i=0;i<5;i++){const bx=wrap(i*170+90-so*1.2,850)-60;if(bx>-60&&bx<W+60)bush(bx,H+4,14,'#3f7a3a','#57a84a')}
+  for(let i=0;i<5;i++){const bx=wrap(i*170+90-so*1.2,850)-60;if(bx>-60&&bx<W+60)cb6Uva(bx,H+2,16,i)}
   for(let i=0;i<2;i++){const mx=wrap(i*610+400-so*1.2,1220)-60;if(mx>-20&&mx<W+20){x.save();x.translate(mx,H-14-i*4);x.scale(1.3,1.3);melon(0,0);x.restore()}}
   cbOn.sign=false;{const sx=wrap(1100-so*1.2,2400)-60;if(sx>-30&&sx<W+30){trailSign(sx,H-4);cbOn.sign=sx>40&&sx<W-40}}
   if(cgSignX>-120&&cgSignX<W+40){x.save();x.translate(cgSignX,GROUND+56);x.scale(1.6,1.6);welcomeCB(0,0);x.restore();nlOcc(()=>{x.beginPath();x.arc(cgSignX,GROUND+46.4,89,Math.PI,0);x.lineTo(cgSignX+54.4,GROUND+46.4);x.arc(cgSignX,GROUND+46.4,54.4,0,Math.PI,true);x.closePath()});cbOn.arch=cgSignX>40&&cgSignX<W-60}else cbOn.arch=false}
@@ -9770,6 +10115,117 @@ function cgLights(nw,off){if(nw<.05)return;x.save();
   {const so=streetX(),ax=wrap(2000-so,2600)-120;if(ax>-120&&ax<W+20){x.globalAlpha=nw;for(let k=0;k<12;k++){const q=k/11,bx=ax+q*110,by=GROUND-56+Math.sin(q*Math.PI)*8,g=0;glow(bx,by,.5,7,'#fff3c0','#fff3c000')}}}
   x.restore()}
 function cloud(cx,cy,s){x.fillStyle='#ffffffb0';x.beginPath();x.arc(cx,cy,14*s,0,7);x.arc(cx+16*s,cy-8*s,18*s,0,7);x.arc(cx+36*s,cy,14*s,0,7);x.rect(cx,cy,36*s,14*s);x.fill()}
+// ===== El Yunque depth pass (yqD_): far ridges cooler and hazier, near greens deeper with real shading; a detailed Yokahú tower and waterfalls. =====
+const yqD_MT=[[0,0],[40,-25],[80,-70],[95,-96],[112,-104],[130,-100],[150,-108],[170,-112],[188,-106],[205,-110],[222,-98],[240,-72],[290,-40],[330,-20],[360,0]],yqD_RG=[[0,330],[40,300],[90,275],[130,290],[170,255],[210,280],[260,265],[310,300],[360,330]];
+// The Sierra de Luquillo far behind: a cool blue-green with the light falling on its left faces and ravines running down in shadow.
+function yqD_mtFill(o){const g=x.createLinearGradient(0,138,0,250);g.addColorStop(0,'#a9d6cf');g.addColorStop(.5,'#8cc2bb');g.addColorStop(1,'#79b2ad');x.fillStyle=g;peaks(o,250,yqD_MT)}
+function yqD_mtTile(){const B=250,ry=v=>{for(let i=1;i<yqD_MT.length;i++)if(v<=yqD_MT[i][0]){const[a,b]=yqD_MT[i-1],[c,d]=yqD_MT[i];return B+b+(d-b)*(v-a)/(c-a)}return B};
+  x.save();x.beginPath();x.moveTo(0,B+2);for(const[v,h]of yqD_MT)x.lineTo(v,B+h);x.lineTo(360,B+2);x.closePath();x.clip();
+  // shadowed right faces of each spur
+  for(const[p,q]of[[80,112],[112,130],[150,170],[188,205],[222,290]]){const a=ry(p),b=ry(q);const g=x.createLinearGradient(p,0,q+20,0);g.addColorStop(0,'rgba(48,104,112,.32)');g.addColorStop(1,'rgba(48,104,112,.08)');x.fillStyle=g;x.beginPath();x.moveTo(p,a);x.lineTo(q,b);x.lineTo(q+26,B+4);x.lineTo(p+8,B+4);x.closePath();x.fill()}
+  // ravines: soft gullies running down the fall line (out to the sides of the massif), fading into the haze, each with a sunlit rib beside it
+  for(let i=0;i<12;i++){const v=44+i*19+hash(i*3.3)*8,y0=ry(v)+2,L=(B-y0)*(.4+hash(i*1.3)*.3),dir=(v-172)/130,dx=dir*L*.7+(hash(i*7.7)-.5)*6,w=2.5+hash(i*1.9)*2.5;
+    let g=x.createLinearGradient(0,y0,0,y0+L);g.addColorStop(0,'rgba(44,98,108,.07)');g.addColorStop(1,'rgba(44,98,108,0)');x.fillStyle=g;x.beginPath();x.moveTo(v,y0);x.quadraticCurveTo(v+dx*.4+w*.5,y0+L*.5,v+dx+w,y0+L);x.lineTo(v+dx-w*.3,y0+L);x.quadraticCurveTo(v+dx*.4-w*.4,y0+L*.5,v,y0);x.fill();
+    g=x.createLinearGradient(0,y0,0,y0+L);g.addColorStop(0,'rgba(236,252,244,.06)');g.addColorStop(1,'rgba(236,252,244,0)');x.fillStyle=g;x.beginPath();x.moveTo(v-1,y0+1);x.quadraticCurveTo(v+dx*.4-w*.8,y0+L*.5,v+dx-w*.6,y0+L);x.lineTo(v+dx-w*1.8,y0+L);x.quadraticCurveTo(v+dx*.4-w*1.6,y0+L*.5,v-1,y0+1);x.fill()}
+  // tiny far palm crowns speckling the slopes
+  for(let i=0;i<120;i++){const v=hash(i*5.1)*360,y=ry(v)+6+hash(i*2.3)*(B-ry(v)-6);x.fillStyle=i%3?'rgba(70,128,120,.3)':'rgba(200,236,224,.3)';x.beginPath();x.arc(v,y,1.2+hash(i*9.1)*1.2,Math.PI,0);x.fill()}
+  x.restore();
+  // sunlit rim along the crest
+  x.strokeStyle='rgba(240,255,250,.55)';x.lineWidth=1.3;x.beginPath();let f=0;for(const[v,h]of yqD_MT)if(v>=40&&v<=240){f?x.lineTo(v,B+h):x.moveTo(v,B+h);f=1}x.stroke()}
+// The near ridge (where La Coca and Yokahú stand): a mid teal-green, darker on the shadow side of every hump, a bright rim on the crests and haze pooling in the valleys.
+function yqD_rgFill(o){const g=x.createLinearGradient(0,250,0,334);g.addColorStop(0,'#67b48e');g.addColorStop(1,'#3f9071');x.fillStyle=g;peaks(o,330,yqD_RG.map(([v,y])=>[v,y-330]))}
+function yqD_rgTile(){const P=yqD_RG;
+  for(let i=1;i<P.length-1;i++){const[v,y]=P[i],[v2,y2]=P[i+1];if(y2<=y)continue;const g=x.createLinearGradient(v,y,v2,y2);g.addColorStop(0,'rgba(22,78,64,.34)');g.addColorStop(1,'rgba(22,78,64,.1)');x.fillStyle=g;x.beginPath();x.moveTo(v,y);x.lineTo(v2,y2);x.lineTo(v2+10,y2+44);x.lineTo(v+6,y+48);x.closePath();x.fill()}
+  x.strokeStyle='rgba(214,250,214,.6)';x.lineWidth=1.4;x.lineCap='round';x.beginPath();for(let i=1;i<P.length-1;i++){const[v,y]=P[i],[pv,py]=P[i-1];if(Math.abs(v-260)<16)continue;x.moveTo(v-(v-pv)*.45,y+(py-y)*.45+1);x.lineTo(v,y+.5)}x.stroke();
+  for(const[v,y]of[[40,300],[130,290],[210,280],[310,300]]){const g=x.createRadialGradient(v,y+10,2,v,y+10,34);g.addColorStop(0,'rgba(228,246,240,.28)');g.addColorStop(1,'rgba(228,246,240,0)');x.fillStyle=g;x.fillRect(v-36,y-24,72,70)}}
+// Haze laid over everything behind the canopy (the far layers read lighter), and a deep shadow at the canopy's foot so the near forest stands out against it.
+function yqD_grade(nw){const k=1-.6*nw;let g=x.createLinearGradient(0,330,0,372);g.addColorStop(0,'rgba(222,244,238,0)');g.addColorStop(1,'rgba(222,244,238,'+(.22*k)+')');x.fillStyle=g;x.fillRect(-20,330,W+40,42)}
+function yqD_canopyFoot(){const g=x.createLinearGradient(0,392,0,440);g.addColorStop(0,'rgba(10,58,22,0)');g.addColorStop(1,'rgba(10,58,22,.42)');x.fillStyle=g;x.fillRect(-20,392,W+40,48)}
+function yqD_nearFoot(){const g=x.createLinearGradient(0,446,0,502);g.addColorStop(0,'rgba(6,40,12,0)');g.addColorStop(1,'rgba(6,40,12,.4)');x.fillStyle=g;x.fillRect(-20,446,W+40,56)}
+// Shading for every crown of leaves: a dark crescent on the lower right, then a rim of sun on the upper left lobes.
+function yqD_crownShade(cx,cy,r){x.save();x.beginPath();x.arc(cx,cy,r*1.02,0,7);x.clip();const g=x.createRadialGradient(cx+r*.75,cy+r*.7,r*.1,cx+r*.75,cy+r*.7,r*1.25);g.addColorStop(0,'rgba(4,40,14,.38)');g.addColorStop(1,'rgba(4,40,14,0)');x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r);x.restore();
+  x.lineCap='round';x.strokeStyle='rgba(214,255,170,.55)';x.lineWidth=Math.max(1,r*.07);for(let j=3;j<6;j++){const a=-Math.PI*(.12+.76*j/5),lx=cx+Math.cos(a)*r*.7,ly=cy+Math.sin(a)*r*.68;x.beginPath();x.arc(lx,ly,r*.3,-Math.PI*.95,-Math.PI*.5);x.stroke()}}
+
+// Yokahú Tower: the round concrete-and-stone tower (1963) with its crenellated parapet, rows of narrow window slits, weather streaks, and the big Puerto Rican flag hung down its face.
+function yqD_tower(bx,by){const T=by-88,rb=10.5,rt=9.6,cyl=(y0,y1,r0,r1)=>{const g=x.createLinearGradient(bx-r0,0,bx+r0,0);g.addColorStop(0,'#b79f92');g.addColorStop(.22,'#e1cbbd');g.addColorStop(.5,'#c9b1a3');g.addColorStop(.82,'#94807a');g.addColorStop(1,'#6f5f5c');x.fillStyle=g;x.beginPath();x.moveTo(bx-r0,y1);x.lineTo(bx-r1,y0);x.lineTo(bx+r1,y0);x.lineTo(bx+r0,y1);x.closePath();x.fill()};
+  // the little visitor building at its foot
+  x.fillStyle='#b6a294';x.fillRect(bx-26,by-12,18,12);x.fillStyle='#8e7c70';x.fillRect(bx-26,by-12,18,2);x.fillStyle='#5b4a42';x.fillRect(bx-27,by-14,20,2.2);x.fillStyle='#3a302c';for(const q of[bx-23,bx-17,bx-12])x.fillRect(q,by-8,2.4,3.4);
+  cyl(T+8,by,rb,rt);
+  // concrete pour lines and stone texture
+  x.strokeStyle='rgba(110,90,84,.35)';x.lineWidth=.5;x.beginPath();for(let y=T+16;y<by;y+=7.5){const r=rt+(rb-rt)*(y-T)/88;x.moveTo(bx-r,y);x.quadraticCurveTo(bx,y+1.4,bx+r,y)}x.stroke();
+  for(let i=0;i<26;i++){const u=hash(i*3.7)*2-1,y=T+12+hash(i*1.3)*72,r=rt+(rb-rt)*(y-T)/88;x.fillStyle=u<0?'rgba(255,240,228,.3)':'rgba(70,56,52,.25)';x.fillRect(bx+u*r*.9,y,1.6,.9)}
+  // rain streaks and moss creeping up from the base
+  for(let i=0;i<9;i++){const u=-.8+i*.2+hash(i*5.3)*.1,y0=T+10+hash(i*2.9)*30,L=14+hash(i*8.1)*30,r=rb*.95;const g=x.createLinearGradient(0,y0,0,y0+L);g.addColorStop(0,'rgba(80,66,60,.32)');g.addColorStop(1,'rgba(80,66,60,0)');x.fillStyle=g;x.fillRect(bx+u*r,y0,.9+hash(i)*0.8,L)}
+  {const g=x.createLinearGradient(0,by-24,0,by);g.addColorStop(0,'rgba(84,120,60,0)');g.addColorStop(1,'rgba(84,120,60,.6)');x.fillStyle=g;x.beginPath();x.moveTo(bx-rb,by);x.lineTo(bx-rb+.3,by-24);x.lineTo(bx+rb-.3,by-24);x.lineTo(bx+rb,by);x.fill()}
+  // window slits: rows of three, plus the doorway
+  for(const y of[T+30,T+50,T+68])for(const u of[-.15,.22,.55]){const r=rt+(rb-rt)*(y-T)/88,wx=bx+Math.sin(u*1.4)*r;x.fillStyle='#2a2120';x.beginPath();x.roundRect(wx-.65,y,1.3,5,[.65,.65,0,0]);x.fill();x.fillStyle='rgba(255,236,220,.55)';x.fillRect(wx-.9,y+5,1.8,.6)}
+  x.fillStyle='#2a2120';x.beginPath();x.roundRect(bx+1,by-8,3.6,8,[1.8,1.8,0,0]);x.fill();
+  // parapet: corbel band, wall and crenellations
+  x.fillStyle='#7d6c66';x.beginPath();x.moveTo(bx-rt,T+10);x.lineTo(bx-rt-1.4,T+7);x.lineTo(bx+rt+1.4,T+7);x.lineTo(bx+rt,T+10);x.fill();
+  for(let j=0;j<7;j++){const u=-.9+j*.3,cx=bx+Math.sin(u*1.3)*(rt+.6);x.fillStyle='rgba(60,48,44,.5)';x.fillRect(cx-.5,T+8,1,1.6)}
+  cyl(T+1,T+7.2,rt+1.4,rt+1.4);
+  for(let j=0;j<6;j++){const a=-1.25+j*.5,cx=bx+Math.sin(a)*(rt+1),w=2.6*Math.cos(a)+.4,l=Math.cos(a+.5);x.fillStyle=l>.7?'#dcc6b8':l>.2?'#b9a395':'#85726c';x.fillRect(cx-w/2,T-2.6,w,3.8)}
+  x.fillStyle='rgba(255,246,236,.6)';x.fillRect(bx-rt-1,T+1,rt*1.1,.6);
+  // the flag: vertical stripes, light-blue triangle hanging point-down with the white star, rippling folds
+  const fx=bx-8.6,fw=13,fh=40,fy=T+8;x.save();
+  const wv=y=>Math.sin(y*.32+t/26)*.5*((y-fy)/fh);x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+fw,fy);for(let y=fy;y<=fy+fh;y+=2)x.lineTo(fx+fw+wv(y),y);for(let y=fy+fh;y>=fy;y-=2)x.lineTo(fx+wv(y),y);x.closePath();x.clip();
+  for(let k=0;k<5;k++){x.fillStyle=k%2?'#fafafa':'#e8343a';x.fillRect(fx-1+k*fw/5,fy,fw/5+.3,fh+2)}
+  x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx-1,fy);x.lineTo(fx+fw+1,fy);x.lineTo(fx+fw/2,fy+fh*.46);x.closePath();x.fill();
+  {const sx=fx+fw/2,sy=fy+fh*.17,R=2.3;x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const a=Math.PI/2+k*Math.PI/5,rr=k%2?R*.42:R;x.lineTo(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr)}x.closePath();x.fill()}
+  for(let k=0;k<5;k++){const fxk=fx+1.3+k*2.6+Math.sin(t/30+k)*.4;const g=x.createLinearGradient(fxk-1.3,0,fxk+1.3,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.6,'rgba(40,20,30,.2)');g.addColorStop(1,'rgba(255,255,255,.12)');x.fillStyle=g;x.fillRect(fxk-1.3,fy,2.6,fh)}
+  {const g=x.createLinearGradient(fx,0,fx+fw,0);g.addColorStop(0,'rgba(255,255,255,.12)');g.addColorStop(.7,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(30,20,40,.25)');x.fillStyle=g;x.fillRect(fx-1,fy,fw+2,fh+2)}
+  x.restore();x.fillStyle='rgba(40,30,30,.3)';x.fillRect(fx,fy,fw,.8);
+  // contact shadow and bushes hugging the base
+  x.fillStyle='rgba(20,60,40,.35)';x.beginPath();x.ellipse(bx+3,by,16,3,0,0,7);x.fill();
+  for(const[dx,dy,r,c]of[[-14,1,6,'#3e8f5e'],[-6,3,5,'#4a9c68'],[8,2,6,'#3a8758'],[15,0,5,'#46966a'],[0,5,6,'#3e8f5e']]){x.fillStyle=c;x.beginPath();x.arc(bx+dx,by+dy,r,Math.PI,0);x.fill();x.fillStyle='rgba(200,240,200,.35)';x.beginPath();x.arc(bx+dx-r*.3,by+dy-r*.55,r*.35,Math.PI,0);x.fill()}}
+
+// La Coca on the far ridge: a craggy wet rock face with mossy ledges and ferns, the water sliding down in streaks and fanning out over it, foam, rising spray and a little pool. Far away, so the tones stay soft.
+function yqD_fall(wx,top,bot){
+  x.fillStyle='#667c74';x.beginPath();x.moveTo(wx-20,bot+2);x.lineTo(wx-18,top+34);x.lineTo(wx-14,top+30);x.lineTo(wx-13,top+14);x.lineTo(wx-8,top+6);x.lineTo(wx-5,top+1);x.lineTo(wx+5,top);x.lineTo(wx+9,top+8);x.lineTo(wx+13,top+10);x.lineTo(wx+15,top+28);x.lineTo(wx+19,top+36);x.lineTo(wx+21,bot+2);x.closePath();x.fill();
+  x.fillStyle='#7f948c';for(const[rx,ry,w,h]of[[-17,top+34,7,10],[9,top+12,6,12],[-12,top+16,5,10],[13,top+38,7,14]]){x.beginPath();x.moveTo(wx+rx,ry+h);x.lineTo(wx+rx+1,ry+2);x.lineTo(wx+rx+w*.6,ry);x.lineTo(wx+rx+w,ry+3);x.lineTo(wx+rx+w-1,ry+h);x.fill()}
+  x.fillStyle='rgba(40,60,56,.35)';x.beginPath();x.moveTo(wx-6,top+2);x.quadraticCurveTo(wx-9,top+30,wx-13,bot);x.lineTo(wx+13,bot);x.quadraticCurveTo(wx+9,top+30,wx+6,top+2);x.fill();
+  // the forest closing in around the rock: clumps down both sides and over the lip
+  for(const[rx,ry,r]of[[-20,top+6,8],[-21,top+22,9],[-19,top+40,8],[-21,top+56,9],[-16,top+64,7],[19,top+4,8],[20,top+20,8],[21,top+36,9],[19,top+54,9],[15,top+64,7],[-12,top-2,7],[12,top-3,7],[-6,top-6,4.5],[7,top-7,4.5],[-16,top+30,5],[16,top+46,5]]){x.fillStyle='#44906a';x.beginPath();x.arc(wx+rx,ry,r,0,7);x.fill();x.fillStyle='#5aa87c';x.beginPath();x.arc(wx+rx-r*.25,ry-r*.25,r*.65,0,7);x.fill();x.fillStyle='rgba(200,246,214,.5)';x.beginPath();x.arc(wx+rx-r*.4,ry-r*.5,r*.3,Math.PI,0);x.fill()}
+  const shape=()=>{x.beginPath();x.moveTo(wx-3.2,top);x.quadraticCurveTo(wx,top-1.5,wx+3.2,top);x.quadraticCurveTo(wx+5,top+26,wx+10,bot);x.lineTo(wx-10,bot);x.quadraticCurveTo(wx-5,top+26,wx-3.2,top);x.closePath()};
+  {const g=x.createLinearGradient(0,top,0,bot);g.addColorStop(0,'#d6eef0');g.addColorStop(.5,'#f4fbfb');g.addColorStop(1,'#ffffff');x.fillStyle=g;shape();x.fill()}
+  x.save();shape();x.clip();
+  x.strokeStyle='rgba(110,160,172,.4)';x.lineWidth=.8;x.beginPath();for(let k=0;k<6;k++){const u=-1+k*.4;x.moveTo(wx+u*2.6,top);x.quadraticCurveTo(wx+u*4.4,top+26,wx+u*9,bot)}x.stroke();
+  x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=.9;x.beginPath();for(let k=0;k<8;k++){const u=-1+k*.29,f=((t*1.6+k*13)%(bot-top))/(bot-top),f2=Math.min(1,f+.12),xa=wx+u*(3+f*f*7),xb=wx+u*(3+f2*f2*7);x.moveTo(xa,top+f*(bot-top));x.lineTo(xb,top+f2*(bot-top))}x.stroke();
+  for(const[fy,w]of[[top+20,5],[top+40,8]]){x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(wx+Math.sin(t/9+fy)*.6,fy,w,1.4,0,0,7);x.fill()}
+  {const g=x.createLinearGradient(wx-10,0,wx+10,0);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(.4,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(70,120,130,.3)');x.fillStyle=g;x.fillRect(wx-11,top,22,bot-top)}x.restore();
+  x.fillStyle='#4f9a98';x.beginPath();x.ellipse(wx,bot+3,20,4.5,0,0,7);x.fill();x.strokeStyle='rgba(220,250,250,.6)';x.lineWidth=.6;for(let k=0;k<2;k++){const p=((t/60+k*.5)%1);x.globalAlpha=1-p;x.beginPath();x.ellipse(wx,bot+3,8+p*12,1.6+p*2.4,0,0,7);x.stroke()}x.globalAlpha=1;
+  x.fillStyle='#667a72';x.beginPath();x.ellipse(wx-15,bot+2,8,4.5,0,0,7);x.ellipse(wx+15,bot+3,7,4,0,0,7);x.fill();x.fillStyle='#62a252';x.beginPath();x.ellipse(wx-16,bot-1.5,5,1.7,0,0,7);x.ellipse(wx+15,bot-.5,4,1.4,0,0,7);x.fill();
+  x.fillStyle='#ffffffdd';for(let k=0;k<5;k++){x.beginPath();x.ellipse(wx-8+k*4,bot+Math.sin(t/6+k)*.8,3.4,2,0,0,7);x.fill()}
+  {const g=x.createRadialGradient(wx,bot-4,2,wx,bot-4,22);g.addColorStop(0,'rgba(255,255,255,'+(.5+.1*Math.sin(t/20))+')');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(wx-24,bot-28,48,34)}}
+
+// La Mina's water: a two-step fall with a rounded lip, streaks rushing down, white water breaking on the ledge, spray, and a clear pool with rings and sparkles.
+function yqD_mina(mx){const cx=mx+51;
+  // light and shade across the whole rock: sun on the upper left, dark wet stone low on the right, cracks and moss
+  x.save();x.beginPath();x.moveTo(mx-4,486);x.lineTo(mx+2,430);x.lineTo(mx+16,404);x.lineTo(mx+34,396);x.lineTo(mx+46,400);x.lineTo(mx+58,398);x.lineTo(mx+74,402);x.lineTo(mx+92,418);x.lineTo(mx+104,446);x.lineTo(mx+110,486);x.closePath();x.clip();
+  {const g=x.createLinearGradient(mx,396,mx+90,486);g.addColorStop(0,'rgba(220,230,220,.22)');g.addColorStop(.45,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(14,20,18,.45)');x.fillStyle=g;x.fillRect(mx-6,394,118,94)}
+  x.strokeStyle='rgba(24,30,28,.5)';x.lineWidth=.8;x.beginPath();for(const[a,b,c,d,e,f]of[[mx+8,436,mx+18,440,mx+22,452],[mx+84,428,mx+92,436,mx+90,450],[mx+24,412,mx+30,420,mx+28,428],[mx+76,456,mx+86,462,mx+98,460],[mx+6,462,mx+14,466,mx+26,464]]){x.moveTo(a,b);x.quadraticCurveTo(c,d,e,f)}x.stroke();
+  x.fillStyle='#4e9a3c';for(const[rx,ry,w]of[[mx+22,401,9],[mx+80,405,9],[mx+8,425,6],[mx+98,432,6],[mx+14,452,5]]){x.beginPath();x.ellipse(rx,ry,w,w*.38,-.1,0,7);x.fill()}
+  x.fillStyle='#78cf5a';for(const[rx,ry,w]of[[mx+20,399,4],[mx+78,403,4],[mx+7,423,3]]){x.beginPath();x.arc(rx,ry,w*.6,Math.PI,0);x.fill()}
+  x.restore();
+  // vines with little leaves spilling over the top of the rock
+  for(const[rx,ry,l,s]of[[mx+22,400,22,-1],[mx+30,397,14,1],[mx+76,403,24,1],[mx+86,410,16,-1],[mx+12,410,14,-1]]){x.strokeStyle='#2f7a26';x.lineWidth=.7;x.beginPath();x.moveTo(rx,ry);x.quadraticCurveTo(rx+s*3,ry+l*.5,rx+s*1.5,ry+l);x.stroke();
+    for(let k=1;k<l/3;k++){const f=k*3/l,vx=rx+s*3*2*f*(1-f)+s*1.5*f*f,vy=ry+l*f;x.fillStyle=k%2?'#46a836':'#5cc046';x.beginPath();x.ellipse(vx+(k%2?2:-2),vy,2.2,1.1,k%2?.5:-.5,0,7);x.fill()}}
+  // wet sheen and shadow on the rock walls either side of the fall
+  {const g=x.createLinearGradient(mx+30,0,mx+72,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.3,'rgba(20,26,24,.4)');g.addColorStop(.7,'rgba(20,26,24,.4)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(mx+30,400,42,76)}
+  x.strokeStyle='rgba(220,240,240,.35)';x.lineWidth=.8;x.beginPath();x.moveTo(mx+16,406);x.lineTo(mx+30,398);x.moveTo(mx+74,404);x.lineTo(mx+90,418);x.moveTo(mx+8,448);x.lineTo(mx+20,446);x.moveTo(mx+78,442);x.lineTo(mx+100,444);x.stroke();
+  const up=(a)=>{x.beginPath();x.moveTo(mx+44,400);x.quadraticCurveTo(cx,396,mx+58,400);x.lineTo(mx+60,428);x.lineTo(mx+42,428);x.closePath()},lo=()=>{x.beginPath();x.moveTo(mx+41,430);x.lineTo(mx+61,430);x.quadraticCurveTo(mx+66,450,mx+69,475);x.lineTo(mx+33,475);x.quadraticCurveTo(mx+36,450,mx+41,430);x.closePath()};
+  for(const[f,y0,y1]of[[up,398,428],[lo,430,475]]){const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#d4ecf0');g.addColorStop(.35,'#f4fbfc');g.addColorStop(1,'#ffffff');x.fillStyle=g;f();x.fill();
+    x.save();f();x.clip();x.fillStyle='rgba(110,165,178,.3)';for(let k=0;k<9;k++){const sx=mx+34+k*4+Math.sin(k*1.7)*1.2;x.fillRect(sx,y0,1.4,y1-y0)}
+    x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=1.1;x.beginPath();for(let k=0;k<12;k++){const sx=mx+34+k*3,o=(t*2.2+k*17)%(y1-y0+10)-10;x.moveTo(sx,y0+o);x.lineTo(sx+(k-6)*.18,y0+o+9)}x.stroke();
+    {const g2=x.createLinearGradient(mx+33,0,mx+69,0);g2.addColorStop(0,'rgba(255,255,255,.45)');g2.addColorStop(.25,'rgba(255,255,255,0)');g2.addColorStop(.8,'rgba(60,110,120,0)');g2.addColorStop(1,'rgba(60,110,120,.3)');x.fillStyle=g2;x.fillRect(mx+30,y0,42,y1-y0)}x.restore()}
+  x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=1.2;x.beginPath();x.moveTo(mx+44,400);x.quadraticCurveTo(cx,396,mx+58,400);x.stroke();
+  x.fillStyle='rgba(255,255,255,.95)';for(const[dx,dy,r]of[[-9,1,2.2],[-5,-.5,3],[-1,1.5,2.6],[3,0,3.4],[7,1.2,2.4],[10,.2,2]]){x.beginPath();x.arc(cx+dx,430+dy+Math.sin(t/6+dx)*.8,r,0,7);x.fill()}x.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<6;k++){const p=((t/24+k/6)%1);x.beginPath();x.arc(cx-10+k*4+(k-2.5)*p*4,432+p*10,1.1*(1-p)+.3,0,7);x.fill()}
+  // pool: deep teal centre, lighter shallows, rings spreading from the fall
+  {const g=x.createRadialGradient(cx,480,4,cx,481,54);g.addColorStop(0,'#2f7f86');g.addColorStop(.6,'#3f948f');g.addColorStop(1,'#68b8aa');x.fillStyle=g;x.beginPath();x.ellipse(cx+1,481,52,9,0,0,7);x.fill()}
+  x.strokeStyle='rgba(225,250,250,.6)';x.lineWidth=.8;for(let k=0;k<3;k++){const p=((t/70+k/3)%1);x.globalAlpha=(1-p)*.9;x.beginPath();x.ellipse(cx,478,10+p*36,2+p*5,0,0,7);x.stroke()}x.globalAlpha=1;
+  x.fillStyle='rgba(255,255,255,.8)';for(let k=0;k<5;k++){const s=(Math.sin(t/9+k*2.3)+1)/2;x.globalAlpha=s;x.fillRect(mx+14+k*19+((k*7)%5),482+(k%2)*3,2.2,.7)}x.globalAlpha=1;
+  x.fillStyle='#ffffffdd';for(let k=0;k<7;k++){x.beginPath();x.ellipse(mx+35+k*5.6,474+Math.sin(t/5+k)*1,4.6,2,0,0,7);x.fill()}
+  {const g=x.createRadialGradient(cx,466,3,cx,466,32);g.addColorStop(0,'rgba(255,255,255,'+(.42+.08*Math.sin(t/17))+')');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(cx-34,432,68,50)}}
 // ===== El Yunque jungle pass (yqJ_): denser palm ridges, epiphyte-laden trunk, big-leaf understory, lobster claws, and small day/night fauna. =====
 // A sierra palm crown seen from far away: a starburst of drooping fronds (r = radius).
 function yqJ_crown(cx,cy,r,c,hi){x.lineCap='round';x.strokeStyle=c;x.lineWidth=Math.max(.8,r*.3);x.beginPath();
@@ -9897,7 +10353,7 @@ function yqP_moss(mx,my,w){x.fillStyle='#43a928';x.beginPath();x.ellipse(mx,my,w
 // Shaded crown lobes over a canopy disc (gives the flat canopy depth).
 function yqP_lobes(cx,cy,r,c1,c2,hi,sh){x.fillStyle=sh;x.beginPath();x.ellipse(cx+r*.15,cy+r*.5,r*.85,r*.32,0,0,7);x.fill();
   for(let j=0;j<6;j++){const a=-Math.PI*(.12+.76*j/5),lx=cx+Math.cos(a)*r*.7,ly=cy+Math.sin(a)*r*.68;x.fillStyle=j%2?c1:c2;x.beginPath();x.arc(lx,ly,r*.33,0,7);x.fill()}
-  x.fillStyle=hi;for(let j=0;j<3;j++){const a=-Math.PI*(.55+.14*j);x.beginPath();x.arc(cx+Math.cos(a)*r*.78-2,cy+Math.sin(a)*r*.74,r*.16,Math.PI,0);x.fill()}}
+  x.fillStyle=hi;for(let j=0;j<3;j++){const a=-Math.PI*(.55+.14*j);x.beginPath();x.arc(cx+Math.cos(a)*r*.78-2,cy+Math.sin(a)*r*.74,r*.16,Math.PI,0);x.fill()}yqD_crownShade(cx,cy,r)}
 // Far ridge tile (cached): forest texture down the slopes and clusters of sierra palms. Keeps clear of the waterfall and Yokahú tower.
 function yqP_ridgeTile(){const P=[[0,330],[40,300],[90,275],[130,290],[170,255],[210,280],[260,265],[310,300],[360,330]];
   const sy=v=>{for(let i=1;i<P.length;i++)if(v<=P[i][0]){const[a,b]=P[i-1],[c,d]=P[i];return b+(d-b)*(v-a)/(c-a)}return 330};
@@ -9909,7 +10365,7 @@ function yqP_canopyTile(){for(let i=0;i<9;i++){const cx=i*42+10,cy=380-(i%3)*8,r
   for(const[v,y]of[[52,350],[220,346]]){x.strokeStyle='#cfd2c4';x.lineWidth=2.4;x.beginPath();x.moveTo(v,y+30);x.lineTo(v,y);x.stroke();for(let k=0;k<5;k++){const d=(k-2)*.8;yqP_yLeaf(v+Math.sin(d)*9,y-Math.cos(d)*3+2,10,Math.PI/2+d*.7,(k%2)===0)}}
   for(const[v,y,h]of[[136,372,34],[304,374,30],[318,380,24]])yqP_sierra(v,y,h,0,'#b8c4b4','#39a130',4)}
 // Near canopy tile (cached): shaded crowns, pale tabonuco trunks with buttress roots, moss, curujeyes and orchids, hanging aerial roots.
-function yqP_nearTile(){for(let i=0;i<9;i++){const cx=i*42+10,cy=440-(i%3)*8,r=26+(i%2)*6;yqP_lobes(cx,cy,r,'#38a130','#3eaa37','#56bb4d','#1e781a')}
+function yqP_nearTile(){for(let i=0;i<9;i++){const cx=i*42+10,cy=440-(i%3)*8,r=26+(i%2)*6;yqP_lobes(cx,cy,r,'#24901f','#2b9a26','#5fcc4c','#0f5410')}
   x.strokeStyle='#528a42';x.lineWidth=.8;x.beginPath();for(let i=0;i<14;i++){const v=i*26+8+hash(i*5.3)*10,l=18+hash(i*2.1)*22;x.moveTo(v,452);x.quadraticCurveTo(v+3,452+l*.5,v+1,452+l)}x.stroke();
   for(const[v,s]of[[31,1],[157,.85],[283,1.1]]){const top=446;x.fillStyle='#bdbcaa';x.beginPath();x.moveTo(v-4*s,top);x.lineTo(v+4*s,top);x.lineTo(v+5*s,494);x.quadraticCurveTo(v+9*s,498,v+15*s,502);x.lineTo(v-15*s,502);x.quadraticCurveTo(v-9*s,498,v-5*s,494);x.fill();
     x.fillStyle='#8f8e7e';x.fillRect(v+2*s,top,2*s,50);x.fillStyle='#5acb37';x.beginPath();x.ellipse(v-3*s,476,2.4*s,6,0,0,7);x.ellipse(v+3*s,492,3*s,3,0,0,7);x.fill();
@@ -9923,7 +10379,7 @@ function yqP_rays(nw,o){if(mode==='hurricane')return;const a0=.16*(1-nw)*(1-rain
   for(let k=0;k<4;k++){const bx=wrap(k*120+40-o*.9,480)-90,a=a0*(.7+.3*Math.sin(t/80+k*1.9)),w=10+(k%2)*8,g=x.createLinearGradient(0,300,0,500);
     g.addColorStop(0,'rgba(255,248,200,'+a+')');g.addColorStop(1,'rgba(255,248,200,0)');x.fillStyle=g;x.beginPath();x.moveTo(bx,300);x.lineTo(bx+w,300);x.lineTo(bx+w+60,500);x.lineTo(bx+40,500);x.fill()}}
 // Mist drifting slowly between the trunks, and drips falling from the leaves.
-function yqP_mistDrip(o){for(let k=0;k<3;k++){const mx=wrap(k*210+t*.15-o*.3,630)-140,my=458+(k%2)*14;x.fillStyle='rgba(235,248,240,.13)';x.beginPath();x.ellipse(mx,my,96,11,0,0,7);x.ellipse(mx+30,my-6,60,8,0,0,7);x.fill()}
+function yqP_mistDrip(o){for(let k=0;k<3;k++){const mx=wrap(k*210+t*.15-o*.3,630)-140,my=458+(k%2)*14;x.fillStyle='rgba(235,248,240,.08)';x.beginPath();x.ellipse(mx,my,96,11,0,0,7);x.ellipse(mx+30,my-6,60,8,0,0,7);x.fill()}
   x.fillStyle='rgba(215,240,245,'+(.55+.35*rainA)+')';for(let k=0;k<8;k++){const cy=110+k*17,ph=(t+k*53)%cy;if(ph>45)continue;const dx=wrap(k*67+20-o,540)-60,dy=430+(k%3)*12+ph*ph*.028;if(dy>498)continue;x.beginPath();x.ellipse(dx,dy,.9,1.8,0,0,7);x.fill()}}
 // Forest-floor plants behind the flowers: elephant ears, bromeliads, ferns, moss and little orchids.
 function yqP_floor(){const q=sX%60,n0=Math.floor(sX/60);for(let i=-1;i<8;i++){const px=i*60-q,n=i+n0,m=((n%5)+5)%5,h=hash(n*7.31+.5),sw=Math.sin(t/60+n)*1.2;
@@ -10147,9 +10603,7 @@ function gyq_hiker(hx,fy){const sk='#5a3826',br=Math.sin(t/70)*.4;x.lineCap='rou
 function laMina(mx){x.fillStyle='#4a4f4a';x.beginPath();x.moveTo(mx-4,486);x.lineTo(mx+2,430);x.lineTo(mx+16,404);x.lineTo(mx+34,396);x.lineTo(mx+46,400);x.lineTo(mx+58,398);x.lineTo(mx+74,402);x.lineTo(mx+92,418);x.lineTo(mx+104,446);x.lineTo(mx+110,486);x.fill();
   x.fillStyle='#5d635c';for(const[rx,ry,w,h]of[[mx+6,446,26,22],[mx+10,418,20,16],[mx+76,440,28,24],[mx+72,414,18,14],[mx+24,402,14,10]]){x.beginPath();x.moveTo(rx,ry+h);x.lineTo(rx+2,ry+3);x.lineTo(rx+w*.6,ry);x.lineTo(rx+w,ry+5);x.lineTo(rx+w-2,ry+h);x.fill()}
   x.fillStyle='#4f8a46';for(const[rx,ry,r]of[[mx+12,416,6],[mx+84,412,7],[mx+4,444,5],[mx+96,440,6],[mx+30,400,4],[mx+70,404,4]]){x.beginPath();x.ellipse(rx,ry,r,r*.5,0,0,7);x.fill()}
-  x.fillStyle='#eef8fa';x.beginPath();x.moveTo(mx+45,400);x.lineTo(mx+57,400);x.lineTo(mx+60,430);x.lineTo(mx+68,474);x.lineTo(mx+34,474);x.lineTo(mx+42,430);x.fill();
-  x.fillStyle='#c9e4ea';x.fillRect(mx+48,404,1.4,24);x.fillRect(mx+53,406,1.4,22);x.strokeStyle='#b9dde6';x.lineWidth=1;x.beginPath();for(let k=0;k<7;k++){const sx=mx+40+k*4.4,o=(t*2+k*13)%44;x.moveTo(sx,430+o);x.lineTo(sx+(k-3)*.4,440+o)}x.stroke();
-  x.fillStyle='#3f8a88';x.beginPath();x.ellipse(mx+52,481,52,9,0,0,7);x.fill();x.fillStyle='#5aaaa0';x.beginPath();x.ellipse(mx+52,483,40,5,0,0,7);x.fill();x.fillStyle='#ffffffcc';for(let k=0;k<6;k++){x.beginPath();x.ellipse(mx+38+k*6,474+Math.sin(t/5+k)*1,4.4,1.8,0,0,7);x.fill()}
+  yqD_mina(mx);
   x.fillStyle='#5d635c';x.beginPath();x.ellipse(mx+8,484,12,6,0,0,7);x.ellipse(mx+98,485,10,5,0,0,7);x.fill();
   for(const[sx,c,hr]of[[mx+24,'#b9835a',0],[mx+82,'#f1cfa8',1],[mx+74,'#5a3826',2]]){const bob=Math.sin(t/12+(sx-mx))*1;if(hr===2){x.fillStyle='#16100c';x.beginPath();x.arc(sx,475.4+bob,3.4,0,7);x.fill()}x.fillStyle=c;x.beginPath();x.arc(sx,478+bob,3,0,7);x.fill();x.fillStyle=hr===1?'#7a4a26':'#1d1d22';x.beginPath();x.arc(sx,477+bob,3,Math.PI,0);x.fill();if(hr===1){x.fillRect(sx+1.6,477+bob,1.6,3.4)}if(hr===2){x.fillStyle='#ffd24a';x.fillRect(sx-3.2,478.6+bob,.9,.9)}x.strokeStyle='#ffffffaa';x.lineWidth=.8;x.beginPath();x.ellipse(sx,481,6,1.6,0,0,7);x.stroke()}}
 // A Taíno petroglyph: a round face carved into a river boulder.
@@ -10422,27 +10876,9 @@ function drawItem(k,ix,iy,s){if(RARE[k])return drawRare(k,ix,iy,s);x.save();x.tr
     // crown at the blossom end, bottom
     x.fillStyle='#6a4a22';x.beginPath();for(let q=0;q<5;q++){const u=Math.PI/2+q*1.2566,v=u+.628,cx=C[0]+1,cy=C[1]+R-.9;x.lineTo(cx+Math.cos(u)*2,cy+Math.sin(u)*1.2);x.lineTo(cx+Math.cos(v)*.8,cy+Math.sin(v)*.5)}x.closePath();x.fill();
     x.fillStyle='#3e2a12';x.beginPath();x.arc(C[0]+1,C[1]+R-.9,.5,0,7);x.fill();x.restore()}
-  else if(k==='quenepa'){
-    // a little bunch of quenepas on their twig, one cracked open: salmon pulp around the seed
-    x.scale(1.12,1.12);x.fillStyle='rgba(40,30,10,.16)';x.beginPath();x.ellipse(0,10.8,9,1.4,0,0,7);x.fill();
-    x.strokeStyle='#6a4a26';x.lineWidth=1.4;x.beginPath();x.moveTo(-3,-12.6);x.quadraticCurveTo(-1,-8,.2,-5.4);x.stroke();
-    x.lineWidth=.8;x.beginPath();x.moveTo(-1.6,-9.4);x.quadraticCurveTo(-4.4,-7.6,-5.6,-4.6);x.moveTo(-.6,-7.4);x.quadraticCurveTo(3.4,-6.6,5.4,-3.4);x.moveTo(-.2,-6.4);x.quadraticCurveTo(-2.8,-1.4,-4.6,3.2);x.moveTo(.2,-5.6);x.lineTo(1.6,1.6);x.stroke();
-    x.fillStyle='#3f8a3a';x.beginPath();x.moveTo(-2.4,-11.4);x.quadraticCurveTo(2.6,-15.4,8,-12.8);x.quadraticCurveTo(2.8,-9.4,-2.4,-11.4);x.fill();
-    x.strokeStyle='#7cc45a';x.lineWidth=.5;x.beginPath();x.moveTo(-1.6,-11.5);x.lineTo(7.2,-12.8);x.stroke();
-    const qn=(a,b,r)=>{let gr=x.createRadialGradient(a-r*.4,b-r*.45,.3,a,b,r);gr.addColorStop(0,'#dcf490');gr.addColorStop(.55,'#86c63e');gr.addColorStop(1,'#468a24');
-      x.fillStyle=gr;x.beginPath();x.arc(a,b,r,0,7);x.fill();x.fillStyle='rgba(255,255,230,.8)';x.beginPath();x.ellipse(a-r*.38,b-r*.42,r*.22,r*.32,.5,0,7);x.fill();
-      x.fillStyle='#4a3a1c';x.beginPath();x.arc(a,b-r+.4,.45,0,7);x.fill()};
-    qn(-6,-1.6,3.9);qn(5.6,-.4,3.9);qn(-5,6.4,3.6);
-    // the open one: shell cup below, cap tipped off to the side, glossy peach-orange pulp
-    const ox=1.4,oy=4.6,r=4.6;
-    let gr=x.createRadialGradient(ox-1.4,oy-1.8,.3,ox,oy,r);gr.addColorStop(0,'#ffe0b8');gr.addColorStop(.45,'#ffa86a');gr.addColorStop(1,'#e8783a');
-    x.fillStyle=gr;x.beginPath();x.arc(ox,oy-.6,r*.86,0,7);x.fill();
-    x.fillStyle='rgba(200,90,40,.35)';x.beginPath();x.ellipse(ox+.6,oy+.2,1.6,2,.3,0,7);x.fill();
-    x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(ox-1.6,oy-2.6,.8,1.3,.6,0,7);x.fill();x.beginPath();x.arc(ox+1.6,oy-2.8,.35,0,7);x.fill();
-    gr=x.createLinearGradient(ox-r,0,ox+r,0);gr.addColorStop(0,'#3f7a22');gr.addColorStop(.4,'#86be44');gr.addColorStop(1,'#3f7a22');x.fillStyle=gr;
-    x.beginPath();x.moveTo(ox-r,oy);const zz=[[-3.4,-1.2],[-2.2,.3],[-1,-1],[.2,.4],[1.4,-1.1],[2.6,.2],[3.8,-1.2]];for(const[a,b]of zz)x.lineTo(ox+a,oy+b);x.lineTo(ox+r,oy);x.arc(ox,oy,r,0,Math.PI);x.closePath();x.fill();
-    x.fillStyle='#f4e8b0';x.beginPath();x.moveTo(ox-r,oy);for(const[a,b]of zz)x.lineTo(ox+a,oy+b);x.lineTo(ox+r,oy);x.lineTo(ox+3.8,oy-.5);for(const[a,b]of zz.slice().reverse())x.lineTo(ox+a*.96,oy+b+.6);x.lineTo(ox-r+.4,oy+.6);x.closePath();x.fill();
-    x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(ox+2.6,oy-1,.4,0,7);x.fill()}
+  else if(k==='quenepa'){x.strokeStyle='#5a4a2a';x.lineWidth=1.3;x.beginPath();x.moveTo(-2,-11);x.lineTo(0,-4);x.moveTo(-2,-9);x.lineTo(-6,-3);x.moveTo(-1,-8);x.lineTo(5,-3);x.stroke();
+    for(const[a,b]of[[-6,1],[5,1]]){x.fillStyle='#6fae3a';x.beginPath();x.arc(a,b,4.4,0,7);x.fill();x.fillStyle='#9fd060';x.beginPath();x.arc(a-1.2,b-1.4,1.6,0,7);x.fill()}
+    x.fillStyle='#5f9a30';x.beginPath();x.arc(0,4,5,0,7);x.fill();x.fillStyle='#ffa760';x.beginPath();x.arc(0,4,3.6,0,7);x.fill();x.fillStyle='#ffd0a0';x.beginPath();x.arc(-1,3,1.3,0,7);x.fill()}
   else if(k==='pastelillo'){const R=10.5,Ry=11.5,by=5.5,N=16;
     // golden fried half-moon: flat fold at the bottom, fork-crimped curved edge
     x.fillStyle='rgba(120,70,20,.18)';x.beginPath();x.ellipse(0,by+1.8,9,1.3,0,0,7);x.fill();
