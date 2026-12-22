@@ -19913,7 +19913,7 @@ function drawRare(k,ix,iy,s){x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin
 // ── Coleccionables (fruta = +1) y power-ups (cafecito, coquí, pitorro, Medalla, guanábana) ──
 function addItem(px,g,gp){const pv=trees[trees.length-1];if(!pv||spawned<4)return;
   if(dorGame&&!dorDone&&score>=8){dorDone=true;items.push({k:'dorado',x:px-SPACING/2+TW/2,y:Math.max(90,Math.min(GROUND-55,(pv.g+pv.gp/2+g+gp/2)/2)),got:0});return}const r=Math.random();let k=null;
-  if(score>=3&&r<.1&&!pw.caf&&!pw.coq&&!pw.pit&&!pw.med&&!pw.gua&&!(pw.cqt>0)&&!items.some(i=>POWERS.includes(i.k)))k=id1Pow(POWERS[Math.random()*5|0]);else if(r<.48)k=Math.random()<RARE_P?id1RareK():(Math.random()<.15?'quenepa':FRUITS[Math.random()*FRUITS.length|0]);
+  if(score>=3&&r<.1&&!pw.caf&&!pw.coq&&!pw.pit&&!pw.med&&!pw.gua&&!(pw.cqt>0)&&!items.some(i=>POWERS.includes(i.k)))k=id1Pow(POWERS[Math.random()*4|0])/* the guanábana no longer shows up: she doesn't want it */;else if(r<.48)k=Math.random()<RARE_P?id1RareK():(Math.random()<.15?'quenepa':FRUITS[Math.random()*FRUITS.length|0]);
   if(k){const tough=mode==='hard'||mode==='hurricane',pwr=POWERS.includes(k),side=Math.random()<.5?-1:1,iy=(pv.g+pv.gp/2+g+gp/2)/2+(tough?side*(pwr?58+Math.random()*22:12+Math.random()*22):Math.random()*36-18);items.push({k,x:px-SPACING/2+TW/2,y:Math.max(80,Math.min(GROUND-45,iy)),got:0})}}
 function itemStep(sp){for(const it of items){it.x-=sp;if(it.got){it.got++;continue}
     const iy=it.y+Math.sin(t/18+it.x*.05)*3;if(Math.abs(it.x-BX)<17+6*bs&&Math.abs(iy-bird.y)<17+6*bs){it.got=1;grab(it)}}
