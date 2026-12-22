@@ -1,0 +1,108 @@
+# ¡Vuela, Guayaba! iOS build on Codemagic cloud Macs.
+#
+# WHERE THIS FILE GOES: Codemagic only reads codemagic.yaml from the ROOT of the repository.
+# In biancamar29/having-fun it must sit at the repo root (next to cotorra/ and app/),
+# not inside app/. working_directory below points the scripts at app/.
+#
+# Repo layout expected:
+#   codemagic.yaml          <- this file
+#   cotorra/index.html      <- the live game (build.mjs reads ../cotorra/index.html)
+#   app/                    <- the Capacitor project (package.json, build.mjs, ios/ ...)
+#
+# One-time setup in the Codemagic web UI (see app/CODEMAGIC_STEPS.md, nothing secret lives here):
+#   * Developer Portal integration with an App Store Connect API key named exactly: guayaba
+#   * An Apple Distribution certificate and an App Store provisioning profile for
+#     pr.vuelaguayaba.app in Code signing identities
+#
+# Checked against the Codemagic docs source (github.com/codemagic-ci-cd/codemagic-docs,
+# Ionic Capacitor quick start, Dec 2026) and the cli-tools reference for every command.
+
+workflows:
+  ios-testflight:
+    name: iOS a TestFlight
+    instance_type: mac_mini_m2        # included in the free personal plan (250 min/month)
+    max_build_duration: 60
+    working_directory: app
+    integrations:
+      app_store_connect: guayaba      # must match the key name in Codemagic > Integrations > Developer Portal
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: pr.vuelaguayaba.app
+      vars:
+        BUNDLE_ID: pr.vuelaguayaba.app
+        XCODE_PROJECT: ios/App/App.xcodeproj   # Capacitor 9 with Swift Package Manager: no .xcworkspace
+        XCODE_SCHEME: App
+        # Optional. The App Store Connect "Apple ID" number of the app (App Information page).
+        # Leave empty and the build looks it up from the bundle id.
+        APP_STORE_APPLE_ID: ""
+      node: 24          # Capacitor 9 CLI refuses older Node
+      xcode: latest     # Codemagic docs: Capacitor 9 needs Xcode 27+; latest = 27.2 on Dec 2026
+    scripts:
+      - name: Tool versions
+        script: |
+          node -v
+          xcodebuild -version
+      - name: Install npm dependencies
+        script: |
+          npm ci
+      - name: Build www from the live game
+        script: |
+          node build.mjs ../cotorra/index.html
+      - name: Copy web assets and native plugins into the iOS project
+        script: |
+          npx cap sync ios
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles --project "$XCODE_PROJECT"
+      - name: Increment build number
+        script: |
+          set -e
+          APP_ID="$APP_STORE_APPLE_ID"
+          if [ -z "$APP_ID" ]; then
+            APP_ID=$(app-store-connect apps list \
+              --bundle-id-identifier "$BUNDLE_ID" --strict-match-identifier --json \
+              | python3 -c 'import sys,json
+          try: a=json.load(sys.stdin)
+          except Exception: a=[]
+          print(a[0]["id"] if a else "")' || true)
+          fi
+          if [ -z "$APP_ID" ]; then
+            echo "No App Store Connect app found for $BUNDLE_ID. Create the app record first (CODEMAGIC_STEPS.md)."
+            exit 1
+          fi
+          echo "App Store Connect app id: $APP_ID"
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_ID" || true)
+          if [ -z "$LATEST" ]; then
+            # First upload ever: nothing on TestFlight yet. BUILD_NUMBER is Codemagic's own
+            # counter for this workflow (1, 2, 3 ...).
+            NEW_BUILD=$BUILD_NUMBER
+          else
+            NEW_BUILD=$((LATEST + 1))
+          fi
+          echo "TestFlight latest: ${LATEST:-none}. This build: $NEW_BUILD"
+          # Info.plist reads CFBundleVersion from CURRENT_PROJECT_VERSION.
+          sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $NEW_BUILD;/g" \
+            "$XCODE_PROJECT/project.pbxproj"
+          grep -m1 "CURRENT_PROJECT_VERSION" "$XCODE_PROJECT/project.pbxproj"
+      - name: Build ipa for distribution
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      # Artifact paths are relative to the clone directory, not working_directory.
+      - app/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Upload the build, then (after Apple finishes processing) send it to
+        # TestFlight beta review so external testers can get it later.
+        submit_to_testflight: true
+        # Internal group created in App Store Connect > TestFlight (exact name).
+        # Internal testers get the build without waiting for review.
+        beta_groups:
+          - Equipo
+        submit_to_app_store: false
