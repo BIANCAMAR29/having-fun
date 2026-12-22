@@ -359,6 +359,8 @@ const mix=(a,b,k)=>a.map((v,j)=>Math.round(v+(b[j]-v)*k));
 // Tropical dusk is short: sun drops fast after ~.5, dark by ~.68; dawn returns near 1.
 function nightW(){const p=dayC%1,q=p<.6?0:p<.7?(p-.6)/.1:p<.92?1:p<.97?(.97-p)/.05:0;return q*q*(3-2*q)}
 function duskW(){const p=dayC%1;return p<.56?0:p<.62?(p-.56)/.06:nightW()>0?1:0}
+// the golden-hour tint for drawing: same as duskW at dusk, but at dawn it fades out with the night instead of switching off at once
+function duskV(){const p=dayC%1;return p>=.92?nightW():duskW()}
 // The sun rises on the left (east), arcs over and sets on the right (west), behind the Sierra.
 function sunPos(){const p=dayC%1;if(p>.64)return{x:40,y:340,v:0};const q=p/.64;return{x:40+q*270,y:330-Math.pow(Math.sin(Math.PI*q),.55)*262,v:1}}
 // Warm golden light on the land when the sun is low.
@@ -2924,7 +2926,7 @@ function sbTxt(s,cx,cy,mw,font,c){x.font=font;x.fillStyle=c;x.textAlign='center'
 const SB_SK=['#f3d3b4','#d9a47a','#b97c50','#8a5434','#5c3620'];
 // ---- far layers: the green hills of Gurabo, then the areca hedge with the pale-green poles, and the lawn (flat shapes, soft haze between)
 function sbRidge(o,y0,a1,f1,a2,f2,ph){return u=>y0-a1*(.5+.5*Math.sin((u+o)/f1+ph))-a2*(.5+.5*Math.sin((u+o)/f2+ph*2.3))}
-function sbFar(off){const dw=duskW()*(1-nightW());
+function sbFar(off){const dw=duskV()*(1-nightW());
   {const o=off*.08,R=sbRidge(o,338,34,190,16,71,.6),g=x.createLinearGradient(0,290,0,430);g.addColorStop(0,'#a9c9c4');g.addColorStop(1,'#8db8a8');x.fillStyle=g;x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=6)x.lineTo(sx,R(sx));x.lineTo(W+20,500);x.fill();
     x.fillStyle='#bcd8ce';x.globalAlpha=.55;x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=6){const y=R(sx),y2=R(sx+10);x.lineTo(sx,y+Math.max(0,y2-y)*1.6+6)}x.lineTo(W+20,500);x.fill();x.globalAlpha=1}
   {const g=x.createLinearGradient(0,350,0,420);g.addColorStop(0,'rgba(226,240,236,0)');g.addColorStop(1,'rgba(226,240,236,.55)');x.fillStyle=g;x.fillRect(-20,350,W+40,80)}
@@ -3998,7 +4000,7 @@ function cayCamp(off){const o=off*1.6,u=wrap(CAYCAMP-o+W*.5+1600,CAYP)-W*.5-1600
     p(fx-6,fb,'#e8343a','#7a4a30',1);nlOcc(()=>{x.rect(fx-7.4,fb-5.6,2.8,5.6)});
     nlLit(()=>{const f=1+Math.sin(t/5)*.18+Math.sin(t/3.3)*.1;x.fillStyle='#ffb040';x.beginPath();x.moveTo(fx-1.6,fb-.6);x.quadraticCurveTo(fx,fb-4.6*f,fx+1.6,fb-.6);x.fill();x.fillStyle='#fff0b0';x.beginPath();x.moveTo(fx-.7,fb-.6);x.quadraticCurveTo(fx,fb-2.6*f,fx+.7,fb-.6);x.fill()})}
   if(cx>40&&cx<W-40)cayOn.camping=true}
-function cayFar(off){const fk=cayFogK(),dw=duskW()*(1-nightW());cayRainbow(off);
+function cayFar(off){const fk=cayFogK(),dw=duskV()*(1-nightW());cayRainbow(off);
   {const R=sbRidge(off*.06,330,40,170,18,63,1.3);x.fillStyle='#9db6c4';x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=6)x.lineTo(sx,R(sx));x.lineTo(W+20,500);x.fill()}
   cayTetas(off,dw);
   cayFog(320,400,.7*fk);
@@ -5293,7 +5295,7 @@ function lrLamp(lx,by,h,two){if(lrS===1&&(lx<-30||lx>W+30))return;nlBox(lx-3,by-
   if(two){x.strokeStyle='#2e3236';x.lineWidth=1.2;x.beginPath();x.moveTo(lx-7,by-h+3);x.quadraticCurveTo(lx,by-h-4,lx+7,by-h+3);x.stroke();L(lx-7,by-h+12);L(lx+7,by-h+12)}else L(lx,by-h+1);
   if(lrN){x.strokeStyle='#2f7a3a';x.lineWidth=2;x.beginPath();for(let y=by-h+14;y<by-12;y+=7){x.moveTo(lx-2.2,y);x.lineTo(lx+2.2,y+3.5)}x.stroke();x.fillStyle='#d42a2e';x.beginPath();x.arc(lx+1.6,by-h+16,1.4,0,7);x.fill()}}
 // ---- the far layers: the Cordillera Central in flat layered greens (bluer and paler the farther), casitas on the slopes, tree clumps
-function lrFar(off){const dw=duskW()*(1-nightW());
+function lrFar(off){const dw=duskV()*(1-nightW());
   {const R=sbRidge(off*.05,338,46,190,20,71,1.1);x.fillStyle='#a7c2c2';x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=6)x.lineTo(sx,R(sx));x.lineTo(W+20,500);x.fill();
     if(dw>.02){x.globalAlpha=.35*dw;x.fillStyle='#ffb27a';x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=6)x.lineTo(sx,R(sx));x.lineTo(W+20,500);x.fill();x.globalAlpha=1}}
   {const R=sbRidge(off*.09,362,34,140,14,47,2.6);x.fillStyle='#93b5a2';x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=6)x.lineTo(sx,R(sx));x.lineTo(W+20,500);x.fill()}
@@ -5958,7 +5960,7 @@ function skyBehind(SP,nw){const p=dayC%1,gk=mode==='hurricane'?.8*(1-.6*eyeV):ra
   if(nw>.05&&place!=='biobay'){x.globalAlpha=nw;x.fillStyle='#dcd8c8';x.beginPath();x.arc(76,67,2.4,0,7);x.fill();x.beginPath();x.arc(84,74,1.6,0,7);x.fill();
     x.fillStyle='#f7f5ec';x.beginPath();x.arc(80,70,11,0,7);x.fill();
     const mg=x.createRadialGradient(80,70,2,80,70,60);mg.addColorStop(0,'#f4f1ff');mg.addColorStop(.2,'#e6e9ff66');mg.addColorStop(1,'#e6e9ff00');x.fillStyle=mg;x.beginPath();x.arc(80,70,60,0,7);x.fill();x.globalAlpha=1}
-  if(SP.v&&gk<.6&&!(place==='sabanera'&&duskW()>.62)){x.globalAlpha=(1-gk)*(place==='sabanera'?1-duskW()*1.6:1);const core=mix([255,251,230],[255,120,50],low),r=13+low*9;
+  if(SP.v&&gk<.6&&!(place==='sabanera'&&duskV()>.62)){x.globalAlpha=(1-gk)*(place==='sabanera'?Math.max(0,1-duskV()*1.6):1);const core=mix([255,251,230],[255,120,50],low),r=13+low*9;
     x.fillStyle='rgb('+core+')';x.beginPath();x.arc(sx,sy,r,0,7);x.fill();
     const hg=x.createRadialGradient(sx,sy,r*.8,sx,sy,90+low*110),hc=mix([255,243,196],[255,110,60],low);
     hg.addColorStop(0,'rgba('+hc+','+(.75)+')');hg.addColorStop(.35,'rgba('+hc+','+(.3+low*.2)+')');hg.addColorStop(1,'rgba('+hc+',0)');x.fillStyle=hg;x.beginPath();x.arc(sx,sy,90+low*110,0,7);x.fill();x.globalAlpha=1}
@@ -5977,7 +5979,7 @@ function skyBehind(SP,nw){const p=dayC%1,gk=mode==='hurricane'?.8*(1-.6*eyeV):ra
     x.globalAlpha=sA*.13*Math.min(1,Math.max(0,(lp[0]-2.6)/2.5));x.strokeStyle='#bcd0ff';x.lineWidth=.6;x.beginPath();
     for(const pl of LINES){let pv=null;for(let j=0;j<pl.length;j+=2){const q=skyXY(pl[j],pl[j+1],lst);if(pv&&pv[2]>3&&q[2]>3&&Math.abs(q[0]-pv[0])<W){x.moveTo(pv[0],pv[1]);x.lineTo(q[0],q[1])}pv=q}}
     x.stroke();x.globalAlpha=1}
-  const[A,B,k]=seg(SKY,p),g=x.createLinearGradient(0,0,0,H);[0,.25,.45,1].forEach((o,i)=>{let c=mix(mix(A[1][i],B[1][i],k),[120-96*nw,130-100*nw,138-90*nw],gk);if(place==='distrito')c=mix(c,[[30,10,60],[80,20,110],[180,40,150],[255,110,190]][i],nw*.7+.12);if(place==='sabanera'){const w=duskW()*(1-nw*.85);c=mix(c,[[133,130,166],[166,159,190],[196,190,206],[245,132,58]][i],w)}g.addColorStop(o,'rgb('+c+')')});
+  const[A,B,k]=seg(SKY,p),g=x.createLinearGradient(0,0,0,H);[0,.25,.45,1].forEach((o,i)=>{let c=mix(mix(A[1][i],B[1][i],k),[120-96*nw,130-100*nw,138-90*nw],gk);if(place==='distrito')c=mix(c,[[30,10,60],[80,20,110],[180,40,150],[255,110,190]][i],nw*.7+.12);if(place==='sabanera'){const w=duskV()*(1-nw*.85);c=mix(c,[[133,130,166],[166,159,190],[196,190,206],[245,132,58]][i],w)}g.addColorStop(o,'rgb('+c+')')});
   x.fillStyle=g;x.fillRect(-30,-30,W+60,H+60);x.restore()}
 // ===== Viejo San Juan
 const SJC=['#ffc928','#ff6fa0','#3a8de0','#8b5cd6','#e8443a','#2ec4b6','#ff8c42','#7bd389','#f5a3c7'],SHUT=['#2f7a4a','#2b5d9e','#8a5a2e','#1f6f6f','#5a3a24'];
@@ -9633,7 +9635,7 @@ function gcy_rim(wo){const Y=px=>16+7*Math.sin((px+wo)/41)+5*Math.sin((px+wo)/13
     const q=x.createLinearGradient(sx-w,0,sx+w,0);q.addColorStop(0,'#a07a50');q.addColorStop(.35,'#5a3e26');q.addColorStop(1,'#1a1009');x.fillStyle=q;x.beginPath();x.moveTo(sx-w,top);x.quadraticCurveTo(sx-w*.3,top+l*.6,sx,top+l);x.quadraticCurveTo(sx+w*.3,top+l*.6,sx+w,top);x.fill();
     const dp=(t+i*41)%160;x.fillStyle='rgba(210,240,255,'+(.5+.4*Math.min(1,dp/80))+')';x.beginPath();x.ellipse(sx,top+l+1,1,1.5,0,0,7);x.fill()}}
 // at dusk the bats pour out: from roosts all over the walls they stream toward the mouth and shrink away into the green light (fewer keep coming all night)
-function gcy_batE(){return duskW()*(1-.55*nightW())}
+function gcy_batE(){return duskV()*(1-.55*nightW())}
 function gcy_emerge(hx){const n=Math.round(30*gcy_batE());for(let k=0;k<n;k++){const u=wrap(t*(.006+hash(k*1.3)*.004)+hash(k*7.1),1);if(u>.95)continue;const e=u*u*(3-2*u),sx=hx+(hash(k*2.9)-.5)*300,sy=90+hash(k*4.4)*220,ex=hx+(hash(k*5.7)-.5)*110,ey=220+hash(k*3.2)*140,
     bx=sx+(ex-sx)*e+Math.sin(t/4+k)*4*(1-u)+Math.sin(t/7+k*3)*2,by=sy+(ey-sy)*e+Math.cos(t/5+k*2)*3*(1-u),s=1-.68*u;x.save();x.translate(bx,by);x.scale(s,s);cyBat(0,0,t/1.6+k);x.restore()}}
 // and out of the Tres Pueblos sinkhole they spiral up into the evening sky
@@ -10969,7 +10971,7 @@ function rnSwell(x0,y,sc,u,nw,sd,rider){const a=Math.sin(Math.PI*u);if(a<.02)ret
   for(let k=0;k<7;k++){const q=hash(k*5.7+sd),r=(1.5+hash(k*2.3+sd)*2.6)*sc+.8;x.beginPath();x.arc(pp+fw*q*.8,y-(8*(1-q)*(1-q)+1)*sc-r*.3+Math.sin(t/8+k),r,0,7);x.fill()}
   x.fillStyle=nw>.5?'#b8c8d055':'#ffffff88';x.beginPath();x.ellipse(pp+fw*.5,y+1.4,fw*.55+4,2.2*sc+1,0,0,7);x.fill();
   x.translate(pp,y);x.scale(-sc,sc);rnWave(0,0,46,t/16+sd);if(rider&&u>.15&&u<.85)rnSurfer(4+Math.sin(t/30)*4,-10,'#1a1a22','#f4f4f0',t/14);x.restore()}
-function rnSea(off){const HZ=352,dw=duskW(),nw=nightW();
+function rnSea(off){const HZ=352,dw=duskV(),nw=nightW();
   // THE west-coast sunset: sky on fire, cloud banks lit from below, the sun squashing into the sea, pelicans heading home, and some days el rayo verde
   {const p=dayC%1,ss=(a,b,v)=>{const q=Math.max(0,Math.min(1,(v-a)/(b-a)));return q*q*(3-2*q)},sv=Math.min(ss(.47,.56,p),1-ss(.665,.745,p));if(sv>0&&mode!=='hurricane'&&rainA<.5){x.save();x.globalAlpha=sv*.94;const sk=x.createLinearGradient(0,0,0,HZ);sk.addColorStop(0,'#1a0a3a');sk.addColorStop(.22,'#5a1a6a');sk.addColorStop(.45,'#c0286a');sk.addColorStop(.68,'#ff4a2a');sk.addColorStop(.86,'#ff9a1a');sk.addColorStop(1,'#ffe070');x.fillStyle=sk;x.fillRect(-20,0,W+40,HZ+1);
     const sx=p<.64?40+p/.64*270:310,sy=p<.64?Math.max(sunPos().y,HZ-70+(p-.52)/.12*40):HZ-30+(p-.64)/.035*62,low=Math.max(0,Math.min(1,(sy-(HZ-80))/80));x.globalAlpha=sv;
@@ -18148,7 +18150,7 @@ function gae_frontBits(so){for(let i=0;i<3;i++){const gx=wrap(i*233+90-so,W+300)
     x.strokeStyle='#4a4844';x.lineWidth=.5;x.beginPath();for(let j=-3;j<=3;j++){x.moveTo(mx+j*2.4-1.6,my-2.2);x.lineTo(mx+j*2.4+1.6,my+2.2)}x.ellipse(mx,my-.3,5,1.6,0,0,7);x.stroke()}}
 // (gl) the paving catches the light: warm rose-gold at sunset, a deep moonlit blue at night (it read washed lavender under the shared tint).
 // Multiplied over the ground only (front paving, and the sidewalk below the baseline between the obstacles), before the lights go on.
-function gae_ground(nw){const dw=duskW()*(1-nw);if(Math.max(nw,dw)<.02)return;const m1=mix([255,255,255],[246,184,156],dw*.65),m2=mix(m1,[158,162,196],nw),c='rgb('+m2.map(Math.round).join(',')+')';
+function gae_ground(nw){const dw=duskV()*(1-nw);if(Math.max(nw,dw)<.02)return;const m1=mix([255,255,255],[246,184,156],dw*.65),m2=mix(m1,[158,162,196],nw),c='rgb('+m2.map(Math.round).join(',')+')';
   x.save();x.globalCompositeOperation='multiply';x.fillStyle=c;x.fillRect(-20,GROUND,W+40,H-GROUND+20);
   const T=trees.map(tr=>[tr.x-5,tr.x+TW+5]).sort((a,b)=>a[0]-b[0]);let a=-20;for(const[l,r]of T){if(l>a)x.fillRect(a,490,l-a,GROUND-490);a=Math.max(a,r)}if(a<W+20)x.fillRect(a,490,W+20-a,GROUND-490);x.restore()}
 // at night a faint moonlit blue haze over the sky and the sea, then the shared night layer
