@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0c3b2c">
+<script data-pwa="guayaba">
+// Installable app: icon, name, full screen and offline play. Only on the real website, never inside Claude or file://
+(function(){try{
+  var L=location,h=L.hostname,web=L.protocol==='https:'||h==='localhost'||h==='127.0.0.1';
+  if(!web||window.self!==window.top||window.claude||window.Capacitor||/(^|\.)(claude\.ai|claude\.site|claudeusercontent\.com|anthropic\.com)$/.test(h))return;
+  var H=document.head,add=function(tag,a){var e=document.createElement(tag);for(var k in a)e.setAttribute(k,a[k]);H.appendChild(e)};
+  add('link',{rel:'manifest',href:'manifest.webmanifest'});
+  add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon-180.png'});
+  add('link',{rel:'icon',type:'image/png',href:'icons/favicon-32.png'});
+  add('meta',{name:'apple-mobile-web-app-title',content:'Guayaba'});
+  add('meta',{name:'mobile-web-app-capable',content:'yes'});
+  add('meta',{name:'apple-mobile-web-app-status-bar-style',content:'black-translucent'});
+  if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}catch(e){}})();
+</script>
 <title>Explorar · ¡Vuela, Guayaba!</title>
 <meta name="description" content="Fly Guayaba, a cotorra puertorriqueña, across Puerto Rico. One tap to flap.">
 <meta property="og:type" content="website">
