@@ -1,0 +1,9 @@
+node_modules/
+test/out/
+www/_test_index.html
+www/_splash.html
+.DS_Store
+ios/App/build/
+ios/App/DerivedData/
+ios/App/App.xcodeproj/xcuserdata/
+ios/App/App.xcodeproj/project.xcworkspace/xcuserdata/
