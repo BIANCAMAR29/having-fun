@@ -19938,7 +19938,7 @@ function grab(it){if(it.k==='dorado'){score+=5;pop=1;pops.push({x:it.x,y:it.y-12
   if(it.k==='cafe'){pw.caf=420;say(['¡Cafecito colao! Ahora sí, que nadie me pare ☕💪','¡Un buchito de café y soy invencible! ☕⚡','¡Café puya! Ahora atravieso lo que sea ☕🔥'],140)}
   else if(it.k==='coqui'){pw.coq=420;say(['¡Co-quí! Me puse chiquitita 🐸','¡Ay, me encogí! Chiquita pero picosa 🐸'],130)}
   else if(it.k==='medalla'){pw.med=420;say(['¡Una Medalla bien fría! Vuelo livianita… hic 🍺','¡Salud! Una fría pa\' bregar con el calor 🍺','Medalla Light: vuelo como una pluma 🍺💚🇵🇷'],150)}
-  else if(it.k==='guanabana'){pw.gua=360;say(['¡Guanábana! Té pa\' los nervios… todo suavecito 😌','Guanábana: ahora sí, tranquila y sin estrés 💚🇵🇷','Un tecito de guanábana y el mundo va en cámara lenta 🍵😌'],150)}
+  else if(it.k==='guanabana'){score+=3;pops.push({x:BX+18,y:bird.y-24,s:'+3 😌',l:1.2});say(['¡Guanábana! Té pa\' los nervios… todo suavecito 😌','Guanábana: ahora sí, tranquila y sin estrés 💚🇵🇷','Un tecito de guanábana y tres puntitos más 🍵😌'],150)}
   else{pw.pit=420;say(['¡Un traguito de pitorro! Puntos dobles… y todo se mueve 🥃😵‍💫','¡Pitorro de coco! Hic… doble puntos 🥥🥃','Pitorro: pa\' bregar con el dolor y pa\' doblar los puntos 🥃'],150)}}
 // Little pictures of each item, about 14 px across.
 function drawItem(k,ix,iy,s){if(k==='cuerito'||k==='coquito')return id1Item(k,ix,iy,s);if(RARE[k])return drawRare(k,ix,iy,s);x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';
