@@ -489,7 +489,7 @@ function flap(){
   if(st==='play'){bird.v=FLAP*(pw.med>0?.86:1)*slowK;whoosh();id3Flap()}
   else if(st==='over'&&t>36){reset();st='play';ov.classList.add('off');progStart();bird.v=FLAP*slowK;whoosh()}
 }
-function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),talk.s)}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ tap pa\' volar otra vez ↻':'✦ tap to start ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh;{const mb=document.getElementById('mapb');if(mb)mb.hidden=sh}}
+function show(a,b,c){T.replaceChildren(...a.split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),talk.s)}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ tap pa\' volar otra vez ↻':'✦ tap to start ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh;{const mb=document.getElementById('mapb');if(mb)mb.hidden=sh}try{ret_show(sh)}catch(e){}try{dc_show(sh)}catch(e){}}
 
 let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
 // Wake audio inside a tap: create/resume the context, and ask iOS to play even with the silent switch on.
@@ -981,7 +981,7 @@ function retoHoy(){const d=Math.floor((Date.now()-4*3600e3)/864e5),hs=n=>{const 
   if(ty===3){const n=6+(hs(d*5.9)*3|0);return{m,ty,n,txt:'Come '+n+' frutas en '+MAPN[m]+' en Hard'}}
   if(ty===2){const n=20+(hs(d*3.3)*3|0)*5;return{m,ty,n,txt:'Llega a '+n+' pts en '+MAPN[m]+' en Huracán'}}
   const n=30+(hs(d*4.7)*4|0)*5;return{m,ty,n,txt:'Llega a '+n+' pts en '+MAPN[m]+' en Medium+'}}
-function racha(){const s=PG.streak;return s.last===prDay()||s.last===prDay(-1)?s.n:0}
+function racha(){try{return ret_racha().n}catch(e){const s=PG.streak;return s.last===prDay()||s.last===prDay(-1)?s.n:0}} // ret_: racha amable
 function retoState(){if(PG.reto.day!==prDay())PG.reto={day:prDay(),done:false,best:0};return PG.reto}
 // the album: five things to spot on each map, found when Guayaba notices them
 const ALB={luquillo:[['lqyunque','⛰️','El Yunque desde la playa',()=>cbSaid.lqyunque],['lqkioskos','🏖️','Los Kioskos de Luquillo',()=>cbSaid.lqcartel],['lqtorre','💗','La torre rosada',()=>cbSaid.lqtorre],['lq773','🍦','773 Ice Cream de noche',()=>lqOn.helado&&nightW()>.5],['lqalcaldia','🏛️','La Alcaldía rosada',()=>lqOn.alcaldia&&nightW()>.5],['lqguagua','🚌','La guagua escolar',()=>cbSaid.lqguagua],['lqpared','🏄','Las rocas de La Pared',()=>cbSaid.lqpared],['lqnavidad','🎄','Luquillo en Navidad',()=>lqN&&!!lqOn.plaza],['lqtinglar','🐢','El tinglar',()=>cbSaid.egglqtinglar],['lqcangrejo','🦀','El cangrejo',()=>cbSaid.egglqcangrejo]],lares:[['lrletras','🔠','Las letras de LARES',()=>cbSaid.lrletras],['lrtetita','🍦','La Tetita Lareña',()=>cbSaid.lrkioskos],['lrheladeria','🍨','Heladería Lares',()=>cbSaid.lrheladeria],['lrgrito','🍧','Heladería El Grito',()=>cbSaid.lrelgrito],['lrbetances','⛪','Betances frente a San José',()=>cbSaid.lriglesia],['lrobelisco','🌳','El obelisco y el tamarindo',()=>cbSaid.lrobelisco],['lrfeliciano','🎸','Plaza José Feliciano',()=>cbSaid.lrfeliciano],['lrcafe','☕','La hacienda de café',()=>cbSaid.lrhacienda],['lrguaraguao','🦅','El guaraguao',()=>cbSaid.egglrguaraguao],['lrcarrito','🍨','El carrito de helado',()=>cbSaid.egglrcarrito]],cayey:[['asuncion','⛪','La Asunción, azul y blanca',()=>cbSaid.cayiglesia],['carrusel','🎠','El carrusel de la plaza',()=>cbSaid.caycarrusel],['frade','🎨','Ramón Frade pintando',()=>cbSaid.cayfrade],['totems','🗿','Guavate Cultural',()=>cbSaid.caycultural],['lechon','🐷','Lechón en la vara',()=>cbSaid.caydoctor],['jibaro','👨‍👩‍👦','El Jíbaro (que vive en Salinas)',()=>cbSaid.cayjibaro],['tetas','⛰️','Las Tetas de Cayey',()=>cbSaid.caytetas],['sanpedrito','🐦','El San Pedrito',()=>cbSaid.eggsanpedrito],['neblina','🌫️','La neblina de Cayey',()=>cbSaid.eggneblina]],sabanera:[['portico','🏛️','El pórtico de la entrada',()=>cbSaid.sbportico],['luca','🐶','Lucas de paseo',()=>cbSaid.sbpocito||cbSaid.sbluca],['chimenea','🧱','La chimenea de la hacienda',()=>cbSaid.sbhacienda],['letras','✂️','SABANERA DEL RÍO en grama',()=>cbSaid.sbletras],['stormy','🐈‍⬛','Stormi, la persa',()=>cbSaid.sbstormy],['mushu','🐈','Mushu en el techo',()=>cbSaid.sbmushu],['titi','🐕','El perro de Titi',()=>cbSaid.sbtiti],['piscinatiti','🏊‍♀️','La piscina de Titi',()=>cbSaid.sbtiticasa],['flamboyan','🌺','El flamboyán',()=>cbSaid.sbflamboyan],['coqui','🐸','El coquí cantor',()=>cbSaid.eggcoqui],['gallosb','🐓','El gallo de la urba',()=>cbSaid.egggallosb]],yunque:[['zumbador','🐦','Zumbador',()=>zbSaid],['mucaro','🦉','Múcaro de noche',()=>mcSaid],['boa','🐍','La boa',()=>boaSaid],['aviario','🏠','El aviario donde nací',()=>avSaid],['apagonyq','🔦','Apagón en El Yunque',()=>blk>0],['guaraguao','🦅','El guaraguao',()=>cbSaid.eggguaraguao],['mangosta','🐾','La mangosta',()=>cbSaid.eggmangosta]],
@@ -2130,11 +2130,11 @@ let banners=[],frCount=0,dorGame=false,dorDone=false;
 function banner(s){banners.push({s,l:170});try{tone(784,1046,.12,.05,'triangle');tone(1046,1568,.16,.04,'triangle',.1)}catch(e){}}
 function gotAlb(id,e,n){if(PG.alb[id])return;PG.alb[id]=1;pgSave();banner(e+' ¡Nuevo en el álbum! '+n);try{id3Alb(id)}catch(er){}medCheck()}
 function medCheck(){for(const[id,e,n,,f]of MEDALS)if(!PG.med[id]){let ok=false;try{ok=f()}catch(er){}if(ok){PG.med[id]=1;pgSave();banner(e+' ¡Medalla! '+n)}}}
-function progStart(){id1Start();id2Start();id3Start();try{updStart()}catch(e){}frCount=0;dorDone=false;dorGame=Math.random()<1/25;if(!PG.maps[place]){PG.maps[place]=1;pgSave()}}
-function progStep(){if(st!=='play')return;const R=retoState(),r=retoHoy();
+function progStart(){id1Start();id2Start();id3Start();try{updStart()}catch(e){}frCount=0;dorDone=false;dorGame=Math.random()<1/25;if(!PG.maps[place]){PG.maps[place]=1;pgSave()}try{ret_start()}catch(e){}}
+function progStep(){if(st!=='play')return;try{ret_step()}catch(e){}const R=retoState(),r=retoHoy();
   if(!R.done&&place===r.m){const v=r.ty===1||r.ty===3?frCount:score,ok=r.ty===3?mode==='hard':r.ty===2?mode==='hurricane':mode!=='easy';if(ok&&v>R.best){R.best=v}
-    if(ok&&v>=r.n){R.done=true;const S=PG.streak,yd=prDay(-1);S.n=S.last===yd?S.n+1:S.last===prDay()?S.n:1;S.last=prDay();S.total=(S.total||0)+1;pgSave();banner('🔥 ¡Reto del día cumplido! Racha: '+S.n);
-      say(['¡Reto del día, check! 🔥 Nos vemos mañana','¡Cumplí el reto! Racha de '+S.n+' 🔥'],140)}}
+    if(ok&&v>=r.n){R.done=true;const S=PG.streak,yd=prDay(-1);S.n=S.last===yd?S.n+1:S.last===prDay()?S.n:1;S.last=prDay();S.total=(S.total||0)+1;pgSave();banner('🔥 ¡Reto del día cumplido! Racha: '+racha());
+      say(['¡Reto del día, check! 🔥 Nos vemos mañana','¡Cumplí el reto! Racha de '+racha()+' 🔥'],140)}}
   if(t%12===0){for(const[id,e,n,f]of ALB[place]||[]){if(!PG.alb[id]){let ok=false;try{ok=f()}catch(er){}if(ok)gotAlb(id,e,n)}}}
   if(t%30===0)medCheck()}
 // ══ id1_: the owner's voted ideas (Dec 2026). Hatillo's Máscaras + the inocentada (Dec 28), the coquito power (Navidad),
@@ -3233,7 +3233,7 @@ addEventListener('keydown',e=>{if(e.code==='ArrowRight')VW.o+=12;if(e.code==='Ar
 function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length],r:Math.random()*2+1.5,f:1})}}
 function die(){takeSnap();st='over';t=0;sX=0;oX=0;shake=14;flash=1;squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(lnCrash(place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:place==='ponce'?crashPC:place==='rincon'?crashRN:place==='distrito'?crashDT:place==='mayaguez'?crashMZ:place==='arecibo'?crashAE:place==='sabanera'?crashSB:place==='luquillo'?crashLQ:place==='cayey'?crashCAY:place==='lares'?crashLR:crashYQ),9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best;try{paintOf()}catch(e){}}
-  submitScore(score);progDie();countGame();lnSave();
+  submitScore(score);progDie();try{ret_over(nb)}catch(e){}countGame();lnSave();
   ov.classList.remove('off');show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?pickS(['¡Ay, bendito!','Doña Guayaba se jodió']):pickS(LN_TITLE)),'Score '+score+'  ·  Récord '+best,fact());try{evtOver(nb)}catch(e){}}
 
 function step(){
@@ -4443,7 +4443,7 @@ const crashSB=crashLines.filter(s=>!/palma/i.test(s)).concat(['¡Me di con el po
 let cayOn={},cayN=false,cayNW=0;
 // [x in the strip, width on screen, key, draw, scale]. The stops are drawn 1.2–1.45x (so they read big, like Ponce or Rincón); the people in
 // them stay life size. Between stops there's always a stretch of street: casitas, the colmado, the panadería, parked cars, vendors, people.
-const CAYP=9379,CAYTOWN=4602,CAYGUA=7808,CAYLAY=[
+const CAYP=9795,CAYTOWN=4622,CAYGUA=8148,CAYLAY=[
   [0,   360,'letras',   (px,by)=>cayLetras(px,by),1.2],    // the white CAYEY letters on the loma, over the foggy valley
   [360, 230,'barrio1',  (px,by)=>cayBarrio(px,by,1),1],     // casitas de cemento (the little triangle on top), a parked car
   [590, 247,'violeta',  (px,by)=>cayVioleta(px,by),1.45],  // the neoclassical casona lit violet at night
@@ -4459,19 +4459,19 @@ const CAYP=9379,CAYTOWN=4602,CAYGUA=7808,CAYLAY=[
   [3732, 200,'barrio2',  (px,by)=>cayBarrio(px,by,2),1],
   [3932, 420,'concha',   (px,by)=>cayConcha(px,by),1.4],    // the white concha acústica with the mural; in December the white nativity on its red base
   [4352, 250,'barrio3',  (px,by)=>cayBarrio(px,by,3),1],     // the panadería, a casita, El Piragüero Alegre
-  [4602, 364,'pr52',     (px,by)=>cayPR52(px,by),1.3],      // off PR-52 at Salida 32: bambú, helechos gigantes, neblina
-  [4966, 392,'cultural', (px,by)=>cayCultural(px,by),1.4],  // Guavate Cultural: three Taíno columns over the painted flag on its yellow base, the hands, GUAVATE
-  [5358, 218,'mural',    (px,by)=>cayMural(px,by),1.45],    // the GUAVATE mural (yellow letters, the pig, the giant pink amapola)
-  [5576, 392,'pinos',    (px,by)=>cayPinos(px,by),1.45],    // Lechonera Los Pinos
-  [5968, 140,'kioskos',  (px,by)=>cayKioskos(px,by),1],      // a frituras kiosk with its line of people
-  [6108, 377,'rancho',   (px,by)=>cayRancho(px,by),1.45],   // El Rancho Original
-  [6485, 348,'amigos',   (px,by)=>cayAmigos(px,by),1.45],   // Lechonera Los Amigos
-  [6833, 336,'mojito',   (px,by)=>cayMojito(px,by),1.4],    // Lechonera El Mojito
-  [7169, 334,'casita',   (px,by)=>cayCasita(px,by),1.45],   // La Casita Guavate
-  [7503, 305,'doctor',   (px,by)=>cayDoctor(px,by),1.45],   // Doctor Lechón
-  [7808, 416,'autopista',(px,by)=>cayAutopista(px,by),1.3], // back on PR-52: the road cut and the blue MONUMENTO AL JÍBARO sign
-  [8224, 648,'jibaro',   (px,by)=>cayJibaro(px,by),1.35],   // the Monumento al Jíbaro Puertorriqueño (Las Tetas rise far behind)
-  [8872, 507,'descanso', (px,by)=>cayDescanso(px,by),1.3],  // the rest area: the red flamboyán, a gazebo, picnic tables, the frituras truck
+  [4622, 410,'pr52',     (px,by)=>cayPR52(px,by),1.3],      // off PR-52 at Salida 32: bambú, helechos gigantes, neblina
+  [5050, 392,'cultural', (px,by)=>cayCultural(px,by),1.4],  // Guavate Cultural: three Taíno columns over the painted flag on its yellow base, the hands, GUAVATE
+  [5447, 218,'mural',    (px,by)=>cayMural(px,by),1.45],    // the GUAVATE mural (yellow letters, the pig, the giant pink amapola)
+  [5690, 392,'pinos',    (px,by)=>cayPinos(px,by),1.45],    // Lechonera Los Pinos
+  [6103, 190,'kioskos',  (px,by)=>cayKioskos(px,by),1],      // a frituras kiosk with its line of people
+  [6293, 377,'rancho',   (px,by)=>cayRancho(px,by),1.45],   // El Rancho Original
+  [6673, 348,'amigos',   (px,by)=>cayAmigos(px,by),1.45],   // Lechonera Los Amigos
+  [7071, 336,'mojito',   (px,by)=>cayMojito(px,by),1.4],    // Lechonera El Mojito
+  [7452, 334,'casita',   (px,by)=>cayCasita(px,by),1.45],   // La Casita Guavate
+  [7794, 305,'doctor',   (px,by)=>cayDoctor(px,by),1.45],   // Doctor Lechón
+  [8148, 416,'autopista',(px,by)=>cayAutopista(px,by),1.3], // back on PR-52: the road cut and the blue MONUMENTO AL JÍBARO sign
+  [8578, 648,'jibaro',   (px,by)=>cayJibaro(px,by),1.35],   // the Monumento al Jíbaro Puertorriqueño (Las Tetas rise far behind)
+  [9249, 507,'descanso', (px,by)=>cayDescanso(px,by),1.3],  // the rest area: the red flamboyán, a gazebo, picnic tables, the frituras truck
 ];
 // the back row: casitas, trees, palms and bamboo standing behind the stops all along the strip, so the street is never empty
 let CAYROW=null;const cayRowMake=(()=>{const R=[];let u=-10,k=0;while(u<CAYP){const h=hash(k*3.7+1.1),h2=hash(k*5.3+2.2);let w,kind;
@@ -4584,7 +4584,7 @@ function cayRainbow(off){if(raining!==cayRbP){if(cayRbP&&!raining&&mode!=='hurri
   const cx=W*.5+40-(off-cayRbO)*.06,cy=480;x.save();x.globalAlpha=a;x.drawImage(cayRbC,cx-R-10,cy-R-10,2*R+20,R-80);x.restore();if(a>.08)cayOn.arcoiris=true}
 // ---- camping on the mountaintop (her photos 09 and 20: a grassy peak with little dome tents in every colour, the PR flag on a tall pole,
 // someone looking out over the valley). It stands in the near-hill layer between the town and Guavate; at night the tents glow from inside.
-const CAYCAMP=5260,CAYTENT=[[-66,12,'#3f8fe0',0,'#b4dcff'],[-52,11,'#eceeea',0,'#fff2cc'],[-38,12,'#e84a50',0,'#ffa894'],[-6,13,'#5fbf4a',0,'#c4f090'],[10,11,'#f2c93a',0,'#ffe48c'],[25,12,'#43a4f0',0,'#b4dcff'],[40,11,'#eceeea','#e84a50','#fff2cc'],[68,10,'#5fbf4a',0,'#c4f090']];
+const CAYCAMP=5344,CAYTENT=[[-66,12,'#3f8fe0',0,'#b4dcff'],[-52,11,'#eceeea',0,'#fff2cc'],[-38,12,'#e84a50',0,'#ffa894'],[-6,13,'#5fbf4a',0,'#c4f090'],[10,11,'#f2c93a',0,'#ffe48c'],[25,12,'#43a4f0',0,'#b4dcff'],[40,11,'#eceeea','#e84a50','#fff2cc'],[68,10,'#5fbf4a',0,'#c4f090']];
 function cayCampY(dx){return 316+100*Math.pow(Math.abs(dx)/(dx<0?172:194),2.4)}
 function cayCamp(off){const o=off*1.6,u=wrap(CAYCAMP-o+W*.5+1600,CAYP)-W*.5-1600,cx=W*.5+(u-W*.5)*.2125;if(cx<-210||cx>W+210)return;
   const pk=()=>{x.moveTo(cx-200,440);for(let d=-172;d<=194;d+=6)x.lineTo(cx+d,cayCampY(d));x.lineTo(cx+200,440);x.closePath()};
@@ -4642,7 +4642,7 @@ function cayFar(off){const fk=cayFogK(),dw=duskV()*(1-nightW());cayRainbow(off);
   {const o=off*.7;x.fillStyle='#6aae4c';x.beginPath();x.moveTo(-20,500);for(let sx=-20;sx<=W+20;sx+=8)x.lineTo(sx,474+Math.sin((sx+o)/80)*3);x.lineTo(W+20,500);x.fill()}}
 // Las Tetas de Cayey (Cerro Las Tetas, in Salinas): two steep rocky peaks with grey rock faces and an antenna, often wrapped in cloud,
 // glowing at sunset. They only rise behind the Jíbaro: their screen x follows the monument's place in the strip, slowly (they're far).
-function cayTetas(off,dw){const o=off*1.6,u=wrap(8561-o+W*.5+1000,CAYP)-W*.5-1000,cx=W*.5+(u-W*.5)*.3;if(cx<-160||cx>W+160)return;
+function cayTetas(off,dw){const o=off*1.6,u=wrap(8915-o+W*.5+1000,CAYP)-W*.5-1000,cx=W*.5+(u-W*.5)*.3;if(cx<-160||cx>W+160)return;
   // (v3) the two peaks are rocky and a bit pointed (her photos): green slopes climb up the rock in tongues, the rock has a lit and a shaded side
   const B=372,knob=(kx,top,r)=>{x.lineTo(kx-r*1.25,B-50);x.bezierCurveTo(kx-r*1.05,top+r*1.15,kx-r*.5,top+r*.15,kx-r*.12,top);x.lineTo(kx+r*.14,top+.4);x.bezierCurveTo(kx+r*.62,top+r*.3,kx+r*1.1,top+r*1.05,kx+r*1.3,B-48)},K=[[cx-24,B-106,22],[cx+26,B-100,24]];
   // the green mountain under them
@@ -5418,7 +5418,7 @@ function cayAmigos(px,by){const G=by-4,x0=px+10,w=200,top=G-54;
     nlLit(()=>{x.fillStyle='rgba(255,220,150,.4)';x.fillRect(sx,sy,34,20);tx()})}
   cayU(px+56,G+4,(a,b)=>sbCar(a,b,'#c8202a',1));cayP(px+178,G,6,1,1,1);cayP(px+150,G-.5,15,0,1)}
 // ---- 16) Lechonera El Mojito
-function cayMojito(px,by){const G=by-4,x0=px+20,w=128,h=80,top=G-h,tx0=x0+w,tw=84;sbBambu(px+8,G,90,41,1);sbBambu(px+236,G,84,42,1);
+function cayMojito(px,by){const G=by-4,x0=px+20,w=128,h=80,top=G-h,tx0=x0+w,tw=84;sbBambu(px+26,G,76,41,1);sbBambu(px+214,G,74,42,1);
   // the salmon two-storey building with the flat roof overhang (her photos)
   nlBox(x0,top,w,h,'#f0a88a');x.fillStyle='#f6f2ea';x.fillRect(x0-6,top-6,w+12,6);x.fillStyle='#e0987a';x.fillRect(x0,top,w,2);x.fillStyle='#e8987a';x.fillRect(x0+w-4,top,4,h);
   x.fillStyle='#d8d2c6';x.fillRect(x0-6,top-1.2,w+12,1.2);
@@ -8430,7 +8430,7 @@ function sjLights(nw,off){if(nw<.05)return;
   x.restore()}
 // ---- Caguas: the Valle del Turabo, Plaza Palmer and the paseo ----
 const XMAS=(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();return m===11||(m===10&&dd>=20)||(m===0&&dd<=15)})();
-let cg8On='',cg8Said=-1;const CGLM={1:90,4:96,7:170,10:110,13:96,16:86,19:100,22:84,25:74,27:96,32:80,35:128},CGB=['#9fcfe8','#cdbde3','#f4dd8e','#f4efe4','#b9e0c8','#f2b8a0','#c4402f'];
+let cg8On='',cg8Said=-1;const CGLM={1:100,4:108,7:230,10:120,13:112,16:100,19:124,22:104,25:86,27:108,32:96,35:142},CGB=['#9fcfe8','#cdbde3','#f4dd8e','#f4efe4','#b9e0c8','#f2b8a0','#c4402f'];
 const SAIL=['#2b6fc4','#4fa3e0','#1f4f9a','#3fb7c4','#2b6fc4'],SAIL2=['#eaf3fb','#bfe3f2','#ffffff','#d6ecf7'];
 const CGS=['Calle Padial','Calle Ruiz Belvis','Calle Acosta','Calle Muñoz Rivera','Calle Gautier Benítez'];
 const CGBIZ=['PANADERÍA','FARMACIA','BARBERÍA','COLMADO','REPOSTERÍA','FERRETERÍA','LAVANDERÍA','FRITURAS','RAMEN'];
@@ -8764,7 +8764,7 @@ function estrellaX(off){return wrap(260-off*.45,1080)-120}
 function cmClip(){if(cmX===null)return;x.beginPath();x.rect(-50,-50,W+100,H+100);x.rect(cmX-48*CGR_K,GROUND-74*CGR_K,96*CGR_K,74*CGR_K);x.clip('evenodd')}
 function cgSkyline(o,lit){const P=CGP;if(!lit){cg8On='';cmOn=false;mlOn=false;wiOn=false;cmX=null;inOn=false}for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);let px=x0;for(let i=0;i<CGN;i++){const lm=CGLM[i],tree=!lm&&i%4===2,w=cgW(i),h=34+hash(i+60)*48|0,top=500-h;
     if(px+w>-30&&px<W+30){
-      if(lm){if(!lit){cgR_SKT.push([px,w,390]);(i===1?bellasArtes:i===4?catedralCG:i===7?((a,b)=>{catalinas(a+25,b);const ix=a-56;x.save();x.translate(ix,b);x.scale(.6,.6);x.translate(-ix,-b);x.fillStyle='#7aa84a';x.beginPath();x.ellipse(ix,b-1,52,7,0,0,7);x.fill();india(ix,b);x.restore();if(ix>50&&ix<W-50)inOn=true}):i===10?alcaldia:i===16?museoArte:i===19?plazaCentro:i===27?cimatec:i===32?criollo:i===13?almacen:i===25?rojoEsq:i===35?vergAzotea:gobierno)(px+w/2,500);if((i===13||i===35)&&px+w/2>60&&px+w/2<W-60)cg8On=i===13?'alm':'verg';gcg_skR(i,px+w/2);if(i===27){cmX=px+w/2;if(px+w/2>60&&px+w/2<W-60)cmOn=true}if((i===10||i===22)&&px+w/2>70&&px+w/2<W-70)wiOn=true;if((i===7||i===19)&&px+w/2>70&&px+w/2<W-70)mlOn=true}else cgLmLit(i,px+w/2)}
+      if(lm){if(!lit){cgR_SKT.push([px,w,390]);(i===1?bellasArtes:i===4?catedralCG:i===7?((a,b)=>{catalinas(a+40,b);const ix=a-80;x.save();x.translate(ix,b);x.scale(.6,.6);x.translate(-ix,-b);x.fillStyle='#7aa84a';x.beginPath();x.ellipse(ix,b-1,52,7,0,0,7);x.fill();india(ix,b);x.restore();if(ix>50&&ix<W-50)inOn=true}):i===10?alcaldia:i===16?museoArte:i===19?plazaCentro:i===27?cimatec:i===32?criollo:i===13?almacen:i===25?rojoEsq:i===35?vergAzotea:gobierno)(px+w/2,500);if((i===13||i===35)&&px+w/2>60&&px+w/2<W-60)cg8On=i===13?'alm':'verg';gcg_skR(i,px+w/2);if(i===27){cmX=px+w/2;if(px+w/2>60&&px+w/2<W-60)cmOn=true}if((i===10||i===22)&&px+w/2>70&&px+w/2<W-70)wiOn=true;if((i===7||i===19)&&px+w/2>70&&px+w/2<W-70)mlOn=true}else cgLmLit(i,px+w/2)}
       else if(tree){if(!lit){cgR_tree(i,px,w);cgR_SKT.push([px,w,i%8===6?400:432])}}
       else cgR_casa(i,px,w,lit)}
     px+=w+2}}}
@@ -9079,7 +9079,7 @@ function cgLmLit(i,cx){x.fillStyle='#ffd98a';if(i===4){x.beginPath();x.arc(cx,43
   else if(i===10){const L=cx-55,bw=110/8;for(let k=0;k<8;k++)if(hash(k+11)<.6)x.fillRect(L+k*bw+bw/2-3.5,445,7,14);if(XMAS)alcXmas(cx)}
   else if(i===16){for(let k=0;k<4;k++)if(hash(k+5)<.6)x.fillRect(cx-35+k*21,450,12,13)}
   else if(i===1){spr('vit',-6,440,52,62,()=>{x.save();x.shadowColor='#ffd98a';x.shadowBlur=6;for(let r=0;r<3;r++)for(let k=0;k<3;k++)vitral(1+k*13,451+r*16,10,12,r*3+k,1);x.restore()},cx)}
-  else if(i===7){cx+=25;x.save();x.translate(cx,500);x.scale(1.35,1.35);x.translate(-cx,-500);x.fillRect(cx-10,483,22,17);x.fillStyle='#9fb4ff';for(const sx of[cx-20,cx+20]){x.beginPath();x.arc(sx,458,2.4,0,7);x.fill()}x.restore()}
+  else if(i===7){cx+=40;x.save();x.translate(cx,500);x.scale(1.35,1.35);x.translate(-cx,-500);x.fillRect(cx-10,483,22,17);x.fillStyle='#9fb4ff';for(const sx of[cx-20,cx+20]){x.beginPath();x.arc(sx,458,2.4,0,7);x.fill()}x.restore()}
   else if(i===19){x.fillRect(cx-11,485,22,15);x.save();x.globalAlpha*=.55;x.fillStyle='#bff0e6';x.fillRect(cx-36,448,22,22);x.fillRect(cx+14,448,22,22);x.restore();spr('pcTxt',-32,428,64,38,()=>{x.save();x.fillStyle='#ff4a52';x.shadowColor='#ff3040';x.shadowBlur=8;x.font='italic 700 8px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Plaza',1,440);x.fillText('Centro',-1,454);x.restore()},cx)}
   else if(i===27){const L=cx-46;x.beginPath();x.roundRect(L+31,442,13,18,[6.5,6.5,0,0]);x.fill();x.fillRect(L+2,469,26,7);x.fillRect(L+33,477,4,22);x.fillRect(L+38,477,4,22);for(let k=0;k<3;k++){const wx=L+51+k*12.5;if(hash(k+40)<.7){x.beginPath();x.roundRect(wx,452,8,12,[4,4,0,0]);x.fill()}if(hash(k+44)<.6)x.fillRect(wx,465,8,16)}x.strokeStyle='#e8e2d0';x.lineWidth=.5;x.beginPath();x.moveTo(L+37.5,442);x.lineTo(L+37.5,460);x.moveTo(L+31,451);x.lineTo(L+44,451);for(let k=1;k<4;k++){x.moveTo(L+2+k*6.5,469);x.lineTo(L+2+k*6.5,476)}for(let k=0;k<3;k++){const wx=L+51+k*12.5;x.moveTo(wx+4,454);x.lineTo(wx+4,481);x.moveTo(wx,473);x.lineTo(wx+8,473)}x.stroke()}
   else if(i===13||i===25||i===35)cg8_lit(i,cx)
@@ -21590,8 +21590,8 @@ PL.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.p;if
 // the daily challenge pill and the album
 const RT=document.getElementById('reto'),AB=document.getElementById('albb'),AL=document.getElementById('alb');
 function paintReto(){const r=retoHoy(),R=retoState(),n=racha();RT.classList.toggle('done',R.done);
-  RT.textContent=R.done?'✅ ¡Reto de hoy cumplido! · 🔥 '+n+(n===1?' día':' días')+' · vuelve mañana':'🔥 '+n+' · Reto del día: '+r.txt+(R.best?' · llevas '+Math.min(R.best,r.n)+'/'+r.n:'');
-  AB.textContent='📖 '+albCount()+'/'+ALBN}
+  RT.textContent=R.done?'✅ ¡Reto de hoy cumplido! · 🔥 '+n+(n===1?' día':' días')+' · vuelve mañana':(n?'🔥 '+n+(n===1?' día':' días')+' · ':'')+'Reto del día: '+r.txt+(R.best?' · llevas '+Math.min(R.best,r.n)+'/'+r.n:'');
+  AB.textContent='📖 '+albCount()+'/'+ALBN;try{ret_paint()}catch(e){}}
 paintReto();setInterval(()=>{if(!ov.classList.contains('off'))paintReto()},1500);
 for(const el of[RT,AB])el.addEventListener('pointerdown',e=>e.stopPropagation());
 RT.addEventListener('click',()=>{if(st==='play')return;paintReto();RT.blur()});
@@ -21627,6 +21627,268 @@ const CDf=document.getElementById('card'),folFit=()=>{if(ov.classList.contains('
   const hit=f.left<c.right-2&&f.right>c.left+2&&f.top<c.bottom-2&&f.bottom>c.top+2;FO.style.visibility=hit?'hidden':''};
 try{const ro=new ResizeObserver(folFit);ro.observe(CDf);ro.observe(ov)}catch(er){addEventListener('resize',folFit)}
 new MutationObserver(folFit).observe(ov,{attributes:true,attributeFilter:['class']})}
+// ══ ret_: que la gente vuelva porque le gusta (23 dic 2026, las ideas de retención que Stassi aprobó). Todo vive en este teléfono
+// (localStorage 'cotorraRet'), sin tablas nuevas. Los días van en hora de PR (UTC-4) con nv_date() (las pruebas cambian la fecha con
+// window.nvDate). Sin trampas: nada de urgencia falsa, la racha perdona 1 día por semana y nunca regaña, y el mapa destacado no da
+// ventaja en el juego (el leaderboard es de todos).
+//   1. ret_casi*  «casi» de verdad en el game over: a 1–3 del récord, de un outfit, de una medalla o de un reto (nunca inventado)
+//   2. ret_racha* racha amable: días jugados, con 1 día de perdón por semana; hitos a los 3, 7, 14 y 30 días
+//   3. ret_retos* 3 retos chiquitos del día (fácil, medio, difícil), iguales pa' todo el mundo (la semilla es solo la fecha de PR)
+//   4. ret_dest*  mapa destacado que cambia cada 3 días: etiqueta en el mapa, confeti y frase al hacer tu récord ahí
+//   5. ret_pana*  «Reta a un pana»: texto estilo Wordle con el link ?reto=<mapa>-<pts>; quien lo abre ve el reto en el inicio
+//   6. ret_pvp*   pueblo vs pueblo: apagado (RET_PVP=false) hasta que Supabase tenga la tabla (ver SUPABASE_PVP.md). Apagado no llama a nada.
+const RET_PVP=false;
+const ret_pvpUI=()=>RET_PVP||!!window.__retPVPui; // __retPVPui: solo pa' las fotos de prueba (enseña el UI, nunca llama al servidor)
+let RET={days:{},cel:'',cub:'',rd:{day:'',done:[0,0,0],best:[0,0,0],games:0,maps:{}},mb:{},pana:null,pueblo:'',alb1:''};
+try{const v=JSON.parse(localStorage.getItem('cotorraRet')||'null');if(v&&typeof v==='object')RET={...RET,...v}}catch(e){}
+const ret_save=()=>{try{const v=JSON.parse(localStorage.getItem('cotorraRet')||'null');if(v&&v.days)RET.days={...v.days,...RET.days};localStorage.setItem('cotorraRet',JSON.stringify(RET))}catch(e){}};
+const ret_dn=(o=0)=>Math.floor((nv_date().getTime()-4*3600e3)/864e5)+o; // número del día en PR (0 = jueves 1 de enero de 1970)
+const ret_ds=n=>new Date(n*864e5).toISOString().slice(0,10);
+const ret_hs=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+const ret_mn=m=>MAPN[m]||m;
+const ret_em=m=>{const b=document.querySelector('#pl [data-p="'+m+'"] b');return b?b.textContent:'📍'};
+const RET_WD=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const ret_wd=n=>RET_WD[(n+4)%7];
+let ret_g={night:0}; // lo de esta partida
+// confeti arriba, por encima de la tarjeta (sale de tres puntos pa' que se vea aunque la tarjeta tape el medio)
+const ret_confeti=()=>{for(const cx of[W*.18,W*.5,W*.82])burst(cx,H*.1,26,['#ff8fc0','#ffc23d','#3fbf4a','#6cc0ee','#e8343a','#fff'],3.6)};
+
+// ---- 2. racha amable: cuenta los días que jugaste. Si faltas UN día, Guayaba te lo cubre (una vez por semana, lunes a domingo).
+const ret_played=d=>!!(RET.days[d]||(typeof ID1==='object'&&ID1.days&&ID1.days[d]));
+const ret_wk=n=>Math.floor((n+3)/7); // semanas de lunes a domingo
+function ret_racha(){const T=ret_dn(),used={},cov=[];let n=0,d=ret_played(ret_ds(T))?T:T-1; // si hoy no has jugado todavía, cuenta hasta ayer
+  for(let k=0;k<800;k++,d--){if(ret_played(ret_ds(d))){n++;continue}
+    const w=ret_wk(d);if((n>0||d===T-1)&&!used[w]&&ret_played(ret_ds(d-1))){used[w]=1;cov.push(d);continue}break}
+  return{n,cov}}
+const RET_MS={3:['¡3 días seguidos volando! Esto ya es un vicio sano 🔥','¡Tres días! Ya me estoy poniendo en shape 💪🔥'],
+  7:['¡Una semana entera volando! Me merezco un pastelillo 🥟🔥','¡7 días! Ya los coquíes me saludan por nombre 🐸🔥'],
+  14:['¡14 días! Dos semanas y ni un calambre en las alas 🪶🔥','¡Dos semanas volando! Ya soy parte del paisaje 🌴🔥'],
+  30:['¡30 días! Esto merece un lechón en Guavate 🐷🎉','¡Un mes entero! Que me hagan un mural en Santurce 🎨🔥']};
+
+// ---- 3. retos chiquitos del día: uno fácil, uno medio y uno difícil. Iguales pa' todos: la semilla es el día de PR, nada más.
+const RET_POOL=[
+  [m=>({k:'games',n:3,txt:'Juega 3 partidas hoy'}),m=>({k:'fr',n:3,txt:'Coge 3 frutas en una partida'}),m=>({k:'pts',m,n:5,txt:'Haz 5 pts en '+ret_mn(m)}),m=>({k:'map',m,txt:'Date una vuelta por '+ret_mn(m)})],
+  [m=>({k:'pts',m,n:12,txt:'Haz 12 pts en '+ret_mn(m)}),m=>({k:'fr',n:6,txt:'Coge 6 frutas en una partida'}),m=>({k:'maps',n:3,txt:'Vuela en 3 mapas distintos hoy'}),m=>({k:'night',txt:'Vuela de noche 🌙'}),m=>({k:'pts',md:'hard',n:8,txt:'Haz 8 pts en Hard'})],
+  [m=>({k:'pts',m,n:25,txt:'Haz 25 pts en '+ret_mn(m)}),m=>({k:'fr',n:10,txt:'Coge 10 frutas en una partida'}),m=>({k:'pts',md:'hurricane',n:12,txt:'Haz 12 pts en Huracán'}),m=>({k:'pts',n:40,txt:'Haz 40 pts en cualquier mapa'}),m=>({k:'maps',n:5,txt:'Vuela en 5 mapas distintos hoy'})]];
+const RET_TIER=['fácil','medio','difícil'];
+function ret_retos(dn){dn=dn??ret_dn();const ms=new Set(),ks=new Set(),out=[];
+  for(let i=0;i<3;i++){const P=RET_POOL[i];let j=Math.floor(ret_hs(dn*3.17+i*11.3)*MAPS.length);while(ms.has(MAPS[j]))j=(j+1)%MAPS.length;
+    let a=Math.floor(ret_hs(dn*5.41+i*7.7)*P.length),r=P[a](MAPS[j]);for(let q=0;q<P.length&&ks.has(r.k);q++){a=(a+1)%P.length;r=P[a](MAPS[j])}
+    if(r.m)ms.add(r.m);ks.add(r.k);r.i=i;r.n=r.n||1;out.push(r)}return out}
+function ret_rd(){const d=ret_ds(ret_dn());if(RET.rd.day!==d)RET.rd={day:d,done:[0,0,0],best:[0,0,0],games:0,maps:{}};return RET.rd}
+function ret_val(r,R){switch(r.k){case'games':return R.games;case'maps':return Object.keys(R.maps).length;case'map':return R.maps[r.m]?1:0;
+  case'fr':return frCount;case'night':return ret_g.night?1:0;case'pts':return(!r.m||place===r.m)&&(!r.md||mode===r.md)?score:0}return 0}
+function ret_check(){const R=ret_rd(),L=ret_retos();let nw=0,ch=0;
+  L.forEach((r,i)=>{if(R.done[i])return;const v=Math.min(ret_val(r,R),r.n);if(v>R.best[i]){R.best[i]=v;ch=1}if(v>=r.n){R.done[i]=1;nw++;banner('🎯 ¡Reto de hoy! '+r.txt+' ✅')}});
+  if(ch||nw)ret_save();if(nw&&R.done.every(Boolean)){ret_confeti();banner('🎉 ¡Los 3 retos de hoy, check!');
+    say(['¡Los 3 retos de hoy, check! Soy la jefa del cielo 🎯🎉','¡Tres de tres! Mañana salen nuevos, ¿oíste? 🎯💚','¡Completé los retos! Que alguien me traiga un coquito 🥥🎉'],170)}
+  if(nw)ret_paint()}
+
+// ---- 4. mapa destacado: cambia cada 3 días; una vuelta revuelta de todos los mapas, sin repetir el mismo dos veces seguidas
+function ret_perm(c){const a=MAPS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(ret_hs(c*9.73+i*1.31)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ret_dest(dn){dn=dn??ret_dn();const p=Math.floor(dn/3),N=MAPS.length,c=Math.floor(p/N),k=p-c*N,a=ret_perm(c);
+  if(a[0]===ret_perm(c-1)[N-1])[a[0],a[1]]=[a[1],a[0]];return a[k]}
+const ret_destEnd=(dn=ret_dn())=>Math.floor(dn/3)*3+2; // último día del destacado
+function ret_destPaint(){try{const P=document.getElementById('pl'),m=ret_dest();if(!P)return;
+  for(const b of P.children){let e=b.querySelector('.ret_dtag');const on=b.dataset.p===m;
+    if(on&&!e){e=document.createElement('i');e.className='ret_dtag';e.textContent='⭐ Destacado';b.append(e)}else if(!on&&e)e.remove()}}catch(e){}}
+
+// ---- 1. «casi» de verdad: solo si quedaste a 1–3 de algo real. El que más cerca quedó gana; si empatan, en este orden.
+const ret_P=n=>n===1?'1 puntito':n+' puntitos',ret_F=n=>n===1?'Te faltó 1':'Te faltaron '+n;
+const RET_CASI={
+  rec:[n=>'¡'+ret_F(n)+', mano! Tan cerca que olí el récord 😤',n=>'¡A '+n+' del récord! El récord me vio y salió corriendo 🏃‍♀️💨',
+    n=>ret_P(n)+" na' más… el récord está temblando 😬",n=>'A '+n+' del récord. Eso fue el ensayo; la función es ahora 🎭',
+    n=>'¡Por '+n+'! ¡POR '+n+'! Dale otra, que esa la tienes 💪',n=>'Rocé el récord con la puntita del ala. '+ret_F(n)+' 🪶',
+    n=>'A '+n+' del récord. Mi abuela dice que la próxima es la vencida 👵✨',n=>'¡'+ret_P(n)+' más y me hacen una estatua en la plaza! 🗿',
+    n=>'El récord y yo estamos a '+n+' de ser panas 🤝',n=>'¡A '+n+' del récord, puñeta! Ya lo tenía en el bolsillo 😤',n=>'¡Diache, por '+n+'! El récord se hizo el loco y siguió de largo 🙄',n=>'Casi récord: '+ret_F(n).toLowerCase()+'. Ni el tapón de la 52 me frena así 🚗'],
+  of:[(n,o)=>'¡A '+n+' de estrenar '+o+'! Ya me lo estaba probando en el espejo 💅',(n,o)=>ret_P(n)+' más y me pongo '+o+'. ¡El closet me espera! 👗',
+    (n,o)=>'Casi, casi me gano '+o+'. '+ret_F(n)+' 🙈'],
+  med:[(n,o)=>'¡A '+n+' de la medalla '+o+'! Ya tenía el discurso listo 🏅',(n,o)=>ret_P(n)+' más y me cuelgan '+o+' 🏅 ¡Otra!'],
+  reto:[n=>'¡A '+n+' del reto del día! Ya casi, ya casi 🔥',n=>ret_F(n)+" pa'l reto del día. Yo sé que tú puedes 👀"],
+  chico:[(n,o)=>'¡A '+n+' de un reto de hoy: «'+o+'»! 🎯',(n,o)=>ret_F(n)+" pa' «"+o+'». ¡Esa cae en la próxima! 🎯'],
+  alb:[(n,o)=>'Me falta 1 cosita del álbum de '+o+'. Mira bien en la próxima vuelta 👀',(n,o)=>'¡Una cosita más y completo '+o+' en el álbum! 📖👀']};
+const ret_last={};
+function ret_pick(k,n,o){const L=RET_CASI[k];let i=Math.random()*L.length|0;if(L.length>1&&i===ret_last[k])i=(i+1)%L.length;ret_last[k]=i;return L[i](n,o)}
+function ret_casi(){if(score<1)return null;let bestC=null;const add=(g,k,o)=>{if(g>=1&&g<=3&&(!bestC||g<bestC[0]))bestC=[g,k,o]};
+  if(best>=5)add(best-score,'rec'); // best: el récord de este nivel (die() ya lo subió si fue récord nuevo, y entonces no hay «casi»)
+  {const tb=topBest(),o=OUTFITS.find(o=>!ofOk(o,tb));if(o)add(o.need-score,'of',o.label)}
+  for(const[id,n,md]of[['cien',100,''],['hard',40,'hard'],['huracan',50,'hurricane']]){const M=MEDALS.find(m=>m[0]===id);if(M&&!PG.med[id]&&(!md||mode===md))add(n-score,'med',M[2])}
+  {const r=retoHoy(),R=PG.reto;const ok=r.ty===3?mode==='hard':r.ty===2?mode==='hurricane':mode!=='easy';if(R&&!R.done&&place===r.m&&ok)add(r.n-(r.ty===1||r.ty===3?frCount:score),'reto')}
+  {const R=ret_rd();ret_retos().forEach((r,i)=>{if(!R.done[i]&&(r.k==='pts'||r.k==='fr')&&ret_val(r,R)>0)add(r.n-ret_val(r,R),'chico',r.txt)})}
+  if(bestC)return ret_pick(bestC[1],bestC[0],bestC[2]);
+  // el álbum: si a este mapa le falta UNA cosita (una vez al día por mapa, pa' no cansar)
+  try{const A=ALB[place]||[],miss=A.filter(a=>!PG.alb[a[0]]).length,k=ret_ds(ret_dn())+place;if(A.length>2&&miss===1&&RET.alb1!==k){RET.alb1=k;return ret_pick('alb',1,ret_mn(place))}}catch(e){}
+  return null}
+
+// ---- 5. reta a un pana: el link lleva ?reto=<mapa>-<pts>. El juego en la raíz redirige y perdería el ?reto, así que va directo a /cotorra/.
+function ret_link(){let b='';try{b=/^https?:$/.test(location.protocol)&&/\/cotorra\/(index\.html)?$/.test(location.pathname)?location.origin+location.pathname:new URL('cotorra/',shareURL()).href}catch(e){b='https://biancamar29.github.io/having-fun/cotorra/'}
+  return b+'?reto='+place+'-'+(score|0)}
+const ret_panaTxt=()=>'Hice '+score+' en '+ret_mn(place)+' '+ret_em(place)+' en ¡Vuela, Guayaba! ¿Me ganas? 💚🇵🇷';
+async function ret_retar(){const t=ret_panaTxt()+' '+ret_link();
+  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);ret_toast('¡Copiado! Pégalo en el chat de tu pana 💬')}catch(e){ret_toast('Copia esto: '+t)}}
+function ret_panaRead(){try{const q=new URLSearchParams(location.search).get('reto');if(!q)return;const m=/^([a-z]+)-(\d{1,3})$/.exec(q);
+  if(m&&MAPS.includes(m[1])&&+m[2]>0){RET.pana={m:m[1],s:+m[2],at:ret_dn(),won:0};ret_save()}
+  const u=new URL(location.href);u.searchParams.delete('reto');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(e){}}
+function ret_pana(){const p=RET.pana;if(!p||!MAPS.includes(p.m))return null;if(ret_dn()-p.at>3||p.won&&ret_dn()>p.won)return null;return p} // dura 3 días, o hasta mañana si ya le ganaste
+
+// ---- 6. pueblo vs pueblo (apagado): escoges tu pueblo y se guarda aquí. Con RET_PVP=true suma tus puntos a tu pueblo esa semana.
+const RET_PUEBLOS=['Adjuntas','Aguada','Aguadilla','Aguas Buenas','Aibonito','Añasco','Arecibo','Arroyo','Barceloneta','Barranquitas','Bayamón','Cabo Rojo','Caguas','Camuy','Canóvanas','Carolina','Cataño','Cayey','Ceiba','Ciales','Cidra','Coamo','Comerío','Corozal','Culebra','Dorado','Fajardo','Florida','Guánica','Guayama','Guayanilla','Guaynabo','Gurabo','Hatillo','Hormigueros','Humacao','Isabela','Jayuya','Juana Díaz','Juncos','Lajas','Lares','Las Marías','Las Piedras','Loíza','Luquillo','Manatí','Maricao','Maunabo','Mayagüez','Moca','Morovis','Naguabo','Naranjito','Orocovis','Patillas','Peñuelas','Ponce','Quebradillas','Rincón','Río Grande','Sabana Grande','Salinas','San Germán','San Juan','San Lorenzo','San Sebastián','Santa Isabel','Toa Alta','Toa Baja','Trujillo Alto','Utuado','Vega Alta','Vega Baja','Vieques','Villalba','Yabucoa','Yauco'];
+let ret_pvpTop=null;
+function ret_pvpSend(){if(!RET_PVP||!sb||!RET.pueblo||!(score>0))return;try{fetch(SB_URL+'/rest/v1/rpc/pueblo_sumar',{method:'POST',headers:sbH,keepalive:true,body:JSON.stringify({p_pueblo:RET.pueblo,p_pts:score|0})}).catch(()=>{})}catch(e){}}
+async function ret_pvpLoad(){if(!RET_PVP||!sb)return;try{const r=await fetch(SB_URL+'/rest/v1/rpc/pueblo_semana',{method:'POST',headers:sbH,body:'{}'});if(r.ok){const j=await r.json();if(Array.isArray(j)){ret_pvpTop=j;ret_paint()}}}catch(e){}}
+
+// ---- al empezar, en cada paso y al chocar (los llaman progStart, progStep y die)
+function ret_start(){try{ret_g={night:0};const T=ret_dn(),d=ret_ds(T),first=!RET.days[d];RET.days[d]=1;const R=ret_rd();R.games++;R.maps[place]=1;
+  if(first){const r=ret_racha();const ms=RET_MS[r.n];
+    if(ms&&RET.cel!==d){RET.cel=d;banner('🔥 ¡'+r.n+' días volando!');say(ms,170)}
+    else if(r.cov.includes(T-1)&&RET.cub!==d){RET.cub=d;say(['Ayer no volamos, pero tranqui: te cubrí el '+ret_wd(T-1)+' 😉 La racha sigue','¡Te guardé la racha del '+ret_wd(T-1)+"! Una vez por semana, ¿oíste? 😉"],170)}}
+  ret_save();ret_check()}catch(e){}}
+function ret_step(){if(nightW()>.6)ret_g.night=1;if(t%15===0)ret_check()}
+function ret_over(nb){ret_check();const p0=RET.mb[place]||0;if(score>p0)RET.mb[place]=score;let line=null;
+  const P=ret_pana();if(P&&!P.won&&place===P.m&&score>P.s){P.won=ret_dn();line=pickS(['¡Le gané a tu pana! '+P.s+' → '+score+'. Mándale el tuyo 😎','¡Toma! Tu pana hizo '+P.s+' y yo '+score+'. Devuélvele el reto 🥊'])}
+  else if(place===ret_dest()&&score>=5&&score>p0){line=pickS(['⭐ ¡Mi récord en el mapa destacado! Que suene la plena 🥁🎉','⭐ ¡Récord mío en '+ret_mn(place)+'! Esto va pa\'l periódico 📰','⭐ ¡Mi mejor vuelo en '+ret_mn(place)+'! Confeti pa\' to\' el mundo 🎊']);
+    ret_confeti()}
+  else if(!nb)line=ret_casi();
+  if(line)say([line],9999);ret_pvpSend();ret_save();ret_paint()}
+
+// ---- el UI: un pill chiquito de retos (🎯 ●●○) al lado del álbum, el reto del pana en el inicio, «Reta a un pana» en el game over
+{const s=document.createElement('style');s.textContent=
+ '#ret_rb{font:700 .85em Fredoka,sans-serif;color:#0c3b2c;background:#ffe9a8;border:0;border-radius:999px;padding:0 .8em;min-height:2.5em;cursor:pointer;pointer-events:auto;display:inline-flex;align-items:center;gap:.3em}'+
+ '#ret_rb.all{background:#9ff0c0}#ret_rb i{width:.62em;height:.62em;border-radius:50%;border:2px solid #0c3b2c;display:inline-block;box-sizing:border-box}#ret_rb i.on{background:#2f9e44;border-color:#2f9e44}'+
+ '#ret_pb{background:#ff8fc0;color:#3a0c22}#ret_pb[hidden],#ret_pp[hidden],#ret_vb[hidden]{display:none}'+
+ '#ret_pp{justify-self:center;align-self:center;pointer-events:auto;font:700 .78em Fredoka,sans-serif;color:#3a0c22;background:#ffd1e5;border:2px solid #ff8fc0;border-radius:999px;padding:.35em 1em;line-height:1.25;cursor:pointer;max-width:100%}'+
+ '#ret_pp.won{background:#9ff0c0;border-color:#2f9e44;color:#0c3b2c}'+
+ '#ret_vb{font:700 .85em Fredoka,sans-serif;color:#0c3b2c;background:#d8ecff;border:0;border-radius:999px;padding:0 .8em;min-height:2.5em;cursor:pointer;pointer-events:auto}'+
+ '#ret_rb:focus-visible,#ret_pp:focus-visible,#ret_vb:focus-visible{outline:3px solid #fff;outline-offset:2px}'+
+ '#pl .ret_dtag{position:absolute;top:-.5em;left:.4em;max-width:calc(100% - .8em);white-space:nowrap;overflow:hidden;background:#ff8fc0;color:#3a0c22;font:700 .62em Fredoka,sans-serif;font-style:normal;padding:.14em .55em .12em;border-radius:999px;letter-spacing:.02em;line-height:1.2;box-shadow:0 0 0 1.5px #0c3b2c,0 1px 2px #0005;pointer-events:none}'+
+ '.ret_l{list-style:none;margin:.5em 0 .4em;padding:0;display:grid;gap:.4em}.ret_l li{display:flex;gap:.55em;align-items:center;background:#ffffff14;border-radius:.8em;padding:.5em .7em;line-height:1.2}'+
+ '.ret_l li b{font-size:1.25em;flex:none}.ret_l li small{display:block;opacity:.7;font-size:.8em}.ret_l li.ok{background:#2f9e4433}.ret_l li.ok span{text-decoration:line-through;text-decoration-color:#9ff0c0aa}'+
+ '.ret_x{background:#ffffff0d;border-radius:.8em;padding:.5em .7em;margin:.45em 0 0;font-size:.9em;line-height:1.3}.ret_x b{color:var(--sun)}'+
+ '#ret_vs select{font:600 16px Fredoka,sans-serif;width:100%;padding:.4em .5em;border-radius:.7em;border:2px solid var(--sun);background:#fff6e0;color:#0c3b2c;margin:.3em 0 .5em}'+
+ '#ret_tt{position:absolute;left:50%;bottom:4.2em;transform:translateX(-50%);z-index:5;max-width:90%;background:#fffdf5;color:#0c3b2c;font:700 13px Fredoka,sans-serif;padding:.5em .9em;border-radius:999px;box-shadow:0 2px 8px #0006;pointer-events:none;text-align:center}#ret_tt[hidden]{display:none}';
+ document.head.append(s)}
+const ret_el=(tag,id,cls)=>{const e=document.createElement(tag);if(id)e.id=id;if(cls)e.className=cls;if(tag==='button')e.type='button';e.addEventListener('pointerdown',ev=>ev.stopPropagation());return e};
+const RET_RB=ret_el('button','ret_rb'),RET_PB=ret_el('button','ret_pb','sh'),RET_PP=ret_el('button','ret_pp'),RET_VB=ret_el('button','ret_vb'),RET_TT=ret_el('div','ret_tt');
+RET_PB.textContent='🥊 Reta a un pana';RET_PB.hidden=true;RET_PP.hidden=true;RET_VB.hidden=true;RET_TT.hidden=true;RET_TT.setAttribute('role','status');
+{const OF=document.getElementById('of'),AB0=document.getElementById('albb'),MB=document.getElementById('mapb'),RT0=document.getElementById('reto');
+  OF.insertBefore(RET_RB,AB0);AB0.after(RET_VB);(MB||OF.lastElementChild).after(RET_PB);RT0.after(RET_PP);ov.append(RET_TT)}
+let ret_ttT=0;function ret_toast(s){RET_TT.textContent=s;RET_TT.hidden=false;clearTimeout(ret_ttT);ret_ttT=setTimeout(()=>{RET_TT.hidden=true},2600)}
+// the sheets (same look as the map and outfit sheets)
+function ret_sheet(id,title){const sh=ret_el('div',id,'sht'),c=document.createElement('div'),xb=document.createElement('button'),h=document.createElement('h3'),b=document.createElement('div');
+  c.className='shc';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');h.id=id+'t';h.textContent=title;c.setAttribute('aria-labelledby',h.id);
+  xb.type='button';xb.className='shx';xb.setAttribute('aria-label','Cerrar');xb.textContent='✕';c.append(xb,h,b);sh.append(c);sh.hidden=true;document.body.append(sh);
+  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.shx'))ret_close(sh)});return{sh,b}}
+let ret_from=null;
+function ret_open(S,from){if(st==='play')return;ret_from=from;ret_paint();S.sh.hidden=false;S.sh.querySelector('.shx').focus()}
+function ret_close(sh){sh.hidden=true;try{ret_from&&ret_from.focus()}catch(e){}}
+const RET_SR=ret_sheet('ret_sh','🎯 Retos de hoy'),RET_SV=ret_sheet('ret_vs','📍 Tu pueblo');
+addEventListener('keydown',e=>{if(e.key==='Escape')for(const S of[RET_SR,RET_SV])if(!S.sh.hidden)ret_close(S.sh)},true);
+function ret_paintSheet(){const R=ret_rd(),L=ret_retos(),r=ret_racha(),dm=ret_dest(),b=RET_SR.b;
+  const ul=document.createElement('ul');ul.className='ret_l';
+  for(const q of L){const li=document.createElement('li'),ok=!!R.done[q.i],e=document.createElement('b'),s=document.createElement('span'),sm=document.createElement('small');
+    li.className=ok?'ok':'';e.textContent=ok?'✅':'⬜';s.textContent=q.txt;sm.textContent=RET_TIER[q.i]+(q.n>1&&!ok?' · llevas '+R.best[q.i]+'/'+q.n:'');s.append(sm);li.append(e,s);ul.append(li)}
+  const p1=document.createElement('p');p1.textContent=R.done.every(Boolean)?'🎉 ¡Los 3, check! Mañana salen otros.':'Cambian a medianoche (hora de PR) y son los mismos pa\' todo el mundo 🇵🇷';
+  const x1=document.createElement('div');x1.className='ret_x';x1.innerHTML='🔥 <b></b> · si faltas un día, Guayaba te lo cubre (uno por semana) 😉';x1.querySelector('b').textContent=r.n?(r.n===1?'1 día':r.n+' días')+' volando':'Juega hoy y empieza tu racha';
+  const x2=document.createElement('div');x2.className='ret_x';x2.innerHTML='⭐ <b></b> · haz tu récord ahí pa\' una sorpresita 🎊';x2.querySelector('b').textContent='Mapa destacado: '+ret_em(dm)+' '+ret_mn(dm)+' (hasta el '+ret_wd(ret_destEnd())+')';
+  b.replaceChildren(ul,p1,x1,x2)}
+function ret_paintPueblo(){const b=RET_SV.b,p=document.createElement('p'),sel=document.createElement('select');p.textContent='Escoge tu pueblo. Se guarda en este teléfono.';
+  sel.setAttribute('aria-label','Tu pueblo');sel.append(new Option('— Escoge —',''),...RET_PUEBLOS.map(n=>new Option(n,n,false,n===RET.pueblo)));
+  sel.addEventListener('change',()=>{RET.pueblo=sel.value;ret_save();ret_paint();ret_pvpLoad()});sel.addEventListener('keydown',e=>e.stopPropagation());
+  const xd=document.createElement('div');xd.className='ret_x';
+  if(ret_pvpTop&&ret_pvpTop.length){const i=ret_pvpTop.findIndex(r=>r.pueblo===RET.pueblo);xd.textContent='🏆 Esta semana: '+ret_pvpTop.slice(0,3).map((r,k)=>(k+1)+'. '+r.pueblo).join(' · ')+(i>=0?' · '+RET.pueblo+' va #'+(i+1):'')}
+  else xd.textContent='🏆 Pueblo vs pueblo: cada partida suma pa\' tu pueblo esa semana.';
+  b.replaceChildren(p,sel,xd)}
+function ret_paint(){try{const R=ret_rd(),all=R.done.every(Boolean);RET_RB.replaceChildren(...dc_fire(),'🎯 ',...R.done.map(d=>{const i=document.createElement('i');if(d)i.className='on';return i}));
+  RET_RB.classList.toggle('all',all);RET_RB.setAttribute('aria-label','Retos de hoy: '+R.done.filter(Boolean).length+' de 3');
+  const P=ret_pana();RET_PP.hidden=!P;if(P){RET_PP.classList.toggle('won',!!P.won);RET_PP.textContent=P.won?'🏆 ¡Le ganaste a tu pana! ('+P.s+' en '+ret_mn(P.m)+')':'🥊 Tu pana hizo '+P.s+' en '+ret_mn(P.m)+'. ¡A ganarle!'}
+  RET_VB.hidden=!ret_pvpUI();if(ret_pvpUI())RET_VB.textContent='📍 '+(RET.pueblo||'Tu pueblo');
+  if(!RET_SR.sh.hidden)ret_paintSheet();if(!RET_SV.sh.hidden)ret_paintPueblo()}catch(e){}}
+RET_RB.addEventListener('click',()=>{ret_paintSheet();ret_open(RET_SR,RET_RB)});
+RET_VB.addEventListener('click',()=>{ret_paintPueblo();ret_open(RET_SV,RET_VB)});
+RET_PB.addEventListener('click',()=>{if(st!=='play')ret_retar()});
+// the friend's challenge: tapping it takes you to that map
+RET_PP.addEventListener('click',()=>{const P=ret_pana();if(!P||st==='play')return;if(place!==P.m){const b=document.querySelector('#pl [data-p="'+P.m+'"]');if(b)b.click()}RET_PP.blur()});
+document.getElementById('reto').addEventListener('click',()=>{if(st==='play')return;ret_paintSheet();ret_open(RET_SR,document.getElementById('reto'))});
+// game over shows «Reta a un pana» with the other share buttons (show() calls this)
+function ret_show(hide){RET_PB.hidden=hide;ret_paint()}
+ret_panaRead();ret_destPaint();ret_paint();try{paintReto()}catch(e){}ret_show(!(st==='over'&&score>0));ret_pvpLoad();
+try{document.getElementById('plb').addEventListener('click',ret_destPaint)}catch(e){}
+window.__ret={racha:ret_racha,retos:ret_retos,dest:ret_dest,destEnd:ret_destEnd,casi:ret_casi,link:ret_link,state:()=>RET,check:ret_check,pueblos:RET_PUEBLOS,pvp:()=>RET_PVP}; // pa' las pruebas
+// ══ dc_: inicio y game over más calmados (23 dic 2026, «estás añadiendo mucha cosa en el home page»). NADA se borra: se agrupa o se dobla.
+//   - una sola fila de chips: [🔥racha 🎯retos] [Outfit] [📖 álbum] [🏆 Top]. El «Next one at…» del outfit se muda a la hojita de outfits.
+//   - el pill del reto del día se muda arriba en la hojita 🎯 Retos de hoy (el chip 🎯 la abre). El pill del pana (🥊) se queda en el inicio.
+//   - nombre + leaderboard + «¿Tu progreso en otro teléfono?» se mudan a una hojita que abre el chip 🏆 Top. En el game over, si te
+//     falta el nombre (o hay un aviso de tu nombre), el cuadrito del nombre sale solo en la tarjeta, como antes, pero sin la lista.
+//   - game over: un solo «📤 Compartir» que abre una hojita con Compartir, Foto, Reta a un pana y Mapa (los mismos botones de antes).
+//   - el dato curioso baja debajo de los chips; si Guayaba dice algo en el game over, no sale esa vez (sale en el inicio y en los otros game over).
+//   - «tap to start» queda en el medio de la pantalla (la tarjeta baja lo que haga falta), así un tap en el medio sigue empezando el juego.
+//   - los botones que se tocan (Mapa, nivel, chips, Compartir) miden 44px o más.
+{const s=document.createElement('style');s.textContent=
+ '#ov{place-items:start center}#card{width:min(90%,max(21em,19rem))}'+ // dc_center() puts «tap to start» in the middle of the screen, so a tap in the middle still starts the game
+ '#plb{min-height:44px}#lv button{min-height:44px}#nf>div>input,#nf>div>button,#lb #per button,#rename{min-height:44px}'+
+ '#of{display:grid;grid-template-columns:1fr 1fr;gap:.4em}#of>button{min-height:44px;min-width:0;padding:0 .6em;font-size:.85em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center}#of>button[hidden]{display:none}'+
+ '#ret_rb .dc_f{font-weight:700;margin-right:.15em}'+
+ '#dc_rkb{font:700 .85em Fredoka,sans-serif;color:#0c3b2c;background:#d8ecff;border:0;border-radius:999px;cursor:pointer;pointer-events:auto}#dc_rkb[hidden]{display:none}'+
+ '#dc_rkb:focus-visible,#dc_shb:focus-visible{outline:3px solid #fff;outline-offset:2px}'+
+ '#card:not(.dc_ask) #nf{display:none!important}'+
+ '#dc_ts #nf{font-size:1em;margin:.4em 0 .6em;text-align:center}#dc_ts #lb{font-size:1.15em;text-align:center}#dc_ts #lb button{pointer-events:auto}'+
+ '#card.dc_q #s{display:none}'+
+ '#dc_shb{align-self:center;font:700 .95em Fredoka,sans-serif;min-height:44px;padding:0 1.4em}#dc_shb.nbg{background:#e8343a;color:#fff6e0;animation:nbg 1.4s ease-in-out infinite}'+
+ '@media (prefers-reduced-motion:reduce){#dc_shb.nbg{animation:none}}'+
+ '#ret_sh #reto{display:block;width:100%;text-align:left;font-size:.95em;border-radius:.8em;padding:.6em .8em;margin:.35em 0 .1em;min-height:44px}'+
+ '#ofs #ofn{display:block;margin:-.3em 0 .6em;font-size:.85em;opacity:.8}'+
+ '.dc_g{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin:.6em 0 .2em}.dc_g>div{display:flex;flex-direction:column;align-items:stretch;gap:.25em;text-align:center}'+
+ '.dc_g>div:has(>.sh[hidden]){display:none}.dc_g .sh{font-size:1em;min-height:48px;padding:0 .6em;width:100%}.dc_g small{font-size:.8em;opacity:.7;line-height:1.2}';
+ document.head.append(s)}
+const DC_CD=document.getElementById('card'),DC_OF=document.getElementById('of'),DC_HI=document.getElementById('hint'),DC_NF=document.getElementById('nf'),DC_LB=document.getElementById('lb');
+const DC_SHR=document.getElementById('shr'),DC_MB=document.getElementById('mapb');
+// the racha goes in front of the 🎯 dots in the same chip (ret_paint calls this)
+function dc_fire(){let n=0;try{n=racha()}catch(e){}if(!n)return[];const f=document.createElement('span');f.className='dc_f';f.textContent='🔥'+n;return[f,' ']}
+// chip 🏆 Top: opens the sheet with name + leaderboard + otro teléfono (the same form and list, moved, with all their code)
+const DC_RKB=ret_el('button','dc_rkb');DC_RKB.textContent='🏆 Top';DC_RKB.setAttribute('aria-label','Top cotorras: tu nombre y el leaderboard');
+const DC_TS=ret_sheet('dc_ts','🏆 Leaderboard'),DC_NFH=document.createComment('dc: el sitio del nombre en la tarjeta');
+// the one game-over share button, and its sheet with the four share buttons that were in the row before
+const DC_SB=ret_el('button','dc_shb','sh');DC_SB.textContent='📤 Compartir';DC_SB.hidden=true;
+const DC_SS=ret_sheet('dc_ss','📤 ¿Qué compartimos?');
+{const g=document.createElement('div');g.className='dc_g';
+  for(const[id,cap]of[['shr','tu puntuación'],['pho','foto del paisaje'],['ret_pb','mándale el reto'],['mapb','tus mapas visitados']]){const e=document.getElementById(id);if(!e)continue;
+    const d=document.createElement('div'),sm=document.createElement('small');sm.textContent=cap;d.append(e,sm);g.append(d)}
+  DC_SS.b.replaceWith(g);DC_SS.b=g;
+  // a share button closes the sheet (the share itself still starts from this same tap)
+  g.addEventListener('click',e=>{if(e.target.closest('button'))DC_SS.sh.hidden=true})}
+// the moves: chips in #of (🎯 first), reto del día into the retos sheet, Next-one into the outfit sheet, Compartir under the hint
+{const RT=document.getElementById('reto'),OFN=document.getElementById('ofn'),OFP=document.getElementById('ofp');
+  DC_OF.prepend(RET_RB);DC_OF.append(DC_RKB);
+  RET_SR.sh.querySelector('h3').after(RT);
+  if(OFN&&OFP)OFP.after(OFN);
+  DC_HI.after(DC_SB);
+  // the fun fact goes under the chips: the things you need to start come first, and «tap to start» stays near the middle
+  DC_OF.after(document.getElementById('s'));
+  // name form and leaderboard go into the Top sheet (a marker remembers where the name form sat in the card)
+  DC_NF.before(DC_NFH);DC_TS.b.append(DC_NF,DC_LB)}
+function dc_sync(){try{const over=st==='over',rk=!DC_NF.hidden||!DC_LB.hidden;DC_RKB.hidden=!rk;
+  DC_CD.classList.toggle('dc_q',!document.getElementById('q').hidden);
+  // the name box comes out by itself in the card when it matters: game over without a name yet, or a message about your name
+  const ask=!DC_NF.hidden&&(DC_NF.classList.contains('warn')||over&&!nick);DC_CD.classList.toggle('dc_ask',ask);
+  if(DC_TS.sh.hidden&&ask){if(DC_NF.parentNode!==DC_CD)DC_NFH.after(DC_NF)}else if(DC_NF.parentNode!==DC_TS.b)DC_TS.b.prepend(DC_NF);
+  DC_SB.hidden=DC_SHR.hidden;DC_SB.classList.toggle('nbg',!!(DC_MB&&!DC_MB.hidden&&DC_MB.classList.contains('nbg')))}catch(e){}}
+function dc_show(){dc_sync();if(!DC_SS.sh.hidden&&DC_SB.hidden)DC_SS.sh.hidden=true}
+DC_RKB.addEventListener('click',()=>{if(st==='play')return;ret_open(DC_TS,DC_RKB);dc_sync()});
+new MutationObserver(dc_sync).observe(DC_TS.sh,{attributes:true,attributeFilter:['hidden']}); // closing the sheet puts the name box back if it's needed
+DC_SB.addEventListener('click',()=>{if(st!=='play')ret_open(DC_SS,DC_SB)});
+addEventListener('keydown',e=>{if(e.key==='Escape')for(const S of[DC_SS,DC_TS])if(!S.sh.hidden)ret_close(S.sh)},true);
+{const mo=new MutationObserver(dc_sync);for(const e of[DC_NF,DC_LB,DC_SHR,DC_MB,document.getElementById('q')].filter(Boolean))mo.observe(e,{attributes:true,attributeFilter:['hidden','class']})}
+// the game starts: the share and Top sheets close
+new MutationObserver(()=>{if(ov.classList.contains('off')){DC_SS.sh.hidden=true;DC_TS.sh.hidden=true}}).observe(ov,{attributes:true,attributeFilter:['class']});
+// «tap to start» goes in the middle of the game screen (where people tap). The card moves down only as far as it fits.
+function dc_center(){try{if(ov.classList.contains('off'))return;const pt=parseFloat(getComputedStyle(ov).paddingTop)||0,oh=ov.clientHeight,ch=DC_CD.offsetHeight;
+  const hc=DC_HI.getBoundingClientRect(),cc=DC_CD.getBoundingClientRect(),mt0=parseFloat(DC_CD.style.marginTop)||0,y=hc.top-cc.top+hc.height/2;
+  const mt=Math.max(0,Math.min(oh/2-pt-y,oh-2*pt-ch));if(Math.abs(mt-mt0)>.5)DC_CD.style.marginTop=Math.round(mt)+'px'}catch(e){}}
+{let q=0;const f=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;dc_center()})}};new ResizeObserver(f).observe(DC_CD);new ResizeObserver(f).observe(ov);
+  new MutationObserver(f).observe(ov,{attributes:true,attributeFilter:['class']});new MutationObserver(f).observe(DC_CD,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']})}
+ret_paint();dc_sync();dc_center();
+window.__dc={sync:dc_sync,top:DC_TS}; // pa' las pruebas
 window.claude?.hot?.snapshot?.(()=>({best}));
 }
 </script>
