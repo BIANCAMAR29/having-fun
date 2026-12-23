@@ -433,7 +433,7 @@ function skyCache(lst,lp){const cv=x.canvas,key=place+'|'+Math.round(lst*50)+'|'
     const me=s[2]+.28*(1/Math.sin(alt*Math.PI/180)-1),lim=lp[0]-lp[1]*6*Math.max(0,1-alt/40),a=Math.min(1,(lim-me)/1.4+.22);if(a<=.05)continue;
     q.globalAlpha=a*.9;q.fillStyle=s[3];const z=me<3.6?1.5:me<4.4?1.2:1;q.fillRect(px-z/2,py-z/2,z,z)}
   q.globalAlpha=1;return skyC}
-let neneX=null,anX=null,anOn=false,anSaid=false,anNight=false,gyOn=false,gySaid=false,gyGone=false,cyOn={},rlOn=false,inOn=false,rlSaid=false,lbOn=false,lbSaid=false,dkVis=false,cartLX=-999,cbSaid={},cbOn={},apagon=0,apgDone=false,cmX=null,pzStart=0,afOn=false,afSaid=false,mjOn=false,mjSaid=false,pinkDay=false,pkSaid=false,ppX=null,ppSaid=false,wiOn=false,wiSaid=false,pgOn=false,pgSaid=false,arSaid=false,gjSaid=false,vcOn=false,vcSaid=false,lauSaid=false,singSaid=false,rainSaid=false,nightSaid=false,dust=0,kiteDay=false,fw=[],rockets=[],gameN=0,regLeft=0,sanse=false,sanseOn=false,sanseSaid=false,gdOn=false,gdSaid=false,avOn=false,avSaid=false,cgPlaza='',cmOn=false,esOn=false,esSaid=false,cmSaid=false,rtSaid=false,cgPlazaX=0,cgSignX=230,homeSaid=false,xmSaid=false,inSaid=false,trOn=false,trSaid=false,mlOn=false,mlSaid=false,stOn=false,stSaid=false,zbOn=false,zbSaid=false,mcOn=false,mcSaid=false,boaOn=false,boaSaid=false;
+let neneX=null,anX=null,anOn=false,anSaid=false,anNight=false,gyOn=false,gySaid=false,gyGone=false,cyOn={},rlOn=false,inOn=false,rlSaid=false,lbOn=false,lbSaid=false,dkVis=false,cartLX=-999,cbSaid={},cbOn={},apagon=0,apgDone=false,cmX=null,pzStart=0,afOn=false,afSaid=false,mjOn=false,mjSaid=false,pinkDay=false,pkSaid=false,ppX=null,ppSaid=false,wiOn=false,wiSaid=false,pgOn=false,pgSaid=false,arSaid=false,gjSaid=false,vcOn=false,vcSaid=false,lauSaid=false,singSaid=false,rainSaid=false,nightSaid=false,dust=0,kiteDay=false,fw=[],rockets=[],gameN=0,regLeft=0,sanse=false,sanseOn=false,sanseSaid=false,rodOn=false,gdOn=false,gdSaid=false,avOn=false,avSaid=false,cgPlaza='',cmOn=false,esOn=false,esSaid=false,cmSaid=false,rtSaid=false,cgPlazaX=0,cgSignX=230,homeSaid=false,xmSaid=false,inSaid=false,trOn=false,trSaid=false,mlOn=false,mlSaid=false,stOn=false,stSaid=false,zbOn=false,zbSaid=false,mcOn=false,mcSaid=false,boaOn=false,boaSaid=false;
 let rnWhale=false,atN=0,atDone=false,dtCheer=0,dtCheerN=0;
 // tight passes: the closest the bird got to either edge while inside a gap
 // Guayaba's body for collisions, in her own frame (drawBird tilts her by bird.a*.5 and scales by bs): the big round head,
@@ -6470,16 +6470,28 @@ function ry_step(){if(ry_cd>0)ry_cd--;
   if(raining!==ry_wr){ry_wr=raining;ry_go=raining&&Math.random()<(place==='yunque'?.45:.8)}
   if(ry_S){ry_S.f++;if(ry_S.f===ry_S.th&&st==='play')ry_thunder(ry_S.k);if(ry_S.f>ry_S.th||st!=='play'||mode==='hurricane')ry_S=null;return}
   if(ry_go&&ry_cd<=0&&ry_ok()&&Math.random()<.008){ry_go=false;ry_cd=720+Math.random()*780|0;
-    const bx=110+Math.random()*220,P=[[bx,48+Math.random()*40]];let px=bx,py=P[0][1];while(py<440){px+=(Math.random()-.5)*22;py+=14+Math.random()*16;P.push([px,py])}
-    const j=2+Math.random()*3|0,B=[P[j]];let qx=P[j][0],qy=P[j][1];const dir=Math.random()<.5?-1:1;for(let i=0;i<4;i++){qx+=dir*(6+Math.random()*12);qy+=12+Math.random()*12;B.push([qx,qy])}
-    ry_S={f:0,k:.75+Math.random()*.25,bx,P,B,bolt:Math.random()<.55,th:42+Math.random()*80|0}}}
+    const bx=110+Math.random()*220,by=40+Math.random()*30,P=ry_zz(bx,by,(Math.random()-.5)*3,12,60),B=[],nb=2+(Math.random()<.5);
+    for(let k=0;k<nb;k++){const j=2+Math.random()*Math.min(10,P.length-4)|0,d=(k%2?1:-1)*(Math.random()<.5?1:-1);B.push(ry_zz(P[j][0],P[j][1],d*(3+Math.random()*4),8,5+Math.random()*4|0))}
+    {const b=B[0];if(b.length>3)B.push(ry_zz(b[2][0],b[2][1],(b[b.length-1][0]>b[0][0]?1:-1)*6,6,3))}
+    ry_S={f:0,k:.8+Math.random()*.2,bx,by,P,B,bolt:Math.random()<.8,th:42+Math.random()*80|0}}}
+// a jagged line: mostly alternating sideways kinks (sharp, like electricity), drifting by dx per step, down to below the skyline; it never comes left of x=100, so it stays clear of Guayaba's column
+function ry_zz(x0,y0,dx,sp,n){const L=[[x0,y0]];let px=x0,py=y0,sd=Math.random()<.5?-1:1;for(let i=0;i<n&&py<460;i++){sd=Math.random()<.75?-sd:sd;px+=sd*(3+Math.random()*sp)+dx;if(px<100){px=100+Math.random()*6;dx=Math.abs(dx)}py+=8+Math.random()*14;L.push([px,py])}return L}
 // the flicker: a small first blink, a short dip, a stronger second blink that fades smoothly (~14 steps, 230 ms)
 function ry_env(f){const a1=f<5?Math.sin(Math.PI*f/5)*.55:0,a2=f<6?0:f<8?(f-6)/2:Math.exp(-(f-8)/2.4);return Math.max(a1,a2)}
 // inside skyBehind (destination-over, front-most first): bolt, then the sky tint, both under everything already drawn
 function ry_sky(){const R=ry_S;if(!R||R.f>30||(ry_rm&&ry_rm.matches))return;const e=ry_env(R.f)*R.k;if(e<.01)return;
-  if(R.bolt&&e>.3){const lw=(L,w,a)=>{x.globalAlpha=a;x.lineWidth=w;x.beginPath();x.moveTo(L[0][0],L[0][1]);for(let i=1;i<L.length;i++)x.lineTo(L[i][0],L[i][1]);x.stroke()};
-    x.lineJoin='round';x.lineCap='round';x.strokeStyle='#f4f7ff';lw(R.P,1.3,.85*e);lw(R.B,.9,.6*e);x.strokeStyle='#c9d8ff';lw(R.P,4,.22*e);x.globalAlpha=1;x.lineJoin='miter';x.lineCap='butt'}
-  const a=.22*e,g=x.createRadialGradient(R.bx,40,10,R.bx,40,300);g.addColorStop(0,'rgba(222,232,255,'+a+')');g.addColorStop(1,'rgba(200,214,245,'+(a*.45)+')');
+  if(R.bolt&&e>.25){const lw=(L,w,a)=>{x.globalAlpha=Math.min(1,a);x.lineWidth=w;x.beginPath();x.moveTo(L[0][0],L[0][1]);for(let i=1;i<L.length;i++)x.lineTo(L[i][0],L[i][1]);x.stroke()};
+    x.lineJoin='round';x.lineCap='round';
+    x.strokeStyle='#ffffff';lw(R.P,2.3,1.15*e);for(const b of R.B)lw(b,1.3,.9*e);
+    x.strokeStyle='#e2eaff';lw(R.P,5.5,.5*e);for(const b of R.B)lw(b,3.2,.32*e);
+    x.strokeStyle='#a8c0ff';lw(R.P,14,.17*e);
+    x.globalAlpha=1;x.lineJoin='miter';x.lineCap='butt'}
+  // clouds near the strike get a bright rim (a slightly bigger cloud shape behind the real one)
+  for(const c of clouds){const s=c.s,cx=c.x+18*s,pr=Math.max(0,1-Math.abs(cx-R.bx)/240)*Math.max(0,1-Math.abs(c.y-R.by)/220);if(pr<.05)continue;
+    x.globalAlpha=Math.min(1,.85*e*pr);x.fillStyle='#eef3ff';x.beginPath();x.arc(c.x,c.y+3,14*s+3,0,7);x.arc(c.x+16*s,c.y-8*s+2,18*s+2.5,0,7);x.arc(c.x+36*s,c.y+3,14*s+3,0,7);x.rect(c.x-2,c.y,36*s+4,14*s+6);x.fill()}
+  x.globalAlpha=1;
+  // the bloom: the sky glows around the bolt (or inside the cloud, for sheet lightning) and the whole sky lifts (one fill: the last stop is the wash)
+  const cy=R.by+(R.bolt?80:20),g=x.createRadialGradient(R.bx,cy,20,R.bx,cy,270);const w=.28*e;g.addColorStop(0,'rgba(236,241,255,'+(w+.5*e*(1-w))+')');g.addColorStop(.45,'rgba(224,233,255,'+(w+.22*e*(1-w))+')');g.addColorStop(1,'rgba(212,224,255,'+w+')');
   x.fillStyle=g;x.fillRect(-30,-30,W+60,H+60)}
 // far thunder: a cached low noise rumble, low-passed, quiet (peak .03, rain is .018), with a slow roll and a long fade
 function ry_thunder(k){if(!sound||!ac||ac.state!=='running')return;try{if(!ry_nb){const n=ac.sampleRate*3|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0,m=0;
