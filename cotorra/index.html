@@ -25649,7 +25649,588 @@ function grab(it){if(it.k==='dorado'){score+=5;pop=1;pops.push({x:it.x,y:it.y-12
   else if(it.k==='guanabana'){score+=3;pops.push({x:BX+18,y:bird.y-24,s:'+3 😌',l:1.2});say(['¡Guanábana! Té pa\' los nervios… todo suavecito 😌','Guanábana: ahora sí, tranquila y sin estrés 💚🇵🇷','Un tecito de guanábana y tres puntitos más 🍵😌'],150)}
   else{pw.pit=420;say(['¡Un traguito de pitorro! Puntos dobles… y todo se mueve 🥃😵‍💫','¡Pitorro de coco! Hic… doble puntos 🥥🥃','Pitorro: pa\' bregar con el dolor y pa\' doblar los puntos 🥃'],150)}}
 // Little pictures of each item, about 14 px across.
-function drawItem(k,ix,iy,s){if(k==='mofongoD')return id3Item(ix,iy,s);if(id2Food[k])return id2Item(k,ix,iy,s);if(k==='cuerito'||k==='coquito')return id1Item(k,ix,iy,s);if(RARE[k])return drawRare(k,ix,iy,s);x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';
+// ══ cmf: the foods redrawn from real photos (Dec 2026, Stassi's Comidas notes 1-22). Each food is painted ONCE into a
+// sprite at the device scale it is shown at (game pickup, power HUD, Explorar card or grid), then blitted: the per-frame
+// cost is one drawImage, and nothing is blurry (the old Mofongo dorado was a 56 px bitmap stretched 10x in Explorar).
+// CMF[k]={r: half-size of the sprite box in game units, f: the static drawing, a: optional live part (steam, sparkles, the
+// coquí's throat), drawn on top each frame; fn: the font its lettering needs}. Sprites are kept per food and per quarter-octave of scale (LRU, 48 max);
+// while an item fades out after a pickup (globalAlpha<1) it reuses whatever sprite it already has instead of making new ones.
+const CMF={},CMFC=new Map();
+function cmfItem(k,ix,iy,s){const d=CMF[k];
+  // a food with lettering waits for the web font before it is cached (drawn live until then)
+  if(d.fn&&document.fonts&&!document.fonts.check(d.fn)){x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';d.f();if(d.a)d.a();x.restore();return}
+  const m=x.getTransform(),sc=Math.max(.5,Math.hypot(m.a,m.b)*s),q=Math.pow(2,Math.ceil(Math.log2(sc)*4-.01)/4);
+  let key=k+'@'+q,c=CMFC.get(key);
+  if(!c&&x.globalAlpha<1)for(const[kk,cc]of CMFC)if(kk.startsWith(k+'@')){c=cc;key=kk}
+  if(!c){const n=Math.ceil(2*d.r*q);c=document.createElement('canvas');c.width=c.height=n;c.q=q;const g=c.getContext('2d'),px=x;x=g;
+    try{g.setTransform(q,0,0,q,n/2,n/2);g.lineJoin='round';g.lineCap='round';d.f()}finally{x=px}
+    if(CMFC.size>=48)CMFC.delete(CMFC.keys().next().value)}
+  else CMFC.delete(key);
+  CMFC.set(key,c);const w=c.width/c.q*s;x.drawImage(c,ix-w/2,iy-w/2,w,w);
+  if(d.a){x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';d.a();x.restore()}}
+// small shared helpers (game units; x is the sprite's context while a food is painted)
+const cmfSh=(a,b,rx,o)=>{x.fillStyle='rgba(40,30,10,'+(o||.16)+')';x.beginPath();x.ellipse(a,b,rx,rx*.16+.6,0,0,7);x.fill()};
+const cmfLn=(c,w)=>{x.strokeStyle=c;x.lineWidth=w||.6};
+function cmfBlob(cx,cy,rx,ry,sd,amp,n,rot){ // an irregular smooth closed blob path (lumpy fritters, shells, ice); deterministic from sd
+  const N=n||28,P=[],cr=Math.cos(rot||0),sr=Math.sin(rot||0);for(let i=0;i<N;i++){const u=i/N*6.2832,r=1+amp*(Math.sin(u*3+sd)*.5+Math.sin(u*5+sd*2.3)*.3+(hash(sd*31+i)-.5)*.6),px=Math.cos(u)*rx*r,py=Math.sin(u)*ry*r;P.push([cx+px*cr-py*sr,cy+px*sr+py*cr])}
+  cmfSm(P)}
+function cmfSm(P){x.beginPath();const N=P.length,M=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let m=M(P[N-1],P[0]);x.moveTo(m[0],m[1]);
+  for(let i=0;i<N;i++){const b=P[i],c=P[(i+1)%N];m=M(b,c);x.quadraticCurveTo(b[0],b[1],m[0],m[1])}x.closePath()}
+// 1. Ostiones, kiosk style (Joyuda / Boquerón; refs: ref/ostiones, a kiosk pile of PR ostiones with a lime, and Crassostrea rhizophorae specimens): three opened on
+// the half shell on crushed ice on a plate: rough, irregular brown-mauve shells with tan and purple patches with frilly growth ridges, the pearly inside,
+// the plump grey-beige oyster with its dark frilled edge, a few drops of hot sauce, a lime wedge and a plain hot-sauce
+// bottle (no brand).
+function cmfOyster(a,b,rot,sd,hot){x.save();x.translate(a,b);x.rotate(rot);
+  x.fillStyle='#9a7a72';cmfBlob(0,0,5,2.9,sd,.16,26);x.fill();cmfLn('#5a3e34',.5);x.stroke();
+  x.save();cmfBlob(0,0,5,2.9,sd,.13,26);x.clip();x.fillStyle='rgba(200,160,110,.5)';x.beginPath();x.ellipse(-2.6,1,1.8,1,.3,0,7);x.fill();x.fillStyle='rgba(110,80,110,.45)';x.beginPath();x.ellipse(2.8,-1.2,1.6,.9,-.3,0,7);x.fill();cmfLn('rgba(236,214,192,.8)',.35);for(const f of[.86,.7]){cmfBlob(0,0,5*f,2.9*f,sd+1,.18,20);x.stroke()};x.restore();
+  x.fillStyle='#f6f3ee';cmfBlob(.2,-.3,3.9,2.05,sd+2,.08,20);x.fill();
+  x.fillStyle='#cdc3ac';cmfBlob(.4,-.3,3.1,1.6,sd+3,.1,18);x.fill();
+  cmfLn('#6e6452',.45);cmfBlob(.4,-.3,3.1,1.6,sd+3,.1,18);x.stroke();
+  x.fillStyle='#b8ac92';x.beginPath();x.ellipse(1,0,1.3,.7,.2,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(-.9,-.9,1.1,.3,-.1,0,7);x.fill();
+  if(hot){x.fillStyle='#d8261e';for(const[c,d,r]of[[.6,-.6,.4],[-.6,.2,.32],[1.6,.4,.28]]){x.beginPath();x.arc(c,d,r,0,7);x.fill()}}
+  x.restore()}
+CMF.ostiones={r:16,f(){
+  cmfSh(0,10.4,11);
+  // plate and crushed ice
+  x.fillStyle='#ffffff';x.beginPath();x.ellipse(0,6.2,11.8,3.9,0,0,7);x.fill();cmfLn('#a8b4bc',.5);x.stroke();
+  x.fillStyle='#e2f0f8';x.beginPath();x.ellipse(0,5.4,10,3,0,0,7);x.fill();
+  for(let i=0;i<22;i++){const u=hash(i*3+1)*6.28,d=Math.sqrt(hash(i*5+2)),px=Math.cos(u)*d*9,py=5.2+Math.sin(u)*d*2.6;x.fillStyle=i%2?'#ffffff':'#cde4f2';cmfBlob(px,py,.9,.6,i,.2,8);x.fill()}
+  // the hot-sauce bottle, at the back
+  x.fillStyle='#c41e1e';x.beginPath();x.roundRect(-10.2,-7.4,3.4,8.6,1);x.fill();cmfLn('#7a1010',.45);x.stroke();
+  x.fillStyle='#c41e1e';x.fillRect(-9.2,-9.6,1.4,2.4);x.strokeRect(-9.2,-9.6,1.4,2.4);x.fillStyle='#2e7a34';x.beginPath();x.roundRect(-9.5,-11.2,2,1.8,.4);x.fill();x.stroke();
+  x.fillStyle='#fff6e6';x.fillRect(-9.9,-4.4,2.8,3);x.fillStyle='rgba(255,255,255,.6)';x.fillRect(-9.7,-6.8,.5,2);
+  // the lime wedge, at the back right
+  x.save();x.translate(7.6,-1.4);x.rotate(-.25);x.fillStyle='#3e9a2e';x.beginPath();x.arc(0,0,3,Math.PI,0);x.closePath();x.fill();
+  x.fillStyle='#d8f08a';x.beginPath();x.arc(0,0,2.45,Math.PI,0);x.closePath();x.fill();
+  cmfLn('#bcd86a',.3);x.beginPath();for(const u of[3.6,4.3,5,5.7]){x.moveTo(0,-.1);x.lineTo(Math.cos(u)*2.2,Math.sin(u)*2.2)}x.stroke();
+  x.fillStyle='#f4ffd0';x.fillRect(-2.6,-.25,5.2,.5);cmfLn('#26641c',.45);x.beginPath();x.arc(0,0,3,Math.PI,0);x.closePath();x.stroke();x.restore();
+  // the oysters on the half shell
+  cmfOyster(-3.6,1.4,-.25,1,0);cmfOyster(4.2,1.2,.3,4,0);cmfOyster(.2,5.4,.05,7,1);
+}};
+// 2. Almojábanas (refs: "Almojábanas en Pza Pública de Caguas", "Almojábanas de San Germán"): little irregular rice-flour and
+// cheese fritters, lumpy and knobbly, golden to toasted brown, matte (not shiny balls), piled on a paper napkin.
+CMF.almojabana={r:16,f(){let gr;
+  cmfSh(0,10.4,11);
+  // the napkin
+  x.fillStyle='#ffffff';x.beginPath();x.moveTo(-11,6.6);x.lineTo(-2,3.2);x.lineTo(11,5.4);x.lineTo(3,9.6);x.closePath();x.fill();cmfLn('#b8c0c4',.45);x.stroke();
+  cmfLn('rgba(170,180,186,.6)',.3);x.beginPath();x.moveTo(-6.4,5);x.lineTo(7,7.4);x.stroke();
+  const A=(a,b,rx,ry,sd,rot)=>{x.save();x.translate(a,b);x.rotate(rot);
+    gr=x.createRadialGradient(-rx*.3,-ry*.35,.3,0,0,Math.max(rx,ry)*1.1);gr.addColorStop(0,'#f4c86a');gr.addColorStop(.6,'#dc9a3c');gr.addColorStop(1,'#a8601c');
+    x.fillStyle=gr;cmfBlob(0,0,rx,ry,sd,.2,22);x.fill();
+    x.save();cmfBlob(0,0,rx,ry,sd,.2,22);x.clip();
+    for(let i=0;i<9;i++){const u=hash(sd*7+i)*6.28,d=hash(sd*5+i*3)*.8;x.fillStyle=i%3?'rgba(150,80,20,.42)':'rgba(255,226,150,.7)';x.beginPath();x.ellipse(Math.cos(u)*rx*d,Math.sin(u)*ry*d,.5+hash(i+sd)*.5,.35+hash(i*2+sd)*.3,u,0,7);x.fill()}
+    x.restore();cmfLn('#7a4412',.5);cmfBlob(0,0,rx,ry,sd,.2,22);x.stroke();x.restore()};
+  A(-5.2,2.6,3.6,2.8,1,.3);A(4.8,3.2,3.4,2.7,2,-.4);A(-.4,4.6,3.8,2.9,3,.1);A(-2.4,-1.4,3.3,2.7,4,-.2);A(2.8,-1.6,3.5,2.6,5,.5);A(.4,-4.8,3.2,2.6,6,.2);
+}};
+// 3. Piragua (refs: "Comiendo piragua en Paseo de la Princesa", "Piraguas, Puerto Rican shave ice", the Old San Juan carts):
+// a white paper cone cup held point down, the shaved ice packed in and shaped into a rough rounded peak above the rim,
+// frambuesa syrup poured on top that soaks down unevenly (deep red at the top, pink fingers, white ice still showing
+// lower down), a granular fluffy surface, one drip on the cup and a straw stuck in the ice.
+CMF.piragua={r:17,f(){
+  cmfSh(.4,11.6,4.2,.14);
+  // the straw, behind the ice (its foot is buried in it)
+  x.save();x.translate(2.2,-6);x.rotate(.42);x.fillStyle='#ffffff';x.fillRect(-.75,-10.5,1.5,10.5);x.fillStyle='#e8263a';for(let i=0;i<4;i++)x.fillRect(-.75,-10.2+i*2.6,1.5,1.1);
+  cmfLn('#9aa6ae',.4);x.strokeRect(-.75,-10.5,1.5,10.5);x.restore();
+  // the paper cone cup: white, a soft shadow on the right, the spiral seam of the paper, a rolled rim
+  const C=()=>{x.beginPath();x.moveTo(-6.3,-.6);x.lineTo(6.3,-.6);x.lineTo(.55,10.8);x.quadraticCurveTo(0,11.5,-.55,10.8);x.closePath()};
+  let gr=x.createLinearGradient(-6.3,0,6.3,0);gr.addColorStop(0,'#ffffff');gr.addColorStop(.45,'#f6f8f9');gr.addColorStop(1,'#d3dade');x.fillStyle=gr;C();x.fill();
+  x.save();C();x.clip();x.fillStyle='rgba(150,165,175,.22)';x.beginPath();x.moveTo(1.4,-.6);x.lineTo(6.3,-.6);x.lineTo(.6,11);x.closePath();x.fill();
+  cmfLn('rgba(140,150,160,.75)',.42);x.beginPath();x.moveTo(1.4,-.6);x.quadraticCurveTo(1.6,5,.3,11);x.stroke();
+  // syrup that soaked through and runs down the paper
+  x.fillStyle='rgba(226,38,58,.8)';x.beginPath();x.moveTo(-4.4,-.6);x.lineTo(-2.9,-.6);x.quadraticCurveTo(-2.7,2,-3.2,3.6);x.arc(-3.55,3.6,.45,0,3.2);x.quadraticCurveTo(-3.9,1.6,-4.4,-.6);x.fill();x.restore();
+  cmfLn('#9aa6ae',.55);C();x.stroke();
+  x.fillStyle='#ffffff';x.beginPath();x.ellipse(0,-.5,6.6,1.15,0,0,7);x.fill();cmfLn('#a8b2b8',.45);x.stroke();
+  // the shaved ice: a rough, rounded peak, a bit wider than the rim, with a scalloped edge where it sits on the cup
+  const P=[];const N=36;for(let i=0;i<=N;i++){const bx=-1+2*i/N,h=Math.pow(1-Math.pow(Math.abs(bx),1.8),.85),j=.3*Math.sin(i*2.7)+.3*(hash(i*13+5)-.5);
+      P.push([bx*(7+j*.5),-.1-h*(12.8+j*.8)])}
+  for(let i=1;i<8;i++)P.push([6.9-i*13.8/8,.5+(i%2?.6:0)]);
+  const I=()=>cmfSm(P);
+  x.fillStyle='#f8fbfd';I();x.fill();
+  x.save();I();x.clip();
+  // the ice's body shading: bluish on the right and underneath, so the white reads as a heap of snow
+  gr=x.createLinearGradient(-7,0,7,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.6,'rgba(205,222,235,.25)');gr.addColorStop(1,'rgba(160,190,210,.55)');x.fillStyle=gr;x.fillRect(-8,-14,16,16);
+  // the syrup: soaked from the top, darker where it pooled, uneven rounded fingers running down, white ice left below
+  const lv=(px,dy,sd)=>-4.4+dy+2.2*Math.sin(px*1.1+sd)+1.6*Math.sin(px*2.3+sd*2)+(Math.abs(Math.sin(px*.9+sd*3))>.86?2.8:0);
+  const S=(c,dy,sd)=>{const Q=[[9,-16],[-9,-16]];for(let px=-8;px<=8;px+=.8)Q.push([px,lv(px,dy,sd)]);x.fillStyle=c;cmfSm(Q);x.fill()};
+  S('#f8a8b2',2.6,1);S('#ef5466',1,1.4);S('#e2263a',-.6,1.9);S('#c8142c',-4.2,2.6);
+  // the granular fluffy texture: tiny crystals, white on the red, rose and blue-grey on the white
+  for(let i=0;i<260;i++){const a=(hash(i*3+1)-.5)*14.2,b=-13.4+hash(i*5+2)*14.4,r=.1+hash(i*7+3)*.2,red=b<lv(a,-.6,1.9)-.3;
+    x.fillStyle=red?(i%3?'rgba(255,235,238,.8)':'rgba(130,0,20,.4)'):(i%3?'rgba(255,255,255,.95)':i%2?'rgba(240,110,128,.6)':'rgba(140,170,195,.55)');x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(-3,-7.6,.8,2.4,.4,0,7);x.fill();
+  x.restore();
+  cmfLn('rgba(170,60,80,.7)',.45);I();x.stroke();
+}};
+// 4. Pastel en hoja (ref: "Pasteles.jpg", "Ingredients for pasteles"): the pastel as it is served: the plantain leaf
+// opened flat (dark glossy green, parallel veins) with the orange masa bar lying on it; behind it, a second one still
+// wrapped: leaf inside parchment paper, tied with white string in a cross and knotted.
+CMF.pastelhoja={r:17,f(){let gr;
+  cmfSh(0,10.6,12);
+  // the open leaf
+  x.save();x.translate(-.4,2.4);x.rotate(.06);
+  const L=()=>{x.beginPath();x.moveTo(-12,-4.6);x.quadraticCurveTo(-3,-8.4,11.4,-7);x.lineTo(12.4,4.2);x.quadraticCurveTo(2,7.6,-11.4,6.2);x.closePath()};
+  gr=x.createLinearGradient(0,-5,0,5);gr.addColorStop(0,'#2e7428');gr.addColorStop(1,'#1e5418');x.fillStyle=gr;L();x.fill();
+  x.save();L();x.clip();cmfLn('rgba(120,190,90,.55)',.3);x.beginPath();for(let i=-11;i<12;i+=1.6){x.moveTo(i,-6);x.lineTo(i+2.4,6)}x.stroke();
+  cmfLn('#7cbc5a',.6);x.beginPath();x.moveTo(-11.8,.6);x.quadraticCurveTo(0,-.6,12,-1.4);x.stroke();x.restore();
+  cmfLn('#123c10',.5);L();x.stroke();x.restore();
+  // the wrapped one, at the back: parchment paper over the leaf, string in a cross
+  x.save();x.translate(2,-3.2);x.rotate(-.1);x.scale(.86,.86);
+  x.fillStyle='#efe4c8';x.beginPath();x.roundRect(-8,-3.6,16,7.2,1);x.fill();cmfLn('#a8946a',.45);x.stroke();
+  x.fillStyle='#e0d2b0';x.beginPath();x.moveTo(-8,-3.6);x.lineTo(-5.2,0);x.lineTo(-8,3.6);x.closePath();x.fill();x.beginPath();x.moveTo(8,-3.6);x.lineTo(5.2,0);x.lineTo(8,3.6);x.closePath();x.fill();
+  x.fillStyle='#3f7a2a';x.fillRect(-8,2.4,16,1.2);cmfLn('#2a5a1a',.3);x.strokeRect(-8,2.4,16,1.2); // the leaf showing at the edge
+  cmfLn('#7a6a4a',.95);x.beginPath();x.moveTo(-8.2,-.2);x.lineTo(8.2,-.2);x.moveTo(.4,-3.8);x.lineTo(.4,3.8);x.stroke();
+  cmfLn('#ffffff',.6);x.beginPath();x.moveTo(-8.2,-.2);x.lineTo(8.2,-.2);x.moveTo(.4,-3.8);x.lineTo(.4,3.8);x.stroke();
+  x.beginPath();x.ellipse(-1,-1.2,1.4,.8,.5,0,7);x.ellipse(1.8,-1.2,1.4,.8,-.5,0,7);x.stroke();
+  cmfLn('#7a6a4a',.3);x.beginPath();x.ellipse(-1,-1.2,1.4,.8,.5,0,7);x.ellipse(1.8,-1.2,1.4,.8,-.5,0,7);x.stroke();
+  x.restore();
+  // the pastel: an orange-gold bar of masa, soft edges, darker where it touched the leaf, a little sheen
+  x.save();x.translate(-.8,4.6);x.rotate(.02);gr=x.createLinearGradient(0,-3,0,3);gr.addColorStop(0,'#f2b04a');gr.addColorStop(.6,'#e08a2a');gr.addColorStop(1,'#b8641a');
+  x.fillStyle=gr;x.beginPath();x.roundRect(-7.4,-2.8,14.8,5.4,2.2);x.fill();cmfLn('#8a4a12',.5);x.stroke();
+  x.fillStyle='rgba(255,226,160,.7)';x.beginPath();x.ellipse(-1.6,-1.5,4.8,.55,0,0,7);x.fill();
+  cmfLn('rgba(150,80,20,.45)',.35);x.beginPath();for(const a of[-4.4,-1,2.4,5.2]){x.moveTo(a,-2.2);x.lineTo(a-.6,2)}x.stroke();
+  x.restore();
+}};
+// 5. Alcapurria: a torpedo of masa de guineo verde y yautía, fried a deep golden-brown, with a rough, bumpy, crackly crust,
+// on a paper napkin.
+CMF.alcapurria={r:16,f(){
+  cmfSh(0,9.4,11);
+  x.save();x.rotate(-.08);x.fillStyle='#ffffff';x.beginPath();x.moveTo(-11,3.6);x.lineTo(9.6,1.8);x.lineTo(11.4,8.2);x.lineTo(-9.4,9.6);x.closePath();x.fill();cmfLn('#b8c0c4',.45);x.stroke();
+  cmfLn('rgba(170,180,186,.6)',.3);x.beginPath();x.moveTo(.2,2.8);x.lineTo(1.2,9);x.stroke();x.restore();
+  x.save();x.translate(0,0);x.rotate(-.32);
+  // outline of the torpedo: a long lens with rounded tips and a bumpy crust
+  const P=[];const N=40;for(let i=0;i<N;i++){const u=i/N*6.2832,c=Math.cos(u),s=Math.sin(u),w=Math.pow(Math.abs(s),.74)*Math.sign(s);
+    const r=1+.05*Math.sin(i*2.3)+.05*(hash(i*9+2)-.5);P.push([c*9.6*(1+.02*Math.sin(i)),w*4.3*r])}
+  const T=()=>cmfSm(P);
+  let gr=x.createLinearGradient(0,-4,0,4);gr.addColorStop(0,'#e48c3c');gr.addColorStop(.5,'#c2601e');gr.addColorStop(1,'#84360e');x.fillStyle=gr;T();x.fill();
+  x.save();T();x.clip();
+  for(let i=0;i<80;i++){const a=(hash(i*3+1)-.5)*19,b=(hash(i*5+2)-.5)*7.6,r=.15+hash(i*7)*.28;x.fillStyle=i%3?'rgba(255,196,120,.42)':'rgba(110,40,8,.38)';x.beginPath();x.ellipse(a,b,r*1.3,r,hash(i)*3,0,7);x.fill()}
+  x.fillStyle='rgba(255,220,150,.55)';x.beginPath();x.ellipse(-1.4,-2.5,5.6,.85,0,0,7);x.fill();
+  x.restore();cmfLn('#5a2a08',.55);T();x.stroke();x.restore();
+}};
+// 6. Cuerito (refs: ref/cuerito, flickr photos of fried chicharrón/cuerito pieces): puffy, curled pieces of fried pork skin, golden and blistered all
+// over with little bubbles, darker where they curl, in a paper tray.
+CMF.cuerito={r:16,f(){
+  cmfSh(0,10.4,11);
+  // the paper tray
+  x.fillStyle='#f4efe4';x.beginPath();x.moveTo(-10.6,3.4);x.lineTo(10.6,3.4);x.lineTo(8.8,9.2);x.lineTo(-8.8,9.2);x.closePath();x.fill();cmfLn('#b0a690',.45);x.stroke();
+  x.fillStyle='#e2dacb';x.fillRect(-9.6,6.2,19.2,.5);
+  const C=(a,b,rx,ry,rot,sd,cl)=>{x.save();x.translate(a,b);x.rotate(rot);
+    // one piece (photos: ref/cuerito): an irregular, angular slab of crackling, puffed up in big and small bubbles, amber-gold
+    // with reddish-brown edges, the thin darker rind showing where it curls up
+    const Bp=(f,dy)=>cmfBlob(0,dy,rx*f,ry*f,sd,.34,12);
+    x.fillStyle='#a2561a';Bp(1,.8);x.fill();                                                    // the fried underside / thickness
+    let gr=x.createLinearGradient(-rx,-ry,rx*.6,ry);gr.addColorStop(0,'#f8d68c');gr.addColorStop(.45,'#eab25a');gr.addColorStop(1,'#c27626');
+    x.fillStyle=gr;Bp(.94,0);x.fill();
+    x.save();Bp(.94,0);x.clip();
+    x.fillStyle='rgba(190,96,30,.5)';for(let i=0;i<5;i++){x.beginPath();x.ellipse((hash(sd*3+i)-.5)*rx*1.6,(hash(sd*5+i)-.5)*ry*1.2,rx*.3,ry*.26,hash(i)*3,0,7);x.fill()}
+    // the bubbles: puffed domes, lit on top, a tiny dark crease underneath
+    for(let i=0;i<22;i++){const px=(hash(sd*13+i)-.5)*2*rx*.92,py=(hash(sd*17+i*3)-.5)*2*ry*.85,r=.32+hash(i*5+sd)*(i<5?.7:.35);
+      x.fillStyle='rgba(150,74,18,.6)';x.beginPath();x.ellipse(px+.1,py+.2,r,r*.8,0,0,7);x.fill();
+      x.fillStyle='#f4c870';x.beginPath();x.ellipse(px,py,r*.92,r*.74,0,0,7);x.fill();
+      x.fillStyle='rgba(255,246,214,.95)';x.beginPath();x.ellipse(px-r*.3,py-r*.28,r*.36,r*.22,-.3,0,7);x.fill()}
+    // the curl: the edge lifts and shows the darker rind
+    x.fillStyle='#b5651e';x.beginPath();x.moveTo(cl*rx*.42,-ry*.9);x.quadraticCurveTo(cl*rx*.66,0,cl*rx*.46,ry*.95);x.lineTo(cl*rx*1.3,ry);x.lineTo(cl*rx*1.3,-ry);x.closePath();x.fill();
+    cmfLn('rgba(250,214,140,.8)',.3);x.beginPath();x.moveTo(cl*rx*.44,-ry*.85);x.quadraticCurveTo(cl*rx*.64,0,cl*rx*.47,ry*.9);x.stroke();
+    x.restore();cmfLn('#6e320c',.5);Bp(.98,.35);x.stroke();x.restore()};
+  C(-5,.6,4.6,2.9,-.5,1,1);C(4.8,0,4.4,3,.55,2,-1);C(-.2,-3.8,4.8,3,.15,3,1);C(.6,3.6,5,2.7,-.1,4,-1);
+}};
+// 7. Aguacate: half an avocado with its pit, and a real slice lying beside it: a crescent wedge with a thin dark skin on the
+// outer curve and the flesh going from pale yellow (inside) to bright green (next to the skin). Salt on top.
+CMF.aguacate={r:17,f(){let gr;
+  cmfSh(0,11,12);
+  const H=(r)=>{x.beginPath();x.moveTo(0,-10*r);x.bezierCurveTo(4.4*r,-10*r,5.2*r,-4.4*r,6.8*r,1*r);x.bezierCurveTo(8.6*r,7*r,4.6*r,10.8*r,0,10.8*r);x.bezierCurveTo(-4.6*r,10.8*r,-8.6*r,7*r,-6.8*r,1*r);x.bezierCurveTo(-5.2*r,-4.4*r,-4.4*r,-10*r,0,-10*r);x.closePath()};
+  x.save();x.translate(-3.2,-.4);x.rotate(-.16);
+  x.fillStyle='#2a4a18';H(1);x.fill();cmfLn('#16300c',.5);x.stroke();x.fillStyle='#5a9a30';H(.91);x.fill();
+  gr=x.createRadialGradient(0,3,1,0,2,9);gr.addColorStop(0,'#f6f2b0');gr.addColorStop(.55,'#e2ec8a');gr.addColorStop(1,'#a8d050');x.fillStyle=gr;H(.84);x.fill();
+  gr=x.createRadialGradient(-1,2.2,.4,0,3.4,3.8);gr.addColorStop(0,'#c88a52');gr.addColorStop(.7,'#8a4e22');gr.addColorStop(1,'#6a3a18');x.fillStyle=gr;x.beginPath();x.arc(0,3.4,3.7,0,7);x.fill();cmfLn('#4a260c',.45);x.stroke();
+  x.fillStyle='rgba(255,240,220,.7)';x.beginPath();x.ellipse(-1.3,2,.8,1.3,.5,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.ellipse(-3.2,-4,.7,2.6,.3,0,7);x.fill();
+  x.fillStyle='#ffffff';for(const[a,b]of[[-4,-1],[1.6,-2.6],[-3.4,6.4],[2,8],[-5.4,2.6],[.2,-5.8]])x.fillRect(a,b,.6,.6);
+  x.restore();
+  // the slice: a crescent standing on the plate beside the half, its inner curve toward the half
+  x.save();x.translate(6.8,2.4);x.rotate(.16);
+  const Cr=(o,i)=>{x.beginPath();x.moveTo(-.6,-8.2);x.bezierCurveTo(6.2*o,-5.4,6.2*o,5.4,-.6,8.2);x.bezierCurveTo(.6*i,4.4,.6*i,-4.4,-.6,-8.2);x.closePath()};
+  x.fillStyle='#2a4a18';Cr(1,1);x.fill();
+  gr=x.createLinearGradient(-.2,0,4,0);gr.addColorStop(0,'#f4f0aa');gr.addColorStop(.55,'#d4e47a');gr.addColorStop(1,'#7ab83c');x.fillStyle=gr;Cr(.86,1);x.fill();
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(1.6,-2.6,.35,2.2,-.1,0,7);x.fill();
+  cmfLn('#16300c',.5);Cr(1,1);x.stroke();x.restore();
+}};
+// 8 + 13. Mofongo con caldito and the Mofongo dorado. The mofongo is golden yellow now (fried green plantain mashed with
+// garlic and chicharrón: craggy, with toasty bits and green cilantro), pressed in its wooden pilón, a little caldito of
+// shrimp sauce glistening round the top. The shrimp are real cooked shrimp: a curled C of segments, pink-orange with a white
+// stripe between segments, little legs underneath and a tail fan. The dorado is the same drawing, gilded, drawn in vector
+// at the screen's scale (it was a 56 px bitmap blown up, hence the blur).
+function cmfShrimp(a,b,rot,f,sc){x.save();x.translate(a,b);x.rotate(rot);x.scale(f*(sc||1),sc||1);
+  // one curled cooked shrimp: a C of tapering body (thick head end, thin tail end), segment lines, a pale back stripe,
+  // little legs on the inside of the curl and the tail fan at the end
+  const R=2.7,a0=2.5,a1=-1.3,N=22,S=k=>[a0+(a1-a0)*k,2.6-1.6*k],P=(k,o)=>{const[u,w]=S(k);return[Math.cos(u)*(R+o*w/2),Math.sin(u)*(R+o*w/2)]};
+  const body=()=>{x.beginPath();for(let i=0;i<=N;i++){const p=P(i/N,1);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}for(let i=N;i>=0;i--){const p=P(i/N,-1);x.lineTo(p[0],p[1])}
+    const[u0,w0]=S(0);x.arc(Math.cos(u0)*R,Math.sin(u0)*R,w0/2,u0+Math.PI,u0,true);x.closePath()};
+  // legs first (under the body)
+  x.strokeStyle='#e0603a';x.lineWidth=.35;x.beginPath();for(const k of[.12,.26,.4,.54]){const p=P(k,-1),[u]=S(k);x.moveTo(p[0],p[1]);x.lineTo(p[0]-Math.cos(u+.3)*1.1,p[1]-Math.sin(u+.3)*1.1)}x.stroke();
+  // the tail fan
+  const[u1]=S(1),tp=P(1,0),tx=Math.sin(u1),ty=-Math.cos(u1);x.save();x.translate(tp[0],tp[1]);x.rotate(Math.atan2(ty,tx)-Math.PI/2);x.fillStyle='#e0502a';
+  for(const s2 of[-.6,0,.6]){x.save();x.rotate(s2);x.beginPath();x.moveTo(0,-.2);x.quadraticCurveTo(-.9,1.4,0,2.6);x.quadraticCurveTo(.9,1.4,0,-.2);x.fill();cmfLn('#a8361a',.25);x.stroke();x.restore()}x.restore();
+  x.fillStyle='#f47c48';body();x.fill();
+  x.strokeStyle='#ffb894';x.lineWidth=.75;x.beginPath();for(let i=0;i<=N-3;i++){const p=P(i/N,.45);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke();
+  x.strokeStyle='rgba(255,236,224,.95)';x.lineWidth=.3;x.beginPath();for(let j=1;j<6;j++){const k=j/6.3,p=P(k,-.95),q=P(k,.95);x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1])}x.stroke();
+  cmfLn('#b8441e',.38);body();x.stroke();
+  x.restore()}
+function cmfMofongo(){
+  // the wooden pilón
+  let gr=x.createLinearGradient(-8,0,8,0);gr.addColorStop(0,'#7a4418');gr.addColorStop(.35,'#c88440');gr.addColorStop(1,'#6a3a14');x.fillStyle=gr;
+  x.beginPath();x.moveTo(-6.6,8.6);x.lineTo(6.6,8.6);x.quadraticCurveTo(7.4,10.8,6.2,11);x.lineTo(-6.2,11);x.quadraticCurveTo(-7.4,10.8,-6.6,8.6);x.fill();cmfLn('#4a2a0c',.45);x.stroke();
+  x.fillStyle=gr;x.beginPath();x.moveTo(-3.4,7.2);x.lineTo(3.4,7.2);x.lineTo(4.2,8.8);x.lineTo(-4.2,8.8);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(-8.2,-1.2);x.quadraticCurveTo(-7.8,5.6,-3.6,7.4);x.lineTo(3.6,7.4);x.quadraticCurveTo(7.8,5.6,8.2,-1.2);x.closePath();x.fill();x.stroke();
+  x.strokeStyle='rgba(60,30,10,.45)';x.lineWidth=.5;x.beginPath();x.moveTo(-5,1);x.quadraticCurveTo(-4.4,4.6,-2.2,6.4);x.moveTo(4.8,2.4);x.quadraticCurveTo(4,5,2.6,6.4);x.stroke();
+  x.fillStyle='rgba(255,235,200,.45)';x.fillRect(-6,0,1,4.2);
+  // the caldito: shrimp sauce glistening round the rim
+  x.fillStyle='#d8642a';x.beginPath();x.ellipse(0,-1.2,8.3,1.7,0,0,7);x.fill();x.fillStyle='rgba(255,200,140,.8)';x.beginPath();x.ellipse(-4.6,-1.5,1.8,.4,0,0,7);x.fill();
+  // the mofongo dome: golden yellow and craggy
+  const M=[];for(let i=0;i<=20;i++){const u=Math.PI*(1+i/20),r=1+.06*Math.sin(i*2.1)+.05*(hash(i*3+9)-.5);M.push([Math.cos(u)*8*r,-1.2+Math.sin(u)*7.8*r])}M.push([5,-.4],[0,-.1],[-5,-.4]);
+  gr=x.createRadialGradient(-2.4,-5.6,.5,0,-2,9);gr.addColorStop(0,'#fff0a0');gr.addColorStop(.55,'#f6cc48');gr.addColorStop(1,'#d89a24');x.fillStyle=gr;cmfSm(M);x.fill();
+  x.save();cmfSm(M);x.clip();
+  for(let i=0;i<26;i++){const a=(hash(i*5+1)-.5)*15,b=-8.6+hash(i*7+2)*8.4,r=.5+hash(i*3)*.9;x.fillStyle=i%3?'rgba(200,130,30,.5)':'rgba(255,248,200,.7)';x.beginPath();x.ellipse(a,b,r,r*.7,hash(i)*3,0,7);x.fill()}
+  x.fillStyle='#9a5a1e';for(let i=0;i<9;i++){x.beginPath();x.arc((hash(i*11+4)-.5)*13,-7.6+hash(i*13+5)*6.4,.5,0,7);x.fill()}   // toasty chicharrón bits
+  x.fillStyle='#3f9a3a';for(let i=0;i<7;i++)x.fillRect((hash(i*17+6)-.5)*12,-7.8+hash(i*19+7)*6.2,.8,.7);                         // cilantro
+  x.restore();cmfLn('#a8701a',.5);cmfSm(M);x.stroke();
+  // the photos (ref/mofongo): shrimp in a red criollo sauce spooned over the top, running down the sides of the mofongo
+  x.fillStyle='#c8401c';x.beginPath();x.moveTo(-6,-6.4);x.bezierCurveTo(-5,-9.4,5,-9.8,6.2,-6.6);x.quadraticCurveTo(6.4,-4.4,5.6,-3.2);x.quadraticCurveTo(5,-2.6,4.6,-3.6);
+    x.quadraticCurveTo(3,-5.4,1,-4.8);x.quadraticCurveTo(-.4,-4.4,-.8,-2.8);x.quadraticCurveTo(-1.4,-2,-1.8,-3);x.quadraticCurveTo(-2.4,-5,-4.6,-4.6);x.quadraticCurveTo(-5.4,-4.2,-5.8,-3.8);x.quadraticCurveTo(-6.6,-4.6,-6,-6.4);x.closePath();x.fill();
+  cmfLn('#8e2a10',.35);x.stroke();
+  x.fillStyle='rgba(255,170,120,.85)';x.beginPath();x.ellipse(-2.8,-7.6,1.8,.45,-.1,0,7);x.fill();x.beginPath();x.arc(2.6,-5.4,.35,0,7);x.fill();
+  // shrimp lying curled in the sauce
+  cmfShrimp(-3.4,-7.6,-2.0,1,1);cmfShrimp(3.6,-7.8,2.0,-1,1);
+  x.fillStyle='#3f9a3a';x.fillRect(-.5,-9.8,.9,.8);x.fillRect(1.4,-6.2,.8,.8);x.fillRect(-4.6,-5.2,.8,.7)}
+CMF.mofongo={r:17,f(){cmfSh(0,11.4,10);cmfMofongo()}};
+CMF.mofongoD={r:17,f(){cmfMofongo();
+  // gild it: a gold wash over every painted pixel, then bright highlights
+  x.globalCompositeOperation='source-atop';const gr=x.createLinearGradient(0,-14,0,12);gr.addColorStop(0,'rgba(255,236,120,.62)');gr.addColorStop(.6,'rgba(232,168,32,.55)');gr.addColorStop(1,'rgba(170,110,10,.6)');
+  x.fillStyle=gr;x.fillRect(-17,-17,34,34);x.globalCompositeOperation='source-over';
+  x.fillStyle='rgba(255,255,240,.85)';x.beginPath();x.ellipse(-3.6,-6,1.6,.8,-.4,0,7);x.fill();x.fillRect(-6.2,.4,.9,4);
+  x.globalCompositeOperation='destination-over';cmfSh(0,11.4,10);x.globalCompositeOperation='source-over'}};
+// 9. Tostones (photos: ref/tostones: golden yellow, crisp darker rim): kept, but rounder discs with rough, crispy, ragged edges (smashed twice-fried green plantain), and the cup
+// of mayoketchup.
+CMF.tostones={r:17,f(){let gr;
+  const tn=(a,b,r,rot,sd)=>{x.save();x.translate(a,b);x.rotate(rot);const N=44,R=q=>r*(1+.035*Math.sin(q*.43+sd)+.05*(hash(q*7+sd*13)-.5)+(q%3===0?-.035:0)),
+      E=(f,dy)=>{const P=[];for(let q=0;q<N;q++){const u=q*6.2832/N;P.push([Math.cos(u)*R(q)*f,Math.sin(u)*R(q)*f*.88+dy])}x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()};
+    x.fillStyle='#9a5c18';E(1,1.3);x.fill();
+    x.fillStyle='#d08e2c';E(1,0);x.fill();
+    gr=x.createRadialGradient(-r*.15,-r*.2,.3,0,0,r*.92);gr.addColorStop(0,'#fff0a8');gr.addColorStop(.45,'#f8d660');gr.addColorStop(.8,'#f0b840');gr.addColorStop(1,'#e09c2e');
+    x.fillStyle=gr;E(.84,-.2);x.fill();
+    x.save();E(.84,-.2);x.clip();
+    let q2=sd*7;const rnd=()=>{q2=(q2*9301+49297)%233280;return q2/233280};
+    for(let q=0;q<10;q++){const u=rnd()*6.28,d=r*(.3+rnd()*.55);x.fillStyle='rgba(222,156,46,.35)';x.beginPath();x.ellipse(Math.cos(u)*d,Math.sin(u)*d*.88,.9+rnd()*1.3,.6+rnd()*.8,u,0,7);x.fill()}
+    x.strokeStyle='rgba(190,112,22,.35)';x.lineWidth=.45;x.beginPath();for(let q=0;q<9;q++){const u=q*.698+rnd()*.4,a0=r*(.3+rnd()*.2),a1=r*(.6+rnd()*.25);x.moveTo(Math.cos(u)*a0,Math.sin(u)*a0*.88);x.lineTo(Math.cos(u+.15)*a1,Math.sin(u+.15)*a1*.88)}x.stroke();
+    for(let q=0;q<7;q++){const u=rnd()*6.28,d=r*(.2+rnd()*.55);x.fillStyle='rgba(255,244,190,.6)';x.beginPath();x.ellipse(Math.cos(u)*d,Math.sin(u)*d*.88,.8+rnd()*.7,.35,u+1.2,0,7);x.fill()}
+    for(let q=0;q<8;q++){const u=rnd()*6.28,d=r*(.6+rnd()*.25);x.fillStyle='rgba(176,104,28,.5)';x.beginPath();x.arc(Math.cos(u)*d,Math.sin(u)*d*.88,.45+rnd()*.45,0,7);x.fill()}
+    x.restore();
+    x.strokeStyle='rgba(255,232,150,.9)';x.lineWidth=.6;x.beginPath();for(let q=16;q<=27;q++){const u=q*6.2832/N;x.lineTo(Math.cos(u)*R(q)*.9,Math.sin(u)*R(q)*.9*.88)}x.stroke();
+    x.fillStyle='#ffffff';for(let q=0;q<5;q++){const u=rnd()*6.28,d=r*(.25+rnd()*.5);x.fillRect(Math.cos(u)*d,Math.sin(u)*d*.88,.55,.55)}
+    cmfLn('#7a4610',.45);E(1,0);x.stroke();
+    x.restore()};
+  cmfSh(-.5,11,11);tn(-3.6,-4.4,6.2,.25,1);tn(3.8,-2.2,6,-.35,2.3);tn(-1.8,3.6,6.6,.08,3.7);
+  x.fillStyle='rgba(40,30,10,.18)';x.beginPath();x.ellipse(8,10.4,3.8,.9,0,0,7);x.fill();
+  gr=x.createLinearGradient(4,0,12,0);gr.addColorStop(0,'#d8dde2');gr.addColorStop(.35,'#ffffff');gr.addColorStop(1,'#c4cad0');
+  x.fillStyle=gr;x.beginPath();x.moveTo(4.2,6);x.lineTo(11.8,6);x.lineTo(10.8,10.4);x.lineTo(5.2,10.4);x.closePath();x.fill();cmfLn('#9aa2aa',.4);x.stroke();
+  x.fillStyle='#e6eaee';x.beginPath();x.ellipse(8,6,3.8,1.3,0,0,7);x.fill();x.stroke();
+  x.fillStyle='#f0906a';x.beginPath();x.ellipse(8,6.1,3.1,.95,0,0,7);x.fill();x.fillStyle='#ffc2a4';x.beginPath();x.ellipse(7.1,5.9,1.3,.4,0,0,7);x.fill()}};
+// 10. Florecitas (her own sketch + "más espiral"): a tall, fat piped merengue that winds round and round up to a curled
+// point, on a round butter cookie with a scalloped edge. One pink (front) and one yellow (back).
+function cmfFlor(a,b,sc,c,cd,co){x.save();x.translate(a,b);x.scale(sc,sc);
+  // the cookie
+  x.fillStyle='#c4862e';x.beginPath();x.ellipse(0,2.2,7.6,2.9,0,0,7);x.fill();cmfLn('#8a5418',.5);x.stroke();
+  x.fillStyle='#e8b25a';x.beginPath();for(let q=0;q<=36;q++){const u=q/36*6.2832,r=7.6+(q%2?-.35:0);x.lineTo(Math.cos(u)*r,1.2+Math.sin(u)*r*.37)}x.closePath();x.fill();x.stroke();
+  x.fillStyle='#f4cc7c';x.beginPath();x.ellipse(-1.4,.6,4.4,1.2,0,0,7);x.fill();
+  // the merengue: stacked turns of a piped rope, each one narrower, then the curled tip
+  const T=[[6.2,0,2.9],[5,-2.7,2.6],[3.7,-5.1,2.3],[2.4,-7.2,2]];
+  for(const[rx,y,h]of T){x.fillStyle=cd;x.beginPath();x.ellipse(0,y,rx,h*.62,0,0,7);x.fill();
+    x.fillStyle=c;x.beginPath();x.ellipse(-.2,y-h*.16,rx*.94,h*.48,0,0,7);x.fill();
+    x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.ellipse(-rx*.42,y-h*.3,rx*.28,h*.13,-.08,0,7);x.fill();
+    cmfLn(co,.42);x.beginPath();x.ellipse(0,y,rx,h*.62,0,0,7);x.stroke();
+    x.beginPath();x.moveTo(rx*.55,y+h*.5);x.quadraticCurveTo(rx*.9,y-h*.1,rx*.62,y-h*.62);x.stroke()} // the seam where the rope winds on
+  x.fillStyle=c;x.beginPath();x.moveTo(-1.8,-7.8);x.quadraticCurveTo(-1.2,-10.6,.4,-11.6);x.quadraticCurveTo(1.4,-12.2,1.6,-11.2);x.quadraticCurveTo(.6,-11,.8,-9.8);x.quadraticCurveTo(1.6,-8.6,1.8,-7.8);x.closePath();x.fill();
+  cmfLn(co,.42);x.stroke();x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.ellipse(-.6,-9.4,.35,.9,.4,0,7);x.fill();
+  x.restore()}
+CMF.florecitas={r:17,f(){cmfSh(.6,10.8,10);cmfFlor(-4.4,-1.6,.78,'#fff3b0','#ecd070','#a8902a');cmfFlor(2.6,3.6,.92,'#fbbfd8','#ec8ab4','#b04a7a')}};
+// 11. Tembleque (refs: ref/tembleque, flickr photos of tembleque in Puerto Rico): served as a firm square slice cut from the
+// pan, smooth glossy white coconut custard with soft rounded edges, the top heavily dusted with canela in streaks, on a plate.
+CMF.tembleque={r:16,f(){let gr;x.save();x.translate(0,-2);
+  cmfSh(0,10.4,11.4);
+  // the plate (pale celadon like the photo, with a rim and a well)
+  x.fillStyle='#9cc4b0';x.beginPath();x.ellipse(0,7.6,12.6,3.7,0,0,7);x.fill();cmfLn('#5e8a76',.45);x.stroke();
+  x.fillStyle='#e4f1ea';x.beginPath();x.ellipse(0,7.1,11.8,3.1,0,0,7);x.fill();
+  x.fillStyle='#d2e6dc';x.beginPath();x.ellipse(0,7.3,9,2.2,0,0,7);x.fill();
+  // the slice: front face, right side face, top face (points kept soft by the round joins)
+  const A=[-9.2,1.4],B=[4.4,.8],C=[9.4,-4],D=[-4.4,-3.4],A2=[-9,6.6],B2=[4.4,7],C2=[9.2,2.6];
+  // a soft-cornered polygon (custard, not a box): every corner rounded with arcTo
+  const P=(p,r)=>{const N=p.length,M=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];r=r||1.1;let m=M(p[N-1],p[0]);x.beginPath();x.moveTo(m[0],m[1]);for(let i=0;i<N;i++){const b=p[i],c=p[(i+1)%N];x.arcTo(b[0],b[1],(b[0]+c[0])/2,(b[1]+c[1])/2,r)}x.closePath()};
+  x.fillStyle='rgba(120,150,130,.35)';x.beginPath();x.ellipse(.6,6.9,9.4,1.4,0,0,7);x.fill();                      // contact shadow
+  gr=x.createLinearGradient(-8.6,0,4.4,0);gr.addColorStop(0,'#f1ecdf');gr.addColorStop(.35,'#fffdf6');gr.addColorStop(1,'#ece5d4');
+  x.fillStyle='#ddd4bf';P([A,D,C,C2,B2,A2],1.6);x.fill();                                                           // the whole piece (side colour)
+  x.fillStyle=gr;P([A,B,B2,A2],.8);x.fill();
+  x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.ellipse(-6.6,3.6,.6,2,0,0,7);x.fill(); // gloss
+    cmfLn('rgba(170,160,138,.5)',.3);x.beginPath();x.moveTo(B[0],B[1]+1);x.lineTo(B2[0],B2[1]-1);x.stroke();
+    // the top: cream, then canela laid on thick in streaks (darker where it piles), a little fallen on the plate
+  x.fillStyle='#fbf3e2';P([A,B,C,D],.8);x.fill();cmfLn('rgba(190,176,150,.7)',.3);x.beginPath();x.moveTo(A[0]+.8,A[1]);x.lineTo(B[0]-.4,B[1]);x.lineTo(C[0]-.6,C[1]+.6);x.stroke();
+  x.save();P([A,B,C,D],.8);x.clip();
+  // canela: a soft powdery patch, thickest in the middle, a couple of faint streaks from the shaker, fine grains
+  gr=x.createRadialGradient(0,-1.3,0,0,-1.3,8);gr.addColorStop(0,'rgba(160,88,36,.85)');gr.addColorStop(.6,'rgba(176,104,48,.55)');gr.addColorStop(1,'rgba(190,130,70,0)');
+  x.save();x.translate(0,-1.3);x.scale(1,.42);x.translate(0,1.3);x.fillStyle=gr;x.beginPath();x.arc(0,-1.3,8.4,0,7);x.fill();x.restore();
+  for(let j=0;j<3;j++){const o=.2-j*1.3;x.strokeStyle='rgba(130,66,24,.35)';x.lineWidth=.5;x.beginPath();x.moveTo(-6.6+j*1.4,o);x.bezierCurveTo(-2,o-.7,2,o-.2,6.4-j*.6,o-2.2);x.stroke()}
+  for(let i=0;i<420;i++){const u=hash(i*3+2)*6.2832,d=Math.sqrt(hash(i*5+1)),px=Math.cos(u)*d*8.4,py=-1.3+Math.sin(u)*d*3.4;x.fillStyle=i%3?'#9a5420':'#6e3612';x.globalAlpha=(.25+hash(i*7)*.5)*(1.1-d*.6);x.beginPath();x.arc(px,py,.07+hash(i*11)*.1,0,7);x.fill()}
+  x.globalAlpha=1;x.restore();
+  cmfLn('#b2a68c',.45);P([A,D,C,C2,B2,A2],1.6);x.stroke();
+  x.fillStyle='rgba(140,76,30,.5)';for(let i=0;i<18;i++){x.beginPath();x.arc(-9+hash(i*13)*19,7.6+(hash(i*17)-.5)*2.4,.14,0,7);x.fill()}
+  x.restore()}};
+// 12 + 17. Coquí and Coquí dorado, drawn as a real Eleutherodactylus coquí: a small slim frog sitting up in profile, big
+// bulging bronze eyes on top of the head, a dark stripe from the snout through the eye, folded hind legs (thigh along the
+// body, shin back, long foot forward), straight front legs, and the round toe pads at the tip of every toe. Same drawing
+// for both, the dorado in gold; the throat sac (coquí) and the sparkles (dorado) stay live.
+function cmfCoqui(P){x.save();x.translate(-.8,-2.2);
+  // refs (flickr, coquí in Puerto Rico): a small, smooth, slim frog sitting low; tan to pinkish-brown, a pale stripe from
+  // the eye along the flank, a dark mask through the big bronze eye, long thin legs, round pads on every toe
+  cmfSh(0,10.2,8.4,.16);
+  const pad=(a,b,r)=>{x.fillStyle=P.d;x.beginPath();x.arc(a,b,r||.55,0,7);x.fill();cmfLn(P.o,.28);x.stroke()};
+  const limb=(pts,w,c)=>{x.lineCap='round';x.lineJoin='round';x.strokeStyle=P.o;x.lineWidth=w+.6;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
+    x.strokeStyle=c||P.s;x.lineWidth=w;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};
+  // far legs (behind the body)
+  limb([[4.6,5],[4.4,9.2]],.85);pad(3.6,9.7,.48);pad(4.9,9.9,.48);
+  limb([[-3.6,6.4],[-7,8.8],[-2.4,9.4]],1);pad(-1.2,9.1,.45);pad(-1.1,9.9,.45);
+  // body: low and slim, head forward
+  const B=()=>{x.beginPath();x.moveTo(9.8,1.4);x.quadraticCurveTo(9.4,-2.4,6,-3.4);x.bezierCurveTo(2,-4.2,-4.6,-2.4,-7.4,3);x.bezierCurveTo(-8.6,6,-7,8.4,-4.4,8.4);
+    x.bezierCurveTo(-.6,8.6,3.6,7.8,5.6,6.6);x.quadraticCurveTo(8.6,4.8,9.8,1.4);x.closePath()};
+  let gr=x.createLinearGradient(0,-4,0,8.6);gr.addColorStop(0,P.b);gr.addColorStop(.7,P.s);gr.addColorStop(1,P.l);x.fillStyle=gr;B();x.fill();
+  x.save();B();x.clip();
+  x.fillStyle=P.l;x.beginPath();x.ellipse(1.6,8.2,7.4,2.4,-.12,0,7);x.fill();                                     // pale belly
+  x.fillStyle=P.k;x.beginPath();x.moveTo(10.2,-.3);x.quadraticCurveTo(7,-1.6,1.8,-.9);x.quadraticCurveTo(1.6,-.1,2.4,.2);x.quadraticCurveTo(7,-.4,10.2,.7);x.closePath();x.fill(); // the dark mask through the eye
+  cmfLn(P.h,.75);x.beginPath();x.moveTo(3.6,-2.4);x.bezierCurveTo(.6,-2.6,-3.6,-1.2,-6.2,2.6);x.stroke();           // pale stripe along the flank
+  x.fillStyle=P.k;for(const[a,b,r]of[[-2.6,.8,.5],[.2,-.4,.4],[-5,3.6,.45]]){x.globalAlpha=.5;x.beginPath();x.ellipse(a,b,r*1.4,r,-.4,0,7);x.fill()}x.globalAlpha=1;
+  x.restore();cmfLn(P.o,.5);B();x.stroke();
+  cmfLn(P.o,.32);x.beginPath();x.moveTo(9.6,1.6);x.quadraticCurveTo(7.6,2.8,5.4,2.4);x.stroke();                    // mouth
+  x.fillStyle=P.s;x.beginPath();x.arc(3.3,1.3,.72,0,7);x.fill();cmfLn(P.k,.25);x.stroke();                         // eardrum
+  // near hind leg: slim thigh along the side, shin back to the heel, long foot forward
+  x.fillStyle=P.b;x.beginPath();x.ellipse(-3.4,5.4,3.8,1.6,-.28,0,7);x.fill();cmfLn(P.o,.45);x.stroke();
+  limb([[.2,6.6],[-5.6,8.6]],1.05,P.b);limb([[-5.6,8.8],[0,9.4]],.8,P.b);
+  limb([[0,9.4],[2.4,8.9]],.4,P.b);limb([[0,9.5],[2.8,9.8]],.4,P.b);limb([[0,9.6],[1.8,10.4]],.4,P.b);pad(2.5,8.8);pad(3,9.8);pad(1.9,10.5);
+  // near front leg: thin, straight down, fingers splayed with pads
+  limb([[6,5.2],[6.8,9]],.85,P.b);limb([[6.8,9.1],[5.6,9.8]],.38,P.b);limb([[6.8,9.2],[7,10.1]],.38,P.b);limb([[6.8,9.1],[8.2,9.7]],.38,P.b);pad(5.4,9.9);pad(7,10.3);pad(8.4,9.7);
+  // the big eye on top of the head: bronze iris, dark horizontal pupil
+  x.fillStyle=P.b;x.beginPath();x.arc(5.8,-2.6,2.7,Math.PI*.95,Math.PI*2.05);x.fill();cmfLn(P.o,.45);x.stroke();
+  x.fillStyle=P.i;x.beginPath();x.arc(5.9,-2.4,2.15,0,7);x.fill();cmfLn(P.o,.4);x.stroke();
+  x.fillStyle='#1a1008';x.beginPath();x.ellipse(6,-2.3,1.35,.8,0,0,7);x.fill();
+  x.fillStyle='#ffffff';x.beginPath();x.arc(5.3,-3.1,.5,0,7);x.fill();x.restore()
+}
+CMF.coqui={r:15,f(){cmfCoqui({b:'#c49a72',s:'#a87c56',l:'#ecd6b8',k:'rgba(80,46,22,.6)',h:'rgba(244,222,186,.9)',o:'#6a4426',d:'#e2c09a',i:'#c8902a'})},
+  a(){const sv=(t%60)<14?2.2:.9;x.fillStyle='#f2e2c8';x.beginPath();x.ellipse(7.4,.8,sv*1.05,sv*.8,0,0,7);x.fill();cmfLn('rgba(106,68,38,.6)',.32);x.stroke()}};
+CMF.dorado={r:15,f(){cmfCoqui({b:'#f2c428',s:'#d8a018',l:'#fff09a',k:'rgba(150,100,0,.5)',h:'rgba(255,250,200,.9)',o:'#8a6408',d:'#ffe27a',i:'#2a1a10'})},
+  a(){x.fillStyle='#fff';for(let k2=0;k2<3;k2++){const a=t/10+k2*2.1,r=11+Math.sin(t/7+k2)*2,sx=Math.cos(a)*r,sy=Math.sin(a)*r;x.beginPath();x.moveTo(sx,sy-2.4);x.lineTo(sx+.7,sy);x.lineTo(sx,sy+2.4);x.lineTo(sx-.7,sy);x.closePath();x.fill();x.beginPath();x.moveTo(sx-2.4,sy);x.lineTo(sx,sy+.7);x.lineTo(sx+2.4,sy);x.lineTo(sx,sy-.7);x.closePath();x.fill()}}};
+// 14. Guanábana (refs: ref/guanabana, flickr photos of soursop at a market): a dark green, heart-shaped fruit, a little curved and lopsided, covered in soft,
+// curved, fleshy spines that point down toward the tip; a short woody stalk and a leaf on top. Flat style, outlined.
+CMF.guanabana={r:17,f(){x.save();x.rotate(-.18);
+  cmfSh(.6,11.6,8,.16);
+  // the shape from the photos (ref/guanabana): an irregular, lopsided heart, broad shoulders, one side fuller, the end bent to one side
+  const P=()=>{x.beginPath();x.moveTo(.4,-9.2);x.bezierCurveTo(4.8,-10.6,9.8,-7.4,9.6,-1.4);x.bezierCurveTo(9.4,4.6,6.4,8.6,2.2,10.6);x.bezierCurveTo(.2,11.6,-1.6,11.8,-2.6,10.8);
+    x.bezierCurveTo(-6.4,8.2,-9.4,3.8,-9,-1.6);x.bezierCurveTo(-8.6,-6.8,-4.2,-8.8,.4,-9.2);x.closePath()};
+  x.fillStyle='#46802e';P();x.fill();x.save();P();x.clip();
+  x.fillStyle='#356a22';x.beginPath();x.ellipse(5.6,3,6.4,11,-.25,0,7);x.fill();   // the shaded side, flat
+  x.fillStyle='#5e9a3e';x.beginPath();x.ellipse(-4.2,-3.4,3.4,5,.35,0,7);x.fill();  // the lit side, flat
+  x.fillStyle='rgba(150,140,60,.35)';x.beginPath();x.ellipse(-2.4,6.6,3,2,.5,0,7);x.fill();x.beginPath();x.ellipse(5.4,-5.6,2,1.4,-.4,0,7);x.fill(); // ripening patches
+  // the skin is a net of slightly raised scales, each with one short, soft, curved spine bending toward the tip
+  for(let row=0,yy=-9.2;yy<12;row++,yy+=2.3)for(let xx=-10+(row%2)*1.35;xx<10.5;xx+=2.7){const j=hash(row*31+Math.round(xx*7)),cx=xx+(j-.5)*.5,cy=yy+(hash(j*97)-.5)*.4;
+    x.fillStyle='rgba(120,180,80,.28)';x.beginPath();x.ellipse(cx,cy,1.15,.95,0,0,7);x.fill();
+    cmfLn('rgba(30,70,20,.35)',.18);x.stroke();
+    const lean=cx<0?-.3:.4;x.fillStyle='#1f4a14';x.beginPath();x.moveTo(cx-.38,cy-.1);x.quadraticCurveTo(cx+lean*.6,cy+.6,cx+lean*1.6,cy+1.5);x.quadraticCurveTo(cx+lean*.4,cy+.4,cx+.38,cy-.1);x.closePath();x.fill();
+    x.fillStyle='rgba(210,230,160,.8)';x.beginPath();x.arc(cx-.15,cy-.25,.22,0,7);x.fill()}
+  x.restore();cmfLn('#1c3e14',.6);P();x.stroke();
+  // stalk + leaf
+  x.fillStyle='#4a5a22';x.beginPath();x.ellipse(.2,-9.3,2.2,1,0,0,7);x.fill();cmfLn('#2a3410',.4);x.stroke();
+  x.strokeStyle='#4a3218';x.lineWidth=1.3;x.beginPath();x.moveTo(.2,-9.8);x.quadraticCurveTo(0,-12,-1.6,-13.2);x.stroke();
+  x.fillStyle='#2f7a34';x.beginPath();x.moveTo(-1.2,-12.8);x.quadraticCurveTo(-6.8,-17,-11.6,-13.4);x.quadraticCurveTo(-6.2,-10.2,-1.2,-12.8);x.fill();cmfLn('#1f5a24',.42);x.stroke();
+  x.strokeStyle='#6cbc5a';x.lineWidth=.5;x.beginPath();x.moveTo(-2,-12.9);x.lineTo(-10.8,-13.5);x.stroke();x.restore()}};
+// 15. Medalla: the same can design (medal, MEDALLA / LIGHT, pinstripes, condensation), only the build of the can is fixed:
+// the silver neck now sits over the top of the gold body with a curved seam (no gold band poking over the rim) and the
+// silver base covers the bottom of the body (no dark gold corners sticking out under it).
+CMF.medalla={r:15,fn:'800 3px Fredoka',f(){
+  cmfSh(.4,10.9,6.2,.18);
+  const B=()=>{x.beginPath();x.rect(-6.2,-7.6,12.4,16.4)};
+  let gr=x.createLinearGradient(-6.2,0,6.2,0);gr.addColorStop(0,'#7a560c');gr.addColorStop(.16,'#c8921e');gr.addColorStop(.34,'#fff0a6');gr.addColorStop(.5,'#f4c84a');gr.addColorStop(.78,'#c48c1a');gr.addColorStop(1,'#6e4c08');
+  x.fillStyle=gr;B();x.fill();
+  // medal: red/blue ribbon tails, gold medallion with a navy rim and a star
+  x.fillStyle='#d8343a';x.beginPath();x.moveTo(-2,-6.6);x.lineTo(-.2,-6.6);x.lineTo(-.7,-3.6);x.lineTo(-2.5,-3.9);x.closePath();x.fill();
+  x.fillStyle='#1d3f8a';x.beginPath();x.moveTo(.2,-6.6);x.lineTo(2,-6.6);x.lineTo(2.5,-3.9);x.lineTo(.7,-3.6);x.closePath();x.fill();
+  x.fillStyle='#fff';x.fillRect(-.25,-6.6,.5,2.8);
+  x.fillStyle='#1d3f8a';x.beginPath();x.arc(0,-2.2,2.75,0,7);x.fill();
+  gr=x.createRadialGradient(-.6,-2.9,.2,0,-2.2,2.4);gr.addColorStop(0,'#fff6c0');gr.addColorStop(.55,'#f2c230');gr.addColorStop(1,'#a87a0c');x.fillStyle=gr;x.beginPath();x.arc(0,-2.2,2.25,0,7);x.fill();
+  x.fillStyle='#1d3f8a';x.beginPath();for(let q=0;q<5;q++){const a=-Math.PI/2+q*1.2566,b=a+.628;x.lineTo(Math.cos(a)*1.35,-2.2+Math.sin(a)*1.35);x.lineTo(Math.cos(b)*.55,-2.2+Math.sin(b)*.55)}x.closePath();x.fill();
+  // lettering: navy MEDALLA with a white edge, red LIGHT, thin red pinstripes
+  x.fillStyle='#d8343a';x.fillRect(-6.2,1.2,12.4,.45);x.fillRect(-6.2,4.9,12.4,.45);
+  x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+  x.font='800 2.9px Fredoka,sans-serif';x.strokeStyle='#fffbe8';x.lineWidth=.9;x.strokeText('MEDALLA',0,3.1,11.6);x.fillStyle='#16357a';x.fillText('MEDALLA',0,3.1,11.6);
+  x.font='800 2.2px Fredoka,sans-serif';x.lineWidth=.7;x.strokeText('LIGHT',0,6.9,8);x.fillStyle='#c8202a';x.fillText('LIGHT',0,6.9,8);
+  // shine + condensation (inside the body)
+  x.fillStyle='rgba(255,255,240,.75)';x.fillRect(-4.6,-6.4,.9,5.6);x.fillRect(-4.6,7.4,.9,1);x.fillStyle='rgba(255,255,240,.35)';x.fillRect(3.6,-6.4,.5,14.4);
+  x.fillStyle='rgba(255,255,255,.85)';for(const[a,b,r]of[[3.8,-5.6,.55],[4.6,-.4,.45],[-3,8,.45],[2.6,8.1,.4],[-4.8,-3.4,.4],[5,1.2,.35],[-3.4,-6,.35],[-5.2,5.6,.35]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(4.7,5.8,.45,.9,0,0,7);x.fill();
+  // the silver neck, over the top of the body, with a curved seam
+  const SG=()=>{const g=x.createLinearGradient(-6.2,0,6.2,0);g.addColorStop(0,'#8a96a2');g.addColorStop(.35,'#f4f8fb');g.addColorStop(1,'#7a8692');return g};
+  x.fillStyle=SG();x.beginPath();x.moveTo(-6.2,-7.6);x.quadraticCurveTo(-6.1,-9.3,-4.6,-10.2);x.lineTo(4.6,-10.2);x.quadraticCurveTo(6.1,-9.3,6.2,-7.6);x.quadraticCurveTo(0,-6.2,-6.2,-7.6);x.closePath();x.fill();
+  cmfLn('rgba(110,120,130,.8)',.35);x.beginPath();x.moveTo(-6.2,-7.6);x.quadraticCurveTo(0,-6.2,6.2,-7.6);x.stroke();
+  // the lid with its tab
+  x.fillStyle='#c8d2da';x.beginPath();x.ellipse(0,-10.2,4.6,1.3,0,0,7);x.fill();cmfLn('#8a96a2',.5);x.stroke();
+  x.fillStyle='#e8eef2';x.beginPath();x.ellipse(.6,-10.3,1.9,.8,0,0,7);x.fill();cmfLn('#7a8692',.45);x.stroke();x.fillStyle='#7a8692';x.beginPath();x.arc(1.2,-10.3,.35,0,7);x.fill();
+  // the silver base, over the bottom of the body
+  x.fillStyle=SG();x.beginPath();x.moveTo(-6.2,8.4);x.quadraticCurveTo(0,9.6,6.2,8.4);x.quadraticCurveTo(6.1,9.8,4.6,10.5);x.quadraticCurveTo(0,11.2,-4.6,10.5);x.quadraticCurveTo(-6.1,9.8,-6.2,8.4);x.closePath();x.fill();
+  cmfLn('rgba(110,120,130,.8)',.35);x.beginPath();x.moveTo(-6.2,8.4);x.quadraticCurveTo(0,9.6,6.2,8.4);x.stroke();
+  // one clean outline round the whole can
+  cmfLn('#6a5320',.45);x.beginPath();x.moveTo(-4.6,-10.2);x.quadraticCurveTo(-6.1,-9.3,-6.2,-7.6);x.lineTo(-6.2,8.4);x.quadraticCurveTo(-6.1,9.8,-4.6,10.5);x.quadraticCurveTo(0,11.2,4.6,10.5);x.quadraticCurveTo(6.1,9.8,6.2,8.4);x.lineTo(6.2,-7.6);x.quadraticCurveTo(6.1,-9.3,4.6,-10.2);x.stroke();
+}};
+// 16. Pitorro (homemade Puerto Rican rum, kept in reused plain bottles and steeped with fruit): a real bottle shape
+// (round shoulders, long neck, lip, cork), amber pitorro de coco with coconut chunks, a cinnamon stick and a few raisins
+// inside, and a strip of masking-tape label with PITORRO hand-written in marker and a little palm doodle. No brand.
+CMF.pitorro={r:18,fn:'700 3px Fredoka',f(){
+  cmfSh(0,10.9,6.6,.18);
+  const G=()=>{x.beginPath();x.moveTo(-1.9,-13.2);x.lineTo(-1.9,-8.6);x.bezierCurveTo(-2,-6.4,-6.2,-5.6,-6.2,-2.4);x.lineTo(-6.2,8.6);x.quadraticCurveTo(-6.2,10.4,-4.4,10.4);
+    x.lineTo(4.4,10.4);x.quadraticCurveTo(6.2,10.4,6.2,8.6);x.lineTo(6.2,-2.4);x.bezierCurveTo(6.2,-5.6,2,-6.4,1.9,-8.6);x.lineTo(1.9,-13.2);x.closePath()};
+  x.fillStyle='rgba(214,236,232,.9)';G();x.fill();
+  x.save();G();x.clip();
+  // the pitorro: amber, a lighter surface line, darker at the bottom
+  let gr=x.createLinearGradient(0,-5,0,10);gr.addColorStop(0,'#f2c464');gr.addColorStop(1,'#c8862a');x.fillStyle=gr;x.fillRect(-7,-4.6,14,16);
+  x.fillStyle='#f8dc90';x.beginPath();x.ellipse(0,-4.6,5.9,.8,0,0,7);x.fill();
+  // what is steeping in it: coconut chunks (white with brown shell), a cinnamon stick, raisins
+  x.save();x.translate(-1.6,3.6);x.rotate(.9);x.fillStyle='#a8682e';x.fillRect(-4.2,-.55,8.4,1.1);x.strokeStyle='#7a4416';x.lineWidth=.3;x.strokeRect(-4.2,-.55,8.4,1.1);x.restore();
+  for(const[a,b,r,w]of[[-2.6,7.4,.4,2.2],[2.6,6.6,-.5,2.4],[1.2,1.2,.8,1.8],[-3.4,-.8,-.3,1.6]]){x.save();x.translate(a,b);x.rotate(r);
+    x.fillStyle='#fbf8ee';x.beginPath();x.moveTo(-w,.6);x.quadraticCurveTo(0,-1.4,w,.6);x.closePath();x.fill();x.strokeStyle='#5a3a1a';x.lineWidth=.45;x.beginPath();x.moveTo(-w,.6);x.lineTo(w,.6);x.stroke();x.restore()}
+  x.fillStyle='#5a2a1a';for(const[a,b]of[[3.6,8.8],[-.6,9],[4.2,3]]){x.beginPath();x.ellipse(a,b,.6,.45,.3,0,7);x.fill()}
+  x.fillStyle='rgba(255,255,255,.6)';for(const[a,b]of[[3,-2.4],[2.2,-3.2],[-4.4,4.6]]){x.beginPath();x.arc(a,b,.3,0,7);x.fill()}
+  // glass shine
+  x.fillStyle='rgba(255,255,255,.7)';x.fillRect(-5.2,-2.4,.8,10);x.fillRect(-1.2,-12.6,.5,3.6);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(4.4,-1.6,.5,10);
+  x.restore();
+  cmfLn('#5e807c',.55);G();x.stroke();
+  // lip and cork
+  x.fillStyle='#d6ece8';x.beginPath();x.roundRect(-2.4,-14.2,4.8,1.4,.5);x.fill();cmfLn('#5e807c',.45);x.stroke();
+  x.fillStyle='#b98a52';x.beginPath();x.roundRect(-1.7,-17,3.4,3,.5);x.fill();cmfLn('#6a4620',.45);x.stroke();x.fillStyle='#d8aa6a';x.fillRect(-1.1,-16.4,.6,2);
+  // the masking-tape label, hand-written
+  x.save();x.rotate(-.05);
+  x.fillStyle='#f6ecc8';x.beginPath();x.moveTo(-5.4,-1.6);for(let i=0;i<=10;i++)x.lineTo(-5.4+i*1.08,-1.6-(i%2?.25:0));x.lineTo(5.4,5.2);for(let i=10;i>=0;i--)x.lineTo(-5.4+i*1.08,5.2+(i%2?.25:0));x.closePath();x.fill();cmfLn('rgba(150,120,70,.8)',.35);x.stroke();
+  x.save();x.transform(1,0,-.22,1,0,0);x.textAlign='center';x.textBaseline='middle';x.font='700 2.7px Fredoka,sans-serif';x.fillStyle='#2a1c10';x.fillText('PITORRO',.2,.1,9.6);x.restore();
+  // the palm doodle, in marker
+  cmfLn('#3a5a2a',.38);x.beginPath();x.moveTo(.4,4.6);x.quadraticCurveTo(.9,3.2,.2,1.9);x.stroke();
+  x.beginPath();for(const[a,b]of[[-2,2.2],[2.4,2.3],[-1.4,3.2],[2,3.3]]){x.moveTo(.2,1.9);x.quadraticCurveTo((a+.2)/2,1.2,a,b)}x.stroke();
+  cmfLn('#3a2a1a',.3);x.beginPath();x.moveTo(-3,4.6);x.lineTo(3.4,4.6);x.stroke();
+  x.restore();
+}};
+// 18. Café: a real saucer (a wide plate with a rim, its thickness underneath and the well the cup sits in) and a handle that
+// grows cleanly out of the cup wall (the ring is painted first and the cup over it, so both joints are hidden, no seams).
+// The steam stays live.
+CMF.cafe={r:17,f(){
+  cmfSh(0,9.8,11,.14);
+  // saucer: underside/thickness, top face with a rim, the inner well
+  x.fillStyle='#cfcac2';x.beginPath();x.ellipse(0,7.8,12,3.3,0,0,7);x.fill();
+  let gr=x.createLinearGradient(-12,0,12,0);gr.addColorStop(0,'#ffffff');gr.addColorStop(.6,'#f7f4ee');gr.addColorStop(1,'#e2ddd4');
+  x.fillStyle=gr;x.beginPath();x.ellipse(0,6.9,12,3.1,0,0,7);x.fill();cmfLn('#a8a096',.5);x.stroke();
+  x.fillStyle='#ece7de';x.beginPath();x.ellipse(0,6.8,8,2,0,0,7);x.fill();cmfLn('rgba(160,150,138,.6)',.35);x.stroke();
+  cmfLn('rgba(255,255,255,.95)',.5);x.beginPath();x.ellipse(0,6.9,10.6,2.55,0,2.5,3.4);x.stroke();
+  cmfLn('#e8343a',.5);x.beginPath();x.ellipse(0,6.9,11.2,2.85,0,.2,2.95);x.stroke(); // a thin red line on the rim, like the cup's band
+  // the handle ring (behind the cup wall)
+  x.strokeStyle='#a8a096';x.lineWidth=2.9;x.beginPath();x.ellipse(7,1.3,3.1,2.9,0,0,7);x.stroke();
+  x.strokeStyle='#fbf9f5';x.lineWidth=1.9;x.beginPath();x.ellipse(7,1.3,3.1,2.9,0,0,7);x.stroke();
+  // the cup
+  const U=()=>{x.beginPath();x.moveTo(-7,-3);x.lineTo(7,-3);x.bezierCurveTo(7,1.6,6.4,4.8,4.4,6.3);x.quadraticCurveTo(0,7.3,-4.4,6.3);x.bezierCurveTo(-6.4,4.8,-7,1.6,-7,-3);x.closePath()};
+  gr=x.createLinearGradient(-7,0,7,0);gr.addColorStop(0,'#ffffff');gr.addColorStop(.55,'#f8f6f2');gr.addColorStop(1,'#d8d2c8');x.fillStyle=gr;U();x.fill();
+  x.save();U();x.clip();x.fillStyle='#e8343a';x.beginPath();x.moveTo(-8,.6);x.quadraticCurveTo(0,1.9,8,.6);x.lineTo(8,2.3);x.quadraticCurveTo(0,3.6,-8,2.3);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.85)';x.fillRect(-5.7,-1.8,.8,2.2);x.fillRect(-5.3,3.2,.8,1.8);x.restore();
+  cmfLn('#a8a096',.5);U();x.stroke();
+  // the coffee: rim, black coffee with a ring of crema
+  x.fillStyle='#ffffff';x.beginPath();x.ellipse(0,-3,7,1.9,0,0,7);x.fill();cmfLn('#a8a096',.45);x.stroke();
+  x.fillStyle='#a8683a';x.beginPath();x.ellipse(0,-2.85,6.1,1.45,0,0,7);x.fill();
+  x.fillStyle='#5a2e12';x.beginPath();x.ellipse(0,-2.75,5.3,1.15,0,0,7);x.fill();
+  x.fillStyle='rgba(255,230,200,.5)';x.beginPath();x.ellipse(-2.2,-3.1,1.5,.35,0,0,7);x.fill();
+},a(){x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=1.2;for(const d of[-3,2]){x.beginPath();x.moveTo(d,-6);x.quadraticCurveTo(d-3,-9+Math.sin(t/8+d)*1.5,d,-12);x.quadraticCurveTo(d+3,-14,d,-16);x.stroke()}}};
+// 19. Piña, in the game's flat style with clean outlines (no see-through highlight: the light-blue blob is gone): a golden
+// oval with the diamond pattern of the eyes, a little brown spine in each eye, and a crown of stiff, layered leaves.
+CMF.pina={r:20,f(){
+  cmfSh(0,12,6.6,.16);
+  // the crown: back leaves dark, front leaves lighter, each one outlined
+  for(const[a,l,c]of[[-1.25,8.6,'#2f7a34'],[1.25,8.6,'#2f7a34'],[-.75,10.4,'#3f9a3c'],[.75,10.4,'#3f9a3c'],[-.3,12.2,'#56b04a'],[.3,12.2,'#56b04a'],[0,13.6,'#6cc054']]){
+    x.save();x.translate(0,-4.6);x.rotate(a);x.fillStyle=c;x.beginPath();x.moveTo(-1.9,0);x.quadraticCurveTo(-1.1,-l*.55,0,-l);x.quadraticCurveTo(1.1,-l*.55,1.9,0);x.closePath();x.fill();
+    cmfLn('#1f5a24',.42);x.stroke();x.strokeStyle='rgba(220,250,200,.55)';x.lineWidth=.35;x.beginPath();x.moveTo(0,-.6);x.lineTo(0,-l*.82);x.stroke();x.restore()}
+  // the body
+  const E=()=>{x.beginPath();x.ellipse(0,3.4,7,8.6,0,0,7)};
+  x.fillStyle='#f2bb3a';E();x.fill();x.save();E();x.clip();
+  x.fillStyle='#e09a22';x.beginPath();x.ellipse(3.6,4.6,5.4,9,0,0,7);x.fill(); // the shaded side, flat
+  x.fillStyle='#fbd664';x.beginPath();x.ellipse(-3,1.6,2.2,5.6,.12,0,7);x.fill(); // flat light side
+  cmfLn('#b0701a',.55);x.beginPath();for(let q=-21;q<=21;q+=4.2){x.moveTo(q-8,-6);x.lineTo(q+8,14);x.moveTo(q+8,-6);x.lineTo(q-8,14)}x.stroke();
+  // a spine in the middle of each diamond
+  x.fillStyle='#7a4a12';for(let i=0;i<12;i++)for(let j=0;j<12;j++){const q1=-21+4.2*i+2.1,q2=-21+4.2*j+2.1,u=(q1+q2)/2,v=4+(q2-q1)/1.6;if((u/7)**2+((v-3.4)/8.6)**2<.78){x.beginPath();x.arc(u,v,.5,0,7);x.fill()}}
+  x.restore();cmfLn('#9a5a12',.6);E();x.stroke();
+  x.fillStyle='#3f8a34';x.beginPath();x.ellipse(0,-4.9,3.6,1.1,0,0,7);x.fill();cmfLn('#1f5a24',.4);x.stroke();
+}};
+// 20. Quenepas (refs: ref/quenepas, flickr photos of a quenepa bunch and an opened one): small egg-shaped fruits, a little
+// pointed at the far end, matte lime-olive skin with fine darker speckles, hanging from thin twigs; one cracked open, the
+// shell split in a jagged line, showing the glossy, translucent salmon-orange pulp.
+CMF.quenepa={r:16,f(){
+  cmfSh(0,10.8,8.4,.14);
+  // one fruit: egg shape along its stalk direction (rot), pointed end away from the stalk
+  const E=(rx,ry)=>{x.beginPath();x.moveTo(0,-ry);x.bezierCurveTo(rx*1.1,-ry,rx*1.05,ry*.35,0,ry*1.08);x.bezierCurveTo(-rx*1.05,ry*.35,-rx*1.1,-ry,0,-ry);x.closePath()};
+  const G=(a,b,rot,rx,ry,sd)=>{x.save();x.translate(a,b);x.rotate(rot);x.scale(1,-1);   // narrow end at the stalk, round at the bottom
+    let gr=x.createLinearGradient(-rx,-ry,rx,ry);gr.addColorStop(0,'#b2cc62');gr.addColorStop(.5,'#8eb044');gr.addColorStop(1,'#6a8c30');x.fillStyle=gr;E(rx,ry);x.fill();
+    x.save();E(rx,ry);x.clip();x.fillStyle='rgba(110,96,40,.22)';x.beginPath();x.ellipse(rx*.3,-ry*.2,rx*.5,ry*.4,.4,0,7);x.fill();x.fillStyle='rgba(80,96,34,.55)';for(let i=0;i<30;i++){x.beginPath();x.arc((hash(sd*7+i)-.5)*rx*2,(hash(sd*11+i*3)-.5)*ry*2.1,.1+hash(i+sd)*.12,0,7);x.fill()}
+    x.fillStyle='rgba(230,240,180,.6)';x.beginPath();x.ellipse(-rx*.4,ry*.25,rx*.26,ry*.32,-.2,0,7);x.fill();x.restore();
+    cmfLn('#4a6a22',.45);E(rx,ry);x.stroke();x.fillStyle='#6a5030';x.beginPath();x.arc(0,ry*1.02,.42,0,7);x.fill();x.restore()};
+  // the twigs: a woody branch and thin stalks to each fruit
+  cmfLn('#6e5636',1.1);x.beginPath();x.moveTo(-7.4,-12.4);x.quadraticCurveTo(-3,-10,-.4,-7.6);x.lineTo(1.4,-6.4);x.stroke();
+  cmfLn('#7a6040',.45);x.beginPath();
+  for(const[s0,s1,e0,e1]of[[-3.6,-9.6,-5.2,-4.6],[-.8,-7.8,-1.6,-4],[.4,-7,4.2,-4.4],[1.2,-6.6,6.4,.8],[-.4,-7.6,-6.4,1.4]]){x.moveTo(s0,s1);x.quadraticCurveTo((s0+e0)/2+(e0>s0?.8:-.8),(s1+e1)/2-.8,e0,e1)}x.stroke();
+  G(-5,-1.2,.15,2.9,3.2,1);G(-1.3,-.4,-.05,2.9,3.3,2);G(4.3,-1,-.2,2.9,3.2,3);G(-6.2,4.6,.25,2.9,3.1,4);G(6.4,4.4,-.2,2.9,3.1,5);
+  // the cracked-open one, lying in front: the lower shell like a jagged cup, the glossy salmon pulp bulging out of it
+  x.save();x.translate(.4,6.2);x.rotate(-.12);
+  let gr=x.createRadialGradient(-1,-1.6,.3,0,-.6,3.6);gr.addColorStop(0,'#ffe0a8');gr.addColorStop(.5,'#f6b468');gr.addColorStop(1,'#e08a40');
+  x.fillStyle=gr;x.beginPath();x.ellipse(0,-.8,3,3.3,0,0,7);x.fill();cmfLn('#b8602a',.4);x.stroke();
+  x.fillStyle='rgba(255,250,240,.95)';x.beginPath();x.ellipse(-1.1,-2.4,.9,.5,-.5,0,7);x.fill();
+  x.fillStyle='rgba(255,236,210,.6)';x.beginPath();x.ellipse(1.3,-.2,.35,1.1,.2,0,7);x.fill();
+  cmfLn('rgba(190,100,50,.5)',.25);x.beginPath();x.moveTo(-.4,-3.6);x.quadraticCurveTo(.4,-1.4,-.2,1.4);x.stroke();              // fibres of the pulp
+  const J=[[-3.5,.2],[-2.6,-.6],[-1.9,.4],[-.9,-.4],[0,.5],[.9,-.5],[1.8,.3],[2.6,-.7],[3.5,.1]];
+  const cup=()=>{x.beginPath();x.moveTo(J[0][0],J[0][1]);J.forEach(p=>x.lineTo(p[0],p[1]));x.bezierCurveTo(3.6,3.6,1.6,4.6,0,4.7);x.bezierCurveTo(-1.6,4.6,-3.6,3.6,-3.5,.2);x.closePath()};
+  gr=x.createLinearGradient(-3.5,0,3.5,4);gr.addColorStop(0,'#a8c65a');gr.addColorStop(1,'#6a8c30');x.fillStyle=gr;cup();x.fill();
+  x.fillStyle='#eef2d0';x.beginPath();x.moveTo(J[0][0],J[0][1]);J.forEach(p=>x.lineTo(p[0],p[1]+.1));for(let i=J.length-1;i>=0;i--)x.lineTo(J[i][0],J[i][1]+.65);x.closePath();x.fill(); // the pale inside of the shell edge
+  cmfLn('#4a6a22',.45);cup();x.stroke();x.restore();
+}};
+// 22. Guayaba (photos: ref/guayaba, a cut pink guava: deep salmon-pink flesh, a paler seedy middle, cream seeds), turned a little more toward the screen (her sketch): the cut, bitten face with the pink flesh and the cream
+// seeds faces us, the bite marks scallop the right edge, the stem and leaf are at the top left and the dry blossom star
+// at the bottom right, on the green skin.
+CMF.guayaba={r:17,f(){
+  cmfSh(-.4,10.8,9);
+  const C=[-.6,1.2],R=8.8,F=()=>{x.beginPath();x.arc(C[0],C[1],R,.62,-1.02+6.2832);
+    // three bite scallops on the right
+    const p0=[C[0]+Math.cos(-1.02)*R,C[1]+Math.sin(-1.02)*R],p1=[C[0]+Math.cos(.62)*R,C[1]+Math.sin(.62)*R];
+    for(let i=1;i<=3;i++){const u=i/3,q=[p0[0]+(p1[0]-p0[0])*u,p0[1]+(p1[1]-p0[1])*u],m=[p0[0]+(p1[0]-p0[0])*(u-1/6),p0[1]+(p1[1]-p0[1])*(u-1/6)];x.quadraticCurveTo(m[0]-1.3,m[1],q[0],q[1])}
+    x.closePath()};
+  // leaf + stem, top left (behind the fruit)
+  x.strokeStyle='#5a3a1e';x.lineWidth=1.2;x.beginPath();x.moveTo(-5.4,-5.6);x.quadraticCurveTo(-6.6,-8.4,-8.6,-9.6);x.stroke();
+  x.fillStyle='#2f7a34';x.beginPath();x.moveTo(-8,-9.2);x.quadraticCurveTo(-10.2,-15.2,-15.6,-13.6);x.quadraticCurveTo(-13.4,-8.8,-8,-9.2);x.fill();cmfLn('#1f5a24',.42);x.stroke();
+  x.strokeStyle='#6cbc5a';x.lineWidth=.5;x.beginPath();x.moveTo(-8.6,-9.6);x.lineTo(-14.8,-13.6);x.stroke();
+  // skin
+  let gr=x.createRadialGradient(-4.6,-2.8,.8,C[0],C[1],R+1);gr.addColorStop(0,'#e6f4a4');gr.addColorStop(.5,'#b4d65e');gr.addColorStop(1,'#78a634');
+  x.fillStyle=gr;F();x.fill();x.save();F();x.clip();
+  // the cut face, tipped toward us: pale rind, pink flesh, deep-pink seedy middle full of cream seeds
+  const fx=2.3,fy=-1.3;x.save();x.translate(fx,fy);x.rotate(-.3);
+  x.fillStyle='#f4f0c0';x.beginPath();x.ellipse(0,0,7.1,7.5,0,0,7);x.fill();
+  gr=x.createRadialGradient(0,0,2,0,0,6.8);gr.addColorStop(0,'#f0566e');gr.addColorStop(.7,'#f46a7c');gr.addColorStop(1,'#f8928e');x.fillStyle=gr;x.beginPath();x.ellipse(0,0,6.4,6.8,0,0,7);x.fill();
+  x.fillStyle='#f9b0bc';x.beginPath();x.ellipse(.2,.2,3.7,4,0,0,7);x.fill();cmfLn('rgba(220,70,100,.5)',.3);x.stroke();   // the paler seedy pulp in the middle (photos: ref/guayaba)
+  x.fillStyle='#f4dca0';for(let i=0;i<16;i++){const u=i*2.4,d=1+hash(i*5+1)*2.4;x.beginPath();x.ellipse(Math.cos(u)*d,Math.sin(u)*d*1.08,.55,.4,u,0,7);x.fill();cmfLn('rgba(170,110,60,.6)',.15);x.stroke()}
+  for(let i=0;i<9;i++){const u=i*.7+.3,d=4.7+hash(i+7)*.8;x.beginPath();x.ellipse(Math.cos(u)*d,Math.sin(u)*d,.4,.3,u,0,7);x.fill()}
+  cmfLn('rgba(255,236,236,.9)',.6);x.beginPath();x.ellipse(0,0,5.6,6,0,3.4,4.3);x.stroke();
+  x.restore();
+  // skin freckles + a glossy highlight on the green part
+  x.fillStyle='rgba(90,120,30,.4)';for(const[a,b]of[[-6.2,3.4],[-3.6,7],[0,8.6],[-7.6,-1],[-4.6,-5.6],[2.6,8]]){x.beginPath();x.arc(a,b,.33,0,7);x.fill()}
+  x.fillStyle='rgba(255,255,235,.85)';x.beginPath();x.ellipse(-6.4,.4,1.1,2.6,.2,0,7);x.fill();x.restore();
+  cmfLn('#5e8228',.55);F();x.stroke();
+  // the dry blossom star at the bottom right
+  const bx=4.3,by=7.9;x.fillStyle='#6a4a22';x.beginPath();for(let q=0;q<5;q++){const u=-1.2+q*1.2566,v=u+.628;x.lineTo(bx+Math.cos(u)*1.9,by+Math.sin(u)*1.5);x.lineTo(bx+Math.cos(v)*.75,by+Math.sin(v)*.6)}x.closePath();x.fill();
+  x.fillStyle='#3e2a12';x.beginPath();x.arc(bx,by,.45,0,7);x.fill();
+}};
+function drawItem(k,ix,iy,s){if(CMF[k]&&!(k==='mofongoD'&&place==='mar'))return cmfItem(k,ix,iy,s);if(k==='mofongoD')return id3Item(ix,iy,s);if(id2Food[k])return id2Item(k,ix,iy,s);if(k==='cuerito'||k==='coquito')return id1Item(k,ix,iy,s);if(RARE[k])return drawRare(k,ix,iy,s);x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';
   if(k==='guayaba'){const sh=(a,b,rx)=>{x.fillStyle='rgba(40,30,10,.16)';x.beginPath();x.ellipse(a,b,rx,1.4,0,0,7);x.fill()};
     // the hero: a light-green guava with a bite out of it showing the pink inside and its little cream seeds
     const C=[-.6,1.2],R=8.8,B=[6.2,-4.2],rb=5.4,a1=-2.0,a2=.42;   // fruit centre/radius, bite centre/radius, where the bite meets the skin
