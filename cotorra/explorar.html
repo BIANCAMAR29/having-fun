@@ -2805,13 +2805,13 @@ function draw(){
   // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
   {const sg=x.createLinearGradient(0,226,0,252);sg.addColorStop(0,'#9fc7d1');sg.addColorStop(1,'#73a6b8');x.fillStyle=sg;x.fillRect(-20,228,W+40,24);x.fillStyle='#ffffff70';x.fillRect(-20,228,W+40,1)}
   yqD_mtFill(off*.3);for(let k=-1;k<2;k++)spr('yqDm',-40,130,440,125,yqD_mtTile,k*360-((off*.3)%360));
-  {const o=off*.3;for(let k=-1;k<2;k++)britton(k*360-(o%360)+262,194)}
+  {const o=off*.3,n0=Math.floor(o/360);for(let k=-1;k<2;k++)if(((k+n0)&1)===0){const bx=k*360-(o%360)+262,ro=off*.55,m0=Math.floor(ro/360);let d=1e9;for(let j=-1;j<3;j++)if(((j+m0)&1)===0)d=Math.min(d,Math.abs(bx-(j*360-(ro%360)+260)));const a=Math.min(1,Math.max(0,(d-24)/40));if(a>0){x.save();x.globalAlpha=a;britton(bx,194);x.restore()}}}// Mt. Britton on every other peak tile (720 apart): never two copies on screen; it fades into the cloud while Yokahu passes right below it, so the two towers never stack into one
   capCloud(off*.3,140);
   mist(200,.6);mist(250,.47);
   // ridge with waterfall and lookout tower
   const ro=off*.55;
   yqD_rgFill(ro);
-  for(let k=-1;k<2;k++){const sx=k*360-(ro%360);spr('yqDr',-40,236,440,140,yqD_rgTile,sx);if(sx+150>-70&&sx+150<W+70)yqD_fall(sx+150,268,334);if(sx+260>-80&&sx+260<W+80)yqD_tower(sx+260,295)}
+  for(let k=-1;k<2;k++){const sx=k*360-(ro%360);spr('yqDr',-40,236,440,140,yqD_rgTile,sx);if(sx+150>-70&&sx+150<W+70)yqD_fall(sx+150,268,334);if(((k+Math.floor(ro/360))&1)===0&&sx+260>-80&&sx+260<W+80)yqD_tower(sx+260,295)}// Yokahu on every other ridge tile (720 apart): never two copies on screen
   for(let k=-1;k<2;k++)spr('yqR',-40,236,440,140,yqP_ridgeTile,k*360-(ro%360));for(let k=-1;k<2;k++)spr('yqJr',-40,236,440,124,yqJ_ridgeTile,k*360-(ro%360));yqJ_wisps(off);
   mist(352,.32);
   // canopy layer with tree ferns
@@ -19084,22 +19084,26 @@ function yqD_mina(mx){const cx=mx+51;
 // A clean leaf blade added to the current path: base (px,py), angle a, length L, droop dr, half-width w. Palms and ferns are built from these flat blades.
 function yqS_blade(px,py,a,L,dr,w){const ex=px+Math.cos(a)*L,ey=py+Math.sin(a)*L+dr,cx=px+Math.cos(a)*L*.5,cy=py+Math.sin(a)*L*.5-L*.18+dr*.25,nx=-Math.sin(a),ny=Math.cos(a);
   x.moveTo(px,py);x.quadraticCurveTo(cx-nx*w,cy-ny*w,ex,ey);x.quadraticCurveTo(cx+nx*w*.6,cy+ny*w*.6,px,py)}
+// ===== El Yunque plants in the game's shared plant style (yqZ_): the same shapes as the palms, trees, helechos and bamboo of Luquillo, Sabanera,
+// Cayey and Lares. Flat fills, a darker green under a lighter one, round lobes with one light cap, no outlines, veins, gradients or speckles. =====
+function yqZ_E(cx,cy,rx,ry){rx=Math.max(.1,rx);ry=Math.max(.1,ry);x.moveTo(cx+rx,cy);x.ellipse(cx,cy,rx,ry,0,0,7)}
+// a colour pushed toward white (k>0) or toward a deep green-black (k<0); cached
+const yqZ_C={};function yqZ_sh(c,k){const key=c+k;let r=yqZ_C[key];if(r)return r;const n=parseInt(c.slice(1,7),16),T=k>0?[255,255,255]:[10,40,16],a=Math.abs(k);
+  r=yqZ_C[key]='#'+[n>>16&255,n>>8&255,n&255].map((v,i)=>Math.round(v+(T[i]-v)*a).toString(16).padStart(2,'0')).join('');return r}
+// a palm crown, the same one Luquillo's palms wear (shared fronds from lqPalmCrown): back fronds dark, front fronds light, a thin rib on big crowns
+function yqZ_palmCrown(tx,ty,h,c1,c2,v,rib){const C=lqPalmCrown(h,v&3);x.save();x.translate(tx,ty);x.fillStyle=c1;x.fill(C.back);x.fillStyle=c2;x.fill(C.front);if(rib&&h>44){x.strokeStyle=yqZ_sh(c2,.3);x.lineWidth=.5;x.stroke(C.rib)}x.restore()}
 // ===== El Yunque forest pass (yqF_): crowns painted the way the real forest looks from the road and the towers: many species, each with its own green, texture and shading. =====
 // Palettes [shadow, body, light, glint]. Mid canopy (lighter, a touch of haze) and near canopy (deeper, richer).
 const yqF_M=[['#408953','#57a264','#86c587'],['#3d8a41','#53a351','#87cb78'],['#498d3d','#62a64c','#9fcc73'],['#408864','#57a27a','#8cc7a2'],['#48904d','#5cac5d','#92d18b']],
   yqF_N=[['#1b5c23','#2b7c34','#50a450'],['#1e651f','#30882f','#5bb151'],['#2d6620','#42872f','#77af4e'],['#1c5c44','#2b7d59','#54a77b'],['#206222','#358534','#60b257']];
-// A broadleaf crown in the game's flat style: a clean rounded silhouette of overlapping lobes in 3 crisp tones (shadow rim, body, sunlit caps on the upper-left lobes) and a flat shade along the bottom.
-function yqF_crown(cx,cy,rx,ry,pal,seed){const n=5+Math.floor(hash(seed*.37+.1)*3),L=[[cx,cy+ry*.18,rx*.66,ry*.6,0]];
-  for(let j=0;j<n;j++){const a=-Math.PI*(.04+.92*j/(n-1)),k=.36+hash(seed+j*1.7)*.1;L.push([cx+Math.cos(a)*rx*.6,cy+Math.sin(a)*ry*.6+ry*.12,rx*k,ry*k,a])}
-  const path=(dx,dy)=>{x.beginPath();for(const[a,b,r1,r2]of L){x.moveTo(a+dx+r1,b+dy);x.ellipse(a+dx,b+dy,r1,r2,0,0,7)}x.moveTo(cx+dx+rx*.9,cy+ry*.32+dy);x.ellipse(cx+dx,cy+ry*.32+dy,rx*.9,ry*.4,0,0,7)};
-  x.fillStyle=pal[0];path(rx*.07,ry*.1);x.fill();x.fillStyle=pal[1];path(0,0);x.fill();
-  x.save();path(0,0);x.clip();x.fillStyle=pal[2];x.beginPath();for(let i=1;i<L.length;i++){const[a,b,r1,r2,an]=L[i];if(an<-Math.PI*.35){x.moveTo(a-r1*.22+r1*.74,b-r2*.28);x.ellipse(a-r1*.22,b-r2*.28,r1*.74,r2*.7,0,0,7)}}x.fill();
-  x.fillStyle=pal[0];x.beginPath();x.ellipse(cx+rx*.18,cy+ry*.98,rx*1.05,ry*.46,0,0,7);x.fill();x.restore()}
-// Sierra palm (palma de sierra): pale stem, green crownshaft and a star of arching fronds in two flat greens.
+// A broadleaf crown drawn like the round trees of Cayey and Lares: three flat lobes in the body green, a darker copy just below for depth, one light cap.
+function yqF_crown(cx,cy,rx,ry,pal,seed){const h=hash(seed*.37+.1)-.5,L=(dx,dy)=>{yqZ_E(cx+dx,cy-ry*.12+dy,rx*.92,ry*.66);yqZ_E(cx-rx*.58+dx,cy+ry*.2+dy,rx*.56,ry*.44);yqZ_E(cx+rx*.58+dx,cy+ry*.18+dy,rx*.58,ry*.46);yqZ_E(cx+h*rx*.4+dx,cy-ry*.5+dy,rx*.5,ry*.38)};
+  x.fillStyle=pal[0];x.beginPath();L(rx*.06,ry*.12);x.fill();x.fillStyle=pal[1];x.beginPath();L(0,0);x.fill();
+  x.fillStyle=pal[2];x.beginPath();yqZ_E(cx-rx*.28+h*rx*.2,cy-ry*.5,rx*.42,ry*.24);x.fill()}
+// Sierra palm (palma de sierra): pale stem, green crownshaft and the shared palm crown in two flat greens.
 function yqF_palm(px,py,h,c1,c2,sw){const tx=px+(sw||0),ty=py-h;x.strokeStyle='#c0c7b3';x.lineWidth=Math.max(1.2,h*.045);x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+h*.05,py-h*.5,tx,ty);x.stroke();
   x.fillStyle='#559a43';x.beginPath();x.ellipse(tx,ty+h*.06,h*.035,h*.08,0,0,7);x.fill();
-  for(const[c,s,o]of[[c1,1,0],[c2,.8,.24]]){x.fillStyle=c;x.beginPath();
-    for(let k=0;k<9;k++){const a=-Math.PI/2+(k-4)*.44+o,L=h*.42*s*(1-Math.abs(k-4)*.05);yqS_blade(tx,ty,a,L,h*.07*Math.abs(k-4)*s,h*.05*s)}x.fill()}}
+  yqZ_palmCrown(tx,ty,h*.95,yqZ_sh(c1,-.25),c2,Math.round(h)&3,true)}
 // Mid canopy tile (cached): back row of mixed crowns, emergent tabonucos with pale trunks, yagrumos with silver-backed umbrellas, sierra palm stars and tree ferns, then a front row of crowns.
 function yqF_midTile(){const each=(v,f)=>{for(const k of[-360,0,360]){const q=v+k;if(q>-80&&q<440)f(q)}};
   x.fillStyle='#327037';x.beginPath();x.moveTo(-40,440);for(let v=-40;v<=400;v+=20)x.lineTo(v,388-Math.sin(v*.07)*5);x.lineTo(400,440);x.fill();
@@ -19118,25 +19122,22 @@ const yqF_jbOK={};function yqF_jbClear(so){const k=Math.floor((800-so*1.05)/2600
     if(sr>-290&&sr<W+20&&jx>sr-30&&jx<sr+290)ok=false;if(pr>-260&&pr<W+80&&jx>pr-90&&jx<pr+260)ok=false}
   return yqF_jbOK[k]=ok}
 // ===== El Yunque jungle pass (yqJ_): denser palm ridges, epiphyte-laden trunk, big-leaf understory, lobster claws, and small day/night fauna. =====
-// A sierra palm crown seen from far away: a small star of drooping blades (r = radius), with a lighter top.
-function yqJ_crown(cx,cy,r,c,hi){x.fillStyle=c;x.beginPath();
-  for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.56,d=Math.abs(k-3)/3;yqS_blade(cx,cy,a,r*1.3,r*.9*d*d,r*.24)}x.fill();
-  if(hi){x.fillStyle=hi;x.beginPath();for(let k=2;k<5;k++){const a=-Math.PI/2+(k-3)*.56;yqS_blade(cx,cy-.4,a,r*.95,0,r*.14)}x.fill()}}
+// A sierra palm crown seen from far away: a small shared palm crown, darker below, lighter on top.
+function yqJ_crown(cx,cy,r,c,hi){yqZ_palmCrown(cx,cy+r*.2,r*2.6,c,hi||yqZ_sh(c,.2),Math.round(r*3)&3,false)}
 // Ridge tile (cached): sierra palm crowns standing out of the upper slopes (the palm-brake forest), a step darker downhill. Clear of the waterfall and Yokahú.
 function yqJ_ridgeTile(){const P=yqD_RG,sy=v=>{for(let i=1;i<P.length;i++)if(v<=P[i][0]){const[a,b]=P[i-1],[c,d]=P[i];return b+(d-b)*(v-a)/(c-a)}return 330};
   for(let r=0;r<2;r++)for(let v=8+r*13;v<358;v+=24+r*4){const h=hash(v*1.37+r*19.1),y=sy(v)+3+r*12+h*4;if(y>350)continue;if(v>134&&v<170&&y<348)continue;if(v>246&&v<276&&y<318)continue;
     yqJ_crown(v+h*4,y,4.6+r*1.2+h*1.2,['#58906f','#4a8062'][r],['#8ec0a0','#7eb091'][r])}}
-// Canopy tile (cached): tree-fern crowns and sierra palms poking out of the mid canopy, and vines dropping from it.
+// Canopy tile (cached): tree-fern crowns and sierra palms poking out of the mid canopy.
 function yqJ_canopyTile(){
-  for(const[v,y,h]of[[24,392,34],[98,388,30],[178,394,38],[262,390,32],[346,392,30]]){x.save();x.globalAlpha=.85;yqP_helecho(v,y,h,1);x.restore()}
+  for(const[v,y,h]of[[24,392,34],[98,388,30],[178,394,38],[262,390,32],[346,392,30]])yqP_helecho(v,y,h,1);
   for(const[v,y,r]of[[70,352,7],[78,356,5.5],[160,348,6.5],[244,350,7],[252,355,5],[330,353,6]])yqJ_crown(v,y,r,'#3b933a','#6abc6a')}
-// A long paddle leaf (heliconia / platanillo): stalk from the ground and a clean blade along angle a with its midrib.
+// A long paddle leaf (heliconia / platanillo) drawn like Lares' plátano leaves: stalk from the ground, a flat blade and one lighter stripe on top.
 function yqJ_paddle(px,py,h,a,c,dk){const bx=px+Math.sin(a)*h*.45,by=py-h*.45,ex=px+Math.sin(a)*h*1.05,ey=py-h*(.95-Math.abs(a)*.25),
   ang=Math.atan2(ey-by,ex-bx),L=Math.hypot(ex-bx,ey-by),w=L*.2;
   x.strokeStyle=dk;x.lineWidth=1.4;x.beginPath();x.moveTo(px,py);x.lineTo(bx,by);x.stroke();
-  x.save();x.translate(bx,by);x.rotate(ang);x.fillStyle=c;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(L*.25,-w*1.2,L*.98,-w*1.1,L,0);x.bezierCurveTo(L*.98,w*1,L*.25,w*1.1,0,0);x.fill();
-  x.fillStyle=dk;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(L*.25,w*1.1,L*.98,w*1,L,0);x.bezierCurveTo(L*.7,w*.3,L*.25,w*.35,0,0);x.fill();
-  x.strokeStyle=dk;x.lineWidth=.8;x.beginPath();x.moveTo(0,0);x.lineTo(L*.97,0);x.stroke();x.restore()}
+  x.save();x.translate(bx,by);x.rotate(ang);x.fillStyle=c;x.beginPath();yqZ_E(L*.5,0,L*.52,w);x.fill();
+  x.fillStyle=yqZ_sh(c,.18);x.beginPath();yqZ_E(L*.5,-w*.35,L*.44,w*.36);x.fill();x.restore()}
 // Near understory tile (cached): platanillo paddles, malanga hearts and ferns filling the ground under the near canopy.
 function yqJ_nearTile(){const G=503;
   for(const[v,k,s]of[[8,0,1],[46,1,.9],[92,2,1],[128,0,.85],[176,1,1.1],[214,0,1.05],[252,2,.9],[290,1,.85],[330,0,.95],[356,2,.8]]){const h=hash(v*.73);
@@ -19145,7 +19146,7 @@ function yqJ_nearTile(){const G=503;
     else{yqP_fern(v,G,1.4*s,0,'#268222');yqP_fern(v+10,G,1.1*s,0,'#379131')}}}
 // One big old tree on the near slope, covered in epiphytes like in the photos: moss, curujeyes and a green bromeliad on the branch,
 // a wild orchid and climbing philodendron on the trunk, aerial roots dangling. A lagartijo shows its dewlap by day; a coquí sings on it at night.
-function yqJ_heart(hx,hy,s,a,c){x.save();x.translate(hx,hy);x.rotate(a);x.fillStyle=c;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-6*s,-3*s,-6*s,5*s,0,9*s);x.bezierCurveTo(6*s,5*s,6*s,-3*s,0,0);x.fill();x.strokeStyle='#ffffff28';x.lineWidth=.5;x.beginPath();x.moveTo(0,1);x.lineTo(0,8*s);x.stroke();x.restore()}
+function yqJ_heart(hx,hy,s,a,c){x.save();x.translate(hx,hy);x.rotate(a);x.fillStyle=c;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-6*s,-3*s,-6*s,5*s,0,9*s);x.bezierCurveTo(6*s,5*s,6*s,-3*s,0,0);x.fill();x.restore()}
 function yqJ_trunk(px,nw){const B=503,T=318,sw=Math.sin(t/70)*1.2;
   // crown first (behind the branch), lobes in the near-canopy colours
   for(const[dx,dy,r]of[[-20,-6,17],[12,-12,19],[40,-2,15],[-2,-24,15],[28,-26,13]])yqP_lobes(px+dx,T+dy,r,'#349132','#3e9c3d','#53ad50','#349132');
@@ -19157,8 +19158,7 @@ function yqJ_trunk(px,nw){const B=503,T=318,sw=Math.sin(t/70)*1.2;
   yqP_lobes(px+70,T+12,12,'#349132','#3e9c3d','#53ad50','#349132');
   // moss: on top of the branch and streaking down the shady side of the trunk
   x.fillStyle='#52ba3b';x.beginPath();for(let k=0;k<7;k++){const q=k/6,bx=px+4+q*60,by=T+31-q*8-Math.sin(q*3)*3;x.ellipse(bx,by,5,2.2,-.25,0,7)}x.fill();
-  x.fillStyle='#4ca43c';for(let k=0;k<6;k++){x.beginPath();x.ellipse(px-4+(k%2)*2,T+20+k*26,2.6,8,0,0,7);x.fill()}
-  x.fillStyle='#61cc4a';for(let k=0;k<4;k++){x.beginPath();x.ellipse(px-5+(k%2)*3,T+30+k*36,1.4,4,0,0,7);x.fill()}
+  x.fillStyle='#4ca43c';x.beginPath();x.ellipse(px-4,T+80,3,62,0,0,7);x.fill();x.fillStyle='#61cc4a';x.beginPath();x.ellipse(px-5,T+64,1.4,34,0,0,7);x.fill();
   // aerial roots hanging from the branch
   x.strokeStyle='#8a7a5a';x.lineWidth=.8;x.beginPath();for(const[dx,l]of[[22,46],[30,70],[38,38],[50,58],[58,30]]){const by=T+28-dx*.12;x.moveTo(px+dx,by);x.quadraticCurveTo(px+dx+sw,by+l*.5,px+dx+sw*1.6,by+l)}x.stroke();
   // philodendron climbing the trunk
@@ -19177,11 +19177,10 @@ function yqJ_near(o,nw){
   for(let k=-1;k<2;k++)spr('yqJn',-40,440,440,68,yqJ_nearTile,k*360-(o%360))}
 // Slow cloud wisps snagging on the ridge.
 function yqJ_wisps(o){x.fillStyle='rgba(239,247,244,.2)';for(let k=0;k<3;k++){const mx=wrap(k*260+t*.08-o*.55,780)-200,my=286+(k%2)*22;x.beginPath();x.ellipse(mx,my,80,7,0,0,7);x.ellipse(mx+40,my-5,46,6,0,0,7);x.ellipse(mx-36,my+3,40,5,0,0,7);x.fill()}}
-// Lobster claw (Heliconia caribaea / bihai): upright zig-zag of waxy boat-shaped bracts, red with yellow and green lips.
+// Lobster claw (Heliconia caribaea / bihai): upright zig-zag of waxy boat-shaped bracts, red with yellow lips. Flat, like the game's other flowers.
 function yqJ_lobster(hx,hy,s,c1,c2){x.strokeStyle='#32a521';x.lineWidth=2*s;x.beginPath();x.moveTo(hx,hy+8);x.lineTo(hx,hy-36*s);x.stroke();
   for(let k=0;k<6;k++){const yy=hy-38*s+k*7*s,d=k%2?1:-1,L=(12-k*.7)*s;x.fillStyle=c1;x.beginPath();x.moveTo(hx,yy+5*s);x.quadraticCurveTo(hx+d*L*.55,yy+5.4*s,hx+d*L,yy-2*s);x.quadraticCurveTo(hx+d*L*.5,yy-1*s,hx,yy);x.fill();
-    x.fillStyle='#00000026';x.beginPath();x.moveTo(hx,yy+5*s);x.quadraticCurveTo(hx+d*L*.55,yy+5.4*s,hx+d*L,yy-2*s);x.quadraticCurveTo(hx+d*L*.5,yy+3*s,hx,yy+3*s);x.fill();
-    x.strokeStyle=c2;x.lineWidth=1.2*s;x.beginPath();x.moveTo(hx+d*L*.2,yy-.2*s);x.quadraticCurveTo(hx+d*L*.65,yy-.6*s,hx+d*L,yy-2*s);x.stroke();x.fillStyle='#48df28';x.beginPath();x.arc(hx+d*L,yy-2.2*s,.9*s,0,7);x.fill()}}
+    x.fillStyle=c2;x.beginPath();x.moveTo(hx+d*L*.25,yy-.4*s);x.quadraticCurveTo(hx+d*L*.62,yy-1.2*s,hx+d*L,yy-2*s);x.quadraticCurveTo(hx+d*L*.6,yy+.6*s,hx+d*L*.25,yy-.4*s);x.fill()}}
 // Zebra longwing (Heliconius charithonia), a butterfly found all over Puerto Rico: black wings with pale yellow stripes.
 function yqJ_mariposa(bx,by,ph){const f=Math.abs(Math.sin(t/4+ph));x.save();x.translate(bx,by);x.rotate(Math.sin(t/30+ph)*.25);x.scale(1.3,1.3);
   for(const sd of[-1,1]){x.save();x.scale(sd*(.25+.75*f),1);x.fillStyle='#1c1c20';x.beginPath();x.ellipse(4,-1.6,5,2,-.35,0,7);x.fill();x.beginPath();x.ellipse(3,1.6,3.4,1.8,.4,0,7);x.fill();
@@ -19270,46 +19269,42 @@ function yqP_frond(px,py,a,L,dr,n,ll){const ex=px+Math.cos(a)*L,ey=py+Math.sin(a
   x.moveTo(px,py);x.quadraticCurveTo(cx,cy,ex,ey);
   for(let j=1;j<=n;j++){const q=j/(n+1),u=1-q,lx=u*u*px+2*u*q*cx+q*q*ex,ly=u*u*py+2*u*q*cy+q*q*ey,tx=2*u*(cx-px)+2*q*(ex-cx),ty=2*u*(cy-py)+2*q*(ey-cy),ta=Math.atan2(ty,tx),l=ll*(1-q*.55);
     for(const s of[-1,1]){const b=ta+s*1.05;x.moveTo(lx,ly);x.lineTo(lx+Math.cos(b)*l,ly+Math.sin(b)*l+l*.45)}}}
-// Palma de sierra (sierra palm): slim pale trunk, green crownshaft, drooping fronds as clean flat blades, orange fruit sprays.
+// Palma de sierra (sierra palm): slim pale trunk, green crownshaft with its orange fruit spray, and the shared palm crown in two flat greens.
 function yqP_sierra(px,py,h,sw,tc,fc,n){const tx=px+sw,ty=py-h;x.strokeStyle=tc;x.lineWidth=Math.max(1,h*.04);x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+h*.06,py-h*.55,tx,ty);x.stroke();
-  if(h>40){x.fillStyle='#55a444';x.beginPath();x.ellipse(tx,ty+h*.05,h*.03,h*.07,0,0,7);x.fill();x.fillStyle='#e0893a';for(let k=0;k<5;k++){x.beginPath();x.arc(tx-h*.05+k*h*.025,ty+h*.1+(k%2)*2,Math.max(.8,h*.012),0,7);x.fill()}}
-  x.fillStyle=fc;x.beginPath();
-  for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.52+sw*.02;yqS_blade(tx,ty,a,h*.38,h*.1*Math.abs(k-3),h*.055)}x.fill();
-  if(h>40){x.fillStyle='rgba(255,255,220,.22)';x.beginPath();for(let k=1;k<4;k++){const a=-Math.PI/2+(k-3)*.52+sw*.02;yqS_blade(tx,ty-1,a,h*.3,h*.08*Math.abs(k-3),h*.025)}x.fill()}}
+  if(h>40){x.fillStyle='#55a444';x.beginPath();x.ellipse(tx,ty+h*.05,h*.03,h*.07,0,0,7);x.fill();x.fillStyle='#e0893a';x.beginPath();for(let k=0;k<5;k++)yqZ_E(tx-h*.05+k*h*.025,ty+h*.1+(k%2)*2,Math.max(.8,h*.012),Math.max(.8,h*.012));x.fill()}
+  yqZ_palmCrown(tx,ty,h*.92,yqZ_sh(fc,-.22),yqZ_sh(fc,.16),(n||0)+Math.round(h),h>40)}
 // Helecho gigante (Cyathea tree fern): dark slim trunk and a parasol of long arching fronds, each a crisp feathery silhouette (leaflets merged into one flat shape), two greens, curled fiddleheads on top.
 function yqS_pinna(px,py,a,L,dr,lw,n){const ex=px+Math.cos(a)*L,ey=py+Math.sin(a)*L+dr,cx=px+Math.cos(a)*L*.5,cy=py+Math.sin(a)*L*.5-L*.18;
   for(let j=1;j<=n;j++){const q=j/(n+1),u=1-q,lx=u*u*px+2*u*q*cx+q*q*ex,ly=u*u*py+2*u*q*cy+q*q*ey,ta=Math.atan2(2*u*(cy-py)+2*q*(ey-cy),2*u*(cx-px)+2*q*(ex-cx)),l=lw*(1-q*.6);
     for(const s of[-1,1]){const b=ta+s*1.1,mx=lx+Math.cos(b)*l*.5,my=ly+Math.sin(b)*l*.5+l*.15;x.moveTo(mx+l*.55*Math.cos(b),my+l*.55*Math.sin(b));x.ellipse(mx,my,l*.55,l*.2,b,0,Math.PI*2)}}
   x.moveTo(ex+lw*.2,ey);x.ellipse(ex,ey,lw*.25,lw*.12,a,0,Math.PI*2)}
-function yqP_helecho(px,py,h,sw){const tx=px+sw,ty=py-h,hq=Math.round(h);x.strokeStyle='#3e3a2c';x.lineWidth=h*.05;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px-2,py-h*.5,tx,ty);x.stroke();
-  x.save();x.translate(0,ty);spr('yqH'+hq,-hq*.8,-hq*.66,hq*1.6,hq*1.36,()=>yqS_hcrown(hq),tx);x.restore()}
-// The tree fern's crown (cached per size as a sprite, since it's the most intricate shape in the forest).
-function yqS_hcrown(h){const tx=0,ty=0;
-  for(const[c,s]of[['#258223',1],['#58bb51',.74]]){x.fillStyle=c;x.strokeStyle=c;x.lineWidth=Math.max(.8,h*.012);x.beginPath();
-    for(let k=0;k<9;k++){const a=-Math.PI/2+(k-4)*.42+(s<1?.2:0),L=h*.55*s*(1-Math.abs(k-4)*.04),dr=h*.12*Math.abs(k-4)*s;yqS_pinna(tx,ty,a,L,dr,h*.11*s,7)}x.fill();
-    x.beginPath();for(let k=0;k<9;k++){const a=-Math.PI/2+(k-4)*.42+(s<1?.2:0),L=h*.55*s*(1-Math.abs(k-4)*.04),dr=h*.12*Math.abs(k-4)*s;x.moveTo(tx,ty);x.quadraticCurveTo(tx+Math.cos(a)*L*.5,ty+Math.sin(a)*L*.5-L*.18,tx+Math.cos(a)*L,ty+Math.sin(a)*L+dr)}x.stroke()}
-  x.strokeStyle='#7ad567';x.lineWidth=1.2;x.beginPath();x.arc(tx+2,ty-4,2.4,.5,5.6);x.moveTo(tx-3,ty-2);x.arc(tx-4,ty-5,2,.5,5.4);x.stroke()}
+// Helecho gigante (Cyathea tree fern) drawn like Cayey's helechos: dark slim trunk and a parasol of arching fronds as two flat green strokes.
+function yqP_helecho(px,py,h,sw){const tx=px+sw,ty=py-h,hq=Math.round(h);x.strokeStyle='#5a4a3a';x.lineWidth=Math.max(1.4,h*.045);x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+2,py-h*.5,tx,ty);x.stroke();
+  x.save();x.translate(0,ty);spr('yqZh'+hq,-hq*.8,-hq*.66,hq*1.6,hq*1.36,()=>yqS_hcrown(hq),tx);x.restore()}
+// The tree fern's crown (cached per size): seven arching fronds, a dark green stroke with a lighter one on top (Cayey's helecho), a curled fiddlehead.
+function yqS_hcrown(h){const L=h*.36;x.lineCap='round';
+  for(const[c,lw]of[['#2f7a30',Math.max(1.4,h*.042)],['#5aae48',Math.max(.7,h*.019)]]){x.strokeStyle=c;x.lineWidth=lw;x.beginPath();
+    for(let f=0;f<7;f++){const a=Math.PI+f*Math.PI/6;x.moveTo(0,0);x.quadraticCurveTo(Math.cos(a)*L*.6,-L*.42,Math.cos(a)*L,Math.abs(Math.cos(a))*L*.48-L*.08)}x.stroke()}
+  x.strokeStyle='#7ac85e';x.lineWidth=Math.max(.8,h*.018);x.beginPath();x.arc(1.5,-L*.16,Math.max(1.2,h*.025),.5,5.6);x.stroke();x.lineCap='butt'}
 // A yagrumo leaf: big hand-shaped (palmate) leaf; silver=true shows the white underside.
 function yqP_yLeaf(cx,cy,r,a,silver){x.fillStyle=silver?'#c2d2ca':'#2d862c';x.beginPath();
   for(let k=0;k<7;k++){const b=a+(k-3)*.42,ex=cx+Math.cos(b)*r,ey=cy+Math.sin(b)*r;x.moveTo(cx,cy);x.ellipse((cx+ex)/2,(cy+ey)/2,r*.5,r*.15,b,0,7)}x.fill()}
-// Yagrumo (Cecropia): tall pale ringed trunk, candelabra branches ending in umbrellas of palmate leaves.
+// Yagrumo (Cecropia): tall pale trunk, candelabra branches ending in umbrellas of hand-shaped leaves (some showing their silver backs).
 function yqP_yagrumo(px,py,h,sw,s){const tx=px+sw,ty=py-h;x.strokeStyle='#cccfc4';x.lineWidth=3.2*s;x.beginPath();x.moveTo(px,py);x.lineTo(tx,ty);
   const br=[[-1,.78],[1,.86]];for(const[d,f]of br){const bx=px+(tx-px)*f,by=py-h*f;x.moveTo(bx,by);x.quadraticCurveTo(bx+d*10*s,by-4*s,bx+d*16*s,by-12*s)}x.stroke();
-  x.strokeStyle='#9a9e90';x.lineWidth=.6;x.beginPath();for(let k=1;k<9;k++){const yy=py-h*k/9,xx=px+(tx-px)*k/9;x.moveTo(xx-1.6*s,yy);x.lineTo(xx+1.6*s,yy)}x.stroke();
   const tips=[[tx,ty],...br.map(([d,f])=>[px+(tx-px)*f+d*16*s,py-h*f-12*s])];
   tips.forEach(([lx,ly],i)=>{for(let k=0;k<5;k++){const d=(k-2)*.8;yqP_yLeaf(lx+Math.sin(d)*8*s,ly-Math.cos(d)*3*s+2*s,9*s,Math.PI/2+d*.7,(k+i)%3===0)}})}
-// Bromelia (wild pineapple-like rosette) with a red heart.
-function yqP_brom(bx,by,s,sw){x.lineCap='round';for(let k=0;k<9;k++){const a=-Math.PI/2+(k-4)*.34,L=(14-Math.abs(k-4)*1.4)*s;x.strokeStyle=k%2?'#399131':'#5bae51';x.lineWidth=2.4*s;x.beginPath();x.moveTo(bx,by);x.quadraticCurveTo(bx+Math.cos(a)*L*.6+sw*.3,by+Math.sin(a)*L*.7,bx+Math.cos(a)*L+sw,by+Math.sin(a)*L*.75+Math.abs(k-4)*1.6*s);x.stroke()}
-  x.fillStyle='#e03a4a';x.beginPath();x.ellipse(bx,by-5*s,2.6*s,4.4*s,0,0,7);x.fill();x.fillStyle='#ffd24a';x.beginPath();x.arc(bx,by-8*s,1.1*s,0,7);x.fill();x.lineCap='butt'}
-// Malanga / oreja de elefante: heart-shaped leaf on a long stalk, a flat darker half and its midrib.
+// Bromelia: a rosette of flat blades, dark under light (like the game's other flat plants), with a red heart.
+function yqP_brom(bx,by,s,sw){for(const[c,n,k]of[['#33852c',7,1],['#5bae51',5,.78]]){x.fillStyle=c;x.beginPath();for(let q=0;q<n;q++){const m=(n-1)/2,a=-Math.PI/2+(q-m)*.46*(k<1?1.1:1)+sw*.02,L=(17-Math.abs(q-m)*1.3)*s*k;yqS_blade(bx,by,a,L,Math.abs(q-m)*2.4*s,2.8*s*k)}x.fill()}
+  x.fillStyle='#e03a4a';x.beginPath();x.ellipse(bx,by-5*s,2.6*s,4.4*s,0,0,7);x.fill();x.fillStyle='#ffd24a';x.beginPath();x.arc(bx,by-8*s,1.1*s,0,7);x.fill()}
+// Malanga / oreja de elefante: heart-shaped leaf on a long stalk, a flat darker half.
 function yqP_oreja(ex,ey,s,a,c){const lx=ex+Math.sin(a)*22*s,ly=ey-24*s;x.strokeStyle='#3d912f';x.lineWidth=1.6*s;x.beginPath();x.moveTo(ex,ey);x.quadraticCurveTo(ex,ey-14*s,lx,ly);x.stroke();
   x.save();x.translate(lx,ly);x.rotate(a);x.fillStyle=c;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-13*s,-6*s,-14*s,10*s,0,18*s);x.bezierCurveTo(14*s,10*s,13*s,-6*s,0,0);x.fill();
-  x.fillStyle='rgba(1,36,3,.16)';x.beginPath();x.moveTo(0,0);x.bezierCurveTo(13*s,-6*s,14*s,10*s,0,18*s);x.closePath();x.fill();
-  x.strokeStyle='#ffffff30';x.lineWidth=.7;x.beginPath();x.moveTo(0,1);x.lineTo(0,16*s);x.stroke();x.restore()}
+  x.fillStyle=yqZ_sh(c,-.16);x.beginPath();x.moveTo(0,0);x.bezierCurveTo(13*s,-6*s,14*s,10*s,0,18*s);x.closePath();x.fill();x.restore()}
 // Ground fern: a clump of arching fronds as flat blades.
 function yqP_fern(fx,fy,s,sw,c){x.fillStyle=c||'#4ea445';x.beginPath();for(let k=0;k<5;k++){const a=-Math.PI/2+(k-2)*.5+sw*.02;yqS_blade(fx,fy,a,20*s,5*s*Math.abs(k-2),3.2*s)}x.fill()}
-// Moss mound on the forest floor.
-function yqP_moss(mx,my,w){x.fillStyle='#3a9829';x.beginPath();x.ellipse(mx,my,w,w*.32,0,Math.PI,0);x.fill();x.fillStyle='#54cb3b';for(let k=0;k<5;k++){x.beginPath();x.arc(mx-w*.7+k*w*.35,my-w*.2-(k%2)*1.5,w*.18,0,7);x.fill()}}
+// Moss mound on the forest floor: one flat mound with one light cap.
+function yqP_moss(mx,my,w){x.fillStyle='#3a9829';x.beginPath();x.ellipse(mx,my,w,w*.36,0,Math.PI,0);x.fill();x.fillStyle='#54cb3b';x.beginPath();x.ellipse(mx-w*.2,my-w*.2,w*.55,w*.14,0,0,7);x.fill()}
 function yqP_lobes(cx,cy,r,c1,c2,hi,sh){yqF_crown(cx,cy,r,r*.9,[sh===c1?'#227322':sh,c1,hi],Math.round(cy*3.7+r*11.3))}
 // Far ridge tile (cached): the forest on the slopes as smooth bands of rounded crowns, lighter up the hill and a clear step darker below, a few sunlit caps, sierra palms on the crest. Clear of the waterfall and Yokahú tower.
 function yqP_ridgeTile(){const P=yqD_RG,sy=v=>{for(let i=1;i<P.length;i++)if(v<=P[i][0]){const[a,b]=P[i-1],[c,d]=P[i];return b+(d-b)*(v-a)/(c-a)}return 330},
@@ -19393,27 +19388,23 @@ function treeFern(px,py,s){x.strokeStyle='#365c33';x.lineWidth=3*s;x.beginPath()
 function liana(lx,len,i){const sw=Math.sin(t/50+i)*4;x.strokeStyle='#386f30';x.lineWidth=2;x.beginPath();x.moveTo(lx,-5);x.quadraticCurveTo(lx+sw*2,len/2,lx+sw,len);x.stroke();
   x.fillStyle='#4baa44';for(let j=8;j<len;j+=11){const q=j/len,vx=lx+sw*q*q*1.5;x.beginPath();x.ellipse(vx+(j%22?3:-3),j,4,2,j%22?.6:-.6,0,7);x.fill()}}
 function bigLeaf(lx,ly,c,a,s){x.save();x.translate(lx,ly);x.rotate(a);x.fillStyle=c;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-s*.82,-s*.32,-s*.72,-s*1.42,0,-s*1.62);x.bezierCurveTo(s*.72,-s*1.42,s*.82,-s*.32,0,0);x.fill();
-  x.fillStyle='rgba(255,255,255,.13)';x.beginPath();x.moveTo(0,-s*.1);x.bezierCurveTo(-s*.66,-s*.36,-s*.58,-s*1.3,0,-s*1.5);x.closePath();x.fill();
-  x.strokeStyle='#ffffff33';x.lineWidth=1;x.beginPath();x.moveTo(0,0);x.lineTo(0,-s*1.5);x.stroke();x.restore()}
-// Bastón del emperador (torch ginger): a tall stem with a red waxy rose on top.
+  x.fillStyle=yqZ_sh(c,.16);x.beginPath();x.moveTo(0,-s*.1);x.bezierCurveTo(-s*.66,-s*.36,-s*.58,-s*1.3,0,-s*1.5);x.closePath();x.fill();x.restore()}
+// Bastón del emperador (torch ginger): a tall stem with a red waxy rose on top, in flat reds.
 function torchGinger(hx,hy,h){const top=hy-30-h*10;x.strokeStyle='#4aa03e';x.lineWidth=1.8;x.beginPath();x.moveTo(hx,hy+8);x.lineTo(hx,top+2);x.stroke();
   x.fillStyle='#3f963f';x.beginPath();x.ellipse(hx-4,top+18,5,1.6,-.5,0,7);x.ellipse(hx+4,top+24,5,1.6,.5,0,7);x.fill();
-  const B=[];for(let k=0;k<11;k++){const a=k/11*Math.PI*2+.2;B.push([a,Math.sin(a)])}B.sort((p,q)=>p[1]-q[1]);
-  for(const[a,sn]of B){if(sn>.15)continue;const ex=hx+Math.cos(a)*8,ey=top+2+sn*3.2;x.fillStyle=sn<-.5?'#e81e48':'#ff3358';x.beginPath();x.moveTo(hx,top+2);x.quadraticCurveTo(hx+Math.cos(a+.35)*6,top+2+Math.sin(a+.35)*2.8,ex,ey);x.quadraticCurveTo(hx+Math.cos(a-.35)*6,top+2+Math.sin(a-.35)*2.8,hx,top+2);x.fill()}
-  for(let k=0;k<5;k++){const w=4.2-k*.7,yy=top-k*2.1;x.fillStyle=k%2?'#ff4a70':'#f0204a';x.beginPath();x.ellipse(hx,yy,w,1.9,0,0,7);x.fill();x.fillStyle='#ffd0dc';x.fillRect(hx-w*.6,yy-1.2,w*.5,.5)}
-  x.fillStyle='#ffe14a';for(let k=0;k<5;k++){const a=k*1.25;x.beginPath();x.arc(hx+Math.cos(a)*3.6,top+.6+Math.sin(a)*1.3,.55,0,7);x.fill()}
-  for(const[a,sn]of B){if(sn<=.15)continue;const ex=hx+Math.cos(a)*8.5,ey=top+2+sn*3.6;x.fillStyle='#ff4466';x.beginPath();x.moveTo(hx,top+2);x.quadraticCurveTo(hx+Math.cos(a+.35)*6,top+2+Math.sin(a+.35)*3,ex,ey);x.quadraticCurveTo(hx+Math.cos(a-.35)*6,top+2+Math.sin(a-.35)*3,hx,top+2);x.fill();x.strokeStyle='#ffb8c8';x.lineWidth=.5;x.beginPath();x.moveTo(hx+Math.cos(a)*3,top+2+sn*1.3);x.lineTo(ex,ey);x.stroke()}}
-// Red ginger: a spike of red bracts.
+  x.fillStyle='#e01e48';x.beginPath();for(let k=0;k<9;k++){const a=Math.PI*(1.05+k*.1125);yqS_blade(hx,top+3,a,8.5,0,2.4)}x.fill();
+  x.fillStyle='#ff4a70';x.beginPath();for(let k=0;k<4;k++)yqZ_E(hx,top-k*2.2,4.4-k*.8,2);x.fill();
+  x.fillStyle='#ffe14a';x.beginPath();for(let k=0;k<5;k++){const a=k*1.25;yqZ_E(hx+Math.cos(a)*3.6,top+.6+Math.sin(a)*1.3,.6,.6)}x.fill()}
+// Red ginger: a spike of red bracts in two flat reds.
 function redGinger(hx,hy){x.strokeStyle='#3c8b3d';x.lineWidth=1.6;x.beginPath();x.moveTo(hx,hy+8);x.lineTo(hx,hy-22);x.stroke();x.fillStyle='#3a9344';x.beginPath();x.ellipse(hx-5,hy-6,6,1.8,-.4,0,7);x.ellipse(hx+5,hy-12,6,1.8,.4,0,7);x.fill();
-  for(let k=0;k<7;k++){const yy=hy-36+k*2.5,w=1.4+k*.5;x.fillStyle=k%2?'#ff2a40':'#ff5468';x.beginPath();x.ellipse(hx,yy,w,2.4,0,0,7);x.fill();x.fillStyle='#ffa0aa';x.fillRect(hx-w*.5,yy-1.6,w*.45,.6)}
-  x.fillStyle='#ffffff';x.beginPath();x.arc(hx+2.6,hy-27,.8,0,7);x.arc(hx-2.4,hy-23,.7,0,7);x.fill()}
-// Miramelindas (impatiens): little pink flowers in a clump.
-function miramelinda(mx,my,n){for(let k=0;k<4;k++){const fx=mx+(k-1.5)*5.4,fy=my-6-(k%2)*4;x.fillStyle='#2e8b3d';x.beginPath();x.ellipse(fx-2,fy+5,3.8,1.7,.5+k,0,7);x.fill();x.fillStyle='#57ba50';x.beginPath();x.ellipse(fx-2.4,fy+4.6,2,.6,.5+k,0,7);x.fill();
-  const c=(n+k)%3===0?['#ff6ec4','#ffc0e4']:['#ff1f9a','#ff8ad0'];for(let q=0;q<5;q++){const a=q*1.2566+k;x.fillStyle=c[0];x.beginPath();x.ellipse(fx+Math.cos(a)*1.9,fy+Math.sin(a)*1.9,2,1.5,a,0,7);x.fill();x.fillStyle=c[1];x.beginPath();x.ellipse(fx+Math.cos(a)*1.2,fy+Math.sin(a)*1.2,.8,.6,a,0,7);x.fill()}
-  x.fillStyle='#ffffff';x.beginPath();x.arc(fx,fy,.8,0,7);x.fill();x.fillStyle='#81c24a';x.beginPath();x.arc(fx,fy,.35,0,7);x.fill()}}
-// Firecracker plant: thin stems with red tube flowers, a hummingbird favourite.
-function firecracker(fx,fy){x.strokeStyle='#457d37';x.lineWidth=.8;x.beginPath();for(let k=0;k<7;k++){const ex=fx+(k-3)*5,ey=fy-34+Math.abs(k-3)*4;x.moveTo(fx,fy);x.quadraticCurveTo(fx+(k-3)*2,fy-18,ex,ey)}x.stroke();
-  x.strokeStyle='#e8243a';x.lineWidth=1.3;x.beginPath();for(let k=0;k<7;k++){const ex=fx+(k-3)*5,ey=fy-34+Math.abs(k-3)*4;for(let j=0;j<3;j++){const a=-1.2+j*1.1+k*.2;x.moveTo(ex,ey+j*3);x.lineTo(ex+Math.cos(a)*4,ey+j*3+Math.sin(a)*4)}}x.stroke()}
+  for(let k=0;k<7;k++){const yy=hy-36+k*2.5,w=1.4+k*.5;x.fillStyle=k%2?'#ff2a40':'#ff5468';x.beginPath();x.ellipse(hx,yy,w,2.4,0,0,7);x.fill()}}
+// Miramelindas (impatiens): little pink flowers in a clump, flat petals and a white eye.
+function miramelinda(mx,my,n){for(let k=0;k<4;k++){const fx=mx+(k-1.5)*5.4,fy=my-6-(k%2)*4;x.fillStyle='#2e8b3d';x.beginPath();x.ellipse(fx-2,fy+5,3.8,1.7,.5+k,0,7);x.fill();
+  x.fillStyle=(n+k)%3===0?'#ff6ec4':'#ff1f9a';x.beginPath();for(let q=0;q<5;q++){const a=q*1.2566+k;x.moveTo(fx,fy);x.ellipse(fx+Math.cos(a)*1.9,fy+Math.sin(a)*1.9,2,1.5,a,0,7)}x.fill();
+  x.fillStyle='#ffffff';x.beginPath();x.arc(fx,fy,.8,0,7);x.fill()}}
+// Firecracker plant (coralillo): a round green bush like the game's other bushes, sprinkled with little red tube flowers, a hummingbird favourite.
+function firecracker(fx,fy){x.fillStyle='#3f7a32';x.beginPath();yqZ_E(fx,fy-12,17,11);yqZ_E(fx-11,fy-6,9,6.4);yqZ_E(fx+11,fy-6,9,6.4);x.fill();x.fillStyle='#5f9a44';x.beginPath();yqZ_E(fx-4,fy-17,8,4.4);x.fill();
+  x.fillStyle='#e8243a';x.beginPath();for(let k=0;k<7;k++){const a=.25+hash(k*2.3+.7)*2.6,ex=fx+Math.cos(a)*15,ey=fy-9-Math.sin(a)*9+hash(k*5.1)*3;for(let j=0;j<3;j++)yqZ_E(ex+(j-1)*2.2,ey+(j%2)*1.6,.8,1.9)}x.fill()}
 // Zumbadorcito de Puerto Rico (Puerto Rican emerald), hovering.
 function zumbador(zx,zy){x.save();x.translate(zx,zy);x.fillStyle='#1f9a6a';x.beginPath();x.ellipse(0,0,4.2,2.4,-.35,0,7);x.fill();x.fillStyle='#2fd08a';x.beginPath();x.arc(-3,-2,2.2,0,7);x.fill();
   x.strokeStyle='#2a2a2a';x.lineWidth=.8;x.beginPath();x.moveTo(-5,-2.4);x.lineTo(-11,-3.4);x.stroke();x.fillStyle='#14303a';x.beginPath();x.moveTo(3.5,1);x.lineTo(8,3.5);x.lineTo(7,.5);x.fill();x.fillStyle='#000';x.beginPath();x.arc(-3.4,-2.6,.6,0,7);x.fill();
@@ -19460,11 +19451,9 @@ function boa(bx,by){const C='#6a4a2a',D='#3a2a1a',e=yq7_peek(t+137,640,100,220),
   x.fillStyle=C;x.beginPath();x.ellipse(hx,hy,3.8,2.6,.15,0,7);x.fill();x.fillStyle='#8a6a40';x.beginPath();x.ellipse(hx+.6,hy+1,2.6,1.1,.15,0,7);x.fill();
   x.fillStyle='#f4ead0';x.beginPath();x.arc(hx+.8,hy-1,1.2,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(hx+1.1,hy-.9,.7,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(hx+1.4,hy-1.3,.28,0,7);x.fill();
   if(e>.9&&(t%70)<16){x.strokeStyle='#d8283a';x.lineWidth=.6;x.beginPath();x.moveTo(hx+3.4,hy+.4);x.lineTo(hx+6,hy+1);x.moveTo(hx+6,hy+1);x.lineTo(hx+7,hy+.2);x.moveTo(hx+6,hy+1);x.lineTo(hx+7,hy+1.8);x.stroke()}x.lineCap='butt'}
-// Curujey: a red bromeliad growing on a trunk.
-function curujey(cx,cy,d){for(let k=0;k<9;k++){const a=-Math.PI/2+(k-4)*.32;x.strokeStyle=k%2?'#ff2f3f':'#ff6450';x.lineWidth=2.2;x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+Math.cos(a)*6+d*2,cy+Math.sin(a)*6,cx+Math.cos(a)*12+d*4,cy+Math.sin(a)*11);x.stroke()}
-  x.strokeStyle='#ffb0a0';x.lineWidth=.5;x.beginPath();for(let k=2;k<7;k+=2){const a=-Math.PI/2+(k-4)*.32;x.moveTo(cx+Math.cos(a)*3,cy+Math.sin(a)*3);x.quadraticCurveTo(cx+Math.cos(a)*6+d*2,cy+Math.sin(a)*6,cx+Math.cos(a)*10+d*3.4,cy+Math.sin(a)*9.4)}x.stroke();
-  x.fillStyle='#ffd23a';x.beginPath();x.ellipse(cx+d,cy-3,1.3,2.6,0,0,7);x.fill();
-  x.strokeStyle='#819067';x.lineWidth=.6;x.beginPath();for(let k=0;k<4;k++){x.moveTo(cx-2+k*1.4,cy+1);x.lineTo(cx-3+k*1.8,cy+9+k)}x.stroke()}
+// Curujey: a red bromeliad growing on a trunk, flat blades dark under light, yellow heart.
+function curujey(cx,cy,d){for(const[c,n,k]of[['#e0283a',9,1],['#ff6450',5,.75]]){x.fillStyle=c;x.beginPath();for(let q=0;q<n;q++){const m=(n-1)/2,a=-Math.PI/2+(q-m)*.32*(k<1?1.4:1)+d*.15;yqS_blade(cx,cy,a,12*k,Math.abs(q-m)*1.4,2*k)}x.fill()}
+  x.fillStyle='#ffd23a';x.beginPath();x.ellipse(cx+d,cy-3,1.3,2.6,0,0,7);x.fill()}
 // Wild orchid on a mossy trunk: pink, with darker spots.
 function orquidea(ox,oy,d){x.strokeStyle='#457d37';x.lineWidth=.8;x.beginPath();x.moveTo(ox,oy+10);x.quadraticCurveTo(ox+d*6,oy,ox+d*4,oy-8);x.stroke();x.fillStyle='#559b4c';x.beginPath();x.ellipse(ox+d*3,oy+11,5,1.8,d*.4,0,7);x.fill();
   for(const[dx,dy]of[[d*6,-6],[d*7,0],[d*5,5]]){x.fillStyle='#ffbfe9';x.beginPath();for(let q=0;q<5;q++){const a=q*1.256;x.moveTo(ox+dx,oy+dy);x.arc(ox+dx+Math.cos(a)*1.9,oy+dy+Math.sin(a)*1.9,1.7,0,7)}x.fill();x.fillStyle='#d81c86';x.beginPath();x.arc(ox+dx,oy+dy,1,0,7);x.arc(ox+dx+1.3,oy+dy-1,.5,0,7);x.fill()}}
@@ -19477,10 +19466,11 @@ function carro(cx,cy,col,jeep){x.fillStyle='#00000030';x.beginPath();x.ellipse(c
   if(jeep){x.fillRect(cx-20,cy-14,40,11);x.fillStyle='#222';x.fillRect(cx-18,cy-24,30,10);x.fillStyle='#bfe0ee';x.fillRect(cx-16,cy-22,8,7);x.fillRect(cx-6,cy-22,8,7);x.fillRect(cx+4,cy-22,6,7);x.fillStyle=col;x.fillRect(cx+12,cy-18,8,5);x.fillStyle='#111';for(let q=0;q<4;q++)x.fillRect(cx+15+q*1.2,cy-11,.6,5);x.fillRect(cx-21,cy-4,42,2)}
   else{x.beginPath();x.moveTo(cx-20,cy-4);x.lineTo(cx-19,cy-11);x.lineTo(cx-10,cy-12);x.lineTo(cx-5,cy-18);x.lineTo(cx+8,cy-18);x.lineTo(cx+13,cy-11);x.lineTo(cx+20,cy-10);x.lineTo(cx+20,cy-4);x.fill();x.fillStyle='#bfe0ee';x.beginPath();x.moveTo(cx-4,cy-17);x.lineTo(cx+1,cy-17);x.lineTo(cx+1,cy-12);x.lineTo(cx-8,cy-12);x.fill();x.beginPath();x.moveTo(cx+3,cy-17);x.lineTo(cx+7,cy-17);x.lineTo(cx+11,cy-12);x.lineTo(cx+3,cy-12);x.fill()}
   for(const wx of[cx-12,cx+12]){x.fillStyle='#1d1f24';x.beginPath();x.arc(wx,cy-3,jeep?5:4,0,7);x.fill();x.fillStyle='#9aa0a6';x.beginPath();x.arc(wx,cy-3,jeep?2.2:1.8,0,7);x.fill()}if(jeep){x.fillStyle='#7a5a3a';x.beginPath();x.arc(cx+12,cy-1,5,.2,Math.PI-.2);x.fill()}}
-// Bamboo clump, like the groves along El Yunque's roads.
-function bambu(bx){for(let k=0;k<6;k++){const sx=bx+k*5,top=GROUND-70-hash(k*1.3+bx-cgSignX)*30,lean=(k-2.5)*3;x.strokeStyle=k%2?'#758f4b':'#8ca058';x.lineWidth=2.4;x.beginPath();x.moveTo(sx,GROUND+20);x.quadraticCurveTo(sx+lean*.3,GROUND-30,sx+lean,top);x.stroke();
-  x.strokeStyle='#4e6434';x.lineWidth=.6;for(let j=GROUND+10;j>top+6;j-=14){const f=(GROUND+20-j)/(GROUND+20-top);x.beginPath();x.moveTo(sx+lean*f*f-1.4,j);x.lineTo(sx+lean*f*f+1.4,j);x.stroke()}
-  x.fillStyle='#5b7e36';for(let j=0;j<4;j++){x.beginPath();x.ellipse(sx+lean+(j-1.5)*4,top+j*3,5,1.3,(j-1.5)*.5,0,7);x.fill()}}}
+// Bamboo clump, like the groves along El Yunque's roads, drawn like Sabanera's bambú: a fountain of arching culms in two flat greens, drooping leaf masses at the tips.
+function bambu(bx){const cx=bx+12,by=GROUND+20,C=[];for(let k=0;k<6;k++){const h=100+hash(k*1.3+bx-cgSignX)*30,a=(k-2.5)*.13,sw=Math.sin(t/70+k)*1.2;
+    C.push([cx+(k-2.5)*2,by,cx+(k-2.5)*2.4+Math.sin(a)*h*.2,by-h*.6,cx+Math.sin(a)*h*.9+sw,by-h*Math.cos(a*1.6)*.95,a])}
+  x.lineCap='round';for(const[c,lw]of[['#8aa83a',2.4],['#a8c050',1]]){x.strokeStyle=c;x.lineWidth=lw;x.beginPath();for(const[x0,y0,qx,qy,ex,ey]of C){x.moveTo(x0,y0);x.quadraticCurveTo(qx,qy,ex,ey)}x.stroke()}x.lineCap='butt';
+  for(const[c,dy,kk]of[['#3f7a2e',2,1],['#5f9a3a',-1,.7]]){x.fillStyle=c;x.beginPath();for(const[,,,,ex,ey,a]of C){const d=a<0?-1:1;yqZ_E(ex+d*5,ey+6+dy,9*kk,4.4*kk);yqZ_E(ex+d*2,ey+14+dy,6*kk,3.4*kk)}x.fill()}}
 // The El Yunque National Forest entrance sign: dark brown slanted board with cream letters on a stone base, and the shield.
 function yunqueSign(sx,base){x.fillStyle='#6f6a62';x.beginPath();x.moveTo(sx-4,base);x.lineTo(sx-2,base-12);x.lineTo(sx+60,base-14);x.lineTo(sx+62,base);x.fill();x.fillStyle='#57534c';for(let k=0;k<9;k++){x.beginPath();x.ellipse(sx+2+k*7,base-6+(k%2)*3,3,2,0,0,7);x.fill()}
   x.fillStyle='#6f6a62';x.fillRect(sx+44,base-30,16,18);x.fillStyle='#57534c';x.beginPath();x.ellipse(sx+48,base-22,3,2,0,0,7);x.ellipse(sx+56,base-16,3,2,0,0,7);x.fill();
@@ -19652,16 +19642,22 @@ function yqL_juanDiego(jx){const cx=jx+62;
   yqL_rock(jx+6,492,30,16,'#6d6e66','#8f9086','#55564f',1);yqL_rock(jx+30,494,22,11,'#7c7a70','#9c998d','#5e5c54',0);
   yqL_rock(jx+96,493,34,17,'#b06a36','#d48b4f','#8a5028',1);yqL_rock(jx+122,494,20,12,'#6d6e66','#8f9086','#55564f',0);yqL_rock(cx-4,496,16,6,'#7c7a70','#9c998d','#5e5c54',0);
   yqL_bromRed(jx+14,478,.62);yqP_fern(jx+118,484,.7,Math.sin(t/60+2),'#3b943b')}
-// Mt. Britton's lookout tower (CCC, 1937): a squat round tower of dark fieldstone with a crenellated top, standing out of the sierra palms on the far shoulder of the peaks. Far away, so it keeps a touch of haze.
-function britton(bx,by){const r=5.6,h=22,T=by-h,body=()=>{x.beginPath();x.moveTo(bx-r-.4,by);x.lineTo(bx-r,T+3);x.lineTo(bx+r,T+3);x.lineTo(bx+r+.4,by);x.closePath()};
-  {const g=x.createLinearGradient(bx-r,0,bx+r,0);g.addColorStop(0,'#6e7472');g.addColorStop(.3,'#858a86');g.addColorStop(.62,'#626866');g.addColorStop(1,'#464c4d');x.fillStyle=g;body();x.fill()}
-  x.save();body();x.clip();x.strokeStyle='rgba(36,42,44,.38)';x.lineWidth=.45;x.beginPath();for(let y=T+5.5;y<by;y+=2.6){x.moveTo(bx-r-1,y);x.quadraticCurveTo(bx,y+.8,bx+r+1,y)}x.stroke();
-  for(let i=0;i<10;i++){const u=hash(i*2.31+.4)*2-1,y=T+5+hash(i*4.7+.1)*(h-6);x.fillStyle=u<.1?'rgba(190,196,188,.35)':'rgba(40,44,46,.3)';x.fillRect(bx+u*r*.85-.7,y,1.4,1)}x.restore();
-  x.fillStyle='#262a2c';x.fillRect(bx-2.4,T+8,.9,2.4);x.fillRect(bx+1.6,T+12,.9,2.4);x.beginPath();x.roundRect(bx-1.6,by-5,3,5,[1.5,1.5,0,0]);x.fill();
-  x.fillStyle='#53585a';x.fillRect(bx-r-.8,T+2.4,2*r+1.6,1.4);
-  {const g=x.createLinearGradient(bx-r-1,0,bx+r+1,0);g.addColorStop(0,'#7a807d');g.addColorStop(.3,'#949994');g.addColorStop(1,'#4c5253');x.fillStyle=g;x.fillRect(bx-r-.8,T-.6,2*r+1.6,3)}
-  for(let j=0;j<4;j++){const cx=bx-r+.2+j*3.5;x.fillStyle=j<2?'#8c918c':'#5a6061';x.fillRect(cx,T-2.8,2,2.4)}
-  x.fillStyle='rgba(170,214,206,.16)';body();x.fill();
+// Mt. Britton's lookout tower (CCC, 1937-38), "el castillo" / "El Pequeño Morro": NOT a copy of Yokahú. It is short and squat, a cone that tapers upward, built of rough dark brown-grey fieldstone in irregular courses, with a stepped-out crenellated parapet, an arched doorway with stone steps at its foot and no flag; it pokes out of the sierra-palm canopy on the summit, in cloud, so it keeps a touch of haze.
+function britton(bx,by){const h=27,T=by-h,rb=8.4,rt=5.4,R=y=>rt+(rb-rt)*(y-T)/h,body=()=>{x.beginPath();x.moveTo(bx-rb,by);x.lineTo(bx-rt,T+3);x.lineTo(bx+rt,T+3);x.lineTo(bx+rb,by);x.closePath()};
+  {const g=x.createLinearGradient(bx-rb,0,bx+rb,0);g.addColorStop(0,'#6f6359');g.addColorStop(.3,'#857a6e');g.addColorStop(.65,'#5d534b');g.addColorStop(1,'#3f3833');x.fillStyle=g;body();x.fill()}
+  // rubble stonework: irregular courses of light and dark stones (seeded by row/stone index only)
+  x.save();body();x.clip();
+  for(let r=0;r<9;r++){const y=T+4+r*2.6,w=R(y);let u=-w-hash(r*3.1+.2)*2;for(let j=0;u<w&&j<9;j++){const sw=1.6+hash(r*7.3+j*1.7)*2.2,v=hash(r*5.9+j*3.3);
+    x.fillStyle=v<.3?'rgba(160,148,132,.38)':v>.75?'rgba(32,28,26,.36)':'rgba(70,62,56,.22)';x.fillRect(bx+u+.25,y+.3,sw-.5,2);u+=sw}}
+  x.strokeStyle='rgba(34,30,28,.4)';x.lineWidth=.4;x.beginPath();for(let r=0;r<10;r++){const y=T+4+r*2.6,w=R(y);x.moveTo(bx-w-1,y);x.quadraticCurveTo(bx,y+.7,bx+w+1,y)}x.stroke();x.restore();
+  // a small square window and the arched doorway with stone steps
+  x.fillStyle='#231f1d';x.fillRect(bx-1.2,T+9,1.8,2.4);x.beginPath();x.moveTo(bx-2.2,by);x.lineTo(bx-2.2,by-4.6);x.arc(bx,by-4.6,2.2,Math.PI,0);x.lineTo(bx+2.2,by);x.fill();
+  x.fillStyle='#8e857a';x.fillRect(bx-3.6,by-.8,7.2,.9);x.fillStyle='#a39a8e';x.fillRect(bx-4.6,by,9.2,1.1);
+  // parapet: stepped-out ring with merlons
+  x.fillStyle='#4a423c';x.beginPath();x.moveTo(bx-rt,T+3.4);x.lineTo(bx-rt-1,T+2);x.lineTo(bx+rt+1,T+2);x.lineTo(bx+rt,T+3.4);x.fill();
+  {const g=x.createLinearGradient(bx-rt-1,0,bx+rt+1,0);g.addColorStop(0,'#7a6e63');g.addColorStop(.3,'#90857a');g.addColorStop(1,'#443d37');x.fillStyle=g;x.fillRect(bx-rt-1,T-.4,2*rt+2,2.6)}
+  for(let j=0;j<4;j++){const cx=bx-rt-1+j*(2*rt)/3;x.fillStyle=j<2?'#857a6f':'#4f4740';x.fillRect(cx,T-2.6,2,2.4)}
+  x.fillStyle='rgba(170,214,206,.16)';body();x.fill();x.fillRect(bx-rt-1,T-2.6,2*rt+2,5);
   x.fillStyle='#6aa88c';x.beginPath();x.ellipse(bx,by+5,15,3.6,0,0,7);x.fill();
   for(const[dx,dy,s]of[[-10,1,4.6],[-6,3,3.8],[8,2,4.4],[12,0,3.6],[-1,4,3.4],[4,5,3.8]])yqJ_crown(bx+dx,by+dy,s,'#5a9c82','#7fbea2')}
 // The Iguaca Aviary, where Puerto Rican parrots are bred: a wooden building and a big mesh flight cage with parrots inside.
