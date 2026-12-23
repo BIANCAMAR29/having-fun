@@ -6859,9 +6859,9 @@ function sjBack(off){sjXm=nv_navidad();
         const bx=wx+side,st=Math.sin(t/6+k)*sc;x.strokeStyle='#2a2a2e';x.lineWidth=1.2*sc;x.beginPath();x.moveTo(bx,wy-6*sc);x.lineTo(bx-1.5*sc+st,wy);x.moveTo(bx,wy-6*sc);x.lineTo(bx+1.5*sc-st,wy);x.stroke();
           x.fillStyle=PC[k];if(k%2){x.beginPath();x.moveTo(bx-1.8*sc,wy-12*sc);x.lineTo(bx+1.8*sc,wy-12*sc);x.lineTo(bx+3*sc,wy-4.5*sc);x.lineTo(bx-3*sc,wy-4.5*sc);x.fill()}else x.fillRect(bx-2.2*sc,wy-12*sc,4.4*sc,6.5*sc);x.fillStyle=['#f0c8a0','#8a5a3a','#c79a6e','#5a3820'][k];x.beginPath();x.arc(bx,wy-14*sc,2*sc,0,7);x.fill();if(k>1){x.fillStyle='#1e140e';x.beginPath();x.arc(bx,wy-15*sc,2.3*sc,Math.PI,0);x.fill()}}}}}
   const kv=(1-nightW())*(mode==='hurricane'?0:1-rainA),KN=kiteDay?7:3,KS=kiteDay?110:250;if(kv>.05){x.globalAlpha=kv;for(let i=0;i<KN;i++){const ax=wrap(i*KS+40-lo,KN*KS)-100;if(ax<-60||ax>W+60)continue;kite(ax,366,ax+40+Math.sin(t/70+i)*10,110+(i%3)*42+Math.sin(t/50+i*2)*8,i);flyer(ax,366,i)}
-    for(let i=0;i<2;i++){const bx=wrap(i*430+260-lo,860)-100;if(bx>-60&&bx<W+60)picnic(bx,392+i*14,i)}x.globalAlpha=1}
+    for(let i=0;i<2;i++){const bx=wrap(i*430+260-lo,860)-100;if(bx>-60&&bx<W+60){const py=368+i*6;x.save();x.translate(bx,py);x.scale(.85,.85);x.translate(-bx,-py);picnic(bx,py,i);x.restore()}}x.globalAlpha=1}
   {const raw=320-off*.2+330,cyc=Math.floor(raw/760),gx=wrap(raw,760)-220;if(gx>-70&&gx<W+70)totem(gx,394)}
-  rodOn=false;if(kv>.05){const rx=wrap(500-lo,1000)-160;if(rx>-120&&rx<W+80){if(rodT<0)rodT=t;x.globalAlpha=kv;x.save();x.translate(rx,394);x.scale(.95,.95);x.translate(-rx,-394);roller(rx,Math.max(0,t-rodT-60));x.restore();x.globalAlpha=1;rodOn=rx>40&&rx<W-80}else rodT=-1}
+  rodOn=false;if(kv>.05){const rx=wrap(500-lo,1000)-160;if(rx>-120&&rx<W+80){if(rodT<0)rodT=t;x.globalAlpha=kv;x.save();x.translate(rx,378);x.scale(.9,.9);x.translate(-rx,-394);roller(rx,Math.max(0,t-rodT-60));x.restore();x.globalAlpha=1;rodOn=rx>40&&rx<W-80}else rodT=-1}
   skyline(off*1.2,false)}
 let bjX=null;const BJ=[132,9]; // width, arches per row
 function ballaja(bx){const w=BJ[0],n=BJ[1],p=w/n;x.fillStyle='#f2c75a';x.fillRect(bx,280,w,54);x.fillStyle='#fbf6ec';x.fillRect(bx-2,278,w+4,3);x.fillRect(bx,294.5,w,1.6);x.fillRect(bx,308.5,w,1.6);
@@ -7264,7 +7264,7 @@ const PLA_HZ=(c,k)=>{const a=[1,3,5].map(j=>parseInt(c.slice(j,j+2),16)),m=mix(a
 let plA_L=null;
 function plA_lay(w){if(plA_L&&plA_L.w===w)return plA_L;const L={w,H:[],O:[],win:[]},inAlley=(a,b)=>PLA_ST.some(s=>b>s-2&&a<s+9);
   // the small houses along the shore (far: lighter, hazier), with a gap for the skate bowl
-  for(let hx=34,k=0;hx<w-30;k++){const hw=14+(hash(k*7.1+3)*8|0);if(hx+hw>116&&hx<160){hx=160;continue}
+  for(let hx=34,k=0;hx<w-30;k++){const hw=14+(hash(k*7.1+3)*8|0);if(hx+hw>w-50)break;if(hx+hw>116&&hx<160){hx=160;continue}
     const bot=426-(hash(k*3.3)*2|0),top=bot-13-(hash(k*5.7+1)*9|0);L.H.push({r:-1,x:hx,y:top,w:hw,b:bot,c:PLA_HZ(PLA_PC[(k*5+2)%9],.34),sd:900+k*17,k});hx+=hw+2+(hash(k*9.1)*3|0)}
   for(let r=0;r<3;r++){const hw0=[24,28,32][r],bot=[452,470,486][r],gap=[3,4,5][r];let k=0;
     for(let hx=px0(r);;k++){let hw=hw0+((hash(k*3.7+r*11)*6|0)-3);if(inAlley(hx,hx+hw)){const s=PLA_ST.find(s=>hx+hw>s-2&&hx<s+9);if(hx<s-8){hw=s-2-hx}else{hx=s+9;hw=hw0}}
@@ -7410,7 +7410,7 @@ function sjj_perla(px,w,lit,i){const L=plA_lay(w);
   x.fillStyle='#2b6fd6';x.fillRect(px+70,474,5,10);x.fillStyle='#8a5a3a';x.beginPath();x.arc(px+72.5,471.4,2.2,0,7);x.fill();x.fillStyle='#1e140e';x.beginPath();x.arc(px+72.5,470.6,2.3,Math.PI,0);x.fill()}
 // the umbrellas of Calle Fortaleza hung across the street (photos 0011, 0027, 0383); pink butterflies on her pinkDay (0146)
 function sjj_paraguas(sx,ex,lit){if(sjXm||mode==='hurricane')return;const C=['#e8343a','#ff8c42','#ffd23d','#3fbf4a','#2b7de0','#8b5cd6','#ff6fa0','#2ec4b6'];
-  for(let r=0;r<2;r++){const y0=438+r*10;if(!lit){x.strokeStyle='#2a2a2a';x.lineWidth=.35;x.beginPath();x.moveTo(sx,y0);x.lineTo(ex,y0);x.stroke()}
+  for(let r=0;r<2;r++){const y0=455+r*10;if(!lit){x.strokeStyle='#2a2a2a';x.lineWidth=.35;x.beginPath();x.moveTo(sx,y0);x.lineTo(ex,y0);x.stroke()}
     for(let q=sx+4+r*5,k=0;q<ex-3;q+=10,k++){const sw=Math.sin(t/40+k*1.3+r)*.6,c=C[(k*3+r*5)%8];
       if(pinkDay){if(lit)continue;x.fillStyle=hash(k*7.3+r)<.5?'#f6bfd1':'#fbe3ea';x.beginPath();x.ellipse(q-2,y0+3+sw,2.2,1.4,-.5,0,7);x.ellipse(q+2,y0+3+sw,2.2,1.4,.5,0,7);x.fill();continue}
       if(lit){x.fillStyle=c;x.globalAlpha*=.55;x.beginPath();x.ellipse(q,y0+5+sw,4.4,1.2,0,0,7);x.fill();x.globalAlpha/=.55;continue}
@@ -7645,7 +7645,7 @@ const SJ_SK=1.12,SJ_SIMPLE=false; // she voted A (bigger, same detail); C = 1.1,
 let sjRow=false;
 function sjCols(w){const C=[];for(let c=5;c<w-7;c+=11)C.push(c);if(!sjRow||C.length<3)return C;const n=C.length-1,m=7,L=[];for(let k=0;k<n;k++)L.push(Math.round(m+k*(w-2*m-5)/(n-1)));return L}
 function skyline(o,lit){x.save();if(SJ_SK!==1){x.translate(W/2,500);x.scale(SJ_SK,SJ_SK);x.translate(-W/2,-500)}sjRow=SJ_SIMPLE;const P=SJP;if(!lit){cfOn=false;pmOn=false}
-  for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);if(x0>W+40||x0+P<-40)continue;
+  for(let k=-1;k<2;k++){const x0=k*P-wrap(o,P);if(x0>W+40||x0+P<-40)continue;if(!lit)sjgA_gaps(x0);
     for(let i=0;i<SJJ.length;i++){const[key,w,,sign]=SJJ[i],rx=GSJL[i][0],px=x0+rx,top=gsjTop(i),h=500-top;
       if(px+w>-20&&px<W+20){if(lit)sjj_holes(x0,i);
         if(key==='c'||key==='culebra'||key==='medalla'){if(key==='medalla'&&lit){x.save();x.beginPath();x.rect(px-2,300,w+4,200);x.rect(px+w-25,470,24,30);x.clip('evenodd')}
@@ -7658,17 +7658,28 @@ function skyline(o,lit){x.save();if(SJ_SK!==1){x.translate(W/2,500);x.scale(SJ_S
           if(sjXm&&key==='fort')sjx_fortaleza(cx,500,lit);else if(sjXm&&SJJL[key]&&key!=='alc')sjx_strand(px+2,top+5,px+w-2,top+5,Math.max(6,w/5|0),1.4,lit,i)}
         if(sign)sjj_sign(px-3,sign,lit);if(lit)x.restore()}
       // string lights draped between rooftops, as the live row hangs them (every third building), not off the La Perla wall (it hung in the empty air before the Paseo) nor across the LA CASITA sign
-      if(i%3===1&&key!=='perla'&&key!=='casita'){const[sx,ex,y0,sg]=gsjStr(i,rx,w,top,x0);if(ex>-20&&sx<W+20){const bulb=(q)=>[sx+(ex-sx)*q,y0+Math.sin(q*Math.PI)*sg];
+      if(i%3===1&&key!=='perla'&&key!=='casita'){const[sx,ex0,y0]=gsjStr(i,rx,w,top,x0),ex=Math.min(ex0,x0+(i+1<GSJL.length?GSJL[i+1][0]:SJP)+1.5),sg=Math.min(9,(ex-sx)/7);if(ex>-20&&sx<W+20){const bulb=(q)=>[sx+(ex-sx)*q,y0+Math.sin(q*Math.PI)*sg];
         if(!lit){x.strokeStyle='#2a2a2a';x.lineWidth=.6;x.beginPath();for(let q=0;q<=1.001;q+=.1){const[bx,by]=bulb(q);q?x.lineTo(bx,by):x.moveTo(bx,by)}x.stroke()}
         for(let q=.1;q<.95;q+=.13){const[bx,by]=bulb(q);x.fillStyle=sjXm?(lit?SJX_L:SJX_B)[(q*7.7|0)%6]:lit?'#fff0b0':'#fff7d6';x.beginPath();x.arc(bx,by+1.5,lit?2.2:1.3,0,7);x.fill()}
         if(!lit){const[fx,fy]=bulb(.5);x.fillStyle='#e8343a';x.fillRect(fx-3,fy+1,6,4);x.fillStyle='#fff';x.fillRect(fx-3,fy+2.3,6,.8);x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(fx-3,fy+1);x.lineTo(fx,fy+3);x.lineTo(fx-3,fy+5);x.fill()}}}}
     // the umbrellas over Calle Fortaleza
     {const a=x0+GSJL[SJFZ[0]][0],b=x0+GSJL[SJFZ[1]][0]+SJJ[SJFZ[1]][1];if(b>-20&&a<W+20)sjj_paraguas(a,b,lit)}}
   if(sjXm)sjv_over(o,lit);sjRow=false;x.restore()}
+// sjgA_: the callejones between the buildings of the row (slot coordinates only, seeded by the gap index)
+const SJGA_W={paseo:1,puerta:1,perla:1};
+function sjgA_gaps(x0){const n=GSJL.length;for(let i=0;i<n;i++){const j=i?i-1:n-1,a=GSJL[j][0]+GSJL[j][1]-(i?0:SJP),b=GSJL[i][0],gw=b-a;if(gw<.5)continue;const gx=x0+a;if(gx>W+20||gx+gw<-20)continue;
+  if(SJGA_W[SJJ[i][0]]||SJGA_W[SJJ[j][0]]){sjj_wall(gx-4,gx+gw+4,440,false,11+i);continue}
+  const yT=Math.min(470,Math.max(gsjTop(i),gsjTop(j))+6);x.fillStyle='#b8a78c';x.fillRect(gx-1,yT,gw+2,500-yT);x.fillStyle='rgba(40,28,20,.24)';x.fillRect(gx-1,yT,gw*.5+1,500-yT);
+  x.fillStyle='#ece3d0';x.fillRect(gx-1,yT,gw+2,1.6);x.fillStyle='rgba(0,0,0,.14)';x.fillRect(gx-1,yT+1.6,gw+2,.8);
+  if(hash(i*7.3+1)<.6&&500-yT>34){x.fillStyle='#6a5a4c';x.fillRect(gx+gw/2-.6,yT+10,2.6,5.6)}
+  x.fillStyle='#4f6c8a';x.fillRect(gx-1,494,gw+2,6);x.fillStyle='rgba(255,255,255,.14)';x.fillRect(gx-1,496.4,gw+2,.5)}}
 // Catedral de San Juan Bautista: white facade, curved shoulders, a niche with a statue, pediment and cross; red dome behind.
 function cathedral(cx,base){const Wt='#f7f3ea',Sh='#ddd5c4';
-  x.fillStyle='#efe6d2';x.fillRect(cx-36,base-80,16,12);x.fillStyle='#a8452e';x.beginPath();x.arc(cx-28,base-80,9,Math.PI,0);x.fill();x.fillStyle='#8a3522';x.fillRect(cx-28,base-89,6,9);
-  x.fillStyle='#efe6d2';x.fillRect(cx-29,base-96,2,7);x.fillRect(cx-30.5,base-94,5,1.2);
+  // the transept wall behind the facade, so the dome's drum stands on the church (it used to hang in the air)
+  x.fillStyle='#e4dac4';x.fillRect(cx-33,base-70,15,22);x.fillStyle='#f3ecdc';x.fillRect(cx-33.6,base-71.4,16,1.8);x.fillStyle='rgba(0,0,0,.08)';x.fillRect(cx-33,base-69.6,15,1);
+  x.fillStyle='#efe6d2';x.fillRect(cx-33,base-80,16,10);x.fillStyle='rgba(0,0,0,.1)';x.fillRect(cx-21,base-80,4,10);x.fillStyle='#8a7e6a';for(const q of[-29,-24])x.fillRect(cx+q,base-78,2,5);
+  x.fillStyle='#a8452e';x.beginPath();x.arc(cx-25,base-80,9,Math.PI,0);x.fill();x.fillStyle='#8a3522';x.fillRect(cx-25,base-89,6,9);x.fillStyle='#f3ecdc';x.fillRect(cx-34.4,base-81,18.8,1.4);
+  x.fillStyle='#efe6d2';x.fillRect(cx-26,base-96,2,7);x.fillRect(cx-27.5,base-94,5,1.2);
   x.fillStyle=Wt;x.fillRect(cx-31,base-46,62,46);x.fillStyle=Sh;for(const kx of[-29,-17,14,26])x.fillRect(cx+kx,base-44,3,44);
   x.fillStyle=Wt;x.fillRect(cx-33,base-49,66,3.5);x.fillStyle=Sh;x.fillRect(cx-33,base-45.5,66,1.2);
   x.fillStyle='#2a2a2e';for(const dx of[-9,9]){x.beginPath();x.moveTo(cx+dx-4.5,base);x.lineTo(cx+dx-4.5,base-15);x.arc(cx+dx,base-15,4.5,Math.PI,0);x.lineTo(cx+dx+4.5,base);x.fill()}
@@ -7681,7 +7692,8 @@ function cathedral(cx,base){const Wt='#f7f3ea',Sh='#ddd5c4';
 function pflag(fx,fy){const w=Math.sin(t/14+fy*.7)*.8;for(let k=0;k<5;k++){x.fillStyle=k%2?'#fff':'#e8343a';x.fillRect(fx,fy+k*1.6+w*k*.1,11,1.6)}x.fillStyle='#5ab4f0';x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+5.5,fy+4);x.lineTo(fx,fy+8);x.fill();x.fillStyle='#fff';x.fillRect(fx+1.4,fy+3.4,1.4,1.4)}
 function usflag(fx,fy){for(let k=0;k<7;k++){x.fillStyle=k%2?'#fff':'#c8283a';x.fillRect(fx,fy+k*1.15,11,1.15)}x.fillStyle='#2b3f7e';x.fillRect(fx,fy,4.6,4.6)}
 function fortaleza(cx,base){const B='#3f7cc4',Wt='#f4f6f8',GL='#dfe8f2';x.save();x.translate(cx,base);x.scale(1.25,1.25);x.translate(-cx,-base);
-  x.fillStyle='#e8762f';x.beginPath();x.arc(cx-38,base-66,11,Math.PI,0);x.fill();
+  x.fillStyle='#e8ecf0';x.fillRect(cx-37,base-82,12,10);x.fillStyle='rgba(0,0,0,.1)';x.fillRect(cx-28,base-82,3,10);x.fillStyle='#3f7cc4';x.fillRect(cx-32.6,base-80,3.2,5);
+  x.fillStyle='#e8762f';x.beginPath();x.arc(cx-31,base-82,6.6,Math.PI,0);x.fill();x.fillStyle='#c85e22';x.beginPath();x.arc(cx-31,base-82,6.6,Math.PI*1.6,0);x.lineTo(cx-31,base-82);x.fill();x.fillStyle='#f4f6f8';x.fillRect(cx-38,base-82.6,14,1.2);x.fillRect(cx-31.8,base-91.4,1.6,3)
   x.fillStyle=B;x.fillRect(cx-42,base-64,84,64);
   // cornice, balustrade on the roof line and the blue-and-white frieze
   x.fillStyle=Wt;x.fillRect(cx-44,base-71,88,7);x.fillStyle=B;for(let k=0;k<12;k++){x.beginPath();x.ellipse(cx-39+k*7.1,base-67.5,2.2,1.2,0,0,7);x.fill()}
