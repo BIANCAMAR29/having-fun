@@ -55,3 +55,69 @@ self.addEventListener('fetch', e => {
   const font = u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
   if (sameScope || font) e.respondWith(cacheFirst(req));
 });
+
+// ===== Avisos (Web Push) =====
+// The server sends JSON. Two shapes work:
+//  a) Declarative Web Push (preferred, also shows on iPhone 18.4+ even if this worker is asleep):
+//     {"web_push":8030,"notification":{"title":"…","body":"…","navigate":"https://…/cotorra/?from=push&tag=x","tag":"x"}}
+//  b) plain: {"title":"…","body":"…","url":"./","tag":"x"}
+// Only pages of this game are ever opened (a link to another site falls back to the game).
+const PUSH_ICON = 'icons/icon-192.png', PUSH_BADGE = 'icons/favicon-32.png';
+const SB_URL = 'https://hwosgfnelretbfwnfvow.supabase.co', SB_KEY = 'sb_publishable_gMxlQkH6AFIbGC3nQ4OdVQ_SUbX9LqU';  // public, same as the game
+
+function pushMsg(e) {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (er) { try { d = { body: e.data.text() }; } catch (er2) {} }
+  const n = (d && d.notification) || d || {};
+  const tag = String(n.tag || d.tag || 'guayaba');
+  return {
+    title: String(n.title || '¡Vuela, Guayaba!').slice(0, 60),
+    body: String(n.body || '¡Ven a volar conmigo! 💚🇵🇷').slice(0, 180),
+    tag, url: gameUrl(n.navigate || n.url || d.url || './', tag)
+  };
+}
+function gameUrl(raw, tag) {
+  let u;
+  try { u = new URL(raw, self.registration.scope); } catch (er) { u = new URL(self.registration.scope); }
+  if (u.origin !== location.origin || !u.pathname.startsWith(scopePath)) u = new URL(self.registration.scope);
+  u.searchParams.set('from', 'push');
+  if (!u.searchParams.get('tag')) u.searchParams.set('tag', tag);
+  return u.href;
+}
+
+self.addEventListener('push', e => {
+  const m = pushMsg(e);
+  e.waitUntil(self.registration.showNotification(m.title, {
+    body: m.body, icon: PUSH_ICON, badge: PUSH_BADGE, tag: m.tag, renotify: false, lang: 'es', data: { url: m.url }
+  }));
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || gameUrl('./', e.notification.tag || 'guayaba');
+  e.waitUntil((async () => {
+    const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const open = list.find(c => new URL(c.url).pathname.startsWith(scopePath));
+    if (open) {                                   // the game is already open: bring it up, never reload a run in progress
+      try { await open.focus(); } catch (er) {}
+      try { open.postMessage({ type: 'push-open', tag: e.notification.tag || '' }); } catch (er) {}
+      return;
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(url);   // ?from=push&tag=… lets the game count the open
+  })());
+});
+
+// the browser replaced the subscription (rare): subscribe again and tell Supabase, so the player keeps getting avisos
+self.addEventListener('pushsubscriptionchange', e => {
+  const old = e.oldSubscription, opts = old && old.options;
+  e.waitUntil((e.newSubscription ? Promise.resolve(e.newSubscription)
+    : opts && opts.applicationServerKey ? self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: opts.applicationServerKey })
+    : Promise.resolve(null)).then(sub => {
+      if (!sub) return;
+      const j = sub.toJSON();
+      return fetch(SB_URL + '/rest/v1/rpc/push_subscribe', {
+        method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p: { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, old_endpoint: old ? old.endpoint : null, created_at: new Date().toISOString() } })
+      });
+    }).catch(() => {}));
+});
