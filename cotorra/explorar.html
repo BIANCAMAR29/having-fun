@@ -18924,15 +18924,15 @@ function lagImg(c,lx,ly,lw,lh){const m=x.getTransform();if(m.b===0&&m.c===0&&Mat
 // lag fix: a big fill (the sky, the town glow) whose colours rarely change is painted once into a full-size layer and then copied 1:1;
 // the copy is several times cheaper than shading the gradient over the whole screen every frame. Same pixels.
 const lagFC={};function lagFill(id,key,style,rx,ry,rw,rh){const m=x.getTransform(),sx=cv.width/W,sy=cv.height/H;
-  if(!(x.canvas===cv&&m.b===0&&m.c===0&&m.e===0&&m.f===0&&Math.abs(m.a-sx)<1e-6&&Math.abs(m.d-sy)<1e-6)){x.fillStyle=style;x.fillRect(rx,ry,rw,rh);return}
+  /* white-flash fix: full-screen layers turned off (iPhone could drop them and leave a blank frame); paint directly as before */if(LAG_FULL_OFF||!(x.canvas===cv&&m.b===0&&m.c===0&&m.e===0&&m.f===0&&Math.abs(m.a-sx)<1e-6&&Math.abs(m.d-sy)<1e-6)){x.fillStyle=style;x.fillRect(rx,ry,rw,rh);return}
   let c=lagFC[id];if(!c){c=lagFC[id]=document.createElement('canvas');c.k=null}
   if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height;c.k=null}
   // while the colours keep changing (rain coming in, dusk) just fill as before; cache only once a key repeats
   if(c.k!==key){if(c.pk!==key){c.pk=key;x.fillStyle=style;x.fillRect(rx,ry,rw,rh);return}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(sx,0,0,sy,0,0);g.fillStyle=style;g.fillRect(rx,ry,rw,rh);c.k=key}
   x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,0,0);x.restore()}
 // lag fix: the same for a group of soft shapes that only changes with key: drawn once into a full-size layer, then copied
-function lagLayer(id,key,fn){const m=x.getTransform(),sx=cv.width/W,sy=cv.height/H;
-  if(!(x.canvas===cv&&m.b===0&&m.c===0&&m.e===0&&m.f===0&&Math.abs(m.a-sx)<1e-6&&Math.abs(m.d-sy)<1e-6)){fn();return}
+var LAG_FULL_OFF=true;function lagLayer(id,key,fn){const m=x.getTransform(),sx=cv.width/W,sy=cv.height/H;
+  if(LAG_FULL_OFF||!(x.canvas===cv&&m.b===0&&m.c===0&&m.e===0&&m.f===0&&Math.abs(m.a-sx)<1e-6&&Math.abs(m.d-sy)<1e-6)){fn();return}
   let c=lagFC[id];if(!c){c=lagFC[id]=document.createElement('canvas');c.k=null}
   if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height;c.k=null}
   if(c.k!==key){if(c.pk!==key){c.pk=key;fn();return}const g=c.getContext('2d'),x0=x;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,c.width,c.height);g.setTransform(sx,0,0,sy,0,0);x=g;try{fn()}finally{x=x0}c.k=key}
