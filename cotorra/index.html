@@ -14398,6 +14398,7 @@ function lqWepa(px,by){const G=by-4,a=px+8,w=94,h=42;lqBox(a,G,w,h,'#c8d83a');x.
 // the long yellow building with red trim and pink figures painted on it (the old Ceviche Hut #42, closed: shutters down)
 function lqCeviche(px,by){const G=by-4,a=px+6,w=180,h=38;lqBox(a,G,w,h,'#f6e23a');nlBox(a,G-8,w,8,'#e8603a');x.fillStyle='#d8482a';x.fillRect(a,G-h,w,3);
   for(let i=0;i<7;i++){const fx=a+14+i*24;x.fillStyle='#f06aa8';x.beginPath();x.arc(fx,G-28,3,0,7);x.fill();x.fillRect(fx-2.6,G-25,5.2,8);x.fillRect(fx-5,G-24,10,1.6);x.fillRect(fx-2.6,G-17,1.8,6);x.fillRect(fx+.8,G-17,1.8,6)}
+  lqdCev(a,G);
   // the pink pointed roof at the corner
   lqF('#e8506a',()=>{x.moveTo(a+w-46,G-h);x.lineTo(a+w-23,G-h-14);x.lineTo(a+w,G-h);x.closePath()});
   nlBox(a+w-40,G-32,32,24,'#9a9aa0');x.fillStyle='#7a7a80';for(let y=G-31;y<G-8;y+=2.4)x.fillRect(a+w-40,y,32,.6);
@@ -14435,18 +14436,160 @@ function lqSalida(px,by){const G=by-4;lqPalm(px+16,G+2,110,.08,15);lqPalm(px+140
     lqSign(()=>{nlBox(sx,G-96,82,34,'#1f7a46');x.strokeStyle='#ffffff';x.lineWidth=.8;x.strokeRect(sx+2,G-94,78,30);
       nlBox(sx+6,G-90,14,12,'#ffffff');lqTxt('193',sx+13,G-84,12,lqFont(6,800),'#1a1a1a');lqTxt('Luquillo',sx+50,G-86,52,lqFont(8,800),'#ffffff');lqTxt('Centro Urbano',sx+50,G-77,52,lqFont(5,700),'#ffffff');lqTxt('SALIDA ↗',sx+50,G-69,40,lqFont(4.6,800),'#ffd23d')})}}
 // ---- Calle A: the three towers of Condominio Playa Azul behind (the first thing you see of the town), cement houses with rejas and carports in front
+// ---- Luquillo detail pass (Dec 23): the casitas and edificios of Calle A, the plaza, La Fonda's block and Purple Sky get the details
+// a boricua expects (cornisa, canal y bajante, zócalo, marcos de puerta, aleros de aluminio y de tejas, balcones con balaústres,
+// persianas, contador de luz, buzón, matas en tiestos, tendedero, farolito). Each detail layer is drawn ONCE into a small sprite
+// (per building and screen density) so a frame only pays one drawImage per building. Inside a sprite nothing records night cuts;
+// what sticks out of a wall records its own cut afterwards, and the new little lights are recorded after the sprite (painter's order).
+const lqdS=new Map();
+function lqdPut(id,ox,oy,w,h,f){const q=Math.max(1,Math.abs(x.getTransform().a)),k=id+'|'+q.toFixed(2);let c=lqdS.get(k);
+  if(!c){if(lqdS.size>80){for(const v of lqdS.values())v.width=v.height=0;lqdS.clear()}
+    c=document.createElement('canvas');c.width=Math.ceil(w*q)+2;c.height=Math.ceil(h*q)+2;c.q=q;const g=c.getContext('2d'),px=x,on=nlOn;g.setTransform(q,0,0,q,1,1);x=g;nlOn=false;
+    try{f()}finally{x=px;nlOn=on}lqdS.set(k,c)}
+  x.drawImage(c,ox-1/c.q,oy-1/c.q,c.width/c.q,c.height/c.q)}
+const lqdR=(c,rx,ry,w,h)=>{x.fillStyle=c;x.fillRect(rx,ry,w,h)};
+// cornisa: a moulded line and a soft drip shadow under the roof trim
+function lqdCorn(l,y,w){lqdR('#00000024',l,y,w,1.1);lqdR('#ffffff40',l,y+1.1,w,.7);lqdR('#0000000f',l,y+1.8,w,1.6)}
+// canal y bajante: the gutter pipe down a corner, with its elbow at the top and the shoe at the bottom
+function lqdPipe(px,y0,y1){lqdR('#a8aeb2',px-1.6,y0,3.2,1.2);lqdR('#b8bec2',px,y0,1.3,y1-y0);lqdR('#8a9094',px+1,y0,.4,y1-y0);lqdR('#a8aeb2',px-.8,y1-1.4,2.6,1.4);for(let y=y0+8;y<y1-4;y+=12)lqdR('#8a9094',px-.3,y,1.9,.6)}
+// zócalo: the darker painted band at the foot of the wall
+function lqdZoc(l,G,w,c){lqdR(c,l,G-5,w,5);lqdR('#ffffff30',l,G-5,w,.6)}
+// a door frame (marco) around a door that is already drawn, two raised panels and the knob, the step in front
+function lqdDoor(dx,dy,dw,dh,fc){lqdR(fc,dx-1.4,dy-1.4,1.4,dh+1.4);lqdR(fc,dx+dw,dy-1.4,1.4,dh+1.4);lqdR(fc,dx-1.4,dy-1.4,dw+2.8,1.4);
+  lqdR('#ffffff22',dx+1.4,dy+2,dw-2.8,dh*.38);lqdR('#ffffff22',dx+1.4,dy+dh*.5,dw-2.8,dh*.4);lqdR('#00000030',dx+1.4,dy+2+dh*.38,dw-2.8,.5);lqdR('#00000030',dx+1.4,dy+dh*.9,dw-2.8,.5);
+  x.fillStyle='#e8c860';x.beginPath();x.arc(dx+dw-2.2,dy+dh*.55,.8,0,7);x.fill();lqdR('#d4d0c6',dx-3,dy+dh,dw+6,1.6);lqdR('#b8b4aa',dx-3,dy+dh+1.4,dw+6,.6)}
+// an aluminium awning (alero) over a window: a sloped band with stripes and its shadow
+function lqdAwn(l,y,w,c,s){x.fillStyle=c;x.beginPath();x.moveTo(l+1,y);x.lineTo(l+w-1,y);x.lineTo(l+w,y+3.6);x.lineTo(l,y+3.6);x.closePath();x.fill();
+  if(s){x.fillStyle=s;for(let q=l+2;q<l+w-1;q+=3.4)x.fillRect(q,y+.4,1.3,3.2)}lqdR('#00000028',l,y+3.6,w,.8);lqdR('#0000001a',l+1,y+4.4,w-2,1.2)}
+// the sill (repisa) under a window
+function lqdSill(l,y,w){lqdR('#f4f2ec',l-1,y,w+2,1.4);lqdR('#00000020',l-1,y+1.4,w+2,.8)}
+// a terracotta pot with a flowering plant (cruz de malta, trinitaria pink, or plain leaves)
+function lqdPot(cx,G,fl){x.fillStyle='#c0683a';x.beginPath();x.moveTo(cx-2.8,G-4.2);x.lineTo(cx+2.8,G-4.2);x.lineTo(cx+2.1,G);x.lineTo(cx-2.1,G);x.closePath();x.fill();lqdR('#a8552e',cx-3.1,G-4.6,6.2,1);
+  x.fillStyle='#3f8a3a';x.beginPath();lqE(cx,G-6.6,3.6,2.6);lqE(cx-2.2,G-8.4,2,2);lqE(cx+2.2,G-8.6,2,2);x.fill();x.fillStyle='#5aa848';x.beginPath();lqE(cx-.8,G-8.2,1.6,1.1);x.fill();
+  if(fl){x.fillStyle=fl;x.beginPath();for(const[a,b]of[[-2.2,-9.4],[1.6,-9.8],[2.8,-7],[-1.2,-7.2]])lqE(cx+a,G+b,.9,.9);x.fill()}}
+// the electric meter (contador de luz): a grey box with its round glass
+function lqdMeter(l,y){lqdR('#9aa0a4',l,y,5,6.4);lqdR('#c8ccd0',l+.6,y+.6,3.8,5.2);x.fillStyle='#e8eef0';x.beginPath();x.arc(l+2.5,y+2.6,1.3,0,7);x.fill();lqdR('#5a6064',l+2.2,y+6.4,.6,3)}
+// a house number plaque and a mailbox (buzón)
+function lqdNum(l,y){lqdR('#f4f2ec',l,y,5,3.4);lqdR('#2a3a5a',l+1,y+.9,.8,1.6);lqdR('#2a3a5a',l+2.4,y+.9,.8,1.6);lqdR('#2a3a5a',l+3.6,y+.9,.6,1.6)}
+function lqdBuzon(l,G){lqdR('#5a5a5a',l+1.6,G-7,.9,7);lqdR('#3a6aa8',l,G-10.6,4.2,3.8);x.fillStyle='#3a6aa8';x.beginPath();x.arc(l+2.1,G-10.6,2.1,Math.PI,0);x.fill();lqdR('#e8343a',l+4.2,G-12,.6,3)}
+// a little farol by the door: the bracket and the globe (lit at night, recorded by lqdLamp after the sprite)
+function lqdLampD(lx,ly){lqdR('#2a2a2e',lx-.4,ly,2.4,.7);lqdR('#2a2a2e',lx+1.4,ly-.4,.7,2);x.fillStyle='#f4f0e0';x.beginPath();lqE(lx+1.8,ly+2.6,1.5,1.8);x.fill();lqdR('#2a2a2e',lx+.8,ly+.8,2,.7)}
+function lqdLamp(lx,ly){nlLit(()=>{x.fillStyle='#ffe6a8';x.beginPath();lqE(lx+1.8,ly+2.6,1.4,1.7);x.fill()});nlGlow(lx+1.8,ly+2.6,7,'#ffd890')}
+// persianas: a louvred wooden shutter panel
+function lqdShut(l,y,w,h,c,s){lqdR(c,l,y,w,h);x.fillStyle=s;for(let q=y+1.2;q<y+h-.6;q+=1.9)x.fillRect(l+.5,q,w-1,.7);lqdR('#00000028',l+w-.5,y,.5,h)}
+// balaústres: a balcony rail of turned balusters on a slab
+function lqdBal(l,y,w,h,c,sh){lqdR(c,l,y,w,1.4);lqdR(sh,l,y+1.4,w,.5);x.fillStyle=c;for(let q=l+1.2;q<l+w-1;q+=2.6){x.fillRect(q,y+1.4,1.2,h-2.8);x.beginPath();lqE(q+.6,y+h*.5,1,1.2);x.fill()}
+  lqdR(c,l-1,y+h-1.6,w+2,1.8);lqdR(sh,l-1,y+h+.2,w+2,.8)}
+// bloques ornamentales (breeze blocks) of a roof parapet: white blocks with a cross-and-circle pattern in shade
+function lqdBloq(l,y,n,c,s){lqdR(c,l,y,n*5,5);x.strokeStyle=s;x.lineWidth=.7;x.beginPath();for(let i=0;i<n;i++){const cx=l+2.5+i*5,cy=y+2.5;x.moveTo(cx+1.6,cy);x.arc(cx,cy,1.6,0,7);x.moveTo(cx-2.5,cy);x.lineTo(cx+2.5,cy);x.moveTo(cx,cy-2.5);x.lineTo(cx,cy+2.5)}x.stroke();lqdR(s,l,y,n*5,.6)}
+// a tendedero on the roof: two posts, the line and the clothes on it
+const lqdROPA=['#e8343a','#ffffff','#3a8ad8','#ffd23d','#f06aa8','#3ab060'];
+function lqdTend(l,r,y,k){lqdR('#6a6a6a',l,y-1,.8,11);lqdR('#6a6a6a',r,y-1,.8,11);x.strokeStyle='#5a5a5a';x.lineWidth=.4;x.beginPath();x.moveTo(l,y);x.quadraticCurveTo((l+r)/2,y+1.4,r+.8,y);x.stroke();
+  let q=l+2.4,i=0;while(q<r-4){const c=lqdROPA[(k+i*2)%6],ww=3.4+((k+i)%3),hh=4+((k*3+i)%3);lqdR(c,q,y+.6,ww,hh);if((k+i)%3===1){lqdR(c,q-.8,y+.6,ww+1.6,1.6)}lqdR('#00000018',q+ww-.6,y+.6,.6,hh);q+=ww+1.6;i++}}
+// ---- Calle A houses: each one gets its own mix, chosen by its constant k (never by screen x)
+function lqdCasa(a,G,w,h,tr,k,two){const T=G-h,L=6,M=16,LT=M,LG=M+h,ws=[['#3a8a5a','#ffffff80'],['#c8402a','#ffffff70'],['#2a6ab8','#ffffff70'],['#e8a020','#ffffff70']][k%4];
+  lqdPut('casa'+k,a-L,T-M,w+2*L,h+M+2,()=>{const l=L,r=L+w;
+    lqdCorn(l,LT,w);lqdZoc(l,LG,w,k===35?'#8ac0dc':'#00000022');lqdPipe(r-2.4,LT-1,LG);
+    // the window: an aluminium alero above, the sill below (two storeys: the upper one too, and a balcony under it)
+    lqdAwn(l+6,LT+5,18,ws[0],ws[1]);lqdSill(l+8,LT+21,14);
+    if(two){lqdAwn(l+6,LT+41,18,ws[0],ws[1]);lqdSill(l+8,LT+57,14);lqdBal(l+3,LT+22.4,40,7,'#f4f2ec','#00000030');lqdMeter(l+w-12,LT+40);lqdNum(l+42,LG-22)}
+    lqdDoor(l+28,LG-24,11,20,two?'#f4f2ec':tr);if(!two)lqdNum(l+31,LG-21);lqdLampD(l+41,LG-26.6+(two?-2:0));
+    // plants and the buzón
+    lqdPot(l+3,LG,k%2?'#ff4a6a':'#ff8ad0');if(two)lqdPot(l+w-5,LG,k%3?null:'#ffd23d');if(w>60)lqdBuzon(l+w-6,LG);
+    // the roof: a parapet of breeze blocks or a tendedero
+    if(k===31||k===37)lqdBloq(l+4,LT-8,5,'#f4f2ec','#c8c4ba');if(k===35)lqdTend(l+8,l+40,LT-12,k)});
+  if(k===31||k===37)nlRect(a+4,T-8,25,5);if(k===35)nlRect(a+8,T-12,33,8);
+  lqdLamp(a+41,G-26.6+(two?-2:0))}
+// ---- the Playa Azul towers: glass balcony rails, the unit dividers, the lobby at the foot and the machine room on the roof
+function lqdTorre(a,G,w,h,dx){lqdPut('torre'+dx,a-2,G-h-14,w+4,h+14,()=>{const l=2,T=14,B=T+h;
+    for(let y=T+6;y<B-10;y+=8){lqdR('#9ec4d888',l+3,y-2.2,w-12,2.2);lqdR('#ffffff70',l+3,y-2.4,w-12,.5)}
+    x.fillStyle='#c4cad0';for(let c=1;c<4;c++)x.fillRect(l+3+c*(w-12)/4,T+4,.8,h-16);lqdR('#00000014',l,T,1.6,h);
+    // the lobby: a white canopy, dark glass and the door
+    lqdR('#f4f4f2',l+w/2-12,B-14,24,2);lqdR('#00000020',l+w/2-12,B-12,24,.8);lqdR('#5a7a8a',l+w/2-9,B-11,18,11);lqdR('#ffffff40',l+w/2-9,B-11,5,11);lqdR('#c8ccd0',l+w/2-.4,B-11,.8,11);
+    // the roof: machine room and antennas
+    lqdR('#d4d8dc',l+6,T-9,14,6);lqdR('#bcc2c8',l+16,T-9,4,6);lqdR('#9aa0a4',l+10,T-6.4,4,3.4);lqdR('#8a9094',l+w-9,T-13,.7,10);lqdR('#8a9094',l+w-11,T-11,4.6,.5)});
+  nlRect(a+6,G-h-9,14,6);nlLit(()=>{x.fillStyle='#ffe6b0';x.fillRect(a+w/2-7,G-11,14,7)})}
+// ---- the blue casita: a terracotta tile alero over the front (like the casita by Calle 13), frames, sills, plants behind the pink reja
+function lqdCasita(a,G){const w=68,h=30,T=G-h;lqdPut('casita',a-6,T-4,w+12,h+6,()=>{const l=6,t=4,B=t+h;
+    lqdCorn(l,t,w);lqdZoc(l,B,w,'#5a90c0');lqdPipe(l+1.6,t-1,B);
+    // the tile alero: a terracotta band with the rounded ends of the tejas, shade under it
+    x.fillStyle='#c8643c';x.beginPath();x.moveTo(l-2,t+7.6);x.lineTo(l+1,t+3);x.lineTo(l+w-1,t+3);x.lineTo(l+w+2,t+7.6);x.closePath();x.fill();
+    x.fillStyle='#a84e2e';for(let q=l-1;q<l+w+1;q+=3.2){x.beginPath();x.arc(q+1.6,t+7.4,1.5,0,Math.PI);x.fill()}lqdR('#e8885a',l+1,t+3,w-2,.8);x.fillStyle='#b8583a';for(let q=l+2;q<l+w-1;q+=3.2)x.fillRect(q,t+3.8,.5,3.4);lqdR('#0000001e',l,t+9,w,1.4);
+    lqdSill(l+6,B-10,16);lqdSill(l+46,B-10,16);lqdDoor(l+28,B-24,11,20,'#f4f2ec');lqdNum(l+31,B-21);lqdMeter(l+.2,B-21);
+    lqdPot(l+4,B,'#ff4a6a');lqdPot(l+23,B,'#ffd23d');lqdPot(l+44.5,B);lqdPot(l+64,B,'#ff8ad0')});
+  nlRect(a-2,G-27,w+4,5)}
+// ---- the pink house: cornisa, a French door behind the breeze-block balcony, the alero of the lower window, the AC, the dish on the roof
+function lqdPink(a,G){const w=96,h=64,T=G-h;lqdPut('pink',a-4,T-12,w+8,h+14,()=>{const l=4,t=12,B=t+h;
+    lqdCorn(l,t,w);lqdCorn(l,B-31,w);lqdZoc(l,B,w,'#c8407a');lqdPipe(l+1.8,t-1,B);
+    // the balcony door upstairs: white frame, dark glass split in panes
+    lqdR('#f4f2ec',l+37,t+8,16,17);lqdR('#4a5a62',l+38.4,t+9.4,13.2,15.6);lqdR('#f4f2ec',l+44.6,t+9.4,.8,15.6);lqdR('#f4f2ec',l+38.4,t+15,13.2,.6);lqdR('#ffffff30',l+38.4,t+9.4,3,15.6);
+    lqdAwn(l+6,B-30.6,26,'#f4f2ec','#f06aa880');lqdSill(l+8,B-12,22);
+    lqdDoor(l+60,B-26,12,22,'#f4f2ec');lqdNum(l+74,B-24);lqdMeter(l+90,B-22);lqdAC(l+80,B-27);
+    // the satellite dish on the roof
+    lqdR('#8a8a8a',l+16,t-6,.8,4);x.fillStyle='#e8e8e4';x.beginPath();x.ellipse(l+14,t-8,3.6,2.6,-.5,0,7);x.fill();lqdR('#8a8a8a',l+13.6,t-8.4,2,.6);
+    lqdPot(l+42,t+28,'#ff4a6a')});
+  nlRect(a+9,T-11,9,8);nlLit(()=>{x.fillStyle='#ffd88a';x.fillRect(a+38.4,T+9.4,6.2,15.6);x.fillRect(a+45.4,T+9.4,6.2,15.6)});nlRect(a+38.4,G-46,7.2,10)}
+// an AC unit for sprites (no night cut: it sits on a wall that already cuts)
+function lqdAC(l,y){lqdR('#dcdcd6',l,y,9,6);x.fillStyle='#a8a8a2';for(let q=0;q<4;q++)x.fillRect(l+1,y+1+q*1.3,7,.5);lqdR('#00000020',l,y+6,9,.8);lqdR('#6a8a9a',l+4,y+6.8,.5,3)}
+// ---- the turquoise house: the tendedero across the upstairs porch, door frames, hanging ferns, zócalo
+function lqdTurq(a,G){const w=112,h=70,T=G-h;lqdPut('turq',a-4,T-2,w+8,h+4,()=>{const l=4,t=2,B=t+h;
+    lqdCorn(l,t,w);lqdZoc(l,B,w,'#1e8a84');
+    lqdDoor(l+44,B-28,12,24,'#f08a2a');lqdDoor(l+80,B-28,12,24,'#f08a2a');lqdLampD(l+63,B-30);lqdNum(l+60,B-22);
+    // helechos hanging from the porch slab
+    for(const hx of[l+6,l+104]){lqdR('#5a5a5a',hx,t+35,.4,2.4);x.fillStyle='#8a5a3a';x.beginPath();lqE(hx+.2,t+38.4,2.6,1.4);x.fill();x.fillStyle='#3f8a3a';x.beginPath();lqE(hx-1.6,t+40,1.6,2.6);lqE(hx+2,t+40,1.6,2.6);lqE(hx+.2,t+40.6,1.4,3);x.fill()}
+    // the tendedero between the porch posts
+    x.strokeStyle='#5a5a5a';x.lineWidth=.4;x.beginPath();x.moveTo(l+2,t+11);x.quadraticCurveTo(l+w/2,t+12.4,l+w-2,t+11);x.stroke();
+    for(const[q,c,ww,hh]of[[l+6,'#ffd23d',5,6],[l+13,'#ffffff',4,8],[l+52,'#e8343a',6,5],[l+60,'#3a8ad8',4,7],[l+92,'#f06aa8',6,6],[l+100,'#ffffff',5,4]]){lqdR(c,q,t+11.6,ww,hh);lqdR('#00000018',q+ww-.6,t+11.6,.6,hh)}});
+  if(nlOn)for(const[q,ww,hh]of[[6,5,6],[13,4,8],[52,6,5],[60,4,7],[92,6,6],[100,5,4]])nlRect(a+q,T+11.6,ww,hh);lqdLamp(a+63,G-30)}
+// ---- the two houses on the plaza (her Street View: the orange one has white louvred panels; the cream one a balustrade on the roof)
+function lqdPlz(a,G,w,h,dx){const T=G-h,cr=dx>100;lqdPut('plz'+dx,a-4,T-14,w+8,h+16,()=>{const l=4,t=14,B=t+h,w1=l+8,w2=l+8+(w-26);
+    lqdCorn(l,t,w);lqdZoc(l,B,w,cr?'#d8b878':'#c8602a');lqdPipe(l+w-2.4,t-1,B);
+    if(cr){for(const q of[w1,w2]){lqdShut(q-5,t+9,4.4,12,'#3a8a5a','#2a6a44');lqdShut(q+12.6,t+9,4.4,12,'#3a8a5a','#2a6a44');lqdSill(q,t+20.4,12)}
+      lqdBal(l+2,t-11.6,w-4,8.6,'#f4f2ec','#00000030');
+      // the fanlight over the door
+      x.fillStyle='#f4f2ec';x.beginPath();x.arc(l+w/2,B-22,6.4,Math.PI,0);x.fill();x.fillStyle='#4a5a62';x.beginPath();x.arc(l+w/2,B-22,5,Math.PI,0);x.fill();x.strokeStyle='#f4f2ec';x.lineWidth=.5;x.beginPath();for(let q=1;q<4;q++){x.moveTo(l+w/2,B-22);x.lineTo(l+w/2+Math.cos(Math.PI+q*Math.PI/4)*5,B-22+Math.sin(Math.PI+q*Math.PI/4)*5)}x.stroke();
+      lqdDoor(l+w/2-5,B-22,10,18,'#f4f2ec');lqdPot(l+w/2-10,B,'#ff4a6a');lqdPot(l+w/2+10,B,'#ff4a6a');lqdAC(l+w-30,t+12)}
+    else{for(const q of[w1,w2]){lqdShut(q+(q===w1?-5:12.6),t+9,4.4,12,'#f4f2ec','#e8a070');lqdSill(q,t+20.4,12)}
+      // the concrete marquesina over the door, a little sign board
+      lqdR('#f4f2ec',l+w/2-9,B-26,18,2.4);lqdR('#00000028',l+w/2-9,B-23.6,18,1);lqdDoor(l+w/2-5,B-22,10,18,'#f4f2ec');lqdLampD(l+w/2+6.4,B-21);lqdMeter(l+1.6,B-20);lqdPot(l+3.6,B,'#ffd23d')}});
+  if(cr){nlRect(a+1,T-11.6,w-2,9.4);nlLit(()=>{x.fillStyle='#ffd88a';x.beginPath();x.arc(a+w/2,G-22,5,Math.PI,0);x.fill()})}else lqdLamp(a+w/2+6.4,G-21)}
+// ---- La Fonda's block: the green casita gets a zinc shed roof, its reja and frames; the pink tower a cornisa, door, AC and bajante
+function lqdFondaG(a,G){lqdPut('fondaG',a-4,G-52,54,54,()=>{const l=4,t=52-40,B=52;
+    // the zinc roof, sloping up toward the tower
+    x.fillStyle='#a8b0b4';x.beginPath();x.moveTo(l-3,t-2.6);x.lineTo(l+44,t-9);x.lineTo(l+44,t-3);x.lineTo(l-3,t-.4);x.closePath();x.fill();
+    x.fillStyle='#8a9296';for(let q=l-2;q<l+44;q+=2.2){const y0=t-2.6-(q-l+3)*6.4/47;x.fillRect(q,y0,.6,(t-.4-(q-l+3)*2.6/47)-y0)}lqdR('#c8ced2',l-3,t-.9,47,.6);
+    lqdCorn(l,t,44);lqdZoc(l,B,44,'#2a9a30');lqdReja(l+6,t+8,14,12,'#f4f2ec');lqdSill(l+6,t+20.4,14);lqdDoor(l+26,B-26,11,22,'#f4f2ec');lqdNum(l+38.6,B-24);lqdPot(l+3,B,'#ff4a6a');lqdPot(l+22,B,'#ffd23d')});
+  nlOcc(()=>{x.moveTo(a-3,G-42.6);x.lineTo(a+44,G-49);x.lineTo(a+44,G-43);x.lineTo(a-3,G-40.4);x.closePath()})}
+function lqdReja(rx,ry,w,h,c){x.fillStyle=c;for(let q=0;q<=w;q+=2.6)x.fillRect(rx+q,ry,.7,h);x.fillRect(rx,ry,w,.8);x.fillRect(rx,ry+h-.8,w,.8);x.fillRect(rx,ry+h/2,w,.6)}
+function lqdFondaT(a,G){const l0=a+44;lqdPut('fondaT',l0-2,G-82,46,84,()=>{const l=2,t=2,B=82;
+    lqdCorn(l,t,42);lqdZoc(l,B,42,'#c02a80');lqdPipe(l+39.6,t+2,B);lqdAC(l+28,B-46);lqdSill(l+10,B-24,14);lqdR('#6a4a3a',l+27,B-24,10,20);lqdDoor(l+27,B-24,10,20,'#f4f2ec');lqdPot(l+24,B,'#ff4a6a')})}
+// ---- Purple Sky: lilac persianas, sills, the cornisa and a parapet line, AC units, the bajante
+function lqdPurple(a,G){const w=94,h=64;lqdPut('purple',a-2,G-h-4,w+4,h+6,()=>{const l=2,t=4,B=t+h;
+    lqdCorn(l,t,w);lqdR('#e4e0f0',l,t+1.8,w,1.4);
+    for(const q of[l+10,l+50]){lqdShut(q-5,t+6,4.4,12,'#b898e0','#8a6ac0');lqdShut(q+20.6,t+6,4.4,12,'#b898e0','#8a6ac0');lqdSill(q,t+18.4,20)}
+    lqdAC(l+78,t+8);lqdPipe(l+w-2.4,t,B-30);lqdPot(l+18,t+18.4,'#ff8ad0');lqdR('#4a2a7a',l,B-30,w,1.2);lqdR('#2a1a4a',l+66,B-28,18,24);lqdDoor(l+66,B-28,18,24,'#d8b8ff');lqdR('#d8b8ff',l+74.6,B-28,.8,24);x.fillStyle='#e8c860';x.beginPath();x.arc(l+73,B-15,.8,0,7);x.arc(l+77,B-15,.8,0,7);x.fill()})}
+// ---- the Policía Municipal: the gold star badge on the red band, a reja on the window, the cornisa and a farol by the door
+function lqdPol(a,G){lqdPut('pol',a-2,G-42,70,44,()=>{const l=2,t=42-34,B=42;
+    lqdCorn(l,t,66);lqdReja(l+6,B-22,14,12,'#c8ccd0');lqdSill(l+6,B-10,14);
+    x.fillStyle='#ffd23d';x.beginPath();for(let q=0;q<10;q++){const r=q%2?1.2:2.7,an=-Math.PI/2+q*Math.PI/5;x.lineTo(l+33+Math.cos(an)*r,t-3+Math.sin(an)*r)}x.closePath();x.fill();
+    lqdLampD(l+53.6,B-22)});lqdLamp(a+53.6,G-22)}
+// ---- the old Ceviche Hut (closed): cornisa, bajantes, the padlocked roll door, the meter, an old wall lamp still lit at night
+function lqdCev(a,G){const w=180,h=38;lqdPut('cev',a-2,G-h-2,w+4,h+4,()=>{const l=2,t=2,B=t+h;
+    lqdCorn(l,t+3,w-46);lqdPipe(l+1.8,t+2,B);lqdPipe(l+w-48,t+2,B);lqdMeter(l+w-59,B-22);
+    lqdR('#5a5a60',l+w-27,B-12,6,1.2);lqdR('#c8a030',l+w-25.2,B-11,2.6,2.4);x.strokeStyle='#c8a030';x.lineWidth=.6;x.beginPath();x.arc(l+w-23.9,B-11,1,Math.PI,0);x.stroke();
+    lqdLampD(l+w-60,B-34)});lqdLamp(a+w-60,G-34)}
 function lqTorres(px,by){const G=by-4;
   // the towers: white-grey slabs with rows of balconies, hazy (they are farther back)
   for(const[dx,w,h]of[[150,44,170],[206,50,186],[264,44,160]]){const a=px+dx;nlBox(a,G-h,w,h,'#dfe2e4');x.fillStyle='#c8ccd0';x.fillRect(a+w-8,G-h,8,h);x.fillStyle='#b8c0c8';
     for(let y=G-h+6;y<G-10;y+=8){x.fillRect(a+3,y,w-12,2.4);}
     for(let y=G-h+6,k=0;y<G-10;y+=8,k++)for(let c=0;c<4;c++){const kk=dx*7+k*5+c;if(hash(kk*1.7)<.45)nlLit(()=>{x.fillStyle='#ffd890';x.fillRect(a+4+c*(w-14)/4,y-1.6,4,1.6)})}
-    nlBox(a-2,G-h-3,w+4,3,'#c8ccd0');nlLit(()=>{x.fillStyle='#ff4040';x.fillRect(a+w/2-1,G-h-5,2,2)})}
+    nlBox(a-2,G-h-3,w+4,3,'#c8ccd0');lqdTorre(a,G,w,h,dx);nlLit(()=>{x.fillStyle='#ff4040';x.fillRect(a+w/2-1,G-h-5,2,2)})}
   // the houses on Calle A (her Street View): one and two storeys, cream, salmon, white; rejas, carports, a white box truck
   const casa=(a,w,h,c,tr,k,two)=>{lqBox(a,G,w,h,c);x.fillStyle='#00000010';x.fillRect(a+w-6,G-h,6,h);nlBox(a-2,G-h-3,w+4,3,tr);
     lqWin(a+8,G-h+10,14,11,k,'#5a6a72',tr);lqReja(a+8,G-h+10,14,11,'#2a2a2a');x.fillStyle='#7a5a3a';x.fillRect(a+28,G-24,11,20);
     if(two){lqWin(a+8,G-h+(two?36:0)+10,14,11,k+1,'#5a6a72',tr)}
     if(w>60){lqParked(a+46+(w-52)/2,G,['#c8283a','#e8e8e4','#3a4a5a','#7aa8d8'][k%4]);nlBox(a+46,G-26,w-52,2,tr);lqReja(a+46,G-24,w-52,20,'#f4f2ec')}
-    lqTank(a+w-16,G-h-3);if(two)lqAC(a+26,G-h+12);if(lqN){lqXmas(a-2,a+w+2,G-h-3,k);lqWreath(a+33.5,G-29,.8)}};
+    lqdCasa(a,G,w,h,tr,k,two);lqTank(a+w-16,G-h-3);if(two)lqAC(a+26,G-h+12);if(lqN){lqXmas(a-2,a+w+2,G-h-3,k);lqWreath(a+33.5,G-29,.8)}};
   casa(px+4,74,30,'#f4e6c8','#c8643c',31);casa(px+84,60,62,'#f2c8b0','#f4f2ec',33,1);
   lqFlamb(px+312,G,.9,1);casa(px+340,90,32,'#f4f2ec','#6cc0ee',35);casa(px+434,62,34,'#e8d8a8','#b8584a',37);
   lqBush(px+148,G,8,'#3f8a3a','#5fa848');lqBush(px+320,G,7,'#3f8a3a','#5fa848');
@@ -14501,14 +14644,14 @@ function lqHelado(px,by){const G=by-4,a=px+8,w=134,h=50;lqBox(a,G,w,h,'#3a3a40')
   lqXmas(a,a+w,G-h,4);lqDet('helado',px,G);if(px+70>40&&px+70<LQVW-40)lqOn.helado=true}
 // a blue cement house with pink rejas (PR-193 in town)
 function lqCasita(px,by){const G=by-4,a=px+6,w=68,h=30;lqBox(a,G,w,h,'#7ab0d8');nlBox(a-2,G-h-3,w+4,3,'#f4f2ec');lqWin(a+6,G-22,16,12,51,'#4a5a62','#f4f2ec');lqReja(a+6,G-22,16,12,'#f06aa8');
-  x.fillStyle='#6a4a3a';x.fillRect(a+28,G-24,11,20);lqWin(a+46,G-22,16,12,52,'#4a5a62','#f4f2ec');lqReja(a+46,G-22,16,12,'#f06aa8');lqReja(a-2,G-12,w+4,12,'#f06aa8');nlRect(a-2,G-12,w+4,12);
+  x.fillStyle='#6a4a3a';x.fillRect(a+28,G-24,11,20);lqWin(a+46,G-22,16,12,52,'#4a5a62','#f4f2ec');lqReja(a+46,G-22,16,12,'#f06aa8');lqdCasita(a,G);lqReja(a-2,G-12,w+4,12,'#f06aa8');nlRect(a-2,G-12,w+4,12);
   lqXmas(a-2,a+w+2,G-h-3,0);lqTank(a+w-14,G-h-3);lqAC(a+49.5,G-29);lqWreath(a+33.5,G-29,.8)}
 // ---- La Casa Alcaldía (finished in 1932): two storeys painted navy, white columns holding a long balcony with white balusters,
 // white louvred shutters in pink-lit frames, the red-magenta centre with its arched window, ALCALDIA over the entrance, three flags on top
 // (United States, Puerto Rico, Luquillo green and yellow). At night the pink lights outline every window (her photo). Policía Municipal beside it.
 function lqAlcaldia(px,by){const G=by-4;
   {const a=px+4,w=66;lqBox(a,G,w,34,'#2a2a3a');nlBox(a,G-40,w,6,'#c8282a');lqSign(()=>{nlBox(a+4,G-32,58,8,'#ffffff');lqTxt('POLICÍA MUNICIPAL',a+33,G-28,54,lqFont(4,800),'#1e2a5a')});
-    lqWin(a+6,G-22,14,12,61,'#3a4a5a');lqF('#c8282a',()=>{x.moveTo(a+40,G-22);x.lineTo(a+52,G-22);x.lineTo(a+52,G-14);x.quadraticCurveTo(a+46,G-8,a+40,G-14);x.closePath()});x.fillStyle='#ffd23d';x.fillRect(a+45.4,G-20,1.2,8);
+    lqWin(a+6,G-22,14,12,61,'#3a4a5a');lqdPol(a,G);lqF('#c8282a',()=>{x.moveTo(a+40,G-22);x.lineTo(a+52,G-22);x.lineTo(a+52,G-14);x.quadraticCurveTo(a+46,G-8,a+40,G-14);x.closePath()});x.fillStyle='#ffd23d';x.fillRect(a+45.4,G-20,1.2,8);
     // the patrol car
     {const cx=a+32;nlBox(cx-14,G-9,30,6,'#1e1e22');nlBox(cx-8,G-13,16,4,'#1e1e22');x.fillStyle='#ffffff';x.fillRect(cx-14,G-7,30,1);x.fillStyle='#2a3a4a';x.fillRect(cx-6,G-12.4,12,3);
       x.fillStyle='#1a1a1a';for(const q of[cx-8,cx+10]){x.beginPath();x.arc(q,G-3,2.6,0,7);x.fill()}const bl=()=>{x.fillStyle=(t/20|0)%2?'#ff3a3a':'#3a6aff';x.fillRect(cx-3,G-14.6,6,1.6)};bl();nlLit(bl)}}
@@ -14545,7 +14688,7 @@ function lqAlcaldia(px,by){const G=by-4;
 // (coco, bacalaítos) and a Christmas tree on the tarima.
 function lqPlaza(px,by){const G=by-4;
   // the houses around the plaza (behind)
-  for(const[dx,w,h,c]of[[10,60,40,'#f08a3a'],[260,80,44,'#f4d8a0']]){const a=px+dx;lqBox(a,G,w,h,c);nlBox(a-2,G-h-3,w+4,3,'#f4f2ec');for(let q=0;q<2;q++)lqWin(a+8+q*(w-26),G-h+10,12,10,dx+q,'#4a5a62','#f4f2ec');x.fillStyle='#6a4a3a';x.fillRect(a+w/2-5,G-22,10,18)}
+  for(const[dx,w,h,c]of[[10,60,40,'#f08a3a'],[260,80,44,'#f4d8a0']]){const a=px+dx;lqBox(a,G,w,h,c);nlBox(a-2,G-h-3,w+4,3,'#f4f2ec');for(let q=0;q<2;q++)lqWin(a+8+q*(w-26),G-h+10,12,10,dx+q,'#4a5a62','#f4f2ec');x.fillStyle='#6a4a3a';x.fillRect(a+w/2-5,G-22,10,18);lqdPlz(a,G,w,h,dx)}
   x.fillStyle='#e8e4da';x.fillRect(px,G-3,350,3);
   lqFan(px+40,G,52,1,1);lqFan(px+300,G,58,2,1);lqPalm(px+88,G+2,118,.04,18);lqFan(px+330,G,44,3);
   // the tarima: a white pergola with a slatted roof and a stage; bulbs hanging from the lamp posts over it
@@ -14866,6 +15009,7 @@ function lqCasas(px,by){const G=by-4;
   {const a=px+6,w=96;lqBox(a,G,w,64,'#f06aa8');x.fillStyle='#d8508e';x.fillRect(a+w-8,G-64,8,64);nlBox(a-3,G-67,w+6,3,'#f4f2ec');nlBox(a-3,G-34,w+6,3,'#f4f2ec');
     for(const[wx,wy,k]of[[a+8,G-58,111],[a+56,G-58,112],[a+8,G-26,113]]){lqWin(wx,wy,22,14,k,'#5a6a72','#f4f2ec');x.fillStyle='#f4f2ec';for(let q=0;q<5;q++)x.fillRect(wx,wy+2+q*2.6,22,.9)}
     x.fillStyle='#6a4a3a';x.fillRect(a+60,G-26,12,22);lqTank(a+w-18,G-67);
+    lqdPink(a,G);
     // the breeze blocks: a rail on the balcony and the fence in front
     const bb=(bx,y0,n,r)=>{nlBox(bx,y0,n*5,r*5,'#f4f2ec');x.fillStyle='#d050908a';for(let i=0;i<n;i++)for(let j=0;j<r;j++){x.beginPath();x.arc(bx+2.5+i*5,y0+2.5+j*5,1.5,0,7);x.fill()}};
     bb(a+34,G-40,6,1);bb(a-4,G-10,8,2);bb(a+56,G-10,10,2);nlBox(a+36,G-12,20,1.4,'#f4f2ec')}
@@ -14876,16 +15020,16 @@ function lqCasas(px,by){const G=by-4;
     // the upstairs porch: orange posts and rail, louvred windows
     nlBox(a-4,G-38,w+8,3,'#f08a2a');for(let q=0;q<5;q++)nlBox(a-2+q*(w)/4,G-70,3,32,'#f08a2a');x.fillStyle='#f08a2a';x.fillRect(a-4,G-48,w+8,1.4);for(let q=a;q<a+w;q+=4)x.fillRect(q,G-48,.8,10);
     lqWin(a+30,G-64,18,14,114,'#5a6a72','#f4f2ec');lqWin(a+70,G-64,18,14,115,'#5a6a72','#f4f2ec');lqWin(a+12,G-28,16,14,116,'#5a6a72','#f4f2ec');
-    nlBox(a+44,G-28,12,24,'#f4f2ec');nlBox(a+80,G-28,12,24,'#c8282a');for(const q of[a-2,a+w-1])nlBox(q,G-35,3,35,'#f08a2a');lqPot(a+66,G,'#f08a2a');lqPot(a+104,G,'#c8743a')}
+    nlBox(a+44,G-28,12,24,'#f4f2ec');nlBox(a+80,G-28,12,24,'#c8282a');lqdTurq(a,G);for(const q of[a-2,a+w-1])nlBox(q,G-35,3,35,'#f08a2a');lqPot(a+66,G,'#f08a2a');lqPot(a+104,G,'#c8743a')}
   lqXmas(px+120,px+238,G-73,3);if(px+120>40&&px+120<LQVW-40)lqOn.casas=true}
 // La Fonda Gourmet and its neighbours: the green and pink casita with the tower and the balcony; La Fonda (yellow, the navy sign band with
 // orange suns, the red awning, orange door frames, plants, red stools, blue pots and turquoise umbrellas); Purple Sky next door (purple)
 function lqFonda(px,by){const G=by-4;
   // the casita: a green house and the pink tower with a balcony and a red-and-white stair
-  {const a=px+4;lqBox(a,G,44,40,'#3ac040');nlBox(a-2,G-43,48,3,'#f4f2ec');lqWin(a+6,G-32,14,12,121,'#4a5a62','#f4f2ec');x.fillStyle='#6a4a3a';x.fillRect(a+26,G-26,11,22);
+  {const a=px+4;lqBox(a,G,44,40,'#3ac040');nlBox(a-2,G-43,48,3,'#f4f2ec');lqWin(a+6,G-32,14,12,121,'#4a5a62','#f4f2ec');x.fillStyle='#6a4a3a';x.fillRect(a+26,G-26,11,22);lqdFondaG(a,G);
     lqBox(a+44,G,42,80,'#f040a0');x.fillStyle='#d02a88';x.fillRect(a+80,G-80,6,80);nlBox(a+42,G-84,46,4,'#f4f2ec');lqF('#f4f2ec',()=>{x.moveTo(a+42,G-84);x.lineTo(a+65,G-94);x.lineTo(a+88,G-84);x.closePath()});
     lqWin(a+52,G-74,12,16,122,'#4a5a62','#f4f2ec');lqWin(a+68,G-74,10,16,123,'#4a5a62','#f4f2ec');nlBox(a+46,G-54,38,2,'#f4f2ec');x.fillStyle='#f4f2ec';for(let q=a+47;q<a+84;q+=3)x.fillRect(q,G-62,.9,8);x.fillRect(a+46,G-62,38,.9);
-    lqWin(a+54,G-38,14,14,124,'#4a5a62','#f4f2ec');x.strokeStyle='#e8343a';x.lineWidth=1.2;x.beginPath();x.moveTo(a+46,G-4);x.lineTo(a+30,G-40);x.stroke();x.strokeStyle='#ffffff';x.beginPath();x.moveTo(a+44,G-2);x.lineTo(a+28,G-38);x.stroke()}
+    lqWin(a+54,G-38,14,14,124,'#4a5a62','#f4f2ec');x.strokeStyle='#e8343a';x.lineWidth=1.2;x.beginPath();x.moveTo(a+46,G-4);x.lineTo(a+30,G-40);x.stroke();x.strokeStyle='#ffffff';x.beginPath();x.moveTo(a+44,G-2);x.lineTo(a+28,G-38);x.stroke();lqdFondaT(a,G)}
   // La Fonda Gourmet
   {const a=px+92,w=140,h=56;lqBox(a,G,w,h,'#f8d030');x.fillStyle='#e8b820';x.fillRect(a+w-6,G-h,6,h);
     lqSign(()=>{nlBox(a,G-h+6,w,15,'#1e2a5a');for(const sx of[a+12,a+w-12]){x.fillStyle='#f08a1a';x.beginPath();x.arc(sx,G-h+13.5,3.4,0,7);x.fill();x.strokeStyle='#ffb02a';x.lineWidth=.8;x.beginPath();for(let q=0;q<10;q++){const an=q*Math.PI/5;x.moveTo(sx+Math.cos(an)*4.2,G-h+13.5+Math.sin(an)*4.2);x.lineTo(sx+Math.cos(an)*6,G-h+13.5+Math.sin(an)*6)}x.stroke()}
@@ -14895,7 +15039,7 @@ function lqFonda(px,by){const G=by-4;
     for(const q of[a+6,a+48,a+96,a+134])lqBush(q,G,6,'#2f8a3a','#5aa848')}
   // Purple Sky: white upper storey, a purple front with the navy sign
   {const a=px+232,w=94;lqBox(a,G,w,64,'#f4f2ec');lqWin(a+10,G-58,20,12,125,'#4a5a62');lqWin(a+50,G-58,20,12,126,'#4a5a62');nlBox(a,G-34,w,30,'#6a3aa8');
-    lqSign(()=>{nlBox(a+4,G-44,w-8,10,'#1e2a5a');lqTxt('PURPLE SKY',a+w/2,G-39,w-20,lqFont(6,900),'#d8b8ff')});lqOpen(a+10,G-28,48,22,['#e0c0ff','#b080ff']);nlBox(a+66,G-28,18,24,'#2a1a4a')}
+    lqSign(()=>{nlBox(a+4,G-44,w-8,10,'#1e2a5a');lqTxt('PURPLE SKY',a+w/2,G-39,w-20,lqFont(6,900),'#d8b8ff')});lqOpen(a+10,G-28,48,22,['#e0c0ff','#b080ff']);nlBox(a+66,G-28,18,24,'#2a1a4a');lqdPurple(a,G)}
   // the patio: turquoise umbrellas, red stools, blue pots
   for(const ux of[px+120,px+170,px+214])lqUmb(ux,G+2,26,'#38c0d0','#2aa0b8');for(let i=0;i<6;i++)lqStool(px+108+i*20,G+2,'#e8282a');for(const q of[px+100,px+146,px+194,px+240])lqPot(q,G+2,'#2a5ad8');
   lqXmas(px+92,px+232,G-56,2);lqFolk([[px+132,G+2,104,1],[px+186,G+2,105,0]]);if(px+160>40&&px+160<LQVW-40)lqOn.fonda=true}
