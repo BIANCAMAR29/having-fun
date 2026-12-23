@@ -1972,7 +1972,7 @@ if(V===0){  boat(566,500,15,'#e8343a','#fffdf4');}else if(V===1){  boat(566,500,
 function openPMap(){const S=document.getElementById('pmap'),C=document.getElementById('pmc');if(!S||!C)return;let cv2=null;try{cv2=makeMapCard(evtNB)}catch(e){console.error(e)}if(!cv2)return;cv2.setAttribute('role','img');cv2.setAttribute('aria-label','Mapa de Puerto Rico con los mapas que Guayaba ha visitado');C.replaceChildren(cv2);S.hidden=false;try{document.getElementById('pmsh').focus({preventScroll:true})}catch(e){}}
 function closePMap(){const S=document.getElementById('pmap');if(S&&!S.hidden){S.hidden=true;const b=document.getElementById('mapb');if(b&&!b.hidden)b.focus({preventScroll:true})}}
 // at game over: remember whether it was a record; a new record of 10+ opens the map card by itself (once, a moment later)
-function evtOver(nb){mcN++;evtNB=!!(nb&&score>0);const b=document.getElementById('mapb');if(b)b.hidden=!(score>0);
+function evtOver(nb){mcN++;try{window.gyPush&&window.gyPush.over(!!(nb&&score>0),score)}catch(e){}evtNB=!!(nb&&score>0);const b=document.getElementById('mapb');if(b)b.hidden=!(score>0);
   if(b){b.classList.toggle('nbg',evtNB);b.textContent=evtNB?'🏆 Mapa del récord':'🗺️ Mapa'}}
 {const S=document.getElementById('pmap'),B=document.getElementById('mapb'),SH=document.getElementById('pmsh');
   if(S){S.addEventListener('pointerdown',e=>e.stopPropagation());S.addEventListener('click',e=>{if(e.target===S||e.target.closest('.shx'))closePMap()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.hidden)closePMap()},true)}
@@ -2998,7 +2998,7 @@ function step(){
   if(mode==='hurricane'){raining=eyeS!==1;rainT=60;hDebStep()}else if(hDeb.length)hDeb=[];
   if(--rainT<0){const yq=place==='yunque',dry=place==='camuy'||place==='biobay';if(!raining&&!dry&&(st!=='play'||score<(yq?8:15)))rainT=120;else{raining=dry?false:!raining&&(yq||Math.random()<.7);rainT=!yq?(raining?240+Math.random()*180:2700+Math.random()*1800):(raining?420+Math.random()*300:1000+Math.random()*700)}if(raining&&st==='play'&&mode!=='hurricane'&&!rainSaid){rainSaid=true;say(LN_RAIN,120)}}
   if(nightW()<.1)nightSaid=false;
-  rainA+=((raining?1:0)-rainA)*.01;
+  rainA+=((raining?1:0)-rainA)*.01;ry_step();
   dayC+=((place==='distrito'?(score<30?.7+score*.0072:.916+(score-30)/DAY):score/DAY+(place==='biobay'?.64:place==='mayaguez'?MZDAY:0))-dayC)*.02;if(st==='play'&&Math.floor(dayC)>dayN){dayN=Math.floor(dayC);rooster()}
   rainSound();waveSound();caveSound();salsa();reggaeton();evt_step();
   if(apagon>0){apagon--;if(apagon===0&&st==='play')say(place==='caguas'?['¡Wow, era verdad que tenían planta entonces! 😂🔌']:APG_END,240)}
@@ -6268,7 +6268,38 @@ function landLight(SP){const p=dayC%1,[A,B,k]=seg(LAND,p),dk=place==='distrito'?
     r.addColorStop(0,'rgba(255,170,90,'+(.34*gw)+')');r.addColorStop(.45,'rgba(255,120,90,'+(.14*gw)+')');r.addColorStop(1,'rgba(255,120,80,0)');x.fillStyle=r;x.fillRect(-30,-30,W+60,H+60)}
   x.restore()}
 // Everything here is drawn *behind* the scene (destination-over), front-most first: rays, moon, sun, stars, then the sky itself.
-function skyBehind(SP,nw){const p=dayC%1,gk=mode==='hurricane'?.8*(1-.6*eyeV):rainA*.35;x.save();x.globalCompositeOperation='destination-over';
+// ── ry_: relámpagos lejanos. Only in the inland/west maps where afternoon thunderstorms are real (not the trade-wind showers of the north-east
+// coast, not the dry south, not the cave or the bay, not the Distrito's neon roof), only while the shower is heavy, never in Huracán, menus or
+// game over, and at most one strike every 12–25 s. The flash only lights the SKY: it is drawn inside skyBehind (destination-over), so it lands
+// behind mountains, buildings, obstacles, the bird and the UI, a soft cool tint (alpha <= .22) with a quick double flicker (~230 ms). Sometimes
+// a thin forked bolt far behind the skyline. A soft low thunder follows ~0.7–2 s later through the normal sound (off when sound is off).
+// prefers-reduced-motion: no flash and no bolt (thunder only).
+const RY_MAP={yunque:1,cayey:1,lares:1,caguas:1,sabanera:1,mayaguez:1,arecibo:1,rincon:1};
+let ry_S=null,ry_cd=600,ry_nb=null,ry_wr=false,ry_go=false;const ry_rm=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)')}catch(e){return null}})();
+function ry_ok(){return RY_MAP[place]&&mode!=='hurricane'&&st==='play'&&raining&&rainA>.6&&blkV<.01}
+function ry_step(){if(ry_cd>0)ry_cd--;
+  // at most one strike per shower, and not every shower has one (El Yunque rains the most, so fewer of its showers thunder)
+  if(raining!==ry_wr){ry_wr=raining;ry_go=raining&&Math.random()<(place==='yunque'?.45:.8)}
+  if(ry_S){ry_S.f++;if(ry_S.f===ry_S.th&&st==='play')ry_thunder(ry_S.k);if(ry_S.f>ry_S.th||st!=='play'||mode==='hurricane')ry_S=null;return}
+  if(ry_go&&ry_cd<=0&&ry_ok()&&Math.random()<.008){ry_go=false;ry_cd=720+Math.random()*780|0;
+    const bx=110+Math.random()*220,P=[[bx,48+Math.random()*40]];let px=bx,py=P[0][1];while(py<440){px+=(Math.random()-.5)*22;py+=14+Math.random()*16;P.push([px,py])}
+    const j=2+Math.random()*3|0,B=[P[j]];let qx=P[j][0],qy=P[j][1];const dir=Math.random()<.5?-1:1;for(let i=0;i<4;i++){qx+=dir*(6+Math.random()*12);qy+=12+Math.random()*12;B.push([qx,qy])}
+    ry_S={f:0,k:.75+Math.random()*.25,bx,P,B,bolt:Math.random()<.55,th:42+Math.random()*80|0}}}
+// the flicker: a small first blink, a short dip, a stronger second blink that fades smoothly (~14 steps, 230 ms)
+function ry_env(f){const a1=f<5?Math.sin(Math.PI*f/5)*.55:0,a2=f<6?0:f<8?(f-6)/2:Math.exp(-(f-8)/2.4);return Math.max(a1,a2)}
+// inside skyBehind (destination-over, front-most first): bolt, then the sky tint, both under everything already drawn
+function ry_sky(){const R=ry_S;if(!R||R.f>30||(ry_rm&&ry_rm.matches))return;const e=ry_env(R.f)*R.k;if(e<.01)return;
+  if(R.bolt&&e>.3){const lw=(L,w,a)=>{x.globalAlpha=a;x.lineWidth=w;x.beginPath();x.moveTo(L[0][0],L[0][1]);for(let i=1;i<L.length;i++)x.lineTo(L[i][0],L[i][1]);x.stroke()};
+    x.lineJoin='round';x.lineCap='round';x.strokeStyle='#f4f7ff';lw(R.P,1.3,.85*e);lw(R.B,.9,.6*e);x.strokeStyle='#c9d8ff';lw(R.P,4,.22*e);x.globalAlpha=1;x.lineJoin='miter';x.lineCap='butt'}
+  const a=.22*e,g=x.createRadialGradient(R.bx,40,10,R.bx,40,300);g.addColorStop(0,'rgba(222,232,255,'+a+')');g.addColorStop(1,'rgba(200,214,245,'+(a*.45)+')');
+  x.fillStyle=g;x.fillRect(-30,-30,W+60,H+60)}
+// far thunder: a cached low noise rumble, low-passed, quiet (peak .03, rain is .018), with a slow roll and a long fade
+function ry_thunder(k){if(!sound||!ac||ac.state!=='running')return;try{if(!ry_nb){const n=ac.sampleRate*3|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0,m=0;
+      for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l;m=Math.max(m,Math.abs(l))}for(let i=0;i<n;i++)d[i]/=m||1;ry_nb=b}
+    const s=ac.currentTime,src=ac.createBufferSource(),lp=ac.createBiquadFilter(),g=ac.createGain(),v=.03*k;src.buffer=ry_nb;lp.type='lowpass';lp.frequency.setValueAtTime(700,s);lp.frequency.exponentialRampToValueAtTime(180,s+2.2);
+    g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.25);g.gain.linearRampToValueAtTime(v*.55,s+.7);g.gain.linearRampToValueAtTime(v*.8,s+1);g.gain.exponentialRampToValueAtTime(.0005,s+2.8);
+    src.connect(lp).connect(g).connect(ac.destination);src.start(s);src.stop(s+2.9)}catch(e){}}
+function skyBehind(SP,nw){const p=dayC%1,gk=mode==='hurricane'?.8*(1-.6*eyeV):rainA*.35;x.save();x.globalCompositeOperation='destination-over';ry_sky();
   const sx=SP.x,sy=SP.y,low=Math.max(0,Math.min(1,(sy-110)/170));
   if(SP.v&&sy<125&&gk<.5){x.globalAlpha=(.16*(1-rainA)+.04);x.fillStyle='#fffbe6';const sg=sx<W/2?-1:1;
     for(let k=0;k<5;k++){const a=.35+k*.13+Math.sin(t/200+k)*.02;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-sg*(Math.sin(a)*700+30),sy+Math.cos(a)*700);x.lineTo(sx-sg*(Math.sin(a+.05)*700-30),sy+Math.cos(a+.05)*700);x.fill()}x.globalAlpha=1}
@@ -20643,7 +20674,7 @@ function cloudLoad(v){try{if(v.prog){PG=pgMerge(PG,JSON.parse(v.prog));try{local
 const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_gMxlQkH6AFIbGC3nQ4OdVQ_SUbX9LqU';
 let pid='';try{pid=localStorage.getItem('cotorraPlayer')||''}catch(e){}
 if(!pid){pid=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));try{localStorage.setItem('cotorraPlayer',pid)}catch(e){}}
-const sbH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+const sbH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};window.gyPushSB={url:SB_URL,key:SB_KEY};
 // progress (reto, racha, álbum, medallas) saved with the player's name, so it follows them to any phone or browser
 // each browser has a secret code; only that code can read or add to the progress saved with its name.
 // The same code pasted on another phone carries the progress over (no login needed).
@@ -20789,6 +20820,117 @@ try{const ro=new ResizeObserver(folFit);ro.observe(CDf);ro.observe(ov)}catch(er)
 new MutationObserver(folFit).observe(ov,{attributes:true,attributeFilter:['class']})}
 window.claude?.hot?.snapshot?.(()=>({best}));
 }
+</script>
+<script data-push="guayaba">
+// ===== Avisos de Guayaba (Web Push, client side) =====
+// What it does: a small soft prompt after a good moment (a new récord or the 3rd run of a visit), never on load,
+// at most once a day, and 14 days of silence after "Ahora no". Only the tap on "¡Dale!" asks the browser.
+// iPhone in Safari (not added to the Home Screen) cannot get push: there it shows, rarely, how to add the game.
+// The switch to turn avisos on/off lives at the bottom of the 📖 Álbum.
+// ►► The Supabase chat pastes the VAPID PUBLIC key here (the public one only; the private one stays in Supabase).
+const VAPID_PUBLIC_KEY = 'PEGA_AQUI_LA_LLAVE_PUBLICA';
+(function(){try{
+  const L=location,h=L.hostname,web=L.protocol==='https:'||h==='localhost'||h==='127.0.0.1';
+  if(!web||window.self!==window.top||window.claude||window.Capacitor||/(^|\.)(claude\.ai|claude\.site|claudeusercontent\.com|anthropic\.com)$/.test(h))return;
+  const KEY_OK=/^[A-Za-z0-9_-]{80,100}$/.test(VAPID_PUBLIC_KEY);   // still the placeholder: nothing shows at all
+  const DAY=864e5,NO_WAIT=14*DAY,TIP_WAIT=30*DAY,TIP_MAX=3;
+  const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+  const iosV=(()=>{const m=navigator.userAgent.match(/OS (\d+)_(\d+)/);return m?+m[1]+m[2]/100:IOS?99:0})();
+  const APP=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+  const CAN=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+  let S={};try{S=JSON.parse(localStorage.getItem('gyPush')||'{}')||{}}catch(e){}
+  const save=()=>{try{localStorage.setItem('gyPush',JSON.stringify(S))}catch(e){}};
+  const ls=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+  const sb=()=>window.gyPushSB||null;
+  const rpc=(fn,body)=>{const c=sb();if(!c)return Promise.reject(0);
+    return fetch(c.url+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:true,headers:{apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw r.status;return r})};
+  const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+  let reg=null;   // the game's service worker registration (sw.js); without it there is no push
+  const ready=()=>reg?Promise.resolve(reg):navigator.serviceWorker.getRegistration().then(r=>{if(r)reg=r;return r});
+
+  // ---- talking to Supabase (anon key; the RPC functions decide what the anon key may do) ----
+  function info(sub){const j=sub.toJSON();let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+    return {endpoint:j.endpoint,p256dh:j.keys&&j.keys.p256dh,auth:j.keys&&j.keys.auth,player_id:ls('cotorraPlayer'),name:ls('cotorraName').slice(0,16),
+      place:ls('cotorraPlace')||'yunque',mode:ls('cotorraMode')||'medium',locale:navigator.language||'',tz,platform:IOS?'ios':/Android/.test(navigator.userAgent)?'android':'desktop',
+      standalone:APP,created_at:new Date().toISOString()}}
+  const sendSub=sub=>rpc('push_subscribe',{p:info(sub)}).then(()=>{S.pend=0;S.sync=Date.now();save()},()=>{S.pend=1;save()});
+  async function turnOn(){   // call ONLY from a tap: iPhone refuses permission asks that do not come from a gesture
+    let p;try{p=Notification.requestPermission()}catch(e){p=Promise.resolve(Notification.permission)}
+    const r=await p;if(r!=='granted'){if(r==='denied'){S.no=Date.now();save()}return r}
+    const g=await ready();if(!g)return 'nosw';
+    let sub=await g.pushManager.getSubscription();
+    if(!sub)sub=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC_KEY)});
+    S.on=1;S.off=0;save();await sendSub(sub);return 'granted'}
+  async function turnOff(){S.on=0;S.off=1;save();const g=await ready();const sub=g&&await g.pushManager.getSubscription();if(!sub)return;
+    const ep=sub.endpoint;try{await sub.unsubscribe()}catch(e){}try{await rpc('push_unsubscribe',{p_endpoint:ep})}catch(e){}}
+
+  // ---- the little card (lives inside the game frame, over the bottom of the card; never blocks the canvas) ----
+  const css=document.createElement('style');css.textContent=
+   '#gyp{position:absolute;left:8px;right:8px;bottom:32px;z-index:4;display:flex;gap:8px;align-items:center;background:#fffdf5;color:#0c3b2c;border:2px solid #9ff0c0;border-radius:16px;padding:8px 9px;box-shadow:0 6px 22px #000a;font:600 clamp(11.5px,2.5cqh,14px)/1.25 Fredoka,system-ui,sans-serif;pointer-events:auto;transform:translateY(calc(100% + 40px));opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s;touch-action:manipulation;-webkit-user-select:none;user-select:none}'+
+   '#gyp.in{transform:none;opacity:1}#gyp[hidden]{display:none}#gyp img{flex:none;width:3.1em;height:3.1em;border-radius:.8em}'+
+   '#gyp p{margin:0;text-align:left;text-wrap:pretty}#gyp b{color:#e8343a}#gyp .gb{display:flex;flex-direction:column;gap:5px;flex:none}'+
+   '#gyp button{font:700 1em Fredoka,system-ui,sans-serif;border:0;border-radius:999px;padding:0 .9em;min-height:max(2.4em,34px);cursor:pointer;white-space:nowrap}'+
+   '#gyp .y{background:#ffc23d;color:#3a2600}#gyp .n{background:#0c3b2c14;color:#0c3b2c;font-weight:600}'+
+   '#gyp button:focus-visible,#gyn button:focus-visible{outline:3px solid #2b7de0;outline-offset:2px}'+
+   '#gyn{display:flex;align-items:center;justify-content:space-between;gap:.7em;margin-top:1.1em;padding:.6em .7em;background:#ffffff14;border-radius:.9em}#gyn[hidden]{display:none}'+
+   '#gyn span{font-weight:600;line-height:1.2}#gyn small{display:block;font-weight:500;opacity:.75;font-size:.85em;margin-top:.15em}'+
+   '#gyn button{flex:none;font:700 .95em Fredoka,system-ui,sans-serif;border:0;border-radius:999px;padding:0 1em;min-height:2.3em;min-width:4.6em;cursor:pointer;background:#ffffff22;color:#fff6e0}'+
+   '#gyn button[aria-pressed=true]{background:#9ff0c0;color:#0c3b2c}#gyn button:disabled{opacity:.5;cursor:default}'+
+   '@media(prefers-reduced-motion:reduce){#gyp{transition:none}}';
+  document.head.appendChild(css);
+  const wrap=document.getElementById('wrap'),ov=document.getElementById('ov');if(!wrap||!ov)return;
+  let card=null,cardKind='',hideT=0;
+  function hide(why){if(!card)return;const c=card;card=null;clearTimeout(hideT);
+    if(why==='ignored'&&cardKind==='ask'){S.ign=(S.ign||0)+1;if(S.ign>=3){S.no=Date.now();S.ign=0}save()}
+    c.classList.remove('in');setTimeout(()=>c.remove(),400)}
+  function make(html,btns){const d=document.createElement('div');d.id='gyp';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.setAttribute('aria-label','Avisos de Guayaba');
+    const im=document.createElement('img');im.src='icons/icon-192.png';im.alt='';const p=document.createElement('p');p.innerHTML=html;const g=document.createElement('div');g.className='gb';
+    for(const [t,c,f] of btns){const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('click',f);g.append(b)}
+    d.append(im,p,g);d.addEventListener('pointerdown',e=>e.stopPropagation());return d}
+  function put(d,kind){if(card)hide();card=d;cardKind=kind;wrap.appendChild(d);hideT=setTimeout(()=>hide('ignored'),15000);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('in')))}
+  function say(html,ms){if(!card)return;cardKind='said';const p=card.querySelector('p');p.innerHTML=html;card.querySelector('.gb').remove();clearTimeout(hideT);hideT=setTimeout(()=>hide(),ms||2200)}
+  // the game starts again (or a sheet opens): the card goes away by itself, counted as "ignored" (3 ignores = 14 days of silence)
+  new MutationObserver(()=>{if(ov.classList.contains('off'))hide('ignored')}).observe(ov,{attributes:true,attributeFilter:['class']});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&card)hide('ignored')});
+
+  function askCard(rec){const now=Date.now();S.d=now;save();
+    put(make((rec?'<b>¡Wepa, récord!</b> ':'')+'¿Te aviso cuando salga un reto o un mapa nuevo? Poquitos, que yo no soy cansona 💚🇵🇷',[
+      ['¡Dale! 🔔','y',()=>{S.ign=0;save();turnOn().then(r=>{say(r==='granted'?'¡Ya estamos! Te aviso de lo bueno nomás 💚🇵🇷':r==='nosw'?'Ay, algo falló. Prueba otro día 💚':'Tranqui, no te molesto 💚',2200);paintRow()},()=>{say('Ay, algo falló. Prueba otro día 💚',2200);paintRow()})}],
+      ['Ahora no','n',()=>{S.no=Date.now();S.ign=0;save();say('Ta bien, no te jorobo más 💚',1500)}]]),'ask')}
+  function tipCard(){S.tip=Date.now();S.tipN=(S.tipN||0)+1;save();
+    put(make('Pa\' que te pueda avisar de retos y mapas nuevos: toca <b>Compartir</b> ⬆️ → <b>«Añadir a pantalla de inicio»</b> y ábreme desde ahí 💚🇵🇷',[
+      ['¡Ok!','y',()=>hide()]]),'tip')}
+
+  // ---- when to show: called by the game at the end of every run ----
+  let runs=0,shownThisVisit=false;
+  function over(rec,score){runs++;if(!KEY_OK||shownThisVisit||S.off)return;
+    const moment=(rec&&score>=5)||runs===3;if(!moment)return;const now=Date.now();
+    if(IOS&&!APP){if(iosV<16.4||(S.tipN||0)>=TIP_MAX||now-(S.tip||0)<TIP_WAIT||runs<3)return;shownThisVisit=true;setTimeout(()=>{if(!ov.classList.contains('off'))tipCard()},1200);return}
+    if(!CAN()||Notification.permission!=='default'||now-(S.no||0)<NO_WAIT||now-(S.d||0)<DAY)return;
+    ready().then(g=>{if(!g||shownThisVisit)return;shownThisVisit=true;setTimeout(()=>{if(!ov.classList.contains('off')&&Notification.permission==='default')askCard(rec&&score>=5)},1100)}).catch(()=>{})}
+  window.gyPush={over};
+
+  // ---- the switch at the bottom of the 📖 Álbum ----
+  const albc=document.getElementById('albc'),alb=document.getElementById('alb');let row=null,btn=null,note=null;
+  function paintRow(){if(!row)return;if(!KEY_OK){row.hidden=true;return}
+    if(IOS&&!APP){row.hidden=iosV<16.4;note.textContent='En iPhone: Compartir ⬆️ → «Añadir a pantalla de inicio», y ábreme desde ahí';btn.hidden=true;return}
+    if(!CAN()){row.hidden=true;return}
+    ready().then(g=>{if(!g){row.hidden=true;return}row.hidden=false;btn.hidden=false;const pm=Notification.permission;
+      if(pm==='denied'){btn.disabled=true;btn.textContent='Off';btn.setAttribute('aria-pressed','false');note.textContent='Los bloqueaste: actívalos en los ajustes del navegador';return}
+      btn.disabled=false;return g.pushManager.getSubscription().then(sub=>{const on=pm==='granted'&&!!sub&&!S.off;btn.textContent=on?'On':'Off';btn.setAttribute('aria-pressed',String(on));
+        note.textContent=on?'Te aviso de retos y mapas nuevos. Poquitos, lo prometo':'Retos, mapas nuevos y bochinche. Poquitos'})}).catch(()=>{row.hidden=true})}
+  if(albc&&alb){row=document.createElement('div');row.id='gyn';row.hidden=true;const sp=document.createElement('span');sp.textContent='🔔 Avisos de Guayaba';note=document.createElement('small');sp.append(note);
+    btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-pressed','false');btn.textContent='Off';row.append(sp,btn);albc.appendChild(row);
+    btn.addEventListener('click',()=>{btn.disabled=true;const on=btn.getAttribute('aria-pressed')==='true';(on?turnOff():turnOn()).catch(()=>{}).then(()=>{btn.disabled=false;paintRow()})});
+    new MutationObserver(()=>{if(!alb.hidden)paintRow()}).observe(alb,{attributes:true,attributeFilter:['hidden']})}
+
+  // ---- quiet upkeep after load: register the service worker handle, resend a subscription that failed to save, count opens from a notification ----
+  addEventListener('load',()=>setTimeout(()=>{if(!('serviceWorker' in navigator))return;ready().then(g=>{if(!g||!KEY_OK||!CAN()||Notification.permission!=='granted'||S.off)return;
+      if(S.pend||Date.now()-(S.sync||0)>7*DAY)return g.pushManager.getSubscription().then(sub=>{if(sub)return sendSub(sub)})}).catch(()=>{})},4000));
+  try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='push-open')rpc('push_opened',{p_tag:String(d.tag||'')}).catch(()=>{})})}catch(e){}
+  try{const q=new URLSearchParams(L.search);if(q.get('from')==='push'){const tag=q.get('tag')||'';q.delete('from');q.delete('tag');
+    history.replaceState(history.state,'',L.pathname+(q.toString()?'?'+q:'')+L.hash);setTimeout(()=>rpc('push_opened',{p_tag:tag}).catch(()=>{}),1500)}}catch(e){}
+}catch(e){}})();
 </script>
 </body>
 </html>
