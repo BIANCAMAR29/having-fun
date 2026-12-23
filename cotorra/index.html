@@ -304,7 +304,7 @@ let qScale=Math.min(devicePixelRatio||1,2),drawEMA=8,slowN=0;
 let fitReady=false,fitX0=null;
 function fit(){const r=cv.getBoundingClientRect(),d=qScale;const w=Math.round(r.width*d),h=Math.round(r.height*d);
   if(cv.width===w&&cv.height===h){x.setTransform(cv.width/W,0,0,cv.height/H,0,0);return}// same size: don't wipe the frame
-  cv.width=w;cv.height=h;x.setTransform(cv.width/W,0,0,cv.height/H,0,0);fitDirty=true;if(fitReady)fitDraw()}
+  cv.width=w;cv.height=h;x.setTransform(cv.width/W,0,0,cv.height/H,0,0);fitDirty=true;try{nlPre()}catch(e){}if(fitReady)fitDraw()}
 // repaint after a wipe; if that draw throws too, leave what it drew and only put the context state back (no resize, no loop)
 function fitDraw(){try{draw()}catch(e){fitUnwind()}}
 function fitUnwind(){const g=cv.getContext('2d');for(let i=0;i<256;i++)g.restore();
@@ -315,9 +315,11 @@ function fitUnwind(){const g=cv.getContext('2d');for(let i=0;i<256;i++)g.restore
 let drawErrN=0;
 function drawFail(){fitDirty=true;if(drawErrN++){fitUnwind();return}const w=cv.width;cv.width=w;x.setTransform(cv.width/W,0,0,cv.height/H,0,0);if(fitReady)fitDraw()}
 // if the phone can't keep up (slow drawing, or frames arriving late while playing), draw at a lower resolution: smooth beats sharp
-let gapEMA=16.7;function watchDraw(ms,gap){drawEMA+=(ms-drawEMA)*.05;if(gap>0&&gap<100&&st==='play')gapEMA+=(gap-gapEMA)*.05;// a steady ~30 fps is the phone's Low Power Mode cap, not slowness: a lower resolution wouldn't help there
-  const slow=drawEMA>10||(st==='play'&&gapEMA>24&&!(gapEMA>29&&gapEMA<38&&drawEMA<9));if(slow&&qScale>1){if(++slowN>45){qScale=Math.max(1,qScale-.25);slowN=0;drawEMA=8;gapEMA=16.7;fit()}}else slowN=0}
-new ResizeObserver(fit).observe(cv);
+let gapEMA=16.7,qDrop=0,fitLater=0;function watchDraw(ms,gap){drawEMA+=(ms-drawEMA)*.05;if(gap>0&&gap<100&&st==='play')gapEMA+=(gap-gapEMA)*.05;// a steady ~30 fps is the phone's Low Power Mode cap, not slowness: a lower resolution wouldn't help there
+  const slow=drawEMA>10||(st==='play'&&gapEMA>24&&!(gapEMA>29&&gapEMA<38&&drawEMA<9));if(slow&&qScale>1){if(++slowN>45){slowN=0;drawEMA=8;gapEMA=16.7;if(st==='play')qDrop=Math.min(2,qDrop+1);else{qScale=Math.max(1,qScale-.25);fit()}}}else slowN=0;
+  // a resize or a lower resolution wanted during play is applied once the game is over (a canvas resize mid-game = a hitch)
+  if(st!=='play'&&(qDrop||fitLater)){if(qDrop)qScale=Math.max(1,qScale-.25*qDrop);qDrop=0;fitLater=0;fit()}}
+new ResizeObserver(()=>{if(st==='play'&&fitReady){fitLater=1;return}fit()}).observe(cv);
 
 const clouds=Array.from({length:5},(_,i)=>({x:i*90+Math.random()*40,y:40+Math.random()*120,s:.6+Math.random()*.6}));
 const motes=Array.from({length:14},()=>({x:Math.random()*W,y:Math.random()*GROUND,v:Math.random()*.4+.2,p:Math.random()*6,c:Math.random()<.5?'#ffffff':'#e8fff0'}));
@@ -15426,6 +15428,8 @@ function nlTk(g){if(g.__tk)return g.__tk;const P=CanvasRenderingContext2D.protot
   g.drawImage=function(im,a,b,c,d,e,f,h,i){const n=arguments.length;if(n===3)rb(a,b,im.width,im.height);else if(n===5)rb(a,b,c,d);else rb(e,f,h,i);if(go(false,2))return P.drawImage.apply(g,arguments)};
   g.putImageData=function(){go(true,0);return P.putImageData.apply(g,arguments)};
   return T}
+// the night layer is as big as the canvas: allocate it when the canvas is sized, not at dusk in the middle of a game
+function nlPre(){const c=x.canvas;if(!nlLay||nlLay.width!==c.width||nlLay.height!==c.height){nlLay=document.createElement('canvas');nlLay.width=c.width;nlLay.height=c.height;nlLay.getContext('2d').clearRect(0,0,1,1)}}
 function nlDraw(nw){if(!nlOn||nw<.05){nlQ.length=0;return}
   const cv0=x.canvas;let L=nlLay;if(!L||L.width!==cv0.width||L.height!==cv0.height){L=nlLay=document.createElement('canvas');L.width=cv0.width;L.height=cv0.height}
   const g=L.getContext('2d'),T0=x.getTransform();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,L.width,L.height);g.setTransform(T0);
@@ -15577,7 +15581,7 @@ function mz5Lights(L,gl){nlLit(()=>{for(const[lx,ly,k]of L){const on=.6+.4*Math.
 // Crown sprite in local units: (0,0) is the heart of the crown, the gap is towards -y. Nothing reaches above y=-15, and the crown sits 14
 // inside the column, so at the gap end it overhangs the hitbox by a pixel at most; fronds spread wide sideways and droop down the trunk.
 const MZPL={c:{},k:{}},MZPL_X0=-64,MZPL_Y0=-20,MZPL_W=128,MZPL_H=78,MZPL_TW=40,MZPL_TH=600;
-function mzpCanvas(K,key,w,h,s,draw){let c=K[key];if(c&&c.s===s)return c;c=K[key]=document.createElement('canvas');c.s=s;c.width=Math.ceil(w*s);c.height=Math.ceil(h*s);
+function mzpCanvas(K,key,w,h,s,draw){let c=K[key];if(c&&Math.abs(c.s-s)<=c.s*.1)return c;c=K[key]=document.createElement('canvas');c.s=s;c.width=Math.ceil(w*s);c.height=Math.ceil(h*s);
   const x0=x;try{x=c.getContext('2d');draw(s)}finally{x=x0}return c}
 // one frond: rachis from (0,0) through control (qx,qy) to (ex,ey); leaflets on both sides, droop = how much they hang
 function mzpFrond(qx,qy,ex,ey,len,dark,light,droop,sd){const n=Math.max(16,Math.hypot(ex,ey)/1.5|0),P=(u)=>[2*u*(1-u)*qx+u*u*ex,2*u*(1-u)*qy+u*u*ey],D=(u)=>[2*(1-u)*qx+2*u*(ex-qx),2*(1-u)*qy+2*u*(ey-qy)];
@@ -21440,15 +21444,38 @@ let last=0,acc=0;const STEP=1000/60;
 // Moving the world by the raw gaps made everything hop 1 step forward then back; a steady frame uses the average gap
 // instead, and the leftover time (debt) is paid back slowly so the game never drifts.
 let fAvg=0,fDebt=0;
+// Render interpolation. The game moves in fixed 1/60 s steps; when frames come unevenly (45-50 fps), a frame holds 1 or 2 steps and
+// the world jerks. Each frame is drawn where the world would be at this frame's time: the scroll, the obstacles, the items and the bird
+// are shifted by a fraction of the last step (f, -0.75..0.75) around draw(), then put back exactly. f is this frame's leftover time
+// minus its running average, so at a steady 60 or 30 fps it is 0 and the frame is the same as without it. Collisions never see it.
+let riS='',riX=0,riO=0,riC=0,riY=0,riA=-1;
+function riDraw(n){const a=(acc+1)/STEP;let f=0;
+  if(n>0&&n<5&&riS==='play'&&st==='play'){if(riA<0)riA=a;riA+=(a-riA)*.05;f=Math.max(-.75,Math.min(.75,a-riA))}else if(st!=='play')riA=-1;
+  if(Math.abs(f)<.02){draw();return}
+  const v=sX-riX,dO=oX-riO,dC=cgSignX-riC,dy=bird.y-riY,s0=sX,o0=oX,c0=cgSignX,y0=bird.y,T=trees.map(q=>q.x),I=items.map(q=>q.x),g0=cgR_ghost?cgR_ghost.x:0;
+  sX+=f*v;oX+=f*dO;cgSignX+=f*dC;bird.y+=f*dy;for(const q of trees)q.x-=f*v;for(const q of items)q.x-=f*v;if(cgR_ghost)cgR_ghost.x-=f*v;
+  try{draw()}finally{sX=s0;oX=o0;cgSignX=c0;bird.y=y0;trees.forEach((q,i)=>{q.x=T[i]});items.forEach((q,i)=>{if(i<I.length)q.x=I[i]});if(cgR_ghost)cgR_ghost.x=g0}}
+// On-device meter (hidden): ?fps in the URL, or long-press Récord ~0.7 s to switch it on/off. Once a second: frames per second,
+// the worst gap between frames, the draw time (average / worst), the render scale, and how many frames needed 2+ steps.
+let fpsOn=false;try{fpsOn=/[?&]fps\b/.test(location.search)||localStorage.getItem('cotorraFps')==='1'}catch(e){}
+let fpsEl=null,fpsT=0,fpsN=0,fpsDN=0,fpsW=0,fpsD=0,fpsDM=0,fpsS2=0;
+function fpsTick(ts,gap,n,dms){if(!fpsOn){if(fpsEl){fpsEl.remove();fpsEl=null}return}fpsN++;if(gap>fpsW&&gap<1000)fpsW=gap;if(n>=2)fpsS2++;if(dms>=0){fpsDN++;fpsD+=dms;if(dms>fpsDM)fpsDM=dms}
+  if(!fpsT)fpsT=ts;if(ts-fpsT<1000)return;
+  if(!fpsEl){fpsEl=document.createElement('div');fpsEl.id='fpsm';fpsEl.style.cssText='position:fixed;left:4px;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:99999;font:600 11px/1.35 ui-monospace,Menlo,monospace;color:#fff;background:rgba(0,0,0,.62);padding:3px 7px;border-radius:7px;pointer-events:none;white-space:pre';document.body.appendChild(fpsEl)}
+  const sec=(ts-fpsT)/1000;fpsEl.textContent=Math.round(fpsDN/sec)+' fps ('+Math.round(fpsN/sec)+' rAF) · peor '+Math.round(fpsW)+' ms\ndraw '+(fpsDN?fpsD/fpsDN:0).toFixed(1)+' / '+fpsDM.toFixed(1)+' ms · q '+qScale+' · '+cv.width+'px\n2+ pasos: '+fpsS2+'/s · '+st;
+  fpsT=ts;fpsN=fpsDN=fpsW=fpsD=fpsDM=fpsS2=0}
+{const R=document.querySelector('header p');if(R){let lt=0;const go=()=>{fpsOn=!fpsOn;fpsT=0;try{localStorage.setItem('cotorraFps',fpsOn?'1':'0')}catch(e){}};
+  R.addEventListener('pointerdown',()=>{clearTimeout(lt);lt=setTimeout(go,700)});for(const ev of['pointerup','pointercancel','pointerleave'])R.addEventListener(ev,()=>clearTimeout(lt));
+  R.addEventListener('contextmenu',e=>e.preventDefault());R.style.webkitUserSelect=R.style.userSelect='none';R.style.webkitTouchCallout='none'}}
 // the canvas is redrawn whatever the step count after anything that may have resized or cleared it
 let fitDirty=true,fitW=0,fitH=0,fitQ=0;new ResizeObserver(()=>{fitDirty=true}).observe(cv);
 function loop(ts){const gap=last?ts-last:0;let dt=last?Math.min(ts-last,100):STEP;last=ts;
   if(gap>0&&gap<100){fAvg=fAvg?fAvg+(gap-fAvg)*.08:gap;if(Math.abs(gap-fAvg)<fAvg*.45){const hk=Math.round(fAvg/(STEP/2)),base=hk>0&&Math.abs(fAvg-hk*STEP/2)<1.2?hk*STEP/2:fAvg;fDebt+=gap-base;const pay=Math.max(-2,Math.min(2,fDebt*.08));dt=base+pay;fDebt-=pay}else{dt=Math.min(gap+fDebt,100);fDebt=0}}
   acc+=dt;
-  let n=0;try{while(acc>=STEP-1&&n<5){step();acc-=STEP;n++}}catch(e){console.error(e);acc=0}if(n===5)acc=0;
+  let n=0;try{while(acc>=STEP-1&&n<5){riS=st;riX=sX;riO=oX;riC=cgSignX;riY=bird.y;step();acc-=STEP;n++}}catch(e){console.error(e);acc=0}if(n===5)acc=0;
   // a frame where the game didn't move (120 Hz screens: every other frame) would paint the very same picture: skip it
-  if(n===0&&!fitDirty&&cv.width===fitW&&cv.height===fitH&&qScale===fitQ){requestAnimationFrame(loop);return}fitDirty=false;fitW=cv.width;fitH=cv.height;fitQ=qScale;
-  const d0=performance.now();try{draw();fitReady=true;drawErrN=0}catch(e){console.error(e);drawFail()}watchDraw(performance.now()-d0,gap);requestAnimationFrame(loop)}
+  if(n===0&&!fitDirty&&cv.width===fitW&&cv.height===fitH&&qScale===fitQ){fpsTick(ts,gap,n,-1);requestAnimationFrame(loop);return}fitDirty=false;fitW=cv.width;fitH=cv.height;fitQ=qScale;
+  const d0=performance.now();try{riDraw(n);fitReady=true;drawErrN=0}catch(e){console.error(e);drawFail()}const dms=performance.now()-d0;watchDraw(dms,gap);fpsTick(ts,gap,n,dms);requestAnimationFrame(loop)}
 document.getElementById('shr').onclick=()=>shareCard(false);document.getElementById('pho').onclick=()=>shareCard(true);
 // new lines join each town's pools (general ones everywhere, the town's own where they belong); a town that isn't there is skipped
 {const G=f=>{try{return f()}catch(e){return null}},add=(a,b)=>{if(Array.isArray(a)&&b)for(const s of b)if(!a.includes(s))a.push(s)};
