@@ -195,7 +195,7 @@ body{grid-template-columns:minmax(0,1fr)}header,main,footer{min-width:0;max-widt
 <div id="mps" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="mpt"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="mpt">📍 ¿Pa' dónde vamos?</h3><div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque" data-n="El Yunque"><b>🌳</b><span>El Yunque<small>el bosque del coquí</small></span></button><button type="button" data-p="sanjuan" data-n="Viejo San Juan"><b>🏰</b><span>Viejo San Juan<small>la Ciudad Amurallada</small></span></button><button type="button" data-p="caguas" data-n="Caguas"><b>⛪</b><span>Caguas<small>la Ciudad Criolla</small></span></button><button type="button" data-p="culebra" data-n="Culebra"><b>🏝️</b><span>Culebra<small>Flamenco y tortugas</small></span></button><button type="button" data-p="camuy" data-n="Camuy"><b>🦇</b><span>Camuy<small>cuevas y murciélagos</small></span></button><button type="button" data-p="biobay" data-n="Bio Bay"><b>✨</b><span>Bio Bay<small>la bahía que brilla</small></span></button><button type="button" data-p="ponce" data-n="Ponce"><b>🦁</b><span>Ponce<small>la Perla del Sur</small></span></button><button type="button" data-p="rincon" data-n="Rincón"><b>🌅</b><span>Rincón<small>los bellos atardeceres</small></span></button><button type="button" data-p="distrito" data-n="Distrito T-Mobile"><b>🎡</b><span>Distrito T-Mobile<small>la noche de conciertos</small></span></button><button type="button" data-p="mayaguez" data-n="Mayagüez"><b>🥭</b><span>Mayagüez<small>la Sultana del Oeste</small></span></button><button type="button" data-p="arecibo" data-n="Arecibo"><b>🦖</b><span>Arecibo<small>Villa del Capitán Correa</small></span></button><button type="button" data-p="luquillo" data-n="Luquillo"><b>🏖️</b><span>Luquillo<small>la Capital del Sol</small></span></button><button type="button" data-p="sabanera" data-n="Sabanera"><b>🌺</b><span>Sabanera<small>una urba en Gurabo</small></span></button><button type="button" data-p="cayey" data-n="Cayey"><b>🐖</b><span>Cayey<small>Ciudad de las Brumas</small></span></button><button type="button" data-p="lares" data-n="Lares"><b>🍦</b><span>Lares<small>Ciudad del Grito</small></span></button><button type="button" data-p="caborojo" data-n="Cabo Rojo"><b>🧂</b><span>Cabo Rojo<small>las salinas rosadas</small></span></button><button type="button" data-p="mar" data-n="Bajo el Mar"><b>🐠</b><span>Bajo el Mar<small>La Parguera, Lajas</small></span></button></div></div></div>
 <div id="pmap" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="pmt"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="pmt">🗺️ Mi mapa</h3><div id="pmc"></div><div class="pmb"><button id="pmsh" class="sh" type="button">📤 Compartir</button></div></div></div>
 <div id="ofs" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="oft"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="oft">👒 Outfits de Guayaba</h3><p id="ofp"></p><div id="ofg"></div></div></div>
-<footer>Fly Guayaba across Puerto Rico, rain or shine. · <a href="https://biancamar29.github.io/having-fun/cotorra/pedidos.html" target="_blank" rel="noopener">📍 Pide tu pueblo</a></footer>
+<footer>Fly Guayaba across Puerto Rico, rain or shine. · <a href="https://biancamar29.github.io/having-fun/cotorra/pedidos.html" target="_blank" rel="noopener"><svg class="h2_fi" viewBox="0 0 24 24" aria-hidden="true"><use href="#chi_pn"/></svg>Pide tu pueblo</a></footer>
 <script>
 {const kbOpen=()=>{const a=document.activeElement;return !!a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')};const vhSet=()=>{if(kbOpen()&&document.documentElement.style.getPropertyValue('--vh'))return;const v=window.visualViewport,h=Math.round(v&&v.scale<=1.01?v.height:innerHeight);document.documentElement.style.setProperty('--vh',h+'px');if(scrollX||scrollY)scrollTo(0,0)};vhSet();addEventListener('resize',vhSet);document.addEventListener('focusout',()=>setTimeout(()=>{vhSet();scrollTo(0,0)},350));addEventListener('orientationchange',()=>setTimeout(vhSet,300));window.visualViewport&&visualViewport.addEventListener('resize',vhSet);
 document.addEventListener('gesturechange',e=>{if(e.scale>1)e.preventDefault()},{passive:false});
@@ -466,7 +466,7 @@ function trHit(tr){const B=birdHits();if(place==='camuy')return cyHit(tr,B);cons
 function atTrack(tr){if(place==='camuy'||tr.done||!(BX+12*bs>tr.x&&BX-12*bs<tr.x+TW))return;let c=99;for(const q of birdHits())if(q[0]+q[2]>tr.x&&q[0]-q[2]<tr.x+TW)c=Math.min(c,q[1]-q[2]-tr.g,tr.g+tr.gp-q[1]-q[2]);tr.mc=Math.min(tr.mc??99,c)}
 function atPass(tr){if(place==='camuy'||atDone)return;atN=tr.mc!=null&&tr.mc>=0&&tr.mc<10?atN+1:0;
   if(atN>=3){atN=0;if(Math.random()<(window.__atP??.05)){atDone=true;say(['¡Atrévete-te-te! …te… …te… 💚🇵🇷'],210);try{tone(988,1175,.09,.06,'triangle');tone(1175,1175,.07,.035,'triangle',.2);tone(1175,1175,.07,.018,'triangle',.38)}catch(e){}}}}
-function reset(){atN=0;atDone=false;if(mode!=='hurricane'){raining=false;rainT=(place==='yunque'?900:1800)+Math.random()*1200}hDeb=[];rodT=-1;tkPaint=Math.random()*4|0;rnWhale=Math.random()<.55;marRoll();rnVerde=Math.random()<.35;rnFlashT=-1;talkEnd=-999;items=[];pw={caf:0,coq:0,pit:0,med:0,gua:0};slowK=1;pops=[];bs=1;blk=0;blkV=0;blkDone=place==='biobay'||place==='distrito'||place==='mar'||Math.random()>=.25;eyeS=0;eyeT=0;eyeV=0;star=null;starDone=false;egg=null;eggOk={};for(const m in EGGS)for(const k of EGGS[m])eggOk[k.id]=Math.random()<(PG.alb[k.id]?.45:.75);chRun=null;chDone=place!=='camuy'||Math.random()<.35;vjRun=null;vjDone=place!=='ponce'||Math.random()<.2;anSaid=false;anNight=sanse||Math.random()<.3;gySaid=false;gyGone=Math.random()<.4;cbSaid={};crOvni=!!window.__ovni||Math.random()<1/40;crMono=!!window.__mono||Math.random()<.3;crAbd=null;crAbdPlan=0;rodSaid=false;rlSaid=false;lbSaid=false;apagon=0;apgDone=Math.random()<.35;apgX=Math.random()<.11;dtCheer=0;dtCheerN=0;afSaid=false;mjSaid=false;pzStart=(gameN*5)%9;pinkDay=Math.random()<.35;pkSaid=false;ppSaid=false;wiSaid=false;pgSaid=false;arSaid=false;gjSaid=false;vcSaid=false;lauSaid=false;singSaid=false;rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?0:1800;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;avSaid=false;inSaid=false;cgSignX=230;esSaid=false;cmSaid=false;rtSaid=false;homeSaid=false;xmSaid=false;trSaid=false;mlSaid=false;stSaid=false;zbSaid=false;mcSaid=false;boaSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=place==='biobay'?.64:place==='distrito'?.7:place==='mayaguez'?MZDAY:0;dayN=0;dtShow=DTSHOWS[Math.random()*DTSHOWS.length|0];dtCeil=Math.random()*3|0;dtBig=null;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
+function reset(){atN=0;atDone=false;if(mode!=='hurricane'){raining=false;rainT=(place==='yunque'?900:1800)+Math.random()*1200}hDeb=[];rodT=-1;tkPaint=Math.random()*4|0;rnWhale=Math.random()<.55;marRoll();rnVerde=Math.random()<.35;rnFlashT=-1;talkEnd=-999;items=[];pw={caf:0,coq:0,pit:0,med:0,gua:0};slowK=1;pops=[];bs=1;blk=0;blkV=0;blkDone=place==='biobay'||place==='distrito'||place==='mar'||Math.random()>=.25;eyeS=0;eyeT=0;eyeV=0;star=null;starDone=false;egg=null;eggOk={};for(const m in EGGS)for(const k of EGGS[m])eggOk[k.id]=Math.random()<(PG.alb[k.id]?.45:.75);chRun=null;chDone=place!=='camuy'||Math.random()<.35;vjRun=null;vjDone=place!=='ponce'||Math.random()<.2;anSaid=false;anNight=sanse||Math.random()<.3;gySaid=false;gyGone=Math.random()<.4;cbSaid={};crOvni=!!window.__ovni||Math.random()<1/40;crMono=!!window.__mono||Math.random()<.3;crAbd=null;crAbdPlan=0;rodSaid=false;rlSaid=false;lbSaid=false;apagon=0;apgDone=Math.random()<.35;apgX=Math.random()<.11;dtCheer=0;dtCheerN=0;afSaid=false;mjSaid=false;pzStart=(gameN*5)%9;pinkDay=Math.random()<.35;pkSaid=false;ppSaid=false;wiSaid=false;pgSaid=false;arSaid=false;gjSaid=false;vcSaid=false;lauSaid=false;singSaid=false;rainSaid=false;nightSaid=false;gameN++;regLeft=gameN%2?0:1800;sanse=Math.random()<.15;sanseSaid=false;gdSaid=false;avSaid=false;inSaid=false;cgSignX=230;esSaid=false;cmSaid=false;rtSaid=false;homeSaid=false;xmSaid=false;trSaid=false;mlSaid=false;stSaid=false;zbSaid=false;mcSaid=false;boaSaid=false;dust=Math.random()<.15?1:0;kiteDay=Math.random()<.2;fw=[];rockets=[];dayC=(place==='biobay'?.64:place==='distrito'?.7:place==='mayaguez'?MZDAY:0)+i4_reset();dayN=0;dtShow=DTSHOWS[Math.random()*DTSHOWS.length|0];dtCeil=Math.random()*3|0;dtBig=null;st='ready';talk=null;parts=[];bird={y:H*.42,v:0,a:0};trees=[];score=0;spawned=0;for(let i=0;i<3;i++)addTree(W+120+i*SPACING)}
 // Difficulty: each level has its own gap and speed; after its calm stretch, speed rises and gaps narrow gently.
 function level(){const M=MODES[mode];return Math.max(0,Math.min(1,(score-M.calm)/M.ramp))}
 function speed(){if(id2Frz>0)return 0;const M=MODES[mode];return (M.speed+M.dSpeed*level())*slowK}
@@ -2507,35 +2507,39 @@ function id1Outfit(o,dead){x.save();x.lineJoin='round';x.lineCap='round';
     x.fillStyle='#5a2e12';x.fillRect(-1.3,-22,2.6,16);x.fillStyle='#d8b070';for(let i=0;i<6;i++)x.fillRect(-1.3,-20+i*2.4,2.6,.35);
     x.fillStyle='#7a3a1a';x.beginPath();x.roundRect(-2.6,-27,5.2,6,1.2);x.fill();x.fillStyle='#e8e0d0';for(let i=0;i<5;i++){x.beginPath();x.arc(-3,-26+i*1.2,.45,0,7);x.arc(3,-26+i*1.2,.45,0,7);x.fill()}
     x.strokeStyle='#f2eadacc';x.lineWidth=.22;x.beginPath();for(let i=0;i<5;i++){x.moveTo(-.8+i*.4,-21);x.lineTo(-.8+i*.4,5)}x.stroke();x.restore()}
-  else if(o==='rolos'){ // la doña del sereno (her note "no parecen rolos, busca foto"): REAL rollers, the mesh kind, in a row over the top of
-    // the head from the crown to the forehead, seen end-on as in a profile photo (a round end with the hole in the middle, the mesh,
-    // the body going back into the hair, a plastic pick pinned through each), and the lilac pañuelo with white dots tied over the back
-    // of the head, knotted at the nape, its front edge tucked over the last roller. Rollers + scarf painted once (ofxSpr)
-    ofxSpr('rolos',-12,-24,36,24,()=>{
-      const RC=[['#ff8ab8','#c84a76','#ffd6e6'],['#6cc0ee','#2a7ab4','#d2f0ff'],['#ffd23d','#c8920e','#fff2b0']];
-      const A=[-1.5,-1.12,-.76];
-      for(let i=0;i<A.length;i++){const a=A[i],[c,dk,lt]=RC[i],L=6,d=3.8;x.save();x.translate(11+Math.cos(a)*12.9,-7+Math.sin(a)*12.9);x.rotate(a+Math.PI/2); // lying on the head, along its curve
-        const tube=()=>{x.beginPath();x.roundRect(-L/2,-d/2,L,d,1.1)};
-        // the pick pinned through the roller into her feathers
-        x.strokeStyle=i%2?'#ffffff':'#ff5a7a';x.lineWidth=.42;x.beginPath();x.moveTo(-.6,2.6);x.lineTo(.4,-3.4);x.stroke();x.fillStyle=x.strokeStyle;x.beginPath();x.arc(.45,-3.7,.55,0,7);x.fill();
-        x.fillStyle=c;tube();x.fill();
-        x.save();tube();x.clip();x.strokeStyle=lt;x.lineWidth=.38;x.beginPath();for(let k=-6;k<=6;k++){x.moveTo(k*.9-2,-2);x.lineTo(k*.9+2,2);x.moveTo(k*.9+2,-2);x.lineTo(k*.9-2,2)}x.stroke(); // the mesh
-          x.fillStyle=dk+'66';x.fillRect(-L/2,d/2-.9,L,.9);x.fillStyle='#ffffff70';x.fillRect(-L/2+.6,-d/2+.45,L-1.2,.5);x.restore(); // shade + shine
-        x.strokeStyle=dk;x.lineWidth=.45;tube();x.stroke();
-        // the open front end: a rim with her feathers rolled inside
-        x.fillStyle=lt;x.beginPath();x.ellipse(L/2-.5,0,.95,d/2,0,0,7);x.fill();x.strokeStyle=dk;x.lineWidth=.4;x.stroke();x.fillStyle='#2f8a40';x.beginPath();x.ellipse(L/2-.45,0,.5,d/2-.55,0,0,7);x.fill();
-        x.strokeStyle=i%2?'#ffffff':'#ff5a7a';x.lineWidth=.42;x.beginPath();x.moveTo(.1,-.6);x.lineTo(.4,-3.4);x.stroke(); // the pick's head end over the tube
-        x.restore()}
-      // the pañuelo over the back of the head (bumpy where it covers more rollers), its front edge over the first roller, knotted at the nape
-      const P=()=>{x.beginPath();x.moveTo(-.4,-2.4);x.bezierCurveTo(-3.4,-10.4,-1,-18.4,5,-20.2);x.quadraticCurveTo(7.2,-21.6,9.4,-20.8);x.quadraticCurveTo(11.2,-21.4,12.6,-20.2);x.quadraticCurveTo(8.4,-17.4,6.8,-12.6);x.quadraticCurveTo(5.4,-6.6,2.4,-2.6);x.closePath()};
-      x.fillStyle='#b48ae0';P();x.fill();x.save();P();x.clip();x.fillStyle='#ffffff';for(const[a,b]of[[1.4,-14.6],[5.4,-17.4],[-.2,-9.4],[3.6,-11.2],[2.6,-18.4],[8.6,-19.4],[1.6,-5.6],[4.6,-14.6]]){x.beginPath();x.arc(a,b,.75,0,7);x.fill()}
-        x.strokeStyle='#9a72c8';x.lineWidth=.5;x.beginPath();x.moveTo(.6,-4);x.quadraticCurveTo(1.6,-13,6.2,-19.2);x.moveTo(3.4,-4.4);x.quadraticCurveTo(3.8,-10,6.6,-15.4);x.stroke();x.restore(); // folds
-      x.strokeStyle='#6a4a9a';x.lineWidth=.6;P();x.stroke()});
-    // the two tails of the knot flutter a little
+  else if(o==='rolos'){ // la doña del sereno (round 2, her note "los rolos y el pañuelo están uno encima del otro, y no se ven los rolos"):
+    // REAL mesh rollers, seen from the side as cylinders (round shading, a mesh of little holes, the open end showing the hair rolled
+    // inside, a pick through each), set in a row over the crown, from the top of the head to above the forehead, each one sitting ON
+    // the head. The lilac pañuelo with white dots is tied the way doñas wear it: it covers the BACK of the head behind the rollers and
+    // goes round and under to a knot at the nape, its tails hanging. Nothing is stacked: the scarf stops where the rollers start.
+    // Rollers + scarf are painted once (ofxSpr); only the knot's tails flutter
+    ofxSpr('rolos2',-6,-26,33,31,()=>{
+      // the pañuelo over the back of the head and under to the nape (drawn first: the rollers sit in front of its edge)
+      const P=()=>{x.beginPath();x.moveTo(3.4,-17.2);x.bezierCurveTo(-1.6,-15.2,-2.4,-9.6,-1.4,-4.6);x.bezierCurveTo(-.6,-.8,1.6,2.4,4.2,3.6);
+        x.quadraticCurveTo(5.2,1.6,5,-1.2);x.bezierCurveTo(3.4,-6,3.6,-12.4,6.6,-17.4);x.quadraticCurveTo(5,-18,3.4,-17.2);x.closePath()};
+      x.fillStyle='#b48ae0';P();x.fill();x.save();P();x.clip();x.fillStyle='#ffffff';for(const[a,b]of[[3.6,-15],[1.2,-12.4],[3.8,-10.6],[.4,-8.4],[2.8,-6.6],[.8,-4],[3.4,-2.6],[2.4,.8],[5.4,-14.2],[1.8,-15.6]]){x.beginPath();x.arc(a,b,.7,0,7);x.fill()}
+        x.strokeStyle='#9a72c8';x.lineWidth=.5;x.beginPath();x.moveTo(4.6,-16.4);x.quadraticCurveTo(1.4,-10,2.6,-2);x.moveTo(3,-16.8);x.quadraticCurveTo(-.4,-10,.6,-3.4);x.stroke();x.restore(); // folds
+      x.strokeStyle='#6a4a9a';x.lineWidth=.6;P();x.stroke();
+      // the rollers: a cylinder lying on the head along its curve (local x along the roller, -y away from the head)
+      const roller=(a,R,L,d,c,dk,lt,pick)=>{x.save();x.translate(11+Math.cos(a)*R,-7+Math.sin(a)*R);x.rotate(a+Math.PI/2);
+        const tube=()=>{x.beginPath();x.roundRect(-L/2,-d/2,L,d,.5)};
+        const g=x.createLinearGradient(0,-d/2,0,d/2);g.addColorStop(0,dk);g.addColorStop(.3,lt);g.addColorStop(.55,c);g.addColorStop(1,dk);x.fillStyle=g;tube();x.fill();
+        x.save();tube();x.clip();x.fillStyle=dk+'b0';for(let i=0;i<9;i++)for(let j=0;j<4;j++){x.beginPath();x.arc(-L/2+.5+i*(L-.6)/8.4+(j%2)*.3,-d/2+.55+j*(d-1)/3,.22,0,7);x.fill()}x.restore(); // the mesh holes
+        x.save();tube();x.clip();x.fillStyle=dk+'66';x.fillRect(-L/2,d/2-.9,L,.9);x.fillStyle='#ffffff60';x.fillRect(-L/2+.5,-d/2+.5,L-1,.35);x.restore(); // contact shade + shine
+        x.strokeStyle=dk;x.lineWidth=.4;tube();x.stroke();
+        x.fillStyle=lt;x.beginPath();x.ellipse(L/2,0,.8,d/2,0,0,7);x.fill();x.strokeStyle=dk;x.lineWidth=.35;x.stroke(); // the open end
+        x.fillStyle='#2f8a40';x.beginPath();x.ellipse(L/2,0,.45,d/2-.6,0,0,7);x.fill(); // her feathers rolled inside
+        if(pick){x.strokeStyle=pick;x.lineWidth=.38;x.beginPath();x.moveTo(-L/2+1,d/2+.4);x.lineTo(L/2-1.6,-d/2-.7);x.stroke();x.fillStyle=pick;x.beginPath();x.arc(L/2-1.5,-d/2-.9,.5,0,7);x.fill()}
+        x.restore()};
+      const RC=[['#ff8ab8','#c84a76','#ffd6e6'],['#6cc0ee','#2a7ab4','#d2f0ff'],['#ffd23d','#c8920e','#fff2b0'],['#8fe07a','#3e9a3a','#dcf8d0']];
+      // the row over the crown, back to front, side by side (none on top of another)
+      for(let i=0;i<4;i++){const[c,dk,lt]=RC[i];roller(-1.98+i*.41,13.3,5,3.5,c,dk,lt,i%2?'#ffffff':'#ff5a7a')}
+    });
+    // the knot at the nape and its two tails, fluttering a little
     const w=dead?0:Math.sin(t*.12)*1.2;x.fillStyle='#b48ae0';x.strokeStyle='#6a4a9a';x.lineWidth=.5;
-    x.beginPath();x.moveTo(.4,-3.6);x.quadraticCurveTo(-5,-5+w,-7.4,-1+w);x.lineTo(-3.4,-1.4);x.closePath();x.fill();x.stroke();
-    x.beginPath();x.moveTo(.4,-2.6);x.quadraticCurveTo(-3.6,1,-4.6,5-w);x.lineTo(-1,.4);x.closePath();x.fill();x.stroke();
-    x.fillStyle='#b48ae0';x.beginPath();x.arc(.8,-3,1.8,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(-4.6,-2.2,.6,0,7);x.arc(-2.8,2.2,.6,0,7);x.fill()}
+    x.beginPath();x.moveTo(3.4,3.4);x.quadraticCurveTo(-1.4,4+w,-4.4,7.4+w);x.lineTo(-1,7.2);x.closePath();x.fill();x.stroke();
+    x.beginPath();x.moveTo(3.8,4);x.quadraticCurveTo(1.4,7.6,.4,10.6-w);x.lineTo(3,7.6);x.closePath();x.fill();x.stroke();
+    x.beginPath();x.arc(3.8,3.6,1.7,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(-1.8,6.6,.55,0,7);x.arc(1.4,8.4,.55,0,7);x.fill()}
   else if(o==='pandero'){ // plenero: a straw hat with a black band, and a pandero (frame drum) in hand, tapping
     x.save();x.translate(10,-17);x.rotate(-.12);x.fillStyle='#e8cf8a';x.beginPath();x.ellipse(0,1.4,13,3,0,0,7);x.fill();x.strokeStyle='#a88a4a';x.lineWidth=.6;x.stroke();
     x.beginPath();x.moveTo(-7,1);x.quadraticCurveTo(-7,-8,0,-8.4);x.quadraticCurveTo(7,-8,7,1);x.closePath();x.fill();x.stroke();x.strokeStyle='#c8a860';x.lineWidth=.4;x.beginPath();for(let i=-5;i<=5;i+=2.5){x.moveTo(i,-7);x.lineTo(i*1.1,1)}x.stroke();
@@ -2751,7 +2755,7 @@ function id3Draw(){id3NdDraw();id3AnBeat();
 // ---- the new outfits (Guayaba's frame: head centre (11,-7), eye (14,-8), beak 20.5..28 on x, -10..2.5 on y)
 function id3Outfit(o,dead){x.save();x.lineJoin='round';x.lineCap='round';
   if(o==='chancleta'){ // mami's chancleta held by its strap in the beak, hanging and swinging a bit: a two-tone rubber sole and a white V strap
-    const sw=dead?.5:Math.sin(t*.12)*.12+bird.a*.2;x.save();x.translate(24.6,-.6);x.rotate(.55+sw);x.scale(1.2,1.2);
+    const sw=dead?.5:Math.sin(t*.12)*.12+bird.a*.2;x.save();x.translate(23.6,-1.9);x.rotate(.55+sw);x.scale(1.2,1.2);
     const S=()=>{x.beginPath();x.moveTo(0,2);x.bezierCurveTo(4.6,1.4,5.4,7,4.6,11);x.bezierCurveTo(4.2,14,4.8,17,3.2,19.6);x.bezierCurveTo(1.4,22,-2.4,22,-3.6,19.6);x.bezierCurveTo(-4.8,17,-3.6,14,-3.8,11);x.bezierCurveTo(-4.4,6,-4,1.6,0,2);x.closePath()};
     x.save();x.translate(1.1,.9);x.fillStyle='#1f8a9a';S();x.fill();x.restore();x.fillStyle='#6cc0ee';S();x.fill();x.strokeStyle='#2a7aa0';x.lineWidth=.6;S();x.stroke();
     x.fillStyle='#9ad8f4';x.beginPath();x.ellipse(-.6,8,1.6,4,0,0,7);x.fill();x.fillStyle='#4aa8d8';x.beginPath();x.ellipse(.2,4.2,1.4,1,0,0,7);x.fill();
@@ -2759,7 +2763,7 @@ function id3Outfit(o,dead){x.save();x.lineJoin='round';x.lineCap='round';
     x.fillStyle='#ff6fa0';for(let q=0;q<5;q++){x.beginPath();x.arc(.2+Math.cos(q*1.2566)*1.1,4+Math.sin(q*1.2566)*1.1,.8,0,7);x.fill()}x.fillStyle='#ffd23d';x.beginPath();x.arc(.2,4,.6,0,7);x.fill();
     x.restore();
     // the strap goes into the beak: a white bit between the mandibles
-    x.fillStyle='#ffffff';x.beginPath();x.ellipse(24.4,-1.6,1.6,1.1,.4,0,7);x.fill();x.strokeStyle='#9c8668';x.lineWidth=.5;x.beginPath();x.moveTo(22.4,-2.4);x.quadraticCurveTo(25,-1.2,27,-2.6);x.stroke()}
+    x.fillStyle='#ffffff';x.beginPath();x.ellipse(23.5,-2.4,1.5,1,.4,0,7);x.fill();x.strokeStyle='#9c8668';x.lineWidth=.5;x.beginPath();x.moveTo(21.6,-3.1);x.quadraticCurveTo(24,-2.1,25.8,-3.2);x.stroke()}
   else if(o==='coronaflam'){ // a diadema of flamboyán flowers (her note "mejorar como una diadema", drawn along her blue line): a green vine
     // band lying on the head from the back over the top to the forehead, its ends wrapping round the head; feathery flamboyán leaves;
     // red five-petal flowers (one petal white, streaked) sitting on top of the band, biggest on the crown, none near the eye or the beak.
@@ -3043,16 +3047,23 @@ function id2Outfit(o,dead){x.save();x.lineJoin='round';x.lineCap='round';
     x.fillStyle='#7a3e16';x.beginPath();x.roundRect(-2.6,-11.2,5.2,6.6,1.8);x.fill();x.fillStyle='#a8622c';x.fillRect(-1.8,-10.4,1.1,5.2);
     x.fillStyle='#e9b58e';x.beginPath();x.ellipse(.2,-8.4,2.3,1.6,0,0,7);x.fill();x.restore(); // her foot on the handle
     x.restore()}
-  else if(o==='gorracang'){ // a ball cap (cream crown, red bill, red button), no team logo: a little red crab embroidered on the front panel.
-    // Worn properly (ofxCap): the band runs above the eye and the bill sits over the beak; the crab is whole and stays inside the panel
-    ofxCap({top:'#fdfaf1',bot:'#e0d8c4',edge:'#9a8c6c',seam:'#cdbf9e',band:'#d8262e',eye:'#b8a888',btn:'#d8262e',bill:'#d8262e',billDk:'#9e1520',
-      deco:()=>{x.save();x.translate(14.4,-16.2);x.rotate(-.3);x.scale(.82,.82);x.lineCap='round';
-        x.strokeStyle='#c81f2a';x.lineWidth=.45;x.beginPath();for(const sg of[-1,1])for(let k=0;k<3;k++){x.moveTo(sg*1.7,.1+k*.5);x.quadraticCurveTo(sg*2.7,.3+k*.6,sg*3.1,1.2+k*.7)}x.stroke(); // legs
-        x.lineWidth=.55;x.beginPath();for(const sg of[-1,1]){x.moveTo(sg*1.4,-.6);x.quadraticCurveTo(sg*2.6,-1.2,sg*2.5,-2.2)}x.stroke(); // arms up to the claws
-        x.fillStyle='#e8343a';for(const sg of[-1,1]){x.save();x.translate(sg*2.5,-2.7);x.rotate(sg*.35);x.beginPath();x.moveTo(0,.7);x.quadraticCurveTo(-1.1,-.2,-.5,-1.3);x.lineTo(0,-.3);x.lineTo(.5,-1.3);x.quadraticCurveTo(1.1,-.2,0,.7);x.closePath();x.fill();x.restore()} // pincers
-        x.fillStyle='#e8343a';x.beginPath();x.ellipse(0,0,2,1.35,0,0,7);x.fill();x.strokeStyle='#a8141e';x.lineWidth=.3;x.stroke(); // shell
-        x.strokeStyle='#c81f2a';x.lineWidth=.35;x.beginPath();x.moveTo(-.6,-1.1);x.lineTo(-.7,-1.8);x.moveTo(.6,-1.1);x.lineTo(.7,-1.8);x.stroke();x.fillStyle='#1a1a1a';x.beginPath();x.arc(-.7,-1.9,.32,0,7);x.arc(.7,-1.9,.32,0,7);x.fill(); // eyes on stalks
-        x.fillStyle='#ffffff90';x.beginPath();x.ellipse(-.5,-.4,.7,.35,-.3,0,7);x.fill();x.restore()}})}
+  else if(o==='gorracang'){ // a ball cap (cream crown, red bill, red button), no team logo: a red crab embroidered on the front panel.
+    // Worn properly (ofxCap): the band runs above the eye and the bill sits over the beak. (round 2, her note "que el cangrejo sea más
+    // predominante", after the Santurce Cangrejeros caps): a slightly higher crown and a BIG crab filling the front panel, claws up and
+    // open, legs out to the sides, white embroidery edge so it pops on the cream
+    ofxSpr('gorraCang',-3,-26,37,23,()=>ofxCap({h:2,top:'#fdfaf1',bot:'#e0d8c4',edge:'#9a8c6c',seam:'#cdbf9e',band:'#d8262e',eye:'#b8a888',btn:'#d8262e',bill:'#d8262e',billDk:'#9e1520',
+      deco:()=>{x.save();x.translate(13.3,-18.2);x.rotate(-.22);x.scale(1.16,1.16);x.lineCap='round';
+        const crab=(ol)=>{const w=ol?.55:0;
+          x.lineWidth=.55+w;x.beginPath();for(const sg of[-1,1])for(let k=0;k<3;k++){x.moveTo(sg*1.7,.1+k*.5);x.quadraticCurveTo(sg*2.9,.2+k*.6,sg*3.3,1.3+k*.7)}x.stroke(); // legs
+          x.lineWidth=.6+w;x.beginPath();for(const sg of[-1,1]){x.moveTo(sg*1.5,-.5);x.quadraticCurveTo(sg*2.9,-1,sg*2.8,-2.1)}x.stroke(); // arms up to the claws
+          for(const sg of[-1,1]){x.save();x.translate(sg*2.8,-2.7);x.rotate(sg*.35);x.beginPath();x.moveTo(0,.8);x.quadraticCurveTo(-1.3,-.2,-.6,-1.5);x.lineTo(0,-.4);x.lineTo(.6,-1.5);x.quadraticCurveTo(1.3,-.2,0,.8);x.closePath();x.fill();ol&&x.stroke();x.restore()} // pincers
+          x.beginPath();x.ellipse(0,0,2.2,1.5,0,0,7);x.fill();ol&&x.stroke(); // shell
+          x.lineWidth=.4+w;x.beginPath();x.moveTo(-.6,-1.2);x.lineTo(-.7,-1.9);x.moveTo(.6,-1.2);x.lineTo(.7,-1.9);x.stroke()}; // eye stalks
+        x.strokeStyle='#ffffff';x.fillStyle='#ffffff';crab(1); // the white embroidery edge
+        x.strokeStyle='#c81f2a';x.fillStyle='#e8343a';crab(0);
+        x.strokeStyle='#a8141e';x.lineWidth=.3;x.beginPath();x.ellipse(0,0,2.2,1.5,0,0,7);x.stroke();
+        x.fillStyle='#1a1a1a';x.beginPath();x.arc(-.7,-2,.34,0,7);x.arc(.7,-2,.34,0,7);x.fill(); // eyes
+        x.fillStyle='#ffffff90';x.beginPath();x.ellipse(-.5,-.45,.75,.36,-.3,0,7);x.fill();x.restore()}}))} // painted once (ofxSpr)
   else if(o==='reymago'){ // the Corona de Rey Mago: gold crown with coloured stones, sitting on her head
     x.save();x.translate(10.6,-15.6);x.rotate(-.12);x.scale(.86,.86);id2Crown(0,0);x.restore()}
   else if(o==='corona2'){ // the NEW Miss Universe crown, the 2026 one (see ofxMUcrown; the old Corona stays as it was), and a light-blue
@@ -3293,45 +3304,51 @@ function drawOutfit(dead){const o=marOf(outfit);if(o==='buceo'){marBuceo(dead);r
     x.save();ofxNoBeak();x.fillStyle=lg;heart(21.4,-12.8,2.8);x.fill();x.stroke(); // the far lens, half behind the beak
     x.strokeStyle='#ff4f9a';x.lineWidth=1.1;x.beginPath();x.moveTo(18.8,-10.6);x.quadraticCurveTo(19.2,-12.6,20,-13);x.stroke();x.restore(); // bridge
     x.fillStyle='#ffffffbb';x.beginPath();x.ellipse(12.3,-10,1.4,.8,-.6,0,7);x.fill();x.beginPath();x.ellipse(20.6,-14,.7,.45,-.6,0,7);x.fill()}
-  if(o==='anyo'){ // ¡Feliz Año Nuevo! a gold glitter diadema that GRIPS the head (her note "las diademas agarran la cabeza"): it lies on the
-    // head from the back over the top to the forehead, well above the eye, and both ends wrap round the head (ofxBand), so nothing
-    // sticks out. The year plaque stands on the band, two little stars on springs bob, and a short tinsel fringe sits on the band.
-    // The band, plaque and tinsel are painted once (ofxSpr, keyed by the year); only the springs, stars and twinkles move
-    const yr=(()=>{const d=new Date();return d.getMonth()>=9?d.getFullYear()+1:d.getFullYear()})();
-    const star=(sx,sy,r,c,rot)=>{x.save();x.translate(sx,sy);x.rotate(rot);x.fillStyle=c;x.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*.47:r,a=-Math.PI/2+k*Math.PI/5;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();x.fill();x.strokeStyle='#9a6a12';x.lineWidth=.5;x.stroke();x.fillStyle='#ffffffd0';x.beginPath();x.arc(-r*.22,-r*.28,r*.19,0,7);x.fill();x.restore()};
-    const twk=(sx,sy,s,a)=>{if(a<=.05)return;x.strokeStyle='rgba(255,255,255,'+a+')';x.lineWidth=.45;x.beginPath();x.moveTo(sx-s,sy);x.lineTo(sx+s,sy);x.moveTo(sx,sy-s);x.lineTo(sx,sy+s);x.stroke()};
-    const PU=.46,[pcx,pcy]=ofxBandP(PU,-4.4),pa=Math.atan2(...(()=>{const[a,b]=ofxBandP(PU+.02),[c,d]=ofxBandP(PU-.02);return[b-d,a-c]})())*.5; // the plaque: on the band, half as tilted
+  if(o==='anyo'){ // ¡Feliz Año Nuevo! (round 2, after her photo of a real New Year diadema): a plain black headband that GRIPS the head
+    // (it lies on the head from the back over the top to the forehead, well above the eye, both ends wrap round it: ofxBand), a silver
+    // tinsel tuft standing in the middle, silver glitter "HAPPY NEW YEAR" letters rising behind the tinsel, and two silver glitter stars on
+    // springy wires that bob, each with a little LED (purple and green) in the middle. Band, letters and tinsel are painted once (ofxSpr);
+    // only the springs, the stars and their lights move
+    const yr=(()=>{const d=new Date();return d.getMonth()>=9?d.getFullYear()+1:d.getFullYear()})(); // (the old plaque's year; kept for the sprite key)
+    const twk=(sx,sy,s,a)=>{if(a<=.05)return;x.strokeStyle='rgba(255,255,255,'+a+')';x.lineWidth=.45;x.beginPath();x.moveTo(sx-s,sy);x.lineTo(sx+s,sy);x.moveTo(sx,sy-s);x.lineTo(sx,sy+s);x.stroke()}; // glints on the tinsel
+    const star=(sx,sy,r,led,rot)=>{x.save();x.translate(sx,sy);x.rotate(rot);x.fillStyle='#c9ced8';x.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*.48:r,a=-Math.PI/2+k*Math.PI/5;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();x.fill();x.strokeStyle='#6a707c';x.lineWidth=.45;x.stroke();
+      x.fillStyle='#ffffffb0';for(let k=0;k<5;k++){const a=-Math.PI/2+k*1.2566;x.beginPath();x.arc(Math.cos(a)*r*.55,Math.sin(a)*r*.55,.28,0,7);x.fill()} // glitter
+      const on=dead?.6:.65+.35*Math.sin(t*.15+sx);x.globalAlpha=on*.45;x.fillStyle=led;x.beginPath();x.arc(0,0,r*.62,0,7);x.fill();x.globalAlpha=1; // the LED's glow
+      x.fillStyle=led;x.beginPath();x.arc(0,0,r*.3,0,7);x.fill();x.fillStyle='#ffffff';x.beginPath();x.arc(0,0,r*.15,0,7);x.fill();x.restore()};
     // the two springs: coiled silver wires standing on the band, the stars bob and sway gently
-    const sp=[[.13,9,-.5,0,'#ffd23d',3.2],[.86,8.4,.42,2.1,'#ff7fb0',3]].map(([u,len,lean,ph,c,r])=>{const[bx,by]=ofxBandP(u,-1),sw=dead?0:Math.sin(t*.09+ph)*.13,d=-Math.PI/2+lean+sw;return{bx,by,ex:bx+Math.cos(d)*len,ey:by+Math.sin(d)*len+(dead?0:Math.sin(t*.12+ph)*1.1),c,r,sw}});
-    x.save();x.strokeStyle='#cfd2dc';x.lineWidth=.55;for(const s of sp){const dx=s.ex-s.bx,dy=s.ey-s.by,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;x.beginPath();for(let k=0;k<=24;k++){const q=k/24,w=Math.sin(q*Math.PI*9)*.95*Math.min(1,q*6,(1-q)*6),px=s.bx+dx*q+nx*w,py=s.by+dy*q+ny*w;k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}x.restore();
-    ofxSpr('anyo'+yr,-4,-28,28,20,()=>{
-      // tinsel fringe standing on the back half of the band
-      for(let k=0;k<14;k++){const u=.04+k*.022,[px,py]=ofxBandP(u,-.8),a=-Math.PI/2-.5+((k*7)%5)*.22,l=2+((k*5)%4)*.5;x.strokeStyle=['#ffd23d','#ff7fb0','#f4f4ff','#e8a820'][k%4];x.lineWidth=.6;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a+.4)*l*.55,py+Math.sin(a+.4)*l*.55,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
-      // the band: dark gold edge, glittery gold face, a thin shine; cut by the head's outline at both ends (it wraps round)
-      x.save();ofxHeadClip();x.strokeStyle='#9a6a12';x.lineWidth=2.9;ofxBandPath();x.stroke();x.strokeStyle='#f0c23a';x.lineWidth=2;ofxBandPath();x.stroke();
-        x.strokeStyle='#fff3b8';x.lineWidth=.5;ofxBandPath(-.5,.04,.96);x.stroke();
-        for(let k=0;k<11;k++){const[gx,gy]=ofxBandP((k+.5)/11,.1);x.fillStyle=k%3===1?'#ffb8d8':'#ffffff';x.beginPath();x.arc(gx,gy,.38,0,7);x.fill()}x.restore();
-      // the year plaque on two little posts into the band
-      x.save();x.translate(pcx,pcy);x.rotate(pa);x.fillStyle='#9a6a12';x.fillRect(-4,2.6,.9,1.9);x.fillRect(3.1,2.6,.9,1.9);
-        const pg=x.createLinearGradient(0,-3.4,0,3.4);pg.addColorStop(0,'#2a2460');pg.addColorStop(1,'#141030');x.fillStyle=pg;x.beginPath();x.roundRect(-7.2,-3.2,14.4,6.4,2.1);x.fill();
-        x.strokeStyle='#f0c23a';x.lineWidth=.9;x.stroke();
-        const tg=x.createLinearGradient(0,-2.6,0,2.6);tg.addColorStop(0,'#fff4b0');tg.addColorStop(.5,'#ffd23d');tg.addColorStop(1,'#d89a1c');
-        x.fillStyle=tg;x.font='700 5.5px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(yr),0,.35);x.restore()});
-    // twinkles on the plaque corners and the band, then the stars on their springs
-    if(!dead){x.save();x.translate(pcx,pcy);x.rotate(pa);for(let k=0;k<4;k++){const tw=Math.sin(t*.2+k*1.7);twk(k<2?-7.2+(k%2)*14.4:-3+(k%2)*6,k<2?-3.2:3.2,.6+Math.max(0,tw)*.9,Math.max(0,tw))}x.restore();
-      for(let k=0;k<3;k++){const tw=Math.sin(t*.22+k*2.3);const[gx,gy]=ofxBandP(.2+k*.3,0);twk(gx,gy,.5+Math.max(0,tw)*.7,Math.max(0,tw)*.8)}}
+    const sp=[[.14,9.6,-.75,0,'#9a5cff',4],[.84,9,.62,2.1,'#3ee86a',3.8]].map(([u,len,lean,ph,c,r])=>{const[bx,by]=ofxBandP(u,-1),sw=dead?0:Math.sin(t*.09+ph)*.13,d=-Math.PI/2+lean+sw;return{bx,by,ex:bx+Math.cos(d)*len,ey:by+Math.sin(d)*len+(dead?0:Math.sin(t*.12+ph)*1.1),c,r,sw}});
+    x.save();x.strokeStyle='#b8bcc6';x.lineWidth=.5;for(const s of sp){const dx=s.ex-s.bx,dy=s.ey-s.by,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;x.beginPath();for(let k=0;k<=24;k++){const q=k/24,w=Math.sin(q*Math.PI*9)*.85*Math.min(1,q*6,(1-q)*6),px=s.bx+dx*q+nx*w,py=s.by+dy*q+ny*w;k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}x.restore();
+    ofxSpr('anyo2'+yr,-4,-31,30,23,()=>{
+      // the letters: silver glitter cut-outs standing on the band behind the tinsel, two lines, dark edge so they read
+      const[lx,ly]=ofxBandP(.5,-7.2),[ax,ay]=ofxBandP(.54),[bx2,by2]=ofxBandP(.46);x.save();x.translate(lx,ly);x.rotate(Math.atan2(ay-by2,ax-bx2)*.6);
+        x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='#3a3f4a';
+        x.save();x.scale(.8,.8);x.font='700 5.5px Fredoka,sans-serif';x.lineWidth=1.1;x.strokeText('HAPPY',0,-2.9);x.fillStyle='#e6e9f0';x.fillText('HAPPY',0,-2.9);x.restore();
+        x.font='700 3.3px Fredoka,sans-serif';x.lineWidth=.8;x.strokeText('NEW YEAR',0,1.4);x.fillStyle='#e6e9f0';x.fillText('NEW YEAR',0,1.4);
+        x.fillStyle='#ffffff';for(const[a,b]of[[-4.6,-3],[-1.4,-1.6],[2.2,-3.2],[4.8,-1.8],[-3.2,1.6],[.6,.9],[3.4,1.7]]){x.beginPath();x.arc(a,b,.22,0,7);x.fill()}x.restore();
+      // the silver tinsel tuft in the middle of the band
+      for(let k=0;k<40;k++){const u=.32+k*.009,[px,py]=ofxBandP(u,-.7),a=-Math.PI/2+((k*7)%9-4)*.19,l=3.2+((k*5)%4)*.7;x.strokeStyle=['#c4cad4','#f6f7fa','#8f96a4','#e2e5ec'][k%4];x.lineWidth=.5;
+        x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a+.35)*l*.55,py+Math.sin(a+.35)*l*.55,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
+      // the band: black, a thin shine; cut by the head's outline at both ends (it wraps round)
+      x.save();ofxHeadClip();x.strokeStyle='#000000';x.lineWidth=2.5;ofxBandPath();x.stroke();x.strokeStyle='#26262c';x.lineWidth=1.7;ofxBandPath();x.stroke();
+        x.strokeStyle='#6a6a76';x.lineWidth=.4;ofxBandPath(-.45,.04,.96);x.stroke();x.restore()});
+    if(!dead)for(let k=0;k<3;k++){const tw=Math.sin(t*.22+k*2.3);const[gx,gy]=ofxBandP(.4+k*.1,-3.4);twk(gx,gy,.5+Math.max(0,tw)*.7,Math.max(0,tw)*.8)}
     for(const s of sp)star(s.ex,s.ey,s.r,s.c,s.sw*2)}
-  if(o==='flag'&&ofBk){ // (drawn under the near wing) tiny Puerto Rico flag on a stick: 5 red/white stripes, blue triangle, white star.
-    // (her note "mueve palo un chin, bandera flip") the pole sits a little further back and the flag flies to the other side, so the
-    // light-blue triangle is at the pole (the hoist) and the pole no longer covers it; a little gold ball tops the pole
-    const w=Math.sin(t*.25)*1.5,PX=-14,PY=-27;x.strokeStyle='#6a4a28';x.lineWidth=1.6;x.beginPath();x.moveTo(-7.4,.6);x.lineTo(PX,PY);x.stroke();
-    x.strokeStyle='#a8865a';x.lineWidth=.6;x.beginPath();x.moveTo(-7.4,.6);x.lineTo(PX,PY);x.stroke();
-    x.fillStyle='#e8b43a';x.beginPath();x.arc(PX-.25,PY-1.1,1.1,0,7);x.fill();x.strokeStyle='#9a6a12';x.lineWidth=.4;x.stroke();
-    x.save();x.translate(PX+.4,PY+.6);x.rotate(.24); // the hoist runs along the pole
-    for(let i=0;i<5;i++){x.fillStyle=i%2?'#ffffff':'#e8343a';x.beginPath();x.moveTo(0,i*2);x.quadraticCurveTo(8,i*2-w*.6,16,i*2+w);x.lineTo(16,i*2+2+w);x.quadraticCurveTo(8,i*2+2-w*.6,0,i*2+2);x.closePath();x.fill()}
-    x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(0,0);x.lineTo(7,5-w*.3);x.lineTo(0,10);x.closePath();x.fill();
-    x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?.9:2.1,a=-Math.PI/2+k*Math.PI/5;x.lineTo(2.6+Math.cos(a)*r,5+Math.sin(a)*r)}x.closePath();x.fill();
-    x.strokeStyle='#00000030';x.lineWidth=.35;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(8,-w*.6,16,w);x.lineTo(16,10+w);x.quadraticCurveTo(8,10-w*.6,0,10);x.stroke();x.restore()}
+  if(o==='flag'&&ofBk){ // (drawn under the near wing) tiny Puerto Rico flag on a stick: 5 red/white stripes, light-blue triangle, white star.
+    // (round 2, her note "la bandera tiene que estar alineada con el palo"): the flag is ATTACHED to the pole: its hoist edge (the triangle
+    // side) runs exactly along the pole, from just under the gold ball down, and it flies out to the right of the pole. Only the fly end
+    // waves; the hoist never leaves the pole and the flag never crosses over it
+    const w=dead?.4:Math.sin(t*.25)*1.2,BX0=-7.4,BY0=.6,PX=-14,PY=-27,dx=BX0-PX,dy=BY0-PY,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    x.strokeStyle='#6a4a28';x.lineWidth=1.6;x.beginPath();x.moveTo(BX0,BY0);x.lineTo(PX,PY);x.stroke();
+    x.strokeStyle='#a8865a';x.lineWidth=.6;x.beginPath();x.moveTo(BX0,BY0);x.lineTo(PX,PY);x.stroke();
+    x.save();x.translate(PX+ux*1.1,PY+uy*1.1);x.rotate(Math.atan2(uy,ux)-Math.PI/2); // local +y runs down the pole: the hoist edge sits on it
+    const F=(y0,y1)=>{x.beginPath();x.moveTo(0,y0);x.quadraticCurveTo(8,y0-w*.6,16,y0+w);x.lineTo(16,y1+w);x.quadraticCurveTo(8,y1-w*.6,0,y1);x.closePath()};
+    for(let i=0;i<5;i++){x.fillStyle=i%2?'#ffffff':'#e8343a';F(i*2,i*2+2.05);x.fill()}
+    x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(0,0);x.lineTo(7.4,5-w*.3);x.lineTo(0,10);x.closePath();x.fill();
+    x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?.9:2.1,a=-Math.PI/2+k*Math.PI/5;x.lineTo(2.5+Math.cos(a)*r,5+Math.sin(a)*r)}x.closePath();x.fill();
+    x.strokeStyle='#00000030';x.lineWidth=.35;F(0,10);x.stroke();
+    // two little white ties hold the hoist to the pole (top and bottom)
+    x.fillStyle='#f4f4f4';x.strokeStyle='#8a8a8a';x.lineWidth=.2;for(const q of[.5,8.8]){x.fillRect(-1.1,q,1.9,.75);x.strokeRect(-1.1,q,1.9,.75)}x.restore();
+    x.fillStyle='#e8b43a';x.beginPath();x.arc(PX-ux*.2,PY-uy*.2,1.1,0,7);x.fill();x.strokeStyle='#9a6a12';x.lineWidth=.4;x.stroke()}
   if(o==='maga'){ // flor de maga behind the eye: pink-red petals, dark heart, yellow stamen column
     x.save();x.translate(4,-16);for(let k=0;k<5;k++){x.rotate(1.2566);x.fillStyle='#e0456a';x.beginPath();x.ellipse(0,-4.2,2.8,4.4,0,0,7);x.fill()}
     x.fillStyle='#8a1530';x.beginPath();x.arc(0,0,1.8,0,7);x.fill();x.strokeStyle='#ffd23d';x.lineWidth=1.2;x.beginPath();x.moveTo(0,0);x.lineTo(3,-3);x.stroke();x.restore()}
@@ -3386,16 +3403,18 @@ function drawOutfit(dead){const o=marOf(outfit);if(o==='buceo'){marBuceo(dead);r
     x.beginPath();x.arc(0,0,2.4,0,7);x.fill();x.strokeStyle='#7a4a12';x.lineWidth=.45;x.stroke();x.strokeStyle='#8a5e1888';x.lineWidth=.35;x.beginPath();x.arc(0,0,1.25,0,7);x.stroke();
     x.fillStyle='#7a4a12';x.beginPath();x.arc(0,-1.9,.35,0,7);x.fill();
     x.restore()}
-  if(o==='gorra'){ // a classic Puerto Rico baseball cap: red crown, blue bill, white PR, button on top, and a little PR flag patch on the side.
-    // Worn properly (ofxCap): the band runs above the eye and the bill sits over the beak
-    ofxCap({top:'#f4545a',bot:'#c81f2a',edge:'#8f1520',seam:'#ffffff55',band:'#a8162a',eye:'#7a1018',btn:'#c81f2a',bill:'#1f4fa8',billDk:'#14336e',
-      deco:()=>{x.save();x.translate(15.4,-16.7);x.rotate(-.3);x.scale(.82,.82);x.fillStyle='#fff';x.font='700 5.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PR',0,.2);x.restore();
-        // the flag patch on the side panel: 5 stripes, the light-blue triangle at the hoist, white star, a white stitched border
-        x.save();x.translate(4.4,-13.6);x.rotate(-.62);const fw=4,fh=2.5;x.fillStyle='#fff';x.fillRect(-fw/2-.45,-fh/2-.45,fw+.9,fh+.9);
-        for(let i=0;i<5;i++){x.fillStyle=i%2?'#ffffff':'#e8343a';x.fillRect(-fw/2,-fh/2+i*fh/5,fw,fh/5+.02)}
-        x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(-fw/2,-fh/2);x.lineTo(-fw/2+fh*.62,0);x.lineTo(-fw/2,fh/2);x.closePath();x.fill();
-        x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?.22:.55,a=-Math.PI/2+k*Math.PI/5;x.lineTo(-fw/2+.62+Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();
-        x.strokeStyle='#8f1520';x.lineWidth=.25;x.strokeRect(-fw/2-.45,-fh/2-.45,fw+.9,fh+.9);x.restore()}})}
+  if(o==='gorra'){ // the Puerto Rico baseball cap (round 2, after her photo of the real one): (round 3, her pick) the red crown and blue bill
+    // she likes, a big white "PR" with a blue outline on the front crown, fully visible above the bill (nothing covers it), and the PR flag patch on the side panel.
+    // On a dark-blue cap the flag patch uses the DARK-blue triangle (her note). The flag is drawn plain and clean: 5 stripes, triangle, star
+    ofxSpr('gorraPR3',-3,-27,37,24,()=>ofxCap({h:3.6,eyes:[[6.2,-20.4]],top:'#f4545a',bot:'#c81f2a',edge:'#8f1520',seam:'#ffffff55',band:'#a8162a',eye:'#7a1018',btn:'#c81f2a',bill:'#1f4fa8',billDk:'#14336e',
+      deco:()=>{x.save();x.translate(13.5,-20.3);x.rotate(-.2);x.scale(1.1,1.1);x.font='700 5.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+          x.strokeStyle='#1f4fa8';x.lineWidth=1.3;x.strokeText('PR',0,.2);x.fillStyle='#fff';x.fillText('PR',0,.2);x.restore();
+        // the flag patch on the side panel
+        x.save();x.translate(5.2,-15.2);x.rotate(-.6);const fw=5.2,fh=3.3;
+        for(let i=0;i<5;i++){x.fillStyle=i%2?'#ffffff':'#e8343a';x.fillRect(-fw/2,-fh/2+i*fh/5,fw,fh/5+.03)}
+        x.fillStyle='#13286b';x.beginPath();x.moveTo(-fw/2,-fh/2);x.lineTo(-fw/2+fh*.64,0);x.lineTo(-fw/2,fh/2);x.closePath();x.fill();
+        x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?.28:.68,a=-Math.PI/2+k*Math.PI/5;x.lineTo(-fw/2+.78+Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();
+        x.strokeStyle='#ffffff';x.lineWidth=.5;x.strokeRect(-fw/2-.25,-fh/2-.25,fw+.5,fh+.5);x.restore()}}))} // painted once (ofxSpr)
   if(o==='dubi'){ // el dubi: no hair, so she slicks her head feathers around her head, held flat with long silver clips
     x.save();x.translate(11,-7);
     const cap=()=>{x.beginPath();x.arc(0,0,12.3,Math.PI*.92,-Math.PI*.2);x.bezierCurveTo(5,-6.5,-3,-6,-12.2,1.8);x.closePath()};
@@ -3507,7 +3526,7 @@ function step(){
   if(--rainT<0){const yq=place==='yunque',dry=place==='camuy'||place==='biobay';if(!raining&&!dry&&(st!=='play'||score<(yq?8:15)))rainT=120;else{raining=dry?false:!raining&&(yq||Math.random()<(place==='caborojo'?.35:.7));rainT=!yq?(raining?240+Math.random()*180:2700+Math.random()*1800):(raining?420+Math.random()*300:1000+Math.random()*700)}if(raining&&st==='play'&&mode!=='hurricane'&&!rainSaid){rainSaid=true;say(place==='mar'?MARX.rain:LN_RAIN,120)}}
   if(nightW()<.1)nightSaid=false;
   rainA+=((raining?1:0)-rainA)*.01;ry_step();
-  dayC+=((place==='distrito'?(score<30?.7+score*.0072:.916+(score-30)/DAY):score/DAY+(place==='biobay'?.64:place==='mayaguez'?MZDAY:0))-dayC)*.02;if(st==='play'&&Math.floor(dayC)>dayN){dayN=Math.floor(dayC);rooster()}
+  dayC+=((place==='distrito'?(score<30?.7+score*.0072:.916+(score-30)/DAY):score/DAY+(place==='biobay'?.64:place==='mayaguez'?MZDAY:0)+i4_off())-dayC)*.02;if(st==='play'&&Math.floor(dayC)>dayN){dayN=Math.floor(dayC);rooster()}
   rainSound();waveSound();caveSound();salsa();reggaeton();evt_step();
   if(apagon>0){apagon--;if(apagon===0&&st==='play')say(place==='caguas'?['¡Wow, era verdad que tenían planta entonces! 😂🔌']:APG_END,240)}
   else if(st==='play'&&place==='caguas'&&!apgDone&&nightW()>.85&&score>=3&&Math.random()<.004){apgDone=true;apagon=600;say(['¡Se fue la luz! ¡LUMA, me cago en tu madre! 🤬🔌','¡Puñeta, LUMA! ¿Otra vez sin luz? 🤬','¡LUMA del carajo! ¡Se fue la luz otra vez! 🕯️🤬','¡Coño, LUMA! ¡Me quedé a oscuras! 🤬'],260)}
@@ -13487,24 +13506,36 @@ function criollo(cx,base){const Y='#f2d77a',Yd='#e2c060',W2='#fff8e4',Rt='#b85a3
 // Uniforme CIMATEC: white shirt collar right under the head (the bird faces right, so the chest is under the cheek),
 // the knot sits in the collar's V and the red plaid tie hangs down the round chest.
 function corbata(){const sw=st==='over'?-.45:Math.sin(t*.25)*.035;
-  // (her note "error, ajustar a cuello; añade negro a corbata") the shirt collar now WRAPS HER NECK: a white band that follows the bottom of
-  // her head (it tapers in under the head at both ends, so it hugs instead of floating), two collar points at the throat, and the tie is black
-  x.save();x.lineJoin='round';x.beginPath();x.rect(-40,-40,80,80);x.arc(11,-7,11.3,0,7,true);x.clip();
-  const band=(w)=>{x.beginPath();for(let k=0;k<=30;k++){const q=k/30,a=.85+q*1.75,r=11.1+(2.2+w)*Math.sin(q*Math.PI);const px=11+Math.cos(a)*r,py=-7+Math.sin(a)*r;k?x.lineTo(px,py):x.moveTo(px,py)}
-    for(let k=30;k>=0;k--){const q=k/30,a=.85+q*1.75;x.lineTo(11+Math.cos(a)*10.4,-7+Math.sin(a)*10.4)}x.closePath()};
-  x.fillStyle='#aab3bd';band(.45);x.fill();x.fillStyle='#f7f8fa';band(0);x.fill();x.restore();
-  x.save();x.translate(10.2,5);x.rotate(.2);x.scale(1.12,1.12);x.lineJoin='round';
-  const plaid=sh=>{x.save();sh();x.clip();x.fillStyle='#3a3a44';for(let q=-1.6;q<10;q+=2.2)x.fillRect(-3,q,6,.45);x.restore()};
-  // tie blade: narrow under the knot, widening to a pointed tip; black with a faint woven stripe
-  const blade=()=>{x.beginPath();x.moveTo(-.85,.6);x.lineTo(.85,.6);x.lineTo(2.2,6.9);x.lineTo(0,8.7);x.lineTo(-2.2,6.9);x.closePath()};
-  x.save();x.rotate(.06+sw);x.fillStyle='#16161a';blade();x.fill();plaid(blade);x.strokeStyle='#000';x.lineWidth=.45;blade();x.stroke();
-    x.strokeStyle='#ffffff30';x.lineWidth=.4;x.beginPath();x.moveTo(-.4,1.2);x.lineTo(-1.2,6.6);x.stroke();x.restore();
-  // knot: a small trapezoid at the top of the V
-  const knot=()=>{x.beginPath();x.moveTo(-1.3,-1.2);x.lineTo(1.3,-1.2);x.lineTo(.85,.9);x.lineTo(-.85,.9);x.closePath()};
-  x.fillStyle='#1e1e24';knot();x.fill();x.strokeStyle='#000';x.lineWidth=.45;knot();x.stroke();x.fillStyle='#ffffff26';x.fillRect(-.9,-1,.6,1.5);
-  // shirt collar: two white points from the neckband down to either side of the knot
-  const leaf=k=>{x.beginPath();x.moveTo(k*.7,-1.7);x.lineTo(k*3.4,-2.1);x.quadraticCurveTo(k*3.1,-.4,k*1.9,.8);x.lineTo(k*.9,-.3);x.closePath()};
-  x.fillStyle='#f7f8fa';x.strokeStyle='#aab3bd';x.lineWidth=.45;for(const k of[-1,1]){leaf(k);x.fill();x.stroke()}
+  // (round 2, her notes "la corbata no es negra: es un plaid, mayormente rojo con blanco, amarillo y negro" and "una camisa no se pone
+  // encima de la cara") the uniform is worn on her BODY, below the face, like a real shirt: her green chest is the blazer, a white shirt
+  // front shows in the V of the lapels, the shirt collar sits at the neck right under the head (nothing on the face), and the CIMATEC
+  // tie is a red tartan (red ground, black bands, thin white and yellow lines, cut on the bias like a real tie) lying down her chest
+  // (the shirt and the tie are painted once, ofxSpr, and stamped; the tie swings a little)
+  ofxSpr('cimatecV',-1,-2,16,17,()=>{x.save();x.lineJoin='round';
+  x.beginPath();x.ellipse(-1,3,12.4,9.9,0,0,7);x.clip(); // on the body only (inside its outline)
+  x.beginPath();x.rect(-40,-40,80,80);x.arc(11,-7,12.1,0,7,true);x.clip(); // and below the head
+  // the shirt front in the V of the blazer, with the lapel edges
+  const V=()=>{x.beginPath();x.moveTo(2.4,1.6);x.quadraticCurveTo(4,8.6,6,13.8);x.quadraticCurveTo(9.6,8.6,12.6,3);x.lineTo(8,-2);x.closePath()};
+  x.fillStyle='#f7f8fa';V();x.fill();x.fillStyle='#dfe4ea';x.beginPath();x.moveTo(2.4,1.6);x.quadraticCurveTo(4,8.6,6,13.8);x.lineTo(5,13.8);x.quadraticCurveTo(3,8.4,1.6,2);x.closePath();x.fill();
+  x.strokeStyle='#1f6b34';x.lineWidth=.8;x.beginPath();x.moveTo(2.4,1.6);x.quadraticCurveTo(4,8.6,6,13.8);x.quadraticCurveTo(9.6,8.6,12.6,3);x.stroke();
+  x.restore()});
+  x.save();x.beginPath();x.rect(-40,-40,80,80);x.arc(11,-7,11.9,0,7,true);x.clip(); // the collar tucks in under the chin
+  x.translate(7.6,5.5);x.rotate(.2+sw);x.scale(1.2,1.2);x.lineJoin='round';
+  // the tartan: red ground; black bands both ways (darker where they cross), thin white and yellow lines; on the bias (turned 45°)
+  const plaid=sh=>{x.save();sh();x.clip();x.fillStyle='#c8161f';x.fillRect(-4,-3,8,13);x.rotate(.785);
+    x.fillStyle='#14141870';for(let q=-12;q<12;q+=2.6){x.fillRect(q,-14,.8,28);x.fillRect(-14,q,28,.8)}
+    x.fillStyle='#f4f0e6';for(let q=-12;q<12;q+=2.6){x.fillRect(q+1.55,-14,.28,28);x.fillRect(-14,q+1.55,28,.28)}
+    x.fillStyle='#ffd23d';for(let q=-12;q<12;q+=2.6){x.fillRect(q+2.05,-14,.26,28);x.fillRect(-14,q+2.05,28,.26)}
+    x.restore()};
+  // tie blade: narrow under the knot, widening to a pointed tip
+  const blade=()=>{x.beginPath();x.moveTo(-.7,.7);x.lineTo(.7,.7);x.lineTo(1.75,6.4);x.lineTo(0,8);x.lineTo(-1.75,6.4);x.closePath()};
+  ofxSpr('cimatecTie',-3.6,-2.6,7.2,11.4,()=>{plaid(blade);x.strokeStyle='#6a0a10';x.lineWidth=.35;blade();x.stroke();
+  // knot: a small trapezoid at the top of the V, same tartan
+  const knot=()=>{x.beginPath();x.moveTo(-1.15,-1.1);x.lineTo(1.15,-1.1);x.lineTo(.75,.85);x.lineTo(-.75,.85);x.closePath()};
+  plaid(knot);x.strokeStyle='#6a0a10';x.lineWidth=.35;knot();x.stroke();
+  // shirt collar at the neck: two white points spreading from the knot down onto the chest (below the head)
+  const leaf=k=>{x.beginPath();x.moveTo(k*.6,-1.4);x.lineTo(k*2.9,-1.9);x.quadraticCurveTo(k*2.8,-.3,k*1.8,1);x.lineTo(k*.8,-.2);x.closePath()};
+  x.fillStyle='#f7f8fa';x.strokeStyle='#9aa4ae';x.lineWidth=.4;for(const k of[-1,1]){leaf(k);x.fill();x.stroke()}});
   x.restore()}
 // The plaza's carousel: red and white striped canopy, horses bobbing on poles.
 function carrusel(cx,base){const sp=t/40;x.fillStyle='#d9d0bc';x.beginPath();x.ellipse(cx,base-4,34,5,0,0,7);x.fill();x.fillStyle='#b9ae96';x.fillRect(cx-34,base-4,68,3);
@@ -25908,7 +25939,7 @@ function gwB_draw(){if(!gwB_D)gwB_make();const a=x.globalAlpha,nw=x.canvas===cv?
 // mandible is tucked under the hook. The old pale "drop" under the beak is gone. Outlines are only drawn outside the
 // face. OFX_BEAK picks the variant: 'A' natural hook (default), 'B' rounder and shorter (more cartoon), 'C' bigger and deeper.
 const OFX_BEAK='A';
-const OFX_BK={A:{u:[18,-11.4, 26,-12.4,28.7,-6.8, 30,-3.6,28.8,-.6, 28.3,.7,27.4,.2, 26.2,-2.7,22.4,-2.5, 18,-2.4],l:[18,-3.4, 25.6,-3.4,26.5,-.6, 25.6,1.4,23.2,2.2, 21.2,2.6,19.4,.9]},
+const OFX_BK={A:{u:[18,-11.4, 26,-12.4,28.7,-6.8, 30,-3.6,28.8,-.6, 28.3,.7,27.4,.2, 26.2,-2.7,22.4,-2.5, 18,-2.4],l:[18,-3.4, 22.8,-3.3,23.6,-2, 23.3,-.7,22,-.2, 20.6,.1,19.2,-.7]},
   B:{u:[18,-11, 25.2,-11.6,27.4,-7, 28.6,-4,27.8,-1.4, 27.3,-.2,26.5,-.5, 25.6,-2.8,22.2,-2.7, 18,-2.6],l:[18,-3.4, 24.8,-3.4,25.5,-1.1, 24.8,.9,22.6,1.6, 20.9,2,19.4,.9]},
   C:{u:[18,-12, 26.8,-13.4,29.8,-7, 31.2,-3.2,29.8,.2, 29.2,1.6,28.1,1, 26.9,-2.3,22.6,-2.3, 18,-2.2],l:[18,-3.2, 26.6,-3.2,27.6,0, 26.8,2.4,23.6,3.1, 21.4,3.4,19.2,1.1]}};
 function ofxBeak(){const B=OFX_BK[OFX_BEAK]||OFX_BK.A,u=B.u,l=B.l,
@@ -25930,20 +25961,22 @@ function ofxBeak(){const B=OFX_BK[OFX_BEAK]||OFX_BK.A,u=B.u,l=B.l,
   x.restore();x.restore()}
 // ofxCap: a ball cap worn properly (her notes on the Gorra PR and the Gorra con cangrejito): the crown hugs the top of the
 // head (1-2 px of volume above it), its band runs from behind the head to the forehead ABOVE the eye, and the bill sticks out
-// over the beak (clear of the eye and of the beak). C = {top, bot (crown gradient), edge (outline), bill, billDk, btn, deco(clipFn)}
-function ofxCap(C){x.save();x.lineJoin='round';x.lineCap='round';
-  const crown=()=>{x.beginPath();x.moveTo(-.6,-5.2);x.bezierCurveTo(-1.8,-14.2,4,-20.4,10.4,-20.4);x.bezierCurveTo(16.6,-20.4,21.2,-17.6,20.4,-13.7);x.quadraticCurveTo(8.2,-15.9,-.6,-5.2);x.closePath()};
+// over the beak (clear of the eye and of the beak). C = {top, bot (crown gradient), edge (outline), bill, billDk, btn, deco(clipFn), h}
+// (round 2) h: extra crown height (a structured, high-crown cap like the real ones, so the front logo has room above the bill); h=0 is round 1's cap.
+// C.eyes: the stitched eyelets' positions (default: round 1's two)
+function ofxCap(C){const h=C.h||0;x.save();x.lineJoin='round';x.lineCap='round';
+  const crown=()=>{x.beginPath();x.moveTo(-.6,-5.2);x.bezierCurveTo(-1.8,-14.2-h*.5,4,-20.4-h,10.4,-20.4-h);x.bezierCurveTo(16.6,-20.4-h,21.2,-17.6-h*.7,20.4,-13.7);x.quadraticCurveTo(8.2,-15.9,-.6,-5.2);x.closePath()};
   const bill=()=>{x.beginPath();x.moveTo(15.4,-15.3);x.quadraticCurveTo(25,-17.3,31.2,-14.9);x.quadraticCurveTo(32,-13.8,30.8,-13.3);x.quadraticCurveTo(24.6,-13.6,19.6,-12.9);x.quadraticCurveTo(17.2,-13.2,15.4,-15.3);x.closePath()};
-  const g=x.createLinearGradient(4,-21,10,-8);g.addColorStop(0,C.top);g.addColorStop(1,C.bot);x.fillStyle=g;crown();x.fill();
+  const g=x.createLinearGradient(4,-21-h,10,-8);g.addColorStop(0,C.top);g.addColorStop(1,C.bot);x.fillStyle=g;crown();x.fill();
   x.save();crown();x.clip();
-    x.strokeStyle=C.seam;x.lineWidth=.55;x.beginPath();x.moveTo(10.4,-20.3);x.quadraticCurveTo(6,-15,3.2,-8.6);x.moveTo(10.4,-20.3);x.quadraticCurveTo(14.6,-17.4,15.6,-14.6);x.stroke(); // panel seams
+    x.strokeStyle=C.seam;x.lineWidth=.55;x.beginPath();x.moveTo(10.4,-20.3-h);x.quadraticCurveTo(6,-15-h*.5,3.2,-8.6);x.moveTo(10.4,-20.3-h);x.quadraticCurveTo(14.6,-17.4-h*.7,15.6,-14.6);x.stroke(); // panel seams
     x.strokeStyle=C.band;x.lineWidth=1.5;x.beginPath();x.moveTo(-.6,-5.2);x.quadraticCurveTo(8.2,-15.9,20.4,-13.7);x.stroke(); // the band along the bottom edge
-    x.fillStyle='#ffffff38';x.beginPath();x.ellipse(5.6,-16.4,4.6,1.7,-.62,0,7);x.fill(); // shine
+    x.fillStyle='#ffffff38';x.beginPath();x.ellipse(5.6,-16.4-h*.6,4.6,1.7,-.62,0,7);x.fill(); // shine
     if(C.deco)C.deco();
   x.restore();
   x.strokeStyle=C.edge;x.lineWidth=.85;crown();x.stroke();
-  x.fillStyle=C.eye;for(const[a,b]of[[6.4,-17.6],[14.8,-18.2]]){x.beginPath();x.arc(a,b,.45,0,7);x.fill()} // stitched eyelets
-  x.fillStyle=C.btn;x.beginPath();x.ellipse(10.4,-20.5,1.9,.95,0,0,7);x.fill();x.strokeStyle=C.edge;x.lineWidth=.45;x.stroke(); // button
+  x.fillStyle=C.eye;for(const[a,b]of C.eyes||[[6.4,-17.6-h*.8],[14.8,-18.2-h*.8]]){x.beginPath();x.arc(a,b,.45,0,7);x.fill()} // stitched eyelets
+  x.fillStyle=C.btn;x.beginPath();x.ellipse(10.4,-20.5-h,1.9,.95,0,0,7);x.fill();x.strokeStyle=C.edge;x.lineWidth=.45;x.stroke(); // button
   // the bill: top face, then the darker underside edge
   x.fillStyle=C.bill;bill();x.fill();x.save();bill();x.clip();x.fillStyle=C.billDk;x.beginPath();x.moveTo(15,-13.6);x.quadraticCurveTo(24.6,-14.6,32,-14.2);x.lineTo(32,-12);x.lineTo(15,-12);x.closePath();x.fill();
     x.strokeStyle='#ffffff55';x.lineWidth=.4;x.beginPath();x.moveTo(17.4,-15.2);x.quadraticCurveTo(24.8,-16.4,30.2,-14.7);x.stroke();x.restore(); // stitching
@@ -26033,44 +26066,60 @@ function ofxMUcrown(v){x.lineJoin='round';x.lineCap='round';
 // of her beak; a few small blue bubbles rise from the top. Translucent, so her eye and the red of her forehead show through.
 // All but the bubbles is painted once (ofxSpr)
 function marBuceo(dead){x.save();
-  ofxSpr('buceo',-3,-33,28,40,()=>{x.lineCap='round';x.lineJoin='round';
-    // the snorkel: the rigid tube rising behind her head (drawn first: the strap and the clip go over it)
-    const tube=()=>{x.beginPath();x.moveTo(.8,-28.6);x.quadraticCurveTo(1.4,-16,2.6,-8.6);x.quadraticCurveTo(3.4,-1.6,6.6,2.6);x.quadraticCurveTo(11.6,5.2,15.6,1.6);x.lineTo(17.6,-.6)};
-    x.strokeStyle='#123a55';x.lineWidth=3.1;tube();x.stroke();x.strokeStyle='#2f86c0';x.lineWidth=2.1;tube();x.stroke();
-    x.strokeStyle='#8fd0f5';x.lineWidth=.5;x.beginPath();x.moveTo(.2,-27.6);x.quadraticCurveTo(.8,-16,1.9,-9);x.stroke(); // shine
-    // the flexible corrugated part above the purge valve: little rings
-    x.strokeStyle='#123a55';x.lineWidth=.35;for(let k=0;k<5;k++){const q=k/4,px=3+q*3.4,py=-4.6+q*6.6;x.beginPath();x.moveTo(px-1,py+.5);x.lineTo(px+1,py-.5);x.stroke()}
-    // the purge valve: a small dark chamber at the lowest point, with slots
-    x.fillStyle='#24323e';x.beginPath();x.ellipse(9.4,4.2,2.2,1.5,.15,0,7);x.fill();x.strokeStyle='#0e171f';x.lineWidth=.4;x.stroke();
-    x.strokeStyle='#5e6e7c';x.lineWidth=.3;for(const s of[-.9,0,.9]){x.beginPath();x.moveTo(9.4+s,3.4);x.lineTo(9.4+s*1.1,5)}x.stroke();
-    // the mouthpiece in the corner of her beak: a little translucent silicone flange
-    x.fillStyle='#9ad4f2cc';x.beginPath();x.ellipse(18,-1.2,1.3,1.9,-.5,0,7);x.fill();x.strokeStyle='#1d5f8a';x.lineWidth=.45;x.stroke();
-    // the splash guard on top
-    x.fillStyle='#ff9f1c';x.beginPath();x.moveTo(-.9,-27.4);x.lineTo(-.5,-32);x.quadraticCurveTo(1.1,-32.8,2.7,-32);x.lineTo(2.5,-27.4);x.closePath();x.fill();x.strokeStyle='#a85a00';x.lineWidth=.5;x.stroke();
-    x.strokeStyle='#ffd08a';x.lineWidth=.4;x.beginPath();x.moveTo(-.1,-31.2);x.lineTo(.1,-28);x.stroke();
-    // the head strap: split in two round the back of her head, hugging it (clipped to the head)
+  // (round 2, her notes "las caretas no son redondas" and "el tubo es para respirar: tiene que llegar al pico") after her photos of real
+  // masks and snorkels: a real dive mask in profile, NOT round: a flat-topped black frame round a tempered-glass lens over her eye, the
+  // black silicone skirt with the NOSE POCKET bulging forward over the base of her beak, and the strap round the back of her head with
+  // its buckle. The snorkel: a black J tube with a blue stripe clipped to the strap beside her head (behind the eye, never at it), its
+  // dry top above her head, and its lower end curving forward under her cheek to the purge valve and the MOUTHPIECE, which goes into
+  // her beak where the two halves meet (it is for breathing). All but the bubbles is painted once (ofxSpr)
+  ofxSpr('buceo3',-3,-35,30,43,()=>{x.lineCap='round';x.lineJoin='round';
+    // the snorkel tube: up beside the back of her head, down past the ear, under the cheek, forward into the beak
+    const tube=()=>{x.beginPath();x.moveTo(2.4,-29);x.quadraticCurveTo(2.6,-17,3.4,-9);x.quadraticCurveTo(4.4,-.6,9.6,2);x.quadraticCurveTo(14.6,3.6,18.4,.4)};
+    x.strokeStyle='#0c0e12';x.lineWidth=3.1;tube();x.stroke();x.strokeStyle='#2a2e36';x.lineWidth=2.1;tube();x.stroke();
+    x.strokeStyle='#2f86c0';x.lineWidth=.6;x.beginPath();x.moveTo(1.9,-28.4);x.quadraticCurveTo(2.1,-17,2.8,-10);x.stroke(); // the blue stripe
+    x.strokeStyle='#ffffff40';x.lineWidth=.4;x.beginPath();x.moveTo(3,-27.6);x.quadraticCurveTo(3.2,-18,3.8,-12);x.stroke(); // shine
+    // the flexible corrugated part above the purge valve
+    x.strokeStyle='#5e6470';x.lineWidth=.35;for(let k=0;k<6;k++){const q=k/5,px=4+q*4.2,py=-4.4+q*5.6;x.beginPath();x.moveTo(px-1.1,py+.6);x.lineTo(px+1,py-.7);x.stroke()}
+    // the purge valve at the lowest point, with slots
+    x.fillStyle='#1a1d24';x.beginPath();x.ellipse(11.6,2.8,2.1,1.4,.1,0,7);x.fill();x.strokeStyle='#000';x.lineWidth=.4;x.stroke();
+    x.strokeStyle='#5e6e7c';x.lineWidth=.3;x.beginPath();for(const s of[-.8,0,.8]){x.moveTo(11.6+s,2);x.lineTo(11.6+s*1.1,3.6)}x.stroke();
+    // the mouthpiece: a translucent silicone flange whose bite tab goes in between her mandibles
+    x.fillStyle='#2a2e36';x.beginPath();x.roundRect(18,-1.6,2.6,2,.6);x.fill(); // the neck of the mouthpiece
+    x.fillStyle='#9ad4f2d0';x.beginPath();x.ellipse(20.6,-1.6,1.15,2.1,-.25,0,7);x.fill();x.strokeStyle='#1d5f8a';x.lineWidth=.45;x.stroke();
+    x.fillStyle='#6fb8de';x.beginPath();x.roundRect(21,-2.9,2.6,1.2,.5);x.fill(); // the bite tab, into the beak
+    // the dry top above her head
+    x.fillStyle='#14161c';x.beginPath();x.moveTo(.6,-28.6);x.lineTo(.4,-32.6);x.quadraticCurveTo(2.6,-34.2,4.6,-32.6);x.lineTo(4.4,-28.6);x.closePath();x.fill();x.strokeStyle='#000';x.lineWidth=.4;x.stroke();
+    x.fillStyle='#2f86c0';x.fillRect(.8,-30.4,3.4,.6);
+    // the head strap round the back of her head (clipped to the head), split in two
     x.save();x.beginPath();x.arc(11,-7,11.45,0,7);x.clip();
-    const strap=(y0,y1,y2)=>{x.beginPath();x.moveTo(8.6,y0);x.quadraticCurveTo(3.6,y1,-1.2,y2)};
-    for(const[a,b,c]of[[-10.6,-12.4,-11.4],[-7.4,-6.6,-4.4]]){x.strokeStyle='#14303f';x.lineWidth=2;strap(a,b,c);x.stroke();x.strokeStyle='#2c6d96';x.lineWidth=1.1;strap(a,b,c);x.stroke()}
+    const strap=(y0,y1,y2)=>{x.beginPath();x.moveTo(8.8,y0);x.quadraticCurveTo(3.6,y1,-1.2,y2)};
+    for(const[a,b,c]of[[-11.6,-13.4,-12.2],[-6.6,-6,-3.8]]){x.strokeStyle='#0c0e12';x.lineWidth=2;strap(a,b,c);x.stroke();x.strokeStyle='#30343e';x.lineWidth=1;strap(a,b,c);x.stroke()}
     x.restore();
     // the keeper clip that holds the snorkel on the strap
-    x.fillStyle='#e8eef4';x.strokeStyle='#56636e';x.lineWidth=.4;x.beginPath();x.roundRect(1.2,-12.4,2.9,2.4,.7);x.fill();x.stroke();
-    // the mask: silicone skirt (translucent) over the eye and the base of the beak
-    const skirt=()=>{x.beginPath();x.moveTo(8.2,-9.6);x.bezierCurveTo(8.2,-15.2,13,-16.2,17,-15.2);x.bezierCurveTo(20.8,-14.4,22.4,-11.6,22.2,-8.6);
-      x.bezierCurveTo(22.4,-6,23,-4,21.4,-2.6);x.bezierCurveTo(19.6,-1.6,17.6,-2.6,16.4,-2.2);x.bezierCurveTo(12.6,-1,8.2,-3,8.2,-9.6);x.closePath()};
-    x.fillStyle='#5fb8e866';skirt();x.ellipse(14.4,-8.6,5.9,5.7,0,0,7);x.fill('evenodd'); // the skirt round the lens only, the eye stays clearx.strokeStyle='#1d5f8a';x.lineWidth=.8;skirt();x.stroke();
-    x.strokeStyle='#ffffff66';x.lineWidth=.5;x.beginPath();x.moveTo(20.6,-5.6);x.quadraticCurveTo(21.6,-4.2,20.6,-3.2);x.stroke(); // the nose pocket's sheen
-    // the hard frame and the tempered-glass lens
-    const lens=()=>{x.beginPath();x.ellipse(14.4,-8.6,5.9,5.7,0,0,7)};
-    x.strokeStyle='#14303f';x.lineWidth=2;lens();x.stroke();x.strokeStyle='#2f86c0';x.lineWidth=1.1;lens();x.stroke();
-    x.fillStyle='#e8f8ff1a';lens();x.fill();
-    x.save();lens();x.clip();x.strokeStyle='#ffffffb0';x.lineWidth=1;x.beginPath();x.moveTo(10.6,-6.2);x.lineTo(13.6,-13.4);x.stroke();
-      x.lineWidth=.5;x.beginPath();x.moveTo(12.6,-4.4);x.lineTo(15.8,-12.6);x.stroke();x.restore();
+    x.fillStyle='#e8eef4';x.strokeStyle='#56636e';x.lineWidth=.4;x.beginPath();x.roundRect(1.8,-13.6,3,2.4,.7);x.fill();x.stroke();
+    // the mask in profile: the black silicone skirt (flat top, nose pocket bulging forward-down over the base of the beak)
+    const skirt=()=>{x.beginPath();x.moveTo(8,-13.6);x.quadraticCurveTo(8,-15.2,9.8,-15.3);x.lineTo(19.2,-15.5);x.quadraticCurveTo(21.4,-15.4,21.8,-13.2);
+      x.lineTo(22.2,-10.6);x.quadraticCurveTo(24.4,-9.6,24.2,-6.4);x.quadraticCurveTo(23.8,-3.6,21.4,-3.4);x.quadraticCurveTo(19.4,-3.4,18.6,-2.6);
+      x.quadraticCurveTo(13.4,-1.2,9.4,-2.4);x.quadraticCurveTo(8,-3,8,-4.6);x.closePath()};
+    x.fillStyle='#16181e';skirt();x.fill();x.strokeStyle='#000';x.lineWidth=.6;skirt();x.stroke();
+    x.fillStyle='#ffffff26';x.beginPath();x.ellipse(22.4,-7,.7,1.9,0,0,7);x.fill(); // the nose pocket's sheen
+    // the hard frame (flat top, rounded corners, slightly narrower at the bottom) and the tempered-glass lens over her eye
+    // (the lens is the shape of a real one: flat top, its lower front corner cut on the diagonal toward the nose pocket)
+    const lens=()=>{x.beginPath();x.moveTo(9.4,-12.8);x.quadraticCurveTo(9.4,-14,10.6,-14);x.lineTo(18.8,-14.1);x.quadraticCurveTo(20.2,-14.1,20.3,-12.6);
+      x.lineTo(20.2,-9.6);x.quadraticCurveTo(20.1,-8.6,19.5,-7.9);x.lineTo(17.2,-4.8);x.quadraticCurveTo(16.6,-4,15.4,-3.8);x.quadraticCurveTo(13,-3.4,10.8,-3.9);x.quadraticCurveTo(9.4,-4.2,9.4,-5.6);x.closePath()};
+    x.save();lens();x.clip();
+      // the lens is CLEAR glass: the skirt is cut out here so her real eye shows through, with a light-blue tint and a soft top highlight
+      x.clearRect(8,-16,14,14);x.fillStyle='#b8e4fa26';x.fillRect(8,-16,14,14);
+      const lg=x.createLinearGradient(0,-14,0,-10.5);lg.addColorStop(0,'#ffffff50');lg.addColorStop(1,'#ffffff00');x.fillStyle=lg;x.fillRect(8,-16,14,5);
+    x.restore();
+    x.strokeStyle='#2a2e36';x.lineWidth=1;lens();x.stroke();x.strokeStyle='#4a505c';x.lineWidth=.35;lens();x.stroke();
     // the side buckle where the strap meets the frame
-    x.fillStyle='#24323e';x.beginPath();x.roundRect(7.4,-10.8,2.2,4.4,.8);x.fill();x.fillStyle='#5e6e7c';x.fillRect(8,-9.4,1,1.6);
+    x.fillStyle='#24323e';x.beginPath();x.roundRect(7,-11.6,2.4,4.8,.8);x.fill();x.fillStyle='#5e6e7c';x.fillRect(7.7,-10.2,1,1.8);
   });
-  // small blue bubbles rising from the snorkel
-  for(let k=0;k<3;k++){const ph=dead?(.25+k*.3):((t/70+k/3)%1),by=-33-ph*12,bx=1+Math.sin(ph*9+k*2)*1.4,r=.7+k*.25+ph*.5;
+  // her own eye (drawn before the outfit) shows through the clear lens; two glints on the glass
+  x.strokeStyle='#ffffff80';x.lineWidth=.6;x.beginPath();x.moveTo(11,-5.4);x.lineTo(13.6,-13.2);x.moveTo(13.2,-4.6);x.lineTo(15.4,-10.4);x.stroke(); // the glare on the glass
+  // small blue bubbles rising from the snorkel's top
+  for(let k=0;k<3;k++){const ph=dead?(.25+k*.3):((t/70+k/3)%1),by=-35-ph*12,bx=2.5+Math.sin(ph*9+k*2)*1.4,r=.7+k*.25+ph*.5;
     x.globalAlpha=dead?.8:1-ph*.6;x.fillStyle='#9ad8f8aa';x.strokeStyle='#3a8cc8';x.lineWidth=.45;x.beginPath();x.arc(bx,by,r,0,7);x.fill();x.stroke();
     x.fillStyle='#ffffffcc';x.beginPath();x.arc(bx-r*.35,by-r*.35,r*.28,0,7);x.fill()}
   x.globalAlpha=1;x.restore()}
@@ -26208,7 +26257,7 @@ function renderBoard(){rows=dedupe(rows);LBL.classList.toggle('one',rows.length<
   a.textContent=(['🥇','🥈','🥉'][i]||(i+1)+'.')+' '+(String(r.name||'').slice(0,16)||'Cotorra');b.textContent=String(+r.best||0);li.append(a,b);if(r.id===me)li.className='me';return li}));
   if(!rows.length)LBN.textContent=period==='week'?'New week (it starts Monday). Tap All time to see everyone.':'No scores yet. Be the first!';
   else if(me&&!rows.slice(0,10).some(r=>r.id===me)&&myBest)LBN.textContent='Your best: '+myBest;
-  else if(LBN.dataset.err!=='1')LBN.textContent='';}
+  else if(LBN.dataset.err!=='1')LBN.textContent='';try{ch_sheets();ch_lb()}catch(e){}}
 function askName(){NF.hidden=false;NI.value=nick;}
 async function save(sc){if((!db&&!sb)||!me||!nick)return;const v=Math.max(sc|0,myBest);if(v<1)return;
   if(sb){try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:sbH,body:JSON.stringify(mode==='medium'?{p_player:pid,p_name:nick,p_best:v}:{p_player:pid,p_name:nick,p_best:v,p_mode:mode})});if(!r.ok)throw 0;myBest=v;LBN.dataset.err=''}
@@ -26232,7 +26281,7 @@ NF.addEventListener('submit',async e=>{e.preventDefault();const v=NI.value.trim(
   NF.hidden=true;RN.hidden=false;NI.blur();if(sb)sbProgLoad();if(sb&&Math.max(best,myBest)<1)sbLoad();save(Math.max(best,myBest))});
 NF.addEventListener('pointerdown',e=>e.stopPropagation());
 // the start card shrinks its text a little when it would not fit (small phones, Safari bars, a full top 10)
-{const CD=document.getElementById('card');let qd=0;const fitCard=()=>{qd=0;if(ov.classList.contains('off'))return;CD.style.fontSize='';let fs=parseFloat(getComputedStyle(CD).fontSize);const room=ov.clientHeight*.92-16;while(CD.scrollHeight>room&&fs>9.5){fs-=.5;CD.style.fontSize=fs+'px'}CD.classList.toggle('scr',CD.scrollHeight>room+1)};
+{const CD=document.getElementById('card');let qd=0;const fitCard=()=>{qd=0;if(ov.classList.contains('off'))return;CD.style.fontSize='';try{ch_tight()}catch(e){}let fs=parseFloat(getComputedStyle(CD).fontSize);const room=ov.clientHeight*.92-16;while(CD.scrollHeight>room&&fs>9.5&&!window.CH_NOSHRINK){fs-=.5;CD.style.fontSize=fs+'px'}CD.classList.toggle('scr',CD.scrollHeight>room+1||CD.scrollHeight>CD.clientHeight+1)};
   const q=()=>{if(!qd){qd=1;requestAnimationFrame(fitCard)}};new MutationObserver(q).observe(CD,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','class']});new MutationObserver(q).observe(ov,{attributes:true,attributeFilter:['class']});new ResizeObserver(q).observe(ov);addEventListener('resize',q);q()}
 RN.addEventListener('click',()=>{RN.hidden=true;askName();NI.focus()});
 (async()=>{try{
@@ -26249,7 +26298,7 @@ function watchDb(){if(!db)return;try{if(typeof unsub==='function')unsub()}catch(
 // --- level picker
 const OFB=document.getElementById('ofb'),OFN=document.getElementById('ofn');
 function paintOf(){const tb=topBest();let w='none';try{w=localStorage.getItem('cotorraOutfit')||outfit}catch(e){w=outfit}if(w==='pava')w='jibaro';const ww=OUTFITS.find(o=>o.id===w)||OUTFITS[0];outfit=ofOk(ww,tb)?ww.id:'none'
-  OFB.textContent='Outfit: '+OUTFITS.find(o=>o.id===outfit).label+' ›';const nx=OUTFITS.find(o=>!o.how&&!ofOk(o,tb));OFN.textContent=nx?('Next one at '+nx.need+' pts'):'All unlocked!'}
+  OFB.textContent='Outfit: '+OUTFITS.find(o=>o.id===outfit).label+' ›';const nx=OUTFITS.find(o=>!o.how&&!ofOk(o,tb));OFN.textContent=nx?('Next one at '+nx.need+' pts'):'All unlocked!';try{ch_paint()}catch(e){}}
 paintOf();
 OFB.addEventListener('pointerdown',e=>e.stopPropagation());
 const OFS=document.getElementById('ofs'),OFG=document.getElementById('ofg');
@@ -26277,7 +26326,7 @@ LV.addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if
   if(sb)sbLoad();else watchDb();e.target.blur()});
 const PL=document.getElementById('pl');
 const PLB=document.getElementById('plb'),MPS=document.getElementById('mps');
-function paintPl(){for(const b of PL.children)b.setAttribute('aria-pressed',b.dataset.p===place);const cb=PL.querySelector('[data-p="'+place+'"]');PLB.textContent='📍 Mapa: '+(cb?cb.querySelector('b').textContent+' '+cb.dataset.n:'')+' · cambiar ›'}
+function paintPl(){for(const b of PL.children)b.setAttribute('aria-pressed',b.dataset.p===place);const cb=PL.querySelector('[data-p="'+place+'"]');PLB.textContent='📍 Mapa: '+(cb?cb.querySelector('b').textContent+' '+cb.dataset.n:'')+' · cambiar ›';try{ch_pl()}catch(e){}}
 PLB.addEventListener('pointerdown',e=>e.stopPropagation());PLB.addEventListener('click',()=>{if(st==='play')return;MPS.hidden=false;(PL.querySelector('[aria-pressed=true]')||PL.firstElementChild).focus()});
 paintPl();
 PL.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -26335,7 +26384,7 @@ new MutationObserver(folFit).observe(ov,{attributes:true,attributeFilter:['class
 //   4. ret_dest*  mapa destacado que cambia cada 3 días: etiqueta en el mapa, confeti y frase al hacer tu récord ahí
 //   5. ret_pana*  «Reta a un pana»: texto estilo Wordle con el link ?reto=<mapa>-<pts>; quien lo abre ve el reto en el inicio
 //   6. ret_pvp*   pueblo vs pueblo: apagado (RET_PVP=false) hasta que Supabase tenga la tabla (ver SUPABASE_PVP.md). Apagado no llama a nada.
-const RET_PVP=false;
+let RET_PVP=false; // i4_feat() turns it on when Supabase has pueblo_semana (sql_note.md)
 const ret_pvpUI=()=>RET_PVP||!!window.__retPVPui; // __retPVPui: solo pa' las fotos de prueba (enseña el UI, nunca llama al servidor)
 let RET={days:{},cel:'',cub:'',rd:{day:'',done:[0,0,0],best:[0,0,0],games:0,maps:{}},mb:{},pana:null,pueblo:'',alb1:''};
 try{const v=JSON.parse(localStorage.getItem('cotorraRet')||'null');if(v&&typeof v==='object')RET={...RET,...v}}catch(e){}
@@ -26425,8 +26474,8 @@ const ret_panaTxt=()=>'Hice '+score+' en '+ret_mn(place)+' '+ret_em(place)+' en 
 async function ret_retar(){const t=ret_panaTxt()+' '+ret_link();
   try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t);ret_toast('¡Copiado! Pégalo en el chat de tu pana 💬')}catch(e){ret_toast('Copia esto: '+t)}}
-function ret_panaRead(){try{const q=new URLSearchParams(location.search).get('reto');if(!q)return;const m=/^([a-z]+)-(\d{1,3})$/.exec(q);
-  if(m&&MAPS.includes(m[1])&&+m[2]>0){RET.pana={m:m[1],s:+m[2],at:ret_dn(),won:0};ret_save()}
+function ret_panaRead(){try{const q=new URLSearchParams(location.search).get('reto');if(!q)return;const m=/^([a-z]+)-(\d{1,3})(?:-(.{1,48}))?$/.exec(q);
+  if(m&&MAPS.includes(m[1])&&+m[2]>0){RET.pana={m:m[1],s:+m[2],at:ret_dn(),won:0,n:String(m[3]||'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,16)};ret_save()}
   const u=new URL(location.href);u.searchParams.delete('reto');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(e){}}
 function ret_pana(){const p=RET.pana;if(!p||!MAPS.includes(p.m))return null;if(ret_dn()-p.at>3||p.won&&ret_dn()>p.won)return null;return p} // dura 3 días, o hasta mañana si ya le ganaste
 
@@ -26444,7 +26493,7 @@ function ret_start(){try{ret_g={night:0};const T=ret_dn(),d=ret_ds(T),first=!RET
   ret_save();ret_check()}catch(e){}}
 function ret_step(){if(nightW()>.6)ret_g.night=1;if(t%15===0)ret_check()}
 function ret_over(nb){ret_check();const p0=RET.mb[place]||0;if(score>p0)RET.mb[place]=score;let line=null;
-  const P=ret_pana();if(P&&!P.won&&place===P.m&&score>P.s){P.won=ret_dn();line=pickS(['¡Le gané a tu pana! '+P.s+' → '+score+'. Mándale el tuyo 😎','¡Toma! Tu pana hizo '+P.s+' y yo '+score+'. Devuélvele el reto 🥊'])}
+  const P=ret_pana();if(P&&!P.won&&place===P.m&&score>P.s){P.won=ret_dn();line=pickS(['¡Le gané a '+(P.n||'tu pana')+'! '+P.s+' → '+score+'. Mándale el tuyo','¡Toma! '+(P.n||'Tu pana')+' hizo '+P.s+' y yo '+score+'. Te toca devolverle el reto'])}
   else if(place===ret_dest()&&score>=5&&score>p0){line=pickS(['⭐ ¡Mi récord en el mapa destacado! Que suene la plena 🥁🎉','⭐ ¡Récord mío en '+ret_mn(place)+'! Esto va pa\'l periódico 📰','⭐ ¡Mi mejor vuelo en '+ret_mn(place)+'! Confeti pa\' to\' el mundo 🎊']);
     ret_confeti()}
   else if(!nb)line=ret_casi();
@@ -26489,7 +26538,7 @@ function ret_paintSheet(){const R=ret_rd(),L=ret_retos(),r=ret_racha(),dm=ret_de
   const p1=document.createElement('p');p1.textContent=R.done.every(Boolean)?'🎉 ¡Los 3, check! Mañana salen otros.':'Cambian a medianoche (hora de PR) y son los mismos pa\' todo el mundo 🇵🇷';
   const x1=document.createElement('div');x1.className='ret_x';x1.innerHTML='🔥 <b></b> · si faltas un día, Guayaba te lo cubre (uno por semana) 😉';x1.querySelector('b').textContent=r.n?(r.n===1?'1 día':r.n+' días')+' volando':'Juega hoy y empieza tu racha';
   const x2=document.createElement('div');x2.className='ret_x';x2.innerHTML='⭐ <b></b> · haz tu récord ahí pa\' una sorpresita 🎊';x2.querySelector('b').textContent='Mapa destacado: '+ret_em(dm)+' '+ret_mn(dm)+' (hasta el '+ret_wd(ret_destEnd())+')';
-  b.replaceChildren(ul,p1,x1,x2)}
+  b.replaceChildren(ul,p1,x1,x2);try{ch_sheets()}catch(e){}}
 function ret_paintPueblo(){const b=RET_SV.b,p=document.createElement('p'),sel=document.createElement('select');p.textContent='Escoge tu pueblo. Se guarda en este teléfono.';
   sel.setAttribute('aria-label','Tu pueblo');sel.append(new Option('— Escoge —',''),...RET_PUEBLOS.map(n=>new Option(n,n,false,n===RET.pueblo)));
   sel.addEventListener('change',()=>{RET.pueblo=sel.value;ret_save();ret_paint();ret_pvpLoad()});sel.addEventListener('keydown',e=>e.stopPropagation());
@@ -26501,7 +26550,7 @@ function ret_paint(){try{const R=ret_rd(),all=R.done.every(Boolean);RET_RB.repla
   RET_RB.classList.toggle('all',all);RET_RB.setAttribute('aria-label','Retos de hoy: '+R.done.filter(Boolean).length+' de 3');
   const P=ret_pana();RET_PP.hidden=!P;if(P){RET_PP.classList.toggle('won',!!P.won);RET_PP.textContent=P.won?'🏆 ¡Le ganaste a tu pana! ('+P.s+' en '+ret_mn(P.m)+')':'🥊 Tu pana hizo '+P.s+' en '+ret_mn(P.m)+'. ¡A ganarle!'}
   RET_VB.hidden=!ret_pvpUI();if(ret_pvpUI())RET_VB.textContent='📍 '+(RET.pueblo||'Tu pueblo');
-  if(!RET_SR.sh.hidden)ret_paintSheet();if(!RET_SV.sh.hidden)ret_paintPueblo()}catch(e){}}
+  if(!RET_SR.sh.hidden)ret_paintSheet();if(!RET_SV.sh.hidden)ret_paintPueblo()}catch(e){}try{ch_paint()}catch(e){}}
 RET_RB.addEventListener('click',()=>{ret_paintSheet();ret_open(RET_SR,RET_RB)});
 RET_VB.addEventListener('click',()=>{ret_paintPueblo();ret_open(RET_SV,RET_VB)});
 RET_PB.addEventListener('click',()=>{if(st!=='play')ret_retar()});
@@ -26568,8 +26617,8 @@ const DC_SS=ret_sheet('dc_ss','📤 ¿Qué compartimos?');
 function dc_sync(){try{const over=st==='over',rk=!DC_NF.hidden||!DC_LB.hidden;DC_RKB.hidden=!rk;
   DC_CD.classList.toggle('dc_q',!document.getElementById('q').hidden);
   // the name box comes out by itself in the card when it matters: game over without a name yet, or a message about your name
-  const ask=!DC_NF.hidden&&(DC_NF.classList.contains('warn')||over&&!nick);DC_CD.classList.toggle('dc_ask',ask);
-  if(DC_TS.sh.hidden&&ask){if(DC_NF.parentNode!==DC_CD)DC_NFH.after(DC_NF)}else if(DC_NF.parentNode!==DC_TS.b)DC_TS.b.prepend(DC_NF);
+  const ask=!DC_NF.hidden;DC_CD.classList.toggle('dc_ask',ask);
+  try{ch_nfPlace()}catch(e){}
   DC_SB.hidden=DC_SHR.hidden;DC_SB.classList.toggle('nbg',!!(DC_MB&&!DC_MB.hidden&&DC_MB.classList.contains('nbg')))}catch(e){}}
 function dc_show(){dc_sync();if(!DC_SS.sh.hidden&&DC_SB.hidden)DC_SS.sh.hidden=true}
 DC_RKB.addEventListener('click',()=>{if(st==='play')return;ret_open(DC_TS,DC_RKB);dc_sync()});
@@ -26581,12 +26630,520 @@ addEventListener('keydown',e=>{if(e.key==='Escape')for(const S of[DC_SS,DC_TS])i
 new MutationObserver(()=>{if(ov.classList.contains('off')){DC_SS.sh.hidden=true;DC_TS.sh.hidden=true}}).observe(ov,{attributes:true,attributeFilter:['class']});
 // «tap to start» goes in the middle of the game screen (where people tap). The card moves down only as far as it fits.
 function dc_center(){try{if(ov.classList.contains('off'))return;const pt=parseFloat(getComputedStyle(ov).paddingTop)||0,oh=ov.clientHeight,ch=DC_CD.offsetHeight;
-  const hc=DC_HI.getBoundingClientRect(),cc=DC_CD.getBoundingClientRect(),mt0=parseFloat(DC_CD.style.marginTop)||0,y=hc.top-cc.top+hc.height/2;
-  const mt=Math.max(0,Math.min(oh/2-pt-y,oh-2*pt-ch));if(Math.abs(mt-mt0)>.5)DC_CD.style.marginTop=Math.round(mt)+'px'}catch(e){}}
+  const hc=DC_HI.getBoundingClientRect(),cc=DC_CD.getBoundingClientRect(),mt0=parseFloat(DC_CD.style.marginTop)||0,y=hc.top-cc.top+DC_CD.scrollTop+hc.height/2;
+  const mt=Math.max(0,window.CH_NOSHRINK?Math.min(oh/2-pt-y,oh-2*pt-120):Math.min(oh/2-pt-y,oh-2*pt-ch));if(Math.abs(mt-mt0)>(window.CH_NOSHRINK?1.5:.5)){DC_CD.style.marginTop=Math.round(mt)+'px';DC_CD.style.setProperty('--ch-mt',Math.round(mt)+'px')}if(window.CH_NOSHRINK)DC_CD.classList.toggle('scr',DC_CD.scrollHeight>ov.clientHeight*.92-15||DC_CD.scrollHeight>DC_CD.clientHeight+1)}catch(e){}}
 {let q=0;const f=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;dc_center()})}};new ResizeObserver(f).observe(DC_CD);new ResizeObserver(f).observe(ov);
   new MutationObserver(f).observe(ov,{attributes:true,attributeFilter:['class']});new MutationObserver(f).observe(DC_CD,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']})}
 ret_paint();dc_sync();dc_center();
 window.__dc={sync:dc_sync,top:DC_TS}; // pa' las pruebas
+// ══ ch_: los chips del inicio con iconos dibujaos (24 dic 2026, «the outfit stuff doesn't look good», «el leaderboard needs to be visible», «the streak thing is not obvious», «real games don't use apple emojis»).
+//   - un solo estilo pa' todos los chips (verde oscuro y oro, como la tarjeta), cada uno con su icono, una palabrita y el valor. Nada de colores pastel.
+//   - la racha y los retos dicen lo que son en palabras («2 días seguidos», «Retos de hoy 1/3»), con una pista chiquita cuando aplica.
+//   - el outfit sale con Guayaba puesta con su outfit (dibujada con el mismo código del juego) y el nombre completo.
+//   - el leaderboard se ve en el inicio: los 3 primeros, tu puesto y «Ver todo ›» (abre la misma hojita de antes, con All time / This week y el nombre).
+//   - los iconos (llama, diana, álbum, pin, medallas, puntitos de check) son SVG en el estilo del juego: plano, degradado suave, borde más oscuro.
+//   Variante: F. Todos los botones de antes siguen ahí, con su mismo código; esto solo cambia lo que llevan adentro.
+const CH_V='F';
+{const s=document.createElement('style');s.textContent="#dc_rkb,#rename{display:none!important}#card{gap:.26em;padding:.7em .95em .72em}#lv{padding:0}#card #of{display:grid;gap:.3em;align-items:stretch}#card #of>button{font:600 1em Fredoka,sans-serif;color:var(--ink);white-space:normal;overflow:visible;text-overflow:clip;min-width:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}#card #of>button:active,#ch_lt:active,#ch_vt:active,#ch_pe:active{transform:translateY(1px)}.ch_ic{display:block}.ch_tx{display:flex;flex-direction:column;min-width:0;line-height:1.12}.ch_tx small{font-size:.7em;font-weight:600;color:#ffe08a;letter-spacing:.01em}.ch_tx b{font-size:.88em;font-weight:700;color:#fff6e0;text-wrap:balance}.ch_tx em{font-style:normal;font-size:.68em;font-weight:500;color:#fff6e0;opacity:.78;text-wrap:balance}.ch_ds{display:inline-flex;gap:.1em;margin-right:.15em}.ch_d{width:1.1em;height:1.1em;display:inline-block}.ch_h2 .ch_d{width:1.05em;height:1.05em}.ch_of{opacity:.7;font-weight:600}.ch_bd{display:block}.ch_bg{position:absolute;right:-.35em;top:-.35em;min-width:1.45em;height:1.45em;padding:0 .3em;box-sizing:border-box;border-radius:999px;background:#e8343a;color:#fff;font:700 .68em/1.45em Fredoka,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #0c3b2c}#card #of>#ret_rb{grid-column:1/-1;order:-1;display:flex;flex-direction:column;align-items:stretch;gap:.12em;text-align:left;padding:.3em .6em .32em;min-height:44px}.ch_h1{display:flex;align-items:center;gap:.3em}.ch_h1 small{font-size:.7em;font-weight:700;color:var(--sun);letter-spacing:.05em;text-transform:uppercase}.ch_h1 .ch_hi{width:1.25em;height:1.25em;margin:0}.ch_pg{margin-left:auto;font-size:.7em;font-weight:700;color:#3a2600;background:var(--sun);border-radius:999px;padding:.08em .6em;display:inline-flex;align-items:center;gap:.25em}.ch_pg .ch_li{width:1.1em;height:1.1em;margin:0}.ch_rt{font-size:.86em;font-weight:700;line-height:1.15;color:#fff6e0;text-wrap:balance}.ch_h2{display:flex;align-items:center;justify-content:space-between;column-gap:.5em;row-gap:.1em;font-size:.72em;flex-wrap:wrap;border-top:1px solid #ffc23d38;padding-top:.22em}.ch_r3,.ch_rc{display:inline-flex;align-items:center;gap:.25em}.ch_r3{white-space:nowrap}.ch_r3>b{color:var(--sun)}.ch_rc .ch_hi{width:1.3em;height:1.3em;margin:0;flex:none}.ch_rc b{color:#fff6e0}.ch_rc em{font-style:normal;opacity:.8;white-space:nowrap}.ch_vr{color:var(--sun);font-weight:700}#ch_lb{pointer-events:auto;display:grid;gap:.1em;box-sizing:border-box;width:100%;background:#0000002e;border:1.5px solid #ffc23d59;border-radius:.95em;padding:.3em .3em 0 .35em}#ch_lb[hidden]{display:none!important}#ch_lt{font:600 1em Fredoka,sans-serif;color:var(--ink);background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;pointer-events:auto;-webkit-tap-highlight-color:transparent}#ch_lt ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25em}#ch_lt li{display:flex;align-items:center;gap:.2em;font-size:.8em;min-width:0;background:#ffffff12;border-radius:.6em;padding:.2em .3em .2em .15em}#ch_lt li .ch_md{width:1.55em;height:1.55em;flex:none}.ch_pd{display:flex;flex-direction:column;min-width:0;line-height:1.1}.ch_nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ch_lt li b{color:var(--sun);font-weight:700;font-size:.9em}#ch_lt li.me{box-shadow:inset 0 0 0 1.5px var(--sun)}#ch_lt li.ch_e{grid-column:1/-1;justify-content:center;background:none;opacity:.75;min-height:2em}#ch_ly{display:flex;align-items:center;gap:.1em;font-size:.8em;min-height:34px}#ch_ly[hidden]{display:none}#ch_ly>span{flex:1;min-width:0;padding-left:.25em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.95}#ch_ly>span b{color:var(--sun)}#ch_pe{flex:none;width:44px;height:44px;margin:-5px 0;border:0;background:none;display:grid;place-items:center;cursor:pointer;pointer-events:auto;padding:0;-webkit-tap-highlight-color:transparent}#ch_pe .ch_ic{width:28px;height:28px;padding:5px;box-sizing:border-box;border-radius:50%;background:#ffffff17}#ch_pe[hidden]{display:none}#ch_vt{flex:none;min-height:44px;margin:-5px 0;font:700 1em Fredoka,sans-serif;color:var(--sun);background:none;border:0;padding:0 .45em;cursor:pointer;pointer-events:auto;white-space:nowrap;-webkit-tap-highlight-color:transparent}#ch_lb button:focus-visible,#ch_ra:focus-visible,#ch_gr:focus-visible{outline:3px solid #fff;outline-offset:2px}#card #nf{font-size:.85em;margin:.1em 0 .25em;padding:0 .1em}#card #nf:not(.warn)>label{display:none}#card #cod{display:none!important}#card #nf>div{gap:.35em}#card #nf input{flex:1 1 auto;width:auto;min-width:0}#ch_ps #nf:not(.warn)>label{display:none}#ch_ps #nf{display:grid!important;font-size:1em;margin:.2em 0 0;text-align:left}#ch_ps #nf>div{justify-content:flex-start}#ch_ps #cod{margin-top:.5em;text-align:left}#ch_ps #cod summary{font-weight:700;color:var(--sun)}.ch_pn{font-size:.95em!important;opacity:1!important;margin:.2em 0 .6em!important}.ch_pn b{color:var(--sun)}#card.dc_q #s{display:block;font-size:.72em;padding:.25em .65em}.ch_hw{display:flex;align-items:center;gap:6px}#ch_gr{position:relative;flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--sun);background:#1d5a43;display:grid;place-items:center;padding:0;cursor:pointer;box-sizing:border-box}#ch_gr::after{content:\"\";position:absolute;inset:-5px}#ch_gr .ch_ic{width:22px;height:22px}#plb{display:inline-flex;align-items:center;justify-content:center;gap:.3em}#plb .ch_pi{width:1.35em;height:1.35em;flex:none}.ch_hi{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em}#oft .ch_hb{display:inline-block;width:1.9em;height:auto;vertical-align:-.45em;margin:-.3em .25em -.2em 0}.ch_li{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:.2em}.ret_l li>b .ch_li{width:1.05em;height:1.05em;margin:0}#lbl li .ch_li{width:1.15em;height:1.15em;margin-right:.15em}.ch_bi{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:.3em}#card #of>button{display:flex;align-items:center;gap:.5em;text-align:left;justify-content:flex-start;background:linear-gradient(#155a42,#0f4532);border:1.5px solid #ffc23dc4;border-radius:.95em;padding:.3em .55em;min-height:3.05em;box-shadow:inset 0 1px 0 #ffffff1f,0 2px 0 #00000059}#card #of>button[hidden]{display:none}#card{padding:.62em;gap:.16em}#card #of{grid-template-columns:minmax(0,1fr);gap:.16em}#card .fact{padding:.16em .7em}#card .hint{padding:.18em 1.2em;margin:0;position:relative;pointer-events:auto;cursor:pointer}#card .hint::after{content:\"\";position:absolute;left:0;right:0;top:100%;height:1.15em}#card>#s,#card>#m,#card>#q{margin:0}#card #nf{margin:0 0 .3em}#card #of>#ret_rb{padding:.18em .6em .2em;gap:.04em}.ch_h2{padding-top:.18em}.ch_pd{flex-direction:row;align-items:baseline;gap:.25em;flex:1;min-width:0}.ch_nm{flex:1}#ch_lt li{padding:.25em .35em .25em .2em}#ch_lt li .ch_md{width:1.35em;height:1.35em}#card #of>#ofb,#card #of>#albb{min-height:44px;padding:.28em .45em .28em .55em;gap:.55em}#of .ch_iw{flex:none;width:2.4em;height:2.2em;display:grid;place-items:center;position:relative}#of .ch_iw .ch_ic{width:1.9em;height:1.9em}#ofb .ch_bd{width:2.6em}#of .ch_tx{flex:1}#of .ch_tx b{font-size:.9em}#of .ch_tx small{font-size:.7em}#of .ch_go{flex:none;font-size:.76em;font-weight:700;color:#3a2600;background:var(--sun);border-radius:999px;padding:.32em 0;width:5.9em;text-align:center;box-sizing:border-box;box-shadow:0 2px 0 #b07a10}#ch_lb{border:1.5px solid #ffc23dc4;background:linear-gradient(#155a42,#0f4532);border-radius:.95em;box-shadow:inset 0 1px 0 #ffffff1f,0 2px 0 #00000059;padding:.3em .3em 0 .3em}#of[data-two]{grid-template-columns:repeat(2,minmax(0,1fr))!important}#of[data-two]>#ret_rb{grid-column:1/-1}#of[data-two] .ch_go{display:none}#of[data-two]>#ofb,#of[data-two]>#albb{padding:.28em .45em}#of[data-two] .ch_tx b{font-size:.86em}#of[data-two] #albb .ch_tx b>.ch_of:last-child{display:none}#of[data-two] #albb .ch_tx b{white-space:nowrap}#card{max-height:calc(100% - var(--ch-mt,0px))}#ch_lb{display:flex;flex-direction:column;gap:0;padding:.24em .4em .26em}#ch_lh{display:flex;align-items:center;gap:.22em;padding:0 .05em .15em;margin-bottom:.08em;border-bottom:1px solid #ffc23d38}.ch_tri{width:1.25em;height:1.25em;flex:none}.ch_ltt{flex:1;min-width:0;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch_ltt b{font-size:.84em;color:var(--sun)}.ch_tg{display:flex;flex:none;background:#00000047;border-radius:999px;padding:2px}.ch_tg[hidden]{display:none}.ch_tg button{position:relative;font:600 .66em Fredoka,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;padding:.28em .48em;cursor:pointer;pointer-events:auto;white-space:nowrap}.ch_tg button::after{content:\"\";position:absolute;left:-1px;right:-1px;top:-5px;bottom:-17px}.ch_tg button[aria-pressed=true]{background:var(--sun);color:#3a2600;font-weight:700}#ch_lt{display:block;width:100%}#ch_lt ol{display:flex;flex-direction:column;gap:0}#ch_lt li{display:flex;align-items:center;gap:.45em;font-size:.82em;padding:.12em .4em .12em .2em;border-radius:.5em;background:none;min-width:0}#ch_lt li:nth-child(even){background:#ffffff0f}#ch_lt li.me{box-shadow:inset 0 0 0 1.5px #ffc23d99}.ch_rk{flex:none;width:1.6em;display:grid;place-items:center;font-weight:700;font-size:.95em;color:#ffe08a;font-variant-numeric:tabular-nums}.ch_rk .ch_md{width:1.25em;height:1.25em}.ch_av{flex:none;width:1.35em;height:1.35em}#ch_lb .ch_nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}#ch_lt li b,#ch_ly b{flex:none;min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums;color:var(--sun);font-weight:700}#ch_ly{display:flex;align-items:center;gap:.45em;font-size:.82em;min-height:0;margin:.18em 0 0;padding:.04em .2em;border-radius:.6em;background:linear-gradient(#ffd766,#ffc23d);color:#3a2600;box-shadow:0 2px 0 #b07a10}#ch_lb{text-align:left}#ch_ly>span{display:contents}#ch_ly .ch_rk,#ch_ly b,#ch_ly>span b{color:#3a2600}#ch_ly .ch_nm{font-weight:700}#ch_pe{position:relative;flex:none;width:26px;height:26px;margin:0}#ch_pe::after{content:\"\";position:absolute;inset:-9px}#ch_pe .ch_ic{width:22px;height:22px;padding:3px;background:#0c3b2c26}#ch_lh #ch_vt{flex:none;position:relative;min-height:0;margin:0;padding:.28em 0 .28em .3em;font-size:.68em;background:none;box-shadow:none;border:0;color:var(--sun);font-weight:700;white-space:nowrap}#ch_vt::after{content:\"\";position:absolute;left:-4px;right:-4px;top:-5px;bottom:-17px}#ch_lb>#nf{margin:.18em 0 0}.ch_hl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:0 1 auto;align-self:flex-start}.ch_hl #fol{position:static;flex:none}.ch_hl #folt{position:static;max-width:100%;flex:none}.ch_hl:has(#folt:not([hidden])) #fol{display:none}.ch_h2{border-top:1px solid #ffc23d38}.ch_h3{display:flex;align-items:center;gap:.25em;font-size:.72em;line-height:1.2}.ch_h3 .ch_hi{width:1.3em;height:1.3em;margin:0;flex:none}.ch_h3 b{color:#fff6e0}.ch_h3 em{font-style:normal;opacity:.8}";document.head.append(s)}
+// the icon kit: one hidden sprite, every icon is <use href="#ch_…">
+{const d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+ d.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>'+
+  '<linearGradient id="chg_fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e8343a"/></linearGradient>'+
+  '<linearGradient id="chg_rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b62"/><stop offset="1" stop-color="#d42a30"/></linearGradient>'+
+  '<linearGradient id="chg_bk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc987"/><stop offset="1" stop-color="#14734f"/></linearGradient>'+
+  '<linearGradient id="chg_au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#ffc23d"/><stop offset="1" stop-color="#d8901a"/></linearGradient>'+
+  '<linearGradient id="chg_ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d3dbe3"/><stop offset="1" stop-color="#9aa6b2"/></linearGradient>'+
+  '<linearGradient id="chg_cu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2a6"/><stop offset=".5" stop-color="#e59a5a"/><stop offset="1" stop-color="#b5652c"/></linearGradient>'+
+  '<linearGradient id="chg_ok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fdc8c"/><stop offset="1" stop-color="#239a52"/></linearGradient>'+
+  '<linearGradient id="chg_gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe08a"/><stop offset="1" stop-color="#1f9a4a"/></linearGradient>'+
+  // racha: a flame with a flamboyán flower in its heart
+  '<symbol id="chi_fl" viewBox="0 0 24 24"><path d="M12.4 1.8c.5 3.3 3.4 4.9 4.9 7.6 1.7 3.1 1.3 6.9-1.3 9.2-1.7 1.6-3.8 2.2-5.7 1.9-3.8-.5-6.3-3.6-6.1-7.4.1-2.3 1.4-4.2 2.8-5.4.1 1.7.8 2.9 2 3.6-.4-3.6 1.2-7 3.4-9.5z" fill="url(#chg_fl)" stroke="#8f1d12" stroke-width="1.3" stroke-linejoin="round"/>'+
+   '<path d="M7.6 10.4c.3 1 .9 1.7 1.6 2.1" fill="none" stroke="#fff3b0" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>'+
+   '<g transform="translate(12 15.2)"><g fill="#e8343a" stroke="#8f1d12" stroke-width=".7"><ellipse rx="1.7" ry="2.5" transform="rotate(0) translate(0 -2.4)"/><ellipse rx="1.7" ry="2.5" transform="rotate(72) translate(0 -2.4)"/><ellipse rx="1.7" ry="2.5" transform="rotate(144) translate(0 -2.4)"/><ellipse rx="1.7" ry="2.5" transform="rotate(216) translate(0 -2.4)"/></g>'+
+   '<ellipse rx="1.7" ry="2.5" transform="rotate(288) translate(0 -2.4)" fill="#fff3d6" stroke="#8f1d12" stroke-width=".7"/><circle r="1.1" fill="#ffd23f" stroke="#8f1d12" stroke-width=".5"/></g></symbol>'+
+  // retos: a target with a little feather dart
+  '<symbol id="chi_tg" viewBox="0 0 24 24"><circle cx="11" cy="13" r="9.6" fill="#fff6e0" stroke="#7a1c16" stroke-width="1.3"/><circle cx="11" cy="13" r="7.1" fill="url(#chg_rd)"/><circle cx="11" cy="13" r="4.6" fill="#fff6e0"/><circle cx="11" cy="13" r="2.3" fill="url(#chg_rd)"/>'+
+   '<path d="M11 13 19.6 4.4" stroke="#7a4a12" stroke-width="1.4" stroke-linecap="round"/><path d="M19 5l2.6-1.2-.8 2.8zM18 3.2l1.6 1.8M20.8 6l-1.8-1.6" fill="#3fbf6a" stroke="#1d6b36" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/></symbol>'+
+  // álbum: a green sticker book with a gold star and a red ribbon
+  '<symbol id="chi_bk" viewBox="0 0 24 24"><path d="M6 2.8h12.6a1.6 1.6 0 0 1 1.6 1.6v15.8H6.4a2.6 2.6 0 0 1-2.6-2.6V5a2.2 2.2 0 0 1 2.2-2.2z" fill="url(#chg_bk)" stroke="#0a3a28" stroke-width="1.3" stroke-linejoin="round"/>'+
+   '<path d="M3.8 17.6a2.6 2.6 0 0 1 2.6-2.6h13.8v5.2H6.4a2.6 2.6 0 0 1-2.6-2.6z" fill="#fff6e0" stroke="#0a3a28" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.4 17.1h12.2M6.4 18.7h12.2" stroke="#c9b98f" stroke-width=".6"/>'+
+   '<path d="M12.6 5.4l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="url(#chg_au)" stroke="#8a5a00" stroke-width=".9" stroke-linejoin="round"/>'+
+   '<path d="M7 15v7l1.3-1.2 1.3 1.2v-7" fill="#e8343a" stroke="#8f1d12" stroke-width=".9" stroke-linejoin="round"/></symbol>'+
+  // mapa: a red pin
+  '<symbol id="chi_pn" viewBox="0 0 24 24"><ellipse cx="12" cy="21.4" rx="4.2" ry="1.3" fill="#0006"/><path d="M12 21C8.3 16.6 5.4 13.3 5.4 9.4a6.6 6.6 0 0 1 13.2 0c0 3.9-2.9 7.2-6.6 11.6z" fill="url(#chg_rd)" stroke="#6e0f14" stroke-width="1.3" stroke-linejoin="round"/>'+
+   '<circle cx="12" cy="9.3" r="2.6" fill="#fff6e0" stroke="#6e0f14" stroke-width=".9"/><path d="M8 6.8a4.8 4.8 0 0 1 2.4-2" stroke="#ffd0cc" stroke-width="1.1" stroke-linecap="round" fill="none"/></symbol>'+
+  // star (mapa destacado)
+  '<symbol id="chi_st" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" fill="url(#chg_au)" stroke="#8a5a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.2 8.9l1.1-2.2" stroke="#fffbe0" stroke-width="1.1" stroke-linecap="round"/></symbol>'+
+  // medals: a PR-ribbon and a disc with a little cotorra feather
+  [['au','#8a5a00'],['ag','#56626e'],['cu','#6b3412']].map(([k,o])=>'<symbol id="chi_m'+k+'" viewBox="0 0 24 24"><path d="M7.2 1.8h3.6l2.4 7.4H9.6z" fill="#e8343a" stroke="#7a1c16" stroke-width="1" stroke-linejoin="round"/><path d="M16.8 1.8h-3.6l-2.4 7.4h3.6z" fill="#6cc0ee" stroke="#1f5f86" stroke-width="1" stroke-linejoin="round"/>'+
+   '<circle cx="12" cy="15" r="7.2" fill="url(#chg_'+k+')" stroke="'+o+'" stroke-width="1.3"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="'+o+'" stroke-width=".7" opacity=".55"/>'+
+   '<path d="M9.4 18.4c.6-3.4 2.4-5.6 5.4-6.6-.4 3.2-2.4 5.6-5.4 6.6z" fill="url(#chg_gn)" stroke="#145a2c" stroke-width=".8" stroke-linejoin="round"/><path d="M14.8 11.8l-.9 1.5" stroke="#e8343a" stroke-width="1.3" stroke-linecap="round"/><path d="M9.4 18.4l3.6-4.4" stroke="#145a2c" stroke-width=".6"/></symbol>').join('')+
+  // the check dots
+  '<symbol id="chi_ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" fill="url(#chg_ok)" stroke="#0e5a2e" stroke-width="1.6"/><path d="M7.4 12.4l3.1 3 6.1-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>'+
+  '<symbol id="chi_c0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#00000040" stroke="#ffc23d" stroke-width="1.8" opacity=".75"/><circle cx="12" cy="12" r="3" fill="#ffc23d" opacity=".25"/></symbol>'+
+  // perfil: a gold gear; editar: a little pencil
+  '<symbol id="chi_gr" viewBox="0 0 24 24"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z" fill="url(#chg_au)" stroke="#7a4a00" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.6" fill="#0c3b2c" stroke="#7a4a00" stroke-width="1.1"/><circle cx="12" cy="12" r="1.3" fill="#ffc23d"/></symbol>'+
+  '<symbol id="chi_pc" viewBox="0 0 24 24"><path d="M15.6 3.6l4.8 4.8L9 19.8l-5.6.8.8-5.6z" fill="url(#chg_au)" stroke="#7a4a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M15.6 3.6l1.7-1.7a1.6 1.6 0 0 1 2.2 0l2.6 2.6a1.6 1.6 0 0 1 0 2.2l-1.7 1.7z" fill="#ff8fc0" stroke="#7a1c46" stroke-width="1.2" stroke-linejoin="round"/><path d="M4.2 15l4.8 4.8-5.6.8z" fill="#fff0c8" stroke="#7a4a00" stroke-width="1.1" stroke-linejoin="round"/><path d="M3.6 19.4l.4-1.6 1.2 1.2z" fill="#3a2600"/></symbol>'+
+  // share, photo, reta a un pana (a boxing glove) and the mapa (a folded map), for the game-over buttons
+  '<symbol id="chi_sh" viewBox="0 0 24 24"><path d="M5 10.5h3v2H7v6.3h10v-6.3h-1v-2h3a1 1 0 0 1 1 1V20a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 20v-8.5a1 1 0 0 1 1-1z" fill="#2fb37a" stroke="#0a3a28" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 2.4l4.4 4.4h-2.8v6.6h-3.2V6.8H7.6z" fill="#fff6e0" stroke="#0a3a28" stroke-width="1.2" stroke-linejoin="round"/></symbol>'+
+  '<symbol id="chi_cm" viewBox="0 0 24 24"><path d="M4.4 7.2h3.2l1.6-2.4h5.6l1.6 2.4h3.2a1.6 1.6 0 0 1 1.6 1.6v9.6a1.6 1.6 0 0 1-1.6 1.6H4.4a1.6 1.6 0 0 1-1.6-1.6V8.8a1.6 1.6 0 0 1 1.6-1.6z" fill="#3d6a8e" stroke="#16324a" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="4.2" fill="#9fd8ff" stroke="#16324a" stroke-width="1.2"/><circle cx="12" cy="13.4" r="1.8" fill="#16324a"/><circle cx="18" cy="9.8" r=".9" fill="#ffc23d"/></symbol>'+
+  '<symbol id="chi_gv" viewBox="0 0 24 24"><path d="M7.5 6.2c0-2.2 1.8-3.6 4.3-3.6h3.4c2.6 0 4.4 1.8 4.4 4.4v5.4c0 2.6-1.6 4.4-3.6 5.2v2.2H9.4v-2.4c-2.4-.9-4.8-3-4.8-6V9.6c0-1.2.9-2 2-2h.9z" fill="url(#chg_rd)" stroke="#6e0f14" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.5 7.4v3.2c0 1 .8 1.6 1.7 1.6h3.4" fill="none" stroke="#6e0f14" stroke-width="1.1" stroke-linecap="round"/><path d="M9.4 17.6h6.6v3.6H9.4z" fill="#fff6e0" stroke="#6e0f14" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.4 5c.8-.6 1.8-.8 3-.8" stroke="#ffb0aa" stroke-width="1.1" stroke-linecap="round" fill="none"/></symbol>'+
+  '<symbol id="chi_mp" viewBox="0 0 24 24"><path d="M3 5.6l5.6-2 6.8 2 5.6-2v14.8l-5.6 2-6.8-2-5.6 2z" fill="#9fe0b0" stroke="#0a3a28" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.6 3.6v14.8M15.4 5.6v14.8" stroke="#0a3a28" stroke-width="1" opacity=".5"/><path d="M5 12c2-1 3-3 5-2s3 3 6 1 3-2 3-2" fill="none" stroke="#6cc0ee" stroke-width="1.6" stroke-linecap="round"/><path d="M15.2 13.6a1.7 1.7 0 1 1 3.4 0c0 1.3-1.7 3-1.7 3s-1.7-1.7-1.7-3z" fill="url(#chg_rd)" stroke="#6e0f14" stroke-width=".8"/></symbol>'+
+  // leaderboard: a gold trophy, and a little cotorra head (its color comes from the player's name)
+  '<symbol id="chi_tr" viewBox="0 0 24 24"><path d="M6.4 4.6H3.6v2.2c0 2.6 1.8 4.4 4.2 4.6M17.6 4.6h2.8v2.2c0 2.6-1.8 4.4-4.2 4.6" fill="none" stroke="#8a5a00" stroke-width="1.8" stroke-linecap="round"/><path d="M6.2 2.8h11.6v4.8c0 3.6-2.6 6.4-5.8 6.4s-5.8-2.8-5.8-6.4z" fill="url(#chg_au)" stroke="#8a5a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.6 13.6h2.8v3.4h-2.8z" fill="#e0a21c" stroke="#8a5a00" stroke-width="1.1"/><path d="M7.4 17h9.2l.8 3.8H6.6z" fill="#155a42" stroke="#0a3a28" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.6 4.6v2.6" stroke="#fffbe0" stroke-width="1.2" stroke-linecap="round"/><path d="M12 5.2l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z" fill="#fff6d0" opacity=".9"/></symbol>'+
+  '<symbol id="chi_av" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.2" fill="#0a3a28"/><path d="M5.6 15.6c-.6-5.4 2.4-9.4 7-9.4 4 0 6.6 2.8 6.6 6.4 0 4.2-3.4 6.6-7.4 6.6-2.6 0-5.2-1.2-6.2-3.6z" fill="currentColor" stroke="#0a3a28" stroke-width="1.1"/><path d="M9.4 6.8c1.4-1 3.4-1.2 5-.6-1.2.8-3 1.2-5 .6z" fill="#e8343a"/><path d="M15.8 10.8c1.8-.2 3.4.8 3.6 2.6.1 1.4-.8 2.4-2 2.6.2-1.4-.4-2.6-1.6-3z" fill="#fff0c8" stroke="#6b4a1a" stroke-width=".8"/><circle cx="13.6" cy="10.6" r="1.7" fill="#fff"/><circle cx="14" cy="10.7" r=".9" fill="#1a1a1a"/><path d="M7 16.2c1.6.8 3.6 1 5.4.4" stroke="#0a3a28" stroke-width=".8" fill="none" opacity=".5"/></symbol>'+
+  '</defs></svg>';document.body.prepend(d)}
+const ch_ic=(id,c)=>'<svg class="ch_ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true"><use href="#chi_'+id+'"/></svg>';
+const ch_esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+// a little picture of Guayaba wearing an outfit, drawn with the game's own code (cached per outfit, so it is drawn once)
+const CH_BC={};
+function ch_bird(id,k){const key=id+'|'+(k||'');if(CH_BC[key])return CH_BC[key];const K=3,c=document.createElement('canvas');c.width=64*K;c.height=60*K;c.className='ch_bd';
+  const g=c.getContext('2d'),px=x,po=outfit,pb=bird,pbs=bs,pst=st;
+  try{x=g;outfit=id;bird={y:50,v:0,a:0};bs=1;st='ready';g.scale(K,K);g.translate(32-BX,-20);drawBird()}catch(e){}finally{x=px;outfit=po;bird=pb;bs=pbs;st=pst}
+  c.setAttribute('aria-hidden','true');return CH_BC[key]=c}
+// the new pieces: a racha chip (option C), the leaderboard on the home card, and a gear by «Sound on» for your profile
+// the leaderboard panel: header (trophy, «Top cotorras · Medium», All time / Esta semana), the ranked rows, your row pinned in gold (or the name box), «Ver todo ›»
+const CH_RA=ret_el('button','ch_ra'),CH_LB=ret_el('div','ch_lb'),CH_LH=ret_el('div','ch_lh'),CH_LT=ret_el('button','ch_lt'),CH_LY=ret_el('div','ch_ly'),CH_PE=ret_el('button','ch_pe'),CH_VT=ret_el('button','ch_vt');
+CH_LB.hidden=true;CH_RA.hidden=CH_V!=='C';CH_LB.append(CH_LH,CH_LT,CH_LY);CH_LY.append(document.createElement('span'),CH_PE);
+CH_LH.innerHTML=ch_ic('tr','ch_tri')+'<span class="ch_ltt"><b>Top cotorras</b></span><span class="ch_tg" role="group" aria-label="Periodo"><button type="button" data-p="all">All time</button><button type="button" data-p="week">Esta semana</button></span>';
+CH_LH.append(CH_VT);CH_LH.querySelector('.ch_tg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||st==='play')return;const P=document.querySelector('#per [data-p="'+b.dataset.p+'"]');if(P)P.click();ch_lb()});
+CH_LH.addEventListener('pointerdown',e=>e.stopPropagation());
+CH_PE.innerHTML=ch_ic('pc');CH_PE.setAttribute('aria-label','Cambiar tu nombre');CH_VT.textContent='Ver todo ›';CH_VT.setAttribute('aria-label','Ver todo el leaderboard');
+RET_RB.before(CH_RA);DC_OF.after(CH_LB);
+const CH_GR=ret_el('button','ch_gr'),CH_PS=ret_sheet('ch_ps','Tu perfil');CH_GR.innerHTML=ch_ic('gr');CH_GR.setAttribute('aria-label','Tu perfil: nombre y progreso en otro teléfono');
+{const sn=document.getElementById('snd'),w=document.createElement('div');w.className='ch_hw';sn.before(w);w.append(CH_GR,sn)}
+// Síguenos (TikTok / Instagram) goes up in the header, under the title, so it never sits on the card; it hides while you play
+{const H1=document.querySelector('header h1'),FO=document.getElementById('fol'),FT=document.getElementById('folt');if(H1&&FO){const hl=document.createElement('div');hl.className='ch_hl';H1.before(hl);hl.append(H1,FO);if(FT)hl.append(FT);
+  const vis=()=>{const v=ov.classList.contains('off')?'hidden':'';if(FO.style.visibility!==v)FO.style.visibility=v};new MutationObserver(vis).observe(ov,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>{if(FO.style.visibility==='hidden'&&!ov.classList.contains('off'))FO.style.visibility=''}).observe(FO,{attributes:true,attributeFilter:['style']});vis()}}
+const CH_PN=document.createElement('p');CH_PN.className='ch_pn';CH_PS.b.append(CH_PN);
+NI.placeholder='Tu nombre pa\'l ranking';
+const ch_top=()=>{if(st==='play')return;ret_open(DC_TS,CH_VT);dc_sync()};
+CH_LT.addEventListener('click',ch_top);CH_VT.addEventListener('click',ch_top);
+CH_PE.addEventListener('click',()=>{if(st==='play')return;RN.click();ch_lb()}); // the same «Change name» code: the name box opens right here, under the leaderboard
+CH_RA.addEventListener('click',()=>{if(st==='play')return;ret_paintSheet();ret_open(RET_SR,CH_RA)});
+// the profile sheet: your name, and the name box with «¿Tu progreso en otro teléfono?» (the same form, moved in while the sheet is open)
+let ch_psWas=null;
+function ch_psPaint(){CH_PN.innerHTML=nick?'Tu nombre en el ranking: <b>'+ch_esc(nick)+'</b>':'Todavía no tienes nombre en el ranking.'}
+CH_GR.addEventListener('click',()=>{if(st==='play')return;ch_psWas=NF.hidden;if(NF.hidden)askName();ch_psPaint();ret_open(CH_PS,CH_GR);dc_sync()});
+new MutationObserver(()=>{if(CH_PS.sh.hidden){if(ch_psWas&&nick&&!NF.classList.contains('warn')){NF.hidden=true;RN.hidden=false}ch_psWas=null}else ch_psPaint();dc_sync()}).observe(CH_PS.sh,{attributes:true,attributeFilter:['hidden']});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!CH_PS.sh.hidden)ret_close(CH_PS.sh)},true);
+new MutationObserver(()=>{ch_lb();if(!CH_PS.sh.hidden)ch_psPaint()}).observe(NF,{attributes:true,attributeFilter:['hidden']});
+// where the name box and the fun fact go (dc_sync calls this): the name box inside the leaderboard, in place of your line (or in the profile sheet while it is open);
+// the fact right under the intro line (as it first was), or on game over right under Guayaba's line
+function ch_nfPlace(){const Q=document.getElementById('q'),F=document.getElementById('s');
+  if(!CH_PS.sh.hidden){if(NF.parentNode!==CH_PS.b)CH_PS.b.append(NF)}else if(NF.parentNode!==CH_LB||NF.nextElementSibling)CH_LB.append(NF);
+  if(F){if(!Q.hidden){if(F.previousElementSibling!==Q&&F.parentNode.lastElementChild!==F)Q.after(F)}else{const a=document.getElementById('m');if(F.previousElementSibling!==a)a.after(F)}}}
+// fills a chip: icon, small label, bold value, and an optional tiny hint
+function ch_fill(b,ic,lab,val,hint,badge){const k=[ic&&ic.nodeType?'cv'+(ic.dataset.k||''):ic,lab,val,hint,badge].join('|');if(b.dataset.ch===k&&b.firstElementChild&&b.firstElementChild.className==='ch_iw'&&b.firstChild===b.firstElementChild)return;b.dataset.ch=k;
+  b.innerHTML='<span class="ch_iw">'+(ic&&ic.nodeType?'':ic)+(badge!=null&&badge!==''?'<i class="ch_bg">'+ch_esc(badge)+'</i>':'')+'</span><span class="ch_tx"><small>'+ch_esc(lab)+'</small><b>'+val+'</b>'+(hint?'<em>'+ch_esc(hint)+'</em>':'')+'</span>'+(CH_V==='F'&&b===OFB?'<span class="ch_go">cambiar ›</span>':CH_V==='F'&&b===AB?'<span class="ch_go">ver ›</span>':CH_V==='B'&&b===OFB?'<span class="ch_go">cambiar ›</span>':'');
+  if(ic&&ic.nodeType)b.firstChild.prepend(ic)}
+const ch_dots=R=>'<span class="ch_ds">'+R.done.map(d=>ch_ic(d?'ck':'c0','ch_d')).join('')+'</span>';
+function ch_racha(){const n=ret_racha().n,pt=ret_played(ret_ds(ret_dn()));
+  return{n,val:!n?'Empieza tu racha hoy':n===1?'1 día volando':n+' días seguidos',hint:!n?'':CH_V==='F'?(pt?'juega mañana pa\' seguir':'juega hoy pa\' no perderla'):pt?'vuelve mañana':'¡juega hoy!'}}
+function ch_paint(){try{
+  const RA=ch_racha(),R=ret_rd(),k=R.done.filter(Boolean).length,r0=retoHoy(),s0=retoState();
+  // «Hoy»: the reto del día in words with its progress, the 3 retos with their check dots (and the racha, in A and B). One tap opens the Retos sheet.
+  const pg=s0.done?ch_ic('ck','ch_li')+'¡Hecho!':r0.n>1?Math.min(s0.best,r0.n)+'/'+r0.n:'pendiente';
+  const h='<span class="ch_h1">'+ch_ic('st','ch_hi')+'<small>Reto del día</small><span class="ch_pg">'+pg+'</span></span><b class="ch_rt">'+ch_esc(r0.txt)+'</b>'+
+    
+    '<span class="ch_h2"><span class="ch_r3">'+ch_dots(R)+'Retos de hoy <b>'+k+'/3</b></span>'+(CH_V==='F'?'<span class="ch_vr">ver ›</span></span><span class="ch_h3">'+ch_ic('fl','ch_hi')+'<span>'+(RA.n?'Racha: <b>'+ch_esc(RA.val)+'</b>':'<b>'+ch_esc(RA.val)+'</b>')+(RA.hint?' <em>· '+ch_esc(RA.hint)+'</em>':'')+'</span>':CH_V!=='C'?'<span class="ch_rc">'+ch_ic('fl','ch_hi')+'<b>'+ch_esc(RA.val)+'</b>'+(RA.hint?'<em>· '+ch_esc(RA.hint)+'</em>':'')+'</span>':'<span class="ch_vr">ver ›</span>')+'</span>';
+  if(RET_RB.dataset.ch!==h||!RET_RB.querySelector('.ch_h1')){RET_RB.dataset.ch=h;RET_RB.innerHTML=h}
+  RET_RB.setAttribute('aria-label','Reto del día: '+r0.txt+(s0.done?', hecho':'')+'. Retos de hoy: '+k+' de 3'+(CH_V!=='C'?'. Racha: '+RA.val:''));
+  if(CH_V==='C'){ch_fill(CH_RA,ch_ic('fl'),'Racha',ch_esc(RA.n?RA.val:'Tu racha'),RA.n?RA.hint:'¡empiézala hoy!',RA.n||null);CH_RA.setAttribute('aria-label','Racha: '+RA.val+(RA.hint?'. '+RA.hint:''))}
+  // outfit: Guayaba wearing it, and the full name
+  const o=OUTFITS.find(q=>q.id===outfit)||OUTFITS[0],cv=ch_bird(o.id);cv.dataset.k=o.id;
+  ch_fill(OFB,cv,'Outfit',o.id==='none'?'Sin outfit':ch_esc(o.label),o.id==='none'&&CH_V!=='F'?'escoge uno ›':CH_V==='B'?'cambiar ›':'',null);
+  OFB.setAttribute('aria-label','Outfit: '+(o.id==='none'?'sin outfit':o.label)+'. Cambiar');
+  // álbum
+  const a=albCount();ch_fill(AB,ch_ic('bk'),'Álbum',a+' <span class="ch_of">de '+ALBN+'</span>'+(CH_V==='F'?' <span class="ch_of">cositas</span>':''),CH_V==='C'||CH_V==='F'?'':'cositas','');
+  AB.setAttribute('aria-label','Álbum: '+a+' de '+ALBN+' cositas');
+  // the reto-del-día line in the Retos sheet: the same flame and check instead of emojis
+  const RTe=document.getElementById('reto');if(RTe&&RTe.dataset.ch!==RTe.textContent){const t=RTe.textContent;RTe.innerHTML=ch_esc(t).replace(/^✅\s*/,ch_ic('ck','ch_li')).replace(/🔥\s*/g,ch_ic('fl','ch_li'));RTe.dataset.ch=RTe.textContent}
+  // the game-over buttons and the friend's-challenge pill: drawn icons instead of emojis (their own code still sets the words)
+  for(const[id,re,ic]of[['dc_shb',/^📤\s*/,'sh'],['shr',/^📤\s*/,'sh'],['pho',/^📸\s*/,'cm'],['ret_pb',/^🥊\s*/,'gv'],['mapb',/^🗺️?\s*/,'mp'],['ret_pp',/^(🥊|🏆)\s*/,null]]){const e=document.getElementById(id);if(!e||e.dataset.ch===e.textContent)continue;
+    const t=e.textContent,m=t.match(re);if(!m){e.dataset.ch=t;continue}e.innerHTML=ch_ic(ic||(m[1]==='🏆'?'mau':'gv'),'ch_bi')+'<span>'+ch_esc(t.slice(m[0].length))+'</span>';e.dataset.ch=e.textContent}
+  ch_lb()}catch(e){}}
+// the leaderboard on the home card: top 3, then «Tú: Stassi · #5 · 100 pts ✎» and «Ver todo ›»
+let ch_n=3;const ch_tint=n=>{let h=0;for(const c of String(n||'').toLowerCase())h=(h*31+c.charCodeAt(0))>>>0;return['#3fbf6a','#2fb3a0','#7cc63a','#4aa3e0','#e0b02f','#e07a3a','#b07ae0','#e05a8a'][h%8]};
+const ch_av=n=>'<svg class="ch_ic ch_av" viewBox="0 0 24 24" aria-hidden="true" style="color:'+ch_tint(n)+'"><use href="#chi_av"/></svg>';
+function ch_lb(){try{CH_LB.hidden=DC_RKB.hidden;if(CH_LB.hidden)return;const L=rows.slice(0,40),mi=L.findIndex(r=>me&&r.id===me||nick&&String(r.name||'').trim().toLowerCase()===nick.trim().toLowerCase());
+  const N=Math.min(st==='over'?3:5,ch_n),pb=Math.max(+best||0,+myBest||0);
+  
+  const tg=CH_LH.querySelector('.ch_tg');tg.hidden=document.getElementById('per').hidden;for(const b of tg.children){const v=String(b.dataset.p===period);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v)}
+  const top=L.slice(0,N).map((r,i)=>'<li'+(i===mi?' class="me"':'')+'><span class="ch_rk">'+(i<3?ch_ic(['mau','mag','mcu'][i],'ch_md'):(i+1))+'</span>'+ch_av(r.name)+'<span class="ch_nm">'+ch_esc(String(r.name||'').slice(0,16)||'Cotorra')+'</span><b>'+(+r.best||0)+'</b></li>').join('');
+  const h='<ol>'+(top||'<li class="ch_e">'+ch_esc(LBN.textContent||'Cargando…')+'</li>')+'</ol>';
+  if(CH_LT.dataset.h!==h){CH_LT.dataset.h=h;CH_LT.innerHTML=h}
+  const you=!nick?'<span class="ch_rk">—</span><span class="ch_nm">Pon tu nombre pa\'l ranking</span>':'<span class="ch_rk">'+(mi>=0?'#'+(mi+1):'—')+'</span>'+ch_av(nick)+'<span class="ch_nm">'+ch_esc(nick)+'</span><b>'+(mi>=0?(+L[mi].best||pb):pb)+'</b>';
+  const y=CH_LY.firstChild;if(y.dataset.h!==you){y.dataset.h=you;y.innerHTML=you}
+  CH_PE.hidden=!nick||!NF.hidden;CH_LY.hidden=!NF.hidden&&NF.parentNode===CH_LB;
+  const al='Top cotorras: '+L.slice(0,N).map((r,i)=>(i+1)+'. '+r.name+' '+r.best).join(', ')+'. Ver todo';if(CH_LT.getAttribute('aria-label')!==al)CH_LT.setAttribute('aria-label',al)}catch(e){}}
+new MutationObserver(ch_lb).observe(DC_RKB,{attributes:true,attributeFilter:['hidden']});
+// no emojis in the sheets either: the same icons in the titles, the check list, the medals and the Mapa button
+function ch_sheets(){try{
+  for(const[h,ic]of[[RET_SR.sh.querySelector('h3'),'tg'],[DC_TS.sh.querySelector('h3'),'mau'],[CH_PS.sh.querySelector('h3'),'gr'],[DC_SS.sh.querySelector('h3'),'sh']])if(h&&!h.dataset.ch){h.dataset.ch=1;h.textContent=h.textContent.replace(/^[^\w¡¿]+\s/,'');h.insertAdjacentHTML('afterbegin',ch_ic(ic,'ch_hi'))}
+  const oh=document.getElementById('oft');if(oh&&!oh.dataset.ch){oh.dataset.ch=1;oh.textContent=oh.textContent.replace(/^\S+\s/,'');const c=ch_bird('none','h');c.classList.add('ch_hb');oh.prepend(c)}
+  const cs=document.querySelector('#cod summary');if(cs&&!cs.dataset.ch){cs.dataset.ch=1;cs.textContent=cs.textContent.replace(/^📲\s*/,'')}
+  for(const b of RET_SR.b.querySelectorAll('.ret_l li>b'))if(!b.dataset.ch){const ok=b.textContent.includes('✅');b.dataset.ch=1;b.innerHTML=ch_ic(ok?'ck':'c0','ch_li')}
+  for(const d of RET_SR.b.querySelectorAll('.ret_x'))if(!d.dataset.ch){d.dataset.ch=1;const f=d.firstChild;if(f&&f.nodeType===3){const m=f.data.match(/^(🔥|⭐)\s*/);if(m){f.data=f.data.slice(m[0].length);d.insertAdjacentHTML('afterbegin',ch_ic(m[1]==='🔥'?'fl':'st','ch_li'))}}}
+  for(const s of LBL.querySelectorAll('li>span:first-child'))if(!s.dataset.ch){s.dataset.ch=1;const m=s.textContent.match(/^(🥇|🥈|🥉)\s*/);if(m){s.textContent=s.textContent.slice(m[0].length);s.insertAdjacentHTML('afterbegin',ch_ic(['mau','mag','mcu'][['🥇','🥈','🥉'].indexOf(m[1])],'ch_li'))}}}catch(e){}}
+function ch_pl(){try{if(PLB.dataset.ch===PLB.textContent)return;const t=PLB.textContent.replace(/^📍\s*/,'').replace(/^(Mapa:\s*)\S+\s/,'$1');PLB.innerHTML=ch_ic('pn','ch_pi')+'<span>'+ch_esc(t)+'</span>';PLB.dataset.ch=PLB.textContent}catch(e){}}
+// the text never shrinks: if the card still does not fit, it scrolls inside itself. On game over the leaderboard steps aside first, if that is what it takes.
+window.CH_NOSHRINK=1;
+// «tap to start» itself starts the game, like a tap on the game screen (it also works when the card scrolls and takes the taps),
+// and its tap zone reaches a little below it, so a tap just under the middle of the screen still starts the game
+DC_HI.addEventListener('pointerdown',e=>{if(st==='play')return;e.preventDefault();try{unlock()}catch(er){}flap()});
+// a tap that misses every button (the gaps between blocks, the card's padding, the background) starts the game.
+// Phones snap a finger near a button onto it (touch adjustment): when the finger's middle is not on that button, it's a miss too.
+// Where the card scrolls, the game starts on lift instead, so a drag still scrolls the card.
+{const I='button,a,input,select,textarea,label,summary,details,[role=button],[contenteditable]';let pd=null,eat=0;
+  const go=()=>{try{unlock()}catch(er){}flap();eat=performance.now()+700};
+  addEventListener('pointerdown',e=>{pd=null;if(st==='play'||e.button>0||!e.isPrimary)return;const x=e.clientX,y=e.clientY,C=cv.getBoundingClientRect();
+    if(x<C.left||x>C.right||y<C.top||y>C.bottom)return;const el=document.elementFromPoint(x,y);
+    if(!el||!(el===cv||ov.contains(el))||ov.classList.contains('off'))return; // a sheet or the map is open, or the game is on
+    if(el.closest(I))return;                                   // a real button under the finger
+    if(e.target===el&&(el===cv||el===DC_HI||DC_HI.contains(el)))return; // the game screen and «tap to start» start it themselves
+    e.preventDefault();e.stopImmediatePropagation();
+    if(DC_CD.classList.contains('scr')&&DC_CD.contains(el))pd={x,y,id:e.pointerId,s:DC_CD.scrollTop};else go()},true);
+  addEventListener('pointerup',e=>{const p=pd;pd=null;if(!p||e.pointerId!==p.id||st==='play')return;if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<12&&Math.abs(DC_CD.scrollTop-p.s)<4){e.preventDefault();go()}},true);
+  addEventListener('pointercancel',()=>{pd=null},true);
+  addEventListener('click',e=>{if(performance.now()<eat){eat=0;e.preventDefault();e.stopImmediatePropagation()}},true)}
+function ch_tight(){try{const CD=DC_CD,room=ov.clientHeight*.92-16,nf=!NF.hidden&&NF.parentNode===CH_LB;CH_LB.style.display=CH_LT.style.display=OFB.style.display=AB.style.display=CH_RA.style.display='';
+  if(!DC_OF.dataset.two)DC_OF.dataset.two='1'; // Outfit and Álbum: two equal halves in one row
+  // the top 5 when they fit without scrolling, else the top 3 (measured without the 2 extra rows, so it never flips back and forth)
+  if(st==='over'&&CD.scrollHeight>room)OFB.style.display=AB.style.display=CH_RA.style.display='none';
+  // game over: the fact sits under Guayaba's line, unless that pushes «tap pa' volar otra vez» off the middle; then it goes to the bottom of the card
+  const Q=document.getElementById('q'),F=document.getElementById('s');if(st==='over'&&F&&!Q.hidden){const pt=parseFloat(getComputedStyle(ov).paddingTop)||0,hc=DC_HI.getBoundingClientRect(),cc=CD.getBoundingClientRect(),
+    up=F.previousElementSibling===Q,gap=parseFloat(getComputedStyle(CD).rowGap)||0,y=hc.top-cc.top+hc.height/2+(up?0:F.offsetHeight+gap),lim=ov.clientHeight/2-pt+2;
+    const want=y>lim?'down':'up';if(want==='up'&&!up)Q.after(F);else if(want==='down'&&up)CD.append(F)}
+  // how many rows: the most (5 on the start card, 3 on the game over, at least 2) that keep your row and the panel's bottom on screen without scrolling
+  // (measured from the rows shown now, so it never flips back and forth)
+  if(!CH_LB.hidden){const li=CH_LT.querySelector('li:not(.ch_e)'),rh=li?li.offsetHeight:0,cur=CH_LT.querySelectorAll('li:not(.ch_e)').length;if(rh){
+    const mt=parseFloat(CD.style.marginTop)||0,pt=parseFloat(getComputedStyle(ov).paddingTop)||0,pb=parseFloat(getComputedStyle(CD).paddingBottom)||0,cc=CD.getBoundingClientRect(),
+      lbB=CH_LB.getBoundingClientRect().bottom-cc.top+CD.scrollTop,maxH=Math.min(room,ov.clientHeight-2*pt-mt)-pb,top=Math.min(st==='over'?3:5,rows.length);
+    let n=top;while(n>2&&lbB+(n-cur)*rh>maxH+.5)n--;if(n===4)n=3;if(n!==ch_n){ch_n=n;ch_lb()}}}}catch(e){}} // game over, still tight: outfit and álbum wait for the start card. The name box and the retos never step aside
+ch_paint();ch_sheets();ch_pl();dc_sync();
+// ══ h2_: la racha no sale en pantalla (24 dic 2026, «lo del streak es una estupidez»). La lógica y los datos de la racha se quedan
+//   (las medallas y el progreso guardado siguen igual); solo no se enseña: ni la línea «Racha: N días seguidos · juega hoy pa' no perderla»
+//   en la tarjeta del reto (inicio y game over), ni en el pill del reto del día, ni en la hojita de retos, ni en el álbum, ni en los banners
+//   y frases de Guayaba que hablan de la racha.
+const h2_noRacha=1;
+{const s=document.createElement('style');s.textContent='.ch_h3,#ret_rb .dc_f,.ch_ra{display:none!important}'+
+ 'footer .h2_fi{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.15em}';document.head.appendChild(s)}
+const h2_re=/racha|d[ií]as seguidos|d[ií]as volando/i;
+// the reto pill: «✅ ¡Reto de hoy cumplido! · 🔥 2 días · vuelve mañana» → without the «🔥 2 días ·»
+function h2_reto(){try{const e=document.getElementById('reto');if(!e)return;
+  for(const u of e.querySelectorAll('use')){if(!/chi_fl$/.test(u.getAttribute('href')||''))continue;const g=u.closest('svg'),n=g.nextSibling;g.remove();
+    if(n&&n.nodeType===3)n.data=n.data.replace(/^\s*\d+\s*d[ií]as?\s*·\s*/,'')}
+  if(/🔥/.test(e.textContent)){const t=e.textContent.replace(/🔥\s*\d+\s*d[ií]as?\s*·\s*/g,'');if(t!==e.textContent)e.textContent=t}
+  e.dataset.ch=e.textContent}catch(_){}}
+{const o=ch_paint;ch_paint=function(){o();try{const l=RET_RB.getAttribute('aria-label')||'',m=l.replace(/\.\s*Racha:.*$/,'');if(m!==l)RET_RB.setAttribute('aria-label',m)}catch(_){}h2_reto()}}
+{const o=ret_paintSheet;ret_paintSheet=function(){o();try{for(const d of RET_SR.b.querySelectorAll('.ret_x'))if(/cubre|racha|volando/i.test(d.textContent))d.remove()}catch(_){}h2_reto()}}
+{const o=openAlb;openAlb=function(){o();try{const e=document.getElementById('albs');e.textContent=e.textContent.replace(/\s*·\s*🔥\s*racha de \d+/i,'')}catch(_){}}}
+// banners and Guayaba's lines that talk about the racha: the banner keeps the good news, the racha part goes
+{const o=banner;banner=function(t){if(typeof t==='string'){if(/^🔥\s*¡\d+ d[ií]as volando!$/.test(t))return;t=t.replace(/\s*Racha:\s*\d+\s*$/,'').replace(/^🔥\s*/,'')}return o(t)}}
+{const o=say;say=function(a,l){if(Array.isArray(a)&&a.some(q=>typeof q==='string'&&h2_re.test(q))){const k=a.filter(q=>!(typeof q==='string'&&h2_re.test(q)));if(!k.length)return;a=k}return o(a,l)}}
+ch_paint();
+// ══ h2_ steady card (24 dic 2026, «el card se mueve un poquito para abajo cada par de segundos»): dc_center() measured «tap to start»
+//   with getBoundingClientRect, which includes its bob animation, so every repaint of the reto pill (each 1.5 s) re-centred the card on
+//   wherever the bob happened to be. Now it measures the layout position (the bob's translate taken out), so the card never moves.
+const h2_ty=e=>{try{const t=getComputedStyle(e).transform;return t&&t!=='none'?new DOMMatrix(t).m42:0}catch(_){return 0}};
+dc_center=function(){try{if(ov.classList.contains('off'))return;const pt=parseFloat(getComputedStyle(ov).paddingTop)||0,oh=ov.clientHeight,ch=DC_CD.offsetHeight;
+  const hc=DC_HI.getBoundingClientRect(),cc=DC_CD.getBoundingClientRect(),mt0=parseFloat(DC_CD.style.marginTop)||0,y=hc.top-h2_ty(DC_HI)-(cc.top-h2_ty(DC_CD))+DC_CD.scrollTop+hc.height/2;
+  const mt=Math.max(0,window.CH_NOSHRINK?Math.min(oh/2-pt-y,oh-2*pt-120):Math.min(oh/2-pt-y,oh-2*pt-ch));if(Math.abs(mt-mt0)>(window.CH_NOSHRINK?1.5:.5)){DC_CD.style.marginTop=Math.round(mt)+'px';DC_CD.style.setProperty('--ch-mt',Math.round(mt)+'px')}if(window.CH_NOSHRINK)DC_CD.classList.toggle('scr',DC_CD.scrollHeight>ov.clientHeight*.92-15||DC_CD.scrollHeight>DC_CD.clientHeight+1)}catch(e){}};
+dc_center();
+// ══ h2_ quick taps (24 dic 2026, «hay un lag cuando le doy clic»): behind the menu the whole map is still drawn every frame (about 70 ms
+//   at 4x CPU throttle), so a tap waited for that frame AND the next one before anything showed. Now:
+//   - for 0.7 s after any touch, key or click on the menu, the background picture holds still (no draw, no ghost-warm), so the answer to
+//     the tap paints right away; then it carries on moving.
+//   - the outfit sheet's bird thumbnails are drawn once and kept (they were all redrawn on every open), and warmed in idle time.
+let h2_q=0;const h2_tap=()=>{if(st!=='play')h2_q=performance.now()+700};
+for(const ev of['pointerdown','touchstart','keydown','mousedown'])addEventListener(ev,h2_tap,{capture:true,passive:true});
+//   - on the menu and game over the background keeps the main thread at most about a third busy (its JS draw time x9, counting the raster after it: a fast phone still gets ~30 fps; a slow one draws
+//     less often instead of keeping the main thread busy, which is what made taps wait). Gameplay is never touched.
+let h2_dm=8,h2_lt=0;
+{const o=riDraw;let w=0,cw=0,ch=0;riDraw=function(n){if(st==='play'){h2_lt=0;return o(n)}const now=performance.now(),same=w&&cv.width===cw&&cv.height===ch;
+  if(same&&(now<h2_q||now-h2_lt<Math.max(30,h2_dm*9)))return;w=1;cw=cv.width;ch=cv.height;h2_lt=now;const r=o(n);h2_dm+=(performance.now()-now-h2_dm)*.3;return r}}
+const H2_OT={};{const o=ofThumb;ofThumb=function(id,lock){if(lock)return o(id,lock);const c=H2_OT[id];if(c&&!c.isConnected)return c;
+  if(c){const d=document.createElement('canvas');d.width=c.width;d.height=c.height;d.className=c.className;d.style.cssText=c.style.cssText;d.getContext('2d').drawImage(c,0,0);return d}
+  return H2_OT[id]=o(id)}}
+{let k=0;const ric=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),200));
+ const w=d=>{if(k>=OUTFITS.length)return;if(st!=='play'&&performance.now()>h2_q){const o=OUTFITS[k++];if(!H2_OT[o.id])try{ofThumb(o.id)}catch(_){}}ric(w,{timeout:3000})};setTimeout(()=>ric(w),2500)}
+// ══ i4_: las ideas de retención que Stassi votó que sí y que faltaban (24 dic 2026). Todo en este teléfono, sin tablas nuevas,
+//   menos pueblo vs pueblo y «tu puesto con los de al lado», que se prenden solos cuando Supabase tenga sus funciones (sql_note.md).
+//   - una sola cosita nueva en el inicio, y en el MISMO sitio del dato curioso (el dato se queda en el game over): «Guayaba te dejó un mensaje».
+//     Al tocarla abre la hojita «Hoy»: el mensaje del día, el mapa destacado con su giro, tu récord de la semana, tu pueblo (si está prendido),
+//     lo que viene en el calendario boricua y la frase del día pa' los stories. Ya leído, la cosita enseña la cuenta regresiva o el giro.
+//   - el mapa destacado (cada 3 días, no una semana entera) trae un giro: de noche, a la hora dorada o con aguacero. No da puntos extra.
+//   - regalito de bienvenida: si llevas 3 días o más sin jugar, tu primera partida empieza con el cafecito.
+//   - Compartir → «Texto pa'l grupo»: el resultado estilo Wordle con las frutas que cogiste y el link del reto.
+//   - Reta a un pana: el link lleva tu nombre («Ana te retó»), una rayita amarilla en el cielo marca su puntuación, y al ganarle se le devuelve.
+//   - outfits en silueta («???», sin reglas) y «Algo nuevo está cerquita…» cuando de verdad te faltan 1–3 pts pa' uno.
+//   - outfits de temporada: el gorrito de Santa y la diadema de Año Nuevo solo se ganan en Navidad; la piña colada solo en verano. Quien ya los tiene no los pierde.
+//   - sin emojis en lo nuevo del UI: iconos dibujados como los del kit ch_.
+// ---- the icons (same flat style as the ch_ kit; they reuse its gradients)
+{const d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+ d.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>'+
+  // mensaje: a folded note with a green leaf seal
+  '<symbol id="chi_i4m" viewBox="0 0 24 24"><path d="M3.2 6.4h17.6a1.2 1.2 0 0 1 1.2 1.2v10.6a1.4 1.4 0 0 1-1.4 1.4H3.4A1.4 1.4 0 0 1 2 18.2V7.6a1.2 1.2 0 0 1 1.2-1.2z" fill="#fff6e0" stroke="#7a4a12" stroke-width="1.3" stroke-linejoin="round"/>'+
+   '<path d="M2.4 7.2l9.6 7 9.6-7" fill="none" stroke="#7a4a12" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 11.6c1.8-2.6 4.4-3.4 6.2-2.6-.6 2.6-3.2 4.2-6.2 2.6z" fill="url(#chg_gn)" stroke="#145a2c" stroke-width=".8" stroke-linejoin="round"/><circle cx="12" cy="14.1" r="1.7" fill="url(#chg_rd)" stroke="#6e0f14" stroke-width=".7"/></symbol>'+
+  // calendario: a little calendar page with a red top and rings
+  '<symbol id="chi_i4c" viewBox="0 0 24 24"><rect x="3" y="4.6" width="18" height="16.4" rx="2" fill="#fff6e0" stroke="#0a3a28" stroke-width="1.3"/><path d="M3 9.4V6.6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.8z" fill="url(#chg_rd)" stroke="#0a3a28" stroke-width="1.3" stroke-linejoin="round"/>'+
+   '<path d="M7.6 2.6v4M16.4 2.6v4" stroke="#0a3a28" stroke-width="1.6" stroke-linecap="round"/><g fill="#2f9e44"><rect x="6" y="11.6" width="3" height="2.6" rx=".5"/><rect x="10.5" y="11.6" width="3" height="2.6" rx=".5"/><rect x="15" y="11.6" width="3" height="2.6" rx=".5"/><rect x="6" y="15.8" width="3" height="2.6" rx=".5"/></g><rect x="10.5" y="15.8" width="3" height="2.6" rx=".5" fill="url(#chg_au)" stroke="#8a5a00" stroke-width=".6"/></symbol>'+
+  // frase: a speech bubble with quote marks
+  '<symbol id="chi_i4q" viewBox="0 0 24 24"><path d="M4.4 3.4h15.2a2.4 2.4 0 0 1 2.4 2.4v8.8a2.4 2.4 0 0 1-2.4 2.4h-7.4l-4.6 4v-4H4.4A2.4 2.4 0 0 1 2 14.6V5.8a2.4 2.4 0 0 1 2.4-2.4z" fill="url(#chg_bk)" stroke="#0a3a28" stroke-width="1.3" stroke-linejoin="round"/>'+
+   '<path d="M7.6 12.6c-.2-2.4.6-4 2.4-4.6M12.6 12.6c-.2-2.4.6-4 2.4-4.6" fill="none" stroke="#ffc23d" stroke-width="2.2" stroke-linecap="round"/></symbol>'+
+  // texto pa'l grupo: two chat bubbles
+  '<symbol id="chi_i4t" viewBox="0 0 24 24"><path d="M3.6 3h11.2a1.8 1.8 0 0 1 1.8 1.8v6.4a1.8 1.8 0 0 1-1.8 1.8H8.4l-3.4 3v-3H3.6a1.8 1.8 0 0 1-1.8-1.8V4.8A1.8 1.8 0 0 1 3.6 3z" fill="#2fb37a" stroke="#0a3a28" stroke-width="1.2" stroke-linejoin="round"/>'+
+   '<path d="M20.4 8.6a1.8 1.8 0 0 1 1.8 1.8v6.2a1.8 1.8 0 0 1-1.8 1.8H19v3l-3.4-3H10a1.8 1.8 0 0 1-1.8-1.8v-1.4h6.6a3 3 0 0 0 3-3V8.6z" fill="#fff6e0" stroke="#0a3a28" stroke-width="1.2" stroke-linejoin="round"/><g fill="#fff6e0"><circle cx="5.8" cy="8" r="1.1"/><circle cx="9.2" cy="8" r="1.1"/><circle cx="12.6" cy="8" r="1.1"/></g></symbol>'+
+  // regalito: a gift box with a red bow
+  '<symbol id="chi_i4g" viewBox="0 0 24 24"><rect x="3.4" y="9.6" width="17.2" height="11.6" rx="1.4" fill="url(#chg_gn)" stroke="#145a2c" stroke-width="1.3"/><rect x="2.4" y="7" width="19.2" height="4" rx="1" fill="url(#chg_bk)" stroke="#0a3a28" stroke-width="1.2"/>'+
+   '<path d="M10.6 7h2.8v14.2h-2.8z" fill="url(#chg_rd)" stroke="#6e0f14" stroke-width=".9"/><path d="M12 7C10 3 6.4 3.4 7.2 5.4 7.8 6.8 10 7 12 7zm0 0c2-4 5.6-3.6 4.8-1.6C16.2 6.8 14 7 12 7z" fill="url(#chg_rd)" stroke="#6e0f14" stroke-width="1" stroke-linejoin="round"/></symbol>'+
+  // the destacado's twist: a moon, a sun low on the horizon, a rain cloud
+  '<symbol id="chi_i4n" viewBox="0 0 24 24"><path d="M15.4 2.8a8.6 8.6 0 1 0 5.8 13.8 7 7 0 0 1-5.8-13.8z" fill="url(#chg_au)" stroke="#8a5a00" stroke-width="1.3" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.2" fill="#d8901a" opacity=".6"/><circle cx="11.6" cy="15.4" r=".9" fill="#d8901a" opacity=".6"/></symbol>'+
+  '<symbol id="chi_i4d" viewBox="0 0 24 24"><path d="M4.6 15.6a7.4 7.4 0 0 1 14.8 0z" fill="url(#chg_fl)" stroke="#8f1d12" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 3.6v2.6M4.4 7.2l1.8 1.8M19.6 7.2l-1.8 1.8" stroke="#ff7a1a" stroke-width="1.6" stroke-linecap="round"/><path d="M2 16.2h20M5 19.2h14" stroke="#6cc0ee" stroke-width="1.6" stroke-linecap="round"/></symbol>'+
+  '<symbol id="chi_i4r" viewBox="0 0 24 24"><path d="M6.6 14.6a4.2 4.2 0 0 1-.6-8.3 5.6 5.6 0 0 1 10.6-.9 4.6 4.6 0 0 1 .8 9.2z" fill="#e3eef5" stroke="#3d5a70" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 17.4l-1 2.8M12 17.4l-1 2.8M16 17.4l-1 2.8" stroke="#3a9fe0" stroke-width="1.7" stroke-linecap="round"/></symbol>'+
+  '</defs></svg>';document.body.append(d)}
+const i4_ic=(k,c)=>ch_ic(k,c); // ch_ic('i4m') → <use href="#chi_i4m">
+// ---- dates (Puerto Rico wall clock; tests change it with window.nvDate)
+const i4_ymd=()=>{const d=id1PR();return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours(),d.getUTCDay()]};
+const i4_dnOf=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5);
+const I4_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+let I4={};try{const v=JSON.parse(localStorage.getItem('cotorraI4')||'null');if(v&&typeof v==='object')I4=v}catch(e){}
+const i4_save=()=>{try{localStorage.setItem('cotorraI4',JSON.stringify(I4))}catch(e){}};
+
+// ---- 1. el mensaje del día: un chiste, una pista vaga de algo que de verdad está en el juego, o un dato del mapa del reto de hoy
+const I4_CH=['Hoy no hay tapón en el cielo. Aprovecha, que en la 52 eso no pasa.','Me levanté con el pelo en modo humedad de agosto. Igual vuelo.',
+  'Mami dice que vuele con abrigo. Mami, estamos a 88 grados.','Hoy vengo con fe, con café y con cero paciencia pa\' los postes.',
+  'Si se va la luz otra vez, yo sigo. Yo funciono con quenepas.','Hoy es buen día pa\' romper un récord y mal día pa\' lavar el carro. Va a llover. Siempre va a llover.',
+  'El cielo hoy está más despejao que la nevera un 30 del mes.','Abuela dice que el que madruga, Dios lo ayuda. Yo digo que el que vuela, coge fruta.',
+  'Si me ves pasar rápido no es que te ignore. Es que voy tarde. Como siempre.','Dime con quién andas y te digo cuántas quenepas me debes.',
+  'Si hoy no rompes tu récord, tranqui. Mañana tampoco. Pasado, a lo mejor.','Tengo el GPS en el pico y la paciencia en el piso.',
+  'Me dicen cotorra porque hablo mucho. Ven acá, ¿y tú no?','Ayer soñé que era paloma. Me desperté sudando.',
+  'Hoy no acepto críticas, solo pastelillos.','Le pedí a los Reyes un poste menos. Me trajeron dos más.'];
+const I4_PI=[['yunque','Dicen que a las 3 y pico de la madrugada, en El Yunque, se ven dos ojitos rojos. Yo no sé ná.'],
+  ['sabanera','En Sabanera hay un perrito que no le gusta que le pasen bajito por encima. Haz la prueba.'],
+  ['arecibo','Una noche de aguacero en Arecibo, mira bien los charcos. Pero bien, bien.'],
+  ['sabanera','En Sabanera, a la hora dorada, el flamboyán se pone generoso si pasas mucho rato sin coger fruta.'],
+  ['caborojo','Sobre la Laguna Cartagena a veces hay luces que no son aviones. Lajas sabe de lo que hablo.'],
+  ['caborojo','En Cabo Rojo hay monos sueltos. No es un chiste, es la sabana.'],
+  ['caborojo','En una cueva de Cabo Rojo algo brilla. Cofresí era bien desconfiao.'],
+  ['cayey','Los sábados y domingos de 11 a 3, en Guavate huele a algo. Ve con hambre.'],
+  ['sanjuan','La doña del sereno anda por San Juan. Si la encuentras, te arregla el pelo.'],
+  ['','Hay un número de tres cifras bien boricua que el cielo celebra. Tú sabes cuál.']];
+const I4_DATO={yunque:'El Yunque es el único bosque lluvioso tropical de los bosques nacionales de EE. UU. Por eso llueve como si fuera personal.',
+  sanjuan:'Los adoquines azulitos del Viejo San Juan llegaron en barcos, de lastre. Hoy no se mueven ni con grúa.',caguas:'A Caguas le dicen la Ciudad Criolla, y el nombre viene del cacique Caguax.',
+  culebra:'Playa Flamenco, en Culebra, sale siempre en las listas de las mejores playas del mundo. Con razón.',camuy:'El Río Camuy corre por debajo de la tierra. Es de los ríos subterráneos más grandes del mundo.',
+  biobay:'Puerto Rico tiene tres bahías bioluminiscentes: La Parguera, la Mosquito en Vieques y la Laguna Grande en Fajardo.',ponce:'El Parque de Bombas de Ponce es rojo y negro: los colores de la ciudad.',
+  rincon:'En 1968 Rincón tuvo un campeonato mundial de surfing. Desde ahí, el oeste no ha vuelto a estar tranquilo.',mayaguez:'A Mayagüez le dicen la Sultana del Oeste. Y el Colegio queda ahí, así que hay bulla.',
+  arecibo:'El Faro de Arecibo es de 1898 y vive en un risco al lado del mar. Vista de millonario, sueldo de faro.',sabanera:'Gurabo es la Ciudad de las Escaleras. Yo las subo volando, que es más fácil.',
+  luquillo:'A Luquillo le dicen la Capital del Sol. Los kioskos son su embajada.',cayey:'A Cayey le dicen la Ciudad de las Brumas. Y Guavate es la capital del lechón, eso no se discute.',
+  lares:'Lares es la Ciudad del Grito: el 23 de septiembre de 1868. Allí se respeta.',caborojo:'Las salinas de Cabo Rojo se ponen rosadas por unos bichitos que aman la sal. Rosados de nacimiento.',
+  mar:'En La Parguera hay una pared de coral donde el fondo se cae de golpe. Le dicen La Pared, sin inventar mucho.'};
+function i4_msg(dn){dn=dn??ret_dn();const ty=dn%3,h=ret_hs(dn*2.71+5.3);
+  if(ty===1){const L=I4_PI,p=L[Math.floor(h*L.length)];return{k:'pista',s:p[1]}}
+  if(ty===2){let m='';try{m=retoHoy().m}catch(e){}if(I4_DATO[m])return{k:'dato',s:I4_DATO[m],m}}
+  return{k:'chiste',s:I4_CH[Math.floor(h*I4_CH.length)]}}
+const i4_read=()=>I4.rd===ret_ds(ret_dn());
+
+// ---- 2. el calendario boricua (solo lo que el juego de verdad hace esas fechas; no dice qué premio dan)
+const I4_EV=[[12,28,'Día de los Inocentes','Máscaras de Hatillo en Arecibo'],[1,6,'Día de Reyes','los Reyes pasan por todos los mapas'],[6,23,'Noche de San Juan','en San Juan y Rincón, pa\'trás al mar'],[9,23,'Grito de Lares','1868 en el cielo de Lares']];
+function i4_cal(){const[y,m,d,h,wd]=i4_ymd(),T=i4_dnOf(y,m,d),out=[];
+  for(const[em,ed,n,s]of I4_EV){let e=i4_dnOf(y,em,ed);if(e<T)e=i4_dnOf(y+1,em,ed);out.push({d:e-T,n,s})}
+  // the seasons
+  const nav=(m===11&&d>=15)||m===12||(m===1&&d<=20);out.push(nav?{d:0,n:'Navidad boricua',s:'hasta el 20 de enero',now:1}:{d:i4_dnOf(m>11||m===11&&d>=15?y+1:y,11,15)-T,n:'Navidad boricua',s:'del 15 de noviembre al 20 de enero'});
+  const ver=m>=6&&m<=8;out.push(ver?{d:0,n:'Verano',s:'hasta el 31 de agosto',now:1}:{d:i4_dnOf(m>8?y+1:y,6,1)-T,n:'Verano',s:'junio, julio y agosto'});
+  // lechón en vara in Guavate: Saturdays and Sundays, 11 to 3
+  {const k=wd===6||wd===0?0:6-wd;out.push({d:k,n:'Lechón en vara en Guavate',s:'sábado y domingo, de 11 a 3',lech:1,now:k===0&&h<15})}
+  return out.sort((a,b)=>a.d-b.d||(b.now?1:0)-(a.now?1:0))}
+const i4_cuando=e=>e.now?'ahora':e.d===0?'hoy':e.d===1?'mañana':'en '+e.d+' días';
+
+// ---- 3. el giro del mapa destacado (dura lo mismo que el destacado: 3 días). Nada de puntos extra: solo cambia cómo se ve.
+const I4_TW={noche:['de noche','i4n'],dorada:['a la hora dorada','i4d'],lluvia:['con aguacero','i4r']};
+function i4_tw(dn){dn=dn??ret_dn();const m=ret_dest(dn),ok=[];
+  if(!['biobay','distrito','mar','camuy'].includes(m))ok.push('noche','dorada');if(!['biobay','distrito','mar','camuy'].includes(m))ok.push('lluvia');
+  return{m,k:ok.length?ok[Math.floor(ret_hs(Math.floor(dn/3)*4.13+.7)*ok.length)]:''}}
+var i4_twK=''; // the twist that applies to THIS game (worked out at reset(), so it never changes mid-game). var: reset() runs once before this block
+function i4_off(){return i4_twK==='noche'?.68:i4_twK==='dorada'?.52:0}
+function i4_reset(){try{const w=i4_tw();i4_twK=w.m===place&&mode!=='hurricane'?w.k:''}catch(e){i4_twK=''}return i4_off()}
+
+// ---- 4. regalito de bienvenida: 3 días o más sin jugar → la primera partida de hoy arranca con el cafecito
+const I4_T0=ret_dn();let i4_gift=false;
+try{let last=-1;const T=I4_T0;for(const k of new Set([...Object.keys(RET.days||{}),...Object.keys((typeof ID1==='object'&&ID1.days)||{})])){const n=Math.floor(Date.parse(k+'T00:00:00Z')/864e5);if(n<T&&n>last)last=n}
+  i4_gift=last>=0&&T-last>=3&&I4.gd!==ret_ds(T)}catch(e){}
+
+// ---- 5. lo de cada partida: frutas pa'l texto, el récord de la semana, el regalito, el aguacero del destacado, los outfits de temporada
+let i4_fr=[],i4_t0=0;
+const I4_EM={guayaba:'🍈',quenepa:'🟢',mango:'🥭',pina:'🍍',pastelillo:'🥟'};
+{const o=id2Grab;id2Grab=function(it){o(it);try{if(st==='play'&&i4_fr.length<40)i4_fr.push(I4_EM[it.k]||(POWERS.includes(it.k)?'⭐':'✨'))}catch(e){}}}
+{const o=ret_start;ret_start=function(){o();i4_fr=[];i4_t0=t}}
+const i4_wk=()=>{try{return weekStart()}catch(e){return ''}};
+function i4_wkBest(){const w=i4_wk(),W0=I4.wk;return W0&&W0.w===w&&W0.b?(+W0.b[mode]||0):0}
+// seasonal outfits: santa and anyo in Navidad, piña colada in summer. Anyone who already had one keeps it (granted once, here).
+const I4_SEA={santa:['nav',40],anyo:['nav',110],pina:['ver',125]};
+const i4_inSea=s=>{const[,m,d]=i4_ymd();return s==='nav'?(m===11&&d>=15)||m===12||(m===1&&d<=20):m>=6&&m<=8};
+const i4_vuelve=s=>s==='nav'?'vuelve en noviembre':'vuelve en junio';
+try{if(!localStorage.getItem('cotorraI4sea')){const tb=topBest();for(const id in I4_SEA){const o=OUTFITS.find(o=>o.id===id);if(o&&ofOk(o,tb))OF_GF[id]=1}
+  localStorage.setItem('cotorraOFgf',JSON.stringify(OF_GF));localStorage.setItem('cotorraI4sea','1')}}catch(e){}
+for(const id in I4_SEA){const o=OUTFITS.find(o=>o.id===id);if(o){const[s,n]=I4_SEA[id];o.need=1e9;o.i4s=s;o.how=(s==='nav'?'Solo en Navidad: ':'Solo en verano: ')+n+' pts'}}
+{const o=ret_step;ret_step=function(){o();try{
+  if(i4_gift&&t-i4_t0>24){i4_gift=false;I4.gd=ret_ds(ret_dn());i4_save();if(!(pw.caf>0))pw.caf=420;pops.push({x:W/2,y:150,s:'¡Cafecito de bienvenida!',l:1.6});
+    say(['¡Volviste! Te tenía un cafecito guardao. Ahora no me para nadie','¡Mira quién apareció! Toma, un cafecito pa\' que arranques','Tres días sin verte y yo aquí esperando. Toma tu cafecito'],170);try{i4_pill()}catch(e){}}
+  if(i4_twK==='lluvia'&&!raining&&score>=5&&rainT>150)rainT=150;
+  if(t%30===0)for(const id in I4_SEA){const[s,n]=I4_SEA[id];if(!OF_GF[id]&&score>=n&&i4_inSea(s))id1Grant(id)}}catch(e){}}}
+{const o=ret_over;ret_over=function(nb){o(nb);try{const w=i4_wk();if(!I4.wk||I4.wk.w!==w)I4.wk={w,b:{}};if(score>(+I4.wk.b[mode]||0)){I4.wk.b[mode]=score;i4_save()}
+  const P=ret_pana();if(P&&P.won===ret_dn()&&!P.ms){P.ms=score;ret_save()}}catch(e){}try{i4_pill()}catch(e){}}}
+
+// ---- 6. reta a un pana: tu nombre en el link, la rayita amarilla en el cielo, y devolverle el reto
+{const o=ret_link;ret_link=function(){let u=o();try{const n=String(nick||'').trim().replace(/[^\p{L}\p{N} ._-]/gu,'').slice(0,16);if(n)u+='-'+encodeURIComponent(n)}catch(e){}return u}}
+const i4_pn=P=>P&&P.n?P.n:'Tu pana';
+function i4_devolver(){const P=ret_pana();if(!P)return;const s=P.ms||score,m=P.m;let u='';try{u=ret_link().replace(/\?reto=[^&#]*/,'?reto='+m+'-'+s+(nick?'-'+encodeURIComponent(String(nick).trim().slice(0,16)):''))}catch(e){}
+  const txt=(P.n?P.n+', ':'')+'te gané: '+s+' en '+ret_mn(m)+' (tú hiciste '+P.s+'). Te toca a ti. '+u;
+  (async()=>{try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(txt);ret_toast('¡Copiado! Pégalo en el chat de tu pana')}catch(e){ret_toast(txt)}})()}
+{const o=ret_paint;ret_paint=function(){o();try{RET_VB.hidden=true;const P=ret_pana();if(P&&!RET_PP.hidden){
+  RET_PP.textContent=P.won?'🏆 ¡Le ganaste a '+(P.n||'tu pana')+'! Devuélvele el reto ›':'🥊 '+(P.n?P.n+' te retó':'Tu pana te retó')+': '+P.s+' en '+ret_mn(P.m)+'. ¡A ganarle!';try{ch_paint()}catch(e){}}}catch(e){}}}
+RET_PP.addEventListener('click',e=>{const P=ret_pana();if(P&&P.won&&st!=='play'){e.stopImmediatePropagation();i4_devolver()}},true);
+// the yellow line: on your friend's map, at the obstacle that would give you their score
+{const o=id3Back;id3Back=function(){o();try{const P=ret_pana();if(st!=='play'||!P||P.won||place!==P.m)return;const k=P.s-score;if(k<1||k>6)return;let j=0,tr=null;
+  for(const q of trees)if(!q.done&&++j===k){tr=q;break}if(!tr)return;const lx=tr.x+TW/2;if(lx<-20||lx>W+20)return;
+  // a finish line across the gap (behind Guayaba and her bubble), with the friend's name and score on a little panel at the top of the gap
+  const y0=tr.g+4,y1=tr.g+tr.gp-4;x.save();x.globalAlpha=.95;x.strokeStyle='#ffd23f';x.lineWidth=3;x.setLineDash([8,6]);x.lineDashOffset=-t*.4;x.beginPath();x.moveTo(lx,y0+24);x.lineTo(lx,y1);x.stroke();x.setLineDash([]);
+  const lb=(P.n?String(P.n).slice(0,10)+' · ':'')+P.s;x.font='700 12px Fredoka,sans-serif';const w=x.measureText(lb).width+14;x.globalAlpha=1;x.fillStyle='#0c3b2c';rr(x,lx-w/2,y0+2,w,19,9.5);x.fill();
+  x.strokeStyle='#ffd23f';x.lineWidth=2;x.stroke();x.fillStyle='#ffd23f';x.textAlign='center';x.textBaseline='middle';x.fillText(lb,lx,y0+12);x.restore()}catch(e){}}}
+
+// ---- 7. outfits en silueta («???», sin reglas). Los de temporada fuera de temporada dicen cuándo vuelven.
+const i4_sil=id=>{const c=ofThumb(id),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#062a1d';g.fillRect(0,0,c.width,c.height);c.classList.add('i4_sil');return c};
+{const o=openOf;openOf=function(){o();try{const tb=topBest(),bs=[...OFG.children];OUTFITS.forEach((of,i)=>{const b=bs[i];if(!b||ofOk(of,tb))return;
+    const cv0=b.querySelector('canvas'),l=b.querySelector('span'),sm=b.querySelector('small');if(cv0)cv0.replaceWith(i4_sil(of.id));if(l)l.textContent='???';
+    if(sm)sm.textContent=of.i4s?(i4_inSea(of.i4s)?'¡temporada ahora!':i4_vuelve(of.i4s)):'';b.setAttribute('aria-label','Outfit secreto')});
+  const p=document.getElementById('ofp');if(p)p.textContent='Los que no tienes salen en sombra. Sigue volando: Guayaba te avisa cuando estés cerquita de uno nuevo.'}catch(e){}}}
+{const o=paintOf;paintOf=function(){o();try{OFN.textContent=''}catch(e){}}}
+paintOf();
+RET_CASI.of=[()=>'Algo nuevo está cerquita… Dale otra',()=>'Sentí algo en el closet. Una más y sale',()=>'¡Uy! Algo nuevo está a nada. No te vayas'];
+
+// ---- 8. compartir el resultado como texto, estilo Wordle, pa'l chat de la familia
+function i4_txt(){const L=i4_fr.length>12?i4_fr.slice(0,12).join('')+' +'+(i4_fr.length-12):i4_fr.join('');
+  return '¡Vuela, Guayaba! · '+ret_mn(place)+(mode!=='medium'?' ('+MODES[mode].label+')':'')+' · '+score+' pts\n'+(L||'(ni una fruta, puro estilo)')+'\n¿Me ganas? '+ret_link()}
+async function i4_shareTxt(){const s=i4_txt();try{if(navigator.share){await navigator.share({text:s});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(s);ret_toast('¡Copiado! Pégalo en el grupo')}catch(e){ret_toast(s)}}
+const I4_TB=ret_el('button','i4_tb','sh');I4_TB.innerHTML=i4_ic('i4t','ch_bi')+'Texto';I4_TB.addEventListener('click',()=>{if(st!=='play')i4_shareTxt()});
+{const sr=document.getElementById('shr'),d=document.createElement('div'),sm=document.createElement('small');sm.textContent='pa\'l chat del grupo';d.append(I4_TB,sm);const g=DC_SS.b;
+  const after=sr&&sr.closest('.dc_g>div');if(after)after.after(d);else g.append(d)}
+
+// ---- 9. la frase del día pa' los stories: una tarjeta vertical con Guayaba (y su outfit), la frase y el link
+const I4_FR=['Me dicen cotorra porque hablo mucho. ¿Y?','En peligro de extinción, pero nunca de quedarme callá.','Puertorriqueña de nacimiento, cotorra de profesión.',
+  'Yo no tengo enemigos. Tengo postes.','No es que sea dramática. Es que soy de aquí.','Pa\' brava, mi abuela. Yo solo soy intensa.',
+  'Mi terapia: un aguacero, un café y que nadie me hable.','Tranquila por fuera, coquí a las 3 de la mañana por dentro.','Ando con la bandera en el pecho y el chisme en el pico.',
+  'Lo mío no es ego. Es altura.','Llegué tarde porque paré por alcapurrias. No me arrepiento.','Sí, soy verde. No, no es envidia. Es genética.',
+  'Mi plan de retiro: una hamaca en Culebra y nadie con mi número.','Con fe, con café y con cero paciencia.','Cuando me caigo, me levanto y le echo la culpa al viento.',
+  'Soy de las que dicen «ahorita» y llegan mañana.','Dame sol, mar y un mofongo. Lo demás se resuelve.','No soy bajita. Vuelo a la altura que me da la gana.',
+  'En peligro de extinción y con más flow que tú.','Me fui a volar. Si pregunta mami, estoy estudiando.','Mi corazón tiene tres colores y una estrella.',
+  'Soy como el coquí: chiquita, pero to\' el mundo me oye.','Si no me contestas el texto, te lo canto en plena.','Hablo mucho, vuelo más.',
+  'Ni el huracán me despeina. Bueno, un chin.','La mala vibra la uso de viento a favor.','No necesito filtro. Tengo plumas verdes y el cielo de aquí.',
+  'Yo no estoy perdida. Estoy explorando el área metro.','Pa\' mí, el tapón es cardio.','Hoy me como el mundo. Empiezo por un pastelillo.',
+  'Mami me dijo que no me juntara con palomas. Le hice caso.','Mi ex era una paloma. Ya entiendes por qué es mi ex.','Yo no corro detrás de nadie. Vuelo por encima.',
+  'De aquí no me saca nadie. Ni el invierno, porque no hay.','Si me buscas, estoy en el aire. Si me extrañas, también.','Me quieren callar. Suerte con eso.'];
+let i4_fk=0;const i4_frase=()=>I4_FR[(Math.floor(ret_hs(ret_dn()*3.3+1.9)*I4_FR.length)+i4_fk)%I4_FR.length];
+function i4_card(s){const c=document.createElement('canvas'),g=c.getContext('2d'),F='Fredoka,sans-serif',CW=1080,CH=1920;c.width=CW;c.height=CH;
+  const bg=g.createLinearGradient(0,0,0,CH);bg.addColorStop(0,'#0a3324');bg.addColorStop(.6,'#13583d');bg.addColorStop(1,'#1d7a52');g.fillStyle=bg;g.fillRect(0,0,CW,CH);
+  // soft sun and a few palm-leaf shapes, drawn (no photos, no emojis)
+  const sg=g.createRadialGradient(540,640,40,540,640,420);sg.addColorStop(0,'#ffe9a8');sg.addColorStop(.45,'#ffc23d55');sg.addColorStop(1,'#ffc23d00');g.fillStyle=sg;g.fillRect(0,200,CW,900);
+  g.fillStyle='#0c3b2c';for(const[a,b,r,k]of[[-40,1720,1,0],[1120,1760,-1,1],[-60,260,1,2],[1140,320,-1,3]]){g.save();g.translate(a,b);g.scale(r,1);g.rotate(-.5+k*.15);for(let i=0;i<5;i++){g.rotate(.32);g.beginPath();g.ellipse(170,0,190,34,0,0,7);g.fill()}g.restore()}
+  g.textAlign='center';g.textBaseline='alphabetic';g.font='700 92px '+F;{const w1=g.measureText('¡Vuela, ').width,w2=g.measureText('Guayaba!').width,l=(CW-w1-w2)/2;g.textAlign='left';g.lineWidth=14;g.strokeStyle='#062a1d';g.strokeText('¡Vuela, ',l,190);g.strokeText('Guayaba!',l+w1,190);g.fillStyle='#ffc23d';g.fillText('¡Vuela, ',l,190);g.fillStyle='#e8343a';g.fillText('Guayaba!',l+w1,190)}
+  // Guayaba, big, drawn with the game's own code (with her outfit on)
+  {const sx=x,sa=bird.a,sb=bs,sy=bird.y,ss=st;try{x=g;g.save();g.translate(540,650);g.scale(8.4,8.4);g.translate(-BX,-bird.y);bird.a=-.12;bs=1;st='ready';drawBird();g.restore()}catch(e){try{g.restore()}catch(e2){}}finally{x=sx;bird.a=sa;bs=sb;bird.y=sy;st=ss}}
+  // the quote: white card, big bold text, wrapped
+  g.textAlign='center';let fs=84;const wrap=fs=>{g.font='700 '+fs+'px '+F;const ws=s.split(' '),ls=[];let cur='';for(const w of ws){const tt=cur?cur+' '+w:w;if(g.measureText(tt).width>820&&cur){ls.push(cur);cur=w}else cur=tt}if(cur)ls.push(cur);return ls};
+  let ls=wrap(fs);while(ls.length>5&&fs>56){fs-=6;ls=wrap(fs)}const lh=fs*1.18,bh=ls.length*lh+150,by=1060;
+  g.fillStyle='#fffdf5';rr(g,80,by,920,bh,48);g.fill();g.lineWidth=8;g.strokeStyle='#ffc23d';g.stroke();
+  g.fillStyle='#ffc23d';g.font='700 180px Georgia,serif';g.fillText('“',170,by+150);
+  g.fillStyle='#0c3b2c';g.font='700 '+fs+'px '+F;ls.forEach((l,i)=>g.fillText(l,540,by+90+fs*.8+i*lh));
+  g.fillStyle='#e8343a';g.font='700 52px '+F;g.fillText('— Guayaba',540,by+bh+86);
+  g.fillStyle='#ffc23d';g.font='600 40px '+F;g.fillText(shareURL().replace(/^https?:\/\//,'').replace(/\/$/,''),540,CH-90);return c}
+async function i4_shareFrase(){const s=i4_frase(),c=i4_card(s),url=shareURL();const blob=await new Promise(r=>{try{c.toBlob(r,'image/png')}catch(e){r(null)}});
+  if(blob){const f=new File([blob],'guayaba-frase.png',{type:'image/png'});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'«'+s+'» — Guayaba '+url});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);ret_toast('¡Guardada! Súbela a tus stories');return}catch(e){}}
+  try{await navigator.clipboard.writeText('«'+s+'» — Guayaba '+url);ret_toast('¡Copiado!')}catch(e){}}
+
+// ---- 10. pueblo vs pueblo y «tu puesto con los de al lado»: se prenden solos si Supabase tiene las funciones (ver sql_note.md)
+const I4_FT=(()=>{try{const v=JSON.parse(localStorage.getItem('cotorraI4ft')||'null');return v&&v.d===ret_ds(ret_dn())?v:{d:ret_ds(ret_dn())}}catch(e){return{d:''}}})();
+async function i4_probe(k,fn,body){if(I4_FT[k]!==undefined)return I4_FT[k];if(!sb)return false;let ok=false;
+  try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH,body:JSON.stringify(body)});ok=r.ok}catch(e){return false}
+  I4_FT[k]=ok;try{localStorage.setItem('cotorraI4ft',JSON.stringify(I4_FT))}catch(e){}return ok}
+let i4_near=null;
+async function i4_feat(){try{if(await i4_probe('pvp','pueblo_semana',{})){RET_PVP=true;ret_pvpLoad()}}catch(e){}
+  try{if(nick&&await i4_probe('near','semana_cerca',{p_name:'x',p_mode:'medium'}))i4_nearLoad()}catch(e){}}
+async function i4_nearLoad(){if(!I4_FT.near||!sb||!nick)return;try{const r=await fetch(SB_URL+'/rest/v1/rpc/semana_cerca',{method:'POST',headers:sbH,body:JSON.stringify({p_name:nick,p_mode:mode})});
+  if(r.ok){const j=await r.json();i4_near=Array.isArray(j)&&j.length?j:null;i4_lbNote()}}catch(e){}}
+// the weekly board in the Top sheet: when it starts over, and your spot with the 2 above and the 2 below (when the function exists)
+const I4_WN=document.createElement('div');I4_WN.className='i4_wn';I4_WN.hidden=true;try{LBL.after(I4_WN)}catch(e){}
+function i4_lbNote(){try{const wk=period==='week';I4_WN.hidden=!wk;if(!wk)return;const wd=i4_ymd()[4],n=wd===1?7:(8-wd)%7;
+  const p=document.createElement('p');p.textContent='Se reinicia el lunes'+(n===1?' (mañana)':' (en '+n+' días)')+'. Tu récord de esta semana: '+(i4_wkBest()||'—');const kids=[p];
+  if(i4_near&&!rows.slice(0,10).some(r=>me&&r.id===me)){const ol=document.createElement('ol');ol.className='i4_nr';for(const r of i4_near.slice(0,5)){const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+    a.textContent=(+r.pos||'')+'. '+String(r.name||'').slice(0,16);b.textContent=String(+r.best||0);if(String(r.name||'').trim().toLowerCase()===String(nick).trim().toLowerCase())li.className='me';li.append(a,b);ol.append(li)}kids.push(ol)}
+  I4_WN.replaceChildren(...kids)}catch(e){}}
+{const o=renderBoard;renderBoard=function(){o();i4_lbNote()}}
+document.getElementById('per').addEventListener('click',()=>setTimeout(()=>{i4_lbNote();if(period==='week')i4_nearLoad()},0));
+
+// ---- the one new thing on the start card (in the fun fact's spot) and its «Hoy» sheet
+{const s=document.createElement('style');s.textContent=
+ '#i4_p{display:flex;align-items:center;gap:.45em;width:100%;min-height:30px;font:600 .74em Fredoka,sans-serif;color:var(--ink);background:#ffffff14;border:0;border-radius:.8em;padding:.2em .65em;cursor:pointer;pointer-events:auto;text-align:left;-webkit-tap-highlight-color:transparent;box-sizing:border-box}'+
+ '#i4_p[hidden],#card.i4_rd #s{display:none!important}#i4_p .ch_ic{width:1.55em;height:1.55em;flex:none}#i4_p span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#i4_p.nw span{font-weight:700;color:#ffe08a}'+
+ '#i4_p i{flex:none;width:.55em;height:.55em;border-radius:50%;background:#ff8fc0;box-shadow:0 0 0 2px #0c3b2c}#i4_p b{flex:none;color:#ffe08a;font-weight:700}#i4_p:active{transform:translateY(1px)}#i4_p:focus-visible{outline:3px solid #fff;outline-offset:2px}'+
+ '#i4_hs .ch_hi{width:1.3em;height:1.3em;vertical-align:-.25em;margin-right:.3em}.i4_m{display:flex;gap:.6em;align-items:center;background:#fff6e0;color:#0c3b2c;border-radius:1em;padding:.6em .75em;margin:.4em 0 .5em;font-weight:600;line-height:1.3}'+
+ '.i4_m canvas{width:3.4em;height:auto;flex:none}.i4_m small{display:block;font-size:.75em;opacity:.65;font-weight:700;text-transform:uppercase;letter-spacing:.04em}'+
+ '.i4_r{display:flex;gap:.55em;align-items:center;background:#ffffff0d;border-radius:.8em;padding:.5em .7em;margin:.4em 0 0;line-height:1.25;font-size:.92em}.i4_r .ch_ic{width:1.5em;height:1.5em;flex:none}.i4_r b{color:var(--sun)}.i4_r small{display:block;opacity:.75;font-size:.85em}'+
+ '.i4_h4{font:700 .78em Fredoka,sans-serif;color:#ffe08a;text-transform:uppercase;letter-spacing:.05em;margin:.9em 0 .1em}.i4_cl{list-style:none;margin:0;padding:0;display:grid;gap:.25em}.i4_cl li{display:flex;justify-content:space-between;gap:.6em;background:#ffffff0d;border-radius:.7em;padding:.4em .7em;font-size:.88em;line-height:1.2}'+
+ '.i4_cl li small{display:block;opacity:.7;font-size:.85em}.i4_cl li b{flex:none;color:var(--sun);font-weight:700;align-self:center}.i4_cl li.now b{color:#9ff0c0}'+
+ '#i4_fb{display:flex;align-items:center;justify-content:center;gap:.45em;width:100%;min-height:48px;margin-top:.9em;font:700 1em Fredoka,sans-serif;color:#0c3b2c;background:#ffc23d;border:0;border-radius:999px;cursor:pointer}#i4_fb .ch_ic{width:1.5em;height:1.5em}'+
+ '#i4_fo{display:block;margin:.4em auto 0;font:600 .85em Fredoka,sans-serif;color:var(--ink);background:none;border:0;text-decoration:underline;cursor:pointer;min-height:36px}'+
+ '#i4_hs select{font:600 16px Fredoka,sans-serif;width:100%;padding:.4em .5em;border-radius:.7em;border:2px solid var(--sun);background:#fff6e0;color:#0c3b2c;margin:.3em 0 0}'+
+ '#i4_tb .ch_bi{width:1.3em;height:1.3em;vertical-align:-.28em;margin-right:.3em}.i4_wn p{margin:.4em 0 0;font-size:.82em;opacity:.85;text-align:center}.i4_nr{list-style:none;margin:.4em 0 0;padding:0;display:grid;gap:.15em}'+
+ '.i4_nr li{display:flex;justify-content:space-between;padding:.25em .7em;border-radius:.6em;background:#ffffff0d;font-size:.9em}.i4_nr li.me{background:#ffc23d;color:#0c3b2c;font-weight:700}canvas.i4_sil{opacity:.92}';
+ document.head.append(s)}
+const I4_P=ret_el('button','i4_p'),I4_HS=ret_sheet('i4_hs','Hoy');I4_P.hidden=true;
+document.getElementById('m').after(I4_P);
+{const h=I4_HS.sh.querySelector('h3');h.insertAdjacentHTML('afterbegin',i4_ic('i4m','ch_hi'))}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!I4_HS.sh.hidden)ret_close(I4_HS.sh)},true);
+new MutationObserver(()=>{if(ov.classList.contains('off'))I4_HS.sh.hidden=true}).observe(ov,{attributes:true,attributeFilter:['class']});
+const i4_twTxt=()=>{const w=i4_tw();return ret_mn(w.m)+(w.k?', '+I4_TW[w.k][0]:'')};
+function i4_pill(){try{const rd=st!=='over';DC_CD.classList.toggle('i4_rd',rd);I4_P.hidden=!rd;if(!rd)return;
+  let ic='i4m',tx='',nw=0,tail='';const cal=i4_cal(),today=cal.find(e=>e.d===0&&!e.lech&&!e.now&&e.n!=='Verano'),lech=cal.find(e=>e.lech&&e.now&&place!=='cayey'),soon=cal.find(e=>e.d>0&&e.d<=7&&!e.lech&&!/Navidad|Verano/.test(e.n)),w=i4_tw();
+  if(!i4_read()){nw=1;tx='Guayaba te dejó un mensaje'}
+  else if(today){ic='i4c';tx='Hoy: '+today.n}
+  else if(i4_gift){ic='i4g';tx='Volviste. Tu primera partida trae regalito'}
+  else if(soon){ic='i4c';tx=(soon.d===1?'Mañana: ':'Faltan '+soon.d+' días pa\'l ')+soon.n}
+  else if(lech){ic='i4c';tx='Hoy hay lechón en Guavate, de 11 a 3'}
+  else if(w.k){ic=I4_TW[w.k][1];tx='Destacado: '+i4_twTxt()}
+  else{ic='i4q';tx='La frase del día pa\' tus stories'}
+  if(RET_PVP&&ret_pvpTop&&RET.pueblo&&i4_read()&&!today&&!soon){const i=ret_pvpTop.findIndex(r=>r.pueblo===RET.pueblo);if(i>=0){ic='pn';tx='Tu pueblo, '+RET.pueblo+', va #'+(i+1)+' esta semana'}}
+  I4_P.classList.toggle('nw',!!nw);I4_P.innerHTML=i4_ic(ic)+'<span></span>'+(nw?'<i></i>':'<b>›</b>');I4_P.querySelector('span').textContent=tx;I4_P.setAttribute('aria-label',tx+'. Abre lo de hoy')}catch(e){}}
+function i4_paintSheet(){const b=I4_HS.b,M=i4_msg(),kids=[];
+  {const d=document.createElement('div');d.className='i4_m';try{const c=ch_bird(outfit,'h'),k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);d.append(k)}catch(e){}
+    const p=document.createElement('div'),sm=document.createElement('small');sm.textContent=M.k==='pista'?'Una pista':M.k==='dato'?'Dato de '+ret_mn(M.m):'Guayaba dice';p.append(sm,M.s);d.append(p);kids.push(d)}
+  const row=(ic,html,sm)=>{const d=document.createElement('div');d.className='i4_r';d.innerHTML=i4_ic(ic)+'<span></span>';const s=d.querySelector('span');s.innerHTML=html;if(sm){const q=document.createElement('small');q.textContent=sm;s.append(q)}kids.push(d);return d};
+  if(i4_gift)row('i4g','<b>Regalito de bienvenida</b>','Tu primera partida de hoy arranca con un cafecito.');
+  {const w=i4_tw(),r=row(w.k?I4_TW[w.k][1]:'st','<b></b>','Hasta el '+ret_wd(ret_destEnd())+'. Haz tu récord ahí pa\' una sorpresita.');r.querySelector('b').textContent='Destacado: '+i4_twTxt()}
+  {const v=i4_wkBest(),r=row('mau','<b></b>','Se reinicia los lunes. Este es '+MODES[mode].label+'.');r.querySelector('b').textContent='Tu récord de esta semana: '+(v||'—')}
+  if(RET_PVP){const r=row('pn','<b>Tu pueblo</b>',''),sel=document.createElement('select');sel.setAttribute('aria-label','Tu pueblo');sel.append(new Option('— Escoge tu pueblo —',''),...RET_PUEBLOS.map(n=>new Option(n,n,false,n===RET.pueblo)));
+    sel.addEventListener('change',()=>{RET.pueblo=sel.value;ret_save();ret_pvpLoad();i4_paintSheet()});sel.addEventListener('keydown',e=>e.stopPropagation());r.querySelector('span').append(sel);
+    if(ret_pvpTop&&ret_pvpTop.length){const i=ret_pvpTop.findIndex(q=>q.pueblo===RET.pueblo),q=document.createElement('small');q.textContent='Esta semana: '+ret_pvpTop.slice(0,3).map((q,k)=>(k+1)+'. '+q.pueblo).join(' · ')+(i>=0?' · '+RET.pueblo+' va #'+(i+1):'');r.querySelector('span').append(q)}}
+  {const h=document.createElement('div');h.className='i4_h4';h.textContent='Lo que viene';kids.push(h);const ul=document.createElement('ul');ul.className='i4_cl';
+    for(const e of i4_cal().slice(0,5)){const li=document.createElement('li'),a=document.createElement('span'),q=document.createElement('small'),bb=document.createElement('b');a.textContent=e.n;q.textContent=e.s;a.append(q);bb.textContent=i4_cuando(e);if(e.now||e.d===0)li.className='now';li.append(a,bb);ul.append(li)}kids.push(ul)}
+  {const fb=document.createElement('button');fb.type='button';fb.id='i4_fb';fb.innerHTML=i4_ic('i4q')+'<span>La frase del día pa\' tus stories</span>';fb.addEventListener('click',()=>i4_shareFrase());
+    const pv=document.createElement('div');pv.className='i4_r';pv.innerHTML=i4_ic('i4q')+'<span></span>';pv.querySelector('span').textContent='«'+i4_frase()+'»';
+    const fo=document.createElement('button');fo.type='button';fo.id='i4_fo';fo.textContent='Otra frase';fo.addEventListener('click',()=>{i4_fk++;i4_paintSheet()});kids.push(pv,fb,fo)}
+  b.replaceChildren(...kids)}
+I4_P.addEventListener('click',()=>{if(st==='play')return;if(!i4_read()){I4.rd=ret_ds(ret_dn());i4_save()}i4_paintSheet();ret_open(I4_HS,I4_P);i4_pill()});
+{const o=show;show=function(a,b,c){o(a,b,c);i4_pill()}}
+// reset() already ran once before this block existed: put the destacado's twist on the first screen too
+{const o0=i4_off();i4_reset();dayC+=i4_off()-o0}
+i4_pill();i4_feat();
+window.__i4={msg:i4_msg,cal:i4_cal,tw:i4_tw,off:()=>i4_off(),twK:()=>i4_twK,txt:i4_txt,card:i4_card,frase:i4_frase,pill:i4_pill,sheet:i4_paintSheet,gift:()=>i4_gift,setGift:v=>{i4_gift=v},state:()=>I4,sea:I4_SEA,FR:I4_FR}; // pa' las pruebas
+window.__ch={paint:ch_paint,lb:ch_lb,v:CH_V,ic:ch_ic,bird:ch_bird}; // pa' las pruebas
+
 window.claude?.hot?.snapshot?.(()=>({best}));
 }
 </script>
