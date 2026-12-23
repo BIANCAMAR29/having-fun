@@ -6196,7 +6196,9 @@ function lrHeladeria(px,by){const G=by-4;
   lrPotPalm(x0+18,G,1);lrPotPalm(x0+92,G,2);
   // the utility pole and its tangle of wires
   {const lx=px+176;nlBox(lx-2,G-150,4,150,'#8a8680');x.fillStyle='#a8a49c';x.fillRect(lx-2,G-150,1.2,150);x.fillStyle='#5a5650';x.fillRect(lx-12,G-144,24,2);x.fillStyle='#6a7a6a';x.fillRect(lx+3,G-130,7,10);x.fillStyle='#f2c81e';x.fillRect(lx-3,G-12,6,12);
-    x.strokeStyle='#1e1e22';x.lineWidth=.45;x.beginPath();for(const[dy,s]of[[-142,10],[-138,14],[-134,8],[-120,18],[-116,12]]){x.moveTo(px-8,G+dy+s*.6);x.quadraticCurveTo(px+80,G+dy+s,lx,G+dy);x.moveTo(lx,G+dy);x.quadraticCurveTo(lx+20,G+dy+4,lx+30,G+dy+3)}x.stroke()}
+    x.strokeStyle='#1e1e22';x.lineWidth=.45;x.beginPath();for(const[dy,s]of[[-142,10],[-138,14],[-134,8],[-120,18],[-116,12]]){x.moveTo(px-8,G+dy+s*.6);x.quadraticCurveTo(px+80,G+dy+s,lx,G+dy);x.moveTo(lx,G+dy);x.quadraticCurveTo(lx+20,G+dy+4,lx+30,G+Math.max(dy+3,-124))}x.stroke();
+    // flota: the pole that holds the wires' left ends (same make as the one by the Heladería)
+    nlBox(px-10,G-146,4,146,'#8a8680');x.fillStyle='#a8a49c';x.fillRect(px-10,G-146,1.2,146);x.fillStyle='#5a5650';x.fillRect(px-19,G-139,22,2);x.fillRect(px-16,G-121,16,1.6);x.fillStyle='#f2c81e';x.fillRect(px-11,G-12,6,12)}
   // the board of the rare flavours on the sidewalk
   {const bx=px+188;x.fillStyle='#6a4a2a';x.fillRect(bx-9,G-28,1.4,28);x.fillRect(bx+8,G-28,1.4,28);nlBox(bx-11,G-34,22,26,'#24302a');x.strokeStyle='#b88a4a';x.lineWidth=1;x.strokeRect(bx-10.5,G-33.5,21,25);
     lrTxt('SABORES',bx,G-30,19,'900 4.4px Fredoka,Arial Black,Arial,sans-serif','#ffd23d');lrTxt('MAÍZ',bx,G-25.4,19,'bold 4.2px Fredoka,Arial,sans-serif','#ffffff');lrTxt('ARROZ CON',bx,G-21.4,19,'bold 4.2px Fredoka,Arial,sans-serif','#ff9ab8');
@@ -6380,6 +6382,8 @@ function lrFeliciano(px,by){const G=by-4,bx=px+120,bw=238,top=G-136;
 function lrPava(cx,cy,s){x.fillStyle='#e0d0a0';x.beginPath();lrE(cx,cy,6*s,1.6*s);x.fill();x.fillStyle='#d0bc88';x.beginPath();x.moveTo(cx-3*s,cy);x.quadraticCurveTo(cx-3*s,cy-4*s,cx,cy-4.4*s);x.quadraticCurveTo(cx+3*s,cy-4*s,cx+3*s,cy);x.fill();x.fillStyle='#8a5a32';x.fillRect(cx-3*s,cy-1.2*s,6*s,.8*s)}
 function lrCafeto(cx,G,s,k){lrF('#2f6a2e',()=>{lrE(cx,G-7*s,8*s,7*s);lrE(cx-5*s,G-4*s,5*s,4*s);lrE(cx+5*s,G-4*s,5*s,4*s)});x.fillStyle='#3f7f3a';x.beginPath();lrE(cx-2*s,G-10*s,4*s,2.6*s);x.fill();
   x.fillStyle='#c8242a';x.beginPath();for(let i=0;i<2;i++){const a=hash(k*3.1+i*1.7)*6.28,r=2+hash(k*5.3+i*.9)*4*s,ux=cx+Math.cos(a)*r,uy=G-6*s+Math.sin(a)*r*.6;for(const[dx,dy]of[[0,0],[1.6,.4],[.6,1.4]]){x.moveTo(ux+dx*s+.9*s,uy+dy*s);x.arc(ux+dx*s,uy+dy*s,.9*s,0,7)}}x.fill()}
+// flota: the cafetal hill's top edge at slot x q (the two quadratic curves of lrCafetal's hill), solved by bisection
+function lrFl_hy(q){const S=q<160?[-6,0,40,-60,160,-72]:[160,-72,280,-64,340,0];let a=0,b=1;for(let i=0;i<14;i++){const m=(a+b)/2,u=1-m;if(u*u*S[0]+2*u*m*S[2]+m*m*S[4]<q)a=m;else b=m}const m=(a+b)/2,u=1-m;return u*u*S[1]+2*u*m*S[3]+m*m*S[5]}
 function lrCafetal(px,by){const G=by-4;
   lrF('#8ac46a',()=>{x.moveTo(px-6,G);x.quadraticCurveTo(px+40,G-60,px+160,G-72);x.quadraticCurveTo(px+280,G-64,px+340,G);x.closePath()});x.fillStyle='#9ad078';x.beginPath();x.moveTo(px+40,G-40);x.quadraticCurveTo(px+120,G-70,px+220,G-68);x.quadraticCurveTo(px+120,G-62,px+40,G-40);x.fill();
   // the guamá shade trees: tall, flat wide crowns
@@ -6387,7 +6391,7 @@ function lrCafetal(px,by){const G=by-4;
   lrPlatano(px+172,G-50,1.1,2);lrPlatano(px+316,G-14,1.2,4);
   // the rows of coffee along the contour of the slope
   const row=(y,a,b,s,k0)=>{for(let q=a,i=0;q<b;q+=15*s,i++)lrCafeto(px+q,y(q),s,k0+i)};
-  row(q=>G-46-Math.sin(Math.PI*q/330)*14,50,290,.8,10);row(q=>G-26-Math.sin(Math.PI*q/330)*10,24,320,.95,40);row(q=>G-6,8,330,1.1,80);
+  row(q=>Math.max(G-46-Math.sin(Math.PI*q/330)*14,G+lrFl_hy(q)+2),50,290,.8,10);row(q=>Math.max(G-26-Math.sin(Math.PI*q/330)*10,G+lrFl_hy(q)+2),24,320,.95,40);row(q=>G-6,8,330,1.1,80);
   lrU(px+120,G-26-Math.sin(Math.PI*120/330)*10+1,(a,b)=>{gae_person(a,b,2,0,1,0);lrPava(a,b-19.8,1);x.fillStyle='#b88a4a';x.fillRect(a-5,b-10,6,5);x.fillStyle='#8a6a3a';x.fillRect(a-5,b-10,6,1);x.fillStyle='#c8242a';x.fillRect(a-4,b-10.6,4,1)});
   lrU(px+226,G+1,(a,b)=>{gae_person(a,b,8,1,1,0);lrPava(a,b-19.8,1)});nlOcc(()=>{x.rect(px+116,G-58,8,22)})}
 // ---- 14) the hacienda: the wooden house on its zocos (cream boards, green shutters, rust-red zinc roof, the balcony with the rocking chair),
@@ -6679,6 +6683,8 @@ function sjBack(off){sjXm=nv_navidad();
 let bjX=null;const BJ=[132,9]; // width, arches per row
 function ballaja(bx){const w=BJ[0],n=BJ[1],p=w/n;x.fillStyle='#f2c75a';x.fillRect(bx,280,w,54);x.fillStyle='#fbf6ec';x.fillRect(bx-2,278,w+4,3);x.fillRect(bx,294.5,w,1.6);x.fillRect(bx,308.5,w,1.6);
   x.fillStyle='#d9ab3e';x.fillRect(bx+w-5,281,5,52);
+  // flota: the plaza level it stands on: a stone retaining wall with its coping and block joints, down below the lawn line
+  x.fillStyle='#b9ab8e';x.fillRect(bx-4,333,w+8,35);x.fillStyle='#e4d9bd';x.fillRect(bx-5,332,w+10,2.2);x.fillStyle='rgba(70,56,36,.28)';for(let r=0;r<4;r++){x.fillRect(bx-4,338+r*7,w+8,.6);for(let k=0;k<w/12+1;k++)x.fillRect(bx-4+k*12+(r%2)*6,338+r*7,.6,7)}x.fillStyle='rgba(0,0,0,.12)';x.fillRect(bx-4,334.2,w+8,1.2);
   for(let r=0;r<2;r++)for(let k=0;k<n;k++){const ax=bx+p*k+p/2,ay=r?297:283;x.fillStyle='#fbf6ec';x.beginPath();x.moveTo(ax-4.6,ay+11);x.lineTo(ax-4.6,ay+4);x.arc(ax,ay+4,4.6,Math.PI,0);x.lineTo(ax+4.6,ay+11);x.fill();
     x.fillStyle='#8a7656';x.beginPath();x.moveTo(ax-3.4,ay+11);x.lineTo(ax-3.4,ay+4.4);x.arc(ax,ay+4.4,3.4,Math.PI,0);x.lineTo(ax+3.4,ay+11);x.fill();x.fillStyle='#1d1d22';x.fillRect(ax-3.4,ay+8.6,6.8,.7)}
   x.fillStyle='#fbf6ec';for(let k=0;k<=n;k++)x.fillRect(bx+p*k-1,281,2,3)}
@@ -6700,7 +6706,7 @@ function sjb_asilo(ax){const dc=ax+57;
   x.fillStyle='#fbf6ec';x.fillRect(dc-1.6,302,3.2,3.4);x.fillStyle='#c4553a';x.beginPath();x.arc(dc,302,1.8,Math.PI,0);x.fill();x.fillStyle='#fbf6ec';x.fillRect(dc-.3,298.4,.6,2);
   // the body, cornice, floor band and the attic block (drum) as before
   x.fillStyle='#f0d89a';x.fillRect(ax,322,112,34);x.fillStyle='#fbf6ec';x.fillRect(ax-2,320,116,3);x.fillRect(ax,337,112,1.5);x.fillStyle='#e2c482';x.fillRect(ax+46,314,22,8);x.fillStyle='#fbf6ec';x.fillRect(ax+45,313,24,2);
-  x.fillStyle='rgba(120,90,40,.18)';x.fillRect(ax,352,112,4);
+  x.fillStyle='rgba(120,90,40,.18)';x.fillRect(ax,352,112,4);x.fillStyle='#d6c08a';x.fillRect(ax-1,355.6,114,12);x.fillStyle='rgba(90,64,30,.22)';x.fillRect(ax-1,355.6,114,1);
   // the two-storey arcade on each wing: white arches with pilasters, the shaded gallery behind, and the upper gallery's railing
   for(const[a,b]of SJB_W){const l=ax+a,p=(b-a)/3;x.fillStyle='#fbf6ec';for(let k=0;k<=3;k++)x.fillRect(l+p*k-.6,322,1.2,30);
     for(const ay of[323.4,339.6])for(let k=0;k<3;k++){const cx=l+p*(k+.5);x.fillStyle='#fbf6ec';sjb_arch(cx,ay,3.4,12.4);x.fillStyle='#8a7656';sjb_arch(cx,ay+.9,2.5,11.5);x.fillStyle='rgba(40,30,20,.3)';x.fillRect(cx-2.5,ay+3.2,5,1.4)}
@@ -9515,13 +9521,15 @@ function cb6EscLights(ex,ey,s){x.save();x.translate(ex,ey);x.scale(s,s);x.fillSt
   x.fillStyle='#fff';x.beginPath();x.arc(51,-38,1,0,7);x.fill();x.fillStyle='#4cff8a';x.beginPath();x.arc(3,-12,.9,0,7);x.fill();x.restore();
   glow(ex+51*s,ey-38*s,0,9,'#ffffffcc','#ffffff00');glow(ex+3*s,ey-12*s,0,6,'#4cff8aaa','#4cff8a00');glow(ex+30*s,ey-14*s,0,22,'#ffd89066','#ffd89000');
   x.fillStyle='rgba(255,220,150,.35)';for(let k=0;k<4;k++)x.fillRect(ex+(20+k*4)*s,ey+(3+k*1.6)*s,6*s,.7)}
+// flota: a bay-hill bush's centre, never above the near hill's (CB6H2) ridge: its foot goes 1.5 px into the hill (or the shore)
+function cbF_cy(i,r){const rr=r*(.75+hash(i*2.7)*.6);return Math.max(296-(i*13%17),302+cb6RY(CB6H2,i*41-40,560)+1.5-.92*rr)}
 function cbBack(off){nlStart();cb6Sky(off);cb6Far(off);
   // far side of the bay: rolling dry-forest hills and headlands
   cb6Hills(off);
   {const vx=wrap(820-off*.18,1400)-120;if(vx>-120&&vx<W+20)for(let k=0;k<11;k++){const a=vx+(k%6)*15+(k>5?8:0),b=286+(k>5?-8:0)+hash(k*2.3)*4;x.fillStyle='#f6f4ee';x.fillRect(a,b,10,5);x.fillStyle='#e8703a';x.fillRect(a-1,b-1.6,12,1.8);x.fillStyle='#9aa8b0';x.fillRect(a+2,b+2,6,.8)}}
   if(nlOn){const vx=wrap(820-off*.18,1400)-120;if(vx>-120&&vx<W+20)nlLit(()=>{for(let k=0;k<11;k++){const a=vx+(k%6)*15+(k>5?8:0),b=286+(k>5?-8:0)+hash(k*2.3)*4;if(hash(k*5.3)<.75){x.fillStyle='#ffe29a';x.fillRect(a+2,b+1.6,2,2);x.fillRect(a+6,b+1.6,2,2);glow(a+5,b+2.5,0,7,'#ffd98a99','#ffd98a00')}}})}
-  for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40;const cy=296-(i*13%17),r=5+(i%3)*2;cb6Clump(sh,cy,r*(.75+hash(i*2.7)*.6),'#2f622c',i%2?'#4a8a3a':'#5a9a44',i*3.3+.7)}
-  nlOcc(()=>{x.beginPath();for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40,r=5+(i%3)*2,cy=296-(i*13%17);x.moveTo(sh+r,cy);x.arc(sh,cy,r,0,7)}});
+  for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40;const r=5+(i%3)*2,cy=cbF_cy(i,r);cb6Clump(sh,cy,r*(.75+hash(i*2.7)*.6),'#2f622c',i%2?'#4a8a3a':'#5a9a44',i*3.3+.7)}
+  nlOcc(()=>{x.beginPath();for(let i=0;i<14;i++){const sh=wrap(i*41-off*.18,560)-40,r=5+(i%3)*2,cy=cbF_cy(i,r);x.moveTo(sh+r,cy);x.arc(sh,cy,r,0,7)}});
   {const vx=wrap(820-off*.18,1400)-120+48;for(const[a,y,s,sd]of[[118,301,.3,21],[352,300,.26,22]]){const fx=wrap(a-off*.18,560)-40;if(fx>-30&&fx<W+30&&Math.abs(fx-vx)>72)flamb(fx,y,s,sd,.1,.5,false,.15,[166,208,188],true)}}
   // the sea: deep blue at the horizon, turquoise over sand, aqua at the shore
   cb6Sea(off);
