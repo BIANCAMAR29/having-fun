@@ -492,7 +492,7 @@ let auT0=0;
 function auWake(){try{if(ac&&!document.hidden&&ac.state!=='running'&&ac.state!=='closed'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
 function auRebuild(){const o=ac;ac=null;mixOut=null;rainG=waveG=caveG=salsaG=regG=echoIn=echoFb=hwG=hwBP=null;salsaT=0;regT=0;salsaTune='';tuneSw=0;ambQ=[];silentDone=false;
   try{const p=o.close();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-function unlock(){try{if(ac&&ac.state!=='running'&&ac.state!=='closed'){const nw=performance.now();if(!auT0)auT0=nw;else if(nw-auT0>1500){auT0=0;auRebuild()}}else auT0=0}catch(e){}
+function unlock(){try{if(ac&&ac.state!=='running'&&ac.state!=='closed'){const nw=performance.now();if(!auT0)auT0=nw;else if(nw-auT0>1500&&st!=='play'){auT0=0;auRebuild()}}else auT0=0}catch(e){}
   silentClip();try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
   try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();ac.addEventListener('statechange',()=>{if(!ac)return;if(ac.state==='interrupted')silentDone=false;if(ac.state!=='running')setTimeout(auWake,300)})}
     mixInit();if(ac.state!=='running'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{});
