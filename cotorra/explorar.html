@@ -3579,10 +3579,50 @@ const SBFC=[[-46,-50,26,12],[-18,-60,30,14],[16,-61,30,14],[46,-52,26,12],[-66,-
 const SBFR=[[-50,-55,9,4.6],[-28,-66,10,5],[-4,-70,9,4.4],[20,-68,11,5],[44,-60,9,4.6],[-62,-46,7,3.6],[62,-48,7,3.8],[-14,-56,8,4],[30,-55,8,4],[6,-60,7,3.4],[-40,-48,7,3.4],[52,-50,6,3]];
 // a Sabanera flamboyán: the shared tree (pale trunk, wide flat crown) at Sabanera's size, over its carpet of fallen petals
 function sbFlamb(cx,by,s,i,bloom){if(cx+80*s<-20||cx-80*s>W+20)return;
-  x.fillStyle='rgba(200,46,30,.5)';x.beginPath();sbE(cx,by+1,48*s,3.2);x.fill();
+  x.fillStyle='rgba(200,46,30,.5)';x.beginPath();sbE(cx,by+1,48*s,3.2);x.fill();sbPtCarpet(cx,by+1,s,i);
   flamb(cx,by,s*1.42,i*7+3,0,.6,false,0,0,true)}
 // petals drifting down from a flamboyán (seeded by the tree's own number, never by screen x)
-function sbPetals(cx,by,s,i){if(cx<-80||cx>W+80)return;x.fillStyle='#e8402a';for(let q=0;q<5;q++){const ph=(t*.6+hash(i*9.1+q*3.7)*300)%300/300,px=cx+(hash(i*4.3+q)*90-45)*s+Math.sin(t/25+q)*5-ph*14,py=by-60*s+ph*(60*s);if(ph<.95){x.beginPath();x.ellipse(px,py,1.6,1,t/12+q,0,7);x.fill()}}}
+// petals drifting down from a flamboyán: 8–12 per tree, each a little spoon-shaped red petal (yellow at its claw) or a whole
+// fallen flower, tumbling and swaying on a soft breeze. Sprites are cached once per device scale and blitted with drawImage.
+// Seeded only by the tree's number i and the petal's index q, never by screen x. Rain: fewer petals, falling faster.
+// The flamboyanes amarillos (flamb() turns some Sabanera trees golden by their seed) drop golden petals to match their crown.
+let sbPtC=0,sbPtF=-1;const sbPtS=new Map();
+function sbPtY(i){return hash((i*7+3)*7.7+5.5)<.22}
+function sbPtSpr(k,Y){const q=Math.max(1,Math.round(x.getTransform().a*2*4)/4),key=k+'|'+(Y?1:0)+'|'+q;let c=sbPtS.get(key);if(c)return c;
+  const U=7;c=document.createElement('canvas');c.width=c.height=Math.ceil(U*q);c.u=q;c.w=U;const g=c.getContext('2d');g.setTransform(q,0,0,q,U*q/2,U*q/2);
+  const A=Y?['#f4b530','#e8952a','#fff0a8','#c97a18']:['#e8402a','#d42a1c','#f6c04a','#b8241a'];
+  // one petal: a narrow claw from the base widening into a round, slightly frilled blade; darker on one half, gold at the claw
+  const pet=(r,L,W,c0,c1)=>{g.save();g.rotate(r);g.fillStyle=c0;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-W*.35,-L*.3,-W,-L*.62,-W*.72,-L*.92);g.quadraticCurveTo(-W*.3,-L*1.12,0,-L);
+    g.quadraticCurveTo(W*.3,-L*1.12,W*.72,-L*.92);g.bezierCurveTo(W,-L*.62,W*.35,-L*.3,0,0);g.fill();
+    g.fillStyle=c1;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(W*.35,-L*.3,W,-L*.62,W*.72,-L*.92);g.quadraticCurveTo(W*.3,-L*1.12,0,-L);g.lineTo(0,0);g.fill();
+    g.fillStyle=A[2];g.beginPath();g.ellipse(0,-L*.2,W*.22,L*.22,0,0,7);g.fill();g.restore()};
+  if(k===0){g.translate(0,2.5);pet(0,5,2,A[0],A[1])}else if(k===1){g.translate(0,2.3);pet(0,4.6,1.9,A[1],A[3])}
+  else{for(let j=0;j<5;j++)pet(j*1.2566+.3,2.8,1.3,j===2?A[2]:A[0],j===2?A[2]:A[1]);// a whole flower: four red petals and the paler banner petal
+    g.fillStyle=A[3];g.beginPath();g.arc(0,0,.55,0,7);g.fill();g.strokeStyle=A[0];g.lineWidth=.35;g.beginPath();g.moveTo(.2,-.5);g.lineTo(.5,-1.6);g.stroke()}
+  sbPtS.set(key,c);return c}
+function sbPetals(cx,by,s,i){if(cx<-100||cx>W+100)return;if(sbPtF!==t){sbPtF=t;sbPtC+=1+1.5*rainA}
+  const Y=sbPtY(i),C=sbPtC,nf=(9+Math.round(3*Math.min(1,Math.max(0,(s-.7)/.5))))*(1-.55*rainA),sw=1-.6*rainA,ks=.8+.15*s;
+  for(let q=0;q<12;q++){const a0=Math.min(1,nf-q);if(a0<=0)break;
+    const P=300+hash(i*5.1+q*2.3)*170,ph=((C+hash(i*9.1+q*3.7)*P)%P)/P;if(ph>.985)continue;
+    const sx=cx+(hash(i*4.3+q*1.1)*2-1)*72*s,sy=by-(28+hash(i*2.9+q*.7)*18)*s,e=ph*ph*(3-2*ph)*.25+ph*.75,
+      px=sx-ph*18*s+Math.sin(C/46+q*1.9+i)*(1.5+ph*4.5)*s*sw,py=sy+(by-1-sy)*e,dr=hash(i*1.7+q*6.1)<.5?-1:1,
+      k=hash(i*3.3+q*2.9)<.25?2:(q&1),c=sbPtSpr(k,Y),fl=Math.cos(C/(17+hash(q*1.3+i)*9)+q*2.1);
+    x.save();x.globalAlpha=a0*Math.min(1,ph*12)*Math.min(1,(1-ph)*30);x.translate(px,py);x.rotate(dr*C/(30+hash(q*4.1+i)*24)+q);
+    x.scale(ks*(k===2?1:(Math.abs(fl)*.75+.25)*(fl<0?-1:1)),ks);x.drawImage(c,-c.w/2,-c.w/2,c.w,c.w);x.restore()}}
+// the red carpet of fallen petals on the grass under a flamboyán: flat dots, a few whole flowers, densest under the crown.
+// Static per tree, so it is cached as one sprite (keyed by the tree's number, its size and the device scale).
+const sbPtK=new Map();
+function sbPtCarpet(cx,by,s,i){const q=Math.max(1,Math.round(x.getTransform().a*4)/4),Y=sbPtY(i),key=i+'|'+s+'|'+q;let c=sbPtK.get(key);
+  if(!c){if(sbPtK.size>60){for(const v of sbPtK.values())v.width=v.height=0;sbPtK.clear()}
+    const hw=Math.ceil(64*s)+3,hh=6;c=document.createElement('canvas');c.width=Math.ceil(hw*2*q);c.height=Math.ceil(hh*2*q);c.hw=hw;c.hh=hh;
+    const g=c.getContext('2d');g.setTransform(q,0,0,q,hw*q,hh*q);
+    const A=Y?['#f4b530','#e8952a','#d98420','#ffd25a']:['#e8402a','#d42a1c','#c22818','#f2603c'],n=Math.round(40*s)+10;
+    for(let j=0;j<n;j++){const h1=hash(i*11.3+j*1.37),h2=hash(i*2.71+j*5.9),u=(h1+h2-1)*(j<n*.7?52:64)*s,v=(hash(i*7.7+j*3.3)-.45)*4.2;
+      g.fillStyle=A[j%4];g.beginPath();g.ellipse(u,v,1.3+hash(j*2.2+i)*1.1,.65+hash(j*4.4+i)*.35,(hash(j*1.1+i*3)-.5)*.5,0,7);g.fill()}
+    for(let j=0;j<Math.round(4*s)+2;j++){const u=(hash(i*3.9+j*7.3)*2-1)*44*s,v=hash(i*5.3+j*2.1)*2-.6;// a few whole flowers lying flat
+      for(let k=0;k<5;k++){const a=k*1.2566+j;g.fillStyle=k===2?(Y?'#fff0a8':'#f6c04a'):A[k&1];g.beginPath();g.ellipse(u+Math.cos(a)*1.3,v+Math.sin(a)*.55,1.1,.55,a*.3,0,7);g.fill()}}
+    sbPtK.set(key,c)}
+  x.drawImage(c,cx-c.hw,by-c.hh,c.hw*2,c.hh*2)}
 // bamboo (bambú): a fountain of arching culms with drooping leaf masses, two flat greens
 function sbBambu(cx,by,h,i,tight){if(cx+h<-20||cx-h>W+20)return;const sw=Math.sin(t/70+i)*2;x.lineCap='round';
   for(const[c,lw]of[['#8aa83a',2.2],['#a8c050',1]]){x.strokeStyle=c;x.lineWidth=lw;x.beginPath();for(let k=0;k<9;k++){const a=(k-4)*.17,ex=cx+Math.sin(a)*h*.9+sw*(1+Math.abs(k-4)*.2),ey=by-h*Math.cos(a*1.6)*.95;x.moveTo(cx+(k-4)*1.6,by);x.quadraticCurveTo(cx+(k-4)*2+Math.sin(a)*h*.2,by-h*.6,ex,ey)}x.stroke()}x.lineCap='butt';
@@ -3787,7 +3827,7 @@ function sbPortico(px,by){const G=by-4,Y='#efc95c',YD='#d8ae46',cap='#c8643c';
   sbBromelia(px+45,G,1);sbBromelia(px+112,G,.9);sbBromelia(px+370,G,1);sbBush(px+412,G,9,'#3f8a3a','#5fa848',{n:3,s:9,c:'#ff8a3a'});
   sbBolardos(px+236,px+430,G+4,24)}
 // the pocito: a round stone basin with lilies and a little rock spout, fish jumping out in an arc, papyrus; Luca out for his walk
-function sbPocito(px,by){const G=by-4,cx=px+60;sbFlamb(px+130,G-8,.7,5);sbBambu(px+10,G,48,3);
+function sbPocito(px,by){const G=by-4,cx=px+60;sbFlamb(px+130,G-8,.7,5);sbPetals(px+130,G-8,.7,5);sbBambu(px+10,G,48,3);
   sbF('#9a948a',()=>{sbE(cx,G-5,42,9)});x.fillStyle='#b8b2a6';x.beginPath();sbE(cx,G-7,42,7.5);x.fill();
   x.fillStyle='#00000018';for(let i=-4;i<=4;i++)x.fillRect(cx+i*9-.3,G-9,.7,8);
   x.fillStyle='#3a8ab0';x.beginPath();sbE(cx,G-8,36,5);x.fill();x.fillStyle='#6ab8d8';x.beginPath();sbE(cx-8,G-9,20,2.2);x.fill();
@@ -3802,7 +3842,7 @@ function sbPocito(px,by){const G=by-4,cx=px+60;sbFlamb(px+130,G-8,.7,5);sbBambu(
   // Luca on his walk with a neighbour (on a leash), slow and happy
   const wx=px+128,lx=px+148;sbP(wx,G,4,1,1,1);x.strokeStyle='#d42a2e';x.lineWidth=.6;x.beginPath();x.moveTo(wx+3,G-11);x.quadraticCurveTo(wx+12,G-4,lx+9,G-10);x.stroke();sbDogLuca(lx,G)}
 // the basketball courts: green with blue keys, the chain-link fence, two hoops and the tall light poles
-function sbCanchas(px,by){const G=by-4;sbShade(px+20,G-14,.8,7);sbFlamb(px+215,G-12,.78,8);
+function sbCanchas(px,by){const G=by-4;sbShade(px+20,G-14,.8,7);sbFlamb(px+215,G-12,.78,8);sbPetals(px+215,G-12,.78,8);
   x.fillStyle='#3a9a5a';x.fillRect(px+14,G-12,212,12);x.fillStyle='#2f6fb8';x.fillRect(px+14,G-12,34,12);x.fillRect(px+192,G-12,34,12);x.fillStyle='#ffffffb0';x.fillRect(px+14,G-12,212,.8);x.fillRect(px+119.6,G-12,.8,12);x.fillRect(px+48,G-12,.8,12);x.fillRect(px+192,G-12,.8,12);
   // the fence behind
   const fx0=px+10,fx1=px+230,ft=G-50;x.strokeStyle='#7a8088';x.lineWidth=.45;x.beginPath();for(let q=fx0;q<=fx1;q+=5){x.moveTo(q,ft);x.lineTo(q+12,G-12);x.moveTo(q+12,ft);x.lineTo(q,G-12)}x.stroke();
@@ -3890,7 +3930,7 @@ function sbTrapiche(sx,sy){const sw=30,sh=15,sh2=sh/2,shape=k=>{const a=sw/2*k,b
   sbTxt('CASA',sx,sy-3.6,14,'700 3.4px Georgia,serif','#ffffff');sbTxt('EL',sx,sy-.4,8,'700 3px Georgia,serif','#ffffff');sbTxt('TRAPICHE',sx,sy+3.3,24,'700 4.3px Georgia,serif','#ffffff');
   x.strokeStyle='#ffffff';x.lineWidth=.4;x.beginPath();for(const d of[-1,1]){x.moveTo(sx+d*5,sy-.4);x.quadraticCurveTo(sx+d*8,sy-2,sx+d*10,sy-.4);x.arc(sx+d*10.6,sy-.9,.6,Math.PI*.8,Math.PI*2.4)}x.stroke()}
 // the pools: the olympic pool with its lane ropes and the lifeguard chair, then the rocky pool with the waterfall and a kid on a float
-function sbPiscinas(px,by){const G=by-4;sbFlamb(px+200,G-10,.8,11);
+function sbPiscinas(px,by){const G=by-4;sbFlamb(px+200,G-10,.8,11);sbPetals(px+200,G-10,.8,11);
   // fence
   x.strokeStyle='#e8e8e4';x.lineWidth=.8;x.beginPath();x.moveTo(px,G-20);x.lineTo(px+520,G-20);for(let q=px;q<=px+520;q+=6){x.moveTo(q,G-20);x.lineTo(q,G-4)}x.stroke();
   // olympic pool
@@ -3938,7 +3978,7 @@ function sbHacienda(px,by){const G=by-4;sbShade(px+20,G,.9,13);
     x.strokeStyle='#1e1a18';x.lineWidth=2.4;x.beginPath();x.arc(cx2-6,wy,11,0,7);x.stroke();x.lineWidth=1;x.beginPath();for(let s=0;s<8;s++){const a=s*Math.PI/4;x.moveTo(cx2-6,wy);x.lineTo(cx2-6+Math.cos(a)*11,wy+Math.sin(a)*11)}x.stroke();x.strokeStyle='#5a544e';x.lineWidth=.5;x.beginPath();x.arc(cx2-6,wy,12,0,7);x.stroke();x.fillStyle='#4a4440';x.beginPath();x.arc(cx2-6,wy,2.2,0,7);x.fill()}
   sbBromelia(px+214,G,.9)}
 // "SABANERA DEL RÍO" written in clipped hedge letters on a grassy slope, over a decorative pond, flamboyanes on both sides
-function sbLetras(px,by){const G=by-4;sbFlamb(px+24,G-6,.9,14);sbFlamb(px+356,G-6,.9,15);sbPetals(px+24,G-6,.9,14);
+function sbLetras(px,by){const G=by-4;sbFlamb(px+24,G-6,.9,14);sbFlamb(px+356,G-6,.9,15);sbPetals(px+356,G-6,.9,15);sbPetals(px+24,G-6,.9,14);
   // the slope
   sbF('#6cb84a',()=>{x.moveTo(px+40,G);x.quadraticCurveTo(px+190,G-90,px+340,G);x.closePath()});x.fillStyle='#82c85a';x.beginPath();x.moveTo(px+70,G-8);x.quadraticCurveTo(px+190,G-86,px+310,G-8);x.quadraticCurveTo(px+190,G-68,px+70,G-8);x.fill();
   // the red mulch bed and the word SABANERA in clipped shrubs: a dark hedge base, a lighter clipped top
@@ -3953,7 +3993,7 @@ function sbLetras(px,by){const G=by-4;sbFlamb(px+24,G-6,.9,14);sbFlamb(px+356,G-
   x.strokeStyle='#5f8a2a';x.lineWidth=.8;x.beginPath();for(let i=0;i<6;i++){x.moveTo(px+44+i*3,G-5);x.lineTo(px+42+i*3.4,G-18-(i%2)*4);x.moveTo(px+322+i*3,G-5);x.lineTo(px+324+i*3.4,G-17-(i%3)*3)}x.stroke();
   sbJet(px+190,G-7,10,3);nlGlow(px+190,G-10,40,'#a0e0ff');sbLamp(px+40,G+4)}
 // the lake: the far bank with bamboo, the water with its fountain, a garza and ducks, the wood-post fence, the walking path and a bench
-function sbLago(px,by){const G=by-4;sbBambu(px+40,G-22,60,16);sbBambu(px+430,G-22,58,17);sbFlamb(px+250,G-24,.7,18);sbShade(px+130,G-22,.7,19);
+function sbLago(px,by){const G=by-4;sbBambu(px+40,G-22,60,16);sbBambu(px+430,G-22,58,17);sbFlamb(px+250,G-24,.7,18);sbPetals(px+250,G-24,.7,18);sbShade(px+130,G-22,.7,19);
   x.fillStyle='#5fa848';x.fillRect(px,G-26,500,6);x.fillStyle='#4a8ab0';x.fillRect(px,G-20,500,12);x.fillStyle='#7ab8d8';for(let i=0;i<8;i++){const wx=px+((i*67+t*.3)%500);x.fillRect(wx,G-17+(i%3)*3,14,.8)}
   x.fillStyle='#3a7a3a';x.beginPath();x.moveTo(px+232,G-20);x.quadraticCurveTo(px+250,G-28,px+268,G-20);x.fill();
   // the fountain in the middle
@@ -4039,7 +4079,7 @@ function sbCamino(px,by){const G=by-4;sbPare(px+20,G,34);sbCalle(px+50,G,'CAMINO
   // the uphill street: grey asphalt rising to the right and curving out of sight
   sbF('#7a7a7a',()=>{x.moveTo(px+70,G);x.quadraticCurveTo(px+220,G-6,px+300,G-50);x.lineTo(px+330,G-62);x.lineTo(px+345,G-58);x.quadraticCurveTo(px+270,G-2,px+170,G);x.closePath()});
   x.strokeStyle='#f2c81e';x.lineWidth=.8;x.setLineDash([4,4]);x.beginPath();x.moveTo(px+120,G-1);x.quadraticCurveTo(px+250,G-6,px+322,G-56);x.stroke();x.setLineDash([]);
-  sbShade(px+240,G-30,1.1,34);sbShade(px+330,G-60,.9,35);sbFlamb(px+390,G,1,36);sbPetals(px+390,G,1,36);sbFlamb(px+150,G-6,.7,37);
+  sbShade(px+240,G-30,1.1,34);sbShade(px+330,G-60,.9,35);sbFlamb(px+390,G,1,36);sbPetals(px+390,G,1,36);sbFlamb(px+150,G-6,.7,37);sbPetals(px+150,G-6,.7,37);
   sbLamp(px+300,G-40);
   // the neighbour with the hose
   {const nx=px+100;sbP(nx,G,6,1,1,0);x.strokeStyle='#2a8a3a';x.lineWidth=1;x.beginPath();x.moveTo(nx+3,G-12);x.quadraticCurveTo(nx-10,G,nx-24,G);x.stroke();
