@@ -2513,13 +2513,22 @@ function id1Outfit(o,dead){x.save();x.lineJoin='round';x.lineCap='round';
     // the head. The lilac pañuelo with white dots is tied the way doñas wear it: it covers the BACK of the head behind the rollers and
     // goes round and under to a knot at the nape, its tails hanging. Nothing is stacked: the scarf stops where the rollers start.
     // Rollers + scarf are painted once (ofxSpr); only the knot's tails flutter
-    ofxSpr('rolos2',-6,-26,33,31,()=>{
-      // the pañuelo over the back of the head and under to the nape (drawn first: the rollers sit in front of its edge)
-      const P=()=>{x.beginPath();x.moveTo(3.4,-17.2);x.bezierCurveTo(-1.6,-15.2,-2.4,-9.6,-1.4,-4.6);x.bezierCurveTo(-.6,-.8,1.6,2.4,4.2,3.6);
-        x.quadraticCurveTo(5.2,1.6,5,-1.2);x.bezierCurveTo(3.4,-6,3.6,-12.4,6.6,-17.4);x.quadraticCurveTo(5,-18,3.4,-17.2);x.closePath()};
-      x.fillStyle='#b48ae0';P();x.fill();x.save();P();x.clip();x.fillStyle='#ffffff';for(const[a,b]of[[3.6,-15],[1.2,-12.4],[3.8,-10.6],[.4,-8.4],[2.8,-6.6],[.8,-4],[3.4,-2.6],[2.4,.8],[5.4,-14.2],[1.8,-15.6]]){x.beginPath();x.arc(a,b,.7,0,7);x.fill()}
-        x.strokeStyle='#9a72c8';x.lineWidth=.5;x.beginPath();x.moveTo(4.6,-16.4);x.quadraticCurveTo(1.4,-10,2.6,-2);x.moveTo(3,-16.8);x.quadraticCurveTo(-.4,-10,.6,-3.4);x.stroke();x.restore(); // folds
-      x.strokeStyle='#6a4a9a';x.lineWidth=.6;P();x.stroke();
+    ofxSpr('rolos4',-6,-26,33,35,()=>{
+      // (round 5, her pick: the ORIGINAL kerchief) a lilac pañuelo with white polka dots worn as a BAND round the head, BELOW the rollers:
+      // it crosses the head from the forehead (above the eye) back over the ear to the back of the head, where it is tied in a knot with two
+      // short ends. The rollers rest on top of it, fully visible. Nothing hangs down the neck. (drawn first: the rollers sit above it)
+      const P=()=>{x.beginPath();x.moveTo(-.8,-11.6);x.quadraticCurveTo(8,-20.2,20.6,-16.4);x.lineTo(21.2,-12.8);x.quadraticCurveTo(10,-16.6,-.4,-6.4);x.closePath()};
+      x.save();x.beginPath();x.arc(11,-7,12.3,0,7);x.clip(); // the band wraps round the head: cut at its outline
+        x.fillStyle='#b48ae0';P();x.fill();x.save();P();x.clip();x.fillStyle='#ffffff';for(let i=0;i<13;i++){const q=i/12,px=-.6+q*21.4,py=-9+q*(q-1)*14-q*5.6+(i%2)*1.1-.5;x.beginPath();x.arc(px,py,.55,0,7);x.fill()}
+          x.strokeStyle='#d8c4f4';x.lineWidth=.45;x.beginPath();x.moveTo(-.6,-10.9);x.quadraticCurveTo(8,-19.4,20.6,-15.7);x.stroke(); // the folded top edge
+          x.strokeStyle='#9a72c8';x.lineWidth=.4;x.beginPath();x.moveTo(.4,-8.6);x.quadraticCurveTo(8.6,-17.2,20.8,-14.4);x.stroke();x.restore(); // a crease
+        x.strokeStyle='#6a4a9a';x.lineWidth=.6;P();x.stroke();x.restore();
+      // the knot at the back of the head and its two short ends
+      x.fillStyle='#b48ae0';x.strokeStyle='#6a4a9a';x.lineWidth=.5;
+      x.beginPath();x.moveTo(-.8,-9.6);x.lineTo(-4.6,-11.8);x.lineTo(-4,-9.6);x.closePath();x.fill();x.stroke();
+      x.beginPath();x.moveTo(-.8,-8.6);x.lineTo(-4.2,-6);x.lineTo(-2.6,-5.4);x.closePath();x.fill();x.stroke();
+      x.beginPath();x.ellipse(-.9,-9,1.7,1.4,.4,0,7);x.fill();x.stroke();x.strokeStyle='#9a72c8';x.lineWidth=.4;x.beginPath();x.moveTo(-1.8,-9.8);x.quadraticCurveTo(-.8,-9,-.6,-8);x.stroke();
+      x.fillStyle='#fff';x.beginPath();x.arc(-3.4,-10.6,.4,0,7);x.arc(-3,-6.4,.4,0,7);x.arc(-.4,-9.6,.4,0,7);x.fill();
       // the rollers: a cylinder lying on the head along its curve (local x along the roller, -y away from the head)
       const roller=(a,R,L,d,c,dk,lt,pick)=>{x.save();x.translate(11+Math.cos(a)*R,-7+Math.sin(a)*R);x.rotate(a+Math.PI/2);
         const tube=()=>{x.beginPath();x.roundRect(-L/2,-d/2,L,d,.5)};
@@ -2535,11 +2544,7 @@ function id1Outfit(o,dead){x.save();x.lineJoin='round';x.lineCap='round';
       // the row over the crown, back to front, side by side (none on top of another)
       for(let i=0;i<4;i++){const[c,dk,lt]=RC[i];roller(-1.98+i*.41,13.3,5,3.5,c,dk,lt,i%2?'#ffffff':'#ff5a7a')}
     });
-    // the knot at the nape and its two tails, fluttering a little
-    const w=dead?0:Math.sin(t*.12)*1.2;x.fillStyle='#b48ae0';x.strokeStyle='#6a4a9a';x.lineWidth=.5;
-    x.beginPath();x.moveTo(3.4,3.4);x.quadraticCurveTo(-1.4,4+w,-4.4,7.4+w);x.lineTo(-1,7.2);x.closePath();x.fill();x.stroke();
-    x.beginPath();x.moveTo(3.8,4);x.quadraticCurveTo(1.4,7.6,.4,10.6-w);x.lineTo(3,7.6);x.closePath();x.fill();x.stroke();
-    x.beginPath();x.arc(3.8,3.6,1.7,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(-1.8,6.6,.55,0,7);x.arc(1.4,8.4,.55,0,7);x.fill()}
+    } // (the knot and its short ends are part of the painted pañuelo above)
   else if(o==='pandero'){ // plenero: a straw hat with a black band, and a pandero (frame drum) in hand, tapping
     x.save();x.translate(10,-17);x.rotate(-.12);x.fillStyle='#e8cf8a';x.beginPath();x.ellipse(0,1.4,13,3,0,0,7);x.fill();x.strokeStyle='#a88a4a';x.lineWidth=.6;x.stroke();
     x.beginPath();x.moveTo(-7,1);x.quadraticCurveTo(-7,-8,0,-8.4);x.quadraticCurveTo(7,-8,7,1);x.closePath();x.fill();x.stroke();x.strokeStyle='#c8a860';x.lineWidth=.4;x.beginPath();for(let i=-5;i<=5;i+=2.5){x.moveTo(i,-7);x.lineTo(i*1.1,1)}x.stroke();
@@ -3403,18 +3408,33 @@ function drawOutfit(dead){const o=marOf(outfit);if(o==='buceo'){marBuceo(dead);r
     x.beginPath();x.arc(0,0,2.4,0,7);x.fill();x.strokeStyle='#7a4a12';x.lineWidth=.45;x.stroke();x.strokeStyle='#8a5e1888';x.lineWidth=.35;x.beginPath();x.arc(0,0,1.25,0,7);x.stroke();
     x.fillStyle='#7a4a12';x.beginPath();x.arc(0,-1.9,.35,0,7);x.fill();
     x.restore()}
-  if(o==='gorra'){ // the Puerto Rico baseball cap (round 2, after her photo of the real one): (round 3, her pick) the red crown and blue bill
-    // she likes, a big white "PR" with a blue outline on the front crown, fully visible above the bill (nothing covers it), and the PR flag patch on the side panel.
-    // On a dark-blue cap the flag patch uses the DARK-blue triangle (her note). The flag is drawn plain and clean: 5 stripes, triangle, star
-    ofxSpr('gorraPR3',-3,-27,37,24,()=>ofxCap({h:3.6,eyes:[[6.2,-20.4]],top:'#f4545a',bot:'#c81f2a',edge:'#8f1520',seam:'#ffffff55',band:'#a8162a',eye:'#7a1018',btn:'#c81f2a',bill:'#1f4fa8',billDk:'#14336e',
-      deco:()=>{x.save();x.translate(13.5,-20.3);x.rotate(-.2);x.scale(1.1,1.1);x.font='700 5.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
-          x.strokeStyle='#1f4fa8';x.lineWidth=1.3;x.strokeText('PR',0,.2);x.fillStyle='#fff';x.fillText('PR',0,.2);x.restore();
+  if(o==='gorra'){ // a classic Puerto Rico baseball cap (round 4, her pick: the ORIGINAL design): a low red six-panel dome that hugs
+    // the head, a button on top, a white "PR" (now with a thin blue outline she liked), and a blue bill. Fixed from the original: the
+    // bill grows out of the crown's front brim seam (its root is under the crown, no gap, no float) and follows the head's curve, and a
+    // small PR flag patch (dark-blue triangle, white edge) sits on the side panel. Painted once (ofxSpr)
+    ofxSpr('gorraOG',-3,-27,37,24,()=>{x.save();x.translate(11,-7);x.rotate(-.18);x.lineJoin='round';
+      // the bill: drawn first so its root is tucked under the crown's front edge; top face, then the darker underside lip
+      const bill=()=>{x.beginPath();x.moveTo(5.6,-6.4);x.quadraticCurveTo(15.4,-9.4,21.6,-5.8);x.quadraticCurveTo(22.6,-4.8,21.2,-4.3);x.quadraticCurveTo(15.4,-3.9,10.2,-3.4);x.lineTo(5.6,-4.6);x.closePath()};
+      x.fillStyle='#1f4fa8';bill();x.fill();x.save();bill();x.clip();x.fillStyle='#14336e';x.beginPath();x.moveTo(9,-4.1);x.quadraticCurveTo(16,-4.6,22.6,-5.2);x.lineTo(22.6,-2);x.lineTo(9,-2);x.closePath();x.fill();
+        x.strokeStyle='#ffffff50';x.lineWidth=.35;x.beginPath();x.moveTo(11,-6.9);x.quadraticCurveTo(16.4,-8.2,20.6,-6);x.stroke();x.restore(); // stitching
+      x.strokeStyle='#14336e';x.lineWidth=.8;bill();x.stroke();
+      // the crown: the original low dome
+      const crown=()=>{x.beginPath();x.moveTo(-11.8,-1.5);x.bezierCurveTo(-12.5,-12,-4,-14.8,0,-14.8);x.bezierCurveTo(6,-14.8,10.5,-11,10.5,-4.5);x.quadraticCurveTo(0,-5.8,-11.8,-1.5);x.closePath()};
+      const cg=x.createLinearGradient(0,-14,0,-3);cg.addColorStop(0,'#f04a50');cg.addColorStop(1,'#c81f2a');x.fillStyle=cg;crown();x.fill();
+      x.save();crown();x.clip();
+        x.strokeStyle='#ffffff55';x.lineWidth=.6;x.beginPath();x.moveTo(0,-14.6);x.quadraticCurveTo(-2,-9,-3,-4.6);x.moveTo(0,-14.6);x.quadraticCurveTo(5,-10,6,-5);x.moveTo(0,-14.6);x.quadraticCurveTo(-7,-11.4,-9.2,-3);x.stroke(); // panel seams
         // the flag patch on the side panel
-        x.save();x.translate(5.2,-15.2);x.rotate(-.6);const fw=5.2,fh=3.3;
+        x.save();x.translate(-6.6,-6.6);x.rotate(-.42);const fw=4.4,fh=2.8;
         for(let i=0;i<5;i++){x.fillStyle=i%2?'#ffffff':'#e8343a';x.fillRect(-fw/2,-fh/2+i*fh/5,fw,fh/5+.03)}
         x.fillStyle='#13286b';x.beginPath();x.moveTo(-fw/2,-fh/2);x.lineTo(-fw/2+fh*.64,0);x.lineTo(-fw/2,fh/2);x.closePath();x.fill();
-        x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?.28:.68,a=-Math.PI/2+k*Math.PI/5;x.lineTo(-fw/2+.78+Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();
-        x.strokeStyle='#ffffff';x.lineWidth=.5;x.strokeRect(-fw/2-.25,-fh/2-.25,fw+.5,fh+.5);x.restore()}}))} // painted once (ofxSpr)
+        x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?.24:.58,a=-Math.PI/2+k*Math.PI/5;x.lineTo(-fw/2+.66+Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();
+        x.strokeStyle='#ffffff';x.lineWidth=.45;x.strokeRect(-fw/2-.22,-fh/2-.22,fw+.44,fh+.44);x.restore();
+      x.restore();
+      x.strokeStyle='#8f1520';x.lineWidth=.9;crown();x.stroke();
+      // the PR: white, with a thin blue outline (60% of round 3's)
+      x.font='700 5.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.strokeStyle='#1f4fa8';x.lineWidth=.78;x.strokeText('PR',2.4,-8.6);x.fillStyle='#fff';x.fillText('PR',2.4,-8.6);
+      x.fillStyle='#c81f2a';x.beginPath();x.ellipse(0,-14.9,1.8,.9,0,0,7);x.fill();x.strokeStyle='#8f1520';x.lineWidth=.4;x.stroke(); // button
+      x.restore()})}
   if(o==='dubi'){ // el dubi: no hair, so she slicks her head feathers around her head, held flat with long silver clips
     x.save();x.translate(11,-7);
     const cap=()=>{x.beginPath();x.arc(0,0,12.3,Math.PI*.92,-Math.PI*.2);x.bezierCurveTo(5,-6.5,-3,-6,-12.2,1.8);x.closePath()};
@@ -26072,28 +26092,31 @@ function marBuceo(dead){x.save();
   // its buckle. The snorkel: a black J tube with a blue stripe clipped to the strap beside her head (behind the eye, never at it), its
   // dry top above her head, and its lower end curving forward under her cheek to the purge valve and the MOUTHPIECE, which goes into
   // her beak where the two halves meet (it is for breathing). All but the bubbles is painted once (ofxSpr)
-  ofxSpr('buceo3',-3,-35,30,43,()=>{x.lineCap='round';x.lineJoin='round';
+  ofxSpr('buceo4',-3,-35,30,43,()=>{x.lineCap='round';x.lineJoin='round';
     // the snorkel tube: up beside the back of her head, down past the ear, under the cheek, forward into the beak
     const tube=()=>{x.beginPath();x.moveTo(2.4,-29);x.quadraticCurveTo(2.6,-17,3.4,-9);x.quadraticCurveTo(4.4,-.6,9.6,2);x.quadraticCurveTo(14.6,3.6,18.4,.4)};
-    x.strokeStyle='#0c0e12';x.lineWidth=3.1;tube();x.stroke();x.strokeStyle='#2a2e36';x.lineWidth=2.1;tube();x.stroke();
-    x.strokeStyle='#2f86c0';x.lineWidth=.6;x.beginPath();x.moveTo(1.9,-28.4);x.quadraticCurveTo(2.1,-17,2.8,-10);x.stroke(); // the blue stripe
+    x.strokeStyle='#123a7a';x.lineWidth=3.1;tube();x.stroke();x.strokeStyle='#2f6fd8';x.lineWidth=2.1;tube();x.stroke();
+    // (round 4) the lower flexible part is clear silicone
+    x.strokeStyle='#dff2fb';x.lineWidth=2.1;x.beginPath();x.moveTo(3.5,-6);x.quadraticCurveTo(4.6,-.4,9.6,2);x.stroke();
+    x.strokeStyle='#9fd0ff';x.lineWidth=.6;x.beginPath();x.moveTo(1.9,-28.4);x.quadraticCurveTo(2.1,-17,2.8,-10);x.stroke(); // the blue stripe
     x.strokeStyle='#ffffff40';x.lineWidth=.4;x.beginPath();x.moveTo(3,-27.6);x.quadraticCurveTo(3.2,-18,3.8,-12);x.stroke(); // shine
     // the flexible corrugated part above the purge valve
-    x.strokeStyle='#5e6470';x.lineWidth=.35;for(let k=0;k<6;k++){const q=k/5,px=4+q*4.2,py=-4.4+q*5.6;x.beginPath();x.moveTo(px-1.1,py+.6);x.lineTo(px+1,py-.7);x.stroke()}
+    x.strokeStyle='#7fa8c8';x.lineWidth=.35;for(let k=0;k<6;k++){const q=k/5,px=4+q*4.2,py=-4.4+q*5.6;x.beginPath();x.moveTo(px-1.1,py+.6);x.lineTo(px+1,py-.7);x.stroke()}
     // the purge valve at the lowest point, with slots
-    x.fillStyle='#1a1d24';x.beginPath();x.ellipse(11.6,2.8,2.1,1.4,.1,0,7);x.fill();x.strokeStyle='#000';x.lineWidth=.4;x.stroke();
-    x.strokeStyle='#5e6e7c';x.lineWidth=.3;x.beginPath();for(const s of[-.8,0,.8]){x.moveTo(11.6+s,2);x.lineTo(11.6+s*1.1,3.6)}x.stroke();
+    x.fillStyle='#1f56c8';x.beginPath();x.ellipse(11.6,2.8,2.1,1.4,.1,0,7);x.fill();x.strokeStyle='#123a7a';x.lineWidth=.4;x.stroke();
+    x.strokeStyle='#cfe4ff';x.lineWidth=.3;x.beginPath();for(const s of[-.8,0,.8]){x.moveTo(11.6+s,2);x.lineTo(11.6+s*1.1,3.6)}x.stroke();
     // the mouthpiece: a translucent silicone flange whose bite tab goes in between her mandibles
-    x.fillStyle='#2a2e36';x.beginPath();x.roundRect(18,-1.6,2.6,2,.6);x.fill(); // the neck of the mouthpiece
+    x.fillStyle='#cfe8f5';x.beginPath();x.roundRect(18,-1.6,2.6,2,.6);x.fill(); // the neck of the mouthpiece
     x.fillStyle='#9ad4f2d0';x.beginPath();x.ellipse(20.6,-1.6,1.15,2.1,-.25,0,7);x.fill();x.strokeStyle='#1d5f8a';x.lineWidth=.45;x.stroke();
     x.fillStyle='#6fb8de';x.beginPath();x.roundRect(21,-2.9,2.6,1.2,.5);x.fill(); // the bite tab, into the beak
     // the dry top above her head
-    x.fillStyle='#14161c';x.beginPath();x.moveTo(.6,-28.6);x.lineTo(.4,-32.6);x.quadraticCurveTo(2.6,-34.2,4.6,-32.6);x.lineTo(4.4,-28.6);x.closePath();x.fill();x.strokeStyle='#000';x.lineWidth=.4;x.stroke();
-    x.fillStyle='#2f86c0';x.fillRect(.8,-30.4,3.4,.6);
+    // (round 4, her note) the top tip is a different colour: bright orange-red, like the Regol snorkel's
+    x.fillStyle='#ff4a1c';x.beginPath();x.moveTo(.6,-28.6);x.lineTo(.4,-32.6);x.quadraticCurveTo(2.6,-34.2,4.6,-32.6);x.lineTo(4.4,-28.6);x.closePath();x.fill();x.strokeStyle='#a82810';x.lineWidth=.4;x.stroke();
+    x.fillStyle='#ffffff';x.fillRect(.8,-30.4,3.4,.6);
     // the head strap round the back of her head (clipped to the head), split in two
     x.save();x.beginPath();x.arc(11,-7,11.45,0,7);x.clip();
     const strap=(y0,y1,y2)=>{x.beginPath();x.moveTo(8.8,y0);x.quadraticCurveTo(3.6,y1,-1.2,y2)};
-    for(const[a,b,c]of[[-11.6,-13.4,-12.2],[-6.6,-6,-3.8]]){x.strokeStyle='#0c0e12';x.lineWidth=2;strap(a,b,c);x.stroke();x.strokeStyle='#30343e';x.lineWidth=1;strap(a,b,c);x.stroke()}
+    for(const[a,b,c]of[[-11.6,-13.4,-12.2],[-6.6,-6,-3.8]]){x.strokeStyle='#123a7a';x.lineWidth=2;strap(a,b,c);x.stroke();x.strokeStyle='#2f6fd8';x.lineWidth=1;strap(a,b,c);x.stroke()}
     x.restore();
     // the keeper clip that holds the snorkel on the strap
     x.fillStyle='#e8eef4';x.strokeStyle='#56636e';x.lineWidth=.4;x.beginPath();x.roundRect(1.8,-13.6,3,2.4,.7);x.fill();x.stroke();
@@ -26101,7 +26124,7 @@ function marBuceo(dead){x.save();
     const skirt=()=>{x.beginPath();x.moveTo(8,-13.6);x.quadraticCurveTo(8,-15.2,9.8,-15.3);x.lineTo(19.2,-15.5);x.quadraticCurveTo(21.4,-15.4,21.8,-13.2);
       x.lineTo(22.2,-10.6);x.quadraticCurveTo(24.4,-9.6,24.2,-6.4);x.quadraticCurveTo(23.8,-3.6,21.4,-3.4);x.quadraticCurveTo(19.4,-3.4,18.6,-2.6);
       x.quadraticCurveTo(13.4,-1.2,9.4,-2.4);x.quadraticCurveTo(8,-3,8,-4.6);x.closePath()};
-    x.fillStyle='#16181e';skirt();x.fill();x.strokeStyle='#000';x.lineWidth=.6;skirt();x.stroke();
+    x.fillStyle='#d8ecf8b8';skirt();x.fill();x.strokeStyle='#1f56c8';x.lineWidth=.6;skirt();x.stroke(); // (round 4) clear silicone skirt
     x.fillStyle='#ffffff26';x.beginPath();x.ellipse(22.4,-7,.7,1.9,0,0,7);x.fill(); // the nose pocket's sheen
     // the hard frame (flat top, rounded corners, slightly narrower at the bottom) and the tempered-glass lens over her eye
     // (the lens is the shape of a real one: flat top, its lower front corner cut on the diagonal toward the nose pocket)
@@ -26112,9 +26135,9 @@ function marBuceo(dead){x.save();
       x.clearRect(8,-16,14,14);x.fillStyle='#b8e4fa26';x.fillRect(8,-16,14,14);
       const lg=x.createLinearGradient(0,-14,0,-10.5);lg.addColorStop(0,'#ffffff50');lg.addColorStop(1,'#ffffff00');x.fillStyle=lg;x.fillRect(8,-16,14,5);
     x.restore();
-    x.strokeStyle='#2a2e36';x.lineWidth=1;lens();x.stroke();x.strokeStyle='#4a505c';x.lineWidth=.35;lens();x.stroke();
+    x.strokeStyle='#1f56c8';x.lineWidth=1.1;lens();x.stroke();x.strokeStyle='#8fb8f0';x.lineWidth=.35;lens();x.stroke();
     // the side buckle where the strap meets the frame
-    x.fillStyle='#24323e';x.beginPath();x.roundRect(7,-11.6,2.4,4.8,.8);x.fill();x.fillStyle='#5e6e7c';x.fillRect(7.7,-10.2,1,1.8);
+    x.fillStyle='#1f56c8';x.beginPath();x.roundRect(7,-11.6,2.4,4.8,.8);x.fill();x.fillStyle='#5e6e7c';x.fillRect(7.7,-10.2,1,1.8);
   });
   // her own eye (drawn before the outfit) shows through the clear lens; two glints on the glass
   x.strokeStyle='#ffffff80';x.lineWidth=.6;x.beginPath();x.moveTo(11,-5.4);x.lineTo(13.6,-13.2);x.moveTo(13.2,-4.6);x.lineTo(15.4,-10.4);x.stroke(); // the glare on the glass
