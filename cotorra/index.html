@@ -27415,7 +27415,7 @@ DC_HI.addEventListener('pointerdown',e=>{if(st==='play')return;e.preventDefault(
 function ch_tight(){try{const CD=DC_CD,room=ov.clientHeight*.92-16,nf=!NF.hidden&&NF.parentNode===CH_LB;CH_LB.style.display=CH_LT.style.display=OFB.style.display=AB.style.display=CH_RA.style.display='';
   if(!DC_OF.dataset.two)DC_OF.dataset.two='1'; // Outfit and Álbum: two equal halves in one row
   // the top 5 when they fit without scrolling, else the top 3 (measured without the 2 extra rows, so it never flips back and forth)
-  if(st==='over'&&CD.scrollHeight>room)OFB.style.display=AB.style.display=CH_RA.style.display='none';
+  if(st==='over'&&CD.scrollHeight>room)CH_RA.style.display='none'; // game over: keep Outfit and Álbum so you can change outfit after losing; the reto row goes first
   // game over: the fact sits under Guayaba's line, unless that pushes «tap pa' volar otra vez» off the middle; then it goes to the bottom of the card
   const Q=document.getElementById('q'),F=document.getElementById('s');if(st==='over'&&F&&!Q.hidden){const pt=parseFloat(getComputedStyle(ov).paddingTop)||0,hc=DC_HI.getBoundingClientRect(),cc=CD.getBoundingClientRect(),
     up=F.previousElementSibling===Q,gap=parseFloat(getComputedStyle(CD).rowGap)||0,y=hc.top-cc.top+hc.height/2+(up?0:F.offsetHeight+gap),lim=ov.clientHeight/2-pt+2;
