@@ -8950,13 +8950,13 @@ function marPL_pileLife(w,h,v,wood){const B=wood?'#7c6c4c':'#8a8862',D=wood?'#5e
 // cotorro (parrotfish) nibbling the crust. All of them stay beside the column and out of the gap band.
 function marPL_life(tr,px,g,b){const s=tr.seed,sd=(s*13%1)<.5?-1:1,cx=px+20,cs=marCols;marCols=[];
   try{const top=Math.max(44,g-170),bot=g-34;
-    if(bot-top>24){const n=3+(s*31|0)%3,ym=(top+bot)/2,hh=Math.min(56,bot-top-8)/2;
+    if(bot-top>24){const n=2+(s*31|0)%2,ym=(top+bot)/2,hh=Math.min(56,bot-top-8)/2;
       for(let i=0;i<n;i++)marSwim('sargento',cx+sd*(38+(i%2)*15+hash(i*3.1+s*7)*8),ym+(hash(i*5.7+s*3)-.5)*2*hh,5+(i%3)*2,120+i*17,s*20+i*1.3,18,1.5)}
     const lo=b+34,hi=GROUND-26;
     if(hi-lo>20){for(let i=0;i<2;i++)marSwim('cachicata',cx-sd*(36+i*16),lo+(hi-lo)*(.35+i*.4),6,150+i*23,s*9+i*2.1,20,1.5)}
     if(GROUND-b>70&&(s*7%1)<.6){const c=marCandil(),wx=cx-sd*40+Math.sin(t/260+s*9)*2,wy=GROUND-13+Math.sin(t/300+s)*.8;// in the shade at the foot, facing the pile
       x.fillStyle='rgba(20,30,40,.24)';x.beginPath();marE(wx,GROUND-2,16,2.4);x.fill();x.save();x.translate(wx,wy);x.scale(.72*sd,.72);x.drawImage(c,-c.ox,-c.oy,c.w,c.h);x.restore()}
-    if(GROUND-b>90&&(s*5%1)<.34){const nod=Math.max(0,Math.sin(t/40+s*5))*3,yy=b+44+(s*17%1)*(GROUND-b-90);marF('cotorro_princesa',cx+sd*(37-nod),yy,-sd,s*4,26)}}
+}
   finally{marCols=cs}}
 // ---- (mar2, owner "casi" on mar-raices) the red-mangrove roots redone from snorkel photos of Caribbean mangrove channels
 // (La Parguera, Belize, the Keys): reddish-brown prop roots arching out in a tangle, roots growing out of roots, a far set of roots
@@ -9025,7 +9025,7 @@ function marRootsGround3(v){const MUD='#8a7a58',MUD2='#6e6046';
   {const ax=-8+v*14+hash(v)*10,M=marRB([ax,4,ax+2,-40,ax+38,-40,ax+40,4],6.4,6.4,MARMC);feet.push([ax,6.4],[ax+40,6.4]);life.push([M[9],[6,3,1][v%3],.9,9])}
   for(const[ex,w]of feet){x.fillStyle=MUD;x.beginPath();marE(ex,3,w+4,3);x.fill();x.fillStyle=MUD2;x.beginPath();marE(ex,4.2,w+2,1.3);x.fill()}
   // the life, in clusters, keeping every other cluster (clean, never confetti) but each one bright like in the photos
-  life.forEach(L=>marMG_life(L[0],L[1],L[2],L[3]));
+  life.forEach((L,i)=>{if(i%4===0)marMG_life(L[0],L[1],L[2],L[3])});// (mar3) quiet: one cluster in four (the life is on the obstacles now)
   // upside-down jellies on the mud between the feet
   marMG_cass(60+v*22,1,1.25);if(v!==1)marMG_cass(150-v*16,2,1.05);
   // the haze: the top melts into the water
@@ -9035,14 +9035,10 @@ function marRootsGround3(v){const MUD='#8a7a58',MUD2='#6e6046';
 function marRootsHang3(v){const TIP='#d8b088';
   for(let b=0;b<2;b++){const cx=24+b*70+hash(b*3.3+v*1.7)*14,n=3+((b+v)%2);
     for(let k=0;k<n;k++){const i=b*4+k,h=hash(i*3.1+v*5.7),h2=hash(i*7.3+v*1.9),sp=(k-(n-1)/2),bx=cx+sp*7,len=78+h2*86,ex=bx+sp*16+(h-.5)*22,cv=(h2-.5)*26,w=8.4-Math.abs(sp)*1.2+h*1.4;
-      if((i+v)%3===1){const d=sp>=0?1:-1,fx=bx+sp*4,fy=len*.36,F=marRB([fx,fy,fx+d*8,fy+16,fx+d*16,fy+34,fx+d*18,fy+44+h*20],w*.56,w*.34,MARMC,TIP);if(h>.4)marMG_life(F[11],[0,3,4][(i+v)%3],.8,i)}
+      if((i+v)%3===1){const d=sp>=0?1:-1,fx=bx+sp*4,fy=len*.36;marRB([fx,fy,fx+d*8,fy+16,fx+d*16,fy+34,fx+d*18,fy+44+h*20],w*.56,w*.34,MARMC,TIP)}
       const M=marRB([bx,-10,bx+sp*2,len*.28,ex+cv,len*.62,ex,len],w,w*.42,MARMC,TIP);marMG_len(M,3,15,i+v);
       if(h>.25)marMG_oys(M[1][0],M[1][1]+2,3);
-      if(i%2)marMG_life(M[5],6,1,i);
-      if(len>110)marMG_sleeve(M,9,16,i+v);
-      marMG_life(M[9+(i%3)],[0,1,2,3,4,5][(i*2+v)%6],1.1,i+v);
-      if(len>110)marMG_life(M[14],[3,0,1,4][(i+v)%4],1,i*3);
-      if((i+v)%3===0)marMG_life(M[12],[4,2,0][(i+v)%3],.95,i*5)}}}
+      if(i%3===0)marMG_life(M[9+(i%3)],[0,1,2,3,4,5][(i*2+v)%6],1,i+v)}}}// (mar3) quiet: oysters at the top, one cluster now and then
 // the silversides (majua): a glinting cloud of tiny fish among the roots. One small sprite per tail frame and direction; the cloud
 // cruises and turns together, the turn rippling through it (each fish a beat behind the one before), the cloud slowly breathing
 function marMajSpr(f,d){return marSpr('maj'+f+d,14,6,7,3,()=>{x.scale(d,1);x.fillStyle='#b8d4dc';x.beginPath();x.moveTo(5.2,0);x.quadraticCurveTo(2,-1.7,-3.4,-.6);x.lineTo(-3.4,.6);x.quadraticCurveTo(2,1.5,5.2,0);x.fill();
@@ -9061,16 +9057,19 @@ function marBack(off){marFr++;marEggClr();marColsSet();marK=Math.min(3.5,cv.widt
   marFar(off);marTibDraw(off,0);marEggs('far');marMid(off);marTibDraw(off,1);marPassers(off);
   marStrip(off);marBubTrail();nlBackDone()}
 // ---- L0 the water column: one vertical gradient by depth (cached per depth step); the engine darkens it at night
-const marWG={};
+const marWG={},marWC={};
+// (mar3) a vertical gradient over the full width, from game y y0 for h px: baked once (per key and resolution) into a 1-px-wide column
+function marWBl(k,g,y0,h){let c=marWC[k];const K=marK;if(!c||c.K!==K){if(!c)c=marWC[k]=document.createElement('canvas');c.width=1;c.height=Math.max(1,Math.ceil(h*K));const q=c.getContext('2d');
+    q.setTransform(1,0,0,K,0,-y0*K);q.fillStyle=g;q.fillRect(0,y0,1,h);c.K=K}x.drawImage(c,0,0,1,c.height,-20,y0,W+40,h)}
 function marWater(){const q=Math.round(marDp*16),k=q+(marRainA>.05?'r':'');let g=marWG[q];
   if(!g){const u=Math.max(0,Math.min(1,(q/16-.1)/.9)),A=['#8fe6ea','#3cbcd6','#1c84b8','#12609a'].map(hx),B=['#5fc6e0','#36a2d6','#2a8fc4','#0a3c6e'].map(hx),C=A.map((a,i)=>'rgb('+mix(a,B[i],u).join(',')+')');
     g=marWG[q]=x.createLinearGradient(0,0,0,H);g.addColorStop(0,C[0]);g.addColorStop(.3,C[1]);g.addColorStop(.72+.12*u,C[2]);g.addColorStop(1,C[3])}
-  x.fillStyle=g;x.fillRect(-20,-20,W+40,520);// the floor covers below y 500
+  marWBl('w'+q,g,-20,520);// the floor covers below y 500
   if(marRainA>.02){let r=marWG[q+'r'];if(!r){const u=Math.max(0,Math.min(1,(q/16-.1)/.9)),A=['#a9c6cc','#6a9cae','#4a80a0','#34688c'].map(hx),B=['#86aab8','#5a8aa2','#47809e','#2a5e82'].map(hx),C=A.map((a,i)=>'rgb('+mix(a,B[i],u).join(',')+')');
     r=marWG[q+'r']=x.createLinearGradient(0,0,0,H);r.addColorStop(0,C[0]);r.addColorStop(.3,C[1]);r.addColorStop(.72+.12*u,C[2]);r.addColorStop(1,C[3])}// rain: an overcast, greyer sea (cached; faded in with the rain)
-    x.globalAlpha=.85*marRainA;x.fillStyle=r;x.fillRect(-20,-20,W+40,520);x.globalAlpha=1}
+    x.globalAlpha=.85*marRainA;marWBl('r'+q,r,-20,520);x.globalAlpha=1}
   if(marNW>.05){if(!marWG.nl){const n=marWG.nl=x.createLinearGradient(0,330,0,GROUND);n.addColorStop(0,'rgba(70,150,205,0)');n.addColorStop(.35,'rgba(70,150,205,.5)');n.addColorStop(1,'rgba(70,150,205,.9)')}// night: lift the deep water so the flight band never drops below #103a66 (R1)
-    x.globalAlpha=marNW;x.fillStyle=marWG.nl;x.fillRect(-20,330,W+40,GROUND-330);x.globalAlpha=1}
+    x.globalAlpha=marNW;marWBl('nl',marWG.nl,330,GROUND-330);x.globalAlpha=1}
   // a soft green-grey cast over the seagrass while the manatee is around (photo 13), and murkier water in the rain
   if(egg&&egg.k.id==='marmanati'){x.fillStyle='rgba(159,207,184,.14)';x.fillRect(-20,-20,W+40,H+40)}
   if(marRainA>.02){x.fillStyle='rgba(106,138,152,'+(.18*marRainA)+')';x.fillRect(-20,-20,W+40,H+40)}
@@ -9204,7 +9203,6 @@ function marPile(h,v){return marSpr('pile2_'+h+'_'+v,32,h+8,10,h,()=>{const wood
   // growth: a dark green band at and under the waterline with a soft ragged lower edge
   x.fillStyle='#5a7a42';x.beginPath();x.moveTo(-.6,-h);x.lineTo(w+.6,-h);x.lineTo(w+.6,-h+30);for(let k=6;k>=0;k--)x.lineTo(k*w/6,-h+30+(k%2?5:1)+hash(k+v)*4);x.closePath();x.fill();
   x.fillStyle='#6a8a4a';x.fillRect(-.6,-h,w*.5,26);x.fillStyle='#e8e4d6';for(let k=0;k<4;k++){x.beginPath();x.arc(2+k*3.4,-h+8+(k%2)*3,1,0,7);x.fill()}
-  marPL_pileLife(w,h,v,wood);// (mar2) covered in life below the algae band
   // encrusting sponges (orange, red) and the violet egg patch
   const sp=[[-h*.55,'#e88a3a',5],[-h*.38,'#c8483a',4],[-h*.2,'#f0a050',3.4]];for(const[yy,c,r]of sp){x.fillStyle=c;x.beginPath();marE(v%2?w-1:1,yy+v*7,r,r*1.5);x.fill()}
   x.fillStyle='#8a5ab8';x.beginPath();marE(w*.45,-h*.68,3.6,5);x.fill();x.fillStyle='#a87ad0';x.beginPath();marE(w*.38,-h*.7,1.6,2.6);x.fill();
@@ -9392,7 +9390,7 @@ function marL_muelle(px,by){const vis=(a,b)=>px+b>-40&&px+a<W+40;
   for(const[dx,v]of[[24,0],[118,2],[212,1],[314,0]])if(vis(dx-10,dx+24)){const c=marPile(476,v);marDI(c,px+dx,by);nlOcc(()=>{x.rect(px+dx,14,14,476)})}
   if(vis(100,170)){marF('rascacio',px+140,by-2,-1,0)}
   if(vis(0,300)){marPut(marShells(0),px+70,by+2);marPut(marShells(1),px+260,by+3)}
-  marSchool(px,'sargento',214,330,9,26,140,1.1,0,30);marSchool(px,'sargento',120,410,5,18,120,2.3,0,24);
+  marSchool(px,'sargento',214,330,6,26,140,1.1,0,30);marSchool(px,'sargento',120,410,4,18,120,2.3,0,24);// (mar3) smaller: the sargentos live on the obstacles now
   if(vis(300,560)){marDI(marYola(0),px+346,2);marDI(marYola(1),px+452,2);marDI(marShells(2),px+480,by+2)}
   for(let i=0;i<3;i++)marSwim('agujon',px+400+i*46,36+i*4,14,70,i,0,1);
   marRes(px,'cachicata',430,462,26,110,.4);marCaustic(px,560)}
@@ -9405,9 +9403,9 @@ function marL_mangle(px,by){const vis=(a,b)=>px+b>-60&&px+a<W+60;
   // the nursery: silversides glinting among the hanging roots, a young barracuda hanging still under them, juvenile yellowtail
   // snappers and grunts in and out of the prop roots (one school behind the roots, one in front)
   marMajua(px+190,96,26,46,170,.4);marMajua(px+420,150,20,38,150,2.2);marSwim('picua',px+300,176,8,520,1.3,34,1.5);
-  marSchool(px,'cachicata',300,456,5,22,130,1.9,22,24);marSchool(px,'colirrubia',120,446,5,14,110,.9,18,18);
+  marSchool(px,'cachicata',300,456,5,22,130,1.9,22,24);
   for(const[dx,v]of[[40,1],[210,2],[370,0]])if(vis(dx-70,dx+200))marPut(marRoots(v,false),px+dx,by+2,1);
-  marSchool(px,'sargento',150,120,6,22,100,.7,18,20);marSchool(px,'sargento',430,462,4,16,90,3.1,16,16);marSchool(px,'colirrubia',250,430,4,12,120,2.6,16,14);
+  marSchool(px,'sargento',150,120,6,22,100,.7,18,20);marSchool(px,'sargento',430,462,4,16,90,3.1,16,16);
   marRes(px,'barbero_juv',90,440,20,90,2.2,18);marCaustic(px,520)}
 // 3 · the seagrass flats: turtle and manatee grass, carrucho, cushion sea stars, urchins at the patch edges, a green turtle grazing
 // (now and then she swims up to breathe), a spotted eagle ray gliding over, and the DRNA manatee buoy on its chain
@@ -9611,7 +9609,33 @@ function marSeg(sk,v,wood){return marSpr('sg4'+sk+v+(wood?'w':''),52,46,6,0,()=>
     else if(v===0){worms([[10,26,'#e8343a'],[14,27,'#e8343a'],[24,14,'#3a8df0'],[28,15,'#3a8df0'],[30,32,'#f5a524']]);x.fillStyle='#d2483e';x.beginPath();marE(42,20,3,6,.3);x.fill()}
     else if(v===1){marLifeAt('fanR',39,30);worms([[12,18,'#ffffff'],[16,19,'#ffffff'],[26,34,'#e8343a']]);x.fillStyle='#f2cf3a';x.beginPath();marE(-1,36,3,4.4);x.fill()}
     else{x.strokeStyle='#d9b84a';x.lineWidth=2;x.beginPath();x.moveTo(1,30);x.quadraticCurveTo(-4,24,-5,16);x.stroke();marLifeAt('spongeR',34,14);worms([[16,32,'#3a8df0'],[20,33,'#f5a524']]);
-      if(sk==='gorgonia'){x.fillStyle='#b07ad0';x.beginPath();marE(22,8,4,2.4);x.fill()}}}})}
+      if(sk==='gorgonia'){x.fillStyle='#b07ad0';x.beginPath();marE(22,8,4,2.4);x.fill()}}}marTB_seg(sk,v)})}
+// (mar3) the life ON the obstacles (owner: "los quería en los postes"): each skin's segment looks carry a cluster of reef life on the
+// face and the outer sides (encrusting sponge, coral crust, tube sponges, a sea fan, an anemone, feather dusters, barnacles). A few
+// colours per skin, flat, rounded, everything grows from the tube (nothing floats) and stays inside the 44-px segment (no seam cut);
+// at most 6 px past a side (outer water, never toward the gap). Baked once with the segment: free per frame.
+function marTB_seg(sk,v){const O=['#ec7e2c','#ffab52','#b65618'],P=['#9a62c4','#c69ae6','#6a3a8a'],Yl=['#f0c428','#fadc6a','#9a7410'],K=['#c8908c','#dcaaa2','#a87070'];
+  // an encrusting sponge or coralline crust: a smooth rounded patch, its lit top and a row of pores
+  const C=(c,cx,cy,rx,ry,np)=>{x.fillStyle=c[0];x.beginPath();marE(cx,cy,rx,ry);x.fill();x.fillStyle=c[1];x.beginPath();marE(cx-rx*.22,cy-ry*.32,rx*.55,ry*.38);x.fill();
+    if(np){x.fillStyle=c[2];x.beginPath();for(let i=0;i<np;i++){const px=cx+(i-(np-1)/2)*rx*.5;x.moveTo(px+.8,cy+ry*.2);x.arc(px,cy+ry*.2,.8,0,7)}x.fill()}};
+  // a piece grown bigger than its library size, rooted at (x0,y0)
+  const S=(x0,y0,s,f)=>{x.save();x.translate(x0,y0);x.scale(s,s);f();x.restore()};
+  if(sk==='pilote')return;
+  if(sk==='coral'||sk==='gorgonia'){
+    if(v===0){C(O,14,9,9,5.5,3);S(0,42,1.25,()=>marPL_tubes(0,0,-1,3,Yl[0],Yl[1],Yl[2]));marPL_barn(24,38,5);marPL_brain(31,23,4.5)}
+    else if(v===1){if(sk==='gorgonia'){marPL_barn(5,6,4);C(Yl,33,40,5,3,2)}else{C(P,24,10,9,5,3);S(10,41,1.3,()=>marPL_anem(0,0));marPL_barn(30,24,4)}}
+    else{C(Yl,13,39,8,4,3);marPL_dust(27,27,'#7a1e3a','#f2e6e0');marPL_dust(31,29,'#f2e6e0','#c8343a');marPL_barn(9,8,4)}}
+  else if(sk==='pared'){
+    if(v===0){C(P,22,19,7,4,3);S(20,42,1.2,()=>marPL_anem(0,0));marPL_barn(5,40,4)}
+    else if(v===1){C(O,27,35,7,4.5,3);S(40,43,1.2,()=>marPL_tubes(0,0,1,2,Yl[0],Yl[1],Yl[2]))}
+    else{C(K,24,20,7,4.5,0);marPL_barn(30,41,4);marPL_dust(12,25,'#f2e6e0','#c8343a')}}
+  else if(sk==='mangle'){// the timber piles: one cluster per look, on one pile (as on real pilings: clustered, never confetti)
+    if(v===0)marPL_barn(20,12,4);
+    else if(v===1){marPL_barn(20,32,4);C(P,33,36,5.5,7,3)}
+    else if(v===2){S(33,41,1.2,()=>marPL_anem(0,0));C(O,8,12,5.5,7,3)}
+    else if(v===3)S(33,40,1.15,()=>marPL_tubes(0,0,1,2,Yl[0],Yl[1],Yl[2]));
+    else if(v===4)marPL_barn(8,10,5);
+    else{C(O,7,14,5.5,7.5,3);marPL_barn(33,36,4)}}}
 // the cap facing the gap (the "gap lip"): up=true for the top of the lower column; the top column's cap is the same shape flipped
 function marCap(sk,up,wood){return marSpr('cp4'+sk+(up?1:0)+(wood?'w':''),64,30,12,15,()=>{if(!up){x.translate(20,0);x.scale(1,-1);x.translate(-20,0)}
   if(sk==='pilote'){const C=wood?'#a88a68':'#d4d0c4',C2=wood?'#7a5a3c':'#a8a498';x.fillStyle=C;x.fillRect(-3,-5,46,9);x.fillStyle=C2;x.fillRect(-3,2,46,2);x.fillStyle='#ffffff55';x.fillRect(-3,-5,46,1.4)}
@@ -9643,8 +9667,7 @@ function marObstacle(tr){if(tr.mk===undefined){tr.mk=marSkinAt(tr);tr.wd=tr.seed
   for(let y=g-44,i=0;y>-64;y-=44,i++)marDI(marSeg(sk,sv(i),wd),px,y);
   for(let y=b,i=0;y<GROUND+6;y+=44,i++)marDI(marSeg(sk,sv(i+5),wd),px,y);
   // a little resident fish hanging by the column (one in two columns), its own slow loop
-  if(sk==='pilote')marPL_life(tr,px,g,b);else if(tr.seed>.5){const f=MARRF[sk],fy=(tr.seed*7%1)<.5?g-40-tr.seed*60:b+30+tr.seed*50;if(fy>30&&fy<GROUND-20){const a=t/70+tr.seed*20,sd=(tr.seed*13%1)<.5?-1:1,sz=f==='sargento'?18:f==='criolla'?20:22;const cs=marCols;marCols=[];// beside the column (never over it): nose toward the column, nibbling a little in and out
-    drawFish(x,marFish(f,sz),px+20+sd*(20+18+sz*.5+Math.sin(a)*3),fy+Math.sin(a*.4)*2,-sd,t/9+tr.seed*9);marCols=cs}}
+  marPL_life(tr,px,g,b);// (mar3) every tube has its residents (sargentos up, roncos down, a candil at the foot)
   marDI(sk==='pilote'?marPL_ft():marFoot(sk),px,GROUND-2);
   if(sk==='pilote'){// the growth band at the waterline, and a ladder now and then
     marDI(marSpr('alg2',52,36,6,0,marPL_band),px,10);// (mar2) mussels, barnacles and an algae fringe at the waterline
