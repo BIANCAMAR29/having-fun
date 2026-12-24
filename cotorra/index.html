@@ -513,7 +513,7 @@ function hushAll(){try{if(rainG)rainG.gain.cancelScheduledValues(0),rainG.gain.v
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hushAll();else auWake()});addEventListener('pageshow',auWake);addEventListener('focus',auWake);setInterval(auWake,2000);
 addEventListener('pagehide',hushAll);addEventListener('blur',()=>{if(document.hidden)hushAll()});
 function rainSound(){if(!ac||ac.state!=='running')return;
-  if(!rainG){try{const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;
+  if(!rainG){if(!(rainA>0))return;try{const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;
     for(let i=0;i<n;i++){l=(l+.04*(Math.random()*2-1))/1.04;d[i]=(Math.random()*2-1)*.6+l*3}
     const src=ac.createBufferSource();src.buffer=b;src.loop=true;
     const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;
@@ -2129,7 +2129,7 @@ if(V===0){  boat(566,500,15,'#e8343a','#fffdf4');}else if(V===1){  boat(566,500,
   {const n=MAPS.filter(seen).length,yy=CH-100;g.font='600 26px '+F;if(V===1){g.fillStyle='#0c3b2c';}else{g.fillStyle='#fff6e0';}g.fillText('🗺️ '+n+' de '+MAPS.length+' mapas visitados',CW/2,yy);
     const bw=420,bx=(CW-bw)/2;if(V===0){g.fillStyle='#ffffff26';rr(g,bx,yy+14,bw,12,6);g.fill();g.fillStyle='#ffc23d';}else if(V===1){g.fillStyle='#0c3b2c26';rr(g,bx,yy+14,bw,12,6);g.fill();g.fillStyle='#e8343a';}else{g.fillStyle='#ffffff22';rr(g,bx,yy+14,bw,12,6);g.fill();{const bgr=g.createLinearGradient(bx,0,bx+bw,0);for(const[t,cl]of[[0,'#ff5fa2'],[.33,'#ffc23d'],[.66,'#7ddc6a'],[1,'#6cc0ee']])bgr.addColorStop(t,cl);g.fillStyle=bgr}}if(AC&&V<2)g.fillStyle=AC;rr(g,bx,yy+14,Math.max(12,bw*n/MAPS.length),12,6);g.fill()}
   g.font='500 22px '+F;if(V===1){g.font='600 22px '+F;g.fillStyle='#b8202b';}else{g.fillStyle='#ffc23d';}g.fillText(shareURL().replace(/^https?:\/\//,''),CW/2,CH-26);return c}
-function openPMap(){const S=document.getElementById('pmap'),C=document.getElementById('pmc');if(!S||!C)return;let cv2=null;try{cv2=makeMapCard(evtNB)}catch(e){console.error(e)}if(!cv2)return;cv2.setAttribute('role','img');cv2.setAttribute('aria-label','Mapa de Puerto Rico con los mapas que Guayaba ha visitado');C.replaceChildren(cv2);S.hidden=false;try{document.getElementById('pmsh').focus({preventScroll:true})}catch(e){}}
+function openPMap(){const S=document.getElementById('pmap'),C=document.getElementById('pmc');if(!S||!C)return;let cv2=null;try{cv2=makeMapCard(evtNB)}catch(e){console.error(e)}if(!cv2)return;cv2.setAttribute('role','img');cv2.setAttribute('aria-label','Mapa de Puerto Rico con los mapas que Guayaba ha visitado');C.replaceChildren(cv2);S.hidden=false;try{const e=document.getElementById('pmsh');requestAnimationFrame(()=>{try{e.focus({preventScroll:true})}catch(_){}})}catch(e){}}
 function closePMap(){const S=document.getElementById('pmap');if(S&&!S.hidden){S.hidden=true;const b=document.getElementById('mapb');if(b&&!b.hidden)b.focus({preventScroll:true})}}
 // at game over: remember whether it was a record; a new record of 10+ opens the map card by itself (once, a moment later)
 function evtOver(nb){mcN++;try{window.gyPush&&window.gyPush.over(!!(nb&&score>0),score)}catch(e){}evtNB=!!(nb&&score>0);const b=document.getElementById('mapb');if(b)b.hidden=!(score>0);
@@ -3684,6 +3684,8 @@ function gwSn(v){return {r:v,c:Array.isArray(v)?v.slice():v&&typeof v==='object'
 function gwUn(s){const v=s.r;if(s.c!==undefined){if(Array.isArray(v)){v.length=0;for(const q of s.c)v.push(q)}else{for(const k in v)if(!(k in s.c))delete v[k];Object.assign(v,s.c)}}return v}
 function gwSave(){return [aeNW,aeOn,avOn,bbGhF,bbJelly,bbOn,bbZ,bjX,boaOn,cartLX,cayNW,cayOn,cb6DW,cbOn,cg8On,cgPlaza,cgPlazaX,cgR_SKT,cie_K,cie_S,cyOn,dkVis,dtLf,dtLs,dtNW,dtNb,dtOcc,dtOcc2,dtOn,esOn,gcg_F,gcg_FL,gcg_L,gcg_P,gcg_S,gdOn,gdtLe,gdtSeq,inOn,lbOn,lqB,lqNW,lqOn,lrNW,lrOn,mcOn,mlOn,mzNW,mzOn,nlB,nlNW,nlOn,pcOn,pmOn,rnFaroX,rnFaroY,rnOn,rodOn,rodT,sanseOn,sbNW,sbOn,sbWk,stOn,trOn,wOff,wiOn,yq7On,zbOn,nlQ,dtL,dtN,dtNB,dtNF,cmX,cmOn,ppX,gyOn,cfOn,wP,afOn,vcOn,pgOn,pcR,rnR,neneX,anX,anOn,rlOn,mjOn,dtNear,dtBig,dtFarL,gdtRec,sjXm,sjRow,bbNL,cbLat,cbLatP,crOn,crN,crNW,crDW,crSea,crArchHole,crBud,crSA,crSS,crBO,crAbd,crAbdPlan].map(gwSn)}
 function gwRest(S){let i=0;aeNW=gwUn(S[i++]);aeOn=gwUn(S[i++]);avOn=gwUn(S[i++]);bbGhF=gwUn(S[i++]);bbJelly=gwUn(S[i++]);bbOn=gwUn(S[i++]);bbZ=gwUn(S[i++]);bjX=gwUn(S[i++]);boaOn=gwUn(S[i++]);cartLX=gwUn(S[i++]);cayNW=gwUn(S[i++]);cayOn=gwUn(S[i++]);cb6DW=gwUn(S[i++]);cbOn=gwUn(S[i++]);cg8On=gwUn(S[i++]);cgPlaza=gwUn(S[i++]);cgPlazaX=gwUn(S[i++]);cgR_SKT=gwUn(S[i++]);cie_K=gwUn(S[i++]);cie_S=gwUn(S[i++]);cyOn=gwUn(S[i++]);dkVis=gwUn(S[i++]);dtLf=gwUn(S[i++]);dtLs=gwUn(S[i++]);dtNW=gwUn(S[i++]);dtNb=gwUn(S[i++]);dtOcc=gwUn(S[i++]);dtOcc2=gwUn(S[i++]);dtOn=gwUn(S[i++]);esOn=gwUn(S[i++]);gcg_F=gwUn(S[i++]);gcg_FL=gwUn(S[i++]);gcg_L=gwUn(S[i++]);gcg_P=gwUn(S[i++]);gcg_S=gwUn(S[i++]);gdOn=gwUn(S[i++]);gdtLe=gwUn(S[i++]);gdtSeq=gwUn(S[i++]);inOn=gwUn(S[i++]);lbOn=gwUn(S[i++]);lqB=gwUn(S[i++]);lqNW=gwUn(S[i++]);lqOn=gwUn(S[i++]);lrNW=gwUn(S[i++]);lrOn=gwUn(S[i++]);mcOn=gwUn(S[i++]);mlOn=gwUn(S[i++]);mzNW=gwUn(S[i++]);mzOn=gwUn(S[i++]);nlB=gwUn(S[i++]);nlNW=gwUn(S[i++]);nlOn=gwUn(S[i++]);pcOn=gwUn(S[i++]);pmOn=gwUn(S[i++]);rnFaroX=gwUn(S[i++]);rnFaroY=gwUn(S[i++]);rnOn=gwUn(S[i++]);rodOn=gwUn(S[i++]);rodT=gwUn(S[i++]);sanseOn=gwUn(S[i++]);sbNW=gwUn(S[i++]);sbOn=gwUn(S[i++]);sbWk=gwUn(S[i++]);stOn=gwUn(S[i++]);trOn=gwUn(S[i++]);wOff=gwUn(S[i++]);wiOn=gwUn(S[i++]);yq7On=gwUn(S[i++]);zbOn=gwUn(S[i++]);nlQ=gwUn(S[i++]);dtL=gwUn(S[i++]);dtN=gwUn(S[i++]);dtNB=gwUn(S[i++]);dtNF=gwUn(S[i++]);cmX=gwUn(S[i++]);cmOn=gwUn(S[i++]);ppX=gwUn(S[i++]);gyOn=gwUn(S[i++]);cfOn=gwUn(S[i++]);wP=gwUn(S[i++]);afOn=gwUn(S[i++]);vcOn=gwUn(S[i++]);pgOn=gwUn(S[i++]);pcR=gwUn(S[i++]);rnR=gwUn(S[i++]);neneX=gwUn(S[i++]);anX=gwUn(S[i++]);anOn=gwUn(S[i++]);rlOn=gwUn(S[i++]);mjOn=gwUn(S[i++]);dtNear=gwUn(S[i++]);dtBig=gwUn(S[i++]);dtFarL=gwUn(S[i++]);gdtRec=gwUn(S[i++]);sjXm=gwUn(S[i++]);sjRow=gwUn(S[i++]);gwUn(S[i++]);gwUn(S[i++]);gwUn(S[i++]);crOn=gwUn(S[i++]);crN=gwUn(S[i++]);crNW=gwUn(S[i++]);crDW=gwUn(S[i++]);crSea=gwUn(S[i++]);crArchHole=gwUn(S[i++]);crBud=gwUn(S[i++]);crSA=gwUn(S[i++]);crSS=gwUn(S[i++]);crBO=gwUn(S[i++]);crAbd=gwUn(S[i++]);crAbdPlan=gwUn(S[i++])}
+// pfG (perf): a gradient that never changes, made once per canvas context and reused (animated ones vary globalAlpha instead)
+function pfG(k,f){const c=x.__pfG||(x.__pfG={});return c[k]||(c[k]=f())}
 function draw(){
   // start every frame from a clean slate, so nothing a past frame left behind (a scale, a fade) can shrink or tint this one
   x.setTransform(cv.width/W,0,0,cv.height/H,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.shadowColor='transparent';x.setLineDash([]);x.lineCap='butt';x.lineJoin='miter';
@@ -3696,7 +3698,7 @@ function draw(){
   if(place==='sanjuan'){sjBack(off);hDebDraw();for(const tr of trees)if(obV(tr))sjObstacle(tr,false);else obDry(()=>sjObstacle(tr,false));sjFront()}else if(place==='caguas'){cgBack(off);hDebDraw();for(const tr of trees)if(obV(tr))cgObstacle(tr,false);else obDry(()=>cgObstacle(tr,false));cmOverlay();cgCables();cgFront()}else if(place==='culebra'){cbBack(off);hDebDraw();for(const tr of trees)if(obV(tr))cbObstacle(tr);else obDry(()=>cbObstacle(tr));cbFront()}else if(place==='camuy'){cyBack(off);hDebDraw();for(const tr of trees)if(obV(tr))cyObstacle(tr);else obDry(()=>cyObstacle(tr));cyFront()}else if(place==='biobay'){bbBack(off);hDebDraw();for(const tr of trees)if(obV(tr))bbObstacle(tr);else obDry(()=>bbObstacle(tr));bbFront()}else if(place==='ponce'){pcBack(off);hDebDraw();for(const tr of trees)if(obV(tr))pcObstacle(tr);else obDry(()=>pcObstacle(tr));pcFront()}else if(place==='rincon'){rnBack(off);hDebDraw();for(const tr of trees)if(obV(tr))rnObstacle(tr);else obDry(()=>rnObstacle(tr));rnFront()}else if(place==='distrito'){dtBack(off);hDebDraw();for(const tr of trees)if(obV(tr))dtObstacle(tr);else obDry(()=>dtObstacle(tr));dtFront()}else if(place==='mayaguez'){mzBack(off);hDebDraw();for(const tr of trees)if(obV(tr))mzObstacle(tr);else obDry(()=>mzObstacle(tr));mzFront()}else if(place==='arecibo'){aeBack(off);hDebDraw();for(const tr of trees)if(obV(tr))aeObstacle(tr);else obDry(()=>aeObstacle(tr));aeFront()}else if(place==='sabanera'){sbBack(off);hDebDraw();for(const tr of trees)if(obV(tr))sbObstacle(tr);else obDry(()=>sbObstacle(tr));sbFront()}else if(place==='luquillo'){lqBack(off);hDebDraw();for(const tr of trees)if(obV(tr))lqObstacle(tr);else obDry(()=>lqObstacle(tr));lqFront()}else if(place==='cayey'){cayBack(off);id1Lechon(off);hDebDraw();for(const tr of trees)if(obV(tr))cayObstacle(tr);else obDry(()=>cayObstacle(tr));cayFront()}else if(place==='lares'){lrBack(off);id2Lares(off);hDebDraw();for(const tr of trees)if(obV(tr))lrObstacle(tr);else obDry(()=>lrObstacle(tr));lrFront()}else if(place==='mar'){marBack(off);hDebDraw();for(const tr of trees)if(obV(tr))marObstacle(tr);else obDry(()=>marObstacle(tr));marFront()}else if(place==='caborojo'){crBack(off);hDebDraw();for(const tr of trees)if(obV(tr))crObstacle(tr);else obDry(()=>crObstacle(tr));crFront()}else{
   yq7W=Math.max(rainA,yq7W-.0004);yq7On.mcDay=yq7On.snail=yq7On.peek=yq7On.flam=false;
   // Sierra de Luquillo: high, flat-topped 'anvil' ridge, its peaks capped in cloud
-  {const sg=x.createLinearGradient(0,226,0,252);sg.addColorStop(0,'#9fc7d1');sg.addColorStop(1,'#73a6b8');x.fillStyle=sg;x.fillRect(-20,228,W+40,24);x.fillStyle='#ffffff70';x.fillRect(-20,228,W+40,1)}
+  {x.fillStyle=pfG('yqS',()=>{const sg=x.createLinearGradient(0,226,0,252);sg.addColorStop(0,'#9fc7d1');sg.addColorStop(1,'#73a6b8');return sg});x.fillRect(-20,228,W+40,24);x.fillStyle='#ffffff70';x.fillRect(-20,228,W+40,1)}
   yqD_mtFill(off*.3);for(let k=-1;k<2;k++)spr('yqDm',-40,130,440,125,yqD_mtTile,k*360-((off*.3)%360));
   {const o=off*.3,n0=Math.floor(o/360),ro=off*.55,m0=Math.floor(ro/360);let dO=1e9;for(let j=-1;j<3;j++)if(((j+m0)&1)===0){const tx=j*360-(ro%360)+260;dO=Math.min(dO,Math.max(-40-tx,tx-(W+40)))}const a=Math.min(1,Math.max(0,dO/50));if(a>0)for(let k=-1;k<2;k++)if(((k+n0)&1)===0){const bx=k*360-(o%360)+262;x.save();x.globalAlpha=a;britton(bx,194);x.restore()}}// Mt. Britton on every other peak tile (720 apart), and ONLY while Yokahu is off screen: it fades into the cloud as Yokahu comes near the edge, so there is never more than one tower on screen (the owner saw 'la torre twice')
   capCloud(off*.3,140);
@@ -3717,7 +3719,7 @@ function draw(){
   x.fillStyle='#1e6e1f';x.fillRect(-20,435,W+40,80);
   canopy(off*1.6,440,'#227822');
   {const o=off*1.6;for(let k=-1;k<2;k++)spr('yqN',-40,380,440,126,yqP_nearTile,k*360-(o%360));
-    const ug=x.createLinearGradient(0,462,0,500);ug.addColorStop(0,'rgba(12,47,17,0)');ug.addColorStop(1,'rgba(12,47,17,.45)');x.fillStyle=ug;x.fillRect(-20,462,W+40,38);
+    x.fillStyle=pfG('yqU',()=>{const ug=x.createLinearGradient(0,462,0,500);ug.addColorStop(0,'rgba(12,47,17,0)');ug.addColorStop(1,'rgba(12,47,17,.45)');return ug});x.fillRect(-20,462,W+40,38);
     yqP_under(o);yqJ_near(o,nw);yqP_rays(nw,off);yqP_mistDrip(o)}
   {const mx=wrap(1500-off*1.6,2800)-140;if(mx>-140&&mx<W+40){laMina(mx);gyq_rail(mx)}}
   {const ax=wrap(1100-off*1.6,2800)-140;if(ax>-120&&ax<W+20)yqL_anoleLeaf(ax+40,476,nw)}
@@ -3740,7 +3742,7 @@ function draw(){
     if(m===0)heliconia(px+34,GROUND-2);else if(m===1)torchGinger(px+34,GROUND-2,hash(n));else if(m===4)redGinger(px+30,GROUND-2);else if(m===2)miramelinda(px+32,GROUND+2,n);
     bigLeaf(px+30,GROUND+8,'#40bd39',.1,16)}
   yqJ_front(nw,wrap(900-streetX()*1.15,1700)-80);
-  const fg=x.createLinearGradient(0,GROUND,0,H);fg.addColorStop(0,'#196118');fg.addColorStop(1,'#0d3f0c');x.fillStyle=fg;x.fillRect(-20,GROUND+6,W+40,H-GROUND);
+  x.fillStyle=pfG('yqF',()=>{const fg=x.createLinearGradient(0,GROUND,0,H);fg.addColorStop(0,'#196118');fg.addColorStop(1,'#0d3f0c');return fg});x.fillRect(-20,GROUND+6,W+40,H-GROUND);
   {const rx=wrap(400-sX*1.15,1900)-280;if(rx>-280&&rx<W+10)yqP_stream(rx)}
   yqP_band();
   const fo2=(sX*1.15)%72;
@@ -3781,13 +3783,13 @@ function draw(){
     x.strokeStyle='rgba(225,240,245,'+(.55*rainA)+')';x.lineWidth=1.2;x.beginPath();
     for(const d of drops){x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+d.l)}x.stroke()}
   // low foreground mist drifting
-  const fm=x.createLinearGradient(0,GROUND-40,0,GROUND+10);fm.addColorStop(0,'#ffffff00');fm.addColorStop(1,'rgba(235,248,240,'+((.35+.15*Math.sin(t/90))*(1-.7*nightW())*(place==='yunque'?.38:1))+')');x.fillStyle=fm;
+  const pfA0=x.globalAlpha;x.fillStyle=pfG('fm',()=>{const fm=x.createLinearGradient(0,GROUND-40,0,GROUND+10);fm.addColorStop(0,'#ffffff00');fm.addColorStop(1,'rgb(235,248,240)');return fm});x.globalAlpha=pfA0*((.35+.15*Math.sin(t/90))*(1-.7*nightW())*(place==='yunque'?.38:1));
   // the mist goes around El Yunque's sign so its top doesn't look see-through
-  if(place==='yunque'&&cgSignX>-90&&cgSignX<W+20){const sx=cgSignX,bs=GROUND+40;x.save();x.beginPath();x.rect(-20,GROUND-40,W+40,50);x.moveTo(sx-3,bs-53);x.lineTo(sx+45,bs-49);x.lineTo(sx+41,bs-17);x.lineTo(sx+5,bs-17);x.closePath();x.rect(sx+44,bs-31,17,22);x.clip('evenodd');x.fillRect(-20,GROUND-40,W+40,50);x.restore()}else if(place!=='mar')x.fillRect(-20,GROUND-40,W+40,50);
+  if(place==='yunque'&&cgSignX>-90&&cgSignX<W+20){const sx=cgSignX,bs=GROUND+40;x.save();x.beginPath();x.rect(-20,GROUND-40,W+40,50);x.moveTo(sx-3,bs-53);x.lineTo(sx+45,bs-49);x.lineTo(sx+41,bs-17);x.lineTo(sx+5,bs-17);x.closePath();x.rect(sx+44,bs-31,17,22);x.clip('evenodd');x.fillRect(-20,GROUND-40,W+40,50);x.restore()}else if(place!=='mar')x.fillRect(-20,GROUND-40,W+40,50);x.globalAlpha=pfA0;
   if(chRun&&place==='camuy')chupacabras(chRun.x,GROUND+42);if(vjRun&&place==='ponce'){pcVejigante(vjRun.x,GROUND+40,vjRun.c);if(vjRun.c2)pcVejigante(vjRun.x+58,GROUND+40,vjRun.c2,1.7)}starDraw();eggDraw();nv_draw();id1Draw();id2Draw();id3Draw();
   blackout();if(talk&&talk.l>0&&blkV>=.01&&st!=='over')bubble(talk.s);
   if(slowK<.995){const a=Math.min(1,(1-slowK)/.35);x.save();const vg=x.createRadialGradient(W/2,H*.45,Math.min(W,H)*.28,W/2,H*.45,Math.max(W,H)*.72);vg.addColorStop(0,'rgba(140,230,210,0)');vg.addColorStop(1,'rgba(30,140,135,'+(.42*a)+')');x.fillStyle=vg;x.fillRect(-30,-30,W+60,H+60);x.fillStyle='rgba(150,230,215,'+(.08*a)+')';x.fillRect(-30,-30,W+60,H+60);x.restore()}
-  if(st==='play'||st==='over'&&score>0){const s=1+pop*.5;x.save();x.translate(W/2,62);x.scale(s,s);x.font='700 46px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='#0c3b2c';const id1sv=id1ScoreTxt();x.strokeText(id1sv,0,0);x.fillStyle=pop>.3?'#fff6e0':'#ffc23d';x.fillText(id1sv,0,0);x.restore()}
+  if(st==='play'||st==='over'&&score>0){const s=1+pop*.5;x.save();x.translate(W/2,62);x.scale(s,s);x.font='700 46px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='#0c3b2c';const id1sv=id1ScoreTxt();if(!(s===1&&pfN_score(String(id1sv),pop>.3?'#fff6e0':'#ffc23d'))){x.strokeText(id1sv,0,0);x.fillStyle=pop>.3?'#fff6e0':'#ffc23d';x.fillText(id1sv,0,0)}x.restore()}
   if(st==='play'){pwHud();id3Hud()}id1Top();
   drawBanner();
   x.restore();
@@ -11111,7 +11113,7 @@ function skyBehind(SP,nw){const p=dayC%1,gk=mode==='hurricane'?.8*(1-.6*eyeV):ra
     for(let k=0;k<5;k++){const a=.35+k*.13+Math.sin(t/200+k)*.02;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-sg*(Math.sin(a)*700+30),sy+Math.cos(a)*700);x.lineTo(sx-sg*(Math.sin(a+.05)*700-30),sy+Math.cos(a+.05)*700);x.fill()}x.globalAlpha=1}
   if(nw>.05&&place!=='biobay'){x.globalAlpha=nw;x.fillStyle='#dcd8c8';x.beginPath();x.arc(76,67,2.4,0,7);x.fill();x.beginPath();x.arc(84,74,1.6,0,7);x.fill();
     x.fillStyle='#f7f5ec';x.beginPath();x.arc(80,70,11,0,7);x.fill();
-    const mg=x.createRadialGradient(80,70,2,80,70,60);mg.addColorStop(0,'#f4f1ff');mg.addColorStop(.2,'#e6e9ff66');mg.addColorStop(1,'#e6e9ff00');x.fillStyle=mg;x.beginPath();x.arc(80,70,60,0,7);x.fill();x.globalAlpha=1}
+    x.fillStyle=pfG('moon',()=>{const mg=x.createRadialGradient(80,70,2,80,70,60);mg.addColorStop(0,'#f4f1ff');mg.addColorStop(.2,'#e6e9ff66');mg.addColorStop(1,'#e6e9ff00');return mg});x.beginPath();x.arc(80,70,60,0,7);x.fill();x.globalAlpha=1}
   if(SP.v&&gk<.6&&!(place==='sabanera'&&duskV()>.62)){x.globalAlpha=(1-gk)*(place==='sabanera'?Math.max(0,1-duskV()*1.6):1);const core=mix([255,251,230],[255,120,50],low),r=13+low*9;
     x.fillStyle='rgb('+core+')';x.beginPath();x.arc(sx,sy,r,0,7);x.fill();
     const hg=x.createRadialGradient(sx,sy,r*.8,sx,sy,90+low*110),hc=cie_hc(mix([255,243,196],[255,110,60],low),low);
@@ -11125,12 +11127,12 @@ function skyBehind(SP,nw){const p=dayC%1,gk=mode==='hurricane'?.8*(1-.6*eyeV):ra
       const r=Math.max(.75,2.2-.4*me),tw=1-(.1+.3*Math.max(0,1-alt/35))*(.5+.5*Math.sin(t/(9+i%7)+i*2.3));
       x.globalAlpha=sA*a*tw;x.fillStyle=s[3];x.beginPath();x.arc(px,py,r,0,7);x.fill();
       if(me<1.2){x.globalAlpha=sA*a*.13*tw;x.beginPath();x.arc(px,py,r*2.2,0,7);x.fill()}}
-    x.globalAlpha=sA;lagImg(skyCache(lst,lp),0,0,W,300);if(lp[3])x.drawImage(skyMW(lst),0,0,W,300);
+    if(!pfS_stars(lst,lp,sA)){x.globalAlpha=sA;lagImg(skyCache(lst,lp),0,0,W,300);if(lp[3])x.drawImage(skyMW(lst),0,0,W,300);
     // the Orion Nebula, a soft smudge in his sword (only where it's dark enough to see it)
     if(lp[0]>=4){const[px,py,alt]=skyXY(5.588,-5.39,lst);if(alt>8){x.globalAlpha=sA*.35;const ng=x.createRadialGradient(px,py,0,px,py,3.5);ng.addColorStop(0,'#f6d6ef');ng.addColorStop(1,'#f6d6ef00');x.fillStyle=ng;x.beginPath();x.arc(px,py,3.5,0,7);x.fill()}}
     x.globalAlpha=sA*.13*Math.min(1,Math.max(0,(lp[0]-2.6)/2.5));x.strokeStyle='#bcd0ff';x.lineWidth=.6;x.beginPath();
     for(const pl of LINES){let pv=null;for(let j=0;j<pl.length;j+=2){const q=skyXY(pl[j],pl[j+1],lst);if(pv&&pv[2]>3&&q[2]>3&&Math.abs(q[0]-pv[0])<W){x.moveTo(pv[0],pv[1]);x.lineTo(q[0],q[1])}pv=q}}
-    x.stroke();x.globalAlpha=1}
+    x.stroke()}x.globalAlpha=1}
   const[A,B,k]=seg(SKY,p),g=x.createLinearGradient(0,0,0,H),gk2=[];[0,.25,.45,1].forEach((o,i)=>{let c=mix(mix(A[1][i],B[1][i],k),[120-96*nw,130-100*nw,138-90*nw],gk);if(place==='distrito')c=mix(c,[[30,10,60],[80,20,110],[180,40,150],[255,110,190]][i],nw*.7+.12);if(place==='sabanera'){const w=duskV()*(1-nw*.85);c=mix(c,[[133,130,166],[166,159,190],[196,190,206],[245,132,58]][i],w)}c=cie_c(c,i,nw,gk);g.addColorStop(o,'rgb('+c+')');gk2.push(c)});
   cie_band(g,gk2,nw,gk);lagFill('sky',gk2.join('|'),g,-30,-30,W+60,H+60);x.restore()}
 // ── cie_: sunrise and sunset with their own character on every map, and a different sky each day. Colours only, inside the shared sky:
@@ -20153,15 +20155,22 @@ function nlTk(g){if(g.__tk)return g.__tk;const P=CanvasRenderingContext2D.protot
   return T}
 // the night layer is as big as the canvas: allocate it when the canvas is sized, not at dusk in the middle of a game
 function nlPre(){const c=x.canvas;if(!nlLay||nlLay.width!==c.width||nlLay.height!==c.height){nlLay=document.createElement('canvas');nlLay.width=c.width;nlLay.height=c.height;nlLay.getContext('2d').clearRect(0,0,1,1)}}
+function pfL_hit(T,g,v){const m=g.getTransform(),B=T.B;let a=m.a*v[0]+m.c*v[1]+m.e,b=m.b*v[0]+m.d*v[1]+m.f,c=a+m.a*v[2]+m.c*v[3],d=b+m.b*v[2]+m.d*v[3];
+  if(m.b!==0||m.c!==0)return true;if(c<a){const q=a;a=c;c=q}if(d<b){const q=b;b=d;d=q}a-=2;b-=2;c+=2;d+=2;
+  for(let i=0;i<T.n;i+=4)if(a<=B[i+2]&&c>=B[i]&&b<=B[i+3]&&d>=B[i+1])return true;return false}
 function nlDraw(nw){if(!nlOn||nw<.05){nlQ.length=0;return}
   const cv0=x.canvas;let L=nlLay;if(!L||L.width!==cv0.width||L.height!==cv0.height){L=nlLay=document.createElement('canvas');L.width=cv0.width;L.height=cv0.height}
   const g=L.getContext('2d'),T0=x.getTransform();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;if(!L.__d)g.clearRect(0,0,L.width,L.height);else for(const r of L.__d)g.clearRect(r[0],r[1],r[2],r[3]);g.setTransform(T0);
   const A=Math.min(1,nw*1.1),px=x,cutTrees=()=>{g.save();g.globalCompositeOperation='destination-out';g.fillStyle='#000';for(const tr of trees){g.fillRect(tr.x-6,-30,TW+12,tr.g+24);g.fillRect(tr.x-6,tr.g+tr.gp-4,TW+12,GROUND-tr.g-tr.gp+40)}g.restore()};
   const TK=nlTk(g);TK.n=0;TK.full=false;
-  x=g;try{for(let i=0;i<nlQ.length;i++){if(i===nlB){TK.mode=2;cutTrees()}const[k,v]=nlQ[i];TK.mode=k<2?1:2;g.save();
-      if(k===0){g.globalAlpha=A;v()}else if(k===1){g.globalCompositeOperation='lighter';g.globalAlpha=nw;glow(v[0],v[1],0,v[2],v[3]+'aa',v[3]+'00')}
-      else{g.globalCompositeOperation='destination-out';g.globalAlpha=1;g.fillStyle='#000';if(k===2){g.beginPath();v();g.fill()}else g.fillRect(v[0],v[1],v[2],v[3])}
-      g.restore()}if(nlB<0||nlB>=nlQ.length){TK.mode=2;cutTrees()}}finally{x=px;TK.mode=0}
+  // (perf) halos and box cuts only set alpha and the blend mode (no save/restore each); lit and path drawings keep theirs, since they
+  // may change any state. A box cut that touches no light drawn before it is skipped by the tracker (TK) before any state is set.
+  x=g;let pfD=false;try{for(let i=0;i<nlQ.length;i++){if(i===nlB){TK.mode=2;cutTrees()}const[k,v]=nlQ[i];TK.mode=k<2?1:2;
+      if(k===1){g.globalCompositeOperation='lighter';g.globalAlpha=nw;pfD=true;glow(v[0],v[1],0,v[2],v[3]+'aa',v[3]+'00')}
+      else if(k===3){if(!TK.full&&!pfL_hit(TK,g,v))continue;g.globalCompositeOperation='destination-out';g.globalAlpha=1;g.fillStyle='#000';pfD=true;g.fillRect(v[0],v[1],v[2],v[3])}
+      else{if(pfD){g.globalCompositeOperation='source-over';g.globalAlpha=1;pfD=false}g.save();
+        if(k===0){g.globalAlpha=A;v()}else{g.globalCompositeOperation='destination-out';g.globalAlpha=1;g.fillStyle='#000';g.beginPath();v();g.fill()}
+        g.restore()}}if(pfD){g.globalCompositeOperation='source-over';g.globalAlpha=1}if(nlB<0||nlB>=nlQ.length){TK.mode=2;cutTrees()}}finally{x=px;TK.mode=0}
   x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';nlBlit(L,TK);x.restore();nlQ.length=0}
 // the tiles (32 device px) touched by any lit box, as a few disjoint rectangles (runs in a row, stacked when the next row has the same run)
 let nlTM=null;
@@ -24827,8 +24836,41 @@ function lagBlit(c,lx,ly){const m=x.getTransform();if(m.b===0&&m.c===0&&Math.abs
 function lagImg(c,lx,ly,lw,lh){const m=x.getTransform();if(m.b===0&&m.c===0&&Math.abs(m.a*lw/c.width-1)<.0012&&Math.abs(m.d*lh/c.height-1)<.0012){x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,Math.round(m.a*lx+m.e),Math.round(m.d*ly+m.f));x.restore()}else x.drawImage(c,lx,ly,lw,lh)}
 // lag fix: a big fill (the sky, the town glow) whose colours rarely change is painted once into a full-size layer and then copied 1:1;
 // the copy is several times cheaper than shading the gradient over the whole screen every frame. Same pixels.
+// pfS_ (perf, 24 dic): the sky and the town-glow dome are vertical gradients across the whole width. They are painted once into a
+//   tile 128 device px wide with every device row exactly where the screen has it, and that tile is copied 1:1 across the screen.
+//   Same rows as filling the gradient, ~2.5x cheaper, and only a narrow canvas (the white-flash fix's no-full-screen-layer rule stands).
+//   The tile is repainted only when the colours, the map or the canvas change.
+const pfS_C={};
+function pfS_fill(id,key,style,rx,ry,rw,rh,m){if((id!=='sky'&&id!=='dome')||x.canvas!==cv||m.b!==0||m.c!==0||!(m.a>0)||!(m.d>0))return false;
+  const cw=cv.width,h=cv.height;if(m.a*rx+m.e>0||m.a*(rx+rw)+m.e<cw)return false;
+  let c=pfS_C[id];if(!c){c=pfS_C[id]=document.createElement('canvas');c.k=''}const TWD=Math.min(128,cw);
+  if(c.width!==TWD||c.height!==h){c.width=TWD;c.height=h;c.k=''}
+  const k=key+'|'+place+'|'+m.d+'|'+m.f+'|'+ry+'|'+rh;
+  if(c.k!==k){const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,TWD,h);g.setTransform(1,0,0,m.d,0,m.f);g.fillStyle=style;g.fillRect(0,ry,TWD,rh);c.k=k}
+  const y0=Math.max(0,Math.floor(m.d*ry+m.f)),y1=Math.min(h,Math.ceil(m.d*(ry+rh)+m.f));if(y1<=y0)return true;
+  x.save();x.setTransform(1,0,0,1,0,0);for(let i=0;i<cw;i+=TWD){const w=Math.min(TWD,cw-i);x.drawImage(c,0,y0,w,y1-y0,i,y0,w,y1-y0)}x.restore();return true}
+// the faint stars, the Milky Way, the Orion Nebula and the constellation lines, baked together (back to front, as they were layered)
+// into one layer at the screen's size (as the old star cache), so it is copied 1:1; rebuilt when the sky turns ~0.6 px. The bright stars stay live (they twinkle).
+let pfS_st=null;
+function pfS_stars(lst,lp,sA){const m=x.getTransform(),sx=cv.width/W,sy=cv.height/H;if(x.canvas!==cv||m.b!==0||m.c!==0)return false;
+  const w=cv.width,h=Math.ceil(300*sy),key=place+'|'+Math.round(lst*50)+'|'+w+'x'+h+'|'+(lp[3]?Math.round(lst*10):'')+'|'+lp.join(',');let c=pfS_st;
+  if(!c){c=pfS_st=document.createElement('canvas');c.k=''}
+  if(c.k!==key){if(c.width!==w||c.height!==h){c.width=w;c.height=h}const q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,w,h);q.setTransform(w/W,0,0,h/300,0,0);
+    // constellation lines (furthest back)
+    q.globalAlpha=.13*Math.min(1,Math.max(0,(lp[0]-2.6)/2.5));q.strokeStyle='#bcd0ff';q.lineWidth=.6;q.beginPath();
+    for(const pl of LINES){let pv=null;for(let j=0;j<pl.length;j+=2){const r=skyXY(pl[j],pl[j+1],lst);if(pv&&pv[2]>3&&r[2]>3&&Math.abs(r[0]-pv[0])<W){q.moveTo(pv[0],pv[1]);q.lineTo(r[0],r[1])}pv=r}}
+    q.stroke();
+    // the Orion Nebula
+    if(lp[0]>=4){const[px,py,alt]=skyXY(5.588,-5.39,lst);if(alt>8){q.globalAlpha=.35;const ng=q.createRadialGradient(px,py,0,px,py,3.5);ng.addColorStop(0,'#f6d6ef');ng.addColorStop(1,'#f6d6ef00');q.fillStyle=ng;q.beginPath();q.arc(px,py,3.5,0,7);q.fill()}}
+    // the Milky Way (its own half-resolution cache), then the faint stars in front
+    q.globalAlpha=1;if(lp[3])q.drawImage(skyMW(lst),0,0,W,300);
+    for(const s of STARS){if(s[2]<3)continue;if(s[2]>lp[0])break;const[px,py,alt]=skyXY(s[0],s[1],lst,s[4],s[5]);if(alt<2||px<-2||px>W+2||py<-2||py>300)continue;
+      const me=s[2]+.28*(1/Math.sin(alt*Math.PI/180)-1),lim=lp[0]-lp[1]*6*Math.max(0,1-alt/40),a=Math.min(1,(lim-me)/1.4+.22);if(a<=.05)continue;
+      q.globalAlpha=a*.9;q.fillStyle=s[3];const z=me<3.6?1.5:me<4.4?1.2:1;q.fillRect(px-z/2,py-z/2,z,z)}
+    q.globalAlpha=1;c.k=key}
+  x.globalAlpha=sA;if(Math.abs(m.a*W/w-1)<.0012&&Math.abs(m.d*300/h-1)<.0012){x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,Math.round(m.e),Math.round(m.f));x.restore()}else x.drawImage(c,0,0,W,300);return true}
 const lagFC={};function lagFill(id,key,style,rx,ry,rw,rh){const m=x.getTransform(),sx=cv.width/W,sy=cv.height/H;
-  /* white-flash fix: full-screen layers turned off (iPhone could drop them and leave a blank frame); paint directly as before */if(LAG_FULL_OFF||!(x.canvas===cv&&m.b===0&&m.c===0&&m.e===0&&m.f===0&&Math.abs(m.a-sx)<1e-6&&Math.abs(m.d-sy)<1e-6)){x.fillStyle=style;x.fillRect(rx,ry,rw,rh);return}
+  /* white-flash fix: full-screen layers turned off (iPhone could drop them and leave a blank frame); paint directly as before */if(LAG_FULL_OFF&&pfS_fill(id,key,style,rx,ry,rw,rh,m))return;if(LAG_FULL_OFF||!(x.canvas===cv&&m.b===0&&m.c===0&&m.e===0&&m.f===0&&Math.abs(m.a-sx)<1e-6&&Math.abs(m.d-sy)<1e-6)){x.fillStyle=style;x.fillRect(rx,ry,rw,rh);return}
   let c=lagFC[id];if(!c){c=lagFC[id]=document.createElement('canvas');c.k=null}
   if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height;c.k=null}
   // while the colours keep changing (rain coming in, dusk) just fill as before; cache only once a key repeats
@@ -24847,7 +24889,14 @@ const sprC={};function spr(key,x0,y0,w,h,fn,dx){const sx=cv.width/W,sy=cv.height
   // the usual case (no rotation or zoom): a straight 1:1 copy at whole device pixels
   if(m.b===0&&m.c===0&&Math.abs(m.a-sx)<1e-6&&Math.abs(m.d-sy)<1e-6){x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,Math.round(sx*(x0-P+(dx||0))+m.e),Math.round(sy*(y0-P)+m.f-c.fy));x.restore();return}
   const ox=Math.round((x0-P+(dx||0))*sx)/sx;x.drawImage(c,ox,y0-P-c.fy/sy,c.width/sx,c.height/sy)}
-const glowC={};function glow(gx,gy,r0,r,c0,c1){const k=c0+c1+(r0/r).toFixed(2);let sp=glowC[k];if(!sp){sp=glowC[k]=document.createElement('canvas');sp.width=sp.height=64;const g=sp.getContext('2d'),gr=g.createRadialGradient(32,32,32*r0/r,32,32,32);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(32,32,32,0,7);g.fill()}x.drawImage(sp,gx-r,gy-r,r*2,r*2)}
+const pfL_C=new Map();let pfL_px=0;
+function pfL_glow(gx,gy,r,k,r0,c0,c1){if(!(r>0)||x===obDP)return false;const m=x.getTransform();if(m.b!==0||m.c!==0||!(m.a>0)||!(m.d>0))return false;
+  const dw=Math.round(2*r*m.a),dh=Math.round(2*r*m.d);if(dw<48||dh<48||dw>1400||dh>1400)return false;/* small halos keep the 64 px sprite (cheap, and its look) */const dk=k+'|'+dw+'x'+dh;let e=pfL_C.get(dk);
+  if(e===undefined){if(pfL_C.size<6000)pfL_C.set(dk,1);return false}
+  if(e===1){if(pfL_px+dw*dh>12e6)return false;e=document.createElement('canvas');e.width=dw;e.height=dh;const g=e.getContext('2d');g.setTransform(dw/64,0,0,dh/64,0,0);
+    const gr=g.createRadialGradient(32,32,32*r0/r,32,32,32);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(32,32,32,0,7);g.fill();pfL_px+=dw*dh;pfL_C.set(dk,e)}
+  x.setTransform(1,0,0,1,0,0);x.drawImage(e,Math.round(m.a*(gx-r)+m.e),Math.round(m.d*(gy-r)+m.f));x.setTransform(m);return true}
+const glowC={};function glow(gx,gy,r0,r,c0,c1){const k=c0+c1+(r0/r).toFixed(2);if(pfL_glow(gx,gy,r,k,r0,c0,c1))return;let sp=glowC[k];if(!sp){sp=glowC[k]=document.createElement('canvas');sp.width=sp.height=64;const g=sp.getContext('2d'),gr=g.createRadialGradient(32,32,32*r0/r,32,32,32);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(32,32,32,0,7);g.fill()}x.drawImage(sp,gx-r,gy-r,r*2,r*2)}
 function cgLights(nw,off){if(nw<.05)return;x.save();
   if(XMAS){const ex=estrellaX(off);if(ex>-60&&ex<W+60){x.save();litClip(trees.map(tr=>[tr.x-7,-40,TW+14,tr.g+42]));x.globalAlpha=nw;x.globalCompositeOperation='lighter';glow(ex,282,4,64,'#ffcf7a66','#ffcf7a00');
     spr('estr',-36,246,72,68,()=>{x.strokeStyle='#ffd98a';x.lineWidth=2;x.shadowColor='#ffb84a';x.shadowBlur=10;x.beginPath();estrellaPts(0,282,30).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.stroke();x.shadowBlur=0},ex);{const P=estrellaPts(ex,282,30);x.fillStyle='#fffbe8';for(let k=0;k<10;k++){const[a1,b1]=P[k],[a2,b2]=P[(k+1)%10];for(let q=0;q<4;q++){if((q+k+(t/10|0))%3===0)continue;x.beginPath();x.arc(a1+(a2-a1)*q/4,b1+(b2-b1)*q/4,1.2,0,7);x.fill()}}}
@@ -25427,13 +25476,26 @@ function pozas(rx){const blob=(i)=>{x.beginPath();x.moveTo(rx-i,GROUND+22);x.bez
   for(const cx2 of[rx+88,rx+176]){x.fillStyle='#eef8f9ee';x.fillRect(cx2-3,GROUND+8,6,12);x.fillStyle='#ffffffcc';x.beginPath();x.ellipse(cx2,GROUND+21,7,2.4,0,0,7);x.fill()}}
 function heliconia(hx,hy){yqJ_lobster(hx,hy+2,.85,'#ff2a36','#ffd23a')}
 function flower(fx,fy,r){for(let k=0;k<5;k++){const a=k*1.256;x.beginPath();x.arc(fx+Math.cos(a)*r,fy+Math.sin(a)*r,r*.8,0,7);x.fill()}x.fillStyle='#fff3a0';x.beginPath();x.arc(fx,fy,r*.6,0,7);x.fill()}
-function bubble(txt){x.save();x.font='700 15px Fredoka,sans-serif';let L=[txt];
+// pfB_ (perf): the bubble's line break and width are measured once per line of talk (and font state), not every frame
+const pfB_C=new Map();
+function bubble(txt){x.save();x.font='700 15px Fredoka,sans-serif';const pk=txt+'|'+(document.fonts?document.fonts.status:'');let pc=pfB_C.get(pk);
+  if(!pc){let L=[txt];
   if(x.measureText(txt).width>W-70){const ws=txt.split(' ');let best=null;for(let k=1;k<ws.length;k++){const a=ws.slice(0,k).join(' '),b=ws.slice(k).join(' '),m=Math.max(x.measureText(a).width,x.measureText(b).width);if(!best||m<best[0])best=[m,a,b]}L=[best[1],best[2]]}
-  const w=Math.min(Math.max(...L.map(l=>x.measureText(l).width)),W-40),hh=10+L.length*18;
+  pc={L,w:Math.min(Math.max(...L.map(l=>x.measureText(l).width)),W-40)};if(pfB_C.size>300)pfB_C.clear();pfB_C.set(pk,pc)}
+  const L=pc.L,w=pc.w,hh=10+L.length*18;
   let bx=BX-10,by=bird.y-46-(L.length-1)*18;if(by<14)by=bird.y+30;if(bx+w+20>W-6)bx=W-26-w;
   x.fillStyle='#fffdf5';x.strokeStyle='#0c3b2c';x.lineWidth=2.5;x.beginPath();x.roundRect(bx,by-18,w+20,hh,12);x.fill();x.stroke();
   const up=by<bird.y,bot=by-18+hh;x.beginPath();x.moveTo(BX+4,up?bot:by-18);x.lineTo(BX+12,up?bot+10:by-28);x.lineTo(BX+16,up?bot:by-18);x.fill();
   x.fillStyle='#e8343a';x.textAlign='left';x.textBaseline='middle';L.forEach((l,k)=>x.fillText(l,bx+10,by-4+k*18,W-40));x.restore()}
+// pfN_ (perf): the score (46 px, outlined) is drawn once into a small image at the same sub-pixel spot and copied 1:1 until it changes
+let pfN_c=null;
+function pfN_score(s,col){if(x.canvas!==cv||x.globalAlpha!==1||x.globalCompositeOperation!=='source-over'||x.filter!=='none'||x.shadowBlur>0)return false;const m=x.getTransform();if(m.b!==0||m.c!==0||!(m.a>0)||!(m.d>0))return false;
+  const st0=[x.lineJoin,x.lineCap,x.miterLimit,x.letterSpacing,x.wordSpacing,x.fontKerning,x.fontStretch,x.fontVariantCaps,x.textRendering,x.direction];
+  const ax=Math.floor(m.e),ay=Math.floor(m.f),fx=m.e-ax,fy=m.f-ay,k=s+'|'+col+'|'+m.a+'|'+m.d+'|'+fx.toFixed(4)+'|'+fy.toFixed(4)+'|'+(document.fonts?document.fonts.status:'')+'|'+st0.join(',');
+  if(!pfN_c||pfN_c.k!==k){const tw=x.measureText(s).width,ox=Math.ceil((tw/2+40)*m.a),oy=Math.ceil(64*m.d);const c=pfN_c||document.createElement('canvas');c.width=2*ox;c.height=2*oy;
+    const g=c.getContext('2d');g.setTransform(m.a,0,0,m.d,ox+fx,oy+fy);g.font=x.font;g.textAlign='center';g.textBaseline='middle';g.lineWidth=7;g.strokeStyle='#0c3b2c';for(const n of['lineJoin','lineCap','miterLimit','letterSpacing','wordSpacing','fontKerning','fontStretch','fontVariantCaps','textRendering','direction'])if(n in g)g[n]=x[n];
+    g.strokeText(s,0,0);g.fillStyle=col;g.fillText(s,0,0);c.ox=ox;c.oy=oy;c.k=k;pfN_c=c}
+  x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(pfN_c,ax-pfN_c.ox,ay-pfN_c.oy);x.restore();return true}
 function star4(px,py,r){x.beginPath();x.moveTo(px,py-r*2);x.quadraticCurveTo(px,py,px+r*2,py);x.quadraticCurveTo(px,py,px,py+r*2);x.quadraticCurveTo(px,py,px-r*2,py);x.quadraticCurveTo(px,py,px,py-r*2);x.fill()}
 function palm(tr){
   const {x:px,g}=tr,b=g+tr.gp,cx=px+TW/2;
@@ -27246,7 +27308,7 @@ NF.addEventListener('submit',async e=>{e.preventDefault();const v=NI.value.trim(
   NF.hidden=true;RN.hidden=false;NI.blur();if(sb)sbProgLoad();if(sb&&Math.max(best,myBest)<1)sbLoad();save(Math.max(best,myBest))});
 NF.addEventListener('pointerdown',e=>e.stopPropagation());
 // the start card shrinks its text a little when it would not fit (small phones, Safari bars, a full top 10)
-{const CD=document.getElementById('card');let qd=0;const fitCard=()=>{qd=0;if(ov.classList.contains('off'))return;CD.style.fontSize='';try{ch_tight()}catch(e){}let fs=parseFloat(getComputedStyle(CD).fontSize);const room=ov.clientHeight*.92-16;while(CD.scrollHeight>room&&fs>9.5&&!window.CH_NOSHRINK){fs-=.5;CD.style.fontSize=fs+'px'}CD.classList.toggle('scr',CD.scrollHeight>room+1||CD.scrollHeight>CD.clientHeight+1)};
+{const CD=document.getElementById('card');let qd=0;const fitCard=()=>{qd=0;if(ov.classList.contains('off'))return;/* (perf) the size is only put back when it was shrunk and there is room again */if(CD.style.fontSize&&CD.scrollHeight<ov.clientHeight*.92-16)CD.style.fontSize='';try{ch_tight()}catch(e){}let fs=parseFloat(getComputedStyle(CD).fontSize);const room=ov.clientHeight*.92-16;while(CD.scrollHeight>room&&fs>9.5&&!window.CH_NOSHRINK){fs-=.5;CD.style.fontSize=fs+'px'}CD.classList.toggle('scr',CD.scrollHeight>room+1||CD.scrollHeight>CD.clientHeight+1)};
   const q=()=>{if(!qd){qd=1;requestAnimationFrame(fitCard)}};new MutationObserver(q).observe(CD,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','class']});new MutationObserver(q).observe(ov,{attributes:true,attributeFilter:['class']});new ResizeObserver(q).observe(ov);addEventListener('resize',q);q()}
 RN.addEventListener('click',()=>{RN.hidden=true;askName();NI.focus()});
 (async()=>{try{
@@ -27270,11 +27332,12 @@ const OFS=document.getElementById('ofs'),OFG=document.getElementById('ofg');
 // a little picture of Guayaba wearing each outfit, drawn with the game's own drawing code
 function ofThumb(id,lock){const c=document.createElement('canvas'),K=2;c.width=110*K;c.height=90*K;const g=c.getContext('2d');const px=x,po=outfit,pb=bird,pbs=bs,pst=st;
   try{x=g;outfit=id;bird={y:50,v:0,a:0};bs=1;st='ready';g.scale(K,K);g.translate(50-BX,0);drawBird()}catch(e){}finally{x=px;outfit=po;bird=pb;bs=pbs;st=pst}return c}
+function pfF(el){if(!el)return;requestAnimationFrame(()=>{try{if(el.isConnected&&!el.closest('[hidden]'))el.focus()}catch(e){}})}
 function openOf(){const tb=topBest();document.getElementById('ofp').textContent='Tu mejor puntuación: '+tb+' pts. Cada outfit se desbloquea con puntos en cualquier mapa. Los ⭐ especiales se ganan con retos y fechas.';
   OFG.replaceChildren(...OUTFITS.map(o=>{const b=document.createElement('button');b.type='button';const lock=!ofOk(o,tb);b.disabled=lock;b.setAttribute('aria-pressed',o.id===outfit);
     const l=document.createElement('span');l.textContent=o.id==='none'?'Sin nada':o.label;const sm=document.createElement('small');sm.textContent=lock?(o.how?'🔒 '+o.how:'🔒 '+o.need+' pts'):o.id===outfit?'✓ puesto':o.how?'⭐ especial':o.need?o.need+' pts':'';
     b.append(ofThumb(o.id),l,sm);b.addEventListener('click',()=>{outfit=o.id;try{localStorage.setItem('cotorraOutfit',outfit)}catch(e){}cloudSave();paintOf();OFS.hidden=true;OFB.focus()});return b}));
-  OFS.hidden=false;(OFG.querySelector('[aria-pressed=true]')||OFS.querySelector('.shx')).focus()}
+  OFS.hidden=false;pfF(OFG.querySelector('[aria-pressed=true]')||OFS.querySelector('.shx'))}
 OFB.addEventListener('click',()=>{if(st!=='play')openOf()});
 const PER=document.getElementById('per');
 PER.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -27292,7 +27355,7 @@ LV.addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if
 const PL=document.getElementById('pl');
 const PLB=document.getElementById('plb'),MPS=document.getElementById('mps');
 function paintPl(){for(const b of PL.children)b.setAttribute('aria-pressed',b.dataset.p===place);const cb=PL.querySelector('[data-p="'+place+'"]');PLB.textContent='📍 Mapa: '+(cb?cb.querySelector('b').textContent+' '+cb.dataset.n:'')+' · cambiar ›';try{ch_pl()}catch(e){}}
-PLB.addEventListener('pointerdown',e=>e.stopPropagation());PLB.addEventListener('click',()=>{if(st==='play')return;MPS.hidden=false;(PL.querySelector('[aria-pressed=true]')||PL.firstElementChild).focus()});
+PLB.addEventListener('pointerdown',e=>e.stopPropagation());PLB.addEventListener('click',()=>{if(st==='play')return;MPS.hidden=false;pfF(PL.querySelector('[aria-pressed=true]')||PL.firstElementChild)});
 paintPl();
 PL.addEventListener('pointerdown',e=>e.stopPropagation());
 for(const sh of[MPS,OFS]){sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.shx')){sh.hidden=true;(sh===MPS?PLB:OFB).focus()}});sh.addEventListener('pointerdown',e=>e.stopPropagation())}
@@ -27304,16 +27367,24 @@ const RT=document.getElementById('reto'),AB=document.getElementById('albb'),AL=d
 function paintReto(){const r=retoHoy(),R=retoState(),n=racha();RT.classList.toggle('done',R.done);
   RT.textContent=R.done?'✅ ¡Reto de hoy cumplido! · 🔥 '+n+(n===1?' día':' días')+' · vuelve mañana':(n?'🔥 '+n+(n===1?' día':' días')+' · ':'')+'Reto del día: '+r.txt+(R.best?' · llevas '+Math.min(R.best,r.n)+'/'+r.n:'');
   AB.textContent='📖 '+albCount()+'/'+ALBN;try{ret_paint()}catch(e){}}
-paintReto();setInterval(()=>{if(!ov.classList.contains('off'))paintReto()},1500);
+paintReto();setInterval(()=>{if(!ov.classList.contains('off'))pfR_tick()},1500);
+// pfR_ (perf): the 1.5 s tick repaints the reto pill, the álbum chip and the card only when what they show changed (it rewrote ~19 things
+// every tick, and each rewrite made the card measure itself again). Direct calls to paintReto() still always repaint.
+let pfR_k='';function pfR_tick(){const q=f=>{try{return f()}catch(e){return '!'}};let dirty=false;
+  for(const id of['reto','dc_shb','shr','pho','ret_pb','mapb','ret_pp']){const e=document.getElementById(id);if(e&&e.dataset.ch!==undefined&&e.dataset.ch!==e.textContent){dirty=true;break}}
+  const k=JSON.stringify([q(()=>retoHoy().txt),q(retoState),q(racha),q(albCount),q(ret_rd),q(ret_pana),q(ret_pvpUI),q(()=>RET.pueblo),q(()=>ret_pvpTop),q(ch_racha),outfit,q(topBest),q(()=>CH_V),
+    q(()=>[RET_SR.sh.hidden,RET_SV.sh.hidden,RET_PP.hidden]),st,score,q(()=>nick),q(()=>rows.length),q(()=>myBest),q(()=>new Date().toDateString()),Math.floor(Date.now()/36e5)]);
+  if(!dirty&&k===pfR_k)return;pfR_k=k;paintReto()}
 for(const el of[RT,AB])el.addEventListener('pointerdown',e=>e.stopPropagation());
 RT.addEventListener('click',()=>{if(st==='play')return;paintReto();RT.blur()});
 function chip(e,n,sub,ok){const d=document.createElement('div');d.className='chip'+(ok?'':' no');const b=document.createElement('b');b.textContent=ok?e:'❓';const s=document.createElement('span');s.textContent=ok?n:'???';if(sub){const m=document.createElement('small');m.textContent=sub;s.append(m)}d.append(b,s);return d}
 function openAlb(){const S=PG.streak,M=document.getElementById('albm'),L=document.getElementById('albl');
   document.getElementById('albs').textContent=albCount()+' de '+ALBN+' cositas · 🔥 racha de '+racha()+' · '+(S.total||0)+' retos cumplidos'+id3OjoTxt();
+  const pfK=JSON.stringify([MEDALS.map(m=>!!PG.med[m[0]]),MAPS.map(m=>ALB[m].map(a=>!!PG.alb[a[0]])),!!PG.alb.dorado]);if(M.__pfK!==pfK||!M.firstChild||!L.firstChild){M.__pfK=pfK;
   M.replaceChildren(...MEDALS.filter(m=>!ID3SEC.has(m[0])||PG.med[m[0]]).map(([id,e,n,d])=>{const c=chip(e,n,d,!!PG.med[id]);if(!PG.med[id]){c.querySelector('b').textContent='🔒';c.querySelector('span').firstChild.textContent=n}return c}));
   const parts=[];for(const m of MAPS){const h=document.createElement('h4');h.textContent=MAPN[m]+' · '+ALB[m].filter(a=>PG.alb[a[0]]).length+'/'+ALB[m].length;const g=document.createElement('div');g.className='chips';g.append(...ALB[m].map(([id,e,n])=>chip(e,n,'',!!PG.alb[id])));parts.push(h,g)}
   {const h=document.createElement('h4');h.textContent='Rarísimo';const g=document.createElement('div');g.className='chips';g.append(chip('🌟','Coquí dorado','Sale muy de vez en cuando',!!PG.alb.dorado));parts.push(h,g)}
-  L.replaceChildren(...parts);AL.hidden=false;document.getElementById('albx').focus()}
+  L.replaceChildren(...parts)}AL.hidden=false;pfF(document.getElementById('albx'))}
 AB.addEventListener('click',()=>{if(st!=='play')openAlb()});
 const closeAlb=()=>{AL.hidden=true;AB.focus()};document.getElementById('albx').addEventListener('click',closeAlb);
 AL.addEventListener('click',e=>{if(e.target===AL)closeAlb()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!AL.hidden)closeAlb()},true);
@@ -27492,7 +27563,7 @@ function ret_sheet(id,title){const sh=ret_el('div',id,'sht'),c=document.createEl
   xb.type='button';xb.className='shx';xb.setAttribute('aria-label','Cerrar');xb.textContent='✕';c.append(xb,h,b);sh.append(c);sh.hidden=true;document.body.append(sh);
   sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.shx'))ret_close(sh)});return{sh,b}}
 let ret_from=null;
-function ret_open(S,from){if(st==='play')return;ret_from=from;ret_paint();S.sh.hidden=false;S.sh.querySelector('.shx').focus()}
+function ret_open(S,from){if(st==='play')return;ret_from=from;ret_paint();S.sh.hidden=false;pfF(S.sh.querySelector('.shx'))}
 function ret_close(sh){sh.hidden=true;try{ret_from&&ret_from.focus()}catch(e){}}
 const RET_SR=ret_sheet('ret_sh','🎯 Retos de hoy'),RET_SV=ret_sheet('ret_vs','📍 Tu pueblo');
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const S of[RET_SR,RET_SV])if(!S.sh.hidden)ret_close(S.sh)},true);
@@ -27846,6 +27917,34 @@ for(const ev of['pointerdown','touchstart','keydown','mousedown'])addEventListen
 let h2_dm=8,h2_lt=0;
 {const o=riDraw;let w=0,cw=0,ch=0;riDraw=function(n){if(st==='play'){h2_lt=0;return o(n)}const now=performance.now(),same=w&&cv.width===cw&&cv.height===ch;
   if(same&&(now<h2_q||now-h2_lt<Math.max(30,h2_dm*9)))return;w=1;cw=cv.width;ch=cv.height;h2_lt=now;const r=o(n);h2_dm+=(performance.now()-now-h2_dm)*.3;return r}}
+// ══ pfM_ (perf, 24 dic): the start screen. The map behind the card is drawn in full ONCE (when the menu opens, and again after a resize,
+//   a map/level change, a reset or a failed draw); from then on the background stands completely still (its slow menu scroll, clouds and
+//   motes are held where that frame drew them, so the first play frame continues from exactly there) and only Guayaba is redrawn: the
+//   background around her comes back from a small patch saved from the full frame drawn without her, and she is drawn on top at full
+//   speed. Anything that would change the picture or sit on top of her (rain, a bubble, banners, fireworks, a flash, the blackout,
+//   slow-motion, a shake, the sky still easing to its hour, the sea map) switches to normal full frames, continuously, while it lasts.
+let pfM_p=null,pfM_ok=false,pfM_k='',pfM_y=0,pfM_w=null,pfM_dc=NaN;
+function pfM_can(){const dc=pfM_dc;pfM_dc=dayC;return st==='ready'&&!ov.classList.contains('off')&&place!=='mar'&&mode!=='hurricane'&&!(rainA>.002)&&!raining&&!(talk&&talk.l>0)&&!banners.length&&!(flash>.05)&&!(shake>.5)&&!(slowK<.995)&&!apagon&&!(blkV>.01)&&!id1Ino&&!id1Fw&&!(star&&star.cx!==undefined)&&!egg&&!(pw.pit>0)&&!gwIn&&x.canvas===cv&&Math.abs(dayC-dc)<2e-5}
+function pfM_bird(){const P=pfM_p;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(P.X0,P.Y0,P.width,P.height);x.drawImage(P,P.X0,P.Y0);x.restore();
+  x.save();x.setTransform(cv.width/W,0,0,cv.height/H,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.shadowColor='transparent';x.setLineDash([]);x.lineCap='butt';x.lineJoin='miter';
+  try{drawBird()}finally{x.restore()}}
+// the world the still picture shows: put back after every menu step, so leaving the menu continues from the picture
+function pfM_hold(){const w=pfM_w;if(!w)return;sX=w.sX;oX=w.oX;cgSignX=w.cg;clouds.forEach((c,i)=>{const q=w.c[i];if(q){c.x=q[0];c.y=q[1]}});motes.forEach((m,i)=>{const q=w.m[i];if(q){m.x=q[0];m.y=q[1]}})}
+{const o=riDraw;riDraw=function(n){if(!pfM_can()){pfM_ok=false;pfM_w=null;return o(n)}
+  const k=place+'|'+mode+'|'+outfit+'|'+cv.width+'x'+cv.height+'|'+qScale;
+  if(pfM_ok&&k===pfM_k&&Math.abs(bird.y-pfM_y)<=40){pfM_hold();if(performance.now()<h2_q)return;pfM_bird();
+    const now=performance.now();if(!gwIn&&now-h2_lt>=Math.max(30,h2_dm*9)){h2_lt=now;try{ghostWarm()}catch(e){}}return}
+  // the one full frame: drawn without Guayaba, the patch around her saved, then Guayaba on top (the same picture as a normal frame)
+  const lt=h2_lt,db=drawBird;drawBird=function(){if(x.canvas===cv)return;return db.apply(this,arguments)};try{o(n)}finally{drawBird=db}
+  if(h2_lt===lt){pfM_ok=false;pfM_w=null;return}
+  const sx=cv.width/W,sy=cv.height/H,X0=Math.max(0,Math.floor((BX-90)*sx)),Y0=Math.max(0,Math.floor((bird.y-100)*sy)),X1=Math.min(cv.width,Math.ceil((BX+100)*sx)),Y1=Math.min(cv.height,Math.ceil((bird.y+100)*sy));
+  if(X1<=X0||Y1<=Y0){pfM_ok=false;db();return}
+  let P=pfM_p;if(!P)P=pfM_p=document.createElement('canvas');if(P.width!==X1-X0||P.height!==Y1-Y0){P.width=X1-X0;P.height=Y1-Y0}
+  const g=P.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='copy';g.globalAlpha=1;g.drawImage(cv,X0,Y0,P.width,P.height,0,0,P.width,P.height);g.globalCompositeOperation='source-over';P.X0=X0;P.Y0=Y0;
+  pfM_ok=true;pfM_k=k;pfM_y=bird.y;pfM_w={sX,oX,cg:cgSignX,c:clouds.map(c=>[c.x,c.y]),m:motes.map(m=>[m.x,m.y])};pfM_bird()}}
+// anything that wipes or resizes the canvas, resets the map, or a failed draw: one full frame again
+{const o=fit;fit=function(){pfM_ok=false;return o.apply(this,arguments)}}{const o=drawFail;drawFail=function(){pfM_ok=false;return o.apply(this,arguments)}}
+{const o=reset;reset=function(){pfM_ok=false;pfM_w=null;return o.apply(this,arguments)}}
 const H2_OT={};{const o=ofThumb;ofThumb=function(id,lock){if(lock)return o(id,lock);const c=H2_OT[id];if(c&&!c.isConnected)return c;
   if(c){const d=document.createElement('canvas');d.width=c.width;d.height=c.height;d.className=c.className;d.style.cssText=c.style.cssText;d.getContext('2d').drawImage(c,0,0);return d}
   return H2_OT[id]=o(id)}}
@@ -27995,11 +28094,18 @@ RET_PP.addEventListener('click',e=>{const P=ret_pana();if(P&&P.won&&st!=='play')
   x.strokeStyle='#ffd23f';x.lineWidth=2;x.stroke();x.fillStyle='#ffd23f';x.textAlign='center';x.textBaseline='middle';x.fillText(lb,lx,y0+12);x.restore()}catch(e){}}}
 
 // ---- 7. outfits en silueta («???», sin reglas). Los de temporada fuera de temporada dicen cuándo vuelven.
-const i4_sil=id=>{const c=ofThumb(id),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#062a1d';g.fillRect(0,0,c.width,c.height);c.classList.add('i4_sil');return c};
+const i4_sil=id=>{const c=ofThumb(id),g=c.getContext('2d');if(c.__pfL)c.__pfS=1;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#062a1d';g.fillRect(0,0,c.width,c.height);c.classList.add('i4_sil');return c};
 {const o=openOf;openOf=function(){o();try{const tb=topBest(),bs=[...OFG.children];OUTFITS.forEach((of,i)=>{const b=bs[i];if(!b||ofOk(of,tb))return;
     const cv0=b.querySelector('canvas'),l=b.querySelector('span'),sm=b.querySelector('small');if(cv0)cv0.replaceWith(i4_sil(of.id));if(l)l.textContent='???';
     if(sm)sm.textContent=of.i4s?(i4_inSea(of.i4s)?'¡temporada ahora!':i4_vuelve(of.i4s)):'';b.setAttribute('aria-label','Outfit secreto')});
   const p=document.getElementById('ofp');if(p)p.textContent='Los que no tienes salen en sombra. Sigue volando: Guayaba te avisa cuando estés cerquita de uno nuevo.'}catch(e){}}}
+// pfT_ (perf): while the sheet opens, a bird not drawn yet past the first row is a blank canvas of the same size; it is filled in a few per frame
+let pfT_on=false,pfT_n=0,pfT_q=[];
+{const o=ofThumb;ofThumb=function(id,lock){if(pfT_on&&!lock&&!H2_OT[id]&&pfT_n++>=3){const c=document.createElement('canvas');c.width=220;c.height=180;c.__pfL=id;pfT_q.push(c);return c}return o(id,lock)}}
+function pfT_fill(){let k=0;while(pfT_q.length&&k<3){const c=pfT_q.shift();try{const t=ofThumb(c.__pfL),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='copy';g.drawImage(t,0,0);
+    if(c.__pfS){g.globalCompositeOperation='source-in';g.fillStyle='#062a1d';g.fillRect(0,0,c.width,c.height)}g.globalCompositeOperation='source-over'}catch(e){}k++}
+  if(pfT_q.length)requestAnimationFrame(pfT_fill)}
+{const o=openOf;openOf=function(){pfT_on=true;pfT_n=0;pfT_q=[];try{return o.apply(this,arguments)}finally{pfT_on=false;if(pfT_q.length)requestAnimationFrame(()=>requestAnimationFrame(pfT_fill))}}}
 {const o=paintOf;paintOf=function(){o();try{OFN.textContent=''}catch(e){}}}
 paintOf();
 RET_CASI.of=[()=>'Algo nuevo está cerquita… Dale otra',()=>'Sentí algo en el closet. Una más y sale',()=>'¡Uy! Algo nuevo está a nada. No te vayas'];
