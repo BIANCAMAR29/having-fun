@@ -3690,7 +3690,7 @@ function draw(){
   // start every frame from a clean slate, so nothing a past frame left behind (a scale, a fade) can shrink or tint this one
   x.setTransform(cv.width/W,0,0,cv.height/H,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.shadowColor='transparent';x.setLineDash([]);x.lineCap='butt';x.lineJoin='miter';
   x.save();if(shake>.5)x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
-  if(pw.pit>0&&st==='play'){const k=Math.min(1,pw.pit/40);x.translate(W/2,H/2);x.rotate(Math.sin(t/28)*.035*k);x.scale(1+.07*k,1+.07*k);x.translate(-W/2+Math.sin(t/19)*4*k,-H/2)}
+  if(pw.pit>0&&st==='play'){const k=pwPitK=Math.min(1,pw.pit/40,pwPitK+1/30);x.translate(W/2,H/2);x.rotate(Math.sin(t/28)*.035*k);x.scale(1+.07*k,1+.07*k);x.translate(-W/2+Math.sin(t/19)*4*k,-H/2)}else pwPitK=0;
   x.clearRect(-30,-30,W+60,H+60);
   const dim=rainA*.25,nw=nightW(),SP=sunPos();
     cie_puffs();
@@ -3944,7 +3944,7 @@ function sbPetals(cx,by,s,i){if(cx<-100||cx>W+100)return;if(sbPtF!==t){sbPtF=t;s
     const sx=cx+(hash(i*4.3+q*1.1)*2-1)*72*s,sy=by-(28+hash(i*2.9+q*.7)*18)*s,e=ph*ph*(3-2*ph)*.25+ph*.75,
       px=sx-ph*18*s+Math.sin(C/46+q*1.9+i)*(1.5+ph*4.5)*s*sw,py=sy+(by-1-sy)*e,dr=hash(i*1.7+q*6.1)<.5?-1:1,
       k=hash(i*3.3+q*2.9)<.25?2:(q&1),c=sbPtSpr(k,Y),fl=Math.cos(C/(17+hash(q*1.3+i)*9)+q*2.1);
-    x.save();x.globalAlpha=a0*Math.min(1,ph*12)*Math.min(1,(1-ph)*30);x.translate(px,py);x.rotate(dr*C/(30+hash(q*4.1+i)*24)+q);
+    x.save();x.globalAlpha=a0*Math.min(1,ph*12)*Math.max(0,Math.min(1,(.985-ph)*30));x.translate(px,py);x.rotate(dr*C/(30+hash(q*4.1+i)*24)+q);
     x.scale(ks*(k===2?1:(Math.abs(fl)*.75+.25)*(fl<0?-1:1)),ks);x.drawImage(c,-c.w/2,-c.w/2,c.w,c.w);x.restore()}}
 // the red carpet of fallen petals on the grass under a flamboyán: flat dots, a few whole flowers, densest under the crown.
 // Static per tree, so it is cached as one sprite (keyed by the tree's number, its size and the device scale).
@@ -14772,7 +14772,7 @@ function neneFriends(nx){for(let k=0;k<3;k++){const px=nx+30+k*9,py=470+(k%2),sk
 // a sábalo (tarpon) leaping out of the water
 function sabalo(sx,sy,p){const px=sx+p*44,py=sy-Math.sin(p*Math.PI)*34,a=Math.cos(p*Math.PI)*-1.1;
   if(p<.25||p>.75){const q=p<.25?p/.25:(1-p)/.25;x.strokeStyle='#ffffff'+(Math.round((1-q)*200).toString(16).padStart(2,'0'));x.lineWidth=1;x.beginPath();x.ellipse(p<.5?sx:sx+44,sy+1,6+q*8,1.6+q,0,0,7);x.stroke()}
-  x.save();x.translate(px,py);x.rotate(a);x.fillStyle='#c8d4dc';x.beginPath();x.ellipse(0,0,11,3.6,0,0,7);x.fill();x.fillStyle='#5a7a9a';x.beginPath();x.ellipse(0,-1.6,10,1.6,0,0,7);x.fill();
+  x.save();x.globalAlpha*=Math.min(1,p*7,(1-p)*7);x.translate(px,py);x.rotate(a);x.fillStyle='#c8d4dc';x.beginPath();x.ellipse(0,0,11,3.6,0,0,7);x.fill();x.fillStyle='#5a7a9a';x.beginPath();x.ellipse(0,-1.6,10,1.6,0,0,7);x.fill();
   x.fillStyle='#c8d4dc';x.beginPath();x.moveTo(-10,0);x.lineTo(-16,-5);x.lineTo(-14,0);x.lineTo(-16,5);x.fill();x.strokeStyle='#ffffff99';x.lineWidth=.4;for(let k=-6;k<7;k+=3){x.beginPath();x.arc(k,.6,1.2,0,Math.PI);x.stroke()}
   x.fillStyle='#1a1a1e';x.beginPath();x.arc(8,-.6,.9,0,7);x.fill();x.fillStyle='#9aa8b4';x.fillRect(9,1,3,.8);x.restore();
   for(let k=0;k<4;k++){x.fillStyle='#ffffffaa';x.beginPath();x.arc(px-6-k*4+Math.sin(k*3)*2,py+3+k*2,.8,0,7);x.fill()}}
@@ -15321,8 +15321,8 @@ function cyFront(){const so=streetX();
       if(rx>-60&&rx<W-100)cyOn.river=true}}
   {const cx=wrap(620-so,1700)-80+Math.sin(t/30)*6;if(cx>-20&&cx<W+20)gcy_crab(cx,GROUND+46)}
   {const bx=wrap(1400-so,2600)-120;if(bx>-60&&bx<W+60){cyBronzeBugs(bx,GROUND+34);if(bx>40&&bx<W-60)cyOn.bronce=true}}
-  if(cgSignX>-120&&cgSignX<W+260)cyBronzeCoqui(cgSignX+210,GROUND+40);
-  if(cgSignX>-120&&cgSignX<W+200){cySign(cgSignX,GROUND+48);cyOn.sign=cgSignX>40&&cgSignX<W-60;cyLamp(cgSignX+96,GROUND+52);cyRecuerda(cgSignX+150,GROUND+50)}}
+  if(cgSignX>-250&&cgSignX<W+260)cyBronzeCoqui(cgSignX+210,GROUND+40);
+  if(cgSignX>-150&&cgSignX<W+200){cySign(cgSignX,GROUND+48);cyOn.sign=cgSignX>40&&cgSignX<W-60;cyLamp(cgSignX+96,GROUND+52)}if(cgSignX>-200&&cgSignX<W+200)cyRecuerda(cgSignX+150,GROUND+50)}
 // rocks and pebbles along the river pool's banks, with a wet shine
 function gcy_banks(rx){for(let k=0;k<7;k++){const y=GROUND+9+k*9,r=4+hash(k*1.7)*3.5;for(const[bx,d]of[[rx-1-k*1.45,1],[rx+182+k*1.15,-1]]){x.fillStyle=k%2?'#5a4632':'#6e5842';x.beginPath();x.ellipse(bx+d*hash(k*3.1)*3,y,r,r*.62,0,0,7);x.fill();x.fillStyle='#a8906a66';x.beginPath();x.ellipse(bx+d*hash(k*3.1)*3-r*.3,y-r*.3,r*.45,r*.18,0,0,7);x.fill()}}
   x.fillStyle='#5a463288';x.beginPath();x.ellipse(rx+90,GROUND+9,92,2.4,0,0,7);x.fill()}
@@ -15993,7 +15993,7 @@ function pcLavoe(cx,by){pcCut(cx-10,by-42,20,42);const B='#7a5634',H='#a47a48';
 // and drops back in with rings. ph 0..1 is the leap, 1..1.45 the rings fading; s its size; dir 1 leaps right, -1 left. Returns true while the fish is out.
 function sabaloSalto(fx0,wy,ph,s=1,dir=1){const J=52*s*dir,Hh=35*s,ex=fx0+J;
   const ring=(rx,u,big)=>{if(u<0||u>1)return;x.strokeStyle='rgba(255,255,255,'+(.75*(1-u)).toFixed(3)+')';x.lineWidth=.9;for(const k of big?[0,.45]:[0]){const v=u-k;if(v<0)continue;x.beginPath();x.ellipse(rx,wy+1,(5+v*20)*s,(1.2+v*3.2)*s,0,0,7);x.stroke()}};
-  const crown=(cx,u)=>{if(u<0||u>1)return;const h=Math.sin(u*Math.PI);x.fillStyle='rgba(255,255,255,'+(.9-u*.5).toFixed(3)+')';x.beginPath();x.moveTo(cx-9*s,wy+1);for(let k=0;k<=6;k++){const q=k/6,px=cx+(q-.5)*18*s,py=wy-(k%2?3:9)*h*s*(1-Math.abs(q-.5)*.9);x.lineTo(px,py)}x.lineTo(cx+9*s,wy+1);x.fill();
+  const crown=(cx,u)=>{if(u<0||u>1)return;const h=Math.sin(u*Math.PI);x.fillStyle='rgba(255,255,255,'+((.9-u*.5)*Math.min(1,(1-u)*5)).toFixed(3)+')';x.beginPath();x.moveTo(cx-9*s,wy+1);for(let k=0;k<=6;k++){const q=k/6,px=cx+(q-.5)*18*s,py=wy-(k%2?3:9)*h*s*(1-Math.abs(q-.5)*.9);x.lineTo(px,py)}x.lineTo(cx+9*s,wy+1);x.fill();
     x.fillStyle='rgba(255,255,255,.85)';for(let k=0;k<7;k++){const d=(k-3)/3,px=cx+d*(6+u*12)*s,py=wy-(10+Math.abs(Math.sin(k*2.1))*8)*s*Math.sin(Math.min(1,u*1.25)*Math.PI)+u*u*4*s;x.beginPath();x.arc(px,py,(1.1-u*.5)*s,0,7);x.fill()}};
   // the splash it leaves going up, the rings where it lands
   ring(fx0,ph/.6,false);if(ph<.3)crown(fx0,ph/.3);
@@ -16010,7 +16010,7 @@ function sabaloSalto(fx0,wy,ph,s=1,dir=1){const J=52*s*dir,Hh=35*s,ex=fx0+J;
   body();const g=x.createLinearGradient(0,-5.6,0,5.4);g.addColorStop(0,'#2f5266');g.addColorStop(.3,'#6f93a6');g.addColorStop(.5,'#d8e4ea');g.addColorStop(.85,'#f4f8fa');g.addColorStop(1,'#c4d0d6');x.fillStyle=g;x.fill();
   // the big mirror scales in rows, and the silver flash when it rolls toward the sun
   x.save();body();x.clip();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=.45;for(let r=0;r<3;r++)for(let c=0;c<7;c++){const sx=-9+c*3.4+(r%2)*1.7,sy=-2.4+r*2.2;x.beginPath();x.arc(sx,sy,1.5,-1.2,1.2);x.stroke()}
-    if(fl>0){x.fillStyle='rgba(255,255,255,'+(fl*.75).toFixed(3)+')';x.beginPath();x.ellipse(1,-.4,10,2.2,0,0,7);x.fill()}x.restore();
+    if(fl>0){x.globalAlpha*=fl*.75;x.fillStyle='#ffffff';x.beginPath();x.ellipse(1,-.4,10,2.2,0,0,7);x.fill()}x.restore();
   x.strokeStyle='#244252';x.lineWidth=.5;body();x.stroke();
   // the dorsal fin with its long trailing ray, the pectoral, the anal fin
   x.fillStyle='#3e6074';x.beginPath();x.moveTo(-1,-5.2);x.lineTo(-5,-9.4);x.lineTo(-7.4,-5);x.fill();x.strokeStyle='#3e6074';x.lineWidth=.7;x.beginPath();x.moveTo(-5,-9.4);x.quadraticCurveTo(-10,-10.6,-14,-8.4);x.stroke();
@@ -16477,7 +16477,7 @@ function pcTren(tx,ty){pcCut(tx-6,ty-48,180,48);// red, black and yellow like a 
   x.fillStyle='#e8b818';x.fillRect(ex+33,ty-38,5,14);x.beginPath();x.ellipse(ex+35.5,ty-39,5,2,0,0,7);x.fill();x.fillStyle='#c8242a';x.beginPath();x.arc(ex+42,ty-17,5,-Math.PI/2,Math.PI/2);x.fill();x.fillStyle='#f4f0e0';x.beginPath();x.arc(ex+43,ty-17,2,0,7);x.fill();pcLt(ex+44,ty-17,16,'#fff2c0');pc_trenLit(tx,ex,ty);
   x.fillStyle='#c8242a';x.beginPath();x.moveTo(ex+38,ty-9);x.lineTo(ex+48,ty-1);x.lineTo(ex+38,ty-1);x.fill();
   x.fillStyle='#e8b818';for(const[wx,r]of[[ex+6,6],[ex+22,4.4],[ex+34,4.4]]){x.beginPath();x.arc(wx,ty-6,r,0,7);x.fill();x.strokeStyle='#c8242a';x.lineWidth=.8;x.beginPath();for(let a=0;a<6.28;a+=1.05){x.moveTo(wx,ty-6);x.lineTo(wx+Math.cos(a+t*.2)*r,ty-6+Math.sin(a+t*.2)*r)}x.stroke()}
-  const pf=(t*.08)%1;x.fillStyle='rgba(240,240,240,'+(.5*(1-pf))+')';x.beginPath();x.arc(ex+35-pf*14,ty-44-pf*14,3+pf*6,0,7);x.fill()}
+  const pf=(t*.08)%1,ga=x.globalAlpha;x.globalAlpha=ga*.5*(1-pf)*Math.min(1,pf*4);x.fillStyle='#f0f0f0';x.beginPath();x.arc(ex+35-pf*14,ty-44-pf*14,3+pf*6,0,7);x.fill();x.globalAlpha=ga}
 // a vejigante of the Carnaval Ponceño: papier-mâché mask with many horns, ruffled bat-wing cape, a vejiga in hand
 function pcVejigante(vx,fy,c,po=0){const ph=t*.3+po,bob=Math.abs(Math.sin(ph))*3,fl=Math.sin(ph*2)*.25;x.save();x.translate(vx,fy-bob);x.scale(1.4,1.4);
   const [c1,c2,c3]=c;
@@ -16648,29 +16648,29 @@ function rnHbBlow(bx,by,s,a){if(a<=0||a>=1)return;const gr=Math.min(1,a*3),fd=a<
   for(let k=0;k<7;k++){const ox=(hash(k*2.9)-.5)*8*s*(.6+gr*.4),oy=(hash(k*4.7)-.6)*4*s;x.fillStyle=ox>2*s?'#e2eef4':'#ffffff';x.beginPath();x.arc(bx+dr+ox,by-Hs+oy,(1.8+hash(k*1.3)*1.4)*s*(.6+a*.6),0,7);x.fill()}x.restore()}
 // white water: the crown of a splash with its drops, and the flat foam patch it leaves behind
 function rnHbSplash(sx,sy,s,a){if(a<=0||a>=1)return;const up=Math.sin(Math.PI*Math.min(1,a*1.6)),fd=1-a;x.save();x.globalAlpha*=.92;
-  x.globalAlpha*=Math.min(1,fd*1.8);x.fillStyle='#ffffff';x.beginPath();x.ellipse(sx,sy,(14+a*16)*s,(2.6+a*1.6)*s,0,0,7);x.fill();
+  x.globalAlpha*=Math.min(1,fd*1.8,a*3);x.fillStyle='#ffffff';x.beginPath();x.ellipse(sx,sy,(14+a*16)*s,(2.6+a*1.6)*s,0,0,7);x.fill();
   if(up>0){for(let k=-4;k<=4;k++){const q=1-Math.abs(k)/5,hh=28*s*up*q*(.65+.35*hash(k*3.3)),cx=sx+k*3*s*(1+a*.8);x.fillStyle=k>0?'#d4ecf4':'#ffffff';x.beginPath();x.ellipse(cx,sy-hh/2,(1.2+q*1.2)*s,hh/2+1,k*.12*(1+a),0,7);x.fill();x.beginPath();x.arc(cx+k*.12*hh*.5*(1+a),sy-hh,(1+q*.9)*s,0,7);x.fill()}}
   x.fillStyle='#ffffff';for(let k=0;k<16;k++){const ang=-Math.PI*(.12+.76*hash(k*1.9)),v=(20+hash(k*2.7)*22)*s,tt=a*1.6,dx=Math.cos(ang)*v*tt,dy=Math.sin(ang)*v*tt+32*s*tt*tt;if(dy>0)continue;x.beginPath();x.arc(sx+dx,sy+dy,(.7+hash(k*4.1)*1.1)*s,0,7);x.fill()}
   x.restore()}
-function rnHbFoam(sx,sy,s,a){if(a<=0||a>=1)return;x.save();x.globalAlpha*=.55*(1-a);x.fillStyle='#ffffff';x.beginPath();x.ellipse(sx,sy+1,(20+a*22)*s,(2.4+a*1.6)*s,0,0,7);x.fill();x.globalAlpha*=.6;x.fillStyle='#bfeaf4';x.beginPath();x.ellipse(sx+2*s,sy+1.2,(13+a*16)*s,(1.4+a)*s,0,0,7);x.fill();x.restore()}
+function rnHbFoam(sx,sy,s,a){if(a<=0||a>=1)return;x.save();x.globalAlpha*=.55*(1-a)*Math.min(1,a*6);x.fillStyle='#ffffff';x.beginPath();x.ellipse(sx,sy+1,(20+a*22)*s,(2.4+a*1.6)*s,0,0,7);x.fill();x.globalAlpha*=.6;x.fillStyle='#bfeaf4';x.beginPath();x.ellipse(sx+2*s,sy+1.2,(13+a*16)*s,(1.4+a)*s,0,0,7);x.fill();x.restore()}
 // one animal's moment in the show: roll (a breath at the surface), breach, or fluke (dive)
 function rnHbRoll(wx,wy,L,u,haze){const s=L/60,dep=s*(12.4-9.4*Math.sin(Math.PI*u)),th=.12-.3*u,dx=-14*u*s;
-  rnHbLay(wx+dx,wy,()=>{x.translate(0,dep);x.rotate(th);rnHbBody(L,0,false)},haze);
+  {const ga=x.globalAlpha;x.globalAlpha=ga*Math.min(1,u*8,(1-u)*8);rnHbLay(wx+dx,wy,()=>{x.translate(0,dep);x.rotate(th);rnHbBody(L,0,false)},haze);x.globalAlpha=ga}
   // the water rolling off the back, and the blow from the blowhole
   const vis=Math.sin(Math.PI*u);if(vis>.25){x.save();x.globalAlpha*=Math.min(1,(vis-.25)*3);x.fillStyle='#ffffffcc';x.beginPath();x.ellipse(wx+dx-2*s,wy+.6,(19*vis)*s,1.3*s,0,0,7);x.fill();x.restore()}
   const bx=wx+dx+(-15*Math.cos(th)+7.8*Math.sin(th))*s;rnHbBlow(bx,wy-1.4*s,s,(u-.16)/.62)}
 function rnHbBreach(wx,wy,L,u,haze,sd){const s=L/60,dx=-16*u*s,rise=Math.sin(Math.PI*Math.min(1,u)),cy=L*(.5-.98*Math.pow(rise,.8)),th=1.3-1.0*u,fl=Math.sin(Math.PI*Math.min(1,u*1.1));
-  if(u<1)rnHbLay(wx+dx,wy,()=>{x.translate(0,cy);x.rotate(th);rnHbBody(L,fl,true)},haze);
+  if(u<1){const ga=x.globalAlpha;x.globalAlpha=ga*Math.min(1,u*6,(1-u)*6);rnHbLay(wx+dx,wy,()=>{x.translate(0,cy);x.rotate(th);rnHbBody(L,fl,true)},haze);x.globalAlpha=ga}
   // the white water as she bursts out, and the huge splash when she crashes back down
   rnHbSplash(wx+dx-2*s,wy,s*.8,u/.42);rnHbSplash(wx+dx-8*s,wy,s*1.15,(u-.78)/.95);rnHbFoam(wx+dx-6*s,wy,s,(u-.9)/1.6)}
 function rnHbDive(wx,wy,L,u,haze,sd){const s=L/60;
   // first the arch of the back rolling over, then the flukes rise, hang dripping, and slide under
-  if(u<.5){const v=u/.5,dep=s*(11-9*Math.sin(Math.PI*Math.min(1,v*1.2))),th=.05-.7*v;rnHbLay(wx-8*v*s,wy,()=>{x.translate(0,dep+v*6*s);x.rotate(th);rnHbBody(L,0,false)},haze);rnHbBlow(wx-8*v*s-15*s,wy-1.4*s,s,v*1.8-.1)}
+  if(u<.5){const v=u/.5,dep=s*(11-9*Math.sin(Math.PI*Math.min(1,v*1.2))),th=.05-.7*v;{const ga=x.globalAlpha;x.globalAlpha=ga*Math.min(1,v*6,(1-v)*6);rnHbLay(wx-8*v*s,wy,()=>{x.translate(0,dep+v*6*s);x.rotate(th);rnHbBody(L,0,false)},haze);x.globalAlpha=ga}rnHbBlow(wx-8*v*s-15*s,wy-1.4*s,s,v*1.8-.1)}
   if(u>.34){const v=(u-.34)/.66,h=20*s*Math.pow(Math.sin(Math.PI*Math.min(1,v*1.15)),.7)-2*s,fx=wx+20*s;
-    rnHbLay(fx,wy,()=>{x.translate(0,4*s);x.scale(s,s);rnHbFluke(40,h/s+4,sd)},haze);
+    {const ga=x.globalAlpha;x.globalAlpha=ga*Math.min(1,v*8,(1-v)*8);rnHbLay(fx,wy,()=>{x.translate(0,4*s);x.scale(s,s);rnHbFluke(40,h/s+4,sd)},haze);x.globalAlpha=ga}
     // water sheeting and dripping off the trailing edge
     if(h>4*s){x.save();x.fillStyle='#ffffff';x.globalAlpha*=.85;for(let k=0;k<9;k++){const ax=fx+(k-4)*3.6*s,age=((t*.9+k*13)%26)/26,yy=wy-h-2*s+age*(h+2*s);if(yy<wy){x.beginPath();x.ellipse(ax,yy,.55*s,(.8+age)*s,0,0,7);x.fill()}}x.restore()}
-    x.save();x.globalAlpha*=.8*Math.min(1,v*4)*(1-v*.6);x.fillStyle='#ffffff';x.beginPath();x.ellipse(fx,wy+.8,(6+v*12)*s,1.5*s,0,0,7);x.fill();x.restore();rnHbFoam(fx,wy,s,(v-.75)/.8)}}
+    x.save();x.globalAlpha*=.8*Math.min(1,v*4)*(1-v*.6);x.fillStyle='#ffffff';x.beginPath();x.ellipse(fx,wy+.8,(6+v*12)*s,1.5*s,0,0,7);x.fill();x.restore();{const ga=x.globalAlpha;x.globalAlpha=ga*Math.min(1,(1-v)*5);rnHbFoam(fx,wy,s,(v-.75)/.8);x.globalAlpha=ga}}}
 function rnYubartas(off,HZ,nw,dw){const P=1500,LEN=640,ph=t%P,cyc=(t/P)|0;if(ph>=LEN){rnWhS=null;return}
   if(!rnWhS||rnWhS.c!==cyc||off<rnWhS.o)rnWhS={c:cyc,o:off};
   const calf=hash(cyc*4.1)<.8,L=70+hash(cyc*5.3)*10,sd=cyc%7,wy=388+hash(cyc*1.7)*8,wx=140+hash(cyc*2.3)*120-(off-rnWhS.o)*.08,cx=wx+L*.95,cy=wy+5,cl=L*.46;
@@ -16679,7 +16679,7 @@ function rnYubartas(off,HZ,nw,dw){const P=1500,LEN=640,ph=t%P,cyc=(t/P)|0;if(ph>
   // the pod swims to the right, the same way the shore scrolls past, so the head leads: the animals are drawn head-left, so mirror them about the mother
   x.save();x.translate(2*wx,0);x.scale(-1,1);
   // the calf, a little closer and always beside her (mirrored, it trails just behind her)
-  if(calf){if(ph>30&&ph<150)rnHbRoll(cx,cy,cl,(ph-30)/120,haze);else if(ph>190&&ph<300)rnHbRoll(cx,cy,cl,(ph-190)/110,haze);else if(ph>=380&&ph<460){rnHbBreach(cx,cy,cl,(ph-380)/62,haze,sd+3)}else if(ph>=500&&ph<630)rnHbDive(cx-4,cy,cl,(ph-500)/130,haze,sd+3)}
+  if(calf){if(ph>30&&ph<150)rnHbRoll(cx,cy,cl,(ph-30)/120,haze);else if(ph>190&&ph<300)rnHbRoll(cx,cy,cl,(ph-190)/110,haze);else if(ph>=380&&ph<500){rnHbBreach(cx,cy,cl,(ph-380)/62,haze,sd+3)}else if(ph>=500&&ph<630)rnHbDive(cx-4,cy,cl,(ph-500)/130,haze,sd+3)}
   // mother: two breaths, the breach, then the fluke-up dive
   if(ph<120)rnHbRoll(wx,wy,L,ph/120,haze);else if(ph>=140&&ph<250)rnHbRoll(wx,wy,L,(ph-140)/110,haze);else if(ph>=270&&ph<430)rnHbBreach(wx,wy,L,(ph-270)/86,haze,sd);else if(ph>=450&&ph<640)rnHbDive(wx,wy,L,(ph-450)/190,haze,sd);x.restore();
   if(on){if(ph>270&&ph<620)rnOn.ballena=true;if(calf&&ph>380&&ph<600)rnOn.ballenato=true}}
@@ -17662,7 +17662,7 @@ function dtArco(px,by){dtOcc.push([px-10,by-168,200,168]);// the entrance: magen
     x.fillStyle='#0a4aa8';x.fillRect(px+60,by-102,26,10);dtTxt('POPULAR',px+73,by-97,'800 4.6px Fredoka,sans-serif','#ffffff',0,23.4);x.fillStyle='#ffd020';x.fillRect(px+60,by-92,26,1.2);
     x.fillStyle='#1a3a8a';x.fillRect(px+92,by-102,30,10);dtTxt('jetBlue',px+107,by-97,'700 6px Fredoka,sans-serif','#ffffff',0,27);
     x.fillStyle=N?'#ffd8a0':'#a8b8d0';x.fillRect(px+60,by-86,62,26);x.fillStyle=N?'#ffb870':'#8aa0c0';x.fillRect(px+60,by-68,62,8);
-    x.fillStyle='#3a3050';for(let q=px+60;q<=px+122;q+=12.4)x.fillRect(q-.5,by-86,1,26);x.fillRect(px+60,by-87,62,1.4);
+    x.fillStyle='#3a3050';for(let q=0;q<5;q++)x.fillRect(px+60+q*12.4-.5,by-86,1,26);x.fillRect(px+60,by-87,62,1.4);
     x.fillStyle='#2a2440';x.fillRect(px+56,by-54,70,28);x.fillStyle=N?'#ff6ac8':'#c890c0';x.fillRect(px+58,by-51,66,22);x.fillStyle=N?'#ffb0e4':'#d8a8d0';x.fillRect(px+58,by-51,66,4);x.fillStyle='#ffffff';x.fillRect(px+87,by-46,8,1.6);x.fillRect(px+90.2,by-46,1.6,8);x.fillRect(px+86,by-43,1.6,1.6);x.fillRect(px+94.4,by-43,1.6,1.6);x.fillStyle='#3a3050';for(let q=px+58;q<=px+124;q+=16.5)x.fillRect(q-.5,by-51,1,22);
     x.fillStyle='#e8343a';x.fillRect(px+66,by-66,5,6);x.fillStyle='#3a8de0';x.fillRect(px+96,by-67,4,7);x.fillStyle='#f4f4f0';x.fillRect(px+108,by-66,6,6)};
   shops();if(N)dtN.push(shops);
@@ -20384,7 +20384,7 @@ function mzObstacle(tr){const{x:px,g}=tr,b=g+tr.gp,cx=px+TW/2,sd=tr.seed,L=[];
   if(sd<.34){// coconut palms wrapped in Christmas lights: one hangs from above with its crown framing the top of the gap, one grows from the plaza
     mzPalm(cx,g-14,-1,sd,L,0);mzPalm(cx,b+14,1,sd+.5,L,100);mz5Lights(L,6);return}
   if(sd<.67){// the black iron lamp column of the plaza, wrapped in garland with a red bow
-    const col=(y0,y1)=>{nlBox(px+8,y0,TW-16,y1-y0,'#1c1c22');x.fillStyle='#3a3a44';x.fillRect(px+10,y0,2,y1-y0);x.fillStyle='#2a2a32';for(let q=px+15;q<px+TW-9;q+=4)x.fillRect(q,y0,1,y1-y0)};
+    const col=(y0,y1)=>{nlBox(px+8,y0,TW-16,y1-y0,'#1c1c22');x.fillStyle='#3a3a44';x.fillRect(px+10,y0,2,y1-y0);x.fillStyle='#2a2a32';for(let q=0;q<4;q++)x.fillRect(px+15+q*4,y0,1,y1-y0)};
     // top: column hanging down, a lantern hanging under its capital
     col(-20,g-18);for(let y=g-40;y>-20;y-=56){nlBox(px+2,y,TW-4,5,'#24242a');x.fillStyle='#4a4a54';x.fillRect(px+2,y,TW-4,1)}
     for(let y=g-34,k=0;y>-10;y-=28,k++)mz5Swag(px-2,px+TW+2,y,k%2?3:5,L,k*6);
@@ -25524,7 +25524,7 @@ function palm(tr){
   // coquí on lower trunk
   if(b+60<GROUND)coquiFrog(px+TW-6,b+50+tr.seed*30,(t+Math.floor(tr.seed*400))%220<20);
   // bromeliad on upper trunk
-  if(g>120){const by=g-70;x.fillStyle='#e8343a';for(let k=-2;k<=2;k++){x.beginPath();x.ellipse(px+4+k*3,by-4,2.5,9,k*.35,0,7);x.fill()}x.fillStyle='#419a5b';x.beginPath();x.ellipse(px+4,by+4,9,4,0,0,7);x.fill()}
+  if(g>120){const by=g-70;x.fillStyle='#e8343a';x.beginPath();for(let k=-2;k<=2;k++){const a=k*.35;x.moveTo(px+4+k*3+2.5*Math.cos(a),by-4+2.5*Math.sin(a));x.ellipse(px+4+k*3,by-4,2.5,9.1,a,0,7)}x.fill();x.fillStyle='#419a5b';x.beginPath();x.ellipse(px+4,by+4,9,4,0,0,7);x.fill()}
 }
 // Sierra palm fronds, cartoon style: each frond is one smooth arching leaf with feathery notched edges (its leaflets) and a midrib.
 const FA=[-1.55,-1.1,-.5,.5,1.1,1.55],FRB=new Float64Array(40);
@@ -26743,14 +26743,14 @@ function drawItem(k,ix,iy,s){if(CMF[k]&&!(k==='mofongoD'&&place==='mar'))return 
     x.fillStyle='#e8b04a';x.beginPath();x.moveTo(-5.4,-1);x.lineTo(5.4,-1);x.lineTo(5.4,9.4);x.lineTo(-5.4,9.4);x.closePath();x.fill();x.fillStyle='#fff6d8';x.beginPath();x.arc(-2,4,1.6,0,7);x.arc(2.5,6.5,1.3,0,7);x.fill();
     x.fillStyle='#b07a40';x.fillRect(-2.2,-16,4.4,4);x.fillStyle='#ffffffaa';x.fillRect(-4.6,-1,1.2,9);x.fillStyle='#fff';x.fillRect(-5,1.5,10,3.6);x.fillStyle='#c8202a';x.font='700 3.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('XXX',0,3.4)}
   x.restore()}
-function drawItems(){for(const it of items){if(it.x<-30||it.x>W+30)continue;const g=it.got,iy=it.y+Math.sin(t/18+it.x*.05)*3,pwr=POWERS.includes(it.k)||it.k==='dorado',s=g?1+g*.05:1;x.globalAlpha=g?Math.max(0,1-g/22):1;
+function drawItems(){for(const it of items){if(it.x<-30||it.x>W+30)continue;const fi=it.fi=it.fi==null?(it.x<W+8?0:1):Math.min(1,it.fi+.08),g=it.got,iy=it.y+Math.sin(t/18+it.x*.05)*3,pwr=POWERS.includes(it.k)||it.k==='dorado',s=(g?1+g*.05:1)*(.7+.3*fi);x.globalAlpha=(g?Math.max(0,1-g/22):1)*fi;
     glow(it.x,iy,0,pwr?30:22,pwr?'rgba(255,240,160,.75)':'rgba(255,250,220,.6)','rgba(255,240,160,0)');if(pwr&&!g){x.strokeStyle='rgba(255,230,120,'+(.6+.3*Math.sin(t/6))+')';x.lineWidth=1.6;x.beginPath();x.arc(it.x,iy,18,0,7);x.stroke()}
     drawItem(it.k,it.x,g?iy-g:iy,s*(pwr?1.3:1.25));if(!g&&RARE[it.k])rareTw(it.x,iy)}x.globalAlpha=1;
   x.font='700 16px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=4;for(const p of pops){x.globalAlpha=Math.min(1,p.l);x.strokeStyle='#0c3b2c';x.strokeText(p.s,p.x,p.y);x.fillStyle='#ffe08a';x.fillText(p.s,p.x,p.y)}x.globalAlpha=1}
 // Active power-up under the score: its picture and a ring that empties.
-function pwHud(){let i=0;for(const k of['caf','coq','pit','med','gua','cqt','alc','pir']){const v=pw[k]||0;if(v<=0)continue;const cx=W/2+(i++)*38-0,cy=106,f=v/(k==='gua'||k==='cqt'||k==='alc'?360:k==='pir'?600:420),blink=v<90&&(t%16)<8;
+var pwHA={},pwPitK=0;function pwHud(){let i=0;for(const k of['caf','coq','pit','med','gua','cqt','alc','pir']){const v=pw[k]||0;if(v<=0){pwHA[k]=0;continue}const ha=pwHA[k]=Math.min(1,(pwHA[k]||0)+.1),ga=x.globalAlpha;x.globalAlpha=ga*Math.min(ha,v/10);const cx=W/2+(i++)*38-0,cy=106,f=v/(k==='gua'||k==='cqt'||k==='alc'?360:k==='pir'?600:420),blink=v<90&&(t%16)<8;
   x.fillStyle='#0c3b2ccc';x.beginPath();x.arc(cx,cy,15,0,7);x.fill();x.strokeStyle='#ffffff33';x.lineWidth=3;x.beginPath();x.arc(cx,cy,15,0,7);x.stroke();
-  x.strokeStyle=blink?'#ff7ab0':'#ffc23d';x.beginPath();x.arc(cx,cy,15,-Math.PI/2,-Math.PI/2+f*6.283);x.stroke();drawItem(k==='alc'?'alcapurria':k==='pir'?'piragua':k==='cqt'?'coquito':k==='caf'?'cafe':k==='coq'?'coqui':k==='med'?'medalla':k==='gua'?'guanabana':'pitorro',cx,cy+1,.8)}}
+  x.strokeStyle=blink?'#ff7ab0':'#ffc23d';x.beginPath();x.arc(cx,cy,15,-Math.PI/2,-Math.PI/2+f*6.283);x.stroke();drawItem(k==='alc'?'alcapurria':k==='pir'?'piragua':k==='cqt'?'coquito':k==='caf'?'cafe':k==='coq'?'coqui':k==='med'?'medalla':k==='gua'?'guanabana':'pitorro',cx,cy+1,.8);x.globalAlpha=ga}}
 
 // ── Modo apagón: se va la luz y Guayaba vuela con linterna ──
 let blkC=null;
