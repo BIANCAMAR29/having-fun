@@ -27756,7 +27756,7 @@ const CH_PN=document.createElement('p');CH_PN.className='ch_pn';CH_PS.b.append(C
 NI.placeholder='Tu nombre pa\'l ranking';
 const ch_top=()=>{if(st==='play')return;ret_open(DC_TS,CH_VT);dc_sync()};
 CH_LT.addEventListener('click',ch_top);CH_VT.addEventListener('click',ch_top);
-CH_PE.addEventListener('click',()=>{if(st==='play')return;RN.click();ch_lb()}); // the same «Change name» code: the name box opens right here, under the leaderboard
+CH_PE.addEventListener('click',e=>{e.stopPropagation();if(st==='play')return;RN.click();ch_lb()}); // the same «Change name» code: the name box opens right here, under the leaderboard
 CH_RA.addEventListener('click',()=>{if(st==='play')return;ret_paintSheet();ret_open(RET_SR,CH_RA)});
 // the profile sheet: your name, and the name box with «¿Tu progreso en otro teléfono?» (the same form, moved in while the sheet is open)
 let ch_psWas=null;
@@ -27813,6 +27813,7 @@ function ch_lb(){try{CH_LB.hidden=DC_RKB.hidden;if(CH_LB.hidden)return;const L=r
   const you=!nick?'<span class="ch_rk">—</span><span class="ch_nm">Pon tu nombre pa\'l ranking</span>':'<span class="ch_rk">'+(mi>=0?'#'+(mi+1):'—')+'</span>'+ch_av(nick)+'<span class="ch_nm">'+ch_esc(nick)+'</span><b>'+(mi>=0?(+L[mi].best||pb):pb)+'</b>';
   const y=CH_LY.firstChild;if(y.dataset.h!==you){y.dataset.h=you;y.innerHTML=you}
   CH_PE.hidden=!nick||!NF.hidden;CH_LY.hidden=!NF.hidden&&NF.parentNode===CH_LB;
+  {const li=nick&&mi>=0&&mi<N?CH_LT.querySelector('li.me'):null;if(li)CH_LY.hidden=true;const home=li||CH_LY;if(CH_PE.parentNode!==home)home.append(CH_PE)}
   const al='Top cotorras: '+L.slice(0,N).map((r,i)=>(i+1)+'. '+r.name+' '+r.best).join(', ')+'. Ver todo';if(CH_LT.getAttribute('aria-label')!==al)CH_LT.setAttribute('aria-label',al)}catch(e){}}
 new MutationObserver(ch_lb).observe(DC_RKB,{attributes:true,attributeFilter:['hidden']});
 // no emojis in the sheets either: the same icons in the titles, the check list, the medals and the Mapa button
@@ -27849,9 +27850,9 @@ function ch_tight(){try{const CD=DC_CD,room=ov.clientHeight*.92-16,nf=!NF.hidden
   // the top 5 when they fit without scrolling, else the top 3 (measured without the 2 extra rows, so it never flips back and forth)
   if(st==='over'&&CD.scrollHeight>room)CH_RA.style.display='none'; // game over: keep Outfit and Álbum so you can change outfit after losing; the reto row goes first
   // game over: the fact sits under Guayaba's line, unless that pushes «tap pa' volar otra vez» off the middle; then it goes to the bottom of the card
-  const Q=document.getElementById('q'),F=document.getElementById('s');if(st==='over'&&F&&!Q.hidden){const pt=parseFloat(getComputedStyle(ov).paddingTop)||0,hc=DC_HI.getBoundingClientRect(),cc=CD.getBoundingClientRect(),
-    up=F.previousElementSibling===Q,gap=parseFloat(getComputedStyle(CD).rowGap)||0,y=hc.top-cc.top+hc.height/2+(up?0:F.offsetHeight+gap),lim=ov.clientHeight/2-pt+2;
-    const want=y>lim?'down':'up';if(want==='up'&&!up)Q.after(F);else if(want==='down'&&up)CD.append(F)}
+  const Q=document.getElementById('q'),F=document.getElementById('s');if(st==='over'&&F&&!Q.hidden&&F.previousElementSibling!==Q)Q.after(F);
+  // (h4_) still tight on game over: the «Retos de hoy» line steps aside (the 🎯 sheet still has it); never the fact, Outfit or Álbum
+  {const h=RET_RB.querySelector('.ch_h2');if(h){h.style.display='';if(st==='over'&&CD.scrollHeight>room)h.style.display='none'}}
   // how many rows: the most (5 on the start card, 3 on the game over, at least 2) that keep your row and the panel's bottom on screen without scrolling
   // (measured from the rows shown now, so it never flips back and forth)
   if(!CH_LB.hidden){const li=CH_LT.querySelector('li:not(.ch_e)'),rh=li?li.offsetHeight:0,cur=CH_LT.querySelectorAll('li:not(.ch_e)').length;if(rh){
@@ -27859,13 +27860,21 @@ function ch_tight(){try{const CD=DC_CD,room=ov.clientHeight*.92-16,nf=!NF.hidden
       lbB=CH_LB.getBoundingClientRect().bottom-cc.top+CD.scrollTop,maxH=Math.min(room,ov.clientHeight-2*pt-mt)-pb,top=Math.min(st==='over'?3:5,rows.length);
     let n=top;while(n>2&&lbB+(n-cur)*rh>maxH+.5)n--;if(n===4)n=3;if(n!==ch_n){ch_n=n;ch_lb()}}}}catch(e){}} // game over, still tight: outfit and álbum wait for the start card. The name box and the retos never step aside
 ch_paint();ch_sheets();ch_pl();dc_sync();
+{const m=document.getElementById('m'),w=document.createElement('div');w.id='h4_sr';m.before(w);w.append(m,DC_SB)}
 // ══ h3_ (24 dic 2026, «demasiado amarillo», «Pide tu pueblo no lo has actualizado»)
 //   - h3_red: the difficulty picker's chosen level is PR red with white text (≥4.9:1), so Mapa (gold) · nivel (red) · tap to start (gold) never sit gold on gold
 //   - h3_pub: the full list of maps, and the municipio each one is in, for «Pide tu pueblo» (same origin, read from localStorage). Built from MAPS,
 //     so a new map shows up there by itself; a map whose name is a municipio needs no entry in H3_MUNI.
 {const s=document.createElement('style');s.id='h3_red';s.textContent='#lv button[aria-pressed=true]{background:linear-gradient(#d4303a,#b8222b);color:#fff;font-weight:700;box-shadow:inset 0 1px 0 #ffffff3d,0 2px 0 #6e0f14}'+
- //   - h3_pal: one accent per block from the PR palette (flag blue, turquoise sea, guayaba pink, soft purple, green); gold only on «tap to start»
- '#plb{background:linear-gradient(#6cc0ee,#6cc0ee);color:#0b2a45;box-shadow:inset 0 1px 0 #ffffff59,0 2px 0 #00000059}#card #of>#ret_rb{border-color:#45d3c4c4}#ret_rb .ch_h1 small,#ret_rb .ch_r3>b,#ret_rb .ch_vr{color:#45d3c4}#ret_rb .ch_pg{background:#45d3c4;color:#05332e}#ret_rb .ch_h2{border-top-color:#45d3c438}#card #of>#ofb{border-color:#ff8fb4c4}#ofb .ch_tx small{color:#ff8fb4}#card #of>#albb{border-color:#c4a8ffc4}#albb .ch_tx small{color:#c4a8ff}#card #ch_lb{border-color:#7fe08fc4}#card #ch_lh{border-bottom-color:#7fe08f38}#card .ch_ltt b,#card #ch_lh #ch_vt,#card #ch_lt li b{color:#7fe08f}#card .ch_tg button[aria-pressed=true]{background:#7fe08f;color:#0b3a1c}#card #ch_lt li.me{box-shadow:inset 0 0 0 1.5px #7fe08f99}#card #ch_ly{background:linear-gradient(#7fe08f,#5cc872);color:#0b3a1c;box-shadow:0 2px 0 #0b3a1c}#card #ch_ly .ch_rk,#card #ch_ly b,#card #ch_ly>span b{color:#0b3a1c}';document.head.append(s)}
+ //   - h4_pal (was h3_pal): ONE palette, the card's dark green, gold, cream and the Guayaba red. Mapa is a dark green tile with a gold edge
+ //     like the other tiles; the small pills are gold-edged, not filled; the only big yellow is «tap pa' volar»; your own row is gold-edged
+'#plb{background:linear-gradient(#155a42,#0f4532);color:#fff6e0;border:1.5px solid #ffc23dc4;box-shadow:inset 0 1px 0 #ffffff1f,0 2px 0 #00000059}'+
+'#card .ch_pg{background:#ffc23d1f;color:#ffc23d;box-shadow:inset 0 0 0 1px #ffc23d99}#card .ch_tg button[aria-pressed=true]{background:#ffc23d1f;color:#ffc23d;box-shadow:inset 0 0 0 1px #ffc23d99}'+
+'#card #ch_ly{background:#ffc23d1a;color:#fff6e0;box-shadow:inset 0 0 0 1.5px #ffc23dc4}#card #ch_ly .ch_rk,#card #ch_ly b,#card #ch_ly>span b{color:#ffc23d}#card #ch_lt li.me{background:#ffc23d14}'+
+'#ch_lt li #ch_pe{width:24px;height:24px;margin:-4px -.15em -4px .05em}#ch_lt li #ch_pe .ch_ic{width:24px;height:24px;padding:4px}'+
+'#h4_sr{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:.55em;row-gap:.15em;margin:0}#card #h4_sr>#m{margin:0}'+
+'#card #dc_shb{position:relative;display:inline-flex;align-items:center;gap:.3em;font:700 .74em Fredoka,sans-serif;min-height:0;height:1.9em;padding:0 .75em;margin:0;background:#ffc23d1f;color:#ffc23d;border:1.5px solid #ffc23dc4;border-radius:999px;box-shadow:none;animation:none}'+
+'#card #dc_shb[hidden]{display:none}#card #dc_shb::after{content:"";position:absolute;inset:-11px -4px}#card #dc_shb .ch_ic,#card #dc_shb svg{width:1.2em;height:1.2em}#card #dc_shb:active{transform:translateY(1px)}';document.head.append(s)}
 const H3_MUNI={sanjuan:'San Juan',distrito:'San Juan',sabanera:'Gurabo',mar:'Lajas',caborojo:'Cabo Rojo'};  // El Yunque and Bio Bay are not one pueblo, so they do not take a pueblo off the request list
 const H3_NM={sanjuan:'Viejo San Juan',distrito:'Distrito T-Mobile'};
 function h3_pub(){try{const l=MAPS.map(m=>({m,n:H3_NM[m]||MAPN[m]||m,p:H3_MUNI[m]||(RET_PUEBLOS.includes(MAPN[m])?MAPN[m]:'')}));const v=JSON.stringify(l);if(localStorage.getItem('cotorraMapas')!==v)localStorage.setItem('cotorraMapas',v)}catch(e){}}
