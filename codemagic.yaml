@@ -98,11 +98,8 @@ workflows:
           cp build/ios/ipa/*.ipa "$CM_BUILD_DIR/ipa_out/"
           ls -la "$CM_BUILD_DIR/ipa_out/"
     artifacts:
-      # The first build exported to app/build/ios/ipa but publishing found no ipa, so the
-      # ipa is also copied to an absolute path. Both relative forms are listed as well.
+      # One ipa path only, so the ipa is uploaded to App Store Connect once.
       - $CM_BUILD_DIR/ipa_out/*.ipa
-      - build/ios/ipa/*.ipa
-      - app/build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
       - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
     publishing:
