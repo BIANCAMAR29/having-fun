@@ -83,3 +83,6 @@ For Guayaba (see `references/loading-for-guayaba.md` for details):
 - [ ] Reduced-motion path exists.
 - [ ] Loader only if the wait is > 300 ms; mini game for long cold starts.
 - [ ] Before/after clip recorded and compared.
+
+## Sound variation (avoid the "machine gun effect")
+A sound that repeats identically sounds fake. For every repeated sound (flap, point, hit, tap), randomize the pitch by about ±6–8 % and the volume by about ±10 %, and rotate round-robin through 2–4 variations. If the sounds are synthesized, vary the frequency and envelope slightly. This costs nothing per call.

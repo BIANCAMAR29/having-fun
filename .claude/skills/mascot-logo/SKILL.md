@@ -62,3 +62,6 @@ See `references/color-burn-shading.md`. In short: for shadows on mascot art and 
 - [ ] Person picked one at the checkpoint.
 - [ ] Kit: app icon sizes, favicon (ico + svg), black, white, guideline page.
 - [ ] Sources credited; any MIT-licensed files copied keep their licence notice.
+
+## Logo animation reveal (for splash or intro)
+Keep the reveal to 2–3 s on a clean, calm background. The mascot flies in on an arc, a swoosh trail draws itself, and the character lands and settles into the exact logo pose with a small overshoot. Hold the frame for 0.5 s, then exit or cross-fade to the app. Use one motion idea only, and the final frame must equal the static logo.
