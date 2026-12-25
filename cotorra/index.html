@@ -2,6 +2,8 @@
 <html lang="es" class="i3">
 <head>
 <meta charset="utf-8">
+<!-- iOS app: keep this meta and the window.__vgN lines (app/LIVE_UPDATES.md) -->
+<meta name="vg-app-api" content="1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1d1430">
 <script data-gfill>
@@ -833,7 +835,7 @@ function addTree(px){const M=MODES[mode],warm=Math.max(0,3-spawned)*10,gp=Math.r
   if(spawned===0)g=Math.max(lo,Math.min(hi,H*.42-gp/2+(Math.random()*30-15)));
   addItem(px,g,gp);id1Gap(px,g,gp);spawned++;trees.push({x:px,gp,g,done:false,seed:Math.random()})}
 
-function flap(){
+function flap(){try{window.__vgN&&window.__vgN('flap',{st:st})}catch(e){}
   if(st==='ready'){st='play';ov.classList.add('off');progStart()}
   if(st==='play'){bird.v=FLAP*(pw.med>0?.86:1)*slowK;flSq=1;whoosh();id3Flap();marTap()}
   else if(st==='over'&&t>36){reset();st='play';ov.classList.add('off');progStart();bird.v=FLAP*slowK;whoosh()}
@@ -2613,9 +2615,9 @@ const MEDALS=[['trota','🗺️','Trotamundos','Juega los '+MAPS.length+' mapas'
   ['retadora','📅','Retadora','Cumple 5 retos del día',()=>PG.streak.total>=5],['semana','🔥','Una semana','Racha de 7 días',()=>racha()>=7],
   ['col20','📖','Coleccionista','20 cositas en el álbum',()=>albCount()>=20],['dorado','🌟','Suerte dorada','Atrapa el coquí dorado',()=>!!PG.alb.dorado],['full','👑','¡Álbum completo!','Todo el álbum',()=>albCount()>=ALBN]];
 let banners=[],frCount=0,dorGame=false,dorDone=false;
-function banner(s){banners.push({s:sfT(s),l:170});try{tone(784,1046,.12,.05,'triangle');tone(1046,1568,.16,.04,'triangle',.1)}catch(e){}}
+function banner(s){banners.push({s:sfT(s),l:170});try{window.__vgN&&window.__vgN('banner',{s:s})}catch(e){}try{tone(784,1046,.12,.05,'triangle');tone(1046,1568,.16,.04,'triangle',.1)}catch(e){}}
 function gotAlb(id,e,n){if(PG.alb[id])return;PG.alb[id]=1;pgSave();banner((window.gEmoIc&&gEmoIc(e)?e:'\x01coqui\x02')+' ¡Nuevo en el álbum! '+n);try{id3Alb(id)}catch(er){}medCheck()}
-function medCheck(){for(const[id,e,n,,f]of MEDALS)if(!PG.med[id]){let ok=false;try{ok=f()}catch(er){}if(ok){PG.med[id]=1;pgSave();banner((window.gEmoIc&&gEmoIc(e)?e:'\x01medal\x02')+' ¡Medalla! '+n)}}}
+function medCheck(){for(const[id,e,n,,f]of MEDALS)if(!PG.med[id]){let ok=false;try{ok=f()}catch(er){}if(ok){PG.med[id]=1;pgSave();banner((window.gEmoIc&&gEmoIc(e)?e:'\x01medal\x02')+' ¡Medalla! '+n);try{window.__vgN&&window.__vgN('medal',{id:id})}catch(e){}}}}
 function progStart(){try{window.gJu&&gJu.start(best)}catch(e){}id1Start();id2Start();id3Start();try{updStart()}catch(e){}frCount=0;dorDone=false;dorGame=Math.random()<1/25;if(!PG.maps[place]){PG.maps[place]=1;pgSave()}try{ret_start()}catch(e){}}
 function progStep(){if(st!=='play')return;try{ret_step()}catch(e){}const R=retoState(),r=retoHoy();
   if(!R.done&&place===r.m){const v=r.ty===1||r.ty===3?frCount:score,ok=r.ty===3?mode==='hard':r.ty===2?mode==='hurricane':mode!=='easy';if(ok&&v>R.best){R.best=v}
@@ -3893,7 +3895,7 @@ function burst(px,py,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,
 function die(){takeSnap();st='over';t=0;sX=0;oX=0;shake=9;flash=1;flHit=5;window.gHaptic&&gHaptic('heavy');squawk();if(mode==='hurricane'&&Math.random()<.45){talk={s:Math.random()<.6?'¡Me cago en LUMA!':'¡Se me fue el miedo de la gaveta!',l:9999};lastCrash=talk.s}else say(lnCrash(place==='sanjuan'?crashSJ:place==='caguas'?crashCG:place==='culebra'?crashCB:place==='camuy'?crashCY:place==='biobay'?crashBB:place==='ponce'?crashPC:place==='rincon'?crashRN:place==='distrito'?crashDT:place==='mayaguez'?crashMZ:place==='arecibo'?crashAE:place==='sabanera'?crashSB:place==='luquillo'?crashLQ:place==='cayey'?crashCAY:place==='lares'?crashLR:place==='caborojo'?crashCR:place==='mar'?crashMAR:crashYQ),9999);burst(BX,bird.y,22,['#3fbf4a','#2f9e44','#2b7de0','#e8343a'],3.5);
   const nb=score>best;if(nb){best=score;try{localStorage.setItem(bestKey(),best)}catch(e){}B.textContent=best;try{paintOf()}catch(e){}}
   submitScore(score);progDie();try{ret_over(nb)}catch(e){}countGame();lnSave();
-  ov.classList.remove('off');ov.classList.add('fl_in');clearTimeout(window.__flInT);window.__flInT=setTimeout(()=>ov.classList.remove('fl_in'),720);show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?pickS(['¡Ay, bendito!','Doña Guayaba se jodió']):pickS(LN_TITLE)),'Puntos '+score+'  ·  Récord '+best,fact());try{evtOver(nb)}catch(e){}try{window.gJu&&gJu.over(nb,score)}catch(e){}}
+  ov.classList.remove('off');ov.classList.add('fl_in');clearTimeout(window.__flInT);window.__flInT=setTimeout(()=>ov.classList.remove('fl_in'),720);show(nb&&score>0?'¡Wepa, Guayaba! New record':(Math.random()<.5?pickS(['¡Ay, bendito!','Doña Guayaba se jodió']):pickS(LN_TITLE)),'Puntos '+score+'  ·  Récord '+best,fact());try{evtOver(nb)}catch(e){}try{window.gJu&&gJu.over(nb,score)}catch(e){}try{window.__vgN&&window.__vgN('over',{score:score,best:best,nb:nb,mode:mode,place:place})}catch(e){}}
 
 function step(){if(flHit>0){flHit--;return}
   t++;{const k0=slowK;slowK+=((st==='play'&&pw.gua>0?.65:1)-slowK)*.06;if(slowK>.998)slowK=1;if(st==='play')bird.v*=slowK/k0}
@@ -3904,7 +3906,7 @@ function step(){if(flHit>0){flHit--;return}
     if(id2Frz>0)bird.v=0;else{bird.v+=GRAV*(pw.med>0?.72:1)*slowK*slowK;bird.y+=bird.v}bird.a=Math.max(-.5,Math.min(1.1,bird.v/(9*slowK)));
     if(t%4===0&&place!=='mar')parts.push({x:BX-14,y:bird.y+4,vx:-speed()*.6,vy:(Math.random()-.5)*.6,l:1,c:t%8?'#ffe08a':'#ff7ab0',r:Math.random()*1.6+1});
     const sp=speed();for(const tr of trees){tr.x-=sp;atTrack(tr);
-      if(!tr.done&&tr.x+TW<BX){tr.done=true;atPass(tr);if(place!=='camuy'&&Math.min(bird.y-tr.g,tr.g+tr.gp-bird.y)<26*bs)lnClose=score+1;score+=pw.pit?2:1;pop=1;plink();window.gHaptic&&gHaptic('light');window.gJu&&gJu.tube();if(nightW()>.5&&!nightSaid){nightSaid=true;say(place==='mar'?MARX.night:LN_NIGHT,110)}else if(score%10<(pw.pit?2:1)&&(quiet()||score===100)){const B=place==='sanjuan'?braggySJ:place==='culebra'?braggyCB:place==='caguas'?braggyCG:place==='camuy'?braggyCY:place==='biobay'?braggyBB:place==='ponce'?braggyPC:place==='rincon'?braggyRN:place==='distrito'?braggyDT:place==='mayaguez'?braggyMZ:place==='arecibo'?braggyAE:place==='sabanera'?braggySB:place==='luquillo'?braggyLQ:place==='cayey'?braggyCAY:place==='lares'?braggyLR:place==='caborojo'?braggyCR:place==='mar'?braggyMAR:braggyYQ;brag(score===100&&place!=='camuy'&&place!=='biobay'?['¡CIEN, puñeta! ¡Esto sale en el noticiero! 📺😂','¡Diablo, si sigo así ya mismo nos dan la estadidad! 😂']:mode==='hurricane'?B.concat(['¡Ni el huracán me para!','¡El miedo lo dejamos en la gaveta!','¡Compré pan, agua y Spam! Estoy lista 🥫','¡Hasta el gato de la vecina pasó volando! 🐈💨']):lnCtx(B))}burst(tr.x+TW,tr.g+tr.gp/2,10,flowers,2)}
+      if(!tr.done&&tr.x+TW<BX){tr.done=true;atPass(tr);if(place!=='camuy'&&Math.min(bird.y-tr.g,tr.g+tr.gp-bird.y)<26*bs)lnClose=score+1;score+=pw.pit?2:1;pop=1;plink();try{window.__vgN&&window.__vgN('pass',{score:score})}catch(e){}window.gHaptic&&gHaptic('light');window.gJu&&gJu.tube();if(nightW()>.5&&!nightSaid){nightSaid=true;say(place==='mar'?MARX.night:LN_NIGHT,110)}else if(score%10<(pw.pit?2:1)&&(quiet()||score===100)){const B=place==='sanjuan'?braggySJ:place==='culebra'?braggyCB:place==='caguas'?braggyCG:place==='camuy'?braggyCY:place==='biobay'?braggyBB:place==='ponce'?braggyPC:place==='rincon'?braggyRN:place==='distrito'?braggyDT:place==='mayaguez'?braggyMZ:place==='arecibo'?braggyAE:place==='sabanera'?braggySB:place==='luquillo'?braggyLQ:place==='cayey'?braggyCAY:place==='lares'?braggyLR:place==='caborojo'?braggyCR:place==='mar'?braggyMAR:braggyYQ;brag(score===100&&place!=='camuy'&&place!=='biobay'?['¡CIEN, puñeta! ¡Esto sale en el noticiero! 📺😂','¡Diablo, si sigo así ya mismo nos dan la estadidad! 😂']:mode==='hurricane'?B.concat(['¡Ni el huracán me para!','¡El miedo lo dejamos en la gaveta!','¡Compré pan, agua y Spam! Estoy lista 🥫','¡Hasta el gato de la vecina pasó volando! 🐈💨']):lnCtx(B))}burst(tr.x+TW,tr.g+tr.gp/2,10,flowers,2)}
       if(trHit(tr)){if(pw.caf>0){pw.caf=Math.max(pw.caf,2);if(!tr.cs){tr.cs=1;pops.push({x:BX+18,y:bird.y-24,s:'☕ ¡La atravesé!',l:1.2});burst(BX+12,bird.y-4,8,['#6b4226','#c89a64','#fff6e0'],1.6)}}else if(!id3Hit()){die();break}}}
     if(cgR_ghost)cgR_ghost.x-=sp;if(trees[0].x<-TW-60){cgR_ghost=trees.shift();addTree(trees[trees.length-1].x+SPACING)}
     if(st==='play')itemStep(sp);
