@@ -35,7 +35,7 @@ workflows:
         XCODE_SCHEME: App
         # Optional. The App Store Connect "Apple ID" number of the app (App Information page).
         # Leave empty and the build looks it up from the bundle id.
-        APP_STORE_APPLE_ID: ""
+        APP_STORE_APPLE_ID: "6851931634"
       node: 24          # Capacitor 9 CLI refuses older Node
       xcode: latest     # Codemagic docs: Capacitor 9 needs Xcode 27+; latest = 27.2 on Dec 2026
     scripts:
