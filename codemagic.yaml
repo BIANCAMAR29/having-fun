@@ -90,8 +90,18 @@ workflows:
           xcode-project build-ipa \
             --project "$XCODE_PROJECT" \
             --scheme "$XCODE_SCHEME"
+      - name: Put the ipa where publishing finds it
+        script: |
+          set -e
+          ls -la build/ios/ipa/
+          mkdir -p "$CM_BUILD_DIR/ipa_out"
+          cp build/ios/ipa/*.ipa "$CM_BUILD_DIR/ipa_out/"
+          ls -la "$CM_BUILD_DIR/ipa_out/"
     artifacts:
-      # Artifact paths are relative to the clone directory, not working_directory.
+      # The first build exported to app/build/ios/ipa but publishing found no ipa, so the
+      # ipa is also copied to an absolute path. Both relative forms are listed as well.
+      - $CM_BUILD_DIR/ipa_out/*.ipa
+      - build/ios/ipa/*.ipa
       - app/build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
       - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
