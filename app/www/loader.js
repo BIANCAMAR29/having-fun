@@ -18,7 +18,7 @@
   var REMOTE = 'https://biancamar29.github.io/having-fun/cotorra/index.html';
   var API = 1;                 // hook contract app-native.js understands (src/hooks.mjs)
   var WAIT = 2500;             // ms the launch waits for the live game
-  var BUILD = "f4d492ef275f";  // bundled game sha, set by build.mjs; a new app build drops old saved copies
+  var BUILD = "cffb2d08a8eb";  // bundled game sha, set by build.mjs; a new app build drops old saved copies
   var HOOKS = ['over', 'pass', 'banner', 'medal', 'flap'];
   var MIN = 1000000;
 
