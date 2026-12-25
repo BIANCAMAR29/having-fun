@@ -22,6 +22,25 @@ workflows:
     name: iOS a TestFlight
     instance_type: mac_mini_m2        # included in the free personal plan (250 min/month)
     max_build_duration: 60
+    # Automatic builds: every push to this branch that changes the app (app/ or this file).
+    # Game-only pushes (cotorra/) do not need a build: the app loads the live game itself
+    # (app/LIVE_UPDATES.md). Needs the Codemagic webhook on the GitHub repo (app/CODEMAGIC_STEPS.md, Part C).
+    # Syntax checked against codemagic-docs, yaml-running-builds/starting-builds-automatically.md.
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: 'claude/sweet-gates-f3zkx1'
+          include: true
+          source: true
+      cancel_previous_builds: true    # a newer push cancels the older queued/running build
+    when:
+      changeset:                      # codemagic.yaml itself always counts as a change
+        includes:
+          - 'app/'
+        excludes:
+          - 'app/www/'                # build output (rebuilt from cotorra/ in the build anyway)
+          - '**/*.md'                 # notes only
     working_directory: app
     integrations:
       app_store_connect: guayaba      # must match the key name in Codemagic > Integrations > Developer Portal
