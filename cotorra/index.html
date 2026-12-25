@@ -28528,28 +28528,36 @@ let ch_n=3;
 // Verde is the creator's colour and only shows when the server says the name belongs to her code
 // (guayabitas RPC, see avc1/report.md). Until that SQL is in Supabase nobody gets verde, and a pick from
 // the profile sheet shows only on your own phone. The icons are built once per colour as data URLs.
-const GV=[['coral','Coral','#ff8678'],['rosita','Rosita','#ffa3bf'],['dorada','Dorada','#ffc145'],['turquesa','Turquesa','#3fcfc4'],['lila','Lila','#b48cff'],
-  ['melocoton','Melocotón','#ffad6b'],['cielo','Cielo','#6cc0ee'],['flamboyan','Flamboyán','#ff5045'],['orquidea','Orquídea','#ea6ad0'],['crema','Crema','#fff1cf'],['verde','Verde','#3fbf4a']];
-const GV_GREEN=10,GV_K='cotorraGuayabita',GV_SRV=new Map(),GV_ASK=new Set(),GV_URL=[];let gv_off=false,gv_t=0,gv_rows=null;
+/*gcol2*/// gcol2 · the guayabita colours come from the game's own maps: La Perla's painted houses (PLA_PC), the Viejo San Juan façades (SJC),
+// Distrito's neon signs and the Bio Bay glow. Menta is the one green-family colour for everybody; the real iguaca green (10) stays the creator's.
+// The index is what the server keeps in nombres.color: 0-9 keep their slot (each repainted to the closest new colour), 10 = verde, 11 = Bandera (new).
+const GV=[['papaya','Papaya','#ff8c42'],['rosaperla','Rosa Perla','#ff7aa8'],['mango','Mangó','#ffc928'],['bahia','Bahía','#5ff0ff'],['lavanda','Lavanda','#b48cff'],
+  ['menta','Menta','#6ee8b8'],['cielo','Cielo','#78b8ff'],['flamboyan','Flamboyán','#ff4a3d'],['neon','Neón Distrito','#ff5ad0'],['coco','Coco','#fff0d0'],['verde','Verde','#3fbf4a'],['bandera','Bandera','#4470ff']];
+// GV_HA: the colours a name can get by itself (every one but verde); GV_ORD: the picker, by hue
+const GV_GREEN=10,GV_HA=[0,1,2,3,4,5,6,7,8,9,11],GV_ORD=[7,0,2,9,5,3,6,11,4,8,1],GV_K='cotorraGuayabita',GV_SRV=new Map(),GV_ASK=new Set(),GV_URL=[];let gv_off=false,gv_t=0,gv_rows=null,gv_new=null;
+const gv_ok=i=>Number.isInteger(i)&&i>=0&&i<GV.length&&i!==GV_GREEN;
 // the same name key as names.sql (nombre_key): lower case, no accents, only a-z and 0-9
 const gv_key=n=>String(n||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-const gv_hash=k=>{let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)%10};
+const gv_hash=k=>{let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}return GV_HA[(h>>>0)%GV_HA.length]};
 const gv_mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
-function gv_url(i){if(GV_URL[i])return GV_URL[i];const c=GV[i][2],lt=gv_mix(c,'#ffffff',.5),dk=gv_mix(c,i===9?'#8a6a2a':'#0a2a1c',i===9?.38:.42),
-  cr=i===7||i===0||i===8?'#ffc145':'#e8343a',s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><radialGradient id="b" cx=".34" cy=".3" r=".85">'+
-  '<stop offset="0" stop-color="'+lt+'"/><stop offset=".48" stop-color="'+c+'"/><stop offset="1" stop-color="'+dk+'"/></radialGradient></defs>'+
-  '<circle cx="12" cy="12" r="11.4" fill="#3a2952"/><path d="M3.4 14.6C2.8 8.2 6.6 3.4 12.2 3.4c5.2 0 8.2 3.6 8.2 8 0 5.2-4 8.6-8.8 8.6-3.8 0-7.4-1.8-8.2-5.4z" fill="url(#b)" stroke="#0a3a28" stroke-width="1"/>'+
-  '<path d="M4.6 12.4c2.2-1 5-.2 6.4 2.2-2.4.8-5 .2-6.4-2.2z" fill="'+dk+'" opacity=".7"/><path d="M8.2 4.6c1.8-1 4.4-1.2 6.4-.2-1.6 1.2-4.2 1.6-6.4.2z" fill="'+cr+'"/>'+
-  '<ellipse cx="10.4" cy="15.6" rx="1.6" ry="1" fill="#ff6f8a" opacity=".55"/><circle cx="12.6" cy="10.2" r="3.3" fill="#fff" stroke="#0a3a28" stroke-width=".7"/><circle cx="13.3" cy="10.6" r="2.05" fill="#1a1a1a"/>'+
+// one data-URL icon per colour, built the first time it's needed: light top-left, the colour, a deep shade in the colour's own family
+// (towards night purple, so nothing goes muddy), an outline from the same family, and a gold crest on the red/pink/orange birds
+function gv_url(i){if(GV_URL[i])return GV_URL[i];const c=GV[i][2],g=i===GV_GREEN,co=i===9,lt=gv_mix(c,'#ffffff',co?.6:.45),
+  dk=g?gv_mix(c,'#0a2a1c',.42):co?gv_mix(c,'#b0784a',.5):gv_mix(c,'#22103a',.46),ol=g?'#0a3a28':gv_mix(c,'#14081f',co?.72:.66),
+  cr=i===0||i===1||i===7||i===8?'#ffc145':'#e8343a',s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><radialGradient id="b" cx=".34" cy=".3" r=".85">'+
+  '<stop offset="0" stop-color="'+lt+'"/><stop offset=".5" stop-color="'+c+'"/><stop offset="1" stop-color="'+dk+'"/></radialGradient></defs>'+
+  '<circle cx="12" cy="12" r="11.4" fill="#3a2952"/><path d="M3.4 14.6C2.8 8.2 6.6 3.4 12.2 3.4c5.2 0 8.2 3.6 8.2 8 0 5.2-4 8.6-8.8 8.6-3.8 0-7.4-1.8-8.2-5.4z" fill="url(#b)" stroke="'+ol+'" stroke-width="1"/>'+
+  '<path d="M4.6 12.4c2.2-1 5-.2 6.4 2.2-2.4.8-5 .2-6.4-2.2z" fill="'+dk+'" opacity=".75"/><path d="M8.2 4.6c1.8-1 4.4-1.2 6.4-.2-1.6 1.2-4.2 1.6-6.4.2z" fill="'+cr+'"/>'+
+  '<ellipse cx="10.4" cy="15.6" rx="1.6" ry="1" fill="#ff6f8a" opacity=".55"/><circle cx="12.6" cy="10.2" r="3.3" fill="#fff" stroke="'+ol+'" stroke-width=".7"/><circle cx="13.3" cy="10.6" r="2.05" fill="#1a1a1a"/>'+
   '<circle cx="14" cy="9.7" r=".8" fill="#fff"/><path d="M17.4 11.4c1.9-.2 3.3 1 3.3 2.6 0 1.1-.7 1.9-1.6 2.1.1-1.3-.5-2.3-1.7-2.7z" fill="#ffe9b8" stroke="#6b4a1a" stroke-width=".7" stroke-linejoin="round"/></svg>';
   return GV_URL[i]='data:image/svg+xml,'+encodeURIComponent(s)}
 function gv_pick(){try{const v=localStorage.getItem(GV_K);return v==null||v===''?null:+v}catch(e){return null}}
 const gv_isMe=k=>!!nick&&k===gv_key(nick);
-// your own «Automático», and everybody else's colour when they never picked one
+// your own «Auto», and everybody else's colour when they never picked one
 const gv_auto=k=>{const s=GV_SRV.get(k);return s&&s.g?GV_GREEN:gv_hash(k)};
 function gv_idx(n){const k=gv_key(n),s=GV_SRV.get(k);
-  if(gv_isMe(k)){const p=gv_pick();if(p!=null&&p>=0&&p<10||p===GV_GREEN&&s&&s.g)return p;if(p!=null)return gv_auto(k)}
-  if(s&&s.c!=null&&(s.c>=0&&s.c<10||s.c===GV_GREEN&&s.g))return s.c;return gv_auto(k)}
+  if(gv_isMe(k)){const p=gv_pick();if(gv_ok(p)||p===GV_GREEN&&s&&s.g)return p;if(p!=null)return gv_auto(k)}
+  if(s&&s.c!=null&&(gv_ok(s.c)||s.c===GV_GREEN&&s.g))return s.c;return gv_auto(k)}
 const ch_tint=n=>GV[gv_idx(n)][2]; // kept for anything that still asks for the plain colour
 const ch_av=n=>{gv_sync();const i=gv_idx(n);return '<img class="ch_ic ch_av" src="'+gv_url(i)+'" data-gv="'+GV[i][0]+'" alt="" aria-hidden="true" draggable="false">'};
 // one small read per new set of names (names.sql + avc1 SQL); a 404 means the SQL isn't there yet: hash colours only, no more asking
@@ -28562,29 +28570,53 @@ async function gv_fetch(){const q=[];for(const r of rows.slice(0,40)){const k=gv
     if(Array.isArray(j))for(const x of j){if(!x||typeof x.k!=='string')continue;const c=x.c==null?null:+x.c;GV_SRV.set(x.k,{c:Number.isInteger(c)?c:null,g:x.g===true});ch=true}
     if(ch)gv_repaint()}catch(e){q.forEach(k=>GV_ASK.delete(k))}}
 function gv_repaint(){try{CH_LT.dataset.h='';CH_LY.firstChild.dataset.h='';renderBoard()}catch(e){}gv_paintBox()}
-// «Tu guayabita» in the profile sheet: Automático + the 10 colours (+ verde, only when the server says you are the creator)
+// «Tu guayabita» in the profile sheet (gcol2): Auto shows your own auto colour as a mini guayabita with a drawn sparkle ring that plays once
+// when the sheet opens, then the 11 colours by hue, then verde: locked with a drawn lock and «Solo Guayaba» unless the server says you're the creator.
 const GV_BOX=document.createElement('div');GV_BOX.className='gv_box';
-GV_BOX.innerHTML='<h4>Tu guayabita</h4><div class="gv_sw" role="radiogroup" aria-label="Color de tu guayabita"></div><p class="gv_nt"></p>';
-{const sw=GV_BOX.querySelector('.gv_sw'),mk=(v,lab)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.gv=v;b.setAttribute('aria-label',lab);
-    b.innerHTML='<img alt="" draggable="false">'+(v==='a'?'<small>Auto</small>':'');sw.append(b);return b};
-  mk('a','Automático');for(let i=0;i<11;i++)mk(String(i),GV[i][1]);
+GV_BOX.innerHTML='<h4>Tu guayabita</h4><div class="gv_sw" role="radiogroup" aria-label="Color de tu guayabita"></div><p class="gv_nt" aria-live="polite"></p>';
+const GV_SPK='<svg class="gv_spk" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="#fff3e6" stroke-width="1.6" stroke-dasharray="3 5.2" stroke-linecap="round"/>'+
+  [[30,4],[52,22],[44,51],[9,44],[10,13]].map(([x,y],i)=>'<path style="--d:'+(i*70)+'ms" d="M'+x+' '+(y-4.5)+'q.9 3.6 4.5 4.5q-3.6.9-4.5 4.5q-.9-3.6-4.5-4.5q3.6-.9 4.5-4.5z" fill="'+(i%2?'#ffc23d':'#fff3e6')+'"/>').join('')+'</svg>',
+  GV_LOCK='<svg class="gv_lk" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 0 1 6 0V7" fill="none" stroke="#fff3e6" stroke-width="1.8" stroke-linecap="round"/><rect x="3.2" y="6.6" width="9.6" height="7.6" rx="2" fill="#fff3e6" stroke="#2b1d40" stroke-width="1"/><circle cx="8" cy="10.1" r="1.1" fill="#2b1d40"/><path d="M8 10.6v1.6" stroke="#2b1d40" stroke-width="1.1" stroke-linecap="round"/></svg>';
+let gv_lockT=0;
+{const sw=GV_BOX.querySelector('.gv_sw'),mk=(v,lab,cls)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.gv=v;b.setAttribute('aria-label',lab);if(cls)b.className=cls;sw.append(b);return b};
+  mk('a','Automático','gv_au').innerHTML='<span class="gv_ic"><img alt="" draggable="false">'+GV_SPK+'</span><span class="gv_tx"><small>Auto:</small> <b class="gv_an"></b></span>';
+  for(const i of GV_ORD)mk(String(i),GV[i][1]).innerHTML='<img alt="" draggable="false">';
+  mk(String(GV_GREEN),'Verde: solo Guayaba','gv_vg').innerHTML='<span class="gv_ic"><img alt="" draggable="false">'+GV_LOCK+'</span><span class="gv_tx"><b class="gv_vl">Solo Guayaba</b></span>';
   {const s=document.createElement('style');s.textContent='.gv_box{margin:.9em 0 .2em;padding-top:.7em;border-top:1px solid #ffffff1f}.gv_box h4{margin:0 0 .45em;font:700 .8em Fredoka,sans-serif;color:var(--sun,#ffc23d);letter-spacing:.02em}'+
-    '.gv_sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25em}.gv_sw button{position:relative;display:grid;justify-items:center;align-content:start;min-height:56px;padding:6px 0 4px;border:0;border-radius:14px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
-    '.gv_sw button[hidden]{display:none}.gv_sw img{display:block;width:34px;height:34px;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}.gv_sw small{font:600 .68em/1 Fredoka,sans-serif;margin-top:.15em;opacity:.85}'+
-    '.gv_sw button::after{content:"";position:absolute;inset:2px;border-radius:13px;box-shadow:inset 0 0 0 2px var(--sun,#ffc23d);opacity:0;transform:scale(.86);transition:opacity .2s ease-out,transform .22s cubic-bezier(.3,1.5,.5,1)}'+
+    '.gv_sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.25em}.gv_sw button{position:relative;display:grid;justify-items:center;align-content:center;min-height:56px;padding:6px 0 4px;border:0;border-radius:14px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+    '.gv_sw button[hidden]{display:none}.gv_sw button::after{content:"";position:absolute;inset:2px;border-radius:13px;box-shadow:inset 0 0 0 2px #3fcfc4;opacity:0;transform:scale(.86);transition:opacity .2s ease-out,transform .22s cubic-bezier(.3,1.5,.5,1)}'+
     '.gv_sw button[aria-checked=true]{background:#ffffff14}.gv_sw button[aria-checked=true]::after{opacity:1;transform:none}.gv_sw button[aria-checked=true] img{transform:scale(1.1)}'+
+    '.gv_sw img{display:block;width:34px;height:34px;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}'+
+    '.gv_sw .gv_au,.gv_sw .gv_vg{grid-column:span 2;grid-template-columns:auto 1fr;justify-items:start;align-items:center;column-gap:8px;padding:6px 8px 6px 10px;text-align:left}'+
+    '.gv_sw .gv_ic{position:relative;display:block;width:34px;height:34px}.gv_sw .gv_tx{min-width:0;font:600 .8em/1.15 Fredoka,sans-serif;overflow-wrap:anywhere}.gv_sw .gv_tx small{font:600 1em/1.15 Fredoka,sans-serif;margin:0;opacity:.8}.gv_sw .gv_tx b{font-weight:700}'+
+    '.gv_sw .gv_spk{position:absolute;left:-8px;top:-8px;width:50px;height:50px;pointer-events:none;opacity:0;overflow:visible}'+
+    '.gv_sw .gv_spk circle{transform-origin:30px 30px}.gv_sw .gv_spk path{transform-box:fill-box;transform-origin:50% 50%;opacity:0}'+
+    '.gv_sw .spk .gv_spk{opacity:1}.gv_sw .spk .gv_spk circle{animation:gv_ring .9s cubic-bezier(.2,.8,.3,1) both}.gv_sw .spk .gv_spk path{animation:gv_star .7s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(.12s + var(--d))}'+
+    '@keyframes gv_ring{0%{opacity:0;transform:scale(.62) rotate(-40deg)}35%{opacity:.9}100%{opacity:0;transform:scale(1.08) rotate(30deg)}}'+
+    '@keyframes gv_star{0%{opacity:0;transform:scale(0) rotate(-45deg)}45%{opacity:1;transform:scale(1.15) rotate(0)}100%{opacity:0;transform:scale(.5) rotate(20deg)}}'+
+    '.gv_sw .gv_lk{position:absolute;right:-5px;bottom:-4px;width:17px;height:17px}.gv_sw .gv_vg[aria-disabled=true]{cursor:default}.gv_sw .gv_vg[aria-disabled=true] .gv_tx{opacity:.85}'+
+    '.gv_sw .gv_vg:not([aria-disabled=true]) .gv_lk{display:none}'+
     '.gv_nt{margin:.35em 0 0;font-size:.78em;opacity:.75}.gv_nt:empty{display:none}'+
-    '@media (prefers-reduced-motion:reduce){.gv_sw img,.gv_sw button::after{transition:opacity .12s linear}.gv_sw button[aria-checked=true] img{transform:none}}';document.head.append(s)}}
-function gv_paintBox(){try{const k=gv_key(nick),s=GV_SRV.get(k),cr=!!(s&&s.g),p=gv_pick(),cur=p==null||p===GV_GREEN&&!cr?'a':String(p);
-  for(const b of GV_BOX.querySelectorAll('.gv_sw button')){const v=b.dataset.gv,i=v==='a'?gv_auto(k):+v;if(v===String(GV_GREEN))b.hidden=!cr;const im=b.firstChild,u=gv_url(i);if(im.getAttribute('src')!==u)im.src=u;
+    '@media (prefers-reduced-motion:reduce){.gv_sw img,.gv_sw button::after{transition:opacity .12s linear}.gv_sw button[aria-checked=true] img{transform:none}.gv_sw .spk .gv_spk{display:none}}';document.head.append(s)}}
+function gv_paintBox(){try{const k=gv_key(nick),s=GV_SRV.get(k),cr=!!(s&&s.g),p=gv_pick(),cur=p==null||!gv_ok(p)&&!(p===GV_GREEN&&cr)?'a':String(p),au=gv_auto(k);
+  for(const b of GV_BOX.querySelectorAll('.gv_sw button')){const v=b.dataset.gv,i=v==='a'?au:+v,im=b.querySelector('img'),u=gv_url(i);if(im.getAttribute('src')!==u)im.src=u;
+    if(v==='a'){const nm=GV[au][1],an=b.querySelector('.gv_an');if(an.textContent!==nm){an.textContent=nm;b.setAttribute('aria-label','Automático: '+nm)}}
+    if(v===String(GV_GREEN)){const lk=String(!cr);if(b.getAttribute('aria-disabled')!==lk){b.setAttribute('aria-disabled',lk);b.querySelector('.gv_vl').textContent=cr?'Verde Guayaba':'Solo Guayaba';
+      b.setAttribute('aria-label',cr?'Verde Guayaba':'Verde: solo Guayaba')}}
     const on=String(v===cur);if(b.getAttribute('aria-checked')!==on)b.setAttribute('aria-checked',on)}
-  const nt=GV_BOX.querySelector('.gv_nt'),t=!nick?'Ponte un nombre y escoge tu color.':gv_off||!sb?'Por ahora tu color se ve solo en este teléfono.':'';if(nt.textContent!==t)nt.textContent=t}catch(e){}}
+  const nt=GV_BOX.querySelector('.gv_nt'),t=gv_lockT>Date.now()?'El verde es de Guayaba, la cotorra de verdad. Escoge otro que te guste.':!nick?'Ponte un nombre y escoge tu color.':
+    gv_off||!sb||gv_new===p&&p!=null?'Por ahora tu color se ve solo en este teléfono.':'';if(nt.textContent!==t)nt.textContent=t}catch(e){}}
+// the sparkle ring around Auto: once per opening of the sheet, never on repaints
+function gv_spark(){try{const a=GV_BOX.querySelector('.gv_au');if(!a||!GV_BOX.isConnected)return;a.classList.remove('spk');void a.offsetWidth;a.classList.add('spk');setTimeout(()=>a.classList.remove('spk'),1400)}catch(e){}}
+CH_GR.addEventListener('click',()=>{if(st!=='play')requestAnimationFrame(()=>requestAnimationFrame(gv_spark))});
 GV_BOX.querySelector('.gv_sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const v=b.dataset.gv;
-  try{if(v==='a')localStorage.removeItem(GV_K);else localStorage.setItem(GV_K,v)}catch(er){}
+  if(b.getAttribute('aria-disabled')==='true'){gv_lockT=Date.now()+4000;try{tone(330,262,.09,.03,'triangle')}catch(er){}try{window.gHaptic&&gHaptic('light')}catch(er){}gv_paintBox();setTimeout(gv_paintBox,4100);return}
+  try{if(v==='a')localStorage.removeItem(GV_K);else localStorage.setItem(GV_K,v)}catch(er){}gv_lockT=0;
   try{tone(v==='a'?660:520+(+v)*42,v==='a'?880:780+(+v)*42,.07,.035,'triangle')}catch(er){}try{window.gHaptic&&gHaptic('light')}catch(er){}
   gv_paintBox();gv_repaint();
   if(sb&&!gv_off&&nick)fetch(SB_URL+'/rest/v1/rpc/nombre_color',{method:'POST',headers:sbH,body:JSON.stringify({p_name:nick,p_clave:clave,p_color:v==='a'?null:+v})}).then(r=>r.ok?r.json():null).then(j=>{
-    if(j&&j.ok){const k=gv_key(nick),o=GV_SRV.get(k)||{c:null,g:false};o.c=j.color==null?null:+j.color;GV_SRV.set(k,o)}}).catch(()=>{})});
+    // estado «color»: the server still has the old 0-10 range (gcol2 SQL not run yet), so Bandera stays on this phone only
+    if(j&&j.ok){gv_new=null;const k=gv_key(nick),o=GV_SRV.get(k)||{c:null,g:false};o.c=j.color==null?null:+j.color;GV_SRV.set(k,o)}else if(j&&j.estado==='color'){gv_new=+v}gv_paintBox()}).catch(()=>{})});
 GV_BOX.addEventListener('pointerdown',e=>e.stopPropagation());
 CH_GR.addEventListener('click',()=>{if(st==='play')return;queueMicrotask(()=>{if(SF_BOX.parentNode)SF_BOX.before(GV_BOX);else CH_PS.b.append(GV_BOX);gv_paintBox()})});
 new MutationObserver(gv_paintBox).observe(NF,{attributes:true,attributeFilter:['hidden']});
