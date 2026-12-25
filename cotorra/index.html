@@ -27933,7 +27933,7 @@ const NMW=document.createElement('p');NMW.className='nmcod';NMW.hidden=true;CODV
 function nmUi(){if(NM!==true)return;NMW.textContent=nmT('🔒 Este código también es la llave de tu nombre: con él nadie más lo puede usar en el ranking. Guárdalo y no se lo des a nadie.','🔒 This code is also the key to your name: with it nobody else can use it on the ranking. Keep it and don’t share it.');NMW.hidden=false}
 function nmClear(){NMS.replaceChildren();NMS.hidden=true;if(NF.dataset.nm!=null){delete NF.dataset.nm;if(NFL.textContent!==NFT)NFL.textContent=NFT;NF.classList.remove('warn')}}
 function nmMsg(j,v){const s=j&&j.estado;
-  if(s==='ocupado')return nmT('¡Ay, bendito! «'+v+'» ya tiene dueño 🦜 Escoge uno de estos o inventa otro. ¿Es tuyo? Pega tu código en «📲 ¿Tu progreso en otro teléfono?».','Oh no! “'+v+'” already belongs to someone 🦜 Pick one of these or make up another. Is it yours? Paste your code in “📲 Your progress on another phone?”.');
+  if(s==='ocupado')return nmT('¡Ay, bendito! «'+v+'» ya tiene dueño. Escoge uno de estos o inventa otro. ¿Es tuyo? Toca aquí pa\' pegar tu código.','Oh no! “'+v+'” already belongs to someone. Pick one of these or make up another. Is it yours? Tap here to paste your code.');
   if(s==='feo')return nmT('Ese nombre no lo puedo poner en el ranking 🙊 Escoge otro, porfa.','I can’t put that name on the ranking 🙊 Pick another one, please.');
   if(s==='raro')return nmT('Ese nombre trae letras que se parecen a otras 👀 Escríbelo con letras normales.','That name has look-alike letters 👀 Write it with regular letters.');
   if(s==='corto')return nmT('Ponle por lo menos 2 letras o números 🦜','Use at least 2 letters or numbers 🦜');
@@ -29777,7 +29777,7 @@ var SPP=[
  [/^¡Reto de hoy! (.+)$/,function(m){return "¡Today's reto! "+tr(m[1])}],
  [/^¡Outfit nuevo! (.+)$/,function(m){return '¡New outfit! '+m[1]}],
  [/^Te faltan (\d+) hoy$/,function(m){return m[1]+' left today'}],[/^¡(\d+) tubos!$/,function(m){return '¡'+m[1]+' pipes, mano!'}],[/^Antes: (.+)$/,function(m){return 'Before: '+m[1]}],
- [/^¡Ay, bendito! «(.+)» ya tiene dueño 🦜 Escoge uno de estos o inventa otro\. ¿Es tuyo\? Pega tu código en «📲 ¿Tu progreso en otro teléfono\?»\.$/,function(m){return '¡Ay, bendito! «'+m[1]+'» ya tiene owner 🦜 Pick uno de estos o inventa otro. ¿Es tuyo? Paste tu code en «📲 ¿Tu progress en otro phone?».'}],
+ [/^¡Ay, bendito! «(.+)» ya tiene dueño\. Escoge uno de estos o inventa otro\. ¿Es tuyo\? Toca aquí pa' pegar tu código\.$/,function(m){return '¡Ay, bendito! «'+m[1]+'» ya tiene owner. Pick uno de estos o inventa otro. ¿Es tuyo? Tap aquí pa\' paste tu code.'}],
  [/^✓ Este código es de «(.+)»\. Dale Guardar y es tuyo aquí también\.$/,function(m){return '✓ Este code es de «'+m[1]+'». Dale Save y es tuyo aquí también.'}],
  [/^🔒 «(.+)» es de otro teléfono: no guardé esta puntuación\. Pega tu código o cámbiate el nombre\.$/,function(m){return '🔒 «'+m[1]+'» es de otro phone: no saved este score. Paste tu code o change el name.'}]];
 var C=new Map();
@@ -30394,5 +30394,17 @@ new MutationObserver(paint).observe(SBt,{attributes:true,attributeFilter:['aria-
 new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
 })();
 </script>
+<style>#nfe.nmtap{cursor:pointer;text-decoration:underline;text-decoration-color:#ffc14588;text-underline-offset:3px}</style>
+<script>(function init(n){try{
+var NF=document.getElementById('nf'),L=document.getElementById('nfe'),C=document.getElementById('cod'),G=document.getElementById('ch_gr');
+if(!NF||!L||!C||!G){if(n<40)setTimeout(function(){init(n+1)},250);return}
+function tap(){return !L.hidden&&/(Toca aquí pa' pegar tu código|Tap here to paste your code|Tap aquí pa' paste tu code)/.test(L.textContent)}
+function mark(){L.classList.toggle('nmtap',tap())}
+new MutationObserver(mark).observe(L,{childList:true,characterData:true,subtree:true});
+new MutationObserver(mark).observe(L,{attributes:true,attributeFilter:['hidden']});
+L.addEventListener('click',function(e){if(!tap())return;e.preventDefault();e.stopPropagation();
+ var inSheet=!!NF.closest('#ch_ps');if(!inSheet)G.click();
+ setTimeout(function(){C.hidden=false;C.open=true;try{C.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},inSheet?0:350)},true);
+mark();window.__ct=1}catch(e){window.__cterr=String(e)}})(0)</script>
 </body>
 </html>
