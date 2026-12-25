@@ -41,10 +41,10 @@ once('font preconnect', '<link rel="preconnect" href="https://fonts.googleapis.c
 once('font stylesheet', fontLink[0], '<link rel="stylesheet" href="fonts/fredoka.css">');
 
 // 2. hooks
-once('die end', 'try{evtOver(nb)}catch(e){}}', 'try{evtOver(nb)}catch(e){}' + HOOK('over', '{score:score,best:best,nb:nb,mode:mode,place:place}') + '}');
+once('die end', 'try{evtOver(nb)}catch(e){}try{window.gJu&&gJu.over(nb,score)}catch(e){}}', 'try{evtOver(nb)}catch(e){}try{window.gJu&&gJu.over(nb,score)}catch(e){}' + HOOK('over', '{score:score,best:best,nb:nb,mode:mode,place:place}') + '}');
 once('pipe pass', 'score+=pw.pit?2:1;pop=1;plink();', 'score+=pw.pit?2:1;pop=1;plink();' + HOOK('pass', '{score:score}'));
-once('banner', 'function banner(s){banners.push({s,l:170});', 'function banner(s){banners.push({s,l:170});' + HOOK('banner', '{s:s}'));
-once('medal', "if(ok){PG.med[id]=1;pgSave();banner(e+' ¡Medalla! '+n)}", "if(ok){PG.med[id]=1;pgSave();banner(e+' ¡Medalla! '+n);" + HOOK('medal', '{id:id}') + '}');
+once('banner', 'function banner(s){banners.push({s:sfT(s),l:170});', 'function banner(s){banners.push({s:sfT(s),l:170});' + HOOK('banner', '{s:s}'));
+once('medal', "' ¡Medalla! '+n)}}}", "' ¡Medalla! '+n);" + HOOK('medal', '{id:id}') + '}}}');
 once('flap', 'function flap(){', 'function flap(){' + HOOK('flap', '{st:st}'));
 
 // 3. bridge
