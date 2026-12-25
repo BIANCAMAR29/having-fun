@@ -189,7 +189,7 @@ body{grid-template-columns:minmax(0,1fr)}header,main,footer{min-width:0;max-widt
 <p class="hint" id="hint">✦ tap to start ✦</p>
 <button id="reto" type="button"></button>
 <div id="of"><button id="ofb" type="button">Outfit: none</button><span id="ofn"></span><button id="albb" type="button">📖 Álbum</button><button id="shr" class="sh" type="button" hidden>📤 Compartir</button><button id="pho" class="sh" type="button" hidden>📸 Foto</button><button id="mapb" class="sh" type="button" hidden>🗺️ Mapa</button></div>
-<form id="nf" hidden><label for="nick">Put your name on the leaderboard</label><div><input id="nick" maxlength="16" autocomplete="nickname" placeholder="Your name"><button type="submit">Save</button></div><details id="cod" hidden><summary>📲 ¿Tu progreso en otro teléfono?</summary><p>Tu código secreto: <b id="codv"></b> <button type="button" id="codcp">Copiar</button></p><p>En el otro teléfono pon el mismo nombre y pega el código aquí, después dale Save:</p><input id="codin" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Pega el código" aria-label="Código de otro teléfono"></details></form>
+<form id="nf" hidden><label for="nick">Tu nombre pa'l ranking</label><div><input id="nick" maxlength="16" autocomplete="nickname" autocapitalize="words" enterkeyhint="done" spellcheck="false" placeholder="Your name"><button type="submit">Save</button></div><p id="nfe" class="nfe" role="alert" hidden></p><details id="cod" hidden><summary>📲 ¿Tu progreso en otro teléfono?</summary><p>Tu código secreto: <b id="codv"></b> <button type="button" id="codcp">Copiar</button></p><p>En el otro teléfono pon el mismo nombre y pega el código aquí, después dale Save:</p><input id="codin" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Pega el código" aria-label="Código de otro teléfono"></details></form>
 <div id="lb" hidden><div id="lbh"><h3 id="lbt">Leaderboard</h3><div id="per" hidden><button type="button" data-p="all" aria-pressed="true">All time</button><button type="button" data-p="week" aria-pressed="false">This week</button></div></div><ol id="lbl"></ol><div id="lbf"><span id="lbn"></span><button id="rename" type="button" hidden>Change name</button></div></div></div></div></main>
 <div id="alb" hidden><div id="albc" role="dialog" aria-modal="true" aria-labelledby="albt"><button id="albx" type="button" aria-label="Cerrar">✕</button><h3 id="albt">📖 El álbum de Guayaba</h3><p id="albs"></p><h4>Medallas</h4><div id="albm" class="chips"></div><div id="albl"></div></div></div>
 <div id="mps" class="sht" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="mpt"><button class="shx" type="button" aria-label="Cerrar">✕</button><h3 id="mpt">📍 ¿Pa' dónde vamos?</h3><div id="pl" role="group" aria-label="Place"><button type="button" data-p="yunque" data-n="El Yunque"><b>🌳</b><span>El Yunque<small>el bosque del coquí</small></span></button><button type="button" data-p="sanjuan" data-n="Viejo San Juan"><b>🏰</b><span>Viejo San Juan<small>la Ciudad Amurallada</small></span></button><button type="button" data-p="caguas" data-n="Caguas"><b>⛪</b><span>Caguas<small>la Ciudad Criolla</small></span></button><button type="button" data-p="culebra" data-n="Culebra"><b>🏝️</b><span>Culebra<small>Flamenco y tortugas</small></span></button><button type="button" data-p="camuy" data-n="Camuy"><b>🦇</b><span>Camuy<small>cuevas y murciélagos</small></span></button><button type="button" data-p="biobay" data-n="Bio Bay"><b>✨</b><span>Bio Bay<small>la bahía que brilla</small></span></button><button type="button" data-p="ponce" data-n="Ponce"><b>🦁</b><span>Ponce<small>la Perla del Sur</small></span></button><button type="button" data-p="rincon" data-n="Rincón"><b>🌅</b><span>Rincón<small>los bellos atardeceres</small></span></button><button type="button" data-p="distrito" data-n="Distrito T-Mobile"><b>🎡</b><span>Distrito T-Mobile<small>la noche de conciertos</small></span></button><button type="button" data-p="mayaguez" data-n="Mayagüez"><b>🥭</b><span>Mayagüez<small>la Sultana del Oeste</small></span></button><button type="button" data-p="arecibo" data-n="Arecibo"><b>🦖</b><span>Arecibo<small>Villa del Capitán Correa</small></span></button><button type="button" data-p="luquillo" data-n="Luquillo"><b>🏖️</b><span>Luquillo<small>la Capital del Sol</small></span></button><button type="button" data-p="sabanera" data-n="Sabanera"><b>🌺</b><span>Sabanera<small>una urba en Gurabo</small></span></button><button type="button" data-p="cayey" data-n="Cayey"><b>🐖</b><span>Cayey<small>Ciudad de las Brumas</small></span></button><button type="button" data-p="lares" data-n="Lares"><b>🍦</b><span>Lares<small>Ciudad del Grito</small></span></button><button type="button" data-p="caborojo" data-n="Cabo Rojo"><b>🧂</b><span>Cabo Rojo<small>las salinas rosadas</small></span></button><button type="button" data-p="mar" data-n="Bajo el Mar"><b>🐠</b><span>Bajo el Mar<small>La Parguera, Lajas</small></span></button></div></div></div>
@@ -342,7 +342,7 @@ const FACTS={luquillo:['Luquillo is called la Capital del Sol and la Riviera de 
   ponce:['Ponce goes by many names: La Perla del Sur, la Ciudad Señorial, la Ciudad de los Leones and la Ciudad de las Quenepas. Its motto is simply “Ponce es Ponce.”','Ponceños like to say “Ponce es Ponce y lo demás es parking.”','The Parque de Bombas was built in 1882 as the main pavilion of a trade fair, then became Puerto Rico’s first fire station.','The Parque de Bombas worked as a firehouse for 108 years. It became a museum in 1990.','Plaza Las Delicias is Ponce’s main square. The Catedral de Nuestra Señora de Guadalupe and the Parque de Bombas both stand in it.','The Fuente de los Leones, with its lions lying around the basin, is the centerpiece of Plaza Las Delicias. At night its jets light up in colors.','La Cruceta del Vigía is a concrete cross about 100 feet tall on Cerro del Vigía, opened in 1984. Its arms are a sky bridge with views of the city and the Caribbean.','Castillo Serrallés, across from the Cruceta on El Vigía, was the home of a family of rum makers. Today it’s a museum with terraced gardens.','The Carnaval Ponceño is one of the oldest in Puerto Rico. The 2026 carnival was the 168th.','Ponce’s vejigante masks are made of papier-mâché and covered in horns. The carnival ends with the Entierro de la Sardina, right before Ash Wednesday.','Mask maker Juan Alindato, from La Playa de Ponce, started making carnival masks in the early 1950s.','Juan Morel Campos, born in Ponce, wrote more than 300 danzas. He’s called the most important Puerto Rican musician of the 19th century.','Salsa singer Héctor Lavoe grew up in Machuelo, in Ponce. Since 2014 a bronze statue of him stands at La Guancha.','La Guancha is Ponce’s boardwalk by the sea, lined with kiosks, restaurants and bars, with an observation tower painted like the flag.','An ice cream shop across from Plaza Las Delicias has been scooping since 1964. Locals call it Los Chinos, and coconut is the favorite.','In Ponce you cook in an olla, not a caldero: there, calderos are for soup.','The Centro Ceremonial Indígena de Tibes, in Ponce, has Taíno bateyes and plazas lined with stones.','Painted lion statues stand all around Ponce’s plazas. The lion is the symbol of the city.','The Leones de Ponce play in Puerto Rico’s pro baseball league.','The chu-chu train gives rides around Ponce’s historic center, starting by the Parque de Bombas.','Isla Caja de Muertos, a nature reserve, lies off the coast of Ponce.','A bronze statue of salsa singer Héctor Lavoe, El Cantante, who was born in Ponce, stands at La Guancha. Severo Romero made it in 2014.','At the east end of La Guancha boardwalk, big sábalos (tarpon) gather by the railing, and people feed them small fish.','The marble statue of Juan Morel Campos, master of the Puerto Rican danza, stands in Plaza Las Delicias. His remains rest inside its pedestal.','In Ponce they say helado for what the rest of the island often calls mantecado.','Since 2005, a Japanese garden with koi ponds, little red bridges, bonsai and pagodas has been part of the Castillo Serrallés complex on El Vigía hill.','Castillo Serrallés, the 1930s Spanish Revival mansion on El Vigía hill, is famous for its terraced gardens with swirls of red and orange ixora.'],
   biobay:['Legend says Puerto Mosquito in Vieques is named after El Mosquito, a ship of the pirate Roberto Cofresí, not after the bugs.','Isla Magueyes, off La Parguera, once held a zoo and is now home to big Cuban iguanas; it\'s a University of Puerto Rico marine lab.','Puerto Rico has three of the world’s few year-round bioluminescent bays: Mosquito Bay in Vieques, Laguna Grande in Fajardo and La Parguera in Lajas.','In 2006 Guinness named Mosquito Bay in Vieques the brightest bioluminescent bay in the world, with about 700,000 glowing organisms in every gallon of water.','The glow comes from a tiny one-celled creature, Pyrodinium bahamense. When the water moves, it flashes blue-green light.','The bays glow best on a new moon, on warm, calm nights with no rain.','Red mangroves surround the bays. Their leaves feed the water, and the narrow mouths of the bays keep the glowing organisms inside.','You can’t swim in Mosquito Bay or Laguna Grande. La Parguera is the only one that allows swimming and motorboats.','In Laguna Grande you paddle a kayak through a mangrove channel to reach the lagoon, near El Faro de Las Cabezas de San Juan.','No sunscreen or bug spray in the bio bays: chemicals hurt the tiny organisms that make the glow.','Fish, rays and young sea creatures grow up hiding among the mangrove roots. At night they light up the water as they swim.','Frigatebirds (fragatas), pelicans and herons live around the bio bays. The yaboa, a night heron, hunts in the mangroves after dark.','Put your hand in the water at a bio bay and it lights up with thousands of tiny blue sparks!'],
   night:['On winter evenings, Ori\u00f3n rises in the east after sunset.','Ori\u00f3n\u2019s red shoulder star is Betelgeuse, and his blue-white foot is Rigel.','The three stars of Ori\u00f3n\u2019s belt are Alnitak, Alnilam and Mintaka.','Sirius, the brightest star in the night sky, follows Ori\u00f3n across the sky.','From Puerto Rico, the Pleiades pass almost straight overhead.','From Puerto Rico you can spot the Southern Cross low in the south on spring nights. Most of the mainland U.S. can\u2019t.']};
-const fIdx={};
+FACTS.yunque.push('The ranita de labio blanco (white-lipped frog) calls at night from wet ground by streams, and the males thump the mud while they call: other frogs feel the vibrations.','The lagartijo esmeralda (emerald anole) lives only in Puerto Rico. It climbs tree trunks in the mountain forests, like El Yunque and the Cordillera Central.');FACTS.sabanera.push('Zebra longwing butterflies eat pollen as well as nectar, so they can live for months, much longer than most butterflies. At night they sleep together in groups.');FACTS.lares.push('The alas plateadas (Gulf fritillary) lays its eggs only on parcha vines (passionflowers), the leaves its caterpillars eat. The silver spots are under its wings.');const fIdx={};
 function fact(){let k=mode==='hurricane'?'hurricane':place;if(nightW()>.5&&Math.random()<.6)k='night';const L=FACTS[k];return L[pickI(L)]}
 const flowers=['#e8343a','#ff7ab0','#ffc23d','#ff8a3d'];
 
@@ -3734,7 +3734,7 @@ function draw(){
   {const ax=wrap(1100-off*1.6,2800)-140;if(ax>-120&&ax<W+20)yqL_anoleLeaf(ax+40,476,nw)}
   {const bx=wrap(700-off*1.6,2800)-240;if(bx>-220&&bx<W+50){x.save();x.translate(0,-16);yqL_bano(bx);x.restore()}}
   {const jx=wrap(2400-off*1.6,2800)-140;if(jx>-140&&jx<W+20){x.save();x.translate(0,-14);yqL_juanDiego(jx);if(nw<.5&&rainA<.6&&mode!=='hurricane')yqL_iguana(jx+97,478,.9);x.restore()}}
-  mcOn=false;if(nw>.3||mode!=='hurricane'){const ox=wrap(1210-off*1.6,1400)-80;if(ox>-80&&ox<W+40){x.save();x.translate(ox,432);x.scale(1.4,1.4);gyq_trunk(-7,50,0);rama(0,0);mucaro(12,-6+6/1.4*0,nw);x.restore();if(nw>.3)mcOn=ox>30&&ox<W-40;else yq7On.mcDay=ox>30&&ox<W-40}}
+  mcOn=false;if(nw>.3||mode!=='hurricane'){const ox=wrap(1210-off*1.6,1400)-80;if(ox>-80&&ox<W+40){x.save();x.translate(ox,432);x.scale(1.4,1.4);gyq_trunk(-7,50,0);rama(0,0);mucaro(12,-6+6/1.4*0,nw);fa1Anol(-7.2,-7,1.4,nw);x.restore();if(nw>.3)mcOn=ox>30&&ox<W-40;else yq7On.mcDay=ox>30&&ox<W-40}}
   boaOn=false;{const bx2=wrap(1770-off*1.6,1400)-90;if(bx2>-90&&bx2<W+60){x.save();x.translate(bx2,438);x.scale(1.5,1.5);gyq_trunk(-7,43,1);yqB_perch();x.save();x.translate(18,-2);x.scale(.62,.62);yqB_drape();boa(0,0);x.restore();x.restore();boaOn=bx2>20&&bx2<W-70}}
   yq7_primas(nw);
   // hanging lianas from the top
@@ -3752,7 +3752,7 @@ function draw(){
     bigLeaf(px+30,GROUND+8,'#40bd39',.1,16)}
   yqJ_front(nw,wrap(900-streetX()*1.15,1700)-80);
   x.fillStyle=pfG('yqF',()=>{const fg=x.createLinearGradient(0,GROUND,0,H);fg.addColorStop(0,'#196118');fg.addColorStop(1,'#0d3f0c');return fg});x.fillRect(-20,GROUND+6,W+40,H-GROUND);
-  {const rx=wrap(400-sX*1.15,1900)-280;if(rx>-280&&rx<W+10)yqP_stream(rx)}
+  {const rx=wrap(400-sX*1.15,1900)-280;if(rx>-280&&rx<W+10){yqP_stream(rx);fa1Rana(rx+120,GROUND+13,nw)}}
   yqP_band();
   const fo2=(sX*1.15)%72;
   const fn2=Math.floor(sX*1.15/72);
@@ -4404,7 +4404,7 @@ function sbFlambSolo(px,by){const G=by-4;sbFlamb(px+70,G,1.2,30);sbPetals(px+70,
 function sbCrema(px,by){const G=by-4;sbCasa(px+20,G,{w:190,h:32,c:'#f6e6a6',d:'#dcc884',r:'#c8503c',t:'#ffffff',k:7,ge:[0,78],po:[96,150],cols:[100,146],win:[[20,14],[58,14],[164,14]],door:[118,'#2f6a8a'],sh:'#ffffff',ham:[104,142]});
   // a trinitaria spilling over the wall, and a red car parked
   sbF('#3f8a3a',()=>{sbE(px+16,G-30,14,10);sbE(px+8,G-18,10,12)});x.fillStyle='#d8308a';x.beginPath();for(let i=0;i<9;i++){const u=hash(i*5.3+7)*26-13,v=hash(i*2.9+1)*24;sbE(px+12+u,G-36+v,3,2.2)}x.fill();
-  sbDrive(px+204,px+246,G,8);sbRocas(px+24,px+92,G+1.4,7);sbLux('cay',px+225,G+2,1,.8,'#c82a2a')}
+  sbDrive(px+204,px+246,G,8);sbRocas(px+24,px+92,G+1.4,7);sbLux('cay',px+225,G+2,1,.8,'#c82a2a');fa1Zebra(px+22.9,G-33.5)}
 function sbNavidad(px,by){const G=by-4;sbCasa(px+20,G,{w:200,h:32,c:'#f6f4ee',d:'#d8d4c8',r:'#b84a34',t:'#ffffff',k:9,gab:[100,46],po:[70,130],cols:[74,126],win:[[20,14],[154,14],[184,12]],door:[94,'#2a6a3a'],sh:'#2a6a3a'});
   sbFlatCarport(px+228,90,G);sbLux('g',px+273,G-1,1,.8,'#5a6068');sbDrive(px+230,px+316,G,10);sbRocas(px+28,px+92,G+1.4,9);sbPalm(px+8,G,80,.04,31);sbPalm(px+336,G,74,-.05,32);
   if(sbN){// icicle lights on the eave, palms wrapped in lights, and the Reyes Magos lit up on the lawn
@@ -7316,7 +7316,7 @@ function crPatas(q,G,up,tt,lk){x.save();x.beginPath();x.rect(q-44,G-70,88,71);x.
   x.fillStyle='#0c0a0a';x.beginPath();x.ellipse(fx-.1,hy+1.35,.95,.62,0,0,7);x.fill(); // the small black nose
   x.strokeStyle='#6a5a52';x.lineWidth=.35;x.beginPath();x.moveTo(fx-.8,hy+2.7);x.quadraticCurveTo(fx-.1,hy+3.1,fx+.6,hy+2.7);x.stroke(); // the mouth
   x.restore()}
-function crV_monte(px,by){if(!crMono||crNW>.5)return;const ph=(t%600)/600,up=ph<.1?ph/.1:ph<.75?1:ph<.85?1-(ph-.75)/.1:0;if(up<=0)return;
+function crV_monte(px,by){fa1Juey(px+70,by);if(!crMono||crNW>.5)return;const ph=(t%600)/600,up=ph<.1?ph/.1:ph<.75?1:ph<.85?1-(ph-.75)/.1:0;if(up<=0)return;
   const sm=v=>v<=0?0:v>=1?1:v*v*(3-2*v),lk=sm((ph-.26)/.07)*(1-sm((ph-.56)/.07)),q=px+176; // it sits in one spot (world x): the look turns smoothly
   crPatas(q,by-1,up,t,lk);const G=by;x.fillStyle='#d2bc72';for(let k=0;k<9;k++){const a=px+156+k*4;x.beginPath();x.moveTo(a,G+2);x.lineTo(a+1.4,G-8-hash(k*5)*4);x.lineTo(a+3,G+2);x.fill()}
   if(up>.9&&crX(q)>40&&crX(q)<W-40){crOn.mono=true;if(!cbSaid.eggcrmono&&quiet()&&!gwIn){cbSaid.eggcrmono=1;say(CRL.egMono,160)}}}
@@ -7476,7 +7476,7 @@ const CRFACTS=['The salt ponds of Cabo Rojo turn pink because microbes that love
   'Patas monkeys escaped from research islands off the southwest coast decades ago. Today a wild population lives in the dry savannas of Cabo Rojo and Lajas.',
   'Next door, in Lajas, the road PR-303 was declared the Ruta Extraterrestre in 2005, because the area is famous for OVNI stories.',
   'Joyuda, on PR-102, is known for its seafood restaurants built over the water.'];
-FACTS.caborojo=CRFACTS;LN_HOME.caborojo=CRL.home.slice(0,2);LN_MCR.caborojo=crashCR.slice(0,3);LN_MBR.caborojo=braggyCR.slice(0,4);
+CRFACTS.push('The juey mono (purple land crab) lives on land in coastal forests, like Cabo Rojo’s, and Mona Island. It comes out at night, and the females walk to the sea only to release their eggs.');FACTS.caborojo=CRFACTS;LN_HOME.caborojo=CRL.home.slice(0,2);LN_MCR.caborojo=crashCR.slice(0,3);LN_MBR.caborojo=braggyCR.slice(0,4);
 // ---- the walker and flier eggs (EGGS.caborojo): near(key) is true while that stretch of the coast is on screen or coming up
 function crNear(k){const e=CRLAY.find(r=>r[2]===k);if(!e)return false;const d=wrap(e[0]*CRS-wrap(oX*1.3,CRP),CRP);return d<W+120||d>CRP-e[1]*CRS}
 // the gallareta azul (purple gallinule) stepping on lily pads: purple-blue body, green back, red bill with a yellow tip, pale-blue shield
@@ -11072,6 +11072,8 @@ function lrPlatanal(px,by){const G=by-4;
   for(const[q,s,k]of[[14,1.4,1],[44,1.2,2],[238,1.35,3],[272,1.5,4]])lrPlatano(px+q,G,s,k);
   const x0=px+82,w=124,top=G-44;
   x.fillStyle='#6a4a2a';for(const q of[x0+2,x0+w-4])x.fillRect(q,top,3,44);
+  // (fauna1) a parcha vine up the left post, and the alas plateadas visiting its flowers (life size, under the roof and the sign)
+  x.save();x.translate(x0+3.5,G);x.scale(1/lrS,1/lrS);spr('fa1Pv',-9,-54,16,56,fa1ParchaVine,0);fa1Fritillary();x.restore();
   lrF('#a8aaa8',()=>{x.moveTo(x0-8,top+4);x.lineTo(x0+w+8,top-2);x.lineTo(x0+w+8,top-6);x.lineTo(x0-8,top);x.closePath()});x.fillStyle='#b8643a';for(let q=x0-6;q<x0+w+6;q+=9)x.fillRect(q,top-4+(q-x0)*-.05,4,4);
   nlBox(x0+6,top+4,w-12,12,'#ffffff');lrTxt('PLÁTANOS · GUINEOS',x0+w/2,top+8,w-18,'900 5.6px Fredoka,Arial Black,Arial,sans-serif','#c8242a');lrTxt('AGUACATES · CHINAS',x0+w/2,top+13.2,w-24,'bold 4.6px Fredoka,Arial,sans-serif','#2f7a3a');
   // the bunches hanging, the counter with the crates
@@ -25756,6 +25758,129 @@ function jibaro(jx,fy){const ph=t/9,bob=Math.abs(Math.sin(ph))*1.2;
   x.fillStyle='#e9b04a';x.beginPath();x.ellipse(jx,fy-31-bob,8,2,0,0,7);x.fill();x.beginPath();x.arc(jx,fy-31.5-bob,3.8,Math.PI,0);x.fill();x.strokeStyle='#8a5a1a';x.lineWidth=.5;x.beginPath();x.ellipse(jx,fy-31-bob,8,2,0,0,7);x.stroke()}
 // A lagartijo (anole) on the trunk, doing push-ups and flashing its throat fan.
 // A lagartijo (anole) on the trunk doing its push-ups: three quick lifts, then its orange dewlap fans out and folds away; big shiny eye.
+// ── (fauna1) five real Puerto Rican animals, each where it really lives (the owner's photos from a PR nature account) ──
+// Each body is baked once into a cached sprite (spr), in game px at the size it is seen, so a frame costs one or two drawImages per
+// animal and a few live strokes (a throat, a dewlap). Shown by world position only (they ride on their own slot / stream / tree, never
+// seeded by screen x); they come and go with the scenery at the screen edge, and fade with the hour (nothing pops).
+//   juey mono (Gecarcinus ruricola)      Cabo Rojo, the monte seco by Los Morrillos, at night: climbs out of its burrow, scuttles, goes back
+//   ranita de labio blanco (L. albilabris) El Yunque, on a mossy stone in the stream, at night: the white lip, the throat pulsing as it calls
+//   lagartijo esmeralda (A. evermanni)   El Yunque, on the múcaro's trunk, by day: head bobs and the yellow dewlap
+//   zebra longwing (H. charithonia)      Sabanera, the trinitaria by the light-yellow house, by day: a slow flutter, rests on a flower
+//   alas plateadas (Agraulis vanillae)   Lares, a parcha vine up the fruit stand's post, by day: visits the passionflowers
+function fa1S(v){return v<=0?0:v>=1?1:v*v*(3-2*v)}
+// ---- juey mono: violet domed carapace, one big claw, red-orange joints and tips, small red eyes on stalks. Origin: the ground under it.
+function fa1JueyBody(k){const V='#7d55cc',L='#a88ae8',D='#55399c',O='#d4553a';x.lineCap='round';x.lineJoin='round';
+  for(const sd of[-1,1])for(let i=0;i<3;i++){const ph=(i+(sd>0?1:0)+k)%2,kx=sd*(6.2+i*1.5),ky=-5.6+i*.7-ph*.7,fx=sd*(7.2+i*2.2)+sd*(ph?.5:-.3);
+    x.strokeStyle=D;x.lineWidth=1.4;x.beginPath();x.moveTo(sd*2.2,-3.4);x.lineTo(kx,ky);x.stroke();
+    x.strokeStyle=V;x.lineWidth=1.15;x.beginPath();x.moveTo(kx,ky);x.lineTo(fx,0);x.stroke();
+    x.strokeStyle=O;x.lineWidth=.9;x.beginPath();x.moveTo(kx+(fx-kx)*.78,ky*.22);x.lineTo(fx,0);x.stroke();x.fillStyle=O;x.beginPath();x.arc(kx,ky,.65,0,7);x.fill()}
+  // the eye stalks (behind the shell's rim), the red eyes with a glint
+  x.strokeStyle=D;x.lineWidth=.9;x.beginPath();x.moveTo(-1.5,-7.4);x.lineTo(-1.8,-9.6);x.moveTo(1.5,-7.4);x.lineTo(1.8,-9.6);x.stroke();
+  x.fillStyle='#d8342a';x.beginPath();x.arc(-1.85,-10,1,0,7);x.arc(1.85,-10,1,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(-1.6,-10.3,.33,0,7);x.arc(2.1,-10.3,.33,0,7);x.fill();
+  // the domed carapace: a darker rim underneath, the violet dome, one soft highlight
+  x.fillStyle=D;x.beginPath();x.ellipse(0,-4.3,5.6,2.9,0,0,7);x.fill();x.fillStyle=V;x.beginPath();x.ellipse(0,-5.5,5.5,3.5,0,0,7);x.fill();
+  x.fillStyle=L;x.beginPath();x.ellipse(-1.4,-7,2.6,1.1,-.12,0,7);x.fill();
+  // the small claw (left) and the big one (right): violet, the arm joints red-orange, the fingers pale at the tip
+  x.strokeStyle=V;x.lineWidth=1.5;x.beginPath();x.moveTo(-3.6,-3.4);x.lineTo(-6.2,-3.1);x.moveTo(3.6,-3.4);x.lineTo(5.6,-3.6);x.stroke();
+  x.fillStyle=O;x.beginPath();x.arc(-5.9,-3.1,.7,0,7);x.arc(5.3,-3.6,.75,0,7);x.fill();
+  x.fillStyle=V;x.beginPath();x.ellipse(-7.4,-3.5,1.7,1.15,.15,0,7);x.fill();x.fillStyle='#ecdcf6';x.beginPath();x.ellipse(-8.7,-3.2,.7,.5,.2,0,7);x.fill();
+  x.fillStyle=V;x.beginPath();x.ellipse(7.6,-4.3,2.9,2,-.18,0,7);x.fill();x.fillStyle=L;x.beginPath();x.ellipse(7.2,-5.3,1.7,.7,-.18,0,7);x.fill();
+  x.fillStyle='#ecdcf6';x.beginPath();x.ellipse(10.1,-4,1,.65,-.1,0,7);x.fill();x.strokeStyle=D;x.lineWidth=.45;x.beginPath();x.moveTo(8.4,-3.6);x.lineTo(10.6,-3.7);x.stroke()}
+// q,G: the burrow on the monte's ground (slot units, inside the strip's scale crSS); drawn life size
+function fa1Juey(q,G){x.save();x.translate(q,G);x.scale(1/crSS,1/crSS);
+  x.fillStyle='#c8b26c';x.beginPath();x.ellipse(0,.4,7,1.9,0,0,7);x.fill();x.fillStyle='#3a2c1c';x.beginPath();x.ellipse(0,.6,4.4,1.2,0,0,7);x.fill();
+  const a=mode==='hurricane'?0:fa1S((crNW-.45)/.3);
+  if(a>.01){const p=(t+137)%900,up=fa1S(p/70)*(1-fa1S((p-600)/60)),go=fa1S((p-210)/110)*(1-fa1S((p-470)/110)),walk=(p>210&&p<320)||(p>470&&p<580),k=walk?((t>>2)&1):0;
+    x.globalAlpha*=a;x.beginPath();x.rect(-16,-30,66,30.5);x.clip();// above the ground only: it climbs out of its burrow and back in
+    x.translate(0,(1-up)*12+(walk?0:Math.sin(t/23)*.25));spr('fa1J'+k,-13,-13,26,14,()=>fa1JueyBody(k),Math.round(go*22*4)/4)}
+  x.restore()}
+// ---- ranita de labio blanco: small, tan-olive with dark blotches, a pale yellow stripe down the side, the white upper lip. Facing right.
+function fa1RanaBody(){const B='#94804e',D='#4e3e24',S='#e6d27a',Wl='#f8f4e4';x.lineCap='round';x.lineJoin='round';
+  x.fillStyle=B;x.beginPath();x.moveTo(-6.4,-.6);x.bezierCurveTo(-7.6,-4.6,-4.4,-7.6,-.6,-7.2);x.bezierCurveTo(2.6,-6.9,5.4,-5.6,7.6,-3.6);x.quadraticCurveTo(7.2,-2.6,5.6,-2.2);x.quadraticCurveTo(2.4,-.2,-1.6,-.2);x.quadraticCurveTo(-5,-.1,-6.4,-.6);x.fill();
+  x.fillStyle='#e4dcc0';x.beginPath();x.moveTo(5.4,-2.3);x.quadraticCurveTo(2.4,-.3,-1.4,-.3);x.quadraticCurveTo(1.6,-1.8,5.4,-2.3);x.fill();
+  x.fillStyle=D;x.beginPath();x.ellipse(-3.6,-5.5,1.6,.9,-.3,0,7);x.ellipse(-.3,-6.3,1.3,.7,0,0,7);x.ellipse(2.4,-5.4,1.1,.6,.2,0,7);x.ellipse(-5.5,-3,1,.7,.4,0,7);x.fill();
+  x.strokeStyle=S;x.lineWidth=.85;x.beginPath();x.moveTo(2.2,-5.9);x.quadraticCurveTo(-2,-6.2,-5.8,-3.6);x.stroke();
+  // the hind leg folded under (the frog "Z"), barred, long thin toes; the front leg
+  x.fillStyle=B;x.beginPath();x.ellipse(-3.4,-2,3.6,2.2,-.25,0,7);x.fill();x.strokeStyle=D;x.lineWidth=.55;x.beginPath();x.moveTo(-4.6,-3.6);x.lineTo(-4,-.6);x.moveTo(-2.4,-3.8);x.lineTo(-1.8,-.9);x.stroke();
+  x.strokeStyle=B;x.lineWidth=1.8;x.beginPath();x.moveTo(-.8,-.7);x.lineTo(-6.8,-.4);x.stroke();x.lineWidth=1;x.beginPath();x.moveTo(-6.8,-.2);x.lineTo(-1.6,0);x.stroke();
+  x.lineWidth=.45;x.strokeStyle='#7a6840';x.beginPath();x.moveTo(-1.8,0);x.lineTo(.4,.1);x.moveTo(-1.8,0);x.lineTo(.1,-.5);x.stroke();
+  x.strokeStyle=B;x.lineWidth=1.25;x.beginPath();x.moveTo(3,-2.6);x.lineTo(3.7,-.2);x.stroke();x.lineWidth=.45;x.strokeStyle='#7a6840';x.beginPath();x.moveTo(3.6,0);x.lineTo(5.2,0);x.moveTo(3.6,0);x.lineTo(4.8,-.5);x.stroke();
+  // the white upper lip, the mouth, the eardrum, the nostril
+  x.strokeStyle=Wl;x.lineWidth=.85;x.beginPath();x.moveTo(6.3,-3.5);x.quadraticCurveTo(4.4,-3.5,2.2,-2.8);x.stroke();
+  x.strokeStyle=D;x.lineWidth=.4;x.beginPath();x.moveTo(7.3,-3.1);x.quadraticCurveTo(5,-2.6,3,-2.4);x.stroke();
+  x.fillStyle='#6e5a34';x.beginPath();x.arc(1.3,-4.4,.8,0,7);x.fill();x.fillStyle=D;x.fillRect(6.3,-4.6,.45,.45);
+  // the eye: a bulging dark eye under a lid, a golden rim, a glint
+  x.fillStyle=B;x.beginPath();x.arc(3.8,-5.6,1.65,0,7);x.fill();x.fillStyle='#d9b24a';x.beginPath();x.arc(3.8,-5.6,1.3,0,7);x.fill();x.fillStyle='#24180e';x.beginPath();x.arc(3.85,-5.55,1.08,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(4.25,-6,.34,0,7);x.fill();x.fillStyle='#ff8a9a50';x.beginPath();x.ellipse(4.6,-3.9,.9,.45,0,0,7);x.fill()}
+function fa1Rana(fx,fy,nw){const a=mode==='hurricane'?0:fa1S((nw-.3)/.3);if(a<.01)return;const q=qScale,sing=((t+91)%260)<90;
+  x.save();x.globalAlpha*=a;x.translate(Math.round(fx*q)/q,Math.round(fy*q)/q);spr('fa1R',-11,-13,22,14,()=>{x.scale(1.2,1.2);fa1RanaBody()},0);
+  if(sing){const r=1.1+1.3*(.5+.5*Math.sin(t/1.8));x.fillStyle='#efe8d2';x.beginPath();x.ellipse(5.5,-1.8,r*1.15,r*.8,0,0,7);x.fill()}x.restore()}
+// ---- lagartijo esmeralda: bright yellow-green, slender, a pointed snout, the pale ring around the eye; head up on a trunk. Origin: the hip.
+function fa1AnolBody(){const G='#9ccf2c',Lt='#cfe66c',Dk='#6f9a1e';x.lineCap='round';x.lineJoin='round';
+  x.strokeStyle=Dk;x.lineWidth=1;x.beginPath();x.moveTo(1.4,-7.2);x.lineTo(3.3,-7.9);x.lineTo(3.8,-9.4);x.moveTo(1.3,-.4);x.lineTo(3.3,-1);x.lineTo(3.9,-2.6);x.stroke();
+  x.strokeStyle=G;x.lineWidth=2.1;x.beginPath();x.moveTo(.1,.2);x.quadraticCurveTo(1.3,4.2,.4,7.8);x.stroke();x.lineWidth=1.3;x.beginPath();x.moveTo(.4,7.6);x.quadraticCurveTo(-.5,11.2,.5,14.2);x.stroke();
+  x.lineWidth=.7;x.beginPath();x.moveTo(.5,14);x.quadraticCurveTo(1.2,15.6,.7,16.8);x.stroke();
+  x.fillStyle=G;x.beginPath();x.ellipse(.2,-4.3,1.75,5.1,.04,0,7);x.fill();
+  x.beginPath();x.moveTo(-1.5,-8.1);x.bezierCurveTo(-2.2,-11,-2,-13.6,-1.1,-15.4);x.bezierCurveTo(.3,-14.3,1.9,-11.6,1.9,-8.5);x.closePath();x.fill();
+  x.fillStyle=Lt;x.beginPath();x.ellipse(-.8,-4.3,.75,4,0,0,7);x.fill();x.strokeStyle=Dk;x.lineWidth=.5;x.beginPath();x.moveTo(1.8,-.8);x.quadraticCurveTo(2.2,-4.6,1.8,-8.4);x.stroke();
+  x.strokeStyle=G;x.lineWidth=1.1;x.beginPath();x.moveTo(-1,-7);x.lineTo(-3.2,-6.4);x.lineTo(-3.6,-4.9);x.moveTo(-1,-.4);x.lineTo(-3.3,.5);x.lineTo(-3.4,2.3);x.stroke();
+  x.lineWidth=.4;x.beginPath();for(const[a,b]of[[-3.6,-4.9],[-3.4,2.3]]){x.moveTo(a,b);x.lineTo(a-.9,b+.5);x.moveTo(a,b);x.lineTo(a+.2,b+1);x.moveTo(a,b);x.lineTo(a+.9,b+.5)}x.stroke();
+  x.fillStyle='#dff4ee';x.beginPath();x.arc(.2,-11.5,1.05,0,7);x.fill();x.fillStyle='#1d1d22';x.beginPath();x.arc(.2,-11.5,.62,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(.42,-11.8,.24,0,7);x.fill();
+  x.fillStyle='#3a4a18';x.beginPath();x.arc(1.1,-9.4,.36,0,7);x.fill();x.fillStyle=Dk;x.fillRect(-1.25,-14.4,.4,.4)}
+// on a trunk drawn at scale sc (the múcaro's tree): life size, by day; three bobs, then the dewlap fans out and folds back
+function fa1Anol(lx,ly,sc,nw){const a=1-fa1S((nw-.25)/.3);if(a<.01)return;const c=(t+40)%240,pu=c<84?Math.abs(Math.sin(c/84*3*Math.PI)):0,fan=c>30&&c<130?Math.sin((c-30)/100*Math.PI):0;
+  x.save();x.globalAlpha*=a;x.translate(lx,ly);x.scale(1/sc,1/sc);x.rotate(-pu*.07);x.translate(-pu*.5,0);
+  if(fan>.02){x.fillStyle='#f2b22a';x.beginPath();x.ellipse(-1.6-fan*2,-9.8,.8+fan*2.2,1+fan*1.9,0,0,7);x.fill();x.fillStyle='#ffe07a';x.beginPath();x.ellipse(-1.6-fan*2.2,-9.8,fan*1.1,fan*1.1,0,0,7);x.fill()}
+  spr('fa1A',-6,-17,12,35,fa1AnolBody,0);x.restore()}
+// ---- butterflies, seen from above: one baked half-pair of wings, mirrored and flattened as it beats, and a baked body
+function fa1Bfly(kw,fw,kb,fb,bx,by,f,rot){x.save();x.translate(bx,by);x.rotate(rot);for(const sd of[-1,1]){x.save();x.scale(sd*f,1);spr(kw,-1,-9,13,15,fw,0);x.restore()}spr(kb,-3,-8,6,12,fb,0);x.restore()}
+function fa1BBody(c,dot){return()=>{x.fillStyle=c;x.beginPath();x.ellipse(0,0,.75,3.3,0,0,7);x.fill();x.beginPath();x.arc(0,-3.5,.85,0,7);x.fill();
+  if(dot){x.fillStyle=dot;x.fillRect(-.3,-2.4,.6,.6);x.fillRect(-.3,-1,.6,.6)}x.strokeStyle=c;x.lineWidth=.35;x.lineCap='round';x.beginPath();x.moveTo(-.3,-4.1);x.quadraticCurveTo(-.9,-5.8,-1.7,-6.9);x.moveTo(.3,-4.1);x.quadraticCurveTo(.9,-5.8,1.7,-6.9);x.stroke();
+  x.fillStyle=c;x.beginPath();x.arc(-1.75,-7,.4,0,7);x.arc(1.75,-7,.4,0,7);x.fill()}}
+// zebra longwing: long narrow black wings, pale yellow bands, small red spots by the body, a row of pale dots on the hind edge
+function fa1ZebWing(){const K='#1e1b22',Y='#f4ea8a';x.save();x.beginPath();x.ellipse(4.9,-2.3,5.4,1.65,-.38,0,7);x.ellipse(3,1.5,3.3,1.55,.45,0,7);x.fillStyle=K;x.fill();x.clip();
+  x.strokeStyle=Y;x.lineCap='round';x.lineWidth=.8;x.beginPath();x.moveTo(.8,-1);x.lineTo(6.4,-3.4);x.moveTo(5.2,-1.2);x.lineTo(7.4,-2.4);x.moveTo(6.2,-4.3);x.lineTo(8.8,-4.6);x.moveTo(.8,.9);x.lineTo(5.4,1.9);x.stroke();
+  x.fillStyle=Y;for(const[a,b]of[[3.4,2.8],[4.4,2.6],[5.3,2.2]]){x.beginPath();x.arc(a,b,.28,0,7);x.fill()}
+  x.fillStyle='#e8343a';x.beginPath();x.arc(.9,1.8,.36,0,7);x.arc(1.6,2.2,.32,0,7);x.fill();x.restore()}
+// Gulf fritillary (alas plateadas): bright orange above, black dots and veins, three white-eyed spots on the front edge;
+// underneath brown-orange with silver spots (shown as the wings close)
+function fa1FriWing(){const O='#f08a24',K='#2e1a10';x.save();x.beginPath();x.ellipse(4.6,-2.5,5,2.25,-.5,0,7);x.ellipse(2.9,1.6,3.3,2,.45,0,7);x.fillStyle=O;x.fill();x.clip();
+  x.strokeStyle='#b85a16';x.lineWidth=.3;x.beginPath();x.moveTo(.5,-.6);x.lineTo(7.6,-4.6);x.moveTo(.6,-.2);x.lineTo(7,-1.8);x.moveTo(.5,.6);x.lineTo(5.4,2.4);x.stroke();
+  x.strokeStyle='#5a2c10';x.lineWidth=.8;x.beginPath();x.ellipse(2.9,1.6,3.3,2,.45,-.4,2.4);x.stroke();
+  x.fillStyle=K;for(const[a,b,r]of[[2.5,-2.5,.55],[4,-3.5,.55],[5.6,-4.3,.5],[3.4,-1.3,.4],[5.2,-2,.4],[3.6,2.8,.38],[4.6,2.4,.38],[5.4,1.8,.34]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+  x.fillStyle='#fff';for(const[a,b]of[[2.5,-2.5],[4,-3.5],[5.6,-4.3]]){x.beginPath();x.arc(a,b,.22,0,7);x.fill()}x.restore()}
+function fa1FriUnder(){x.save();x.beginPath();x.ellipse(4.6,-2.5,5,2.25,-.5,0,7);x.ellipse(2.9,1.6,3.3,2,.45,0,7);x.fillStyle='#b8682c';x.fill();x.clip();
+  x.fillStyle='#e8882a';x.beginPath();x.ellipse(2.6,-1.6,2.6,1.2,-.5,0,7);x.fill();
+  x.fillStyle='#e6eaf2';for(const[a,b,rx,ry,r]of[[7,-4.2,.9,.45,-.5],[5.8,-3,.8,.4,-.5],[1.8,1.2,.75,.42,.45],[3.4,1.4,.8,.45,.45],[2.6,2.6,.7,.4,.45],[4.4,2.6,.72,.4,.45],[5.1,1.4,.6,.36,.45]]){x.beginPath();x.ellipse(a,b,rx,ry,r,0,7);x.fill()}x.restore()}
+// the zebra by Sabanera's trinitaria: (fx0,fy0) the flower it rests on; it flutters slowly above the bush, rests a while with its wings
+// spread, and flies on. By day only (at night it is off roosting): it fades with the evening.
+function fa1Zebra(fx0,fy0){let a=1-fa1S((sbNW-.2)/.3);a*=1-fa1S((rainA-.3)/.3);if(a<.01||mode==='hurricane')return;
+  const p=(t+311)%840,b=fa1S((p-420)/60)*(1-fa1S((p-760)/60)),w=t/95,
+    fx=fx0-4+Math.sin(w)*16+Math.sin(w*2.3)*4,fy=fy0-15+Math.sin(w*1.6+.7)*6+Math.sin(t/9)*1.2,
+    X=fx+(fx0-fx)*b,Y=fy+(fy0-2-fy)*b,f=(1-b)*(.3+.7*Math.abs(Math.sin(t/8)))+b*(.65+.3*Math.sin(t/45)),rot=(1-b)*Math.cos(w)*.22;
+  x.save();x.globalAlpha*=a;fa1Bfly('fa1Zw',fa1ZebWing,'fa1Zb',fa1BBody('#24202a','#f4ea8a'),X,Y,f,rot);x.restore()}
+// the parcha vine up the fruit stand's post (life size, origin at the post's foot): a winding stem, three-lobed leaves, two passionflowers
+// (white petals, the purple-and-white crown), a yellow parcha. Baked once.
+function fa1ParchaVine(){x.lineCap='round';x.strokeStyle='#4a8a32';x.lineWidth=.8;x.beginPath();x.moveTo(-.4,0);for(let y=-2;y>=-50;y-=2)x.lineTo(1.7*Math.sin(y/4.2),y);x.stroke();
+  x.lineWidth=.4;x.beginPath();for(const[a,b]of[[-2.6,-9],[-2.2,-36],[1.6,-30]]){x.moveTo(a,b);x.arc(a-.8,b,.8,0,5)}x.stroke();
+  const L=(lx,ly,r,an)=>{x.fillStyle='#3f8a34';x.beginPath();for(const k of[-1,0,1]){const g=an+k*.75;x.ellipse(lx+Math.cos(g)*r*.55,ly+Math.sin(g)*r*.55,r*.55,r*.3,g,0,7)}x.fill();
+    x.strokeStyle='#5aa84a';x.lineWidth=.3;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx+Math.cos(an)*r*.9,ly+Math.sin(an)*r*.9);x.stroke()};
+  L(-1.6,-5,3.8,-2.6);L(-1.4,-15,3.4,-2.9);L(-1.8,-33,3.4,-2.7);L(-1.2,-45,3,-2.4);L(1,-29,2.4,-.5);L(-1.2,-21,2.6,3.1);
+  x.strokeStyle='#4a8a32';x.lineWidth=.4;x.beginPath();x.moveTo(-1.4,-15);x.lineTo(-3.2,-13.4);x.stroke();
+  x.fillStyle='#f2c230';x.beginPath();x.ellipse(-3.4,-11.6,1.8,2.1,0,0,7);x.fill();x.fillStyle='#fae27a';x.beginPath();x.ellipse(-4,-12.4,.6,.8,0,0,7);x.fill();
+  const F=(cx,cy,r)=>{x.fillStyle='#f6f2fa';x.beginPath();for(let i=0;i<10;i++){const g=i*Math.PI/5;x.ellipse(cx+Math.cos(g)*r*.62,cy+Math.sin(g)*r*.62,r*.42,r*.2,g,0,7)}x.fill();
+    x.fillStyle='#ffffff';x.beginPath();x.arc(cx,cy,r*.72,0,7);x.fill();x.fillStyle='#6a2a8e';x.beginPath();x.arc(cx,cy,r*.52,0,7);x.fill();
+    x.fillStyle='#d8c8ec';x.beginPath();x.arc(cx,cy,r*.34,0,7);x.fill();x.fillStyle='#b8d05a';x.beginPath();x.arc(cx,cy,r*.2,0,7);x.fill()};
+  F(-4.4,-26,3.4);F(-3,-40,2.8)}
+// the fritillary at the parcha: flies in loops beside the post, comes down to the lower flower, opens and closes its wings there
+// (the silver underside shows as they close), flies again. By day.
+function fa1Fritillary(){let a=1-fa1S((lrNW-.2)/.3);a*=1-fa1S((rainA-.3)/.3);if(a<.01||mode==='hurricane')return;
+  const p=(t+173)%780,b=fa1S((p-380)/60)*(1-fa1S((p-700)/60)),w=t/80,
+    fx=-15+Math.sin(w)*8+Math.sin(w*2.1+1)*3,fy=-34+Math.sin(w*1.7)*5+Math.sin(t/8),
+    X=fx+(-4.4-fx)*b,Y=fy+(-27.6-fy)*b,fp=.5+.42*Math.sin(t/38),f=(1-b)*(.25+.75*Math.abs(Math.sin(t/6)))+b*fp,rot=(1-b)*Math.cos(w)*.25;
+  x.save();x.globalAlpha*=a;fa1Bfly('fa1Fw',fa1FriWing,'fa1Fb',fa1BBody('#7a4218',null),X,Y,f,rot);
+  const u=b*fa1S((.78-fp)/.3);if(u>.01){x.translate(X,Y);x.rotate(rot);x.globalAlpha*=u;for(const sd of[-1,1]){x.save();x.scale(sd*f,1);spr('fa1Fu',-1,-9,13,15,fa1FriUnder,0);x.restore()}spr('fa1Fb',-3,-8,6,12,fa1BBody('#7a4218',null),0)}
+  x.restore()}
 function lagartijo(lx,ly){const c=t%200,pu=c<84?Math.abs(Math.sin(c/84*3*Math.PI))*2.4:0,fan=c>24&&c<120?Math.sin((c-24)/96*Math.PI):0;x.save();x.translate(lx,ly);
   x.strokeStyle='#7f9650';x.lineWidth=1.1;x.lineCap='round';x.beginPath();x.moveTo(0,5);x.quadraticCurveTo(-2.4,10,.6,15);x.moveTo(-1.5,3);x.lineTo(-4,5);x.moveTo(1.5,3);x.lineTo(4,5);
   x.moveTo(-1.2,-3);x.lineTo(-3.6+pu*.3,-4.6-pu*.6);x.moveTo(1.2,-3);x.lineTo(3.6+pu*.9,-4.6-pu*.6);x.stroke();x.lineCap='butt';
@@ -28285,6 +28410,48 @@ window.__i4={msg:i4_msg,cal:i4_cal,tw:i4_tw,off:()=>i4_off(),twK:()=>i4_twK,txt:
 window.__ch={paint:ch_paint,lb:ch_lb,v:CH_V,ic:ch_ic,bird:ch_bird}; // pa' las pruebas
 
 window.claude?.hot?.snapshot?.(()=>({best}));
+// (polish1) micro-animations: press, sliding indicator, count-up, climbing rows, sheets; the name box errors; Recientes in the picker
+{const s=document.createElement('style');s.id='pz_polish';s.textContent="@property --pz-n{syntax:'<integer>';inherits:false;initial-value:0}\n/* (5a) one backdrop on every sheet, ~66 % dark */\n.sht,#alb{background-color:rgb(0 0 0/.66)}\n/* (2) sliding indicator */\n#lv.pz_i{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;isolation:isolate}#lv.pz_i[hidden]{display:none}\n#lv.pz_i>button{position:relative;z-index:1;padding-left:.2em;padding-right:.2em}\n#lv.pz_i>button[aria-pressed=true],#card .ch_tg.pz_i>button[aria-pressed=true],.ch_tg.pz_i>button[aria-pressed=true]{background:none;box-shadow:none}\n#lv.pz_i::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc((100% - 6px)/4);border-radius:999px;background-color:var(--pz-bgc);background-image:var(--pz-bgi);box-shadow:var(--pz-sh);z-index:-1;pointer-events:none}\n#lv.pz_i:has(>button:nth-child(2)[aria-pressed=true])::before{transform:translateX(calc(100% + 2px))}\n#lv.pz_i:has(>button:nth-child(3)[aria-pressed=true])::before{transform:translateX(calc(200% + 4px))}\n#lv.pz_i:has(>button:nth-child(4)[aria-pressed=true])::before{transform:translateX(calc(300% + 6px))}\n#lv.pz_i:not(:has(>button[aria-pressed=true]))::before,.ch_tg.pz_i:not(:has(>button[aria-pressed=true]))::before{opacity:0}\n.ch_tg.pz_i{position:relative;isolation:isolate}\n.ch_tg.pz_i>button{z-index:1}\n/* two options of different widths: each has its own pill (sized once, in % of the toggle), and on a change the leaving pill slides\n   over to the new one while fading out and the new one slides in from the old place (transform + opacity only) */\n.ch_tg.pz_i::before,.ch_tg.pz_i::after{content:'';position:absolute;top:2px;bottom:2px;border-radius:999px;background-color:var(--pz-bgc);background-image:var(--pz-bgi);box-shadow:var(--pz-sh);z-index:-1;pointer-events:none}\n.ch_tg.pz_i::before{left:2px;width:calc((100% - 4px)*var(--pz-a,.4))}\n.ch_tg.pz_i::after{left:calc(2px + (100% - 4px)*var(--pz-a,.4));width:calc((100% - 4px)*(1 - var(--pz-a,.4)));opacity:0;transform:translateX(calc(-100%*var(--pz-r,.67)))}\n.ch_tg.pz_i:has(>button:nth-child(2)[aria-pressed=true])::before{opacity:0;transform:translateX(100%)}\n.ch_tg.pz_i:has(>button:nth-child(2)[aria-pressed=true])::after{opacity:1;transform:none}\n.ch_tg.pz_i:not(:has(>button[aria-pressed=true]))::after{opacity:0}\n/* (3) numbers */\n#best,.pz_n{font-variant-numeric:tabular-nums}\n.pz_n{position:relative;counter-reset:pzn var(--pz-n)}\n/* (4) your row on top while it climbs */\n#ch_lt li.me{position:relative;z-index:1}\n/* name box: the label stays visible, the error sits right under the field */\n#card #nf:not(.warn)>label,#ch_ps #nf:not(.warn)>label{display:block}\n#card #nf>label{font-size:.85em;line-height:1.2;text-align:left;margin:0 0 -.1em .35em;opacity:.85}\n#nf .nfe{margin:0 .35em;font-size:.85em;line-height:1.25;text-align:left;color:var(--sun);text-wrap:pretty}#nf .nfe[hidden]{display:none}\n/* Mapa picker: Recientes first */\n#pl.pz_r::before,#pl.pz_r::after{grid-column:1/-1;font:700 .8em Fredoka,sans-serif;opacity:.8;margin:0 .3em -.15em}\n#pl.pz_r::before{content:'Recientes';order:-9}#pl.pz_r::after{content:'Todos los mapas';order:-1;margin-top:.35em}\n#pl.pz_r>[data-pzr=\"0\"]{order:-8}#pl.pz_r>[data-pzr=\"1\"]{order:-7}#pl.pz_r>[data-pzr=\"2\"]{order:-6}#pl.pz_r>[data-pzr=\"3\"]{order:-5}\n#pl.pz_r>button:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}\n#pl.pz_r>button[data-pzl]{grid-column:1/-1;justify-self:center;width:calc(50% - .225em)}\n@media (prefers-reduced-motion:no-preference){\n/* (1) press */\n:where(button,summary,#card .hint){transition:scale .38s cubic-bezier(.34,1.7,.5,1)}\n:where(button,summary,#card .hint):where(:active,[data-pz-p]):not(:disabled){scale:.96;transition-duration:.09s;transition-timing-function:cubic-bezier(.3,.7,.4,1)}\n/* (2) slide */\n#lv.pz_i::before{transition:transform .34s cubic-bezier(.3,1.25,.4,1),opacity .2s}.ch_tg.pz_i::before,.ch_tg.pz_i::after{transition:transform .34s cubic-bezier(.3,1.1,.4,1),opacity .3s ease}\n#lv.pz_i>button,.ch_tg.pz_i>button{transition:scale .38s cubic-bezier(.34,1.7,.5,1),color .22s}\n/* (3) count-up: the real digits keep their place (hidden), a counter runs over them */\n.pz_n.pz_go{animation:pz_c .42s cubic-bezier(.2,.75,.3,1)}\n.pz_n.pz_go>span{animation:pz_h .42s}\n.pz_n.pz_go::after{content:counter(pzn);position:absolute;right:0;top:0;opacity:0;animation:pz_o .42s}\n/* (5) sheets */\n.sht,#alb{transition:background-color .26s ease,display .34s allow-discrete}\n.sht>.shc,#albc{transition:transform .34s cubic-bezier(.22,1,.36,1)}\n.sht[hidden],#alb[hidden]{background-color:transparent;pointer-events:none}\n.sht[hidden]>.shc,#alb[hidden]>#albc{transform:translateY(100vh)}\n@starting-style{.sht:not([hidden]),#alb:not([hidden]){background-color:transparent}.sht:not([hidden])>.shc,#alb:not([hidden])>#albc{transform:translateY(100vh)}}\n}\n@keyframes pz_c{from{--pz-n:0}}@keyframes pz_h{from,to{opacity:0}}@keyframes pz_o{from,to{opacity:1}}";document.head.append(s)}
+const pz_rm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+// (1) press: a passive capture listener marks the pressed button (iOS also needs a touchstart listener for :active); never blocks the tap
+{let pe=null,pt=0;const off=()=>{const e=pe;pe=null;if(!e)return;const w=Math.max(0,90-(performance.now()-pt));w?setTimeout(()=>{if(pe!==e)e.removeAttribute('data-pz-p')},w):e.removeAttribute('data-pz-p')};
+  addEventListener('pointerdown',e=>{off();const t=e.target;let b=t&&t.closest?t.closest('button,summary'):null;if(!b&&t===cv&&!ov.classList.contains('off'))b=HI;if(!b||b.disabled)return;pe=b;pt=performance.now();b.setAttribute('data-pz-p','')},{capture:true,passive:true});
+  for(const ev of['pointerup','pointercancel'])addEventListener(ev,off,{capture:true,passive:true});document.addEventListener('touchstart',()=>{},{passive:true})}
+// (2) the sliding indicator takes the pressed look the game already gives a pressed button (read once, so palettes carry over)
+function pz_ind(C){try{if(!C||C.classList.contains('pz_i')||!CSS.supports('selector(:has(a))'))return;const b=C.querySelector('button');if(!b)return;const k=b.cloneNode(true);k.removeAttribute('id');k.setAttribute('aria-pressed','true');k.style.cssText='position:absolute;visibility:hidden;pointer-events:none';C.append(k);
+  const cs=getComputedStyle(k),bc=cs.backgroundColor,bi=cs.backgroundImage,sh=cs.boxShadow;k.remove();C.style.setProperty('--pz-bgc',bc);C.style.setProperty('--pz-bgi',bi);C.style.setProperty('--pz-sh',sh);C.classList.add('pz_i')}catch(e){}}
+pz_ind(document.getElementById('lv'));
+{const tg=CH_LH.querySelector('.ch_tg');pz_ind(tg);
+  // the toggle's two pills keep the buttons' own widths: their split, measured once (and again when the font has loaded), in % so font fitting keeps it
+  const sz=()=>{try{const[a,b]=tg.children;const w0=a.offsetWidth,w1=b.offsetWidth;if(!(w0>0&&w1>0))return;const f=(w0/(w0+w1)).toFixed(4),r=(w0/w1).toFixed(4);if(tg.style.getPropertyValue('--pz-a')!==f){tg.style.setProperty('--pz-a',f);tg.style.setProperty('--pz-r',r)}}catch(e){}};
+  sz();try{document.fonts&&document.fonts.ready.then(sz)}catch(e){}if(tg.hidden){const mo=new MutationObserver(()=>{if(!tg.hidden){mo.disconnect();sz()}});mo.observe(tg,{attributes:true,attributeFilter:['hidden']})}}
+// (3) game over: Score and Récord count up (CSS only: one write, no frame loop); (c) the map you just played goes in the recents
+let pz_recL=[];try{pz_recL=JSON.parse(localStorage.getItem('cotorraRecientes')||'[]').filter(x=>typeof x==='string').slice(0,4)}catch(e){}
+function pz_over(){if(st!=='over')return;try{pz_recL=[place,...pz_recL.filter(x=>x!==place)].slice(0,4);localStorage.setItem('cotorraRecientes',JSON.stringify(pz_recL))}catch(e){}
+  const m=M.textContent.match(/^Score (\d+)(\s+·\s+)Récord (\d+)$/);if(!m)return;const go=!pz_rm()&&!!(window.CSS&&CSS.registerProperty)?' pz_go':'';
+  const n=v=>'<span class="pz_n'+(+v>0?go:'')+'" style="--pz-n:'+(+v)+'"><span>'+v+'</span></span>';M.innerHTML='Score '+n(m[1])+m[2]+'Récord '+n(m[3])}
+{const o=show;show=function(a,b,c){o(a,b,c);try{pz_over()}catch(e){}}}
+// (4) Top cotorras: rows that change place slide there (FLIP); your row climbs from the pinned «Tú» line when it enters the top
+{const o=ch_lb;let pk='';ch_lb=function(){const h0=CH_LT.dataset.h,old=[...CH_LT.querySelectorAll('ol>li')].map(li=>{const n=li.querySelector('.ch_nm');return n?n.textContent:null}),y0=!CH_LY.hidden,k=period+'|'+mode;
+  const r=o.apply(this,arguments);try{const same=k===pk;pk=k;if(CH_LT.dataset.h===h0||!same||pz_rm()||CH_LB.hidden||ov.classList.contains('off')||!old.some(x=>x))return r;
+    const lis=[...CH_LT.querySelectorAll('ol>li')];if(!lis.length||!lis[0].animate)return r;const r0=lis[0].getBoundingClientRect(),P=lis[1]?lis[1].getBoundingClientRect().top-r0.top:r0.height;if(!(P>0))return r;
+    lis.forEach((li,i)=>{const n=li.querySelector('.ch_nm');if(!n)return;let j=old.indexOf(n.textContent);if(j<0&&li.classList.contains('me')&&y0)j=old.length;
+      if(j<0){li.animate([{opacity:0,transform:'translateY(.4em)'},{opacity:1,transform:'none'}],{duration:300,delay:120,easing:'ease-out',fill:'backwards'});return}
+      if(j!==i)li.animate([{transform:'translateY('+((j-i)*P)+'px)'},{transform:'none'}],{duration:li.classList.contains('me')?520:420,easing:'cubic-bezier(.3,1.15,.4,1)'})})}catch(e){}return r}}
+// (c) Mapa picker: «Recientes» (the current map and the last 3 others played) first, then every map; the tiles are only reordered
+function pz_rec(){try{if(MPS.hidden)return;const bs=[...PL.children].filter(b=>b.tagName==='BUTTON'),has=p=>bs.some(b=>b.dataset.p===p);
+  const ids=[place,...pz_recL.filter(x=>x!==place&&has(x))].filter(has).slice(0,4),on=ids.length>1;PL.classList.toggle('pz_r',on);
+  for(const b of bs){const i=on?ids.indexOf(b.dataset.p):-1;if(i>=0){if(b.dataset.pzr!==String(i))b.dataset.pzr=i}else if(b.dataset.pzr!=null)delete b.dataset.pzr;if(b.dataset.pzl!=null)delete b.dataset.pzl}
+  if(on){const rest=bs.filter(b=>b.dataset.pzr==null);if(rest.length%2)rest[rest.length-1].dataset.pzl=''}}catch(e){}}
+new MutationObserver(pz_rec).observe(MPS,{attributes:true,attributeFilter:['hidden']});
+NI.placeholder='Ej: Guayaba R.';
+// the name box: the game's messages (name taken, bad code, progress with another code) still go to the label; they are moved to the
+// line right under the field, and the label goes back to its words. An empty Save now says so. Typing clears the line.
+const NFE=document.getElementById('nfe'),nfErr=t=>{NFE.textContent=t;NFE.hidden=!t;if(t)requestAnimationFrame(()=>requestAnimationFrame(()=>{try{NFE.scrollIntoView({block:'nearest'})}catch(e){}}))};
+{let own=false;new MutationObserver(()=>{if(own){own=false;return}const t=NFL.textContent;if(t===NFT)nfErr('');else{nfErr(t);own=true;NFL.textContent=NFT}}).observe(NFL,{childList:true,characterData:true,subtree:true})}
+NF.addEventListener('submit',()=>{if(!NI.value.trim()){nfErr('Falta tu nombre: escribe aunque sea una letra.');NF.classList.add('warn');NI.focus()}});
+NI.addEventListener('input',()=>{if(!NF.dataset.claim&&!NFE.hidden&&!CODD.open){NF.classList.remove('warn');nfErr('')}});
+window.__pz={ind:pz_ind,rec:pz_rec,over:pz_over}; // pa' las pruebas
 }
 </script>
 <script data-push="guayaba">
