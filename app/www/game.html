@@ -28473,8 +28473,197 @@ function ch_paint(){try{
     const t=e.textContent,m=t.match(re);if(!m){e.dataset.ch=t;continue}e.innerHTML=ch_ic(ic||(m[1]==='🏆'?'mau':'gv'),'ch_bi')+'<span>'+ch_esc(t.slice(m[0].length))+'</span>';e.dataset.ch=e.textContent}
   ch_lb()}catch(e){}}
 // the leaderboard on the home card: top 3, then «Tú: Stassi · #5 · 100 pts ✎» and «Ver todo ›»
-let ch_n=3;const ch_tint=n=>{let h=0;for(const c of String(n||'').toLowerCase())h=(h*31+c.charCodeAt(0))>>>0;return['#3fbf6a','#2fb3a0','#7cc63a','#4aa3e0','#e0b02f','#e07a3a','#b07ae0','#e05a8a'][h%8]};
-const ch_av=n=>'<svg class="ch_ic ch_av" viewBox="0 0 24 24" aria-hidden="true" style="color:'+ch_tint(n)+'"><use href="#chi_av"/></svg>';
+let ch_n=3;
+/*gv:start*/
+// avc1 · guayabitas: every name gets its own guayabita colour (10 from palette A), the same on every phone.
+// Verde is the creator's colour and only shows when the server says the name belongs to her code
+// (guayabitas RPC, see avc1/report.md). Until that SQL is in Supabase nobody gets verde, and a pick from
+// the profile sheet shows only on your own phone. The icons are built once per colour as data URLs.
+const GV=[['coral','Coral','#ff8678'],['rosita','Rosita','#ffa3bf'],['dorada','Dorada','#ffc145'],['turquesa','Turquesa','#3fcfc4'],['lila','Lila','#b48cff'],
+  ['melocoton','Melocotón','#ffad6b'],['cielo','Cielo','#6cc0ee'],['flamboyan','Flamboyán','#ff5045'],['orquidea','Orquídea','#ea6ad0'],['crema','Crema','#fff1cf'],['verde','Verde','#3fbf4a']];
+const GV_GREEN=10,GV_K='cotorraGuayabita',GV_SRV=new Map(),GV_ASK=new Set(),GV_URL=[];let gv_off=false,gv_t=0,gv_rows=null;
+// the same name key as names.sql (nombre_key): lower case, no accents, only a-z and 0-9
+const gv_key=n=>String(n||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const gv_hash=k=>{let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)%10};
+const gv_mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+function gv_url(i){if(GV_URL[i])return GV_URL[i];const c=GV[i][2],lt=gv_mix(c,'#ffffff',.5),dk=gv_mix(c,i===9?'#8a6a2a':'#0a2a1c',i===9?.38:.42),
+  cr=i===7||i===0||i===8?'#ffc145':'#e8343a',s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><radialGradient id="b" cx=".34" cy=".3" r=".85">'+
+  '<stop offset="0" stop-color="'+lt+'"/><stop offset=".48" stop-color="'+c+'"/><stop offset="1" stop-color="'+dk+'"/></radialGradient></defs>'+
+  '<circle cx="12" cy="12" r="11.4" fill="#0a3a28"/><path d="M3.4 14.6C2.8 8.2 6.6 3.4 12.2 3.4c5.2 0 8.2 3.6 8.2 8 0 5.2-4 8.6-8.8 8.6-3.8 0-7.4-1.8-8.2-5.4z" fill="url(#b)" stroke="#0a3a28" stroke-width="1"/>'+
+  '<path d="M4.6 12.4c2.2-1 5-.2 6.4 2.2-2.4.8-5 .2-6.4-2.2z" fill="'+dk+'" opacity=".7"/><path d="M8.2 4.6c1.8-1 4.4-1.2 6.4-.2-1.6 1.2-4.2 1.6-6.4.2z" fill="'+cr+'"/>'+
+  '<ellipse cx="10.4" cy="15.6" rx="1.6" ry="1" fill="#ff6f8a" opacity=".55"/><circle cx="12.6" cy="10.2" r="3.3" fill="#fff" stroke="#0a3a28" stroke-width=".7"/><circle cx="13.3" cy="10.6" r="2.05" fill="#1a1a1a"/>'+
+  '<circle cx="14" cy="9.7" r=".8" fill="#fff"/><path d="M17.4 11.4c1.9-.2 3.3 1 3.3 2.6 0 1.1-.7 1.9-1.6 2.1.1-1.3-.5-2.3-1.7-2.7z" fill="#ffe9b8" stroke="#6b4a1a" stroke-width=".7" stroke-linejoin="round"/></svg>';
+  return GV_URL[i]='data:image/svg+xml,'+encodeURIComponent(s)}
+function gv_pick(){try{const v=localStorage.getItem(GV_K);return v==null||v===''?null:+v}catch(e){return null}}
+const gv_isMe=k=>!!nick&&k===gv_key(nick);
+// your own «Automático», and everybody else's colour when they never picked one
+const gv_auto=k=>{const s=GV_SRV.get(k);return s&&s.g?GV_GREEN:gv_hash(k)};
+function gv_idx(n){const k=gv_key(n),s=GV_SRV.get(k);
+  if(gv_isMe(k)){const p=gv_pick();if(p!=null&&p>=0&&p<10||p===GV_GREEN&&s&&s.g)return p;if(p!=null)return gv_auto(k)}
+  if(s&&s.c!=null&&(s.c>=0&&s.c<10||s.c===GV_GREEN&&s.g))return s.c;return gv_auto(k)}
+const ch_tint=n=>GV[gv_idx(n)][2]; // kept for anything that still asks for the plain colour
+const ch_av=n=>{gv_sync();const i=gv_idx(n);return '<img class="ch_ic ch_av" src="'+gv_url(i)+'" data-gv="'+GV[i][0]+'" alt="" aria-hidden="true" draggable="false">'};
+// one small read per new set of names (names.sql + avc1 SQL); a 404 means the SQL isn't there yet: hash colours only, no more asking
+function gv_sync(){if(!sb||gv_off||gv_rows===rows||!rows.length)return;gv_rows=rows;const ks=new Set();for(const r of rows.slice(0,40)){const k=gv_key(r.name);if(k&&!GV_ASK.has(k))ks.add(k)}
+  if(nick){const k=gv_key(nick);if(k&&!GV_ASK.has(k))ks.add(k)}if(!ks.size)return;clearTimeout(gv_t);gv_t=setTimeout(gv_fetch,200)}
+async function gv_fetch(){const q=[];for(const r of rows.slice(0,40)){const k=gv_key(r.name);if(k&&!GV_ASK.has(k)&&!q.includes(k))q.push(k)}if(nick){const k=gv_key(nick);if(k&&!GV_ASK.has(k)&&!q.includes(k))q.push(k)}
+  if(!q.length||gv_off)return;q.forEach(k=>GV_ASK.add(k));
+  try{const r=await fetch(SB_URL+'/rest/v1/rpc/guayabitas',{method:'POST',headers:sbH,body:JSON.stringify({p_keys:q})});
+    if(r.status===404||r.status===400){gv_off=true;gv_paintBox();return}if(!r.ok)throw 0;const j=await r.json();let ch=false;
+    if(Array.isArray(j))for(const x of j){if(!x||typeof x.k!=='string')continue;const c=x.c==null?null:+x.c;GV_SRV.set(x.k,{c:Number.isInteger(c)?c:null,g:x.g===true});ch=true}
+    if(ch)gv_repaint()}catch(e){q.forEach(k=>GV_ASK.delete(k))}}
+function gv_repaint(){try{CH_LT.dataset.h='';CH_LY.firstChild.dataset.h='';renderBoard()}catch(e){}gv_paintBox()}
+// «Tu guayabita» in the profile sheet: Automático + the 10 colours (+ verde, only when the server says you are the creator)
+const GV_BOX=document.createElement('div');GV_BOX.className='gv_box';
+GV_BOX.innerHTML='<h4>Tu guayabita</h4><div class="gv_sw" role="radiogroup" aria-label="Color de tu guayabita"></div><p class="gv_nt"></p>';
+{const sw=GV_BOX.querySelector('.gv_sw'),mk=(v,lab)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.gv=v;b.setAttribute('aria-label',lab);
+    b.innerHTML='<img alt="" draggable="false">'+(v==='a'?'<small>Auto</small>':'');sw.append(b);return b};
+  mk('a','Automático');for(let i=0;i<11;i++)mk(String(i),GV[i][1]);
+  {const s=document.createElement('style');s.textContent='.gv_box{margin:.9em 0 .2em;padding-top:.7em;border-top:1px solid #ffffff1f}.gv_box h4{margin:0 0 .45em;font:700 .8em Fredoka,sans-serif;color:var(--sun,#ffc23d);letter-spacing:.02em}'+
+    '.gv_sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25em}.gv_sw button{position:relative;display:grid;justify-items:center;align-content:start;min-height:56px;padding:6px 0 4px;border:0;border-radius:14px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+    '.gv_sw button[hidden]{display:none}.gv_sw img{display:block;width:34px;height:34px;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}.gv_sw small{font:600 .68em/1 Fredoka,sans-serif;margin-top:.15em;opacity:.85}'+
+    '.gv_sw button::after{content:"";position:absolute;inset:2px;border-radius:13px;box-shadow:inset 0 0 0 2px var(--sun,#ffc23d);opacity:0;transform:scale(.86);transition:opacity .2s ease-out,transform .22s cubic-bezier(.3,1.5,.5,1)}'+
+    '.gv_sw button[aria-checked=true]{background:#ffffff14}.gv_sw button[aria-checked=true]::after{opacity:1;transform:none}.gv_sw button[aria-checked=true] img{transform:scale(1.1)}'+
+    '.gv_nt{margin:.35em 0 0;font-size:.78em;opacity:.75}.gv_nt:empty{display:none}'+
+    '@media (prefers-reduced-motion:reduce){.gv_sw img,.gv_sw button::after{transition:opacity .12s linear}.gv_sw button[aria-checked=true] img{transform:none}}';document.head.append(s)}}
+function gv_paintBox(){try{const k=gv_key(nick),s=GV_SRV.get(k),cr=!!(s&&s.g),p=gv_pick(),cur=p==null||p===GV_GREEN&&!cr?'a':String(p);
+  for(const b of GV_BOX.querySelectorAll('.gv_sw button')){const v=b.dataset.gv,i=v==='a'?gv_auto(k):+v;if(v===String(GV_GREEN))b.hidden=!cr;const im=b.firstChild,u=gv_url(i);if(im.getAttribute('src')!==u)im.src=u;
+    const on=String(v===cur);if(b.getAttribute('aria-checked')!==on)b.setAttribute('aria-checked',on)}
+  const nt=GV_BOX.querySelector('.gv_nt'),t=!nick?'Ponte un nombre y escoge tu color.':gv_off||!sb?'Por ahora tu color se ve solo en este teléfono.':'';if(nt.textContent!==t)nt.textContent=t}catch(e){}}
+GV_BOX.querySelector('.gv_sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const v=b.dataset.gv;
+  try{if(v==='a')localStorage.removeItem(GV_K);else localStorage.setItem(GV_K,v)}catch(er){}
+  try{tone(v==='a'?660:520+(+v)*42,v==='a'?880:780+(+v)*42,.07,.035,'triangle')}catch(er){}try{window.gHaptic&&gHaptic('light')}catch(er){}
+  gv_paintBox();gv_repaint();
+  if(sb&&!gv_off&&nick)fetch(SB_URL+'/rest/v1/rpc/nombre_color',{method:'POST',headers:sbH,body:JSON.stringify({p_name:nick,p_clave:clave,p_color:v==='a'?null:+v})}).then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&j.ok){const k=gv_key(nick),o=GV_SRV.get(k)||{c:null,g:false};o.c=j.color==null?null:+j.color;GV_SRV.set(k,o)}}).catch(()=>{})});
+GV_BOX.addEventListener('pointerdown',e=>e.stopPropagation());
+CH_GR.addEventListener('click',()=>{if(st==='play')return;queueMicrotask(()=>{if(SF_BOX.parentNode)SF_BOX.before(GV_BOX);else CH_PS.b.append(GV_BOX);gv_paintBox()})});
+new MutationObserver(gv_paintBox).observe(NF,{attributes:true,attributeFilter:['hidden']});
+/*gv:end*/
+/*cgr:start*/
+// avc1 · celebrations: ¡Retos del día completos! (a card: 3 checks stamp in, confetti, stamped title, a Guayaba line),
+// ¡Medalla nueva! (the badge flips in, shines once, settles into a toast) and ¡Cosita nueva en el álbum! (a sticker slaps on).
+// Never during a run: what you earn mid-run keeps the small in-game banner and celebrates on the game-over card.
+// They queue: one at a time, after the «¡Récord nuevo!» overlay, and the push ask waits for them (gJuAfter).
+(function(){
+var RM=false;try{var mq=matchMedia('(prefers-reduced-motion: reduce)');RM=mq.matches;mq.addEventListener('change',function(){RM=mq.matches})}catch(e){}
+var OV=document.getElementById('ov');
+function playing(){return st==='play'||!!(OV&&OV.classList.contains('off'))}
+function EN(){try{return window.gLang&&gLang()==='en'}catch(e){return false}}
+function T(es,en){return EN()?en:es}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function snd(f){try{f()}catch(e){}}
+function hap(k){try{window.gHaptic&&gHaptic(k)}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var PAL=['#ffc23d','#6cc0ee','#e8343a','#ffa3bf','#3fcfc4','#fff6e0'];
+
+var css=document.createElement('style');css.textContent=
+'#cgr_ov{position:fixed;inset:0;z-index:2147480001;display:grid;place-items:center;padding:16px;background:#0b2a1f8c;opacity:0;transition:opacity .2s ease-out;-webkit-tap-highlight-color:transparent;touch-action:none;contain:strict}'+
+'#cgr_ov.on{opacity:1}#cgr_ov.out{opacity:0;transition:opacity .2s ease-in}'+
+'#cgr_ov .cgr_card{position:relative;width:min(330px,88vw);padding:46px 18px 20px;border-radius:22px;background:#0c3b2c;border:3px solid #ffc23d;color:#fff6e0;text-align:center;box-shadow:0 6px 0 #082a1f,0 18px 40px #0009;transform:translateY(22px) scale(.96);opacity:0;transition:transform .26s cubic-bezier(.2,.9,.3,1.15),opacity .2s ease-out}'+
+'#cgr_ov.on .cgr_card{transform:none;opacity:1}#cgr_ov.out .cgr_card{transform:translateY(10px) scale(.97);opacity:0;transition:transform .2s ease-in,opacity .2s ease-in}'+
+'#cgr_ov .cgr_g{position:absolute;left:50%;top:-54px;width:112px;height:auto;margin-left:-56px;filter:drop-shadow(0 6px 8px #0b2a1f80);transform-origin:50% 90%;animation:cgr_peek .5s .12s cubic-bezier(.2,.9,.3,1.3) both}'+
+'@keyframes cgr_peek{from{transform:translateY(34px) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}'+
+'#cgr_ov .cgr_chk{display:flex;justify-content:center;gap:18px;margin:0 0 14px}'+
+'#cgr_ov .cgr_chk span{display:grid;justify-items:center;gap:5px;font:600 12px/1 Fredoka,sans-serif;color:#fff6e0b3}'+
+'#cgr_ov .cgr_chk b{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 3px #fff6e040}'+
+'#cgr_ov .cgr_chk i{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe7a3,#ffc23d 55%,#d99a14);box-shadow:0 3px 0 #a8730a;transform:scale(0);animation:cgr_stampc .34s cubic-bezier(.2,.9,.3,1.6) both;animation-delay:calc(.34s + var(--k)*.17s)}'+
+'#cgr_ov .cgr_chk svg{width:30px;height:30px}'+
+'@keyframes cgr_stampc{0%{transform:scale(2.1) rotate(-14deg);opacity:0}45%{transform:scale(.86) rotate(3deg);opacity:1}72%{transform:scale(1.1)}100%{transform:none;opacity:1}}'+
+'#cgr_ov .cgr_t{margin:0;font:700 27px/1.05 Fredoka,sans-serif;color:#ffc23d;text-shadow:0 3px 0 #082a1f;animation:cgr_stampt .46s .86s cubic-bezier(.2,.9,.3,1.35) both}'+
+'@keyframes cgr_stampt{0%{transform:scale(1.9) rotate(-4deg);opacity:0}50%{transform:scale(.94) rotate(1deg);opacity:1}100%{transform:none;opacity:1}}'+
+'#cgr_ov .cgr_q{margin:10px 0 0;font:600 16px/1.3 Fredoka,sans-serif;color:#fff6e0;animation:cgr_in .3s 1.12s ease-out both}'+
+'@keyframes cgr_in{from{opacity:0;transform:translateY(6px)}}'+
+'#cgr_ov .cgr_cf{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}'+
+'#cgr_ov .cgr_cf i{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:cgr_burst .8s cubic-bezier(.15,.7,.3,1) both;animation-delay:var(--dl)}'+
+'@keyframes cgr_burst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}'+
+// medal + album toast: top of the screen, under the notch
+'#cgr_ts{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2147480001;display:flex;align-items:center;gap:12px;max-width:min(360px,92vw);padding:9px 18px 9px 10px;border-radius:20px;background:#0c3b2c;border:2px solid #ffc23d;color:#fff6e0;box-shadow:0 4px 0 #082a1f,0 12px 26px #0008;transform:translate(-50%,0);-webkit-tap-highlight-color:transparent}'+
+'#cgr_ts.out{opacity:0;transform:translate(-50%,-14px);transition:opacity .2s ease-in,transform .2s ease-in}'+
+'#cgr_ts .cgr_bd{position:relative;flex:none;width:52px;height:52px;perspective:240px}'+
+'#cgr_ts .cgr_rb{position:absolute;left:50%;top:34px;width:30px;height:24px;margin-left:-15px;background:linear-gradient(90deg,#e8343a 0 50%,#6cc0ee 50%);clip-path:polygon(0 0,100% 0,100% 100%,75% 78%,50% 100%,25% 78%,0 100%);animation:cgr_in .24s .3s ease-out both}'+
+'#cgr_ts .cgr_md{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 34% 28%,#fff0b8,#ffc23d 52%,#c98a12);box-shadow:inset 0 0 0 3px #e2a51f,inset 0 0 0 5px #fff3c466,0 3px 0 #8a5c08;animation:cgr_flip .46s cubic-bezier(.25,.9,.3,1.3) both}'+
+'#cgr_ts .cgr_md .gi{width:28px;height:28px}'+
+'#cgr_ts .cgr_md::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:40%;background:linear-gradient(100deg,#fff0,#fffe 50%,#fff0);transform:translateX(0) skewX(-14deg);animation:cgr_shine .42s .48s ease-in-out both}'+
+'@keyframes cgr_flip{0%{transform:rotateY(-110deg) scale(.6);opacity:0}55%{transform:rotateY(14deg) scale(1.08);opacity:1}100%{transform:none;opacity:1}}'+
+'@keyframes cgr_shine{from{transform:translateX(0) skewX(-14deg)}to{transform:translateX(420%) skewX(-14deg)}}'+
+'#cgr_ts .cgr_tx{display:grid;gap:1px;min-width:0;animation:cgr_slide .3s .22s cubic-bezier(.2,.9,.3,1) both}'+
+'@keyframes cgr_slide{from{opacity:0;transform:translateX(-14px)}}'+
+'#cgr_ts small{font:600 12px/1.1 Fredoka,sans-serif;color:#ffc23d}#cgr_ts b{font:700 17px/1.15 Fredoka,sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#cgr_ts em{font:500 12.5px/1.2 Fredoka,sans-serif;font-style:normal;opacity:.8}'+
+'#cgr_ts.cgr_al .cgr_md{border-radius:8px;background:#fff6e0;box-shadow:0 3px 0 #082a1f;transform:rotate(-6deg);animation:cgr_slap .36s cubic-bezier(.2,.9,.3,1.4) both}'+
+'#cgr_ts.cgr_al .cgr_md::after{display:none}#cgr_ts.cgr_al .cgr_rb{display:none}'+
+'@keyframes cgr_slap{0%{transform:scale(1.7) rotate(-22deg);opacity:0}55%{transform:scale(.92) rotate(-3deg);opacity:1}100%{transform:rotate(-6deg);opacity:1}}'+
+'@media (prefers-reduced-motion:reduce){#cgr_ov *,#cgr_ts *{animation-duration:.12s!important;animation-delay:0s!important;animation-name:cgr_in!important}#cgr_ov .cgr_cf{display:none}#cgr_ov .cgr_card,#cgr_ov.out .cgr_card{transform:none;transition:opacity .12s linear}#cgr_ts.out{transform:translate(-50%,0)}}';
+document.head.appendChild(css);
+
+// ---- the queue
+var Q=[],OPEN=null,AFTER=[],fT=0,ORDER={retos:0,med:1,alb:2};
+function add(it){if(it.k==='alb'){for(var i=0;i<Q.length;i++)if(Q[i].k==='alb'){Q[i].n.push(it.n[0]);return}}
+  if(it.k==='retos'&&Q.some(function(q){return q.k==='retos'}))return;
+  Q.push(it);Q.sort(function(a,b){return ORDER[a.k]-ORDER[b.k]})}
+function later(ms){clearTimeout(fT);fT=setTimeout(flush,ms)}
+function flush(){if(OPEN)return;if(!Q.length){runAfter();return}if(playing())return;
+  // the record overlay (juice1) goes first; check again in a moment
+  if(window.gJuCel&&gJuCel()){later(300);return}
+  var it=Q.shift();if(it.k==='retos')retos();else if(it.k==='med')medal(it);else album(it)}
+function done(){OPEN=null;if(Q.length&&!playing())later(260);else runAfter()}
+function runAfter(){if(OPEN||Q.length&&!playing())return;var a=AFTER;AFTER=[];a.forEach(function(f,i){setTimeout(function(){window.gJuAfter?gJuAfter(f):f()},300+i*50)})}
+function close(now){var o=OPEN;if(!o)return;clearTimeout(o.t);o.el.classList.add('out');o.el.classList.remove('on');setTimeout(function(){o.el.remove()},now?0:220);
+  if(now){OPEN=null;return}setTimeout(done,200)}
+function guard(el){['pointerdown','pointerup','touchstart','touchend','mousedown'].forEach(function(ev){el.addEventListener(ev,function(e){e.stopPropagation()},{passive:true})});
+  el.addEventListener('click',function(e){e.stopPropagation();close()})}
+window.gCg={busy:function(){return !!OPEN||Q.length>0&&!playing()},after:function(f){AFTER.push(f);if(!OPEN&&!Q.length)runAfter()},
+  // for tests: gCg.test('retos'|'med'|'alb')
+  test:function(k,n){add(k==='retos'?{k:'retos'}:k==='med'?medItem(n||'Centenaria'):{k:'alb',n:[n||'El coquí dorado']});later(50)},q:function(){return Q.slice()},bn:function(x){banner(x)},open:function(){return OPEN&&OPEN.k}};
+addEventListener('keydown',function(e){if(!OPEN||OPEN.k!=='retos')return;if(e.key===' '||e.key==='Enter'||e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}},true);
+
+// ---- 1. ¡Retos del día completos!
+function art(){var i=document.getElementById('g_hlogo')||document.getElementById('gload_logo');return i?i.src:''}
+var CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19.2 7" fill="none" stroke="#0c3b2c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function retos(){var en=EN(),L=en?['easy','medium','hard']:['fácil','medio','difícil'],el=document.createElement('div');el.id='cgr_ov';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  var t=T('¡Retos del día completos!','Today\'s challenges: done!');el.setAttribute('aria-label',t);
+  var cf='';if(!RM)for(var i=0;i<34;i++){var a=(i/34)*Math.PI*2+Math.random()*.3,d=120+Math.random()*120;
+    cf+='<i style="--c:'+PAL[i%PAL.length]+';--dx:'+Math.round(Math.cos(a)*d*1.15)+'px;--dy:'+Math.round(Math.sin(a)*d-40)+'px;--r:'+Math.round(Math.random()*720-360)+'deg;--dl:'+(0.86+Math.random()*.08).toFixed(2)+'s"></i>'}
+  var src=art();
+  el.innerHTML='<div class="cgr_cf">'+cf+'</div><div class="cgr_card">'+(src?'<img class="cgr_g" alt="" src="'+src+'">':'')+'<div class="cgr_chk">'+
+    L.map(function(l,k){return '<span><b><i style="--k:'+k+'">'+CHK+'</i></b>'+esc(l)+'</span>'}).join('')+'</div><h2 class="cgr_t"></h2><p class="cgr_q"></p></div>';
+  el.querySelector('.cgr_t').textContent=t;
+  el.querySelector('.cgr_q').textContent=en?pick(['Three for three. New ones tomorrow, ok?','Boss of the sky, and you\'re my assistant','Somebody bring me a coquito, I earned it']):
+    pick(['¡Tres de tres! Mañana salen nuevos, ¿oíste?','Soy la jefa del cielo, y tú mi asistente','Que alguien me traiga un coquito, me lo gané','Ni el coquí canta tan bonito como yo vuelo']);
+  guard(el);document.body.appendChild(el);el.getBoundingClientRect();requestAnimationFrame(function(){el.classList.add('on')});
+  // sound and haptics on the stamps: three rising notes, then a chord with the title
+  var d0=RM?0:.34;[523,659,784].forEach(function(f,k){snd(function(){tone(f,f*1.06,.08,.05,'triangle',d0+k*.17)})});
+  snd(function(){tone(1046,1568,.2,.045,'triangle',RM?.05:.86);tone(784,1175,.24,.035,'sine',RM?.05:.9)});
+  [0,1,2].forEach(function(k){setTimeout(function(){if(OPEN&&OPEN.el===el)hap('light')},RM?0:(d0+k*.17)*1000+120)});setTimeout(function(){if(OPEN&&OPEN.el===el)hap('success')},RM?60:900);
+  OPEN={k:'retos',el:el,t:setTimeout(close,RM?1800:2000)}}
+
+// ---- 2. ¡Medalla nueva! and 3. ¡Cosita nueva en el álbum!
+function medItem(name){var m=null;try{for(var i=0;i<MEDALS.length;i++)if(MEDALS[i][2]===name)m=MEDALS[i]}catch(e){}return{k:'med',name:name,e:m?m[1]:'',d:m?m[3]:''}}
+function icon(e,fb){try{var n=e&&window.gEmoIc?gEmoIc(e):'';return window.GIcon?GIcon(n||fb,28):''}catch(er){return ''}}
+function toastEl(cls,inner,label){var el=document.createElement('div');el.id='cgr_ts';if(cls)el.className=cls;el.setAttribute('role','status');el.setAttribute('aria-label',label);el.innerHTML=inner;guard(el);document.body.appendChild(el);return el}
+function tr(s){try{return window.gTr?gTr(s):s}catch(e){return s}}
+function medal(it){var el=toastEl('','<div class="cgr_bd"><span class="cgr_rb"></span><span class="cgr_md">'+icon(it.e,'medal')+'</span></div><div class="cgr_tx"><small>'+esc(T('¡Medalla nueva!','New medal!'))+'</small><b>'+esc(tr(it.name))+'</b>'+(it.d?'<em>'+esc(tr(it.d))+'</em>':'')+'</div>',T('Medalla nueva: ','New medal: ')+it.name);
+  snd(function(){tone(392,330,.12,.05,'triangle');tone(1568,2093,.1,.035,'sine',RM?0:.5);tone(2093,2637,.12,.025,'sine',RM?.05:.58)});setTimeout(function(){if(OPEN&&OPEN.el===el)hap('medium')},RM?0:300);
+  OPEN={k:'med',el:el,t:setTimeout(close,1450)}}
+function album(it){var n=it.n.length,el=toastEl('cgr_al','<div class="cgr_bd"><span class="cgr_md">'+icon('','book')+'</span></div><div class="cgr_tx"><small>'+esc(T('¡Nuevo en el álbum!','New in the album!'))+'</small><b>'+esc(tr(it.n[n-1]))+'</b>'+(n>1?'<em>'+esc(T('y '+(n-1)+' más','and '+(n-1)+' more'))+'</em>':'')+'</div>',T('Nuevo en el álbum: ','New in the album: ')+it.n.join(', '));
+  snd(function(){tone(880,660,.06,.045,'square');tone(1320,1760,.09,.03,'triangle',.08)});hap('light');
+  OPEN={k:'alb',el:el,t:setTimeout(close,1400)}}
+
+// ---- hooks: the game's banner() (medals, álbum, the 3 retos) and juice1's run start
+var B0=banner;
+if(typeof B0==='function'){banner=function(s){var raw=String(s),m,it=null;
+    if((m=/¡Medalla! (.+)$/.exec(raw)))it=medItem(m[1]);else if((m=/¡Nuevo en el álbum! (.+)$/.exec(raw)))it={k:'alb',n:[m[1]]};else if(/¡Los 3 retos de hoy, check!/.test(raw))it={k:'retos'};
+    if(!it)return B0.apply(this,arguments);
+    var inRun=st==='play';
+    add(it);if(inRun)return B0.apply(this,arguments); // mid-run: the small banner now, the celebration on the game-over card
+    later(st==='over'?900:350)}}
+// juice1 (a later script) calls this once its gJu exists
+window.gCgHook=function(J){if(!J||J.cgr)return;J.cgr=1;var S0=J.start,O0=J.over;
+  J.start=function(){clearTimeout(fT);close(true);return S0.apply(this,arguments)};
+  J.over=function(){var r=O0.apply(this,arguments);if(Q.length)later(900);return r}};
+if(window.gJu)gCgHook(window.gJu);
+})();
+/*cgr:end*/
 function ch_lb(){try{CH_LB.hidden=DC_RKB.hidden;if(CH_LB.hidden)return;const L=rows.slice(0,40),mi=L.findIndex(r=>me&&r.id===me||nick&&String(r.name||'').trim().toLowerCase()===nick.trim().toLowerCase());
   const N=Math.min(st==='over'?3:5,ch_n),pb=Math.max(+best||0,+myBest||0);
   
@@ -29564,7 +29753,7 @@ function kill(el,ms){setTimeout(function(){el.remove()},ms)}
 // ---------- 1. tap ripple on the touched control (home, game over, sheets; never on the game canvas) ----------
 var RSEL='button,.hint,[role=button],summary';
 document.addEventListener('pointerdown',function(e){if(RM||e.button>0||!e.isPrimary)return;var t=e.target;if(!t||!t.closest||t===FX)return;
-  var b=t.closest(RSEL);if(!b||b.disabled||b.closest('#gj_cel'))return;if(playing()&&!b.closest('.sht,#alb,header'))return;
+  var b=t.closest(RSEL);if(!b||b.disabled||b.closest('#gj_cel')||(window.gTap&&gTap.noRip(b)))return;if(playing()&&!b.closest('.sht,#alb,header'))return;
   var r=b.getBoundingClientRect();if(r.width<8||r.height<8)return;var cs=getComputedStyle(b),bg=cs.backgroundColor,m=/(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(bg)||[0,255,255,255,0];
   var a=m[4]===undefined?1:+m[4],lum=a<.3?1:(.3*m[1]+.59*m[2]+.11*m[3])/255;
   var clear=a<.3,w=document.createElement('div');w.className='gj_rw'+(clear?' gj_rc':'');w.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:'+cs.borderRadius;
@@ -29608,7 +29797,7 @@ var J=window.gJu={
     else cascade(.36,1);
     // retos done in this run → the dots toast (after the celebration, if there is one)
     var r1=rdDone(),r0=R.rd0;R.rd0=r1;
-    if(r1&&r0){var nw=r1.map(function(v,i){return v&&!r0[i]});if(nw.some(Boolean))afterCel(function(){retoToast(r1,nw)},rec?400:900)}
+    if(r1&&r0){var nw=r1.map(function(v,i){return v&&!r0[i]});if(nw.some(Boolean)&&!(window.gCg&&r1.every(Boolean)))afterCel(function(){retoToast(r1,nw)},rec?400:900)}
     // something unlocked → puff on its tile once the card is in
     var ua=nAlb(),uo=nOutfits(),pa=R.alb0>=0&&ua>R.alb0,po=R.of0>=0&&uo>R.of0;R.alb0=ua;R.of0=uo;
     if(pa||po)afterCel(function(){if(po)puff(document.getElementById('ofb'));if(pa)setTimeout(function(){puff(document.getElementById('albb'))},po?260:0)},rec?250:1000);
@@ -29632,7 +29821,7 @@ var cT=0;function cascade(d,fo){if(!CARD)return;clearTimeout(cT);CARD.classList.
 // ---------- 5. ¡Récord nuevo! (game over only) ----------
 var CEL=null,celQ=[],celP=0;
 function afterCel(f,ms){if(CEL||celP)celQ.push([f,ms]);else setTimeout(f,ms)}
-window.gJuAfter=function(f){if(CEL||celP)celQ.push([f,700]);else f()}; // the push ask card waits for the celebration
+window.gJuAfter=function(f){if(CEL||celP)celQ.push([function(){window.gJuAfter(f)},700]);else if(window.gCg&&gCg.busy())gCg.after(f);else f()};window.gJuCel=function(){return !!(CEL||celP)};if(window.gCgHook)gCgHook(J); // the push ask card waits for the celebration
 function celOpen(a,b){if(CEL)return;TQ.length=0;if(tOn)tHide();var en=EN(),C=document.createElement('div');C.id='gj_cel';C.setAttribute('role','dialog');C.setAttribute('aria-modal','true');
   C.setAttribute('aria-label',en?'New record!':'¡Récord nuevo!');
   var cf='';if(!RM){var cols=['#e8343a','#ffffff','#6cc0ee','#ff8aa0','#d23a60','#ffd36e'];
@@ -29664,7 +29853,7 @@ var clBusy=false;
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#pl button[data-p]');if(!b)return;
   if(clBusy){if(e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}return}
   if(!e.isTrusted||RM)return;var cur=V('place');if(b.getAttribute('data-p')===cur)return;
-  e.preventDefault();e.stopImmediatePropagation();clBusy=true;
+  e.preventDefault();e.stopImmediatePropagation();clBusy=true;var tpD=0;try{tpD=window.gTap?gTap.map(b):0}catch(er){}setTimeout(function(){
   var W=document.createElement('div');W.id='gj_cl';W.setAttribute('aria-hidden','true');W.innerHTML='<i></i><i></i>';
   W.firstChild.style.backgroundImage=W.lastChild.style.backgroundImage=CLOUD;document.body.appendChild(W);H('light');
   // the menu holds its background still for 0.7 s after a tap (h2_q); the new map is the answer here, so draw it now, under the clouds,
@@ -29672,7 +29861,7 @@ document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&
   var part=function(){if(W.classList.contains('out'))return;W.classList.add('out');setTimeout(function(){W.remove()},360)};
   setTimeout(function(){clBusy=false;var l0=V('lt');try{b.click()}catch(er){}V('draw');var t0=performance.now();
     (function wt(){var l=V('lt');if(l0==null||l!==l0||performance.now()-t0>450)requestAnimationFrame(part);else requestAnimationFrame(wt)})()},220);
-  setTimeout(part,1600)},true);
+  setTimeout(part,1600)},tpD)},true);
 
 // ---------- 7. unlock: puff of smoke + gold sparkles on the tile, and the tile pops ----------
 function puff(el){if(!el||RM)return;var r=el.getBoundingClientRect();if(!r.width||!r.height||r.bottom<0||r.top>innerHeight)return;
@@ -29906,5 +30095,159 @@ html.i3:not(#_i):not(#_j) body #fol svg{width:16px;height:16px}
  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chi_pn"/></svg><span>Pide tu pueblo</span><b aria-hidden="true">›</b>';
  a.addEventListener('pointerdown',function(e){e.stopPropagation()});CD.append(a)}catch(e){}})();
 </script>
-<style id="upd7">html body #upd{display:none!important}</style></body>
+<style id="upd7">html body #upd{display:none!important}</style><style id="tap1">
+/* tap1 · one tap language (see the patch notes). «T» = html with four extra ID weights so these beat the i3 / pz rules without !important. */
+@media (prefers-reduced-motion:no-preference){
+  /* the press scale is driven by gTap (WAAPI); the old CSS press scale stays at 1 so the two never fight */
+  html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body :is(button,summary,a[href],[role=button],#card .hint):not(#gj_cel *):where(:active,[data-pz-p]){scale:1}
+  /* game over: a 70 ms beat after the hit (the game also freezes 5 frames), then the card fades in fast (was .42 s + .26 s) */
+  html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body #ov.fl_in #card{animation:fl_card .12s cubic-bezier(.2,.75,.3,1) .07s backwards}
+}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body #ov>#card.gj_cas.gj_fo{animation:gj_fade .12s ease-out .07s both}
+@media (prefers-reduced-motion:reduce){html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body #ov.fl_in #card{animation:fl_fade .12s ease-out .07s backwards}}
+/* dots (a pool of 8, reused) */
+#gj_fx>.tp_pp{position:absolute;left:0;top:0;width:0;height:0}
+#gj_fx>.tp_pp>i{position:absolute;left:0;top:0;border-radius:50%;opacity:0;will-change:transform,opacity}
+/* the travelling highlight */
+.tp_host{position:relative}
+.tp_host>button{position:relative;z-index:1}
+.tp_gh{position:absolute;z-index:0;pointer-events:none;transform-origin:0 0;display:block}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body .tp_host>button.tp_to{background:transparent!important;box-shadow:none!important}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body .tp_host>button.tp_un{background:var(--p-tileG,#3a2952)!important;box-shadow:none!important}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body :is(.tp_host>button.tp_un,.tp_host>button.tp_un *){color:var(--p-text,#fff3e6)!important}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body :is(.tp_host>button.tp_to.tp_tc,.tp_host>button.tp_to.tp_tc *){color:var(--p-selText,#0b2b33)!important}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body .sf_seg>button{transition:background-color .2s ease,color .2s ease}
+/* game over: «¿Guayaba con malas palabras?» as one solid, centred tile, two equal pills */
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body #sf_go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:.4em .5em;
+  margin:.15em 0 .45em;padding:.55em .7em .65em;box-sizing:border-box;border:0;border-radius:var(--r-tile,10px);background:var(--p-tile,#3a2952);
+  color:var(--p-text,#fff3e6);opacity:1;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center;font:500 1em Fredoka,sans-serif}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body #sf_go[hidden]{display:none}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body #sf_go>span{flex:1 0 100%;font:600 .88em/1.25 Fredoka,sans-serif;color:var(--p-text,#fff3e6);text-wrap:balance}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body #sf_go>button{flex:0 0 auto;min-width:5.4em;min-height:2.3em;margin:0;padding:.3em 1em;border:0;border-radius:999px;
+  background:var(--p-soft,#4a2c4c);color:var(--p-text,#fff3e6);font:700 .88em/1 Fredoka,sans-serif;box-shadow:none;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+html:not(#_t1):not(#_t2):not(#_t3):not(#_t4) body #sf_go>button.tp_pk{background:var(--p-sel,#3fcfc4);color:var(--p-selText,#0b2b33)}
+</style>
+<script data-tap1>
+// tap1 · one tap language for the menus (see the patch notes). Started by a tap, done in <= 420 ms, nothing loops, nothing runs in flight.
+(function(){if(window.gTap)return;
+var RM=false;try{var mq=matchMedia('(prefers-reduced-motion: reduce)');RM=mq.matches;mq.addEventListener('change',function(){RM=mq.matches})}catch(e){}
+var CAN=!!(window.Element&&Element.prototype.animate);
+var OV=document.getElementById('ov'),HI=document.getElementById('hint'),OFG=document.getElementById('ofg');
+var play=function(){return !!(OV&&OV.classList.contains('off'))};
+var guard=function(){return !!(OV&&OV.classList.contains('fl_in'))};
+var ACC='#ffc145',SEL_C='#3fcfc4',COR='#ff8a6b',CREAM='#fff3e6';
+// own little random (the game's runs must draw the same Math.random numbers with or without this)
+var rq=(Date.now()%233280)||11,rnd=function(){rq=(rq*9301+49297)%233280;return rq/233280};
+var H=function(k){try{window.gHaptic&&gHaptic(k)}catch(e){}};
+// a soft, varied tick through the game's own tone() (it applies the per-sound variation and is silent when the sound is off)
+var snd=function(k){try{if(typeof tone!=='function')return;
+  if(k==='lock'){tone(240,185,.06,.016,'triangle');return}
+  if(k==='tog'){tone(880,1175,.04,.012,'sine');return}
+  tone(1046,1397,.045,.015,'sine');tone(1568,1760,.03,.006,'sine',.03)}catch(e){}};
+
+// ---------- dots: a pool of 8 nodes on juice1's fixed fx layer ----------
+var FX=document.getElementById('gj_fx');if(!FX){FX=document.createElement('div');FX.id='gj_fx';FX.setAttribute('aria-hidden','true');
+  FX.style.cssText='position:fixed;inset:0;z-index:2147482000;pointer-events:none';document.body.appendChild(FX)}
+var PP=document.createElement('div');PP.className='tp_pp';FX.appendChild(PP);var POOL=[];
+for(var i=0;i<8;i++){var d0=document.createElement('i');PP.appendChild(d0);POOL.push(d0)}
+function burst(el,col,n){if(RM||!CAN||!el)return;var r=el.getBoundingClientRect();if(!r.width)return;var x=r.left+r.width/2,y=r.top+r.height/2,R0=Math.min(r.width,r.height)*.42;n=n||7;
+  var a0=rnd()*6.283;for(var i=0;i<n;i++){var d=POOL[i],a=a0+i/n*6.283+(rnd()-.5)*.5,s=4+(i%3)*1.5,R=R0+12+rnd()*10;if(d.__a)d.__a.cancel();
+    d.style.cssText='left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;width:'+s+'px;height:'+s+'px;margin:'+(-s/2)+'px 0 0 '+(-s/2)+'px;background:'+col;
+    var c=Math.cos(a),q=Math.sin(a);
+    d.__a=d.animate([{transform:'translate('+(c*R0*.6).toFixed(1)+'px,'+(q*R0*.6).toFixed(1)+'px) scale(1)',opacity:1},
+      {transform:'translate('+(c*R).toFixed(1)+'px,'+(q*R).toFixed(1)+'px) scale(.3)',opacity:0}],{duration:340+(i%3)*20,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})}}
+
+// ---------- the item's own colour, read once from its drawing ----------
+function hue(r,g,b){var mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;var h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;return h<0?h+360:h}
+function svgAcc(el){if(!el)return ACC;if(el.__tpC)return el.__tpC;var best='',bs=-1;
+  el.querySelectorAll('[fill]').forEach(function(p){var m=/^#([0-9a-f]{6})$/i.exec(p.getAttribute('fill')||'');if(!m)return;var n=parseInt(m[1],16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,
+    mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx<.35||mn>.85)return;var s=(mx-mn)*(.5+mx);if(s>bs){bs=s;best='#'+m[1]}});return el.__tpC=best||ACC}
+function cvAcc(c){if(!c)return ACC;if(c.__tpC)return c.__tpC;var col=ACC;
+  try{var d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,B={},bn=0;for(var i=0;i<d.length;i+=28){if(d[i+3]<200)continue;var r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx<110||mx-mn<80)continue;var h=hue(r,g,b);if(h>60&&h<175||h>185&&h<240)continue; // not Guayaba's own green and blue
+    var k=h/30|0;B[k]=(B[k]||0)+1;if(B[k]>bn){bn=B[k];col='rgb('+r+','+g+','+b+')'}}if(bn<6)col=ACC}catch(e){}return c.__tpC=col}
+
+// ---------- press / release ----------
+var PRESS='button,summary,a[href],[role=button],#card .hint';
+var SELQ='#pl>button[data-p],#ofg>button,#lv>button,.sf_seg>button,.ch_tg>button,#per>button,#sf_go>button,#sf_mpt,#snd';
+var isSel=function(b){return !!(b&&b.matches&&b.matches(SELQ))};
+var isOn=function(b){return b.getAttribute('aria-pressed')==='true'&&b.id!=='snd'&&b.id!=='sf_mpt'};
+function tgt(e){var t=e.target;if(!t||!t.closest||t.closest('#gj_cel,#gj_toast'))return null;var b=t.closest(PRESS);
+  if(!b&&t.id==='c'&&!play())b=HI; // a tap on the open canvas is the CTA (as the game treats it)
+  if(!b||b.disabled)return null;if(play()&&!b.closest('.sht,#alb,header'))return null;if(guard()&&b.closest('#ov'))return null;return b}
+var pr=null,prT=0;
+function anim(el,kf,o){if(!CAN||!el)return null;var k=el.__tpK,a=el.animate(kf,o);el.__tpK=a;if(k)k.cancel();return a}
+function spring(b){anim(b,[{scale:'.96'},{scale:'1.03',offset:.5},{scale:'1'}],{duration:220,easing:'cubic-bezier(.25,.6,.35,1)'})}
+addEventListener('pointerdown',function(e){if(RM||!CAN||e.button>0||!e.isPrimary)return;var b=tgt(e);if(!b)return;
+  if(pr&&pr!==b)spring(pr);pr=b;clearTimeout(prT);anim(b,[{scale:'.96'}],{duration:80,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'})},{capture:true,passive:true});
+addEventListener('pointerup',function(e){
+  // a locked outfit (a disabled button gets no click): shake no
+  var t=e.target,lk=t&&t.closest&&t.closest('#ofg>button:disabled');
+  if(!lk&&t&&OFG&&(t===OFG||OFG.contains(t)))for(var j=0;j<OFG.children.length;j++){var c=OFG.children[j],q=c.getBoundingClientRect();if(c.disabled&&e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom){lk=c;break}}
+  if(lk&&e.isPrimary){snd('lock');H('light');if(!RM&&CAN)anim(lk,[{translate:'0'},{translate:'-5px'},{translate:'5px'},{translate:'-4px'},{translate:'4px'},{translate:'-2px'},{translate:'0'}],{duration:240,easing:'ease-in-out'})}
+  var b=pr;pr=null;if(!b)return;
+  if(isSel(b)&&!isOn(b)){prT=setTimeout(function(){if(b.__tpK&&b.__tpK.effect&&b.__tpK.effect.getKeyframes().length===1)spring(b)},320);return} // the select pop takes over on click
+  spring(b)},{capture:true,passive:true});
+addEventListener('pointercancel',function(){var b=pr;pr=null;if(b)anim(b,[{scale:'.96'},{scale:'1'}],{duration:140,easing:'ease-out'})},{capture:true,passive:true});
+
+// ---------- select: pop + dots + travelling highlight ----------
+function iconOf(b){return b.querySelector(':scope>b')||b.querySelector(':scope>canvas')||(b.id==='snd'?b.querySelector('svg'):null)}
+function pop(b,col,dots){if(RM||!CAN||!b)return;var ic=iconOf(b);
+  if(ic){anim(b,[{scale:'.96'},{scale:'1'}],{duration:180,easing:'cubic-bezier(.2,.7,.3,1)'});
+    anim(ic,[{scale:'1'},{scale:'1.18',offset:.35},{scale:'.96',offset:.7},{scale:'1'}],{duration:320,easing:'ease-out'})}
+  else anim(b,[{scale:'.96'},{scale:'1.08',offset:.35},{scale:'.98',offset:.7},{scale:'1'}],{duration:320,easing:'ease-out'});
+  if(dots!==false)burst(ic||b,col||SEL_C)}
+function rel(C,el){var c=C.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.left-c.left-C.clientLeft+C.scrollLeft,y:r.top-c.top-C.clientTop+C.scrollTop,w:r.width,h:r.height}}
+// a ghost of the selected look travels from the old item to the new one; keep: it stays until done() (the map and outfit sheets close under it)
+// look: the selected look ({bg, r}), read from the item that was selected when the tap began (its colours are settled then)
+function lookOf(el){var cs=getComputedStyle(el);return {bg:(cs.backgroundImage!=='none'?cs.backgroundImage+',':'')+cs.backgroundColor,r:cs.borderRadius}}
+function travel(C,o,nEl,look,keep){if(RM||!CAN||!o||!nEl||!look)return null;var n=rel(C,nEl);if(Math.abs(o.x-n.x)<1&&Math.abs(o.y-n.y)<1)return null;
+  var g=document.createElement('i');C.classList.add('tp_host');g.className='tp_gh';
+  g.style.cssText='left:'+n.x+'px;top:'+n.y+'px;width:'+n.w+'px;height:'+n.h+'px;border-radius:'+look.r+';background:'+look.bg;
+  C.insertBefore(g,C.firstChild);nEl.classList.add('tp_to');
+  var a=g.animate([{transform:'translate('+(o.x-n.x).toFixed(1)+'px,'+(o.y-n.y).toFixed(1)+'px) scale('+(o.w/n.w).toFixed(3)+','+(o.h/n.h).toFixed(3)+')'},{transform:'none'}],
+    {duration:240,easing:'cubic-bezier(.3,1.12,.4,1)',fill:'forwards'});
+  var done=function(){g.remove();nEl.style.transition='none';nEl.classList.remove('tp_to','tp_tc');void getComputedStyle(nEl).backgroundColor;nEl.style.transition='';C.querySelectorAll('.tp_un').forEach(function(x){x.classList.remove('tp_un')})};
+  if(!keep)a.onfinish=done;return done}
+
+// the map: called by juice1's wipe; pops the tile, sends the highlight over, and asks the wipe to wait 120 ms
+function map(b){if(RM||!CAN)return 0;var C=b.parentNode,old=C.querySelector('button[aria-pressed=true]');var o=old&&old!==b?rel(C,old):null;
+  var ic=b.querySelector(':scope>b');pop(b,svgAcc(ic));snd();H('light');
+  if(o){var dn=travel(C,o,b,lookOf(old),true);old.classList.add('tp_un');setTimeout(function(){b.classList.add('tp_tc')},140);if(dn)setTimeout(dn,1100);else old.classList.remove('tp_un')}
+  return 120}
+// juice1's ripple skips select items that are about to change (their pop is the one effect)
+function noRip(b){return !RM&&isSel(b)&&!isOn(b)}
+
+var busy=false;
+addEventListener('click',function(e){var t=e.target,b=t&&t.closest&&t.closest('button');if(!b)return;
+  if(b.__tpPass){b.__tpPass=0;return}
+  if(!e.isTrusted||!isSel(b)||b.matches('#pl>button'))return; // the map goes through juice1's wipe (gTap.map)
+  clearTimeout(prT);
+  // outfit / game-over Sí-No: the pop plays where it was tapped, then the real click (the sheet closes / the row changes)
+  if(b.matches('#ofg>button')){if(isOn(b))return;e.preventDefault();e.stopImmediatePropagation();if(busy)return;busy=true;
+    var C=b.parentNode,old=C.querySelector('button[aria-pressed=true]'),cv=b.querySelector('canvas');snd();H('light');
+    if(!RM){pop(b,cvAcc(cv));if(old){var dn=travel(C,rel(C,old),b,lookOf(old),true);old.classList.add('tp_un');setTimeout(function(){b.classList.add('tp_tc')},140);setTimeout(function(){dn&&dn()},700)}}
+    setTimeout(function(){busy=false;b.__tpPass=1;try{b.click()}catch(er){}hop()},RM?0:230);return}
+  if(b.matches('#sf_go>button')){e.preventDefault();e.stopImmediatePropagation();if(busy)return;busy=true;var G=b.parentNode;
+    G.style.minHeight=G.getBoundingClientRect().height+'px';b.classList.add('tp_pk');snd();H('light');pop(b,b.dataset.sf==='1'||b.dataset.a==='1'?COR:SEL_C);
+    setTimeout(function(){busy=false;b.__tpPass=1;try{b.click()}catch(er){}if(CAN)G.animate([{opacity:0},{opacity:1}],{duration:RM?120:180,easing:'ease-out'})},RM?0:230);return}
+  // the rest change at once (the game's own handler runs now); pop the item the game selected, on the next frame
+  var C2=b.parentNode,old2=C2.querySelector('[aria-pressed=true]'),o2=old2&&b.matches('.sf_seg>button')?rel(C2,old2):null,lk2=o2?lookOf(old2):null;
+  var tog=b.id==='snd'||b.id==='sf_mpt';
+  requestAnimationFrame(function(){var n=b.id==='snd'||b.id==='sf_mpt'?b:(C2.querySelector('[aria-pressed=true]')||b);
+    if(o2&&n!==old2)travel(C2,o2,n,lk2,false);
+    pop(n,b.dataset.sf==='1'?COR:SEL_C,!tog);snd(tog?'tog':'');H('light')})},true);
+
+// the outfit just put on: Guayaba on the home Outfit tile hops, a cream puff comes off her
+function hop(){if(RM||!CAN)return;var S=document.getElementById('ofs'),t0=performance.now();
+  (function wt(){if(S&&getComputedStyle(S).display!=='none'&&performance.now()-t0<800){requestAnimationFrame(wt);return}var w=document.querySelector('#ofb .ch_iw')||document.querySelector('#ofb canvas');if(!w)return;
+  anim(w,[{translate:'0 0',scale:'1 1'},{translate:'0 1px',scale:'1.08 .9',offset:.18},{translate:'0 -8px',scale:'.95 1.06',offset:.5},{translate:'0 0',scale:'1.03 .97',offset:.8},{translate:'0 0',scale:'1 1'}],
+    {duration:420,easing:'ease-out'});burst(w,CREAM,6)})()}
+// the locked height of the game-over row is let go when the card goes away
+if(OV)new MutationObserver(function(){if(play()){var G=document.getElementById('sf_go');if(G&&G.style.minHeight)G.style.minHeight=''}}).observe(OV,{attributes:true,attributeFilter:['class']});
+
+window.gTap={map:map,noRip:noRip,pop:pop,burst:burst,travel:travel,spring:spring}; // pa' las pruebas
+})();
+</script>
+</body>
 </html>

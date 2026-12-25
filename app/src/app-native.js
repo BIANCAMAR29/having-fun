@@ -162,6 +162,32 @@
     } catch (e) { log('could not install native share', e); }
   }
 
+  // ── links: the webview never leaves the game for another site ──
+  // A target=_blank link or window.open does nothing in the iOS webview, and a relative link would point at
+  // capacitor://localhost. «Pide tu pueblo» opens the copy bundled in www/ (build.mjs); every other web link
+  // goes to Safari (Browser plugin if it is ever added, else a top-level navigation, which Capacitor hands to iOS).
+  var PAGES = 'https://biancamar29.github.io/having-fun/cotorra/';
+  function route(href) {
+    var u; try { u = new URL(href, PAGES); } catch (e) { return false; }
+    if (/^capacitor:|^file:/.test(u.protocol) || u.hostname === 'localhost') { u = new URL(u.pathname.replace(/^.*\//, ''), PAGES); }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') { if (u.protocol === 'mailto:' || u.protocol === 'tel:') { location.href = u.href; return true; } return false; }
+    if (/(^|\/)pedidos\.html$/.test(u.pathname) && /github\.io$/.test(u.hostname)) { location.href = 'pedidos.html'; return true; }
+    if (has('Browser', 'open')) call('Browser', 'open', { url: u.href }); else location.href = u.href;
+    return true;
+  }
+  window.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented) return;
+    var h = a.getAttribute('href') || '';
+    if (!h || h.charAt(0) === '#' || /^(javascript|data|blob):/i.test(h) || a.hasAttribute('download')) return;
+    if (route(h)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  var openWeb = window.open;
+  window.open = function (url, target, feat) {
+    if (url && route(String(url))) return { closed: false, close: function () {}, focus: function () {}, opener: null };
+    return openWeb ? openWeb.apply(window, arguments) : null;
+  };
+
   // ── events from the game ──
   var mil = 0;
   window.__vgN = function (ev, d) {
@@ -186,7 +212,7 @@
     }
   };
 
-  // ── settings sheet (opened from a ⚙️ button on the start and game-over card) ──
+  // ── app settings: a group «En el iPhone» at the end of the game's own Ajustes sheet (#ch_ps, opened by the header gear) ──
   var HOURS = [8, 12, 15, 18, 20];
   function hl(h) { return (h % 12 || 12) + (h < 12 ? ' am' : ' pm'); }
   function el(tag, attrs, kids) {
@@ -195,80 +221,102 @@
     (kids || []).forEach(function (k) { e.appendChild(k); });
     return e;
   }
-  function buildUI() {
-    var row = document.getElementById('of');
-    if (!row || document.getElementById('vgset')) return;
-    var css = document.createElement('style');
-    css.textContent =
-      // the web page's "Estamos haciendo updates" strip reads like an unfinished app to App Review
-      '#upd{display:none!important}' +
-      '#vgset{font:700 .85em Fredoka,sans-serif;color:#0c3b2c;background:#bfe8cf;border:0;border-radius:999px;padding:0 .9em;min-height:2.5em;cursor:pointer;pointer-events:auto}' +
-      '#vgs .vgr{display:flex;align-items:center;justify-content:space-between;gap:.8em;padding:.7em 0;border-top:1px solid #ffffff1f}' +
-      '#vgs .vgr:first-of-type{border-top:0}#vgs .vgr span{font-size:1em;line-height:1.25}#vgs .vgr small{display:block;opacity:.7;font-size:.8em}' +
-      '#vgs .vgt{flex:none;width:3.2em;height:1.9em;border-radius:999px;border:0;background:#ffffff2e;position:relative;cursor:pointer}' +
-      '#vgs .vgt::after{content:"";position:absolute;top:.2em;left:.2em;width:1.5em;height:1.5em;border-radius:50%;background:#fff6e0;transition:left .15s}' +
-      '#vgs .vgt[aria-pressed=true]{background:#2f9e44}#vgs .vgt[aria-pressed=true]::after{left:1.5em}' +
-      '#vgs .vgh{display:flex;flex-wrap:wrap;gap:.4em;padding:0 0 .6em}#vgs .vgh[hidden]{display:none}' +
-      '#vgs .vgh button{font:600 .9em Fredoka,sans-serif;color:var(--ink);background:#ffffff14;border:0;border-radius:999px;padding:.35em .8em;cursor:pointer}' +
-      '#vgs .vgh button[aria-pressed=true]{background:var(--sun);color:#0c3b2c}' +
-      '#vgs .vgn{font-size:.8em;color:#ffd0a0;margin:.1em 0 .4em}#vgs .vgn:empty{display:none}' +
-      '#vgs .vgv{font-size:.72em;opacity:.55;margin:.9em 0 0;text-align:center}' +
-      '#vgs .vgb{font:700 .95em Fredoka,sans-serif;color:#0c3b2c;background:var(--sun);border:0;border-radius:999px;padding:.5em 1em;margin-top:.4em;cursor:pointer}';
-    document.head.appendChild(css);
-
-    var btn = el('button', { id: 'vgset', type: 'button', 'aria-label': 'Ajustes de la app', text: '⚙️ Ajustes' });
-    var alb = document.getElementById('albb');
-    if (alb && alb.parentNode === row) row.insertBefore(btn, alb.nextSibling); else row.appendChild(btn);
-
+  var CSS =
+    // the web page's "Estamos haciendo updates" strip reads like an unfinished app to App Review
+    '#upd{display:none!important}' +
+    // the header sits a little lower under the notch / Dynamic Island (the web keeps its own 6 px)
+    'html.g-app.g-fill body header{padding-top:calc(env(safe-area-inset-top) + 12px)!important}' +
+    // the group uses the game's own .sf_box / .sf_row look; only the switch, the hour chips and the small lines are new
+    '#vgs .vgt{flex:none;width:3.1em;height:1.85em;border-radius:999px;border:0;padding:0;background:var(--p-tile,#3a2952);position:relative;cursor:pointer;transition:background-color .18s}' +
+    '#vgs .vgt::after{content:"";position:absolute;top:.2em;left:.2em;width:1.45em;height:1.45em;border-radius:50%;background:var(--p-text,#fff3e6);box-shadow:0 1px 3px #0005;transition:left .18s cubic-bezier(.3,1.4,.5,1)}' +
+    '#vgs .vgt[aria-pressed=true]{background:var(--p-sel,#3fcfc4)}#vgs .vgt[aria-pressed=true]::after{left:1.45em;background:#fff}' +
+    '#vgs .vgh{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:.15em 0 .5em}#vgs .vgh[hidden]{display:none}' +
+    '#vgs .vgh button{font:600 .88em Fredoka,sans-serif;white-space:nowrap;color:#fff3e6!important;background:#3a2952;border:0;border-radius:999px;padding:0 .2em;min-height:44px;cursor:pointer;transition:background-color .15s,scale .12s}' +
+    '#vgs .vgh button[aria-pressed=true]{background:#3fcfc4;color:#0b2b33!important}#vgs .vgh button:active{scale:.94}' +
+    '#vgs .vgt::before{content:"";position:absolute;inset:-8px -6px}' +
+    '#vgs .vgn{margin:.1em 0 .4em;font-size:.8em;color:var(--p-accentText,#ffb08f)!important}#vgs .vgn:empty{display:none}' +
+    '#vgs .vgb{flex:none;font:600 .85em Fredoka,sans-serif;color:var(--p-text,#fff3e6);background:var(--p-tile,#3a2952);border:0;border-radius:999px;padding:.35em .9em;min-height:2.2em;cursor:pointer}' +
+    '#vgs .vgv{margin:.7em 0 0;font-size:.75em;text-align:center;color:var(--p-muted,#d6c2cf)!important;opacity:.8}' +
+    '@media (prefers-reduced-motion:reduce){#vgs .vgt,#vgs .vgt::after{transition:none}}';
+  var box = null, note = null, tx = [];
+  function isEn() { try { return typeof window.gLang === 'function' && window.gLang() === 'en'; } catch (e) { return false; } }
+  // a text in both languages: [es, en]. Painted now and again when the game's language changes
+  function T(node, es, en, attr) { tx.push([node, es, en, attr]); paintOne(tx[tx.length - 1]); return node; }
+  function paintOne(t) { var v = isEn() ? t[2] : t[1]; if (t[3]) t[0].setAttribute(t[3], v); else if (t[0].textContent !== v) t[0].textContent = v; }
+  function paintLang() { tx.forEach(paintOne); }
+  var NOTE_OFF = ['Las notificaciones de Guayaba están apagadas. Puedes prenderlas en Ajustes del iPhone, Notificaciones, Guayaba.',
+    "Guayaba's notifications are off. You can turn them on in iPhone Settings, Notifications, Guayaba."];
+  function buildBox() {
+    // label / sub: [es, en]
+    function row(label, sub, ctl) {
+      var lab = el('span', {}, [T(el('b'), label[0], label[1])]); if (sub) lab.appendChild(T(el('small'), sub[0], sub[1]));
+      return el('div', { 'class': 'sf_row' }, [lab, ctl]);
+    }
     function toggle(label, sub, on, fn) {
-      var t = el('button', { type: 'button', 'class': 'vgt', 'aria-pressed': String(!!on), 'aria-label': label });
+      var t = el('button', { type: 'button', 'class': 'vgt', 'aria-pressed': String(!!on) });
+      T(t, label[0], label[1], 'aria-label');
       t.addEventListener('click', function () { fn(t.getAttribute('aria-pressed') !== 'true', t); });
-      var lab = el('span', { text: label }); if (sub) lab.appendChild(el('small', { text: sub }));
-      return { row: el('div', { 'class': 'vgr' }, [lab, t]), t: t };
+      return { row: row(label, sub, t), t: t };
     }
     function setT(t, on) { t.setAttribute('aria-pressed', String(!!on)); }
-
-    var note = el('p', { 'class': 'vgn' });
-    var hap = toggle('📳 Vibración', 'Al chocar, cada 10 puntos y con medallas', S.hap, function (on, t) { S.hap = on; save(); setT(t, on); if (on) buzz('win'); });
-    var fh = toggle('🪶 Vibrar al aletear', 'Un toquecito suave en cada tap', S.flapHap, function (on, t) { S.flapHap = on; save(); setT(t, on); if (on) buzz('flap'); });
-    var hours = el('div', { 'class': 'vgh', role: 'group', 'aria-label': 'Hora del recordatorio' });
+    note = el('p', { 'class': 'vgn' });
+    var hap = toggle(['Vibración', 'Vibration'], ['Al chocar, cada 10 puntos y con medallas', 'When you crash, every 10 points and with medals'], S.hap, function (on, t) { S.hap = on; save(); setT(t, on); if (on) buzz('win'); });
+    var fh = toggle(['Vibrar al aletear', 'Vibrate on each flap'], ['Un toquecito suave en cada tap', 'A soft tap every time you flap'], S.flapHap, function (on, t) { S.flapHap = on; save(); setT(t, on); if (on) buzz('flap'); });
+    var hours = T(el('div', { 'class': 'vgh', role: 'group' }), 'Hora del recordatorio', 'Reminder time', 'aria-label');
     HOURS.forEach(function (h) {
       var b = el('button', { type: 'button', 'aria-pressed': String(S.remH === h), text: hl(h) });
       b.addEventListener('click', function () { S.remH = h; save(); [].forEach.call(hours.children, function (c) { c.setAttribute('aria-pressed', String(c === b)); }); remSchedule(); });
       hours.appendChild(b);
     });
     hours.hidden = !S.rem;
-    var rem = toggle('🔔 Recordatorio del reto', 'Un aviso al día si todavía no has hecho el reto', S.rem, function (on, t) {
+    var rem = toggle(['Recordatorio del reto', 'Daily challenge reminder'], ['Un aviso al día si todavía no has hecho el reto', "One reminder a day if you haven't done the challenge yet"], S.rem, function (on, t) {
       note.textContent = '';
       if (!on) { S.rem = false; save(); setT(t, false); hours.hidden = true; remSchedule(); return; }
       remTurnOn().then(function (ok) {
         setT(t, ok); hours.hidden = !ok;
-        if (!ok) note.textContent = 'Las notificaciones de Guayaba están apagadas. Puedes prenderlas en Ajustes del iPhone, Notificaciones, Guayaba.';
+        if (!ok) note.textContent = NOTE_OFF[isEn() ? 1 : 0];
       });
     });
-    var kids = [el('button', { 'class': 'shx', type: 'button', 'aria-label': 'Cerrar', text: '✕' }), el('h3', { id: 'vgst', text: '⚙️ Ajustes' }),
-      hap.row, fh.row, rem.row, hours, note];
+    var kids = [T(el('h4'), 'En el iPhone', 'On this iPhone'), hap.row, fh.row, rem.row, hours, note];
+    if (gcOn()) {
+      var gc = T(el('button', { type: 'button', 'class': 'vgb' }), 'Abrir', 'Open');
+      gc.addEventListener('click', function () {
+        (gcReady ? Promise.resolve(true) : gcSignIn()).then(function (ok) { if (ok) call('GameCenter', 'showLeaderboard', { leaderboardId: GC_LEADERBOARD }); });
+      });
+      kids.push(row(['Game Center', 'Game Center'], ['Tu récord y tus medallas en el iPhone', 'Your best score and medals on your iPhone'], gc));
+    }
     // which copy of the game is running (src/loader.js): helps check that live updates arrive
     var bi = window.__vgBoot;
     if (bi && bi.src) {
       var when = bi.at ? new Date(bi.at).toLocaleDateString('es-PR', { day: 'numeric', month: 'short' }) : '';
-      kids.push(el('p', { 'class': 'vgv', text: bi.src === 'live' ? 'Juego al día (en vivo)' : bi.src === 'saved' ? 'Juego guardado' + (when ? ' del ' + when : '') : 'Juego que vino con la app' }));
+      kids.push(T(el('p', { 'class': 'vgv' }), bi.src === 'live' ? 'Juego al día (en vivo)' : bi.src === 'saved' ? 'Juego guardado' + (when ? ' del ' + when : '') : 'Juego que vino con la app',
+        bi.src === 'live' ? 'Game up to date (live)' : bi.src === 'saved' ? 'Saved game' + (when ? ' from ' + when : '') : 'Game that came with the app'));
     }
-    if (gcOn()) {
-      var gc = el('button', { type: 'button', 'class': 'vgb', text: '🏆 Game Center' });
-      gc.addEventListener('click', function () {
-        (gcReady ? Promise.resolve(true) : gcSignIn()).then(function (ok) { if (ok) call('GameCenter', 'showLeaderboard', { leaderboardId: GC_LEADERBOARD }); });
-      });
-      kids.push(gc);
-    }
-    var card = el('div', { 'class': 'shc', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'vgst' }, kids);
-    var sheet = el('div', { id: 'vgs', 'class': 'sht' }, [card]);
-    sheet.hidden = true;
-    document.body.appendChild(sheet);
-    function close() { sheet.hidden = true; }
-    card.querySelector('.shx').addEventListener('click', close);
-    sheet.addEventListener('click', function (e) { if (e.target === sheet) close(); });
-    btn.addEventListener('click', function (e) { e.stopPropagation(); note.textContent = ''; sheet.hidden = false; btn.blur(); });
+    // .sf_box: the same group look as the game's «Ajustes» block (top rule, small heading); stopPropagation like it, so taps never reach the game
+    // gi-keep: the game's ES / EN / Spanglish translator skips this group (it has its own two languages, above)
+    var b = el('div', { id: 'vgs', 'class': 'sf_box gi-keep', translate: 'no' }, kids);
+    b.addEventListener('click', function (e) { e.stopPropagation(); });
+    return b;
+  }
+  // the sheet's body (the game moves its name box and the Ajustes block in and out of it): keep the group last
+  function mount(sheet) {
+    var body = sheet.querySelector('.shc') && sheet.querySelector('.shc').lastElementChild;
+    if (!body) return false;
+    box = buildBox(); body.appendChild(box);
+    new MutationObserver(function () { if (box.parentNode !== body || body.lastElementChild !== box) body.appendChild(box); }).observe(body, { childList: true });
+    new MutationObserver(function () { if (!sheet.hidden) note.textContent = ''; }).observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(paintLang).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+    return true;
+  }
+  function buildUI() {
+    if (document.getElementById('vgs')) return;
+    var css = document.createElement('style'); css.id = 'vgcss'; css.textContent = CSS; document.head.appendChild(css);
+    var sheet = document.getElementById('ch_ps');
+    if (sheet && mount(sheet)) return;
+    // the game writes its DOM in (src/loader.js): wait for the Ajustes sheet if it is not there yet
+    var mo = new MutationObserver(function () { var s = document.getElementById('ch_ps'); if (s && mount(s)) mo.disconnect(); });
+    mo.observe(document.body || document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 20000);
   }
 
   // ── start ──

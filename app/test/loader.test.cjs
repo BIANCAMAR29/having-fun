@@ -145,11 +145,11 @@ const HOOKREC = `(() => { if (window.Capacitor) return; const c = window.__hooks
   s = await launch(n, { html: ver('v1') }, 'n1_native_live', { keep: true });
   ok('N1 live boot with native bridge', s.src === 'live' && home(s), s);
   const nat = await s.page.evaluate(async () => {
-    const set = !!document.querySelector('#of #vgset'); document.getElementById('vgset').click(); await new Promise(r => setTimeout(r, 200));
-    const label = (document.querySelector('#vgs .vgv') || {}).textContent; document.querySelector('#vgs .shx').click();
+    const set = !!document.querySelector('#ch_ps #vgs') && !document.getElementById('vgset'); document.getElementById('ch_gr').click(); await new Promise(r => setTimeout(r, 200));
+    const label = (document.querySelector('#vgs .vgv') || {}).textContent; document.querySelector('#ch_ps .shx').click();
     return { set, label, status: __calls.some(x => x.plugin === 'StatusBar') };
   });
-  ok('N1 settings button + "Juego al día (en vivo)" + status bar', nat.set && nat.label === 'Juego al día (en vivo)' && nat.status, nat);
+  ok('N1 app settings in the game Ajustes + "Juego al día (en vivo)" + status bar', nat.set && nat.label === 'Juego al día (en vivo)' && nat.status, nat);
   await s.page.evaluate(() => __calls.length = 0);
   await s.page.tap('#hint');
   await s.page.waitForFunction(() => __calls.some(x => x.plugin === 'Haptics' && x.opts.style === 'HEAVY'), null, { timeout: 15000 }).catch(() => {});

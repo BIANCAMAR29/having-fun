@@ -34,8 +34,12 @@ Owner instructions (Spanish, for her Mac): `MAC_STEPS.md`. Game Center: `GAME_CE
     the streak in today's text, reschedules on launch, resume, background and reto done.
   * Status bar style DARK (light text). Body already pads with safe-area insets.
   * Hides the web page's `#upd` "Estamos haciendo updates" strip (reads as unfinished to review).
-  * Adds a "⚙️ Ajustes" button on the start and game-over card (never during play) opening a
-    sheet with Vibración, Vibrar al aletear, Recordatorio del reto + hour, Game Center.
+  * Adds a group «En el iPhone» at the end of the game's own Ajustes sheet (header gear, #ch_ps):
+    Vibración, Vibrar al aletear, Recordatorio del reto + hour, Game Center, which game copy runs.
+    Its text is Spanish, or English when the game is in EN; the game's translator skips it (.gi-keep).
+  * Header 12 px under the notch / Dynamic Island (the web keeps 6 px).
+  * Links: «Pide tu pueblo» opens www/pedidos.html (bundled by build.mjs, «Volver al juego» on top);
+    other web links (Síguenos) open in Safari instead of doing nothing in the webview.
   * Game Center through the local plugin in `extras/gamecenter` (not in the target yet).
 * `assets/fonts` Fredoka woff2 + css (OFL), from `tools/fetch-fonts.mjs`.
 * `tools/render-splash.cjs` renders the launch image from the game's own `drawBird()`.
