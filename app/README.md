@@ -1,18 +1,25 @@
 # ¡Vuela, Guayaba! iOS app (Capacitor 9)
 
-Native wrapper for the single-file canvas game `cotorra/index.html`. The game is copied in at
-build time with a small app patch. The live web game is never edited by this project.
+Native wrapper for the single-file canvas game `cotorra/index.html`. The app loads the live game
+from GitHub Pages each time it opens (bundled copy as offline fallback), see `LIVE_UPDATES.md`.
+The only app lines inside the game are the five guarded `window.__vgN` hooks and the
+`vg-app-api` meta.
 Owner instructions (Spanish, for her Mac): `MAC_STEPS.md`. Game Center: `GAME_CENTER.md`.
 
 ## Layout
 * `capacitor.config.json` appId `pr.vuelaguayaba.app` (placeholder, permanent once an App Store
   record uses it), appName "¡Vuela, Guayaba!", webDir `www`. Home screen name is "Guayaba"
   (`CFBundleDisplayName` in `ios/App/App/Info.plist`).
-* `build.mjs` builds `www/` from the game: `node build.mjs [path/to/cotorra/index.html]`
-  (default `../cotorra/index.html`, so put this folder at `app/` next to `cotorra/` in the repo).
-  It swaps the Google Fonts link for bundled Fredoka, adds five guarded one-line hooks
-  `window.__vgN(event,data)` (die end, pipe pass, banner, medal, flap) and loads
-  `app-native.js`. Every anchor must match exactly once or the build stops and names it.
+* `build.mjs` builds `www/`: `node build.mjs [path/to/cotorra/index.html]` (default
+  `../cotorra/index.html`). `www/index.html` is a tiny loader page, `www/loader.js` boots the newest
+  game (live from GitHub Pages, else the last good saved copy in IndexedDB, else `www/game.html`, the
+  game copied as is) with `document.open/write`, so the page stays on capacitor://localhost. At boot
+  it swaps Google Fonts for the bundled Fredoka and adds `app-native.js`. See `LIVE_UPDATES.md`.
+  The build stops if the game would fail the loader's check (hooks, `vg-app-api` meta, cut off,
+  a script that does not compile).
+* The five hooks `window.__vgN(event,data)` (die end, pipe pass, banner, medal, flap) live in the
+  game itself as guarded one-liners (no-ops on the web), with `<meta name="vg-app-api" content="1">`.
+  `tools/add-hooks.mjs` puts back any that go missing; `src/hooks.mjs` lists them.
 * `src/app-native.js` the native bridge. Returns immediately unless
   `window.Capacitor.isNativePlatform()`. Uses `Capacitor.Plugins.*` directly (no bundler).
   * Haptics: HEAVY on crash, SUCCESS after a new record, MEDIUM every 10 pts, SUCCESS on
@@ -57,6 +64,7 @@ On Linux the CLI works with Node 24 for `cap add/sync` but nothing can be compil
 export NODE_PATH=$(npm root -g); S=<scratchpad with tapt.js go2.js kb.js>
 node $S/tapt.js $PWD/www/index.html o.png ; node $S/go2.js $PWD/www/index.html ; node $S/kb.js $PWD/www/index.html k.png
 node test/native.test.cjs ../cotorra/index.html www/index.html test/out
+node test/loader.test.cjs test/out   # live update loader: online, offline, broken, slow, crash, update
 ```
 `native.test.cjs` covers: no Capacitor means same DOM ids, globals, navigator.share and
 game flow as the live file with no errors; offline (all non-file requests blocked) Fredoka

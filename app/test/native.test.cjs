@@ -7,8 +7,17 @@
 //    Game Center fire on the right game events.
 const { chromium, devices } = require('playwright');
 const fs = require('fs'), path = require('path');
-const [live, www, out] = process.argv.slice(2).map(p => path.resolve(p));
+const [live, wwwArg, out] = process.argv.slice(2).map(p => path.resolve(p));
 fs.mkdirSync(out, { recursive: true });
+// www/index.html is the loader (test/loader.test.cjs covers it). Here we test the game as the loader
+// boots it: www/game.html + the loader's fixup (local fonts, app-native.js), saved next to it.
+let www = wwwArg;
+if (fs.readFileSync(wwwArg, 'utf8').includes('loader.js')) {
+  const vm = require('vm'), c = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(path.dirname(wwwArg), 'loader.js'), 'utf8'), c);
+  www = path.join(path.dirname(wwwArg), '_app_index.html');
+  fs.writeFileSync(www, c.VGL.fixup(fs.readFileSync(path.join(path.dirname(wwwArg), 'game.html'), 'utf8')));
+}
 
 // test-only copy of www with a direct-eval hook inside the game's scope, to drive game state
 const wwwT = path.join(path.dirname(www), '_test_index.html');
@@ -52,7 +61,7 @@ const ok = (name, cond, info) => { results[name] = cond ? 'ok' : ('FAIL ' + JSON
     const s = await p.evaluate(() => ({ ids: [...document.querySelectorAll('[id]')].map(e => e.id).filter(i => i !== '').sort(),
       globals: Object.keys(window).sort(), share: String(navigator.share), canShare: String(navigator.canShare), vgN: typeof window.__vgN,
       ofButtons: [...document.querySelectorAll('#of > *')].map(e => e.id), title: document.title }));
-    await p.tap('#c',{position:{x:12,y:12},force:true}); await p.waitForTimeout(300); await p.tap('#c',{position:{x:12,y:12},force:true}); await p.waitForTimeout(3500);
+    await p.tap('#hint'); await p.waitForTimeout(300); await p.touchscreen.tap(195, 420); await p.waitForTimeout(3500);
     s.overTitle = await p.evaluate(() => document.getElementById('ov').className + '|' + !!document.getElementById('t').textContent);
     await p.screenshot({ path: path.join(out, path.basename(path.dirname(file)) + '_noCap.png') });
     s.errs = errs; await c.close(); return s; };
@@ -111,10 +120,10 @@ const ok = (name, cond, info) => { results[name] = cond ? 'ok' : ('FAIL ' + JSON
 
     // play: start, invulnerable (café power), score from 8 so the 10 milestone is crossed by real pipe passes
     await calls();
-    await p.tap('#c',{position:{x:12,y:12},force:true}); await p.waitForTimeout(100);
+    await p.tap('#hint'); await p.waitForTimeout(100);   // the start card covers the canvas now
     await p.evaluate(() => window.__tEval('pw.caf=1e9;score=8'));
     const t0 = Date.now(); let passEv = null;
-    while (Date.now() - t0 < 20000) { await p.tap('#c',{position:{x:12,y:12},force:true}); await p.waitForTimeout(260); const s = await p.evaluate(() => window.__tEval('score')); if (s >= 11) { passEv = s; break; } }
+    while (Date.now() - t0 < 20000) { await p.touchscreen.tap(195, 420); await p.waitForTimeout(260); const s = await p.evaluate(() => window.__tEval('score')); if (s >= 11) { passEv = s; break; } }
     k = await calls();
     ok(tag + ' flap haptic off by default', !k.some(x => x.plugin === 'Haptics' && x.opts.style === 'LIGHT'), k.filter(x => x.plugin === 'Haptics'));
     ok(tag + ' pipe pass milestone 10 → MEDIUM impact', passEv && k.filter(x => x.plugin === 'Haptics' && x.opts.style === 'MEDIUM').length >= 1, { passEv, k });
@@ -147,13 +156,14 @@ const ok = (name, cond, info) => { results[name] = cond ? 'ok' : ('FAIL ' + JSON
     ok(tag + ' share cancel: no download fallback', k.some(x => x.plugin === 'Share') && downloads.length === 0, { downloads, k: k.map(x => x.plugin + '.' + x.method) });
     // haptics setting off → no haptics
     await p.evaluate(() => { const s = JSON.parse(localStorage.guayabaApp); return s; });
-    await p.tap('#vgset'); await p.locator('#vgs .vgt').nth(0).tap(); await p.tap('#vgs .shx'); await calls();
+    // the game-over card hides the #of row now, so the ⚙️ button is only on the start card: click it directly
+    await p.evaluate(() => { document.getElementById('vgset').click(); document.querySelectorAll('#vgs .vgt')[0].click(); document.querySelector('#vgs .shx').click(); }); await calls();
     await p.evaluate(() => window.__tEval("banner('🏅 ¡Medalla! prueba')")); await p.waitForTimeout(100);
     k = await calls();
     ok(tag + ' vibración off → no haptics', !k.some(x => x.plugin === 'Haptics'), k);
     ok(tag + ' no page errors', !errs.length, errs);
     await c.close();
   }
-  await b.close(); fs.unlinkSync(wwwT);
+  await b.close(); fs.unlinkSync(wwwT); if (www !== wwwArg) fs.unlinkSync(www);
   console.log(JSON.stringify(results, null, 1)); console.log(fail ? fail + ' FAILED' : 'ALL OK'); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); try { fs.unlinkSync(wwwT); } catch (er) {} process.exit(2); });

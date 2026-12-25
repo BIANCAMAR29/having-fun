@@ -1,6 +1,7 @@
 node_modules/
 test/out/
 www/_test_index.html
+www/_app_index.html
 www/_splash.html
 .DS_Store
 ios/App/build/

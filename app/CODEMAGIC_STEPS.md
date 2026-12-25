@@ -48,7 +48,16 @@ Part A can be done today, before Apple approves you. Part B needs the approval e
 22. In Codemagic open the having-fun app and click Start new build. Choose the branch claude/sweet-gates-f3zkx1 (not main, which is empty) and the workflow iOS a TestFlight. Click Start new build.
 23. Watch the steps turn green. The longest ones are Build ipa for distribution, about 10 minutes, and Publishing, a few minutes. When the whole build is green, the app has been uploaded to Apple.
 24. Apple now processes the build, which takes from 5 to 30 minutes. You get an email from App Store Connect when it is ready. If you are in the Equipo group, the TestFlight app on your iPhone shows ¡Vuela, Guayaba! with an Install button. Tap Install and play.
-25. From then on, each new version is only step 22. The build number goes up by itself.
+25. From then on, each new version is only step 22 (or nothing at all once Part C is done). The build number goes up by itself.
+
+## Part C. Automatic builds (once, about 5 minutes)
+
+Since December 2026 the app downloads the newest game by itself every time it opens (LIVE_UPDATES.md), so changes to the game no longer need a build. Changes to the app itself (anything in app/ or codemagic.yaml) start a build by themselves after this one-time step.
+
+C1. In Codemagic open the having-fun app. The browser address looks like codemagic.io/app/ followed by a long code. That code is the app id. Your Payload URL is https://api.codemagic.io/hooks/ followed by that same code. Then click the Webhooks tab: if it already lists deliveries from GitHub, the webhook exists and you can skip C2.
+C2. On github.com open biancamar29/having-fun, then Settings, Webhooks, Add webhook. Paste the Payload URL. Content type: application/json. Under "Which events", choose "Let me select individual events" and tick Pushes, Branch or tag creation and Pull requests. Click Add webhook.
+C3. If GitHub already lists a webhook to api.codemagic.io, don't add a second one.
+C4. Test: the next push that changes app/ should show up in Codemagic as a new build without you clicking anything, and in the Webhooks tab under Recent deliveries. A push that only changes cotorra/ shows up as a skipped build. That is normal: it stops after about a minute and does not upload anything.
 
 ## If something fails
 
