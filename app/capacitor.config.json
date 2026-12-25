@@ -2,10 +2,10 @@
   "appId": "pr.vuelaguayaba.app",
   "appName": "¡Vuela, Guayaba!",
   "webDir": "www",
-  "backgroundColor": "#0c3b2c",
+  "backgroundColor": "#1d1430",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#0c3b2c",
+    "backgroundColor": "#1d1430",
     "scrollEnabled": false,
     "preferredContentMode": "mobile"
   },
@@ -14,7 +14,7 @@
       "launchShowDuration": 1200,
       "launchAutoHide": true,
       "launchFadeOutDuration": 300,
-      "backgroundColor": "#0c3b2c",
+      "backgroundColor": "#1d1430",
       "showSpinner": false
     },
     "StatusBar": {
