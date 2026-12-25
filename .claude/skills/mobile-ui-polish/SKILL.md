@@ -45,3 +45,11 @@ Mouse spotlight and magnetic buttons are desktop ideas, so skip them on phones.
 - **Parkinson's law.** Shrink the task. Fill in what you already know, and replace typing with a lookup or a choice.
 - **Connectedness.** A line joining the steps of a flow reads as one group and shows the order.
 - **Choice overload.** Show fewer options up front (about 6 instead of 24), and put the rest one tap away.
+
+## Icon style (from Uber Eats category icons, shared 25 Dec 2026)
+
+- **The look.** The icons are flat with no outlines. Each object has 2 or 3 tones (a base, a shade on one side and one small highlight) and sits at a slight 3/4 angle. The shapes are big and simple, and a plain label sits under each icon.
+- **One palette for the whole set.** Every icon uses the same few warm colours. A single dark accent (black or near-black) appears sparingly, for example as the inside of a bowl, a straw or a lid.
+- **The same rules for every icon.** They share one light direction, one corner radius and one visual weight, so a row of them reads as a family.
+- **Use them instead of emoji.** In an app's UI, draw icons in this style (inline SVG) rather than using Apple emoji, which look different on every device and clash with the palette.
+- **For Guayaba.** This style fits the game's food and album pictures and the Centro's section icons. Draw our own subjects, never copy someone else's drawings.
