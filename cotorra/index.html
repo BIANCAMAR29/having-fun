@@ -160,17 +160,23 @@ if(window.requestIdleCallback)requestIdleCallback(pre,{timeout:3000});else setTi
 }catch(e){}})();
 </script>
 <title>¡Vuela, Guayaba!</title>
-<meta name="description" content="Fly Guayaba, a cotorra puertorriqueña, across Puerto Rico. One tap to flap.">
+<meta name="description" content="Una iguaca boricua volando por 17 mapas de Puerto Rico. Toca pa' volar. Gratis.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="¡Vuela, Guayaba!">
-<meta property="og:description" content="Fly Guayaba, a cotorra puertorriqueña, across Puerto Rico. One tap to flap.">
+<meta property="og:description" content="Una iguaca boricua volando por 17 mapas de Puerto Rico. Toca pa' volar. Gratis.">
 <meta property="og:url" content="https://biancamar29.github.io/having-fun/">
-<meta property="og:image" content="https://biancamar29.github.io/having-fun/cotorra/thumb.png">
+<meta property="og:image" content="https://biancamar29.github.io/having-fun/cotorra/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="¡Vuela, Guayaba! A green Puerto Rican parrot flying across Puerto Rico.">
+<meta property="og:image:alt" content="¡Vuela, Guayaba! Guayaba, una iguaca verde, volando sobre el mar al atardecer.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biancamar29.github.io/having-fun/cotorra/thumb.png">
+<meta name="twitter:image" content="https://biancamar29.github.io/having-fun/cotorra/og-2.png">
+<meta property="og:image:secure_url" content="https://biancamar29.github.io/having-fun/cotorra/og-2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:locale" content="es_PR">
+<meta name="twitter:title" content="¡Vuela, Guayaba!">
+<meta name="twitter:description" content="Una iguaca boricua volando por 17 mapas de Puerto Rico. Toca pa' volar. Gratis.">
+<meta name="twitter:image:alt" content="¡Vuela, Guayaba! Guayaba, una iguaca verde, volando sobre el mar al atardecer.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:search" content="¡Vuela, Guayaba! A one-button arcade game where you guide Guayaba, a cute Puerto Rican parrot (cotorra puertorriqueña), across Puerto Rico: the misty El Yunque rainforest, Viejo San Juan, Caguas, Playa Flamenco in Culebra, las Cavernas del Río Camuy, the glowing bio bays, Ponce, Rincón, el Distrito in San Juan, Mayagüez, Arecibo, Sabanera in Gurabo, Luquillo, Cayey, Lares, the pink salt flats of Cabo Rojo and Bajo el Mar in La Parguera, each with its own landmarks, music and jokes. Tap, click or press space to flap; gravity pulls you down. Each gap passed scores a point with a coquí chirp, and your best score is remembered. A side-scrolling endless flyer in the tap-to-flap genre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27823,7 +27829,7 @@ document.getElementById('shr').onclick=()=>shareCard(false);document.getElementB
  {const RL=G(()=>RARE_L);if(RL)for(const k in LN_RARE)add(RL[k],LN_RARE[k])}
  {const O={LRL:()=>LRL,CAYL:()=>CAYL};for(const n in LN_LOC){const L=G(O[n]);if(L)for(const k in LN_LOC[n])add(L[k],LN_LOC[n][k])}}}
 {const P=CanvasRenderingContext2D.prototype,fR=P.fillRect;/*bug_are: test the top in world space (a translated band, e.g. the Arecibo dino fence, is not the sky)*/x.fillRect=function(a,b,c,d){if(EX>0&&this.canvas===cv&&a<=2&&a+c>=W-2){const m=this.getTransform();if(m.b===0&&m.c===0&&Math.abs(m.d*HT-cv.height)<2){const ty=(m.f-OFF)/m.d,yw=b+ty;if(yw<=0&&yw>-60&&yw+d>0){d+=yw+EX+30;b=-EX-30-ty}}}return fR.call(this,a,b,c,d)}}
-{const OV=document.getElementById('ov');let kS=0;const kb=()=>{const a=document.activeElement;if(!document.documentElement.classList.contains('g-fill')||!a||!(a.tagName==='INPUT'||a.tagName==='TEXTAREA')||!OV.contains(a)){if(kS){kS=0;OV.style.transform=''}return}const v=window.visualViewport,vh=v?v.height+v.offsetTop:innerHeight,r=a.getBoundingClientRect();let cs=0;try{const t=getComputedStyle(OV).transform;cs=t&&t!=='none'?-new DOMMatrix(t).m42:0}catch(e){}const b=r.bottom+cs,n=Math.max(0,Math.round(b-vh+16));if(n!==kS){kS=n;OV.style.transition='transform .22s cubic-bezier(.2,.75,.3,1)';OV.style.transform=n?'translateY('+(-n)+'px)':''}};document.addEventListener('focusin',()=>setTimeout(kb,60));document.addEventListener('focusout',()=>setTimeout(kb,60));addEventListener('resize',kb);window.visualViewport&&visualViewport.addEventListener('resize',kb)}
+{const OV=document.getElementById('ov');let kS=0;const kb=()=>{const a=document.activeElement;if(!document.documentElement.classList.contains('g-fill')||!a||!(a.tagName==='INPUT'||a.tagName==='TEXTAREA')||!OV.contains(a)){if(kS){kS=0;OV.style.transform=''}return}const v=window.visualViewport,vh=v?v.height+v.offsetTop:innerHeight,r=(()=>{const f=a.id==='nick'&&document.getElementById('nfe');return f&&!f.hidden&&f.textContent?{bottom:Math.max(a.getBoundingClientRect().bottom,f.getBoundingClientRect().bottom)}:a.getBoundingClientRect()})();let cs=0;try{const t=getComputedStyle(OV).transform;cs=t&&t!=='none'?-new DOMMatrix(t).m42:0}catch(e){}const b=r.bottom+cs,n=Math.max(0,Math.round(b-vh+16));if(n!==kS){kS=n;OV.style.transition='transform .22s cubic-bezier(.2,.75,.3,1)';OV.style.transform=n?'translateY('+(-n)+'px)':''}};document.addEventListener('focusin',()=>setTimeout(kb,60));document.addEventListener('focusout',()=>setTimeout(kb,60));addEventListener('resize',kb);window.visualViewport&&visualViewport.addEventListener('resize',kb)}
 reset();fit();S.textContent=fact();M.textContent=msg();requestAnimationFrame(loop);
 
 // ---- leaderboard (shared through the artifact's database; only for people signed in to Claude) ----
@@ -27870,7 +27876,7 @@ function renderBoard(){rows=dedupe(rows);LBL.classList.toggle('one',rows.length<
   else if(LBN.dataset.err!=='1')LBN.textContent='';try{ch_sheets();ch_lb()}catch(e){}}
 function askName(){NF.hidden=false;NI.value=nick;}
 async function save0(sc){if((!db&&!sb)||!me||!nick)return;const v=Math.max(sc|0,myBest);if(v<1)return;
-  if(sb){try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:sbH,body:JSON.stringify(mode==='medium'?{p_player:pid,p_name:nick,p_best:v}:{p_player:pid,p_name:nick,p_best:v,p_mode:mode})});if(!r.ok)throw 0;myBest=v;LBN.dataset.err=''}
+  if(sb){try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:sbH,body:JSON.stringify(mode==='medium'?{p_player:pid,p_name:nick,p_best:v}:{p_player:pid,p_name:nick,p_best:v,p_mode:mode})});if(!r.ok&&r.status>=400&&r.status<500&&r.status!==404&&r.status!==401&&r.status!==429){LBN.dataset.err='1';LBN.textContent='El ranking no aceptó «'+nick+'». Prueba otro nombre: letras y números, hasta 16.';try{askName();RN.hidden=true;nf_say(LBN.textContent)}catch(er){}sbLoad();return}if(!r.ok)throw 0;myBest=v;LBN.dataset.err=''}
     catch(e){LBN.dataset.err='1';LBN.textContent='No pudimos guardar tu puntuación ahora mismo.'}sbLoad();return}
   try{myDoc={...myDoc,name:nick,[MODES[mode].field]:v,at:Date.now()};await db.doc('scores/'+me).set(myDoc);myBest=v}
   catch(e){LBN.dataset.err='1';LBN.textContent='No pudimos guardar tu puntuación. Pídele a quien te pasó el juego que te deje participar.'}}
@@ -27880,15 +27886,31 @@ async function nameTaken0(v){const k=v.toLowerCase();if(rows.some(r=>String(r.na
   if(sb){try{const q=v.replace(/[*%_\\,()]/g,'');if(!q)return false;const r=await fetch(SB_URL+'/rest/v1/scores?select=name&limit=1&name=ilike.'+encodeURIComponent(q),{headers:sbH});if(r.ok)return (await r.json()).length>0}catch(e){}}return false}
 const NFL=NF.querySelector('label'),NFT=NFL.textContent,NFB=NF.querySelector('button'),CODD=document.getElementById('cod'),CODI=document.getElementById('codin'),CODV=document.getElementById('codv'),CODC=document.getElementById('codcp');
 CODV.textContent=clave;CODC.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(clave);CODC.textContent='✓ Copiado'}catch(e){CODC.textContent='Mantén el dedo en el código'}setTimeout(()=>CODC.textContent='Copiar',2500)});
+/*name1*/
+// name1 · the name box: never drops a name. Each server check has a time limit; when the server can't answer, the name is kept on this phone.
+let nf_busy=0,nf_last=0,nf_bt=0;
+const nf_clean=v=>String(v||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g,'').replace(/\s+/g,' ').trim().slice(0,16).trim();
+function nf_to(p,ms,dflt){return Promise.race([Promise.resolve(p).catch(()=>dflt),new Promise(r=>setTimeout(()=>r(dflt),ms))])}
+function nf_btn(on){try{NFB.style.opacity=on?'.6':'';if(on)NFB.setAttribute('aria-busy','true');else NFB.removeAttribute('aria-busy')}catch(e){}}
+// the keyboard lift re-measures (the message under the box must sit above the keyboard too)
+function nf_lift(){setTimeout(()=>{try{document.dispatchEvent(new Event('focusin'))}catch(e){}},30)}
+function nf_say(t){try{const e=document.getElementById('nfe');NFL.textContent=t;NF.classList.add('warn');if(e){e.textContent=t;e.hidden=false}nf_lift()}catch(er){}}
+// iPhone: «✓» over the keyboard, tapping somewhere else or closing the sheet only blur the box; a new name typed there is saved like Guardar
+function nf_pending(){const v=nf_clean(NI.value);return !NF.hidden&&NF.isConnected&&v.length>=2&&v.toLowerCase()!==String(nick||'').toLowerCase()&&!NF.dataset.claim&&NF.dataset.nm==null&&!NF.classList.contains('warn')&&!nf_busy&&Date.now()-nf_last>1500}
+function nf_commit(force){clearTimeout(nf_bt);if(!force&&(document.activeElement===NI||NF.contains(document.activeElement)||CODD.open))return;if(!nf_pending())return;try{NF.requestSubmit?NF.requestSubmit():NFB.click()}catch(e){}}
+NI.addEventListener('blur',()=>{clearTimeout(nf_bt);nf_bt=setTimeout(()=>nf_commit(false),350)});
+NI.addEventListener('focus',()=>clearTimeout(nf_bt));
+NI.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;e.preventDefault();try{NF.requestSubmit?NF.requestSubmit():NFB.click()}catch(er){}});
+addEventListener('online',()=>{try{if(sb&&nick&&Math.max(best,myBest)>0&&LBN.dataset.err==='1')save(Math.max(best,myBest))}catch(e){}});
 NI.addEventListener('input',()=>{if(NF.dataset.claim&&NI.value.trim().toLowerCase()!==NF.dataset.claim){delete NF.dataset.claim;NF.classList.remove('warn');NFL.textContent=NFT;NFB.textContent='Guardar'}});
-NF.addEventListener('submit',async e=>{e.preventDefault();const v=NI.value.trim().slice(0,16);if(!v)return;if(await nmGate(v))return;
+NF.addEventListener('submit',async e=>{e.preventDefault();clearTimeout(nf_bt);const v=nf_clean(NI.value);if(!v){nf_say('Escribe tu nombre primero 🦜');try{NI.focus()}catch(er){}return}if(nf_busy)return;nf_busy=1;nf_last=Date.now();nf_btn(1);try{if(await nf_to(nmGate(v),6000,false)){nf_lift();return}
   // a code pasted from another phone: this browser takes it, so it reads and adds to that progress
   const cv=codNorm(CODI.value);if(cv){if(!codOk(cv)){NFL.textContent='Ese código no se ve bien: son 4 grupos de 4, como ABCD-EFGH-JKLM-NP23';NF.classList.add('warn');CODD.open=true;return}clave=cv;try{localStorage.setItem('cotorraClave',clave)}catch(er){}CODV.textContent=clave;CODI.value='';CODD.open=false;codAsked=false}
   // the same person on a new browser or phone: saving the same name a second time means "sí, soy yo"
-  if(!cv&&v.toLowerCase()!==nick.toLowerCase()&&NF.dataset.claim!==v.toLowerCase()&&await nameTaken(v)){{const f=v.split(' ')[0],F=f.charAt(0).toUpperCase()+f.slice(1);NFL.textContent='Ya alguien se llama “'+v+'” en el ranking. ¿Eres tú en otro teléfono o en la web? Dale “Soy yo”. Si no, añade una inicial, como “'+F+' R.”';}NF.dataset.claim=v.toLowerCase();NFB.textContent='Soy yo ✓';NF.classList.add('warn');NI.focus();return}
+  if(!cv&&v.toLowerCase()!==nick.toLowerCase()&&NF.dataset.claim!==v.toLowerCase()&&await nf_to(nameTaken(v),5000,false)){nf_lift();{const f=v.split(' ')[0],F=f.charAt(0).toUpperCase()+f.slice(1);NFL.textContent='Ya alguien se llama “'+v+'” en el ranking. ¿Eres tú en otro teléfono o en la web? Dale “Soy yo”. Si no, añade una inicial, como “'+F+' R.”';}NF.dataset.claim=v.toLowerCase();NFB.textContent='Soy yo ✓';NF.classList.add('warn');NI.focus();return}
   delete NF.dataset.claim;NFB.textContent='Guardar';
   NF.classList.remove('warn');NFL.textContent=NFT;nick=v;try{localStorage.setItem('cotorraName',nick)}catch(e){}
-  NF.hidden=true;RN.hidden=false;NI.blur();if(sb)sbProgLoad();if(sb&&Math.max(best,myBest)<1)sbLoad();save(Math.max(best,myBest))});
+  NI.value=v;NF.hidden=true;RN.hidden=false;NI.blur();try{const e=document.getElementById('nfe');if(e){e.textContent='';e.hidden=true}}catch(er){}if(sb)sbProgLoad();if(sb&&Math.max(best,myBest)<1)sbLoad();save(Math.max(best,myBest))}finally{nf_busy=0;nf_btn(0)}});
 NF.addEventListener('pointerdown',e=>e.stopPropagation());
 /*nm:start*/
 // ===== Nombres con dueño (names.sql). The first phone that uses a name keeps it; it is tied to the same secret
@@ -28461,13 +28483,13 @@ CH_RA.addEventListener('click',()=>{if(st==='play')return;ret_paintSheet();ret_o
 let ch_psWas=null;
 function ch_psPaint(){CH_PN.innerHTML=nick?'Tu nombre en el ranking: <b>'+ch_esc(nick)+'</b>':'Todavía no tienes nombre en el ranking.'}
 CH_GR.addEventListener('click',()=>{if(st==='play')return;ch_psWas=NF.hidden;if(NF.hidden)askName();ch_psPaint();ret_open(CH_PS,CH_GR);dc_sync()});
-new MutationObserver(()=>{if(CH_PS.sh.hidden){if(ch_psWas&&nick&&!NF.classList.contains('warn')){NF.hidden=true;RN.hidden=false}ch_psWas=null}else ch_psPaint();dc_sync()}).observe(CH_PS.sh,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{if(CH_PS.sh.hidden){nf_commit(true);if(ch_psWas&&nick&&!NF.classList.contains('warn')&&!nf_busy){NF.hidden=true;RN.hidden=false}ch_psWas=null}else ch_psPaint();dc_sync()}).observe(CH_PS.sh,{attributes:true,attributeFilter:['hidden']});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!CH_PS.sh.hidden)ret_close(CH_PS.sh)},true);
 new MutationObserver(()=>{ch_lb();if(!CH_PS.sh.hidden)ch_psPaint()}).observe(NF,{attributes:true,attributeFilter:['hidden']});
 // where the name box and the fun fact go (dc_sync calls this): the name box inside the leaderboard, in place of your line (or in the profile sheet while it is open);
 // the fact right under the intro line (as it first was), or on game over right under Guayaba's line
 function ch_nfPlace(){const Q=document.getElementById('q'),F=document.getElementById('s');
-  if(!CH_PS.sh.hidden){if(NF.parentNode!==CH_PS.b)CH_PS.b.append(NF)}else if(NF.parentNode!==CH_LB||NF.nextElementSibling)CH_LB.append(NF);
+  if(!CH_PS.sh.hidden){if(NF.parentNode!==CH_PS.b)CH_PS.b.append(NF)}else if(NF.parentNode!==CH_LB||NF.nextElementSibling&&!NF.contains(document.activeElement))CH_LB.append(NF);
   if(F){if(!Q.hidden){if(F.previousElementSibling!==Q&&F.parentNode.lastElementChild!==F)Q.after(F)}else{const a=document.getElementById('m');if(F.previousElementSibling!==a)a.after(F)}}}
 // fills a chip: icon, small label, bold value, and an optional tiny hint
 function ch_fill(b,ic,lab,val,hint,badge){const k=[ic&&ic.nodeType?'cv'+(ic.dataset.k||''):ic,lab,val,hint,badge].join('|');if(b.dataset.ch===k&&b.firstElementChild&&b.firstElementChild.className==='ch_iw'&&b.firstChild===b.firstElementChild)return;b.dataset.ch=k;
