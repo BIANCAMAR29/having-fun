@@ -28565,5 +28565,69 @@ const VAPID_PUBLIC_KEY = 'PEGA_AQUI_LA_LLAVE_PUBLICA';
     history.replaceState(history.state,'',L.pathname+(q.toString()?'?'+q:'')+L.hash);setTimeout(()=>rpc('push_opened',{p_tag:tag}).catch(()=>{}),1500)}}catch(e){}
 }catch(e){}})();
 </script>
+<style id="pal6">
+/* pal6 · Opción F «Guayaba abierta» — colores sacados de Guayaba (cotorra), la guayaba y los mapas
+   hero      #d23a60  pulpa guayaba  → «tap pa' volar», «Guayaba», labels, puntos, tu fila
+   acento    #3d8a34  cáscara verde  → dificultad elegida (solo eso)
+   claro     #fff5e3  crema cáscara  → card y tiles
+   oscuro    #1f4a2a  hoja oscura    → textos y botón Mapa (borde)
+*/
+html body{--k-card:#fff5e3f5;--k-cardbd:#ff8aa0;--k-dark:#ffffff;--k-ink:#1f4a2a;--k-acc:#d23a60;--k-t1:#1f4a2a;--k-t2:#d23a60;--k-msg-bg:#d23a6014;--k-msg-hl:#b02a4e;--k-dot:#d23a60;--k-map-bg:#ffffff;--k-map-fg:#1f4a2a;--k-map-bd:2px solid #1f4a2a;--k-map-pin:#d23a60;--k-map-sh:0 2px 0 #1f4a2a40;--k-lv-track:#1f4a2a14;--k-lv-fg:#1f4a2a;--k-lv-on-bg:linear-gradient(#348530,#266e24);--k-lv-on-fg:#ffffff;--k-lv-on-sh:inset 0 1px 0 #ffffff40,0 2px 0 #1e5a1c;--k-cta-bg:linear-gradient(#d23a60,#b8284f);--k-cta-fg:#ffffff;--k-cta-sh:inset 0 2px 0 #ffffff4d,0 4px 0 #7f1634,0 0 0 .25em #ff8aa040,0 .3em .6em #0003;--k-tile-bg:#ffffff;--k-tile-bd:#d23a6040;--k-tile-sh:0 2px 0 #1f4a2a1f;--k-lab:#b02a4e;--k-num:#b02a4e;--k-rk:#1f4a2a;--k-line:#d23a602e;--k-stripe:#1f4a2a0d;--k-chip-bg:#d23a601a;--k-chip-fg:#a3244a;--k-chip-sh:inset 0 0 0 1px #d23a6080;--k-me-bg:#ffe3ea;--k-me-fg:#1f4a2a;--k-me-num:#a3244a;--k-me-sh:inset 0 0 0 1.5px #d23a60;--k-pe-bg:#1f4a2a14;--k-sh-bg:#ffffff;--k-sh-fg:#a3244a;--k-sh-bd:1.5px solid #d23a60;--k-sh-sh:none;--k-fact-bg:#1f4a2a0d;--k-fact-bar:#ff8aa0;--k-q-bg:#ffffff;--k-q-fg:#c02a52;--k-q-bd:#ff8aa0;--k-h1a:#fff5e3;--k-h1b:#ff8aa0;--k-hbtn-bg:#1f4a2a;--k-hbtn-bd:#ff8aa0;--k-hbtn-fg:#fff5e3;--k-upd-bg:#ff8aa01f;--k-upd-fg:#ffd0da}
+/* ---- shared rules: every colour below comes from the variables above ---- */
+html body #card{--sun:var(--k-acc);--ink:var(--k-ink);--red:var(--k-t2);background:var(--k-card);border-color:var(--k-cardbd);color:var(--k-ink)}
+html body #t{color:var(--k-t1)}html body #t span{color:var(--k-t2)}
+html body #card #m,html body #card #m span{color:var(--k-ink)}
+html body #card #i4_p{background:var(--k-msg-bg);color:var(--k-ink)}html body #card #i4_p.nw span{color:var(--k-msg-hl)}html body #card #i4_p i{background:var(--k-dot);box-shadow:0 0 0 2px var(--k-dark)}
+/* Mapa */
+html body #card #plb{background:var(--k-map-bg);color:var(--k-map-fg);border:var(--k-map-bd);box-shadow:var(--k-map-sh)}
+html body #card #plb span{color:var(--k-map-fg)}html body #card #plb .ch_pi{color:var(--k-map-pin)}
+/* dificultad: pista + indicador deslizante (::before) + fallback sin :has() */
+html body #card #lv{background:var(--k-lv-track)}
+html body #card #lv>button{color:var(--k-lv-fg)}
+html body #card #lv>button[aria-pressed=true]{color:var(--k-lv-on-fg)}
+html body #card #lv.pz_i>button[aria-pressed=true]{background:none;box-shadow:none}
+html body #card #lv:not(.pz_i)>button[aria-pressed=true]{background:var(--k-lv-on-bg);box-shadow:var(--k-lv-on-sh)}
+html body #card #lv.pz_i::before{background:var(--k-lv-on-bg);box-shadow:var(--k-lv-on-sh)}
+/* CTA */
+html body #card .hint{background:var(--k-cta-bg);color:var(--k-cta-fg);box-shadow:var(--k-cta-sh)}
+/* tiles */
+html body #card #of>button,html body #card #ch_lb{background:var(--k-tile-bg);border:1.5px solid var(--k-tile-bd);color:var(--k-ink);box-shadow:var(--k-tile-sh)}
+html body #card .ch_tx small,html body #card .ch_h1 small,html body #card .ch_ltt b{color:var(--k-lab)}
+html body #card .ch_tx b,html body #card .ch_rt,html body #card .ch_h3 b,html body #card .ch_rc b,html body #card .ch_r3,html body #card .ch_h3,html body #card #ch_lb .ch_nm{color:var(--k-ink)}
+html body #card .ch_r3>b,html body #card .ch_vr,html body #card #ch_vt,html body #card #ch_lt li b{color:var(--k-num)}
+html body #card .ch_rk{color:var(--k-rk)}
+html body #card .ch_h2{border-top-color:var(--k-line)}html body #card #ch_lh{border-bottom-color:var(--k-line)}
+html body #card #ch_lt li:nth-child(even){background:var(--k-stripe)}
+html body #card .ch_pg{background:var(--k-chip-bg);color:var(--k-chip-fg);box-shadow:var(--k-chip-sh)}
+html body #card .ch_go{background:var(--k-chip-bg);color:var(--k-chip-fg);box-shadow:var(--k-chip-sh)}
+html body #card .ch_bg{background:var(--k-dot);color:var(--k-dark);box-shadow:0 0 0 2px var(--k-dark)}
+/* All time / Esta semana: pista + dos pastillas deslizantes */
+html body #card .ch_tg{background:var(--k-lv-track)}
+html body #card .ch_tg>button{color:var(--k-lv-fg)}
+html body #card .ch_tg>button[aria-pressed=true]{color:var(--k-chip-fg)}
+html body #card .ch_tg:not(.pz_i)>button[aria-pressed=true]{background:var(--k-chip-bg);box-shadow:var(--k-chip-sh)}
+html body #card .ch_tg.pz_i>button[aria-pressed=true]{background:none;box-shadow:none}
+html body #card .ch_tg.pz_i::before,html body #card .ch_tg.pz_i::after{background:var(--k-chip-bg);box-shadow:var(--k-chip-sh)}
+/* tu fila */
+html body #card #ch_lt li.me,html body #card #ch_ly{background:var(--k-me-bg);color:var(--k-me-fg);box-shadow:var(--k-me-sh)}
+html body #card #ch_lt li.me .ch_nm,html body #card #ch_ly .ch_nm{color:var(--k-me-fg)}
+html body #card #ch_lt li.me b,html body #card #ch_lt li.me .ch_rk,html body #card #ch_ly b,html body #card #ch_ly .ch_rk,html body #card #ch_ly>span b{color:var(--k-me-num)}
+html body #card #ch_pe{color:var(--k-me-num)}html body #card #ch_pe .ch_ic{background:var(--k-pe-bg)}
+/* game over */
+html body #card #dc_shb{background:var(--k-sh-bg);color:var(--k-sh-fg);border:var(--k-sh-bd);box-shadow:var(--k-sh-sh)}html body #card #dc_shb span{color:var(--k-sh-fg)}
+html body #card .fact{background:var(--k-fact-bg);color:var(--k-ink);opacity:1;box-shadow:inset 3px 0 0 var(--k-fact-bar)}
+html body #q{background:var(--k-q-bg);color:var(--k-q-fg);border-color:var(--k-q-bd)}
+/* cabecera de la página */
+html body h1{color:var(--k-h1a)}html body h1 span{color:var(--k-h1b)}
+html body #snd,html body #ch_gr{background:var(--k-hbtn-bg);border-color:var(--k-hbtn-bd);color:var(--k-hbtn-fg)}
+html body #fol{border-color:var(--k-hbtn-bd)}
+html body #upd{background:var(--k-upd-bg);color:var(--k-upd-fg)}
+html body footer a{color:var(--k-h1a)}
+/* casilla del nombre (jugador nuevo): Guardar = mismo botón que el CTA */
+html body #card #nf>div>button{background:var(--k-cta-bg);color:var(--k-cta-fg);box-shadow:none}
+html body #card #nf input{border-color:var(--k-cardbd);background:#fffaf0;color:#14301f}
+html body #card #nf>label,html body #card #ch_lt li.ch_e{color:var(--k-ink)}
+
+</style>
 </body>
 </html>
