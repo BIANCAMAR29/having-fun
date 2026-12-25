@@ -14,6 +14,7 @@
 //   game.html      the game exactly as it is in cotorra/index.html (offline fallback)
 //   app-native.js  haptics, share sheet, reminders, status bar, settings sheet, Game Center
 //   fonts/         bundled Fredoka
+//   pedidos.html   «Pide tu pueblo» (cotorra/pedidos.html with local fonts and a way back to the game)
 //
 // The build stops if the game would be rejected by the loader (missing hooks, cut off, a script
 // that does not compile ...), so the bundled copy always passes the same check as a live one.
@@ -62,5 +63,20 @@ writeFileSync(join(www, 'loader.js'), loaderSrc.replace("'__VG_BUILD__'", JSON.s
 writeFileSync(join(www, 'game.html'), h);
 cpSync(join(root, 'src', 'app-native.js'), join(www, 'app-native.js'));
 cpSync(join(root, 'assets', 'fonts'), join(www, 'fonts'), { recursive: true });
+// «Pide tu pueblo» (cotorra/pedidos.html) in the app: app-native.js sends the game's link here, on capacitor://localhost,
+// so it opens without leaving the app. Local Fredoka, and «Volver» goes back to the loader (index.html), also from the top.
+{
+  const pSrc = join(dirname(src), 'pedidos.html');
+  if (existsSync(pSrc)) {
+    let p = readFileSync(pSrc, 'utf8');
+    p = p.replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\n?/g, '')
+      .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*family=Fredoka[^"]*" rel="stylesheet">/, '<link rel="stylesheet" href="fonts/fredoka.css">')
+      .replace(/href="\.\/"/g, 'href="index.html"')
+      .replace(/(<meta name="viewport" content="[^"]*?)"/, '$1,viewport-fit=cover"')
+      .replace('<body>', '<body>\n<style>body{padding-top:env(safe-area-inset-top)}.vg_top{width:100%;max-width:520px;padding:10px 16px 0}.vg_top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:var(--ink)}</style>\n<nav class="vg_top"><a href="index.html">← Volver al juego</a></nav>');
+    if (!p.includes('fonts/fredoka.css') || !p.includes('viewport-fit=cover') || !p.includes('class="vg_top"')) throw new Error('app build: pedidos.html fixup did not apply');
+    writeFileSync(join(www, 'pedidos.html'), p);
+  } else console.warn('app build: ' + pSrc + ' not found; «Pide tu pueblo» will open in Safari');
+}
 writeFileSync(join(www, 'build-info.json'), JSON.stringify({ source: relative(root, src), sourceSha256: srcHash, builtAt: new Date().toISOString() }, null, 2) + '\n');
 console.log(`www/ built from ${src} (sha ${srcHash}, ${(h.length / 1e6).toFixed(1)} MB, hooks ok, loader check ok). Next: npx cap sync ios`);

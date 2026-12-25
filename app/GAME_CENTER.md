@@ -22,7 +22,7 @@ on the first build.
   After sign-in, every medal already earned is reported (Game Center ignores repeats).
 * On every crash: `submitScore({ leaderboardId: 'vg_best', score })`. Game Center keeps the best.
 * On every new medal: `reportAchievement({ achievementId: 'vg_medal_<id>', percent: 100 })`.
-* Ajustes sheet shows a "🏆 Game Center" button that opens the leaderboard.
+* The Ajustes sheet (header gear), group «En el iPhone», shows a Game Center row whose «Abrir» opens the leaderboard.
 * Off switch: `GAME_CENTER = false` in src/app-native.js, or the plugin simply not installed.
 
 ## App Store Connect setup (owner does this, no keys involved)

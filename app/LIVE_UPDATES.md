@@ -11,7 +11,7 @@ https://biancamar29.github.io/having-fun/cotorra/ (GitHub Pages, de la rama clau
 
 La app nunca sale de capacitor://localhost, así que el récord, el álbum, los ajustes y las vibraciones siguen igual.
 
-En Ajustes (⚙️ en la pantalla de inicio de la app) abajo dice cuál está usando: «Juego al día (en vivo)», «Juego guardado» o «Juego que vino con la app».
+En Ajustes (el engranaje arriba, al lado del sonido), al final del grupo «En el iPhone» dice cuál está usando: «Juego al día (en vivo)», «Juego guardado» o «Juego que vino con la app».
 
 ## El chequeo (el freno de seguridad)
 

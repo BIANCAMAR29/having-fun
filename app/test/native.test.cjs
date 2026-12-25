@@ -94,10 +94,11 @@ const ok = (name, cond, info) => { results[name] = cond ? 'ok' : ('FAIL ' + JSON
     ok(tag + ' startup: status bar style', k.some(x => x.plugin === 'StatusBar' && x.opts.style === 'DARK'), k);
     ok(tag + ' startup: reminders off, only cancel', k.some(x => x.method === 'cancel') && !k.some(x => x.method === 'schedule' || x.method === 'requestPermissions'), k);
     ok(tag + ' startup: game center ' + (withGC ? 'signIn' : 'absent'), withGC ? k.some(x => x.method === 'signIn') : !k.some(x => x.plugin === 'GameCenter'), k);
-    ok(tag + ' settings button in card', await p.evaluate(() => !!document.querySelector('#of #vgset')));
+    ok(tag + ' app settings inside the game Ajustes sheet, no extra card tile', await p.evaluate(() => !!document.querySelector('#ch_ps #vgs') && !document.querySelector('#of #vgset')));
 
     // settings: reminder toggle asks permission only now, then schedules
-    await p.tap('#vgset'); await p.waitForTimeout(200);
+    await p.tap('#ch_gr'); await p.waitForTimeout(300);
+    ok(tag + ' app group is last in the sheet', await p.evaluate(() => { const b = document.querySelector('#ch_ps .shc').lastElementChild; return b.lastElementChild && b.lastElementChild.id === 'vgs'; }));
     await p.screenshot({ path: path.join(out, (withGC ? 'gc_' : '') + 'settings.png') });
     const remT = p.locator('#vgs .vgt').nth(2);
     await remT.tap(); await p.waitForTimeout(300);
@@ -115,8 +116,17 @@ const ok = (name, cond, info) => { results[name] = cond ? 'ok' : ('FAIL ' + JSON
     ok(tag + ' reminder: denied keeps it off with a note', st.pressed === 'false' && !st.saved && st.note.length > 10 && !k.some(x => x.method === 'schedule'), st);
     await p.evaluate(() => { window.__perm = 'granted'; });
     if (withGC) { await p.locator('#vgs .vgb').tap(); await p.waitForTimeout(200); k = await calls(); ok(tag + ' Game Center button shows leaderboard', k.some(x => x.method === 'showLeaderboard' && x.opts.leaderboardId === 'vg_best'), k); }
-    await p.tap('#vgs .shx'); await p.waitForTimeout(150);
-    ok(tag + ' settings closes', await p.evaluate(() => document.getElementById('vgs').hidden));
+    await p.tap('#ch_ps .shx'); await p.waitForTimeout(150);
+    ok(tag + ' settings closes', await p.evaluate(() => document.getElementById('ch_ps').hidden));
+    // hour pills: 5 equal 44 px targets in one row, palette A, readable
+    const pills = await p.evaluate(() => { const h = document.querySelector('#vgs .vgh'); h.hidden = false; const r = [...h.children].map(b => { const q = b.getBoundingClientRect(), c = getComputedStyle(b); return { w: Math.round(q.width), h: Math.round(q.height), y: Math.round(q.y), bg: c.backgroundColor, fg: c.color, on: b.getAttribute('aria-pressed') }; }); return r; });
+    ok(tag + ' hour pills: 44 px, one row, palette A', pills.length === 5 && pills.every(x => x.h >= 44 && x.y === pills[0].y && Math.abs(x.w - pills[0].w) <= 1) &&
+      pills.every(x => x.on === 'true' ? x.bg === 'rgb(63, 207, 196)' && x.fg === 'rgb(11, 43, 51)' : x.bg === 'rgb(58, 41, 82)' && x.fg === 'rgb(255, 243, 230)'), pills);
+    // language: the game's translator leaves the group alone; EN gets English, ES and Spanglish get Spanish
+    const lang = await p.evaluate(async () => { const out = {}; const t = () => [...document.querySelectorAll('#vgs b, #vgs small, #vgs h4')].map(e => e.textContent).join(' | ');
+      for (const l of ['sp', 'en', 'es']) { window.gSetLang(l); await new Promise(r => setTimeout(r, 80)); out[l] = t(); } return out; });
+    ok(tag + ' app strings: Spanish in ES and Spanglish, English in EN', lang.sp === lang.es && /Vibración/.test(lang.es) && /cada 10 puntos y con medallas/.test(lang.sp) && !/every|medals|yet|reminder/i.test(lang.sp) &&
+      /Vibration/.test(lang.en) && /Daily challenge reminder/.test(lang.en) && /On this iPhone/.test(lang.en), lang);
 
     // play: start, invulnerable (café power), score from 8 so the 10 milestone is crossed by real pipe passes
     await calls();
@@ -156,12 +166,20 @@ const ok = (name, cond, info) => { results[name] = cond ? 'ok' : ('FAIL ' + JSON
     ok(tag + ' share cancel: no download fallback', k.some(x => x.plugin === 'Share') && downloads.length === 0, { downloads, k: k.map(x => x.plugin + '.' + x.method) });
     // haptics setting off → no haptics
     await p.evaluate(() => { const s = JSON.parse(localStorage.guayabaApp); return s; });
-    // the game-over card hides the #of row now, so the ⚙️ button is only on the start card: click it directly
-    await p.evaluate(() => { document.getElementById('vgset').click(); document.querySelectorAll('#vgs .vgt')[0].click(); document.querySelector('#vgs .shx').click(); }); await calls();
+    // the Vibración switch in the sheet's «En el iPhone» group: click it directly
+    await p.evaluate(() => { document.querySelectorAll('#vgs .vgt')[0].click(); }); await calls();
     await p.evaluate(() => window.__tEval("banner('🏅 ¡Medalla! prueba')")); await p.waitForTimeout(100);
     k = await calls();
     ok(tag + ' vibración off → no haptics', !k.some(x => x.plugin === 'Haptics'), k);
     ok(tag + ' no page errors', !errs.length, errs);
+    // links: Síguenos (window.open) goes to the Browser plugin when there is one; «Pide tu pueblo» opens the bundled pedidos.html
+    await p.evaluate(() => { const P = window.Capacitor.Plugins; P.Browser = { open: (o) => { window.__calls.push({ plugin: 'Browser', method: 'open', opts: o }); return Promise.resolve(); } };
+      const a = document.querySelector('#fol a[data-f="tt"]'); if (a) a.click(); }); await p.waitForTimeout(150);
+    k = await calls();
+    ok(tag + ' Síguenos TikTok → opens outside the webview', k.some(x => x.plugin === 'Browser' && /tiktok\.com/.test(x.opts.url)) && /_test_index\.html$/.test(p.url()), { k, url: p.url() });
+    await Promise.all([p.waitForURL(/pedidos\.html$/, { timeout: 5000 }).catch(() => {}), p.evaluate(() => document.getElementById('h5_pp').click())]);
+    const ped = await p.evaluate(() => ({ url: location.href, h1: (document.querySelector('h1') || {}).textContent || '', back: [...document.querySelectorAll('a[href="index.html"]')].length }));
+    ok(tag + ' Pide tu pueblo → bundled pedidos.html with a way back', /\/pedidos\.html$/.test(ped.url) && /Pide tu/.test(ped.h1) && ped.back >= 2, ped);
     await c.close();
   }
   await b.close(); fs.unlinkSync(wwwT); if (www !== wwwArg) fs.unlinkSync(www);

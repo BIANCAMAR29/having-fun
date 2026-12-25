@@ -24,7 +24,7 @@ Primero vas a correr la app en el simulador de iPhone que viene con Xcode. Despu
 
 11. Arriba en Xcode, al lado del botón de play, hay un menú con el nombre de un aparato. Tócalo y escoge un iPhone, por ejemplo iPhone 17.
 12. Dale al botón de play. La primera vez puede tardar varios minutos. Se abre un iPhone en la pantalla de la Mac con la pantalla verde de Guayaba y después el juego.
-13. Juega una partida. En el simulador no hay vibración y eso es normal. Toca el botón Ajustes en la tarjeta del juego y prende el Recordatorio del reto. Debe salir la pregunta de iPhone pidiendo permiso para notificaciones.
+13. Juega una partida. En el simulador no hay vibración y eso es normal. Toca el engranaje arriba (al lado del sonido), baja hasta «En el iPhone» y prende el Recordatorio del reto. Debe salir la pregunta de iPhone pidiendo permiso para notificaciones.
 
 ## Parte 4. Correrla en tu iPhone con cable (gratis)
 
