@@ -36,3 +36,12 @@ Mouse spotlight and magnetic buttons are desktop ideas, so skip them on phones.
 - **Reduced motion.** Respect prefers-reduced-motion and turn the animations off there.
 - **Nothing moves by itself.** If a measured layout-shift test exists (cardshift in the Guayaba suite), it must stay at 0 px.
 - **Show it.** Show before and after as a short clip or frame strip before shipping.
+
+## UX laws (from motion_ui_interface, "Six laws, six side-by-side proofs")
+
+- **Closure.** Let the next card peek at the edge, so people can tell the row keeps going. A row that fits exactly looks finished.
+- **Figure-ground.** Dim the background (about 70%) behind a sheet or dialog, so there is only one thing to look at.
+- **Banner blindness.** People skip anything that looks like an ad. Style an important notice like content, inside the flow, and not as a bright box at the top.
+- **Parkinson's law.** Shrink the task. Fill in what you already know, and replace typing with a lookup or a choice.
+- **Connectedness.** A line joining the steps of a flow reads as one group and shows the order.
+- **Choice overload.** Show fewer options up front (about 6 instead of 24), and put the rest one tap away.
