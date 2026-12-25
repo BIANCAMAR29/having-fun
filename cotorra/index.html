@@ -843,6 +843,7 @@ function flap(){try{window.__vgN&&window.__vgN('flap',{st:st})}catch(e){}
 function show(a,b,c){T.replaceChildren(...sfT(a).split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const rc=/ New record$/.test(a),cd=document.getElementById('card');if(cd){cd.classList.toggle('g_rec',rc);cd.classList.toggle('g_home',st!=='over')}const n=T.lastChild;if(rc&&n&&n.nodeType===3&&/ New record$/.test(n.data)){n.data=n.data.replace(/ New record$/,' ');const e=document.createElement('em');e.className='g_nr';e.textContent='¡Récord nuevo!';T.append(e)}}{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),sfT(talk.s))}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ toca pa\' volar otra vez ↻':'✦ toca pa\' volar ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh;{const mb=document.getElementById('mapb');if(mb)mb.hidden=sh}try{ret_show(sh)}catch(e){}try{dc_show(sh)}catch(e){}try{sf_go()}catch(e){}}
 
 let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
+try{if(document.documentElement.classList.contains('g-app'))navigator.audioSession&&(navigator.audioSession.type='ambient')}catch(e){}
 // Wake audio inside a tap: create/resume the context, and ask iOS to play even with the silent switch on.
 let silentDone=false;
 function silentClip(){if(silentDone||document.documentElement.classList.contains('g-app'))return;silentDone=true;try{const h=new Uint8Array(44+800),v=new DataView(h.buffer),w=(o,t)=>[...t].forEach((c,i)=>h[o+i]=c.charCodeAt(0));
@@ -859,6 +860,7 @@ function unlock(){try{if(ac&&ac.state!=='running'&&ac.state!=='closed'){const nw
   try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();ac.addEventListener('statechange',()=>{if(!ac)return;if(ac.state==='interrupted')silentDone=false;if(ac.state!=='running')setTimeout(auWake,300)})}
     mixInit();if(ac.state!=='running'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{});
     const b=ac.createBuffer(1,1,22050),n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start(0)}}catch(e){}}
+document.addEventListener('pointerdown',()=>{try{if(sound&&ac&&ac.state!=='running'&&ac.state!=='closed')unlock()}catch(e){}},{capture:true,passive:true});/*pol2*/
 // the crowd's cheer: a soft band-passed roar that swells and fades, and two or three "wooo"s; quieter than the music
 function dtCheerSnd(){try{if(!sound||!ac||ac.state!=='running')return;const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
   const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain(),s=ac.currentTime;src.buffer=b;bp.type='bandpass';bp.frequency.value=1100;bp.Q.value=.7;
@@ -2667,7 +2669,7 @@ function id1Start(){id1G={};id1fc=0;id1Ino=null;id1Msk=null;id1Ch=null;id1Kite=n
   const r=ID1.run[place]||{last:'',n:0};r.n=r.last===id1Day(-1)?r.n+1:r.last===d?r.n:1;r.last=d;ID1.run[place]=r;if(r.n>=3)ID1.pueblo=place;ID1.last[place]=d;id1Save();id1Earn()}
 function id1Rare(k){const d=id1Day();if(ID1.rare.day!==d)ID1.rare={day:d,n:0};ID1.rare.n++;id1Save()}
 // outfits that come from things already done (also checked at load, so a doña found long ago gives the rolos right away)
-function id1Earn(){try{if(PG.alb.sereno||cbSaid.eggsereno)id1Grant('rolos');if(PG.alb.taino&&PG.alb.cueva)id1Grant('cacica');if(id1DecDays()>=7||PG.med.navlarga)id1Grant('cuatro');if(PG.med.vuelta)id1Grant('toalla')}catch(e){}}
+function id1Earn(){try{if(PG.alb.sereno||cbSaid.eggsereno)id1Grant('rolos');if(PG.alb.taino&&PG.alb.cueva)id1Grant('cacica');if(id1DecDays()>=7||PG.med.navlarga)id1Grant('cuatro');if(PG.med.vuelta)id1Grant('toalla')}catch(e){}try{if(ID3.guay)id1Grant('suguay')}catch(e){}}
 // the coquito power and the cuerito antojito
 const id1Pow=k=>id1Nav()&&Math.random()<.3?'coquito':k;
 const id1RareK=()=>id1Lech()&&Math.random()<.45?'cuerito':rareK();
@@ -2943,7 +2945,7 @@ let id3G={},id3Mof=0,id3Inv=0,id3An=null,id3Bk=null,id3Nd=null,id3Wag=false;
 var id3Plumas=false; // the old Corona taína's feathers: gone (the Guanín taíno has none)
 // ---- outfits: earned by doing things (need is out of reach; `how` tells the player how)
 const ID3OF=[{id:'chancleta',label:'Chancleta en el pico',how:'45 pts en Difícil'},{id:'coronaflam',label:'Corona de flamboyán',how:'60 pts en Sabanera en la hora dorada (Normal o más)'}];
-for(const o of ID3OF)OUTFITS.push({...o,need:1e9});
+for(const o of ID3OF)OUTFITS.push({...o,need:1e9});OUTFITS.push({id:'suguay',label:'Con su guayaba',how:'Agarra 5 guayabas seguidas (medalla Guayabera)',need:1e9});
 const id3OFid=new Set(ID3OF.map(o=>o.id));
 const id3OfL={chancleta:['¡La chancleta de mami! Ahora sí que nadie se me pone malcriao 🩴😤','¡Con la chancleta en el pico! El que se ríe, cobra 🩴😂'],
   coronaflam:['¡Corona de flamboyán! Roja como el flamboyán de la urba 🌺👑','¡Flores de flamboyán en la cabeza! La reina del verano soy yo, puñeta 🌺']};
@@ -3464,7 +3466,7 @@ function drawBanner(){const b=banners[0];if(!b)return;b.l--;if(b.l<=0){banners.s
 // so the wing flaps over them instead of the pole/machete pasted on top of the wing
 var ofBk=false;const OFBK=new Set(['flag','jibaro','toalla']); // the rolled towel (toalla) rides on her back, under the near wing
 function ofBack(dead){if(!OFBK.has(outfit))return;ofBk=true;x.save();try{drawOutfit(dead)}catch(e){}finally{ofBk=false;x.restore()}}
-function drawOutfit(dead){const o=marOf(outfit);if(o==='buceo'){marBuceo(dead);return}x.lineJoin='round';if(id3OFid.has(o)){id3Outfit(o,dead);return}if(id2OFid.has(o)){id2Outfit(o,dead);return}if(id1OFid.has(o)){id1Outfit(o,dead);return}
+function drawOutfit(dead){const o=marOf(outfit);if(o==='suguay'){gqSuguay(dead);return}if(o==='buceo'){marBuceo(dead);return}x.lineJoin='round';if(id3OFid.has(o)){id3Outfit(o,dead);return}if(id2OFid.has(o)){id2Outfit(o,dead);return}if(id1OFid.has(o)){id1Outfit(o,dead);return}
   if(o==='jibaro'){ // el jíbaro: the pava, a red pañuelo tied round the neck, and a little toy machete
     if(ofBk){ // (drawn under the near wing; her note "no puede agarrar x las patas") the machete is not held by the feet any more: it rides in a
       // leather sheath (vaina) at her side, hung from a cord round her neck, the wooden handle sticking out in front of the wing
@@ -18067,8 +18069,7 @@ function dtArco(px,by){dtOcc.push([px-10,by-168,200,168]);// the entrance: magen
     x.fillStyle=C;x.fillRect(px-6,by-168,192,16);x.fillStyle=lit?'#ffd8f0':'#f0b0d8';for(let y=by-166;y<by-153;y+=3)x.fillRect(px-4,y,188,1.4);
     x.fillStyle=A;for(let q=px-6;q<=px+186;q+=24)x.fillRect(q,by-168,2.4,16);x.fillRect(px-6,by-168,192,1.6)};
   frame(false);dtN.push(()=>frame(true));
-  dtNeon('DISTRITO',px+62,by-143,'800 13px Fredoka,sans-serif','#ffffff');
-  dtNeon('T-MOBILE',px+140,by-143,'800 11px Fredoka,sans-serif','#ffffff');
+  dtNeon('DISTRITO',px+90,by-143,'800 15px Fredoka,sans-serif','#ffffff');
   dtBulbs(px+14,by-130,px+166,by-130,8);dtBulbs(px+14,by-114,px+166,by-114,6);
   dtPalm(px+46,by,96,1,true);dtPalm(px+136,by,90,1,true);dtFan(px+22,by-70);dtFan(px+158,by-70);
   // a round planter at each palm, and the stanchion sign
@@ -18179,7 +18180,7 @@ function dtMusic(px,by){dtEdge(px-20,by-150,150,150,'#ff4fd8');dtOcc.push([px+40
     // glass doors: warm lobby, mullion grid, the frosted logo
     x.fillStyle=lit?'#ffcc78':'#8a96a8';x.fillRect(cx-60,by-72,120,72);x.fillStyle=lit?'#ffa860':'#6a7488';x.fillRect(cx-60,by-30,120,30);
     if(lit){x.fillStyle='#ff6ad0';x.fillRect(cx-40,by-60,80,2);x.fillStyle='#a050ff';x.fillRect(cx-40,by-48,80,1.4)}
-    x.fillStyle=lit?'#ffe8c0':'#c0c8d4';x.font='700 4.6px Georgia,serif';x.fillText('T··Mobile',cx-10,by-52);x.font='900 6px Fredoka,sans-serif';x.fillText('5G',cx+14,by-52);
+    x.fillStyle=lit?'#ffe8c0':'#c0c8d4';x.font='900 5.4px Fredoka,sans-serif';x.fillText('DISTRITO',cx,by-52);
     x.strokeStyle='#14101a';x.lineWidth=1.2;x.beginPath();for(let q=cx-60;q<=cx+60;q+=11){x.moveTo(q,by-72);x.lineTo(q,by)}for(const y of[by-72,by-58,by-44,by-22]){x.moveTo(cx-60,y);x.lineTo(cx+60,y)}x.stroke();
     x.fillStyle='#14101a';x.fillRect(cx-60,by-75,120,3);x.fillStyle='#c0c0c8';x.fillRect(cx-7,by-16,1,6);x.fillRect(cx+6,by-16,1,6);
     x.restore();
@@ -18215,7 +18216,7 @@ function dtPlaza(px,by){const sx=px+130,sw=230,sy=by-150,sh=112,N=dtNW>.3;dtOcc.
   const cols=(lit)=>{for(const cx of lit?[px+10,px+500]:[px+10,px+250,px+500]){x.fillStyle=lit?'#6a5a8a':'#b8b4c8';x.fillRect(cx,by-196,12,196);x.fillStyle=lit?'#8a7aaa':'#d0ccdc';x.fillRect(cx+2,by-196,3,196)}};cols(false);
   // stage block: dark tower, the truss with the DISTRITO T-Mobile box, hanging speaker stacks
   x.fillStyle='#3a3050';x.fillRect(sx-30,by-170,sw+60,170);x.fillStyle='#2a2a34';x.fillRect(sx-6,sy-14,sw+12,6);x.strokeStyle='#4a4a58';x.lineWidth=.8;x.beginPath();for(let q=sx-6;q<sx+sw+8;q+=8){x.moveTo(q,sy-14);x.lineTo(q+4,sy-28)}x.moveTo(sx-6,sy-28);x.lineTo(sx+sw+6,sy-28);x.stroke();
-  const logo=(lit)=>{x.fillStyle=lit?'#3a3a48':'#2a2a34';x.fillRect(sx+sw/2-38,sy-27,76,12);dtTxt('DISTRITO',sx+sw/2-12,sy-21,'800 7px Fredoka,sans-serif','#ffffff',0,34);dtTxt('T-MOBILE',sx+sw/2+20,sy-21,'800 5.6px Fredoka,sans-serif','#ffffff',0,25)};logo(false);
+  const logo=(lit)=>{x.fillStyle=lit?'#3a3a48':'#2a2a34';x.fillRect(sx+sw/2-38,sy-27,76,12);dtTxt('DISTRITO',sx+sw/2,sy-21,'800 8px Fredoka,sans-serif','#ffffff',0,70)};logo(false);
   for(const q of[sx-24,sx+sw+12]){x.fillStyle='#1a1a20';for(let k=0;k<5;k++){x.fillRect(q,sy-6+k*7,12,6);x.fillStyle='#2a2a32';x.fillRect(q+1,sy-5+k*7,10,1);x.fillStyle='#1a1a20'}x.fillRect(q+5.4,sy-12,1.2,6)}
   const scr=()=>dtScreen(sx,sy,sw,sh);scr();dtN.push(scr);
   const tower=(tx)=>{const h=(t*2)%360;for(let k=0;k<20;k++){x.fillStyle='hsl('+((h+k*14)%360)+',90%,'+(k%2?60:52)+'%)';x.fillRect(tx,by-150+k*6,16,6)}x.fillStyle='#14141c';for(let k=1;k<4;k++)x.fillRect(tx+k*4-.3,by-150,.6,120);x.fillStyle='#ffffff';x.fillRect(tx+3,by-146,10,2)};
@@ -18728,7 +18729,7 @@ function dtPorte(px,by){dtOcc.push([px-10,by-182,200,182]);// the Sheraton entra
     if(n){for(let r=0;r<8;r++){const y=by-176+r*11.4;for(let c=0;c<7;c++)if(hash(r*13+c*2.7)<.45){x.fillStyle=hash(r+c*9)<.3?'#fff0d8':'#ffd890';x.fillRect(px+38+c*14,y,10,7)}if(hash(r*3.3)<.5){x.fillStyle='#ffe0a8';x.fillRect(px+144,y+1,14,4)}
       x.fillStyle='#40c8ff';x.fillRect(px+136,y+7.4,46,1.4);x.fillStyle='#b0ecff';x.fillRect(px+136,y+7.8,46,.5)}x.fillStyle='#40c8ff';x.fillRect(px+180.6,by-180,1.6,94);x.fillRect(px+6,by-182,178,1.2)}};
   const sign=n=>{x.fillStyle=n?'#3a3250':'#8a8c96';x.fillRect(px+4,by-86,182,16);x.fillStyle=n?'#4a4064':'#a2a4ac';x.fillRect(px+4,by-86,182,1.4);
-    x.save();x.textBaseline='middle';x.textAlign='left';let f=11;x.font='900 '+f+'px Fredoka,sans-serif';const a='DISTRITO ',b='T-Mobile',wa=x.measureText(a).width,wb=x.measureText(b).width,wt=wa+wb,s=Math.min(1,164/wt),sx=px+95-wt*s/2,y=by-77.6;
+    x.save();x.textBaseline='middle';x.textAlign='left';let f=14;x.font='900 '+f+'px Fredoka,sans-serif';const a='DISTRITO',b='',wa=x.measureText(a).width,wb=x.measureText(b).width,wt=wa+wb,s=Math.min(1,164/wt),sx=px+95-wt*s/2,y=by-77.6;
     x.translate(sx,y);x.scale(s,1);if(n){x.strokeStyle='#ff3ac8';x.lineWidth=2.4;x.strokeText(a,0,0);x.strokeText(b,wa,0)}x.fillStyle=n?'#ffffff':'#fbfbfb';x.fillText(a,0,0);x.fillText(b,wa,0);x.restore()};
   const under=n=>{// lobby glass, people, magenta-lit planting and the columns, under the canopy
     x.fillStyle=n?'#ffc878':'#2e3c4c';x.fillRect(px+4,by-54,182,50);x.fillStyle=n?'#ffe2ae':'#4a6276';for(let q=0;q<9;q++)if(hash(q*3.1)<.6)x.fillRect(px+8+q*20,by-50,14,20);
@@ -27704,49 +27705,75 @@ function marBuceo(dead){x.save();
     x.globalAlpha=dead?.8:1-ph*.6;x.fillStyle='#9ad8f8aa';x.strokeStyle='#3a8cc8';x.lineWidth=.45;x.beginPath();x.arc(bx,by,r,0,7);x.fill();x.stroke();
     x.fillStyle='#ffffffcc';x.beginPath();x.arc(bx-r*.35,by-r*.35,r*.28,0,7);x.fill()}
   x.globalAlpha=1;x.restore()}
+// ══ gq_: Guayaba's flying sprite matched to the F2a logo (Dec 25 2026, option C). Same size, same silhouette and the same anchor
+// points as before (head circle 11,-7 r11.5, body -1,3 13x10.5, wings pivot at -2,-2 and -3,0), so every outfit still sits right.
+// No dark outlines: shapes are separated by a Color Burn shade (1-(1-base)/blend per channel, a saturated darker tone, never black).
+// Per-frame cost: the parts are painted ONCE into small canvases (tail, far wing, body, near wing, head alive/dead) and stamped with
+// 5 drawImage calls (the old one was ~45 path fills and strokes plus the halo) (the wings rotated); when she's drawn big (splash, share card) the vectors are painted directly so she stays sharp.
+const GQ_K=4; // cache px per world unit (the game draws her at ~2-2.2 px per unit on a 3x iPhone)
+let gqC=null;
+function gqBurn(b,l){const h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)/255),B=h(b),L=h(l);
+  return '#'+B.map((v,i)=>Math.round(255*(L[i]<=0?0:Math.max(0,Math.min(1,1-(1-v)/L[i])))).toString(16).padStart(2,'0')).join('')}
+// fill a shape with its Color Burn shade, then the base colour (or paint fn) shifted by (dx,dy) inside it: a crisp shade crescent on the far side
+function gqVol(path,base,blend,dx,dy,paint){x.save();path();x.fillStyle=gqBurn(base,blend);x.fill();x.clip();x.translate(dx,dy);path();x.fillStyle=paint||base;x.fill();x.restore()}
+const GQ_BOX={tail:[-38,-16,32,32],farW:[-24,-8,30,16],body:[-16,-10,30,28],nearW:[-27,-10,33,20],head:[-2,-21,34,28]}; // x,y,w,h in world units
+function gqMake(){gqC={};const sx=x;try{for(const k of['tail','farW','body','nearW','headA','headD']){const hd=k[0]==='h',b=GQ_BOX[hd?'head':k],c=document.createElement('canvas');
+  c.width=Math.ceil(b[2]*GQ_K);c.height=Math.ceil(b[3]*GQ_K);const g=c.getContext('2d');g.scale(GQ_K,GQ_K);g.translate(-b[0],-b[1]);x=g;x.lineJoin='round';x.lineCap='round';
+  if(hd)GQP.head(k==='headD');else GQP[k]();gqC[k]=c}}finally{x=sx}}
+function gqPut(k,box){const b=GQ_BOX[box],c=gqC[k];x.drawImage(c,b[0],b[1],b[2],b[3])}
 function id2DrawBird(){
   const y=bird.y,f=Math.sin(t*(st==='play'?.8:.3)),dead=st==='over';
   x.save();x.translate(BX,y);if(flSq>.03&&!dead)x.scale(1-.07*flSq,1+.1*flSq);x.rotate(bird.a*.5);x.scale(bs,bs);
-  gwB_draw(); // her halo: white by day, a soft rim light at night (cached, see gwB_)
-  const OL='#1f6b34';x.lineJoin='round';x.lineCap='round';
-  // tail: three rounded feathers, green with blue edges and a hint of red at the base
-  for(const[a,l]of[[.15,17],[-.05,19],[-.25,16]]){x.save();x.translate(-10,4);x.rotate(Math.PI+a);
-    x.fillStyle='#2f9e44';x.beginPath();x.ellipse(l/2,0,l/2,3.6,0,0,7);x.fill();
-    x.fillStyle='#2b7de0';x.beginPath();x.ellipse(l-3,0,3.2,3,0,0,7);x.fill();
-    x.strokeStyle=OL;x.lineWidth=1.2;x.beginPath();x.ellipse(l/2,0,l/2,3.6,0,0,7);x.stroke();x.restore()}
-  x.fillStyle='#e8343a';x.beginPath();x.ellipse(-11,5,2.5,2,0,0,7);x.fill();
-  // far wing (behind body)
-  const up=f>0,wa=f*0.9;
-  x.save();x.translate(-2,-2);x.rotate(-wa*.6-.2);x.fillStyle='#22843a';x.beginPath();x.ellipse(-8,0,11,5,0,0,7);x.fill();x.restore();
-  // body: round, yellow-green belly, scalloped feather texture
-  x.fillStyle='#46b852';x.beginPath();x.ellipse(-1,3,13,10.5,0,0,7);x.fill();
-  x.fillStyle='#a7e07a';x.beginPath();x.ellipse(4,7,8,6,-.3,0,7);x.fill();
-  x.strokeStyle='#2f8f40';x.lineWidth=.9;for(const[sx,sy]of[[-8,0],[-3,-2],[-6,5],[-1,3],[-10,6]]){x.beginPath();x.arc(sx,sy,2.6,.2,2.9);x.stroke()}
-  x.strokeStyle=OL;x.lineWidth=1.4;x.beginPath();x.ellipse(-1,3,13,10.5,0,0,7);x.stroke();
-  // tucked feet
-  x.fillStyle='#e9b58e';x.beginPath();x.ellipse(1,13,2.2,1.6,0,0,7);x.ellipse(5,12.6,2.2,1.6,0,0,7);x.fill();
-  ofBack(dead); // outfit parts on her back / in the foot go under the near wing
-  // near wing: green coverts + fanned blue flight feathers, flapping
-  x.save();x.translate(-3,0);x.rotate(-wa-.1);
-  for(let k=0;k<4;k++){x.save();x.rotate(-.1+k*.13);x.fillStyle=k%2?'#2b7de0':'#3a8df0';x.beginPath();x.ellipse(-13,0,9,3,0,0,7);x.fill();x.strokeStyle='#1d4f9e';x.lineWidth=.9;x.stroke();x.restore()}
-  x.fillStyle='#3aa64a';x.beginPath();x.ellipse(-6,1,9,5.5,.1,0,7);x.fill();x.strokeStyle=OL;x.lineWidth=1.2;x.stroke();
-  x.strokeStyle='#2f8f40';x.lineWidth=.8;x.beginPath();x.arc(-6,0,2.2,.2,2.9);x.arc(-2,1,2,.2,2.9);x.stroke();
-  x.restore();
-  // big round head
-  x.fillStyle='#4cc256';x.beginPath();x.arc(11,-7,11.5,0,7);x.fill();x.strokeStyle=OL;x.lineWidth=1.4;x.stroke();
-  x.fillStyle='#6fd06a';x.beginPath();x.ellipse(8,-12,5,3,-.4,0,7);x.fill();
-  // thin red forehead band just above the beak
-  x.strokeStyle='#e8343a';x.lineWidth=4;x.beginPath();x.arc(11,-7,9.4,-.78,-.12);x.stroke();
-  ofxBeak(); // beak: horn-coloured, hooked, grows out of the face (see ofxBeak)
-  // eye: big white ring, shiny pupil
-  x.fillStyle='#fff';x.beginPath();x.arc(14,-8,5,0,7);x.fill();x.strokeStyle='#d9e8dd';x.lineWidth=.8;x.stroke();
-  if(dead){x.strokeStyle='#1a1a1a';x.lineWidth=1.6;x.beginPath();x.moveTo(12,-10);x.lineTo(16,-6);x.moveTo(16,-10);x.lineTo(12,-6);x.stroke()}
-  else{x.fillStyle='#3a2414';x.beginPath();x.arc(14.8,-8,3.1,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16,-9.4,1.15,0,7);x.arc(13.8,-6.6,.55,0,7);x.fill()}
-  // blush
-  x.fillStyle='#ff7ab080';x.beginPath();x.ellipse(12,-1,3,1.8,0,0,7);x.fill();
+  // no halo any more (her rule: no white or cream outline and no circle behind her); gwB_ stays defined for anything else that calls it
+  x.lineJoin='round';x.lineCap='round';
+  const wa=f*0.9,m=x.getTransform(),big=Math.hypot(m.a,m.b)>GQ_K*1.15;
+  if(big){GQP.tail();x.save();x.translate(-2,-2);x.rotate(-wa*.6-.2);GQP.farW();x.restore();GQP.body();ofBack(dead);
+    x.save();x.translate(-3,0);x.rotate(-wa-.1);GQP.nearW();x.restore();x.save();GQP.head(dead);x.restore()}
+  else{if(!gqC)gqMake();gqPut('tail','tail');x.save();x.translate(-2,-2);x.rotate(-wa*.6-.2);gqPut('farW','farW');x.restore();gqPut('body','body');ofBack(dead);
+    x.save();x.translate(-3,0);x.rotate(-wa-.1);gqPut('nearW','nearW');x.restore();gqPut(dead?'headD':'headA','head')}
+  x.lineJoin='round';x.lineCap='round';
   drawOutfit(dead);
   x.restore();
 }
+// C: closer to F2a. Each shape is painted like the logo: a deep base, then a lighter copy shifted up and right with a soft radial light
+// (the logo's glossy volume), two long tail feathers fading green to blue, three big blue flight feathers, a bigger eye and blush.
+function gqGl(path,dark,lit,mid,dx,dy,cx,cy,r){x.save();path();x.fillStyle=dark;x.fill();x.clip();x.translate(dx,dy);path();
+  const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,lit);g.addColorStop(.55,mid);g.addColorStop(1,mid);x.fillStyle=g;x.fill();x.restore()}
+const GQP={
+  tail(){for(const[a,l]of[[.02,25],[-.24,21]]){x.save();x.translate(-9,4);x.rotate(Math.PI+a);
+      const P=()=>{x.beginPath();x.moveTo(0,-3.4);x.quadraticCurveTo(l*.55,-4.6,l,-1);x.quadraticCurveTo(l+1,1,l-1.5,1.6);x.quadraticCurveTo(l*.55,4,0,3.4);x.closePath()};
+      x.save();P();x.fillStyle='#268a48';x.fill();x.clip();x.translate(0,-.8);P();const g=x.createLinearGradient(0,0,l,0);g.addColorStop(.3,'#3fb24f');g.addColorStop(.7,'#2f7fe6');g.addColorStop(1,'#1f56b8');x.fillStyle=g;x.fill();x.restore();x.restore()}},
+  farW(){x.fillStyle='#145f3f';x.beginPath();x.ellipse(-8,0,11,5,0,0,7);x.fill()},
+  body(){const B=()=>{x.beginPath();x.ellipse(-1,3,13,10.5,0,0,7)};gqGl(B,'#268a48','#7cbb66','#3fb24f',1.6,-1.6,3,-3,14);
+    x.save();B();x.clip();gqGl(()=>{x.beginPath();x.ellipse(4.5,6.8,9,7,-.3,0,7)},'#6fbf73','#ccdc83','#b4e27a',.9,-.9,7,3,8);x.restore();
+    x.fillStyle='#bfa58a';x.beginPath();x.ellipse(1,13,2.3,1.6,0,0,7);x.ellipse(5,12.6,2.3,1.6,0,0,7);x.fill()},
+  nearW(){for(let k=0;k<3;k++){x.save();x.rotate(-.06+k*.17);const P=()=>{x.beginPath();x.ellipse(-14,0,11,3.7,0,0,7)};
+      x.save();P();x.fillStyle='#1f56b8';x.fill();x.clip();x.translate(.5,-.9);P();const g=x.createLinearGradient(-3,0,-25,0);g.addColorStop(0,'#3a8df0');g.addColorStop(1,'#2f7fe6');x.fillStyle=g;x.fill();x.restore();x.restore()}
+    gqGl(()=>{x.beginPath();x.ellipse(-6,1,9.5,6,.1,0,7)},'#268a48','#7cbb66','#3fb24f',.9,-1.3,-3,-3,9)},
+  head(dead){const H=()=>{x.beginPath();x.arc(11,-7,11.5,0,7)};gqGl(H,'#268a48','#7cbb66','#3fb24f',1.4,-1.5,14,-13,14);
+    x.save();H();x.clip();x.fillStyle='#e8343a';x.beginPath();x.arc(11,-7,12,-1.28,-.12);x.arc(11,-7,6.6,-.12,-1.28,true);x.closePath();x.fill();
+      x.fillStyle='#ff6b6b';x.beginPath();x.ellipse(13.5,-16.2,2.6,1,-.25,0,7);x.fill();x.restore(); // red forehead + a glint
+    ofxBeak();
+    x.fillStyle='#fff';x.beginPath();x.arc(14.3,-8.4,6.1,0,7);x.fill();x.strokeStyle='#1f6b34';x.lineWidth=.8;x.stroke();
+    if(dead){x.strokeStyle='#1a1a1a';x.lineWidth=1.7;x.beginPath();x.moveTo(11.8,-10.9);x.lineTo(16.8,-5.9);x.moveTo(16.8,-10.9);x.lineTo(11.8,-5.9);x.stroke()}
+    else{const g=x.createRadialGradient(15.2,-6.6,0,15.2,-7.8,4.2);g.addColorStop(0,'#b8692e');g.addColorStop(1,'#6a3414');x.fillStyle=g;x.beginPath();x.arc(15.2,-8,4.2,0,7);x.fill();
+      x.fillStyle='#1e0f07';x.beginPath();x.arc(15.4,-8.1,2.2,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(16.6,-9.8,1.4,0,7);x.arc(13.9,-6.3,.6,0,7);x.fill()}
+    x.strokeStyle='#1f6b34';x.lineWidth=1;x.beginPath();x.arc(14.3,-8.4,7.4,-2.6,-1.4);x.stroke();
+    x.fillStyle='#ff8a9a99';x.beginPath();x.ellipse(11.6,-.8,3.4,2,0,0,7);x.fill()}
+};
+
+// gqSG: the outfit «Con su guayaba» (her idea, Dec 25 2026): she carries a WHOLE guava in her feet like on the app icon (F2a):
+// green-yellow skin, a deeper base with a lighter copy shifted up-right (the logo's volume), a soft highlight, a little blush,
+// the dark star at the blossom end and a tiny stem. Never cut open. Her toes curl over its top.
+function gqSuguay(dead){if(ofBk)return;x.save();x.translate(4.4,20.4);x.rotate(-.1);
+  const G=()=>{x.beginPath();x.ellipse(0,0,7.6,5.9,0,0,7)};
+  x.save();G();x.fillStyle='#7fae3c';x.fill();x.clip();x.translate(1.1,-1);G();const g=x.createRadialGradient(1.6,-2.2,0,1.6,-2.2,8);g.addColorStop(0,'#dada6b');g.addColorStop(.55,'#c8df57');g.addColorStop(1,'#b9d24e');x.fillStyle=g;x.fill();x.restore();
+  x.save();G();x.clip();x.fillStyle='#ff9a7266';x.beginPath();x.ellipse(2.2,1.6,3.3,1.9,0,0,7);x.fill();x.restore();
+  x.fillStyle='#fbffe0d9';x.beginPath();x.ellipse(-2.7,-2.6,1.9,.7,-.45,0,7);x.fill();
+  x.fillStyle='#4a6b22';x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,r=i%2?.45:1.1;x.lineTo(8+Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();
+  x.strokeStyle='#5a4020';x.lineWidth=.55;x.beginPath();x.moveTo(-7.4,0);x.quadraticCurveTo(-8.3,-.3,-8.6,-1.2);x.stroke();x.restore();
+  x.fillStyle='#bfa58a';x.beginPath();x.ellipse(1.6,14.4,1.9,1.4,-.5,0,7);x.ellipse(5.6,14,1.9,1.4,.4,0,7);x.fill();
+  x.strokeStyle='#9c7d62';x.lineWidth=.6;x.beginPath();x.arc(1.6,14.4,1.9,.3,2.4);x.moveTo(7.3,14.6);x.arc(5.6,14,1.9,.3,2.4);x.stroke()}
 
 // Fixed 60 steps per second, so the game plays the same on 60 Hz and 120 Hz screens.
 let last=0,acc=0;const STEP=1000/60;
@@ -28340,7 +28367,7 @@ const CH_V='F';
   '<symbol id="chi_mp" viewBox="0 0 24 24"><path d="M3 5.6l5.6-2 6.8 2 5.6-2v14.8l-5.6 2-6.8-2-5.6 2z" fill="#9fe0b0" stroke="#0a3a28" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.6 3.6v14.8M15.4 5.6v14.8" stroke="#0a3a28" stroke-width="1" opacity=".5"/><path d="M5 12c2-1 3-3 5-2s3 3 6 1 3-2 3-2" fill="none" stroke="#6cc0ee" stroke-width="1.6" stroke-linecap="round"/><path d="M15.2 13.6a1.7 1.7 0 1 1 3.4 0c0 1.3-1.7 3-1.7 3s-1.7-1.7-1.7-3z" fill="url(#chg_rd)" stroke="#6e0f14" stroke-width=".8"/></symbol>'+
   // leaderboard: a gold trophy, and a little cotorra head (its color comes from the player's name)
   '<symbol id="chi_tr" viewBox="0 0 24 24"><path d="M6.4 4.6H3.6v2.2c0 2.6 1.8 4.4 4.2 4.6M17.6 4.6h2.8v2.2c0 2.6-1.8 4.4-4.2 4.6" fill="none" stroke="#8a5a00" stroke-width="1.8" stroke-linecap="round"/><path d="M6.2 2.8h11.6v4.8c0 3.6-2.6 6.4-5.8 6.4s-5.8-2.8-5.8-6.4z" fill="url(#chg_au)" stroke="#8a5a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.6 13.6h2.8v3.4h-2.8z" fill="#e0a21c" stroke="#8a5a00" stroke-width="1.1"/><path d="M7.4 17h9.2l.8 3.8H6.6z" fill="#155a42" stroke="#0a3a28" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.6 4.6v2.6" stroke="#fffbe0" stroke-width="1.2" stroke-linecap="round"/><path d="M12 5.2l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z" fill="#fff6d0" opacity=".9"/></symbol>'+
-  '<symbol id="chi_av" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.4" fill="#0a3a28"/><path d="M3.4 14.6C2.8 8.2 6.6 3.4 12.2 3.4c5.2 0 8.2 3.6 8.2 8 0 5.2-4 8.6-8.8 8.6-3.8 0-7.4-1.8-8.2-5.4z" fill="currentColor" stroke="#0a3a28" stroke-width="1"/><path d="M5.6 16.4c1.8 1.6 4 2.2 6.4 2-1.8-.8-3-2-3.6-3.4" fill="#ffffff" opacity=".18"/><path d="M8.2 4.6c1.8-1 4.4-1.2 6.4-.2-1.6 1.2-4.2 1.6-6.4.2z" fill="#e8343a"/><ellipse cx="10.4" cy="15.2" rx="1.7" ry="1.05" fill="#ff8fa0" opacity=".7"/><circle cx="12.6" cy="10.2" r="3.3" fill="#fff" stroke="#0a3a28" stroke-width=".7"/><circle cx="13.3" cy="10.6" r="2.05" fill="#1a1a1a"/><circle cx="14" cy="9.7" r=".8" fill="#fff"/><circle cx="12.6" cy="11.6" r=".35" fill="#fff" opacity=".8"/><path d="M17.4 11.4c1.9-.2 3.3 1 3.3 2.6 0 1.1-.7 1.9-1.6 2.1.1-1.3-.5-2.3-1.7-2.7z" fill="#ffe9b8" stroke="#6b4a1a" stroke-width=".7" stroke-linejoin="round"/></symbol>'+
+  '<symbol id="chi_av" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.4" fill="#3a2952"/><path d="M3.4 14.6C2.8 8.2 6.6 3.4 12.2 3.4c5.2 0 8.2 3.6 8.2 8 0 5.2-4 8.6-8.8 8.6-3.8 0-7.4-1.8-8.2-5.4z" fill="currentColor" stroke="#0a3a28" stroke-width="1"/><path d="M5.6 16.4c1.8 1.6 4 2.2 6.4 2-1.8-.8-3-2-3.6-3.4" fill="#ffffff" opacity=".18"/><path d="M8.2 4.6c1.8-1 4.4-1.2 6.4-.2-1.6 1.2-4.2 1.6-6.4.2z" fill="#e8343a"/><ellipse cx="10.4" cy="15.2" rx="1.7" ry="1.05" fill="#ff8fa0" opacity=".7"/><circle cx="12.6" cy="10.2" r="3.3" fill="#fff" stroke="#0a3a28" stroke-width=".7"/><circle cx="13.3" cy="10.6" r="2.05" fill="#1a1a1a"/><circle cx="14" cy="9.7" r=".8" fill="#fff"/><circle cx="12.6" cy="11.6" r=".35" fill="#fff" opacity=".8"/><path d="M17.4 11.4c1.9-.2 3.3 1 3.3 2.6 0 1.1-.7 1.9-1.6 2.1.1-1.3-.5-2.3-1.7-2.7z" fill="#ffe9b8" stroke="#6b4a1a" stroke-width=".7" stroke-linejoin="round"/></symbol>'+
   '</defs></svg>';document.body.prepend(d)}
 const ch_ic=(id,c)=>{const G=window.GIcon,n=G&&(G.alias[id]||id);if(G&&G.raw(n))return G(n,24,'ch_ic'+(c?' '+c:''));return '<svg class="ch_ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true"><use href="#chi_'+id+'"/></svg>'};
 const ch_esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -28489,7 +28516,7 @@ const gv_mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(
 function gv_url(i){if(GV_URL[i])return GV_URL[i];const c=GV[i][2],lt=gv_mix(c,'#ffffff',.5),dk=gv_mix(c,i===9?'#8a6a2a':'#0a2a1c',i===9?.38:.42),
   cr=i===7||i===0||i===8?'#ffc145':'#e8343a',s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><radialGradient id="b" cx=".34" cy=".3" r=".85">'+
   '<stop offset="0" stop-color="'+lt+'"/><stop offset=".48" stop-color="'+c+'"/><stop offset="1" stop-color="'+dk+'"/></radialGradient></defs>'+
-  '<circle cx="12" cy="12" r="11.4" fill="#0a3a28"/><path d="M3.4 14.6C2.8 8.2 6.6 3.4 12.2 3.4c5.2 0 8.2 3.6 8.2 8 0 5.2-4 8.6-8.8 8.6-3.8 0-7.4-1.8-8.2-5.4z" fill="url(#b)" stroke="#0a3a28" stroke-width="1"/>'+
+  '<circle cx="12" cy="12" r="11.4" fill="#3a2952"/><path d="M3.4 14.6C2.8 8.2 6.6 3.4 12.2 3.4c5.2 0 8.2 3.6 8.2 8 0 5.2-4 8.6-8.8 8.6-3.8 0-7.4-1.8-8.2-5.4z" fill="url(#b)" stroke="#0a3a28" stroke-width="1"/>'+
   '<path d="M4.6 12.4c2.2-1 5-.2 6.4 2.2-2.4.8-5 .2-6.4-2.2z" fill="'+dk+'" opacity=".7"/><path d="M8.2 4.6c1.8-1 4.4-1.2 6.4-.2-1.6 1.2-4.2 1.6-6.4.2z" fill="'+cr+'"/>'+
   '<ellipse cx="10.4" cy="15.6" rx="1.6" ry="1" fill="#ff6f8a" opacity=".55"/><circle cx="12.6" cy="10.2" r="3.3" fill="#fff" stroke="#0a3a28" stroke-width=".7"/><circle cx="13.3" cy="10.6" r="2.05" fill="#1a1a1a"/>'+
   '<circle cx="14" cy="9.7" r=".8" fill="#fff"/><path d="M17.4 11.4c1.9-.2 3.3 1 3.3 2.6 0 1.1-.7 1.9-1.6 2.1.1-1.3-.5-2.3-1.7-2.7z" fill="#ffe9b8" stroke="#6b4a1a" stroke-width=".7" stroke-linejoin="round"/></svg>';
@@ -28737,7 +28764,7 @@ ch_paint();ch_sheets();ch_pl();dc_sync();
 '#card #dc_shb{position:relative;display:inline-flex;align-items:center;gap:.3em;font:700 .74em Fredoka,sans-serif;min-height:0;height:1.9em;padding:0 .75em;margin:0;background:#ffc23d1f;color:#ffc23d;border:1.5px solid #ffc23dc4;border-radius:999px;box-shadow:none;animation:none}'+
 '#card #dc_shb[hidden]{display:none}#card #dc_shb::after{content:"";position:absolute;inset:-11px -4px}#card #dc_shb .ch_ic,#card #dc_shb svg{width:1.2em;height:1.2em}#card #dc_shb:active{transform:translateY(1px)}';document.head.append(s)}
 const H3_MUNI={sanjuan:'San Juan',distrito:'San Juan',sabanera:'Gurabo',mar:'Lajas',caborojo:'Cabo Rojo'};  // El Yunque and Bio Bay are not one pueblo, so they do not take a pueblo off the request list
-const H3_NM={sanjuan:'Viejo San Juan',distrito:'Distrito T-Mobile'};
+const H3_NM={sanjuan:'Viejo San Juan',distrito:'Distrito'};
 function h3_pub(){try{const l=MAPS.map(m=>({m,n:H3_NM[m]||MAPN[m]||m,p:H3_MUNI[m]||(RET_PUEBLOS.includes(MAPN[m])?MAPN[m]:'')}));const v=JSON.stringify(l);if(localStorage.getItem('cotorraMapas')!==v)localStorage.setItem('cotorraMapas',v)}catch(e){}}
 h3_pub();
 // h3_lbl: a little cotorra (ch_av, the colour of that person) in every row of the full leaderboard sheet, right after the medal or the number
@@ -29481,9 +29508,11 @@ if(nat){
 }
 // loading screen: leaves once the first game frame is drawn and Fredoka is ready (fonts never hold it more than 1.2 s)
 var L=document.getElementById('gload');if(!L)return;
-var frame=false,fonts=false,gone=false;
+var frame=false,fonts=false,gone=false,parsed=document.readyState!=='loading';
+if(!parsed)document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){requestAnimationFrame(function(){parsed=true;go()})})});
+setTimeout(function(){parsed=true;go()},8000);
 function go(){if(frame&&nat&&!go.s){go.s=1;clearTimeout(window.__gSplT);pc('SplashScreen','hide',{fadeOutDuration:0})}
-  if(gone||!frame||!fonts)return;gone=true;if(nat)pc('StatusBar','setStyle',{style:'DARK'});
+  if(gone||!frame||!fonts||!parsed)return;gone=true;if(nat)pc('StatusBar','setStyle',{style:'DARK'});
   L.classList.add('out');setTimeout(function(){logo();L.remove()},280)}
 // the same Guayaba art becomes the small logo next to the title in the header
 function logo(){try{var h=document.querySelector('header h1'),i=document.getElementById('gload_logo');if(!h||!i||document.getElementById('g_hlogo'))return;i.id='g_hlogo';i.removeAttribute('decoding');i.alt='';h.prepend(i)}catch(e){}}
@@ -29815,8 +29844,8 @@ function retoToast(done,nw){var all=done.every(Boolean),left=done.filter(functio
 // fo (fade only) after a game over: no travel, so a quick «otra vez» tap lands exactly where it does without juice
 var cT=0;function cascade(d,fo){if(!CARD)return;clearTimeout(cT);CARD.classList.remove('gj_cas');CARD.classList.toggle('gj_fo',!!fo);CARD.style.setProperty('--gj-d',d+'s');
   requestAnimationFrame(function(){CARD.classList.add('gj_cas');cT=setTimeout(function(){CARD.classList.remove('gj_cas')},Math.round(d*1000)+1100)})}
-(function first(){var g=document.getElementById('gload');if(g&&g.isConnected){var mo=new MutationObserver(function(){if(!g.isConnected||g.classList.contains('out')){mo.disconnect();if(!playing())cascade(.04)}});
-  mo.observe(document.body,{childList:true});mo.observe(g,{attributes:true,attributeFilter:['class']})}else if(!playing())cascade(.04)})();
+(function first(){var g=document.getElementById('gload');if(g&&g.isConnected){var mo=new MutationObserver(function(){if(!g.isConnected||g.classList.contains('out')){mo.disconnect()}});/*pol2: no first-open cascade*/
+  mo.observe(document.body,{childList:true});mo.observe(g,{attributes:true,attributeFilter:['class']})}})();
 
 // ---------- 5. ¡Récord nuevo! (game over only) ----------
 var CEL=null,celQ=[],celP=0;
@@ -30247,6 +30276,68 @@ function hop(){if(RM||!CAN)return;var S=document.getElementById('ofs'),t0=perfor
 if(OV)new MutationObserver(function(){if(play()){var G=document.getElementById('sf_go');if(G&&G.style.minHeight)G.style.minHeight=''}}).observe(OV,{attributes:true,attributeFilter:['class']});
 
 window.gTap={map:map,noRip:noRip,pop:pop,burst:burst,travel:travel,spring:spring}; // pa' las pruebas
+})();
+</script>
+<!-- pol2 -->
+<style id="pol2">
+/* pol2 · sheets: pinned header, the scroller fades at the edges only while there is more to scroll */
+html:not(#_p1):not(#_p2):not(#_p3):not(#_p4):not(#_p5) body :is(.sht>.shc,#albc).shw{display:flex;flex-direction:column;overflow:hidden!important;padding:0!important}
+.shw>.shh{position:relative;flex:none;z-index:1}
+.shw>.shh>h3{margin-bottom:.15em!important}
+.shw>.shs{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;
+  --ft:#000;--fb:#000;-webkit-mask-image:linear-gradient(to bottom,var(--ft) 0,#000 22px,#000 calc(100% - 26px),var(--fb) 100%);mask-image:linear-gradient(to bottom,var(--ft) 0,#000 22px,#000 calc(100% - 26px),var(--fb) 100%)}
+.shw>.shs.ft{--ft:#0000}.shw>.shs.fb{--fb:#0000}
+/* pol2 · guayabita swatches: palette A tile (in the art), selected = 2 px teal ring + a springy pop */
+html:not(#_p1):not(#_p2):not(#_p3) body .gv_sw button{background:none!important;color:var(--p-muted,#d6c2cf)}
+html:not(#_p1):not(#_p2):not(#_p3) body .gv_sw button::after{box-shadow:inset 0 0 0 2px #3fcfc4!important;border:0!important}
+html:not(#_p1):not(#_p2):not(#_p3) body .gv_sw button[aria-checked=true]{color:var(--p-text,#fff3e6)}
+html:not(#_p1):not(#_p2):not(#_p3) body .gv_sw button[aria-checked=true] img{transform:scale(1.12);transition:transform .26s cubic-bezier(.3,1.9,.5,1)}
+html:not(#_p1):not(#_p2):not(#_p3) body .gv_sw small{color:inherit;opacity:1;font-weight:700}
+/* pol2 · Ajustes: Sonido row + the iOS silent-switch line */
+.pl2_snd small.pl2_ios{margin-top:.2em;color:var(--p-muted,#d6c2cf)}
+@media (prefers-reduced-motion:reduce){html:not(#_p1):not(#_p2):not(#_p3) body .gv_sw button[aria-checked=true] img{transition:none}}
+</style>
+<script data-pol2>
+(function(){
+// ── sheets: header (✕ + title) stays put, everything else scrolls in .shs with an edge fade
+function edge(sc){var t=sc.scrollTop>2,b=sc.scrollTop+sc.clientHeight<sc.scrollHeight-2;
+  if(sc.classList.contains('ft')!==t)sc.classList.toggle('ft',t);if(sc.classList.contains('fb')!==b)sc.classList.toggle('fb',b)}
+function wrap(c){if(!c||c.__pl2)return;var x=c.querySelector(':scope>.shx,:scope>#albx'),h=c.querySelector(':scope>h3');if(!h)return;c.__pl2=1;
+  var cs=getComputedStyle(c),pt=cs.paddingTop,pr=cs.paddingRight,pb=cs.paddingBottom,pl=cs.paddingLeft;
+  var hd=document.createElement('div'),sc=document.createElement('div');hd.className='shh';sc.className='shs';
+  hd.style.padding=pt+' '+pr+' 0 '+pl;sc.style.padding='0 '+pr+' '+pb+' '+pl;
+  var kids=[].slice.call(c.childNodes);for(var i=0;i<kids.length;i++)if(kids[i]!==x&&kids[i]!==h)sc.appendChild(kids[i]);
+  if(x)hd.appendChild(x);hd.appendChild(h);c.appendChild(hd);c.appendChild(sc);c.classList.add('shw');
+  // anything the game adds to the sheet later goes into the scroller (after the title → at the top of it)
+  new MutationObserver(function(R){for(var i=0;i<R.length;i++)for(var j=0;j<R[i].addedNodes.length;j++){var n=R[i].addedNodes[j];
+    if(n===hd||n===sc||n===x||n===h)continue;if(n.parentNode===c)sc.appendChild(n);else if(n.parentNode===hd)sc.insertBefore(n,sc.firstChild)}}).observe(c,{childList:true});
+  new MutationObserver(function(R){for(var i=0;i<R.length;i++)for(var j=0;j<R[i].addedNodes.length;j++){var n=R[i].addedNodes[j];if(n!==x&&n!==h&&n.parentNode===hd)sc.insertBefore(n,sc.firstChild)}}).observe(hd,{childList:true});
+  var q=0,later=function(){if(q)return;q=requestAnimationFrame(function(){q=0;edge(sc)})};
+  sc.addEventListener('scroll',later,{passive:true});
+  new MutationObserver(later).observe(sc,{childList:true,subtree:true});
+  try{new ResizeObserver(later).observe(sc)}catch(e){}
+  var host=c.parentNode;if(host)new MutationObserver(function(){if(!host.hidden){sc.scrollTop=sc.scrollTop;later()}}).observe(host,{attributes:true,attributeFilter:['hidden']});
+  edge(sc)}
+function all(){var l=document.querySelectorAll('.sht>.shc,#albc');for(var i=0;i<l.length;i++)wrap(l[i])}
+all();new MutationObserver(function(R){for(var i=0;i<R.length;i++)if(R[i].addedNodes.length){all();return}}).observe(document.body,{childList:true});
+addEventListener('load',all);
+
+
+// ── Ajustes: Sonido (same switch as the header button) and, on iPhone only, the silent-switch line
+var IOSd=/iP(hone|od|ad)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+var box=document.querySelector('#ch_ps .sf_box'),SBt=document.getElementById('snd');if(!box||!SBt)return;
+var row=document.createElement('div');row.className='sf_row pl2_snd gi-keep';
+row.innerHTML='<span><b></b>'+(IOSd?'<small class="pl2_ios"></small>':'')+'</span><span class="sf_seg" role="group"><button type="button" data-snd="1"></button><button type="button" data-snd="0"></button></span>';
+var T={es:['Sonido','Sí','No','¿No suena? Revisa el botón de silencio del iPhone.'],en:['Sound','On','Off',"No sound? Check your iPhone's silent switch."],
+  sp:['Sound','Sí','No','¿No sound? Check el silent switch del iPhone.']};
+function paint(){var L=T[document.documentElement.getAttribute('data-lang')]||T.es,b=row.querySelectorAll('button'),on=SBt.getAttribute('aria-pressed')!=='false';
+  var set=function(e,v){if(e&&e.textContent!==v)e.textContent=v};set(row.querySelector('b'),L[0]);set(b[0],L[1]);set(b[1],L[2]);set(row.querySelector('.pl2_ios'),L[3]);
+  row.querySelector('.sf_seg').setAttribute('aria-label',L[0]);
+  if(b[0].getAttribute('aria-pressed')!==String(on))b[0].setAttribute('aria-pressed',String(on));if(b[1].getAttribute('aria-pressed')!==String(!on))b[1].setAttribute('aria-pressed',String(!on))}
+row.querySelector('.sf_seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var want=b.dataset.snd==='1',on=SBt.getAttribute('aria-pressed')!=='false';if(want!==on)SBt.click();paint()});
+var lr=box.querySelector('.sf_lang');if(lr)lr.after(row);else box.appendChild(row);paint();
+new MutationObserver(paint).observe(SBt,{attributes:true,attributeFilter:['aria-pressed']});
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
 })();
 </script>
 </body>
