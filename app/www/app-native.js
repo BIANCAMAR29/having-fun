@@ -1,10 +1,12 @@
 /* ¡Vuela, Guayaba! native bridge (iOS app only).
  *
- * Loaded by www/index.html after the game. It does nothing unless the page runs
+ * Loaded after the game by src/loader.js (www/loader.js), which writes the game
+ * into the page. It does nothing unless the page runs
  * inside the Capacitor app (window.Capacitor.isNativePlatform() is true), so the
  * same file is harmless in a browser.
  *
- * The game talks to it through one hook the build patch adds at a few spots:
+ * The game talks to it through one hook the game itself calls at a few spots
+ * (one guarded line each, see src/hooks.mjs; a no-op on the web):
  *   window.__vgN(event, data)
  * events: 'flap' {st}, 'pass' {score}, 'over' {score,best,nb,mode,place},
  *         'banner' {s}, 'medal' {id}
@@ -210,6 +212,7 @@
       '#vgs .vgh button{font:600 .9em Fredoka,sans-serif;color:var(--ink);background:#ffffff14;border:0;border-radius:999px;padding:.35em .8em;cursor:pointer}' +
       '#vgs .vgh button[aria-pressed=true]{background:var(--sun);color:#0c3b2c}' +
       '#vgs .vgn{font-size:.8em;color:#ffd0a0;margin:.1em 0 .4em}#vgs .vgn:empty{display:none}' +
+      '#vgs .vgv{font-size:.72em;opacity:.55;margin:.9em 0 0;text-align:center}' +
       '#vgs .vgb{font:700 .95em Fredoka,sans-serif;color:#0c3b2c;background:var(--sun);border:0;border-radius:999px;padding:.5em 1em;margin-top:.4em;cursor:pointer}';
     document.head.appendChild(css);
 
@@ -245,6 +248,12 @@
     });
     var kids = [el('button', { 'class': 'shx', type: 'button', 'aria-label': 'Cerrar', text: '✕' }), el('h3', { id: 'vgst', text: '⚙️ Ajustes' }),
       hap.row, fh.row, rem.row, hours, note];
+    // which copy of the game is running (src/loader.js): helps check that live updates arrive
+    var bi = window.__vgBoot;
+    if (bi && bi.src) {
+      var when = bi.at ? new Date(bi.at).toLocaleDateString('es-PR', { day: 'numeric', month: 'short' }) : '';
+      kids.push(el('p', { 'class': 'vgv', text: bi.src === 'live' ? 'Juego al día (en vivo)' : bi.src === 'saved' ? 'Juego guardado' + (when ? ' del ' + when : '') : 'Juego que vino con la app' }));
+    }
     if (gcOn()) {
       var gc = el('button', { type: 'button', 'class': 'vgb', text: '🏆 Game Center' });
       gc.addEventListener('click', function () {
