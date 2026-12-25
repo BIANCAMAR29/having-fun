@@ -45,7 +45,7 @@ Part A can be done today, before Apple approves you. Part B needs the approval e
 
 ### Build
 
-22. In Codemagic open the having-fun app and click Start new build. Choose the main branch and the workflow iOS a TestFlight. Click Start new build.
+22. In Codemagic open the having-fun app and click Start new build. Choose the branch claude/sweet-gates-f3zkx1 (not main, which is empty) and the workflow iOS a TestFlight. Click Start new build.
 23. Watch the steps turn green. The longest ones are Build ipa for distribution, about 10 minutes, and Publishing, a few minutes. When the whole build is green, the app has been uploaded to Apple.
 24. Apple now processes the build, which takes from 5 to 30 minutes. You get an email from App Store Connect when it is ready. If you are in the Equipo group, the TestFlight app on your iPhone shows ¡Vuela, Guayaba! with an Install button. Tap Install and play.
 25. From then on, each new version is only step 22. The build number goes up by itself.
