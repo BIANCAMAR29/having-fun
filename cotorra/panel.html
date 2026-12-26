@@ -176,7 +176,7 @@ function render(d){
 async function load(){$('msg').textContent='';
   try{const r=await fetch(SB_URL+'/rest/v1/rpc/panel_guayaba',{method:'POST',headers:H,body:JSON.stringify({p_clave:clave})});
     if(r.status===404){$('msg').textContent='Falta correr el SQL del panel en Supabase.';showLogin();return}
-    const d=await r.json();if(!r.ok||!d||d.error){$('msg').textContent=d&&d.error==='clave'?'Esa clave no es. Trata otra vez.':'No pude cargar el panel.';showLogin();return}
+    const d=await r.json();if(!r.ok||!d||d.error){const e=d&&d.error;$('msg').textContent=e==='clave'?'Esa clave no es. Trata otra vez.':e==='espera'?'Muchas claves malas seguidas. Espera 10 minutos y trata otra vez.':e==='sin_clave'?'Todavía no has puesto tu clave en Supabase (6_panel.sql).':'No pude cargar el panel.';showLogin();return}
     try{localStorage.setItem('guayabaPanel',clave)}catch(e){}$('login').hidden=true;$('app').hidden=false;render(d);loadRopa()}
   catch(e){$('msg').textContent='No pude conectarme. ¿Tienes internet?';showLogin()}}
 // «Ropa más usada»: its own rpc (5_outfits.sql). Until that SQL is run, the section just says so.
