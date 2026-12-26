@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the icon's sky (top of the F2a gradient); the adaptive icon itself uses mipmap/ic_launcher_background -->
+    <color name="ic_launcher_background">#FF4A6C</color>
+    <!-- the game's night purple: window, splash and system bars -->
+    <color name="vg_bg">#1D1430</color>
+</resources>

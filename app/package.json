@@ -2,18 +2,24 @@
   "name": "vuela-guayaba-app",
   "version": "1.0.0",
   "private": true,
-  "description": "¡Vuela, Guayaba! native iOS wrapper (Capacitor)",
+  "description": "¡Vuela, Guayaba! native iOS and Android wrapper (Capacitor)",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
     "sync": "cap sync ios",
+    "sync:android": "cap sync android",
     "update": "node build.mjs && cap sync ios",
+    "update:android": "node build.mjs && cap sync android",
     "open": "cap open ios",
-    "test": "node test/native.test.cjs ../cotorra/index.html www/index.html test/out && node test/loader.test.cjs test/out",
+    "open:android": "cap open android",
+    "test": "node test/native.test.cjs ../cotorra/index.html www/index.html test/out && node test/loader.test.cjs test/out && node test/android.test.cjs test/out",
+    "test:android": "node test/android.test.cjs test/out",
     "hooks": "node tools/add-hooks.mjs",
-    "fonts": "node tools/fetch-fonts.mjs"
+    "fonts": "node tools/fetch-fonts.mjs",
+    "icons:android": "node tools/render-android-icons.cjs"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
     "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^9.2.0",
     "@capacitor/filesystem": "^9.0.0",

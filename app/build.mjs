@@ -63,7 +63,7 @@ writeFileSync(join(www, 'loader.js'), loaderSrc.replace("'__VG_BUILD__'", JSON.s
 writeFileSync(join(www, 'game.html'), h);
 cpSync(join(root, 'src', 'app-native.js'), join(www, 'app-native.js'));
 cpSync(join(root, 'assets', 'fonts'), join(www, 'fonts'), { recursive: true });
-// «Pide tu pueblo» (cotorra/pedidos.html) in the app: app-native.js sends the game's link here, on capacitor://localhost,
+// «Pide tu pueblo» (cotorra/pedidos.html) in the app: app-native.js sends the game's link here, on the app's localhost,
 // so it opens without leaving the app. Local Fredoka, and «Volver» goes back to the loader (index.html), also from the top.
 {
   const pSrc = join(dirname(src), 'pedidos.html');

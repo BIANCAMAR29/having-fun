@@ -1,10 +1,11 @@
-# ¡Vuela, Guayaba! iOS app (Capacitor 9)
+# ¡Vuela, Guayaba! iOS and Android app (Capacitor 9)
 
 Native wrapper for the single-file canvas game `cotorra/index.html`. The app loads the live game
 from GitHub Pages each time it opens (bundled copy as offline fallback), see `LIVE_UPDATES.md`.
 The only app lines inside the game are the five guarded `window.__vgN` hooks and the
 `vg-app-api` meta.
 Owner instructions (Spanish, for her Mac): `MAC_STEPS.md`. Game Center: `GAME_CENTER.md`.
+Android: see the Android section at the end and `ANDROID_STEPS.md` (owner steps, Spanish).
 
 ## Layout
 * `capacitor.config.json` appId `pr.vuelaguayaba.app` (placeholder, permanent once an App Store
@@ -85,3 +86,41 @@ with a direct-eval hook and deletes it.
   progress" in app, privacy and support URLs (see the plan).
 * External links (Síguenos, Pide tu pueblo) open Safari, which Capacitor does by default.
 * Codemagic: `codemagic.yaml` (copy to the REPO ROOT, Codemagic only reads it there) and `CODEMAGIC_STEPS.md` for the owner. Shared scheme added at `ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme`. Store pages, listing and screenshots are in `../store/` (scratchpad `app/store/`).
+
+## Android (Capacitor 9, `android/`)
+* Made with `npx cap add android` (@capacitor/android 9.2.0, same as core/ios). Generated files
+  (`android/app/src/main/assets/public`, `capacitor.config.json`, `capacitor.plugins.json`,
+  `capacitor-cordova-android-plugins/`) are git-ignored; `npx cap sync android` (`npm run
+  update:android`) rebuilds them, and Codemagic does that in every build. No Android Studio needed.
+* Built only on Codemagic: workflow `android-play` in `../codemagic.yaml` (manual start). Signed
+  release AAB + APK with the upload keystore `vuela_keystore` from Codemagic Code signing
+  identities (env `CM_KEYSTORE_*`, read in `android/app/build.gradle`; unsigned without them).
+  `versionCode` = Codemagic build number (or Google Play's latest + 1 once Play is connected),
+  passed as `-PversionCode`. Google Play upload (internal track, draft) is written but commented
+  out until Play Console is set up. `android-keystore` (manual, once) makes an upload key on the
+  Codemagic machine if she has none.
+* Native differences, all in `src/app-native.js` (platform from `Capacitor.getPlatform()`):
+  settings group «En el teléfono» / «On this phone» instead of «En el iPhone»; notifications hint
+  points at the phone's Settings; reminders are inexact (`isExactNotification: false`; the
+  `SCHEDULE_EXACT_ALARM` permission is removed in the manifest, Play only allows it for alarm apps);
+  back button closes the open sheet / album / celebration (Escape, else its close button), and with
+  nothing open minimizes the app (`App.minimizeApp`, never exit). The game itself already shows the
+  iPhone silent-switch hint and `navigator.audioSession` only on iOS user agents.
+* Edge to edge (targetSdk 37): `MainActivity` uses `EdgeToEdge` with light icons, transparent
+  status bar (the game draws under it like on iPhone and pads with `env(safe-area-inset-*)`),
+  navigation bar #1d1430 where Android still colours it, no contrast scrim. `SystemBars`
+  config: `insetsHandling: native`, `initialViewportFitValueHint: cover`, `style: DARK`. Window
+  background #1d1430 so nothing flashes white.
+* Live updates work the same on Android: the page is https://localhost, GitHub Pages answers
+  with `access-control-allow-origin: *`, and the bundled `game.html` is the offline fallback.
+* Icons: `tools/render-android-icons.cjs` (Playwright) renders from `assets/icon/F2a.svg` (the
+  same art as the iOS icon): adaptive icon (background = the icon's sky and sea, foreground =
+  Guayaba alone, fit inside the 66 dp safe circle, no outline, no disc), legacy/round icons,
+  Android 12+ splash icon (Guayaba on #1d1430, no circle), white notification icon
+  `ic_stat_guayaba`, the legacy `splash.png` crops of the iOS launch image, and
+  `android-store/icon-512.png` + `feature-1024x500.png` for the Play listing.
+* Tests: `test/android.test.cjs` (Pixel 7 profile, page on https://localhost): loader bundled /
+  live / saved, Android wording, inexact reminders, back button, and an iPhone control run.
+* Not checked here: a real Gradle build (Google's Maven host is blocked in this sandbox), and
+  anything on a real Android phone (edge to edge, splash, back gesture, notifications, share).
+

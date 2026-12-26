@@ -1,4 +1,4 @@
-/* ¡Vuela, Guayaba! native bridge (iOS app only).
+/* ¡Vuela, Guayaba! native bridge (iOS and Android app).
  *
  * Loaded after the game by src/loader.js (www/loader.js), which writes the game
  * into the page. It does nothing unless the page runs
@@ -11,15 +11,20 @@
  * events: 'flap' {st}, 'pass' {score}, 'over' {score,best,nb,mode,place},
  *         'banner' {s}, 'medal' {id}
  *
- * Native features: haptics, the iOS share sheet for the game's share cards,
+ * Native features: haptics, the system share sheet for the game's share cards,
  * an optional daily reto reminder (local notification), status bar style,
- * and Game Center (only when the GameCenter plugin from extras/ is installed).
+ * the Android back button, and Game Center (iOS only, when the GameCenter plugin
+ * from extras/ is installed).
  */
 (function () {
   'use strict';
   var C = window.Capacitor;
   if (!C || typeof C.isNativePlatform !== 'function' || !C.isNativePlatform()) return;
   var P = C.Plugins || {};
+  var ANDROID = false;
+  try { ANDROID = typeof C.getPlatform === 'function' && C.getPlatform() === 'android'; } catch (e) {}
+  // the phone's name in the settings group and in the notifications hint
+  var DEVICE = ANDROID ? ['el teléfono', 'this phone'] : ['el iPhone', 'this iPhone'];
 
   // Game Center flag. Even when true, nothing happens until the GameCenter plugin
   // from extras/gamecenter is added in Xcode (see GAME_CENTER.md), so the app
@@ -107,7 +112,9 @@
           var body = (d === 0 && streak > 0)
             ? '🔥 Llevas ' + streak + (streak === 1 ? ' día' : ' días') + ' de racha. ¡Haz el reto de hoy pa\' no perderla!'
             : LINES[(t.getDate() + d) % LINES.length];
-          list.push({ id: REM_BASE + d, title: '¡Vuela, Guayaba!', body: body,
+          // isExactNotification false: on Android an exact alarm would send people to the «Alarms & reminders»
+          // settings screen (and Google Play limits that permission). A reminder a few minutes late is fine. iOS ignores it.
+          list.push({ id: REM_BASE + d, title: '¡Vuela, Guayaba!', body: body, isExactNotification: false,
             schedule: { on: { year: t.getFullYear(), month: t.getMonth() + 1, day: t.getDate(), hour: S.remH, minute: 0 }, allowWhileIdle: true } });
         }
         if (list.length) return call('LocalNotifications', 'schedule', { notifications: list });
@@ -122,7 +129,7 @@
     });
   }
 
-  // ── share: the game's share buttons use the Web Share API; in the app they open the iOS share sheet ──
+  // ── share: the game's share buttons use the Web Share API; in the app they open the system share sheet ──
   function fileToB64(f) {
     return new Promise(function (res, rej) {
       var r = new FileReader();
@@ -163,9 +170,10 @@
   }
 
   // ── links: the webview never leaves the game for another site ──
-  // A target=_blank link or window.open does nothing in the iOS webview, and a relative link would point at
-  // capacitor://localhost. «Pide tu pueblo» opens the copy bundled in www/ (build.mjs); every other web link
-  // goes to Safari (Browser plugin if it is ever added, else a top-level navigation, which Capacitor hands to iOS).
+  // A target=_blank link or window.open does nothing in the app's webview, and a relative link would point at
+  // capacitor://localhost (iOS) or https://localhost (Android). «Pide tu pueblo» opens the copy bundled in www/
+  // (build.mjs); every other web link goes to the browser (Browser plugin if it is ever added, else a top-level
+  // navigation, which Capacitor hands to Safari on iOS and to the default browser on Android).
   var PAGES = 'https://biancamar29.github.io/having-fun/cotorra/';
   function route(href) {
     var u; try { u = new URL(href, PAGES); } catch (e) { return false; }
@@ -212,7 +220,7 @@
     }
   };
 
-  // ── app settings: a group «En el iPhone» at the end of the game's own Ajustes sheet (#ch_ps, opened by the header gear) ──
+  // ── app settings: a group «En el iPhone» («En el teléfono» on Android) at the end of the game's own Ajustes sheet (#ch_ps, opened by the header gear) ──
   var HOURS = [8, 12, 15, 18, 20];
   function hl(h) { return (h % 12 || 12) + (h < 12 ? ' am' : ' pm'); }
   function el(tag, attrs, kids) {
@@ -244,8 +252,11 @@
   function T(node, es, en, attr) { tx.push([node, es, en, attr]); paintOne(tx[tx.length - 1]); return node; }
   function paintOne(t) { var v = isEn() ? t[2] : t[1]; if (t[3]) t[0].setAttribute(t[3], v); else if (t[0].textContent !== v) t[0].textContent = v; }
   function paintLang() { tx.forEach(paintOne); }
-  var NOTE_OFF = ['Las notificaciones de Guayaba están apagadas. Puedes prenderlas en Ajustes del iPhone, Notificaciones, Guayaba.',
-    "Guayaba's notifications are off. You can turn them on in iPhone Settings, Notifications, Guayaba."];
+  var NOTE_OFF = ANDROID
+    ? ['Las notificaciones de Guayaba están apagadas. Puedes prenderlas en Ajustes del teléfono, Notificaciones, ¡Vuela, Guayaba!',
+      "Guayaba's notifications are off. You can turn them on in your phone's Settings, Notifications, ¡Vuela, Guayaba!"]
+    : ['Las notificaciones de Guayaba están apagadas. Puedes prenderlas en Ajustes del iPhone, Notificaciones, Guayaba.',
+      "Guayaba's notifications are off. You can turn them on in iPhone Settings, Notifications, Guayaba."];
   function buildBox() {
     // label / sub: [es, en]
     function row(label, sub, ctl) {
@@ -277,7 +288,7 @@
         if (!ok) note.textContent = NOTE_OFF[isEn() ? 1 : 0];
       });
     });
-    var kids = [T(el('h4'), 'En el iPhone', 'On this iPhone'), hap.row, fh.row, rem.row, hours, note];
+    var kids = [T(el('h4'), 'En ' + DEVICE[0], 'On ' + DEVICE[1]), hap.row, fh.row, rem.row, hours, note];
     if (gcOn()) {
       var gc = T(el('button', { type: 'button', 'class': 'vgb' }), 'Abrir', 'Open');
       gc.addEventListener('click', function () {
@@ -319,6 +330,32 @@
     setTimeout(function () { mo.disconnect(); }, 20000);
   }
 
+  // ── Android back button: close what is open on top of the game (a sheet, the album, a celebration),
+  // one at a time; with nothing open, send the app to the background like Home does (never kill it, so a
+  // run, the music and the saved progress stay where they were). The game closes all of those on
+  // Escape already, so back is an Escape key; if nothing closed, its close button is tapped instead.
+  function layers() {
+    var out = [];
+    [].forEach.call(document.querySelectorAll('.sht,#alb,[role=dialog],[aria-modal=true]'), function (e) {
+      if (!e.hidden && !(e.parentElement && e.parentElement.closest('[hidden]')) && e.getClientRects().length) out.push(e);
+    });
+    // celebrations (¡Récord nuevo!, retos, medalla) are body children shown with class «on»
+    if (document.body) [].forEach.call(document.body.children, function (e) { if (e.classList.contains('on')) out.push(e); });
+    return out;
+  }
+  function same(a, b) { if (a.length !== b.length) return false; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
+  function onBack() {
+    var before = layers();
+    if (before.length) {
+      var t = document.activeElement && document.activeElement !== document.body ? document.activeElement : document;
+      try { t.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true })); } catch (e) {}
+      if (!same(before, layers())) return;
+      var top = before[before.length - 1], x = top.querySelector('.shx,#albx,[aria-label=Cerrar],[aria-label=Close]');
+      if (x) { x.click(); if (!same(before, layers())) return; }
+    }
+    call('App', 'minimizeApp');
+  }
+
   // ── start ──
   function start() {
     try { buildUI(); } catch (e) { log('ui', e); }
@@ -327,6 +364,7 @@
     gcSignIn();
     if (has('App', 'addListener')) {
       try { P.App.addListener('appStateChange', function (s) { if (s && s.isActive === false) remSchedule(); else if (s && s.isActive) { remSchedule(); } }); } catch (e) {}
+      if (ANDROID) try { P.App.addListener('backButton', onBack); } catch (e) {}
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
