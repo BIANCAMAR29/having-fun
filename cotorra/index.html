@@ -795,9 +795,21 @@ const LAT=18.2*Math.PI/180,SKYR=122,SKYA0=40*Math.PI/180,SKYCY=262-2*SKYR*Math.t
 // local sidereal time (hours) for the game's clock: sunset ~p .6 is 17:30, dawn at p 1 is 06:50 (AST = UT-4), on today's date
 function skyLST(){const p=dayC%1,T=17.5+((p<.3?p+1:p)-.6)/.4*13.3,d=new Date(),D0=(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-946728000000)/864e5;
   return(((18.697374558+24.06570982441908*(D0+(T+4)/24)-66.4/15)%24)+24)%24}
-function skyXY(ra,dec,lst,sd,cd){if(sd===undefined){const r=dec*Math.PI/180;sd=Math.sin(r);cd=Math.cos(r)}const H=(lst-ra)*Math.PI/12,ch=Math.cos(H),
+/*bbreto:v1*/
+// bbreto: the sky reaches the real horizon of each map (Bio Bay's sea horizon sits ~100 below the others) and the star layer covers the
+// whole sky the phone shows, the tall-screen strip above the play area (EX) included, so there is no seam and no mirrored copy up there
+const SKYO=[0,0,0,0];function skyDY(){return place==='biobay'?100:0}function skyY0(){return Math.floor(-EX)}function skyY1(){return place==='biobay'?372:300}
+// bbreto: past the zenith the projection spreads the catalogue thin (each patch of sky covers (1+(d/2R)^2)^2 times more screen), so the top of a tall
+// phone looked empty. Fill in the faint stars the catalogue can't give there, with the same density, magnitudes, colours and look as the middle of the
+// sky (fixed seeds: the same stars every rebuild). Only above the view's centre (high in the sky, no haze). Runs only when the star layer is rebuilt.
+function skyFillIn(q,Y0,lp){const fr=v=>{v=Math.sin(v)*43758.5453;return v-Math.floor(v)},cx0=W/2,cy0=SKYCY+skyDY(),R2=2*SKYR,yT=cy0-40,lim=lp[0];if(yT<=Y0)return;
+  const N=Math.min(5000,Math.round(.0114*Math.pow(10,.47*(lim-5.6))*W*(yT-Y0)));
+  for(let i=0;i<N;i++){const px=fr(i*12.9898+.31)*W,py=Y0+fr(i*78.233+.77)*(yT-Y0),d=Math.hypot(px-cx0,py-cy0)/R2,s=1+d*d;if(fr(i*39.425+.13)>=1-1/(s*s))continue;
+    const me=lim+Math.log(Math.max(1e-6,fr(i*93.989+.57)))/1.08;if(me<3)continue;const a=Math.min(1,(lim-me)/1.4+.22);if(a<=.05)continue;
+    q.globalAlpha=a*.9;q.fillStyle=SKYCOL[1+(fr(i*17.17+.9)*4|0)];const z=me<3.6?1.5:me<4.4?1.2:1;q.fillRect(px-z/2,py-z/2,z,z)}q.globalAlpha=1}
+function skyXY(ra,dec,lst,sd,cd,o){if(sd===undefined){const r=dec*Math.PI/180;sd=Math.sin(r);cd=Math.cos(r)}const H=(lst-ra)*Math.PI/12,ch=Math.cos(H),
   E=-cd*Math.sin(H),N=sd*CLAT-cd*ch*SLAT,U=sd*SLAT+cd*ch*CLAT,cc=-N*SKYCA+U*SKYSA,k=2*SKYR/(1+Math.max(cc,-.95));
-  return[W/2-k*E,SKYCY-k*(N*SKYSA+U*SKYCA),Math.asin(U)*180/Math.PI,k]}
+  const X=W/2-k*E,Y=SKYCY+skyDY()-k*(N*SKYSA+U*SKYCA),A=Math.asin(U)*180/Math.PI;if(o){o[0]=X;o[1]=Y;o[2]=A;o[3]=k;return o}return[X,Y,A,k]}
 // the Milky Way's centre line (galactic latitude 0), with how bright each stretch is (the winter part, Perseus–Auriga–Monoceros, is faint)
 const MWAY=(()=>{const o=[],aG=192.85948*Math.PI/180,dG=27.12825*Math.PI/180,lN=122.93192;for(let l=0;l<360;l+=3)for(const b of[-4,0,4]){
   const L=(lN-l)*Math.PI/180,B=b*Math.PI/180,sd=Math.sin(dG)*Math.sin(B)+Math.cos(dG)*Math.cos(B)*Math.cos(L),
@@ -807,18 +819,18 @@ const MWAY=(()=>{const o=[],aG=192.85948*Math.PI/180,dG=27.12825*Math.PI/180,lN=
 let skyC=null,skyK='',mwC=null,mwK='';
 // the faint stars and the Milky Way don't twinkle: paint them once per sky position and reuse. Only the sky part of the screen
 // (y<300) is cached; the stars repaint every ~0.6 px of sky motion, the soft Milky Way (half resolution) every ~1.5°.
-function skyLayer(c,sc){const cv=x.canvas,w=Math.ceil(cv.width*sc),h=Math.ceil(300*cv.height/HT*sc);if(!c)c=document.createElement('canvas');
-  if(c.width!==w||c.height!==h){c.width=w;c.height=h}const q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.setTransform(w/W,0,0,h/300,0,0);return c}
-function skyMW(lst){const cv=x.canvas,key=place+'|'+Math.round(lst*10)+'|'+cv.width;if(mwC&&mwK===key)return mwC;mwK=key;mwC=skyLayer(mwC,.5);const q=mwC.getContext('2d');
-  for(const[ra,dec,I,w]of MWAY){const[px,py,alt,k]=skyXY(ra,dec,lst);if(alt<4||px<-60||px>W+60||py<-60)continue;
-    const r=w*k*Math.PI/180,a=.065*I*Math.min(1,(alt-4)/22),g=q.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(205,212,255,'+a+')');g.addColorStop(1,'rgba(205,212,255,0)');
+function skyLayer(c,sc){const cv=x.canvas,Y0=skyY0(),YH=skyY1()-Y0,w=Math.ceil(cv.width*sc),h=Math.ceil(YH*cv.height/HT*sc);if(!c)c=document.createElement('canvas');
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}const q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.setTransform(w/W,0,0,h/YH,0,-Y0*h/YH);return c}
+function skyMW(lst){const cv=x.canvas,key=place+'|'+Math.round(lst*10)+'|'+cv.width+'|'+skyY0();if(mwC&&mwK===key)return mwC;mwK=key;mwC=skyLayer(mwC,.5);const q=mwC.getContext('2d');
+  for(const[ra,dec,I,w]of MWAY){const[px,py,alt,k]=skyXY(ra,dec,lst);if(alt<4||px<-60||px>W+60||py<skyY0()-60||py>skyY1()+60)continue;
+    const r=w*k*Math.PI/180,a=.065*I*(place==='biobay'?1.45:1)*Math.min(1,(alt-4)/22),g=q.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(205,212,255,'+a+')');g.addColorStop(1,'rgba(205,212,255,0)');
     q.fillStyle=g;q.fillRect(px-r,py-r,2*r,2*r)}return mwC}
-function skyCache(lst,lp){const cv=x.canvas,key=place+'|'+Math.round(lst*50)+'|'+cv.width+'x'+cv.height;if(skyC&&skyK===key)return skyC;
+function skyCache(lst,lp){const cv=x.canvas,key=place+'|'+Math.round(lst*50)+'|'+cv.width+'x'+cv.height+'|'+skyY0();if(skyC&&skyK===key)return skyC;
   skyK=key;skyC=skyLayer(skyC,1);const q=skyC.getContext('2d');
-  for(const s of STARS){if(s[2]<3)continue;if(s[2]>lp[0])break;const[px,py,alt]=skyXY(s[0],s[1],lst,s[4],s[5]);if(alt<2||px<-2||px>W+2||py<-2||py>300)continue;
+  for(const s of STARS){if(s[2]<3)continue;if(s[2]>lp[0])break;const[px,py,alt]=skyXY(s[0],s[1],lst,s[4],s[5]);if(alt<2||px<-2||px>W+2||py<skyY0()-2||py>skyY1())continue;
     const me=s[2]+.28*(1/Math.sin(alt*Math.PI/180)-1),lim=lp[0]-lp[1]*6*Math.max(0,1-alt/40),a=Math.min(1,(lim-me)/1.4+.22);if(a<=.05)continue;
     q.globalAlpha=a*.9;q.fillStyle=s[3];const z=me<3.6?1.5:me<4.4?1.2:1;q.fillRect(px-z/2,py-z/2,z,z)}
-  q.globalAlpha=1;return skyC}
+  skyFillIn(q,skyY0(),lp);q.globalAlpha=1;return skyC}
 let neneX=null,anX=null,anOn=false,anSaid=false,anNight=false,cyOn={},rlOn=false,inOn=false,rlSaid=false,lbOn=false,lbSaid=false,dkVis=false,cartLX=-999,cbSaid={},cbOn={},apagon=0,apgDone=false,cmX=null,pzStart=0,afOn=false,afSaid=false,mjOn=false,mjSaid=false,pinkDay=false,pkSaid=false,ppX=null,ppSaid=false,wiOn=false,wiSaid=false,pgOn=false,pgSaid=false,arSaid=false,gjSaid=false,vcOn=false,vcSaid=false,lauSaid=false,singSaid=false,rainSaid=false,nightSaid=false,dust=0,kiteDay=false,fw=[],rockets=[],gameN=0,regLeft=0,sanse=false,sanseOn=false,sanseSaid=false,rodOn=false,rodSaid=false,gdOn=false,gdSaid=false,avOn=false,avSaid=false,cgPlaza='',cmOn=false,esOn=false,esSaid=false,cmSaid=false,rtSaid=false,cgPlazaX=0,cgSignX=230,homeSaid=false,xmSaid=false,inSaid=false,trOn=false,trSaid=false,mlOn=false,mlSaid=false,stOn=false,stSaid=false,zbOn=false,zbSaid=false,mcOn=false,mcSaid=false,boaOn=false,boaSaid=false;
 let rnWhale=false,atN=0,atDone=false,dtCheer=0,dtCheerN=0;
 // tight passes: the closest the bird got to either edge while inside a gap
@@ -3521,8 +3533,15 @@ try{id2Earn()}catch(e){}
 
 function progDie(){retoState();pgSave();medCheck();try{paintReto()}catch(e){}}
 function drawBanner(){const b=banners[0];if(!b)return;b.l--;if(b.l<=0){banners.shift();return}const a=Math.min(1,b.l/20,(170-b.l)/12)*flBA;x.save();x.globalAlpha=a;x.font='700 12.5px Fredoka,sans-serif';
-  const gt=!!window.gTxt,bs=window.gTr?gTr(b.s):b.s,bw=gt?gTxtW(x,bs):x.measureText(bs).width,w=Math.min(W-20,bw+28),y=104-Math.max(0,12-(170-b.l))*1.5;x.fillStyle='#fff5e3f2';x.beginPath();x.roundRect(W/2-w/2,y-13,w,26,13);x.fill();x.strokeStyle='#d23a60';x.lineWidth=2;x.stroke();
-  x.fillStyle='#1f4a2a';x.textAlign='left';x.textBaseline='middle';{const tw=bw,k=Math.min(1,(W-36)/tw);x.translate(W/2-tw*k/2,y+.5);x.scale(k,1);if(gt)gTxt(x,bs,0,0);else x.fillText(bs,0,0)}x.restore()}
+  // bbreto: Palette A (card #2b1d40, gold edge, cream text); the reto's target and check are drawn here in the palette instead of the old green icons
+  const gt=!!window.gTxt,b0=window.gTr?gTr(b.s):b.s;if(b.t0!==b0){b.t0=b0;b.ok=b0.indexOf('\u2705')>=0;b.rt=b0.indexOf('\ud83c\udfaf')>=0;b.d=b0.replace(/\s*(\u2705|\ud83c\udfaf)\s*/g,' ').trim()}
+  const bs=b.d,lw=b.rt?17:0,rw=b.ok?21:0,tw=gt?gTxtW(x,bs):x.measureText(bs).width,k=Math.min(1,(W-48-lw-rw)/tw),cw=lw+tw*k+rw,w=Math.min(W-20,cw+28),y=104-Math.max(0,12-(170-b.l))*1.5,sx=W/2-cw/2;
+  x.fillStyle='#2b1d40f2';x.beginPath();x.roundRect(W/2-w/2,y-13,w,26,13);x.fill();x.strokeStyle='#ffc145';x.lineWidth=2;x.stroke();
+  if(b.rt){const cx=sx+7,cy=y+.3;x.beginPath();for(let i=0;i<10;i++){const r=i%2?2.9:7,an=-Math.PI/2+i*Math.PI/5;if(i)x.lineTo(cx+r*Math.cos(an),cy+r*Math.sin(an));else x.moveTo(cx+r*Math.cos(an),cy+r*Math.sin(an))}x.closePath();
+    x.fillStyle='#ffc145';x.fill();x.strokeStyle='#c27c12';x.lineWidth=1;x.lineJoin='round';x.stroke()}
+  if(b.ok){const cx=sx+lw+tw*k+rw-7.5,cy=y;x.fillStyle='#3fcfc4';x.beginPath();x.arc(cx,cy,7.5,0,7);x.fill();x.strokeStyle='#0b2b33';x.lineWidth=1.9;x.lineCap='round';x.lineJoin='round';
+    x.beginPath();x.moveTo(cx-3.4,cy+.2);x.lineTo(cx-1,cy+2.6);x.lineTo(cx+3.6,cy-2.4);x.stroke()}
+  x.fillStyle='#fff3e6';x.textAlign='left';x.textBaseline='middle';{x.translate(sx+lw,y+.5);x.scale(k,1);if(gt)gTxt(x,bs,0,0);else x.fillText(bs,0,0)}x.restore()}
 // pol_: outfit parts worn on her back or held in the foot (the flag's pole, the jíbaro's machete) are drawn in a pass BEFORE the near wing,
 // so the wing flaps over them instead of the pole/machete pasted on top of the wing
 var ofBk=false;const OFBK=new Set(['flag','jibaro','toalla']); // the rolled towel (toalla) rides on her back, under the near wing
@@ -12245,23 +12264,28 @@ function skyBehind(SP,nw){const p=dayC%1,gk=mode==='hurricane'?.8*(1-.6*eyeV):ra
     x.fillStyle='rgb('+core+')';x.beginPath();x.arc(sx,sy,r,0,7);x.fill();
     const hg=x.createRadialGradient(sx,sy,r*.8,sx,sy,90+low*110),hc=cie_hc(mix([255,243,196],[255,110,60],low),low);
     hg.addColorStop(0,'rgba('+hc+','+(.75)+')');hg.addColorStop(.35,'rgba('+hc+','+(.3+low*.2)+')');hg.addColorStop(1,'rgba('+hc+',0)');x.fillStyle=hg;x.beginPath();x.arc(sx,sy,90+low*110,0,7);x.fill();x.globalAlpha=1}
-  if(nw>.05&&gk<.6){const lst=skyLST(),lp=SKYLP[place]||[4,.08,'255,170,110'],sA=nw*(1-gk);
+  // bbreto: the sky gradient is made first, so the cloud backing can use it
+  const[A,B,k]=seg(SKY,p),g=x.createLinearGradient(0,0,0,H),gk2=[];[0,.25,.45,1].forEach((o,i)=>{let c=mix(mix(A[1][i],B[1][i],k),[120-96*nw,130-100*nw,138-90*nw],gk);if(place==='distrito')c=mix(c,[[30,10,60],[80,20,110],[180,40,150],[255,110,190]][i],nw*.7+.12);if(place==='sabanera'){const w=duskV()*(1-nw*.85);c=mix(c,[[133,130,166],[166,159,190],[196,190,206],[245,132,58]][i],w)}c=cie_c(c,i,nw,gk);g.addColorStop(o,'rgb('+c+')');gk2.push(c)});
+  cie_band(g,gk2,nw,gk);
+  if(nw>.05&&gk<.6){const lst=skyLST(),lp=SKYLP[place]||[4,.08,'255,170,110'],sA=nw*(1-gk),Y0=skyY0(),Y1=skyY1();
+    // bbreto: a cloud hides the stars behind it. The clouds are see-through (.69), and everything here goes BEHIND them, so first lay the sky's own
+    // colour inside their silhouettes (same shape as cie_puffs): the cloud looks as before, the stars and constellation lines no longer show through
+    if(clouds.length){x.globalAlpha=1;x.fillStyle=g;x.beginPath();for(let i=0;i<clouds.length;i++){const c=clouds[i],cx=c.x,cy=c.y,s=c.s;
+      x.moveTo(cx+14*s,cy);x.arc(cx,cy,14*s,0,7);x.moveTo(cx+34*s,cy-8*s);x.arc(cx+16*s,cy-8*s,18*s,0,7);x.moveTo(cx+50*s,cy);x.arc(cx+36*s,cy,14*s,0,7);x.rect(cx,cy,36*s,14*s)}x.fill()}
     // the towns' light dome: stars fade into an orange haze low in the sky (drawn first, so it sits in front of them)
     if(lp[1]){const hg=x.createLinearGradient(0,110,0,300);hg.addColorStop(0,'rgba('+lp[2]+',0)');hg.addColorStop(.75,'rgba('+lp[2]+','+(lp[1]*.55*sA)+')');hg.addColorStop(1,'rgba('+lp[2]+','+(lp[1]*sA)+')');lagFill('dome',lp[2]+'|'+(lp[1]*.55*sA)+'|'+(lp[1]*sA),hg,-30,110,W+60,H)}
-    const pos=[];for(let i=0;i<STARS.length;i++){const s=STARS[i];if(s[2]>=3)break;pos.push(skyXY(s[0],s[1],lst,s[4],s[5]))}
-    for(let i=0;i<pos.length;i++){const s=STARS[i],[px,py,alt]=pos[i];if(alt<2||px<-6||px>W+6||py<-6)continue;
+    for(let i=0;i<STARS.length;i++){const s=STARS[i];if(s[2]>=3)break;const q=skyXY(s[0],s[1],lst,s[4],s[5],SKYO),px=q[0],py=q[1],alt=q[2];if(alt<2||px<-6||px>W+6||py<Y0-6||py>Y1+6)continue;
       const me=s[2]+.28*(1/Math.sin(alt*Math.PI/180)-1),lim=lp[0]-lp[1]*6*Math.max(0,1-alt/40),a=Math.min(1,(lim-me)/1.4+.3);if(a<=.05)continue;
       const r=Math.max(.75,2.2-.4*me),tw=1-(.1+.3*Math.max(0,1-alt/35))*(.5+.5*Math.sin(t/(9+i%7)+i*2.3));
       x.globalAlpha=sA*a*tw;x.fillStyle=s[3];x.beginPath();x.arc(px,py,r,0,7);x.fill();
       if(me<1.2){x.globalAlpha=sA*a*.13*tw;x.beginPath();x.arc(px,py,r*2.2,0,7);x.fill()}}
-    if(EX>0){const sc=pfS_st;if(sc&&sc.width){x.save();x.globalAlpha=sA*.9;x.translate(W,0);x.scale(-1,1);x.drawImage(sc,0,0,sc.width,Math.min(sc.height,Math.ceil(sc.height*EX/300)),0,-EX,W,Math.min(300,EX));x.restore();x.globalAlpha=1}}if(!pfS_stars(lst,lp,sA)){x.globalAlpha=sA;lagImg(skyCache(lst,lp),0,0,W,300);if(lp[3])x.drawImage(skyMW(lst),0,0,W,300);
+    if(!pfS_stars(lst,lp,sA)){x.globalAlpha=sA;lagImg(skyCache(lst,lp),0,Y0,W,Y1-Y0);if(lp[3])x.drawImage(skyMW(lst),0,Y0,W,Y1-Y0);
     // the Orion Nebula, a soft smudge in his sword (only where it's dark enough to see it)
     if(lp[0]>=4){const[px,py,alt]=skyXY(5.588,-5.39,lst);if(alt>8){x.globalAlpha=sA*.35;const ng=x.createRadialGradient(px,py,0,px,py,3.5);ng.addColorStop(0,'#f6d6ef');ng.addColorStop(1,'#f6d6ef00');x.fillStyle=ng;x.beginPath();x.arc(px,py,3.5,0,7);x.fill()}}
     x.globalAlpha=sA*.13*Math.min(1,Math.max(0,(lp[0]-2.6)/2.5));x.strokeStyle='#bcd0ff';x.lineWidth=.6;x.beginPath();
     for(const pl of LINES){let pv=null;for(let j=0;j<pl.length;j+=2){const q=skyXY(pl[j],pl[j+1],lst);if(pv&&pv[2]>3&&q[2]>3&&Math.abs(q[0]-pv[0])<W){x.moveTo(pv[0],pv[1]);x.lineTo(q[0],q[1])}pv=q}}
     x.stroke()}x.globalAlpha=1}
-  const[A,B,k]=seg(SKY,p),g=x.createLinearGradient(0,0,0,H),gk2=[];[0,.25,.45,1].forEach((o,i)=>{let c=mix(mix(A[1][i],B[1][i],k),[120-96*nw,130-100*nw,138-90*nw],gk);if(place==='distrito')c=mix(c,[[30,10,60],[80,20,110],[180,40,150],[255,110,190]][i],nw*.7+.12);if(place==='sabanera'){const w=duskV()*(1-nw*.85);c=mix(c,[[133,130,166],[166,159,190],[196,190,206],[245,132,58]][i],w)}c=cie_c(c,i,nw,gk);g.addColorStop(o,'rgb('+c+')');gk2.push(c)});
-  cie_band(g,gk2,nw,gk);lagFill('sky',gk2.join('|'),g,-30,-30-EX,W+60,H+60+EX);x.restore()}
+  lagFill('sky',gk2.join('|'),g,-30,-30-EX,W+60,H+60+EX);x.restore()}
 // ── cie_: sunrise and sunset with their own character on every map, and a different sky each day. Colours only, inside the shared sky:
 // each map gets its own sunset and sunrise palette (from her photos and the real geography: the east coast gets vivid sunrises over the
 // sea and mellow sunsets behind the land, the mountains a glow behind the ridges, Ponce a dusty amber, San Juan pink and violet over the
@@ -25745,7 +25769,7 @@ function bbMilky(nw){if(nw<.05)return;x.save();x.globalCompositeOperation='desti
   for(let k=0;k<16;k++){const u=k/15,mx=40+300*u+Math.sin(u*9)*6,my=-10+290*u;x.globalAlpha=nw*(.16+.16*u);glow(mx,my,0,44+26*u,u>.62&&k%2?'#ffe8d0':'#c8d4ff','rgba(200,212,255,0)')}
   for(let k=0;k<7;k++){const u=.62+k*.05,mx=40+300*u,my=-10+290*u;x.globalAlpha=nw*.2;glow(mx+(hash(k)-.5)*20,my+(hash(k*2)-.5)*14,0,22,'#fff0dc','rgba(255,240,220,0)')}});
   x.restore()}
-function bbBack(off){const o=off*.5,nw=nightW();bbZ=o;bbOn={};bbNL.length=0;bbMilky(nw);
+function bbBack(off){const o=off*.5,nw=nightW();bbZ=o;bbOn={};bbNL.length=0;/*bbreto: the real Milky Way (skyMW) is the only one now*/
   // far hills, hazy blue in the distance
   x.fillStyle='#a3c2c6';x.beginPath();x.moveTo(-20,374);for(let px=-20;px<=W+20;px+=10){const q=px+o*.15;x.lineTo(px,352-12*Math.sin(q/90)-7*Math.sin(q/37+1))}x.lineTo(W+20,374);x.fill();
   {const yx=bbX(1760,.25);if(yx>-300&&yx<W+300)bbYunqueFar(yx)}
@@ -25801,7 +25825,10 @@ function bbG3Spiral(cx,cy,r,a,rot){if(a<.02)return;const ga=x.globalAlpha;x.glob
 function bbG3Trail(sx,sy,mx,my,ex,ey,w,a){if(a<.02)return;const g=x.createLinearGradient(sx,sy,ex,ey);g.addColorStop(0,'rgba(150,248,255,1)');g.addColorStop(1,'rgba(150,248,255,0)');const ga=x.globalAlpha;x.strokeStyle=g;x.lineCap='round';
   for(const[lw,al]of[[w*3.2,.28],[w,.95]]){x.globalAlpha=a*al;x.lineWidth=lw;x.beginPath();x.moveTo(sx,sy);x.quadraticCurveTo(mx,my,ex,ey);x.stroke()}x.globalAlpha=ga}
 // a little four-point twinkle (fillStyle set by the caller)
-function bbG3Spark(px,py,r,a){if(a<.03)return;const ga=x.globalAlpha;x.globalAlpha=a;x.fillRect(px-r*2.2,py-.35,r*4.4,.7);x.fillRect(px-.35,py-r*1.6,.7,r*3.2);x.beginPath();x.arc(px,py,r*.6,0,7);x.fill();x.globalAlpha=ga}
+function bbG3Spark(px,py,r,a){if(a<.03)return;const ga=x.globalAlpha,L=r*2.1,n=r*.3;
+  x.globalAlpha=a*.3;x.beginPath();x.arc(px,py,r*1.15,0,7);x.fill();
+  x.globalAlpha=a;x.beginPath();x.moveTo(px,py-L);x.quadraticCurveTo(px+n,py-n,px+L,py);x.quadraticCurveTo(px+n,py+n,px,py+L);x.quadraticCurveTo(px-n,py+n,px-L,py);x.quadraticCurveTo(px-n,py-n,px,py-L);x.fill();
+  const fs=x.fillStyle;x.fillStyle='#ffffff';x.beginPath();x.arc(px,py,r*.32,0,7);x.fill();x.fillStyle=fs;x.globalAlpha=ga}
 // the glow a kayak makes: light under the hull, a V of sparks behind it, and a swirl wherever a paddle blade goes in
 function bbKGlow(kx,ky,s,q,two,clear,dot,blob){const gw=bbGlow();
   // new refs: two long glowing lines spreading back from the stern, like the trails in the photos
@@ -25981,10 +26008,10 @@ function pfS_fill(id,key,style,rx,ry,rw,rh,m){if((id!=='sky'&&id!=='dome')||x.ca
 // the faint stars, the Milky Way, the Orion Nebula and the constellation lines, baked together (back to front, as they were layered)
 // into one layer at the screen's size (as the old star cache), so it is copied 1:1; rebuilt when the sky turns ~0.6 px. The bright stars stay live (they twinkle).
 let pfS_st=null;
-function pfS_stars(lst,lp,sA){const m=x.getTransform(),sx=cv.width/W,sy=cv.height/HT;if(x.canvas!==cv||m.b!==0||m.c!==0)return false;
-  const w=cv.width,h=Math.ceil(300*sy),key=place+'|'+Math.round(lst*50)+'|'+w+'x'+h+'|'+(lp[3]?Math.round(lst*10):'')+'|'+lp.join(',');let c=pfS_st;
-  if(!c){c=pfS_st=document.createElement('canvas');c.k=''}
-  if(c.k!==key){if(c.width!==w||c.height!==h){c.width=w;c.height=h}const q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,w,h);q.setTransform(w/W,0,0,h/300,0,0);
+function pfS_stars(lst,lp,sA){const m=x.getTransform(),sy=cv.height/HT;if(x.canvas!==cv||m.b!==0||m.c!==0)return false;
+  const Y0=skyY0(),YH=skyY1()-Y0,w=cv.width,h=Math.ceil(YH*sy),kl=Math.round(lst*50),km=lp[3]?Math.round(lst*10):-1;let c=pfS_st;
+  if(!c){c=pfS_st=document.createElement('canvas');c.kp=null}
+  if(c.kp!==place||c.kl!==kl||c.km!==km||c.kw!==w||c.kh!==h||c.ky!==Y0||c.klp!==lp){if(c.width!==w||c.height!==h){c.width=w;c.height=h}const q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,w,h);q.setTransform(w/W,0,0,h/YH,0,-Y0*h/YH);
     // constellation lines (furthest back)
     q.globalAlpha=.13*Math.min(1,Math.max(0,(lp[0]-2.6)/2.5));q.strokeStyle='#bcd0ff';q.lineWidth=.6;q.beginPath();
     for(const pl of LINES){let pv=null;for(let j=0;j<pl.length;j+=2){const r=skyXY(pl[j],pl[j+1],lst);if(pv&&pv[2]>3&&r[2]>3&&Math.abs(r[0]-pv[0])<W){q.moveTo(pv[0],pv[1]);q.lineTo(r[0],r[1])}pv=r}}
@@ -25992,12 +26019,12 @@ function pfS_stars(lst,lp,sA){const m=x.getTransform(),sx=cv.width/W,sy=cv.heigh
     // the Orion Nebula
     if(lp[0]>=4){const[px,py,alt]=skyXY(5.588,-5.39,lst);if(alt>8){q.globalAlpha=.35;const ng=q.createRadialGradient(px,py,0,px,py,3.5);ng.addColorStop(0,'#f6d6ef');ng.addColorStop(1,'#f6d6ef00');q.fillStyle=ng;q.beginPath();q.arc(px,py,3.5,0,7);q.fill()}}
     // the Milky Way (its own half-resolution cache), then the faint stars in front
-    q.globalAlpha=1;if(lp[3])q.drawImage(skyMW(lst),0,0,W,300);
-    for(const s of STARS){if(s[2]<3)continue;if(s[2]>lp[0])break;const[px,py,alt]=skyXY(s[0],s[1],lst,s[4],s[5]);if(alt<2||px<-2||px>W+2||py<-2||py>300)continue;
+    q.globalAlpha=1;if(lp[3])q.drawImage(skyMW(lst),0,Y0,W,YH);
+    for(const s of STARS){if(s[2]<3)continue;if(s[2]>lp[0])break;const[px,py,alt]=skyXY(s[0],s[1],lst,s[4],s[5]);if(alt<2||px<-2||px>W+2||py<Y0-2||py>Y0+YH)continue;
       const me=s[2]+.28*(1/Math.sin(alt*Math.PI/180)-1),lim=lp[0]-lp[1]*6*Math.max(0,1-alt/40),a=Math.min(1,(lim-me)/1.4+.22);if(a<=.05)continue;
       q.globalAlpha=a*.9;q.fillStyle=s[3];const z=me<3.6?1.5:me<4.4?1.2:1;q.fillRect(px-z/2,py-z/2,z,z)}
-    q.globalAlpha=1;c.k=key}
-  x.globalAlpha=sA;if(Math.abs(m.a*W/w-1)<.0012&&Math.abs(m.d*300/h-1)<.0012){x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,Math.round(m.e),Math.round(m.f));x.restore()}else x.drawImage(c,0,0,W,300);return true}
+    skyFillIn(q,Y0,lp);q.globalAlpha=1;c.kp=place;c.kl=kl;c.km=km;c.kw=w;c.kh=h;c.ky=Y0;c.klp=lp}
+  x.globalAlpha=sA;if(Math.abs(m.a*W/w-1)<.0012&&Math.abs(m.d*YH/h-1)<.0012){x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,Math.round(m.e),Math.round(m.f+m.d*Y0));x.restore()}else x.drawImage(c,0,Y0,W,YH);return true}
 const lagFC={};function lagFill(id,key,style,rx,ry,rw,rh){const m=x.getTransform(),sx=cv.width/W,sy=cv.height/HT;
   /* white-flash fix: full-screen layers turned off (iPhone could drop them and leave a blank frame); paint directly as before */if(LAG_FULL_OFF&&pfS_fill(id,key,style,rx,ry,rw,rh,m))return;if(LAG_FULL_OFF||!(x.canvas===cv&&m.b===0&&m.c===0&&m.e===0&&m.f===0&&Math.abs(m.a-sx)<1e-6&&Math.abs(m.d-sy)<1e-6)){x.fillStyle=style;x.fillRect(rx,ry,rw,rh);return}
   let c=lagFC[id];if(!c){c=lagFC[id]=document.createElement('canvas');c.k=null}
@@ -29085,7 +29112,7 @@ const RET_WD=['domingo','lunes','martes','miércoles','jueves','viernes','sábad
 const ret_wd=n=>RET_WD[(n+4)%7];
 let ret_g={night:0}; // lo de esta partida
 // confeti arriba, por encima de la tarjeta (sale de tres puntos pa' que se vea aunque la tarjeta tape el medio)
-const ret_confeti=()=>{for(const cx of[W*.18,W*.5,W*.82])burst(cx,H*.1,26,['#ff8fc0','#ffc23d','#3fbf4a','#6cc0ee','#e8343a','#fff'],3.6)};
+const ret_confeti=()=>{for(const cx of[W*.18,W*.5,W*.82])burst(cx,H*.1,26,['#ffc145','#ff8a6b','#3fcfc4','#ff9b7a','#ffb08f','#fff3e6'],3.6)/*bbreto: Palette A*/};
 
 // ---- 2. racha amable: cuenta los días que jugaste. Si faltas UN día, Guayaba te lo cubre (una vez por semana, lunes a domingo).
 const ret_played=d=>!!(RET.days[d]||(typeof ID1==='object'&&ID1.days&&ID1.days[d]));
@@ -29625,30 +29652,30 @@ function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function snd(f){try{f()}catch(e){}}
 function hap(k){try{window.gHaptic&&gHaptic(k)}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var PAL=['#ffc23d','#6cc0ee','#e8343a','#ffa3bf','#3fcfc4','#fff6e0'];
+var PAL=['#ffc145','#ff8a6b','#3fcfc4','#ff9b7a','#ffb08f','#fff3e6'];/*bbreto: Palette A*/
 
 var css=document.createElement('style');css.textContent=
-'#cgr_ov{position:fixed;inset:0;z-index:2147480001;display:grid;place-items:center;padding:16px;background:#0b2a1f8c;opacity:0;transition:opacity .2s ease-out;-webkit-tap-highlight-color:transparent;touch-action:none;contain:strict}'+
+'#cgr_ov{position:fixed;inset:0;z-index:2147480001;display:grid;place-items:center;padding:16px;background:#120b1ea6;opacity:0;transition:opacity .2s ease-out;-webkit-tap-highlight-color:transparent;touch-action:none;contain:strict}'+
 '#cgr_ov.on{opacity:1}#cgr_ov.out{opacity:0;transition:opacity .2s ease-in}'+
-'#cgr_ov .cgr_card{position:relative;width:min(330px,88vw);padding:46px 18px 20px;border-radius:22px;background:#0c3b2c;border:3px solid #ffc23d;color:#fff6e0;text-align:center;box-shadow:0 6px 0 #082a1f,0 18px 40px #0009;transform:translateY(22px) scale(.96);opacity:0;transition:transform .26s cubic-bezier(.2,.9,.3,1.15),opacity .2s ease-out}'+
+'#cgr_ov .cgr_card{position:relative;width:min(330px,88vw);padding:46px 18px 20px;border-radius:22px;background:#2b1d40;border:3px solid #ffc145;color:#fff3e6;text-align:center;box-shadow:0 6px 0 #120b1e,0 18px 40px #0009;transform:translateY(22px) scale(.96);opacity:0;transition:transform .26s cubic-bezier(.2,.9,.3,1.15),opacity .2s ease-out}'+
 '#cgr_ov.on .cgr_card{transform:none;opacity:1}#cgr_ov.out .cgr_card{transform:translateY(10px) scale(.97);opacity:0;transition:transform .2s ease-in,opacity .2s ease-in}'+
-'#cgr_ov .cgr_g{position:absolute;left:50%;top:-54px;width:112px;height:auto;margin-left:-56px;filter:drop-shadow(0 6px 8px #0b2a1f80);transform-origin:50% 90%;animation:cgr_peek .5s .12s cubic-bezier(.2,.9,.3,1.3) both}'+
+'#cgr_ov .cgr_g{position:absolute;left:50%;top:-54px;width:112px;height:auto;margin-left:-56px;filter:drop-shadow(0 6px 8px #120b1e80);transform-origin:50% 90%;animation:cgr_peek .5s .12s cubic-bezier(.2,.9,.3,1.3) both}'+
 '@keyframes cgr_peek{from{transform:translateY(34px) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}'+
 '#cgr_ov .cgr_chk{display:flex;justify-content:center;gap:18px;margin:0 0 14px}'+
-'#cgr_ov .cgr_chk span{display:grid;justify-items:center;gap:5px;font:600 12px/1 Fredoka,sans-serif;color:#fff6e0b3}'+
-'#cgr_ov .cgr_chk b{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 3px #fff6e040}'+
-'#cgr_ov .cgr_chk i{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe7a3,#ffc23d 55%,#d99a14);box-shadow:0 3px 0 #a8730a;transform:scale(0);animation:cgr_stampc .34s cubic-bezier(.2,.9,.3,1.6) both;animation-delay:calc(.34s + var(--k)*.17s)}'+
+'#cgr_ov .cgr_chk span{display:grid;justify-items:center;gap:5px;font:600 12px/1 Fredoka,sans-serif;color:#d6c2cf}'+
+'#cgr_ov .cgr_chk b{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 3px #fff3e633;background:#3a2952}'+
+'#cgr_ov .cgr_chk i{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe3a6,#ffc145 55%,#e09a26);box-shadow:0 3px 0 #c27c12;transform:scale(0);animation:cgr_stampc .34s cubic-bezier(.2,.9,.3,1.6) both;animation-delay:calc(.34s + var(--k)*.17s)}'+
 '#cgr_ov .cgr_chk svg{width:30px;height:30px}'+
 '@keyframes cgr_stampc{0%{transform:scale(2.1) rotate(-14deg);opacity:0}45%{transform:scale(.86) rotate(3deg);opacity:1}72%{transform:scale(1.1)}100%{transform:none;opacity:1}}'+
-'#cgr_ov .cgr_t{margin:0;font:700 27px/1.05 Fredoka,sans-serif;color:#ffc23d;text-shadow:0 3px 0 #082a1f;animation:cgr_stampt .46s .86s cubic-bezier(.2,.9,.3,1.35) both}'+
+'#cgr_ov .cgr_t{margin:0;font:700 27px/1.05 Fredoka,sans-serif;color:#ff9b7a;text-shadow:0 3px 0 #120b1e;animation:cgr_stampt .46s .86s cubic-bezier(.2,.9,.3,1.35) both}'+
 '@keyframes cgr_stampt{0%{transform:scale(1.9) rotate(-4deg);opacity:0}50%{transform:scale(.94) rotate(1deg);opacity:1}100%{transform:none;opacity:1}}'+
-'#cgr_ov .cgr_q{margin:10px 0 0;font:600 16px/1.3 Fredoka,sans-serif;color:#fff6e0;animation:cgr_in .3s 1.12s ease-out both}'+
+'#cgr_ov .cgr_q{margin:10px 0 0;font:600 16px/1.3 Fredoka,sans-serif;color:#fff3e6;animation:cgr_in .3s 1.12s ease-out both}'+
 '@keyframes cgr_in{from{opacity:0;transform:translateY(6px)}}'+
 '#cgr_ov .cgr_cf{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}'+
 '#cgr_ov .cgr_cf i{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:cgr_burst .8s cubic-bezier(.15,.7,.3,1) both;animation-delay:var(--dl)}'+
 '@keyframes cgr_burst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}'+
 // medal + album toast: top of the screen, under the notch
-'#cgr_ts{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2147480001;display:flex;align-items:center;gap:12px;max-width:min(360px,92vw);padding:9px 18px 9px 10px;border-radius:20px;background:#0c3b2c;border:2px solid #ffc23d;color:#fff6e0;box-shadow:0 4px 0 #082a1f,0 12px 26px #0008;transform:translate(-50%,0);-webkit-tap-highlight-color:transparent}'+
+'#cgr_ts{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2147480001;display:flex;align-items:center;gap:12px;max-width:min(360px,92vw);padding:9px 18px 9px 10px;border-radius:20px;background:#2b1d40;border:2px solid #ffc145;color:#fff3e6;box-shadow:0 4px 0 #120b1e,0 12px 26px #0008;transform:translate(-50%,0);-webkit-tap-highlight-color:transparent}'+
 '#cgr_ts.out{opacity:0;transform:translate(-50%,-14px);transition:opacity .2s ease-in,transform .2s ease-in}'+
 '#cgr_ts .cgr_bd{position:relative;flex:none;width:52px;height:52px;perspective:240px}'+
 '#cgr_ts .cgr_rb{position:absolute;left:50%;top:34px;width:30px;height:24px;margin-left:-15px;background:linear-gradient(90deg,#e8343a 0 50%,#6cc0ee 50%);clip-path:polygon(0 0,100% 0,100% 100%,75% 78%,50% 100%,25% 78%,0 100%);animation:cgr_in .24s .3s ease-out both}'+
@@ -29659,8 +29686,8 @@ var css=document.createElement('style');css.textContent=
 '@keyframes cgr_shine{from{transform:translateX(0) skewX(-14deg)}to{transform:translateX(420%) skewX(-14deg)}}'+
 '#cgr_ts .cgr_tx{display:grid;gap:1px;min-width:0;animation:cgr_slide .3s .22s cubic-bezier(.2,.9,.3,1) both}'+
 '@keyframes cgr_slide{from{opacity:0;transform:translateX(-14px)}}'+
-'#cgr_ts small{font:600 12px/1.1 Fredoka,sans-serif;color:#ffc23d}#cgr_ts b{font:700 17px/1.15 Fredoka,sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#cgr_ts em{font:500 12.5px/1.2 Fredoka,sans-serif;font-style:normal;opacity:.8}'+
-'#cgr_ts.cgr_al .cgr_md{border-radius:8px;background:#fff6e0;box-shadow:0 3px 0 #082a1f;transform:rotate(-6deg);animation:cgr_slap .36s cubic-bezier(.2,.9,.3,1.4) both}'+
+'#cgr_ts small{font:600 12px/1.1 Fredoka,sans-serif;color:#ffc145}#cgr_ts b{font:700 17px/1.15 Fredoka,sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#cgr_ts em{font:500 12.5px/1.2 Fredoka,sans-serif;font-style:normal;opacity:.8}'+
+'#cgr_ts.cgr_al .cgr_md{border-radius:8px;background:#fff3e6;box-shadow:0 3px 0 #120b1e;transform:rotate(-6deg);animation:cgr_slap .36s cubic-bezier(.2,.9,.3,1.4) both}'+
 '#cgr_ts.cgr_al .cgr_md::after{display:none}#cgr_ts.cgr_al .cgr_rb{display:none}'+
 '@keyframes cgr_slap{0%{transform:scale(1.7) rotate(-22deg);opacity:0}55%{transform:scale(.92) rotate(-3deg);opacity:1}100%{transform:rotate(-6deg);opacity:1}}'+
 '@media (prefers-reduced-motion:reduce){#cgr_ov *,#cgr_ts *{animation-duration:.12s!important;animation-delay:0s!important;animation-name:cgr_in!important}#cgr_ov .cgr_cf{display:none}#cgr_ov .cgr_card,#cgr_ov.out .cgr_card{transform:none;transition:opacity .12s linear}#cgr_ts.out{transform:translate(-50%,0)}}';
@@ -29689,7 +29716,7 @@ addEventListener('keydown',function(e){if(!OPEN||OPEN.k!=='retos')return;if(e.ke
 
 // ---- 1. ¡Retos del día completos!
 function art(){var i=document.getElementById('g_hlogo')||document.getElementById('gload_logo');return i?i.src:''}
-var CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19.2 7" fill="none" stroke="#0c3b2c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19.2 7" fill="none" stroke="#2b1405" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function retos(){var en=EN(),L=en?['easy','medium','hard']:['fácil','medio','difícil'],el=document.createElement('div');el.id='cgr_ov';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
   var t=T('¡Retos del día completos!','Today\'s challenges: done!');el.setAttribute('aria-label',t);
   var cf='';if(!RM)for(var i=0;i<34;i++){var a=(i/34)*Math.PI*2+Math.random()*.3,d=120+Math.random()*120;
@@ -31096,7 +31123,7 @@ var J=window.gJu={
 };
 function retoToast(done,nw){var all=done.every(Boolean),left=done.filter(function(v){return !v}).length,en=EN(),L=en?['easy','medium','hard']:['fácil','medio','difícil'];
   var D=document.createElement('div');D.className='gj_dots';var k=0;
-  done.forEach(function(v,i){var e=document.createElement('i');if(v){e.className='ok'+(nw[i]?' nw':'');e.innerHTML=ic('check','18px')}if(nw[i])e.style.setProperty('--k',k++);
+  done.forEach(function(v,i){var e=document.createElement('i');if(v){e.className='ok'+(nw[i]?' nw':'');e.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19.2 7" fill="none" stroke="#0b2b33" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'/*bbreto: Palette A check, not the green icon*/}if(nw[i])e.style.setProperty('--k',k++);
     var s=document.createElement('small');s.textContent=L[i];e.appendChild(s);D.appendChild(e)});
   toast({t:all?(en?'All 3 done!':'¡Los 3 retos, check!'):(en?'Challenge done!':'¡Reto cumplido!'),
     s:all?(en?'Come back tomorrow for more':"Vuelve mañana pa' más"):(en?(left===1?'1 left today':left+' left today'):(left===1?'Te falta 1 hoy':'Te faltan '+left+' hoy')),
