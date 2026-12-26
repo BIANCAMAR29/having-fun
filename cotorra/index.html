@@ -2680,6 +2680,7 @@ ALB.mar=[['marmedialuna','🪸','El arrecife de Media Luna',()=>cbSaid.marmedial
 ALB.caborojo=[['crsalinas','🩷','Las Salinas rosadas',()=>cbSaid.crestanques],['crmontana','🧂','La montaña de sal',()=>cbSaid.crmontana],['crfaro','🗼','El Faro Los Morrillos',()=>cbSaid.crfaro],['crpuente','🪨','El Puente de Piedra',()=>cbSaid.crpuente],['crbandera','🇵🇷','El muelle de la bandera',()=>cbSaid.crbandera],['crsuerte','🛶','La yola Suerte',()=>cbSaid.crpescadores],['crestrellas','⭐','Estrellas de mar en Los Pozos',()=>cbSaid.crpozos],['chillo','🐟','El chillo frito',()=>!!ID2.ate.chillo],['sorullos','🌽','Los sorullitos con mayoketchup',()=>!!ID2.ate.sorullos],['ostiones','🦪','Los ostiones',()=>!!ID2.ate.ostiones],['crmariquita','💛','La mariquita (en peligro)',()=>cbSaid.eggcrmariquita],['crgallareta','💜','La gallareta azul',()=>cbSaid.eggcrgallareta],['crmono','🐒','El mono patas escondido',()=>cbSaid.eggcrmono],['crovni','🛸','Un OVNI sobre la laguna',()=>cbSaid.eggcrovni],['crabducida','👽','¡Abducida en Cabo Rojo!',()=>false],['crarco','🌅','El sol dentro del Puente',()=>cbSaid.crmomento],['crfaronoche','🌌','El faro de noche',()=>place==='caborojo'&&!!crOn.faronoche],['crnavidad','🎄','La estrellita de la sal',()=>crN&&cbSaid.crmontana]];
 ALB.sabanera.push(['sbladra','🐶','Lucas te ladró',()=>false]);ALB.sanjuan.push(['anflow','🥤','El pasito del vasito rojo',()=>false],['nochesj','🌊','La Noche de San Juan',()=>false]);
 for(const m of MAPS)if(ALB[m])ALB[m].push(['cdor_'+m,'🌟','Coquí dorado escondido',()=>!!(hcq&&hcq.found&&hcq.m===m)]);
+/*mar5*/ALB.mar.push(['marfila','🦞','La fila de langostas',()=>cbSaid.eggmarfila],['marguacamayo','🐟','El pez loro guacamayo',()=>cbSaid.eggmarguacamayo],  ['marfarol','🌙','El bote del farol',()=>cbSaid.marfarol],['marsirena','⭐','¡La sirena de La Parguera!',()=>cbSaid.eggmarsirena]);// (mar5) the rare finds of Bajo el Mar (drawn icons in MARICO)
 const ALBN=Object.values(ALB).reduce((a,l)=>a+l.length,0)+2; // +1: the coquí dorado, +1: the temblor /*temblor:v1*/
 const albCount=()=>Object.keys(PG.alb).length;
 const MEDALS=[['trota','🗺️','Trotamundos','Juega los '+MAPS.length+' mapas',()=>MAPS.every(m=>PG.maps[m])],['noche','🌙','Nocturna','Aguanta hasta que salga la luna',()=>st==='play'&&nightW()>.6&&g26_dayStart],
@@ -9521,6 +9522,7 @@ function marFishN(n,sz){const k='N'+n+'|'+(sz||0)+'|'+marK;let c=marFB[k];if(!c)
 function marCor(n,sz,v){const k=n+'|'+sz+'|'+(v|0)+'|'+marK;let c=marCB[k];if(!c){c=marCB[k]=bakeCoral(n,sz,{res:Math.min(3,Math.max(1.5,marK)),v:v|0})}return c}
 // a fish at (px,py) facing dir, tail phase from t (each fish its own phase)
 function marF(n,px,py,dir,ph,sz,sc,tf){if(px<-80||px>W+80)return;if(marClr)py=marCY(px,py,(sz||30)*.4);
+  if(MARTRT[n])return marTrtF(n,px,py,dir,ph,sz,sc,tf);// (mar5) the turtles have their own drawing
   if(tf!==undefined&&tf<.98){const c=marFish(n,sz);x.save();x.translate(px,py);x.scale(tf,1);drawFish(x,c,0,0,dir,t/9+ph,sc);x.restore();return}// mid-turn: the body seen edge-on
   if(marCols.length){const s=(sz||30)*(sc||1),r=marCC(px,py,s*.5,s*.22);if(r[1]<.02)return;if(r[1]<1){const a0=x.globalAlpha;x.globalAlpha=a0*r[1];drawFish(x,marFish(n,sz),px,r[0],dir,t/9+ph,sc);x.globalAlpha=a0;return}py=r[0]}
   drawFish(x,marFish(n,sz),px,py,dir,t/9+ph,sc)}
@@ -9760,8 +9762,8 @@ function marMajua(cx,cy,n,rg,per,ph){if(cx+rg<-90||cx-rg>W+90)return;const a0=t/
 // ---- the frame
 function marBack(off){marFr++;marEggClr();marColsSet();marK=Math.min(3.5,cv.width/W);if(marK!==marKL){if(marKL){marPR=0;marPRF=0}marKL=marK}marOn={};marNW=nightW();marDW=duskV()*(1-marNW);marNav=nv_navidad();marRainA=rainA;
   const S=off*1.3;marDp=marDepth(S+W/2);marWarm();nlStart();marGC();
-  marWater();marSurface(off);marMoon(off);marLanchas(off);marShafts(off);marMoonShafts(off);marRain();
-  marFar(off);marTibDraw(off,0);marEggs('far');marMid(off);marTibDraw(off,1);marPassers(off);
+  marWater();marSurface(off);marMoon(off);marLanchas(off);marFarol(off);marShafts(off);marMoonShafts(off);marRain();
+  marFar(off);marTibDraw(off,0);marTibNight(off);marEggs('far');marMid(off);marTibDraw(off,1);marPassers(off);
   marStrip(off);marBubTrail();nlBackDone()}
 // ---- L0 the water column: one vertical gradient by depth (cached per depth step); the engine darkens it at night
 const marWG={},marWC={};
@@ -10118,11 +10120,11 @@ function marL_mangle(px,by){const vis=(a,b)=>px+b>-60&&px+a<W+60;
 // (now and then she swims up to breathe), a spotted eagle ray gliding over, and the DRNA manatee buoy on its chain
 function marL_yerba(px,by){const vis=(a,b)=>px+b>-60&&px+a<W+60;
   for(const[dx,v,w]of[[0,0,90],[96,1,70],[180,2,110],[300,0,80],[392,1,96],[500,2,80],[588,0,60]])if(vis(dx,dx+w))marSway(marGrass(v,w),px+dx,by+1,dx*.01,.04);
-  if(vis(60,140)){marPut(marUrchin(),px+86,by+1);marPut(marConch(),px+124,by+1)}
+  if(vis(60,140)){marPut(marUrchin(),px+106,by+1);/*mar5: moved, the lobster rock is at dx 42*/marPut(marConch(),px+124,by+1)}
   for(const[dx,s]of[[232,26],[300,22],[556,28]])if(vis(dx-20,dx+20))drawFish(x,marFish('estrella',s),px+dx,by+2,1,0);
   if(vis(380,500)){marPut(marUrchin(),px+398,by+1);marPut(marConch(),px+470,by+2)}
   // the green turtle: grazes near the floor, then swims up to breathe and comes back (a ~40 s cycle)
-  {const T=2400,u=(t%T)/T,up=u<.6?0:u<.75?(u-.6)/.15:u<.85?1:1-(u-.85)/.15,e=up*up*(3-2*up),tx=px+330+Math.sin(t/200)*40,ty=470-e*420,dir=Math.cos(t/200)>=0?1:-1;
+  {const T=2400,u=(t%T)/T,up=u<.6?0:u<.75?(u-.6)/.15:u<.85?1:1-(u-.85)/.15,e=up*up*(3-2*up),tx=px+330+Math.sin(t/200)*40,ty=450-e*400,dir=Math.cos(t/200)>=0?1:-1;
     if(tx>-80&&tx<W+80)marF('peje_blanco',tx,ty,dir,0,undefined,undefined,marTurnF(t/200))}
   marRay(1640,400,1.2,68)
   if(vis(590,630)){marDI(marBuoy('manati',476),px+610,14);marBuoyLit(px+610,'#fff4c0',0)}
@@ -10537,7 +10539,7 @@ const MAREGG={marmanati:'strip',marcarey:'strip',marleon:'strip',marchapin:'stri
 function marEggs(layer){if(!egg||!egg.k||!MAREGG[egg.k.id]||MAREGG[egg.k.id]!==layer)return;const g=egg,id=g.k.id,ex=g.x,ey=g.k.y;if(ex<-140||ex>W+140)return;
   if(id==='marmanati'){// the mother nose-down in the grass, the calf behind her flipper
     x.save();x.translate(ex,ey);x.rotate(.22);drawFish(x,marFish('manati',72),0,0,-1,t/50);x.restore();x.save();x.translate(ex+34,ey-14);x.rotate(.08);drawFish(x,marFish('manati',40),0,0,-1,t/40+1);x.restore()}
-  else if(id==='marcarey'){marPutC('barril',50,ex+20,MARBY+2,1);x.save();x.translate(ex-4,ey-6);x.rotate(.45);drawFish(x,marFish('carey',62),0,0,1,t/30);x.restore()}
+  else if(id==='marcarey'){marPutC('barril',50,ex+20,MARBY+2,1);x.save();x.translate(ex-4,ey-6);x.rotate(.45);marTrtDraw('carey',0,0,1,t/30,62);x.restore()}
   else if(id==='marleon'){const dir=Math.sin(g.t/90)>0?-1:1;marF('leon',ex,ey+Math.sin(g.t/40)*4,dir,0,44)}
   else if(id==='marchapin'){const nod=Math.sin(g.t/14)>.9?2:0;marF('chapin',ex,ey+nod+Math.sin(g.t/30)*2,-1,0,30)}
   else if(id==='marerizo'){if(Math.abs(ex-BX)<60&&!g.pf)g.pf=g.t;const inf=g.pf&&g.t-g.pf<60;marF(inf?'erizo_inflado':'erizo',ex,ey,-1,0,inf?44:34)}
@@ -10559,9 +10561,371 @@ function marEgMorenaDraw(tr){const g=egg;if(!g.tr)return;const u=g.t-(g.t0||0),o
   drawFish(x,marFish('morena_hoyo',44),tr.x+8-out*16,my,-1,t/14);x.restore()}
 function marMorenaPick(){const g=egg;if(!g||g.k.id!=='marmorena'||g.tr)return;for(const tr of trees)if(tr.x>BX+60&&tr.x<W+20&&(tr.mk==='coral'||tr.mk==='gorgonia'||tr.mk==='pared')){g.tr=tr;g.t0=g.t;return}}
 // ---- the reset roll: the rare games (1/25 tiger shark; the leatherback about 1/30, never two games in a row on this device)
+/*mar5:v1*/
+// ════ (mar5) the sea turtles, redrawn: peje blanco (green turtle) and carey (hawksbill), the two of Puerto Rico ════
+// Seen from the side and a little from above, swimming right: a domed carapace with its real plates (5 vertebrals down the
+// spine, 4 costals on each side, the marginals round a darker rim; the carey's rear marginals serrated), the cream edge of the
+// plastron under it, the head with its beak and a big eye, four flippers with their scale patches: the front ones long paddles.
+// Baked ONCE per species and size, as five small pictures: the body and the four flippers. At draw time the flippers are only
+// turned round their shoulders (the stroke: both front flippers sweep down and back together, then come up edge-on), so the
+// swim is smooth without a strip of frames, and nothing is made per frame (five drawImage calls under a transform).
+const MARTRT={
+  peje_blanco:{sz:66,pl0:'#957f48',pl1:'#5d4f2c',ray:'#e6cc7e',rayA:.34,dark:null,seam:'#eadba4',rim:'#4a3d22',rimA:'#5c4b2a',rimB:'#6c5a32',ol:'#2a2412',
+    skin:'#a9a77c',skinD:'#8b8a62',far:'#7f7e5a',tile:'#55522f',tseam:'#f1ead0',plas:'#f3e8c2',jaw:'#efe6c4',beak:'#5a4a2a',iris:'#6a5428',hk:0},
+  carey:{sz:62,pl0:'#d0903e',pl1:'#83431a',ray:'#f4c66a',rayA:.4,dark:'#3e1c0a',seam:'#f2d49a',rim:'#4a220e',rimA:'#a85a1e',rimB:'#c4782c',ol:'#2e160a',
+    skin:'#cfae78',skinD:'#a98a58',far:'#9a7c50',tile:'#5e3618',tseam:'#f6e6c4',plas:'#f5e2b2',jaw:'#f3e4c0',beak:'#4a2a12',iris:'#7a5226',hk:1}};
+const marTC={};
+// one baked part: w×h units, origin (ox,oy), at R device px per unit
+function marTrtC(w,h,ox,oy,R,fn){const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w*R));c.height=Math.max(1,Math.ceil(h*R));const g=c.getContext('2d');
+  g.setTransform(R,0,0,R,ox*R,oy*R);g.lineJoin='round';g.lineCap='round';const px=x;x=g;try{fn(g)}finally{x=px}c.w=w;c.h=h;c.ox=ox;c.oy=oy;return c}
+// little helpers (bake time only)
+function marTP(pts){x.beginPath();for(let i=0;i<pts.length;i++){const p=pts[i];i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.closePath()}
+const marTH=v=>{v=Math.sin(v*127.1+.7)*43758.5453;return v-Math.floor(v)};
+// scale patches inside the current clip: irregular polygons in rows along (x0..x1), sizes from big (top row) to small
+function marTScales(x0,x1,y0,y1,s,dark,seam,al,seed){for(let r=0,yy=y0;yy<y1;r++){const sz=s*(1-r*.12);if(sz<1.2)break;
+  for(let k=0,xx=x0+(r%2)*sz*.5;xx<x1;k++,xx+=sz){const cx=xx+sz*.5,cy=yy+sz*.45;x.beginPath();for(let j=0;j<6;j++){const a=j/6*6.2832+marTH(seed+r*7+k)*.5,rr=sz*(.48+marTH(seed+r*13+k*3+j)*.08);
+      j?x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.86):x.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.86)}x.closePath();
+    x.globalAlpha=al*(.7+marTH(seed+k*5+r)*.5);x.fillStyle=dark;x.fill();x.globalAlpha=.6;x.strokeStyle=seam;x.lineWidth=.45;x.stroke();x.globalAlpha=1}
+  yy+=sz*.84}}
+// a front flipper, pointing back (-x) from its shoulder at (0,0): the thick leading edge on top, a claw, the pale trailing rim
+function marTFlip(o,far,L){const s=L/47;x.save();x.scale(s,s);
+  const p=()=>{x.beginPath();x.moveTo(3,-2.6);x.bezierCurveTo(-4,-5.8,-16,-7.8,-28,-7.2);x.bezierCurveTo(-38,-6.6,-45,-4.6,-47,-2.2);x.bezierCurveTo(-47.8,-.9,-46.8,.3,-45,.3);
+    x.bezierCurveTo(-36,1.2,-26,2.8,-16,4.8);x.bezierCurveTo(-8,6.4,-2,6.2,3,3.6);x.closePath()};
+  p();x.fillStyle=far?o.far:o.skin;x.fill();
+  x.save();p();x.clip();
+  if(!far){x.fillStyle=o.jaw;x.globalAlpha=.55;x.beginPath();x.moveTo(-46,.6);x.bezierCurveTo(-36,1.6,-26,3.2,-16,5.2);x.bezierCurveTo(-8,6.8,-2,6.6,3,4.2);x.lineTo(3,8);x.lineTo(-48,8);x.closePath();x.fill();x.globalAlpha=1}
+  marTScales(-46,4,-8.6,5,far?4.4:4.8,o.tile,o.tseam,far?.3:.5,far?31:11);
+  x.fillStyle='rgba(255,255,255,'+(far?.08:.18)+')';x.beginPath();x.moveTo(2,-2.4);x.bezierCurveTo(-6,-5.4,-18,-7,-30,-6.4);x.bezierCurveTo(-18,-5.4,-6,-3.6,2,-.6);x.closePath();x.fill();x.restore();
+  x.strokeStyle=o.ol;x.lineWidth=far?.9:1.1;p();x.stroke();
+  if(!far){x.strokeStyle=o.skinD;x.lineWidth=1.3;x.beginPath();x.moveTo(1,-2.2);x.bezierCurveTo(-6,-5,-17,-6.8,-28,-6.4);x.stroke();
+    x.fillStyle=o.ol;x.beginPath();x.moveTo(-13,-6.6);x.lineTo(-16.6,-8.6);x.lineTo(-15.6,-6.2);x.closePath();x.fill();
+    if(o.hk){x.beginPath();x.moveTo(-21,-7);x.lineTo(-24.4,-8.8);x.lineTo(-23.4,-6.6);x.closePath();x.fill()}}
+  x.restore()}
+// a rear flipper (short rounded paddle) pointing back from (0,0)
+function marTRear(o,far){const p=()=>{x.beginPath();x.moveTo(2,-2.4);x.bezierCurveTo(-4,-4.4,-10,-5,-15,-3.6);x.bezierCurveTo(-18.4,-2.4,-19,1,-16,2.8);x.bezierCurveTo(-11,4.8,-4,4.4,2,3);x.closePath()};
+  p();x.fillStyle=far?o.far:o.skin;x.fill();x.save();p();x.clip();marTScales(-19,3,-5,4,3.4,o.tile,o.tseam,far?.3:.5,far?41:23);x.restore();x.strokeStyle=o.ol;x.lineWidth=.9;p();x.stroke()}
+// the body: tail, neck, plastron edge, the carapace (rim and marginals, then every plate clipped to its own shape), the head
+function marTBody(n,o){
+  const CX=-2,CY=-6.4,RX=32,RY=13.8,f=xx=>Math.sqrt(Math.max(0,1-((xx-CX)/RX)*((xx-CX)/RX))),ell=(xx,s)=>CY+s*RY*f(xx);
+  const OX=-2,OY=-4.4,ORX=36,ORY=17.4;
+  // tail and neck (behind the shell's front edge)
+  x.fillStyle=o.skinD;x.beginPath();x.moveTo(-34,1);x.quadraticCurveTo(-44,3.4,-47,7);x.quadraticCurveTo(-40,7.4,-33,5.4);x.closePath();x.fill();x.strokeStyle=o.ol;x.lineWidth=.8;x.stroke();
+  const nk=()=>{x.beginPath();x.moveTo(22,-3);x.bezierCurveTo(28,-6.4,34,-7,40,-5.6);x.lineTo(42,6.4);x.bezierCurveTo(35,8.6,28,9,21,7.6);x.closePath()};
+  nk();x.fillStyle=o.skin;x.fill();x.save();nk();x.clip();marTScales(24,44,-7,1,3.2,o.tile,o.tseam,.42,5);x.fillStyle=o.jaw;x.globalAlpha=.7;x.beginPath();marE(33,8,12,3.6);x.fill();x.globalAlpha=1;
+  x.strokeStyle=o.skinD;x.lineWidth=.6;for(let k=0;k<3;k++){x.beginPath();x.moveTo(26+k*4,4.6);x.quadraticCurveTo(28+k*4,6.6,27+k*4,8.4);x.stroke()}x.restore();nk();x.strokeStyle=o.ol;x.lineWidth=.9;x.stroke();
+  // the plastron's cream edge, just showing under the rim (more toward the front)
+  x.fillStyle=o.plas;x.beginPath();marE(3,-3.2,33,17.8);x.fill();x.strokeStyle=o.ol;x.lineWidth=.8;x.stroke();
+  x.strokeStyle='rgba(120,100,60,.35)';x.lineWidth=.6;for(const xx of[-14,-2,10,20]){x.beginPath();x.moveTo(xx,11);x.lineTo(xx+1,14.4);x.stroke()}
+  // the rim with its marginal plates (alternating tones), serrated at the rear for the carey
+  x.fillStyle=o.rim;x.beginPath();marE(OX,OY,ORX,ORY);x.fill();
+  const NM=26;for(let i=0;i<NM;i++){const a0=i/NM*6.2832,a1=(i+1)/NM*6.2832,P=(a,r)=>r?[OX+ORX*Math.cos(a),OY+ORY*Math.sin(a)]:[CX+RX*Math.cos(a),CY+RY*Math.sin(a)];
+    marTP([P(a0,0),P(a1,0),P(a1,1),P(a0,1)]);x.fillStyle=i%2?o.rimA:o.rimB;x.fill();x.strokeStyle=o.seam;x.globalAlpha=.55;x.lineWidth=.5;x.stroke();x.globalAlpha=1}
+  if(o.hk)for(let i=0;i<5;i++){const a=Math.PI*(.86+i*.07),px=OX+ORX*Math.cos(a),py=OY+ORY*Math.sin(a),nx=Math.cos(a),ny=Math.sin(a)*.6;// the carey's serrated rear marginals
+    x.fillStyle=i%2?o.rimA:o.rimB;x.beginPath();x.moveTo(px+ny*2.6,py-nx*2.6);x.lineTo(px+nx*3-ny*1.4,py+ny*2.4+nx*1.2);x.lineTo(px-ny*2.4,py+nx*2.4);x.closePath();x.fill();x.strokeStyle=o.ol;x.lineWidth=.6;x.stroke()}
+  // the plates on top: vertebrals down the spine, costals each side (their seams meet the vertebrals' side points)
+  const XS=[-29,-17.4,-6,5,16,25.6],yS=xx=>CY-RY*.3*f(xx),yT=(xx,d)=>yS(xx)-4*f(xx)-.6-d,yB=(xx,d)=>yS(xx)+5.4*f(xx)+.6+d;
+  const NB=[],NT=[];for(let i=0;i<5;i++){const a=XS[i],b=XS[i+1],m=(a+b)/2;NB.push([a,yB(a,0)],[m,yB(m,1.7)]);NT.push([a,yT(a,0)],[m,yT(m,1.3)])}NB.push([XS[5],yB(XS[5],0)]);NT.push([XS[5],yT(XS[5],0)]);
+  const inner=()=>{x.beginPath();marE(CX,CY,RX,RY)};
+  // a plate: base gradient, the growth rays from its growth point, a soft highlight, the seams (all inside its own clip)
+  const plate=(clipFn,gx,gy,a0,a1,R,top,bot)=>{x.save();inner();x.clip();clipFn();x.clip();
+    const g=x.createLinearGradient(0,top,0,bot);g.addColorStop(0,o.pl0);g.addColorStop(1,o.pl1);x.fillStyle=g;x.fillRect(-60,-40,130,70);
+    for(let k=0;k<9;k++){const u=a0+(a1-a0)*(k+.5)/9,w=(a1-a0)/9*.36;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+Math.cos(u-w)*R,gy+Math.sin(u-w)*R);
+      x.quadraticCurveTo(gx+Math.cos(u)*R*1.08,gy+Math.sin(u)*R*1.08,gx+Math.cos(u+w)*R,gy+Math.sin(u+w)*R);x.closePath();
+      x.globalAlpha=o.rayA*(.7+marTH(gx+k)*.5);x.fillStyle=(o.dark&&k%3===1)?o.dark:o.ray;x.fill()}x.globalAlpha=1;
+    const h=x.createRadialGradient(gx,gy,0,gx,gy,R*.55);h.addColorStop(0,'rgba(255,246,210,.42)');h.addColorStop(1,'rgba(255,246,210,0)');x.fillStyle=h;x.fillRect(gx-R,gy-R,R*2,R*2);
+    clipFn();x.strokeStyle=o.seam;x.lineWidth=1.3;x.stroke();x.restore()};
+  inner();x.fillStyle=o.pl1;x.fill();
+  const ext=(p,q,yy)=>{const dx=q[0]-p[0],dy=q[1]-p[1],k=(yy-p[1])/dy;return[p[0]+dx*k,yy]};
+  // near costals (below the spine), indices of their seam apexes in NB
+  const CS=[null,3,5,7,null];
+  for(let k=0;k<4;k++){const ia=CS[k]===null?0:CS[k],ib=CS[k+1]===null?NB.length-1:CS[k+1],pts=[];
+    if(CS[k]===null)pts.push([-60,NB[0][1]]);for(let i=ia;i<=ib;i++)pts.push(NB[i]);if(CS[k+1]===null)pts.push([60,NB[ib][1]]);
+    const sb=CS[k+1]===null?[60,40]:ext(NB[ib],[NB[ib][0]-2.2,ell(NB[ib][0]-2.2,1)],40),sa=CS[k]===null?[-60,40]:ext(NB[ia],[NB[ia][0]-2.2,ell(NB[ia][0]-2.2,1)],40);pts.push(sb,sa);
+    const gx=(k===0?-24:NB[ia][0])+1.6,gy=(k===0?NB[1][1]:NB[ia][1])+1.4;plate(()=>marTP(pts),gx,gy,Math.PI*.04,Math.PI*.96,22,-14,8)}
+  // far costals (above the spine): narrower, foreshortened
+  for(let k=0;k<4;k++){const ia=CS[k]===null?0:CS[k],ib=CS[k+1]===null?NT.length-1:CS[k+1],pts=[];
+    if(CS[k]===null)pts.push([-60,NT[0][1]]);for(let i=ia;i<=ib;i++)pts.push(NT[i]);if(CS[k+1]===null)pts.push([60,NT[ib][1]]);
+    const sb=CS[k+1]===null?[60,-40]:ext(NT[ib],[NT[ib][0]-1.2,ell(NT[ib][0]-1.2,-1)],-40),sa=CS[k]===null?[-60,-40]:ext(NT[ia],[NT[ia][0]-1.2,ell(NT[ia][0]-1.2,-1)],-40);pts.push(sb,sa);
+    const gx=(k===0?-24:NT[ia][0])+1.4,gy=(k===0?NT[1][1]:NT[ia][1])-.8;plate(()=>marTP(pts),gx,gy,Math.PI*1.06,Math.PI*1.94,12,-22,-10)}
+  // vertebrals (hexagons along the spine)
+  for(let i=0;i<5;i++){const pts=[NT[i*2],NT[i*2+1],NT[i*2+2],NB[i*2+2],NB[i*2+1],NB[i*2]],gx=XS[i]+2.4,gy=yS(XS[i]+2.4);plate(()=>marTP(pts),gx,gy,-Math.PI*.42,Math.PI*.42,13,-18,-4)}
+  // the dome: a little shade low on the near side, the gloss across the top
+  x.save();inner();x.clip();const sh=x.createLinearGradient(0,-20,0,8);sh.addColorStop(0,'rgba(255,255,240,0)');sh.addColorStop(.55,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(20,14,0,.28)');x.fillStyle=sh;x.fillRect(-40,-22,80,32);x.restore();
+  x.fillStyle='rgba(255,255,255,.38)';x.beginPath();x.moveTo(20,-15);x.bezierCurveTo(12,-19.4,-2,-21.2,-16,-19.4);x.bezierCurveTo(-4,-18.6,8,-17.4,20,-13.4);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();marE(9,-17,3.4,1,-.15);x.fill();
+  x.strokeStyle=o.ol;x.lineWidth=.8;inner();x.stroke();x.lineWidth=1.3;x.beginPath();marE(OX,OY,ORX,ORY);x.stroke();
+  // the head: rounded (peje blanco) or long with the hooked "hawk" beak (carey); big plates on top, the cream jaw, the eye
+  const hd=o.hk?()=>{x.beginPath();x.moveTo(37,-4.6);x.bezierCurveTo(41,-9.4,50,-10.4,56,-8);x.bezierCurveTo(60,-6.4,62.6,-3,62.4,.4);x.bezierCurveTo(62.2,2.6,61,4.4,59.6,5.4);
+      x.bezierCurveTo(54,7.2,45,7.6,37,6.8);x.closePath()}:()=>{x.beginPath();x.moveTo(37,-4.6);x.bezierCurveTo(40,-9.6,48,-10.6,53.6,-8.2);x.bezierCurveTo(58,-6.4,60,-2.6,59.6,.8);
+      x.bezierCurveTo(59.2,3.8,57,5.8,53.4,6.4);x.bezierCurveTo(48,7.4,42,7.6,37,6.8);x.closePath()};
+  hd();x.fillStyle=o.skin;x.fill();x.save();hd();x.clip();
+  x.fillStyle=o.jaw;x.beginPath();marE(50,7.6,14,4.4);x.fill();// the pale jaw and throat
+  // the big head plates (prefrontals, frontal, the scales behind the eye)
+  const HP=o.hk?[[[52,-9.6],[58.6,-7],[57,-3.6],[51,-5]],[[45,-9.8],[52,-9.6],[51,-5],[45.4,-5.8]],[[38.6,-6],[45,-9.8],[45.4,-5.8],[41,-1.4],[37.6,-1.8]],[[41,-1.4],[45.4,-5.8],[46.4,-.2],[43,2.6]]]
+    :[[[50,-9.4],[56,-6.6],[54.6,-3.4],[49.4,-4.8]],[[43.4,-9.8],[50,-9.4],[49.4,-4.8],[44,-5.4]],[[38.6,-6],[43.4,-9.8],[44,-5.4],[40.6,-1.2],[37.6,-1.6]],[[40.6,-1.2],[44,-5.4],[45.4,.2],[42.4,2.6]]];
+  for(const q of HP){marTP(q);x.fillStyle=o.tile;x.globalAlpha=.55;x.fill();x.globalAlpha=.9;x.strokeStyle=o.tseam;x.lineWidth=.6;x.stroke();x.globalAlpha=1}
+  x.fillStyle='rgba(255,255,255,.22)';x.beginPath();marE(48,-8,7,1.6,-.1);x.fill();x.restore();
+  hd();x.strokeStyle=o.ol;x.lineWidth=1;x.stroke();
+  // the beak: a darker horny edge with the mouth line turning up a little at the end (a soft smile)
+  if(o.hk){x.fillStyle=o.beak;x.beginPath();x.moveTo(62.4,.2);x.bezierCurveTo(63.4,2.4,62.6,4.8,60.6,6.6);x.bezierCurveTo(60.2,5,59.6,3.8,58.4,3);x.bezierCurveTo(60.4,2.6,61.8,1.6,62.4,.2);x.closePath();x.fill()}
+  else{x.fillStyle=o.beak;x.beginPath();x.moveTo(59.6,.6);x.bezierCurveTo(60,2.4,59.4,4,58,5);x.bezierCurveTo(57.6,4,57.2,3.2,56.4,2.8);x.bezierCurveTo(58,2.4,59,1.6,59.6,.6);x.closePath();x.fill()}
+  x.strokeStyle=o.ol;x.lineWidth=.8;x.beginPath();x.moveTo(o.hk?60:57.6,3.2);x.bezierCurveTo(54,4.6,49.6,4.6,46.6,3.4);x.quadraticCurveTo(45.6,2.8,45.4,2);x.stroke();
+  x.fillStyle=o.ol;x.beginPath();marE(o.hk?58.6:56.4,-2.4,.6,.45);x.fill();// the nostril
+  // the eye: dark, round, a warm iris ring, two catch-lights; a soft lid line above
+  const ex=48.4,ey=-2;x.fillStyle=o.iris;x.beginPath();marE(ex,ey,2.9,3.1);x.fill();x.fillStyle='#14100a';x.beginPath();marE(ex+.3,ey,2.2,2.5);x.fill();
+  x.fillStyle='#ffffff';x.beginPath();marE(ex-.6,ey-1,.95,1);x.fill();x.globalAlpha=.7;x.beginPath();marE(ex+1,ey+1.1,.45,.45);x.fill();x.globalAlpha=1;
+  x.strokeStyle=o.skinD;x.lineWidth=.9;x.beginPath();x.arc(ex+.2,ey+.4,4,-2.7,-.5);x.stroke()}
+// the five parts of one turtle at size sz (px, nose to tail) for this screen
+function marTrt(n,sz){const o=MARTRT[n];sz=sz||o.sz;const k=n+'|'+sz+'|'+marK;let P=marTC[k];if(P)return P;const R=Math.max(1.5,Math.min(3.5,marK))*sz/100;
+  P=marTC[k]={u:sz/100,b:marTrtC(116,46,52,28,R,()=>marTBody(n,o)),nf:marTrtC(56,20,50,10,R,()=>marTFlip(o,0,47)),ff:marTrtC(52,18,46,9,R,()=>marTFlip(o,1,42)),
+    nr:marTrtC(24,12,21,6,R,()=>marTRear(o,0)),fr:marTrtC(24,12,21,6,R,()=>marTRear(o,1))};return P}
+// a part turned round its pivot (pvx,pvy) by ang, squashed across by sy (a flipper seen edge-on)
+function marTPart(c,pvx,pvy,ang,sy){x.save();x.translate(pvx,pvy);x.rotate(ang);if(sy!==1)x.scale(1,sy);x.drawImage(c,-c.ox,-c.oy,c.w,c.h);x.restore()}
+// draw: (px,py) the shell's centre, dir ±1, a = the stroke phase (radians), sc an extra scale, tf the turn foreshortening (0..1)
+function marTrtDraw(n,px,py,dir,a,sz,sc,tf){const P=marTrt(n,sz),u=P.u*(sc||1),s=Math.sin(a),cs=Math.cos(a),fe=1-.24*Math.max(0,cs);
+  x.save();x.translate(px,py-cs*.9*u);x.scale(dir*(tf===undefined?1:tf)*u,u);x.rotate(.025*s);
+  marTPart(P.ff,15,-13,.3+.26*s,fe);marTPart(P.fr,-27,-5,.26+.1*Math.sin(a+2),1);
+  x.drawImage(P.b,-P.b.ox,-P.b.oy,P.b.w,P.b.h);
+  marTPart(P.nr,-25,7,-.36+.12*Math.sin(a+2),1);marTPart(P.nf,22,6.4,-.62+.36*s,fe);x.restore()}
+// the game's fish call for a turtle: the same arguments as marF; a slow, gentle stroke (~2.5 s) instead of the fish's tail beat
+function marTrtF(n,px,py,dir,ph,sz,sc,tf){if(px<-90||px>W+90)return;marTrtDraw(n,px,py,dir,t/24+ph*2.1,sz,sc,tf)}
+// ════ (mar5) new life on the sand flats, the night boat, the night sharks, the Escape, the sirena ════
+// Everything static is a sprite baked once (marSpr); per frame only drawImage, transforms and a few plain strokes (no arrays,
+// no objects, no gradients made while drawing). All of it sits behind the play layer: on the sand, at the surface, or far.
+// ---- the spiny lobster (langosta común, Panulirus argus), side view facing right, feet on y 0; f = the leg step (0/1)
+function marLobSpr(f){return marSpr('m5lob'+f,50,22,26,17,()=>{const C='#b8602c',D='#8a3e1a',L='#e8a868',SP='#f6dc8c';
+  // far legs (darker), then the tail fan, the abdomen, the carapace, near legs
+  x.strokeStyle='#9a5a2a';x.lineWidth=1;for(let k=0;k<4;k++){const lx=2+k*2.8,sw=(k+f)%2?1.2:-1.2;x.beginPath();x.moveTo(lx,-4);x.lineTo(lx+1.6+sw,-2);x.lineTo(lx+.6+sw*1.4,0);x.stroke()}
+  x.fillStyle=D;x.beginPath();x.moveTo(-15,-6);x.lineTo(-21,-10.4);x.quadraticCurveTo(-23,-6,-21.4,-1.6);x.closePath();x.fill();
+  x.fillStyle='#c87a3e';x.beginPath();x.moveTo(-15,-6);x.lineTo(-20,-8.6);x.quadraticCurveTo(-21.2,-6,-20,-3.4);x.closePath();x.fill();
+  x.strokeStyle=D;x.lineWidth=.5;x.beginPath();x.moveTo(-15.4,-6);x.lineTo(-20.6,-7.4);x.moveTo(-15.4,-6);x.lineTo(-20.6,-4.6);x.stroke();
+  const ab=()=>{x.beginPath();x.moveTo(1,-9);x.bezierCurveTo(-5,-9.6,-11,-9,-15.4,-7.6);x.quadraticCurveTo(-16.6,-6,-15.4,-4.2);x.bezierCurveTo(-10,-3.2,-4,-3,1,-3.4);x.closePath()};
+  ab();x.fillStyle=C;x.fill();x.save();ab();x.clip();x.fillStyle=D;x.fillRect(-17,-10,19,2.4);x.strokeStyle=D;x.lineWidth=.7;for(let k=0;k<5;k++){x.beginPath();x.moveTo(-1.6-k*3,-9.6);x.quadraticCurveTo(-2.6-k*3,-6,-1.6-k*3,-3);x.stroke()}
+  x.fillStyle=SP;for(const[a,b,r]of[[-5,-6.4,1.1],[-9,-6.2,.9],[-12.4,-6,.7],[-2.4,-5.2,.6]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}x.restore();ab();x.strokeStyle='#5a2a10';x.lineWidth=.6;x.stroke();
+  const ca=()=>{x.beginPath();x.moveTo(0,-9.4);x.bezierCurveTo(5,-11,10,-11,13.4,-9);x.quadraticCurveTo(15,-6.8,13.6,-4.4);x.bezierCurveTo(9,-3,4,-2.8,0,-3.2);x.closePath()};
+  ca();x.fillStyle=C;x.fill();x.save();ca();x.clip();x.fillStyle=D;x.beginPath();marE(6,-11,10,3.4);x.fill();x.fillStyle=L;for(const[a,b]of[[3,-7.6],[6,-8.4],[9,-8],[4.6,-5.6],[8,-5.8],[11,-6.6]]){x.beginPath();x.moveTo(a-.7,b+.6);x.lineTo(a,b-.9);x.lineTo(a+.7,b+.6);x.fill()}
+  x.fillStyle='rgba(255,255,255,.18)';x.beginPath();marE(7,-9.4,6,1);x.fill();x.restore();ca();x.strokeStyle='#5a2a10';x.lineWidth=.6;x.stroke();
+  // the two horns over the eyes, the eye, the thick spiny antenna bases, the small forked antennules
+  x.fillStyle=L;for(const d of[0,1.4]){x.beginPath();x.moveTo(12-d,-9.6);x.lineTo(16.4-d,-13.4);x.lineTo(13.4-d,-8.6);x.closePath();x.fill()}
+  x.fillStyle='#1a120c';x.beginPath();x.arc(13,-7.8,1.2,0,7);x.fill();x.fillStyle='#fff';x.fillRect(12.5,-8.4,.5,.5);
+  x.strokeStyle='#9a4a1e';x.lineWidth=2.2;x.beginPath();x.moveTo(13,-6.6);x.lineTo(20,-9.6);x.stroke();x.strokeStyle=L;x.lineWidth=1.2;x.beginPath();x.moveTo(13.4,-6.8);x.lineTo(20,-9.6);x.stroke();
+  x.strokeStyle='#e8c890';x.lineWidth=.6;x.beginPath();x.moveTo(14,-5);x.lineTo(19,-4.4);x.lineTo(22,-5.2);x.moveTo(19,-4.4);x.lineTo(22,-3.4);x.stroke();
+  // near legs: banded orange and cream
+  for(let k=0;k<5;k++){const lx=1+k*2.8,sw=(k+f)%2?-1.4:1.4;x.strokeStyle='#e89a4a';x.lineWidth=1.1;x.beginPath();x.moveTo(lx,-3.4);x.lineTo(lx+2+sw,-1.8);x.lineTo(lx+1+sw*1.5,0);x.stroke();
+    x.strokeStyle='#f6dca8';x.lineWidth=.5;x.beginPath();x.moveTo(lx+1.6+sw,-2.2);x.lineTo(lx+2.2+sw,-1.4);x.stroke()}})}
+// the long antennae (live, they wave): from the base tip (bx,by), dir ±1 = where the lobster faces; two whips
+function marLobAnt(bx,by,dir,s,ph,a0){for(let k=0;k<2;k++){const a=a0+k*.32+Math.sin(t/46+ph+k*1.7)*.12,L=(30-k*4)*s,ex=bx+dir*Math.cos(a)*L,ey=by-Math.sin(a)*L,cx=bx+dir*Math.cos(a-.35)*L*.55,cy=by-Math.sin(a-.35)*L*.55;
+  x.strokeStyle=k?'#a85a2a':'#c8743a';x.lineWidth=(k?1:1.25)*s;x.beginPath();x.moveTo(bx,by);x.quadraticCurveTo(cx,cy,ex,ey);x.stroke()}}
+// one whole lobster at (px,py) (feet), facing dir, scale s, walking (leg frame from t) or standing
+function marLob(px,py,dir,s,walk,ph,a0){const c=marLobSpr(walk?((t/9+ph)|0)%2:0);x.save();x.translate(px,py);x.scale(dir*s,s);x.drawImage(c,-c.ox,-c.oy,c.w,c.h);x.restore();
+  marLobAnt(px+dir*20*s,py-9.6*s,dir,s,ph,a0===undefined?.5:a0)}
+// ---- the reef rock at the start of the seagrass (strip 1122): coral rubble grown over with coralline, algae and a small sponge,
+// lobsters peeking out of the crevice at its foot, a spotted moray in the hole on its right side, a purple sea fan on top with a
+// seahorse holding on. Back (dark inside the holes) -> the lobsters and the moray -> the rock (holes cut through) -> the fan.
+const MAR5R=1122;
+function marRockPath(){x.beginPath();x.moveTo(-34,1);x.bezierCurveTo(-36,-10,-30,-24,-16,-30);x.bezierCurveTo(-4,-35,12,-34,22,-27);x.bezierCurveTo(31,-21,35,-10,34,1);x.closePath()}
+function marRockBack(){return marSpr('m5rb',90,48,45,40,()=>{x.fillStyle='#d8c896';x.beginPath();x.moveTo(-44,3);x.quadraticCurveTo(0,-7,44,3);x.closePath();x.fill();
+  x.save();marRockPath();x.clip();x.fillStyle='#15131a';x.beginPath();marE(-31,-6,13,7.4);marE(30,-15,8,6.4);x.fill();x.fillStyle='#2a2630';x.beginPath();marE(-27,-8.4,7,3);marE(27,-17,3.6,2.4);x.fill();x.restore()})}
+function marRockFront(){return marSpr('m5rf',84,46,42,40,()=>{marRockPath();x.fillStyle='#7c7266';x.fill();
+  x.save();marRockPath();x.clip();
+  x.fillStyle='#958a7c';x.beginPath();marE(-6,-27,20,6,-.1);x.fill();x.fillStyle='#6a6056';x.beginPath();marE(8,-4,26,6);x.fill();
+  x.fillStyle='#5e554c';for(const[a,b,r]of[[-12,-14,1.6],[4,-20,1.3],[14,-12,1.8],[-2,-8,1.2],[20,-22,1],[-20,-20,1.1],[8,-28,.9]]){x.beginPath();marE(a,b,r,r*.8);x.fill()}// pits
+  x.fillStyle='#d98aa0';for(const[a,b,rx,ry]of[[-18,-25,5,2.4],[12,-26,6,2.2],[22,-8,4,2.6],[-6,-4,5,2]]){x.beginPath();marE(a,b,rx,ry);x.fill()}// coralline crust
+  x.fillStyle='#ecaabb';for(const[a,b]of[[-19,-25.6],[11,-26.6],[21,-8.6]]){x.beginPath();marE(a,b,2,.8);x.fill()}
+  x.fillStyle='#e8892a';x.beginPath();marE(-2,-16,4.4,3.4);x.fill();x.fillStyle='#f6b05a';x.beginPath();marE(-3,-17.4,2,1.2);x.fill();x.fillStyle='#a8561a';for(const[a,b]of[[-1,-15],[1,-17],[-3.4,-14.6]]){x.beginPath();x.arc(a,b,.6,0,7);x.fill()}// orange sponge
+  x.fillStyle='rgba(255,255,255,.16)';x.beginPath();marE(-10,-29,12,2.2,-.15);x.fill();x.restore();
+  // the holes: cut through (the dark back shows), with a lighter lip round them
+  x.save();x.globalCompositeOperation='destination-out';x.beginPath();marE(-31,-6,12,6.6);marE(30,-15,7,5.6);x.fill();x.restore();
+  x.strokeStyle='#9a8f80';x.lineWidth=1.4;x.beginPath();x.ellipse(-31,-6,12,6.6,0,-1.9,-.1);x.stroke();x.beginPath();x.ellipse(30,-15,7,5.6,0,Math.PI+.3,Math.PI*2-.6);x.stroke();
+  x.strokeStyle='#4e463e';x.lineWidth=1.1;marRockPath();x.save();x.clip();x.lineWidth=2;x.strokeStyle='#5a5148';x.stroke();x.restore();
+  // green algae tufts and a feather duster on the top
+  x.strokeStyle='#5a9a3a';x.lineWidth=1.2;for(const[a,b]of[[-24,-22],[-21,-24],[16,-24],[19,-22.6]]){x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a-1,b-4,a+1,b-6);x.stroke()}
+  x.strokeStyle='#c87aa8';x.lineWidth=.6;for(let k=0;k<7;k++){const a=-2.4+k*.4;x.beginPath();x.moveTo(-8,-31.6);x.lineTo(-8+Math.cos(a)*4.4,-31.6+Math.sin(a)*4.4);x.stroke()}x.fillStyle='#8a5a3a';x.fillRect(-8.6,-31.8,1.2,2)})}
+// the purple sea fan (abanico, Gorgonia) on the rock, with a longsnout seahorse holding its stalk; the whole fan sways a little
+function marRockFan(){return marSpr('m5fan',44,46,20,44,()=>{x.strokeStyle='#7a3a8a';x.lineCap='round';
+  const net=()=>{x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-18,-6,-20,-30,-6,-40);x.bezierCurveTo(4,-45,18,-36,18,-22);x.bezierCurveTo(18,-10,10,-3,0,0);x.closePath()};
+  x.fillStyle='rgba(170,96,196,.5)';net();x.fill();x.save();net();x.clip();x.strokeStyle='rgba(120,60,150,.55)';x.lineWidth=.45;for(let k=-46;k<30;k+=3.2){x.beginPath();x.moveTo(k,0);x.lineTo(k+34,-46);x.moveTo(k+10,0);x.lineTo(k-20,-46);x.stroke()}x.restore();
+  x.strokeStyle='#8a4a9a';x.lineWidth=1.8;x.beginPath();x.moveTo(0,0);x.lineTo(0,-6);x.stroke();x.lineWidth=1.1;
+  for(const[a,b,c2,d]of[[0,-6,-12,-30],[0,-6,-3,-38],[0,-6,8,-36],[0,-6,15,-20],[-5,-16,-14,-18],[4,-18,14,-30],[-2,-24,-8,-38]]){x.beginPath();x.moveTo(a,b);x.quadraticCurveTo((a+c2)/2+2,(b+d)/2,c2,d);x.stroke()}
+  x.strokeStyle='#b878c8';x.lineWidth=.9;net();x.stroke();
+  // the seahorse: tail curled round the stalk, the arched body facing right, the snout, a little crown; yellow with brown speckles
+  x.save();x.translate(4,-8);x.fillStyle='#f0b83a';
+  x.beginPath();x.moveTo(-1,-14);x.quadraticCurveTo(3,-17,6,-14);x.lineTo(11,-13.4);x.lineTo(11,-11.6);x.lineTo(6,-11.6);x.quadraticCurveTo(7,-8,4.6,-6.4);x.quadraticCurveTo(7.4,-2,5.6,2);x.quadraticCurveTo(4,4.6,1,4);x.quadraticCurveTo(-.6,1,.6,-2);x.quadraticCurveTo(-1.6,-6,.4,-8);x.quadraticCurveTo(-2.4,-11,-1,-14);x.closePath();x.fill();
+  x.strokeStyle='#f0b83a';x.lineWidth=2;x.beginPath();x.moveTo(1.6,3.6);x.quadraticCurveTo(-.6,7,-3.4,6.4);x.stroke();x.lineWidth=1.3;x.beginPath();x.arc(-4.2,4.6,1.8,.4,4.4);x.stroke();
+  x.fillStyle='#d8902a';x.beginPath();x.moveTo(-1,-14);x.lineTo(0,-17);x.lineTo(1.6,-14.6);x.fill();x.fillStyle='#fbe08a';for(let k=0;k<4;k++)x.fillRect(4.2-k*.2,-5+k*2,2.4-k*.3,.6);
+  x.fillStyle='#8a5a1a';for(const[a,b]of[[2,-10],[3.6,-3],[1.4,0],[2.6,-12.4]]){x.beginPath();x.arc(a,b,.45,0,7);x.fill()}x.fillStyle='#1a1a1a';x.beginPath();x.arc(4.6,-13.4,.8,0,7);x.fill();
+  x.fillStyle='#f0c860';x.beginPath();x.moveTo(.6,-4);x.quadraticCurveTo(-2.4,-3,-1.2,0);x.closePath();x.fill();x.restore()})}
+// the spotted moray (morena pintada): cream with dark spots, the head and a bit of body, facing right; m = mouth open
+function marMorSpr(m){return marSpr('m5mor'+m,52,16,40,8,()=>{const b=()=>{x.beginPath();x.moveTo(-38,-3.6);x.quadraticCurveTo(-10,-5.4,2,-5);x.bezierCurveTo(6,-5,9,-3.6,10.6,-1.6);x.lineTo(10.6,m?.4:-.4);x.bezierCurveTo(8,m?3.6:2.6,4,4.4,0,4.4);x.quadraticCurveTo(-10,4.6,-38,3.6);x.closePath()};
+  b();x.fillStyle='#e8dcb0';x.fill();x.save();b();x.clip();x.fillStyle='#4a3a26';for(let k=0;k<26;k++){x.beginPath();marE(-36+marTH(k)*44,-4+marTH(k+9)*8,.9+marTH(k+3)*.6,.8+marTH(k+5)*.5);x.fill()}
+  x.fillStyle='rgba(0,0,0,.16)';x.fillRect(-40,1.6,52,4);x.restore();b();x.strokeStyle='#5a4a30';x.lineWidth=.6;x.stroke();
+  if(m){x.fillStyle='#7a3a3a';x.beginPath();x.moveTo(10.4,-.4);x.lineTo(3,.6);x.lineTo(9,2.4);x.closePath();x.fill()}
+  x.strokeStyle='#5a4a30';x.lineWidth=.6;x.beginPath();x.moveTo(10.4,m?-.4:-.2);x.lineTo(3,.4);x.stroke();
+  x.fillStyle='#f6f0d0';x.beginPath();x.arc(5.6,-2.6,1.4,0,7);x.fill();x.fillStyle='#1a1410';x.beginPath();x.arc(5.9,-2.6,.8,0,7);x.fill();x.fillStyle='#5a4a30';x.beginPath();x.arc(9.4,-3.2,.4,0,7);x.fill()})}
+function marCosRoca(){const px=marSX(MAR5R);if(px<-70||px>W+70)return;const fy=MARBY+4;marDI(marRockBack(),px,fy);
+  // the lobsters: they come further out at night
+  const out=6+5*marNW;marLob(px-34-out,fy-1,-1,1,0,0,.55);marLob(px-30-out*.6,fy-8.4,-1,.84,0,2.2,.8);
+  // the moray: out ~5 s of every ~11, opening and closing its mouth
+  {const u=(t+137)%660,o=u<40?u/40:u<300?1:u<340?1-(u-300)/40:0;if(o>0){const c=marMorSpr(o>.9&&Math.sin(t/14)>.2?1:0);x.save();x.beginPath();x.rect(px+22,fy-30,40,30);x.clip();x.drawImage(c,px+20+o*12-c.ox,fy-15-c.oy,c.w,c.h);x.restore();marOn.m5mor=1}}
+  marDI(marRockFront(),px,fy);nlOcc(marRockOcc);
+  const c=marRockFan();x.save();x.translate(px+6,fy-30);x.rotate(Math.sin(t/90)*.05);x.drawImage(c,-c.ox,-c.oy,c.w,c.h);x.restore();marOn.m5roca=1;marR5X=px;marR5Y=fy}
+let marR5X=0,marR5Y=0;function marRockOcc(){x.rect(marR5X-30,marR5Y-28,60,28)}
+// ---- the night sharks: at night more of them glide by, far and calm (blacktips like the reef sharks of La Parguera, and nurse
+// sharks cruising low over the sand). Fixed strip points, their own clock, slow; faded (behind the columns), never at the gap side.
+const MARTIBN=[[620,'tiburon',300,74,.62],[1480,'gata',452,66,.75],[2300,'tiburon',330,80,.66],[3300,'gata',456,70,.75],[5260,'tiburon',290,72,.62],[5980,'gata',454,64,.75]];
+function marTibNight(off){if(marNW<.6)return;const S=off*1.3,a=Math.min(1,(marNW-.6)/.2);for(let i=0;i<MARTIBN.length;i++){const e=MARTIBN[i],s0=e[0],k=Math.floor((S+W-s0+400)/MARP),d=S+W+120-(s0+k*MARP);
+  if(d<0||d>1000)continue;const sx=W+120-d*.8,y=e[2]+Math.sin(t/170+i)*5;if(sx<-140||sx>W+140)continue;x.save();x.globalAlpha=e[4]*a;drawFish(x,marFish(e[1],e[3]),sx,y,-1,t/(e[1]==='gata'?30:24)+i);x.restore();if(sx>40&&sx<W-40)marOn.tiburon=1}}
+// ---- the night boat: now and then at night a fishing yola with its lantern crosses slowly at the surface. The yola (with its part
+// above the water) and, on it, a fisherman in a pava with his rod, and the lantern on its pole at the stern. Its lights are recorded
+// (nlLit), so they glow over the night tint and anything nearer (the pier, the columns) cuts them.
+let marFrT=-1,marFrW=-1,marFrX=0;
+function marFarArt(){{// yola0's frame (bow at x 0, drawn at y 2): its gunwale is ~y -37..-31 here
+  // the lantern pole at the stern with its arm, and the lantern (cap, glass, base)
+  x.fillStyle='#5a4a36';x.fillRect(68,-60,1.6,28);x.fillRect(63,-60,6.6,1.2);x.strokeStyle='#3a3a3a';x.lineWidth=.5;x.beginPath();x.moveTo(64,-58.8);x.lineTo(64,-56.6);x.stroke();
+  x.fillStyle='#2e2a26';x.beginPath();x.moveTo(61.6,-55);x.lineTo(66.4,-55);x.lineTo(65.4,-56.8);x.lineTo(62.6,-56.8);x.closePath();x.fill();x.fillStyle='#f6d27a';x.fillRect(62.2,-55,3.6,4.4);x.fillStyle='#2e2a26';x.fillRect(61.8,-50.6,4.4,1);
+  x.strokeStyle='#2e2a26';x.lineWidth=.4;x.beginPath();x.moveTo(64,-55);x.lineTo(64,-50.6);x.stroke();
+  // the fisherman sitting at mid-ships, facing the bow: shirt, arms forward to the rod, head, the pava (straw hat)
+  x.fillStyle='#e9e4d6';x.beginPath();x.moveTo(46,-33.6);x.lineTo(47,-43);x.quadraticCurveTo(50,-45.4,53,-43);x.lineTo(54,-33.6);x.closePath();x.fill();
+  x.strokeStyle='#e9e4d6';x.lineWidth=2;x.beginPath();x.moveTo(48,-42);x.lineTo(43.6,-38.4);x.stroke();x.fillStyle='#8a5a3a';x.beginPath();x.arc(43.2,-38.4,1.1,0,7);x.fill();
+  x.fillStyle='#8a5a3a';x.beginPath();marE(50,-47,2.8,3);x.fill();x.fillStyle='#2a2a2a';x.fillRect(47.4,-47.4,1,1);
+  x.fillStyle='#d8bc6a';x.beginPath();marE(50,-49.2,6.4,1.3);x.fill();x.beginPath();x.moveTo(46.6,-49.4);x.quadraticCurveTo(47,-53.6,50,-53.8);x.quadraticCurveTo(53,-53.6,53.4,-49.4);x.closePath();x.fill();
+  x.fillStyle='#8a3a2a';x.fillRect(46.8,-50.6,6.4,1);x.strokeStyle='#b89a4a';x.lineWidth=.4;x.beginPath();x.moveTo(47.4,-52);x.lineTo(52.6,-52);x.stroke();
+  // the rod out over the bow and the line down to the water
+  x.strokeStyle='#3a2e22';x.lineWidth=.9;x.beginPath();x.moveTo(45,-37.6);x.lineTo(8,-58);x.stroke();x.strokeStyle='rgba(240,240,230,.8)';x.lineWidth=.4;x.beginPath();x.moveTo(8,-58);x.quadraticCurveTo(4,-40,5,-22);x.stroke()}}
+// the whole boat at its distance (4/5 size): the yola, its part above the water and the fisherman, baked as ONE picture
+function marFarBoat(){return marSpr('m5fb',112,86,12,56,()=>{x.scale(.8,.8);const y=marYola(0);x.drawImage(y,-y.ox,-y.oy,y.w,y.h);if(y.tp)x.drawImage(y.tp,-y.tp.ox,-y.tp.oy,y.tp.w,y.tp.h);marFarArt()})}
+// the lights, drawn into the night light layer: the lantern's halo and glass, its warm streak on the water, the light down into the sea
+function marFarGlow(){return marSpr('m5fgl',84,84,42,42,()=>{const g=x.createRadialGradient(0,0,1,0,0,41);g.addColorStop(0,'rgba(255,214,140,.95)');g.addColorStop(.22,'rgba(255,190,110,.42)');g.addColorStop(1,'rgba(255,170,90,0)');x.fillStyle=g;x.fillRect(-42,-42,84,84)})}
+function marFarCone(){return marSpr('m5fcn',76,104,38,0,()=>{const g=x.createLinearGradient(0,0,0,102);g.addColorStop(0,'rgba(255,200,130,.13)');g.addColorStop(1,'rgba(255,200,130,0)');x.fillStyle=g;
+  for(let k=0;k<8;k++){const w=6+k*1.4,b=16+k*2.6;x.beginPath();x.moveTo(-w,0);x.lineTo(w,0);x.quadraticCurveTo(b*.7,64,b,102);x.lineTo(-b,102);x.quadraticCurveTo(-b*.7,64,-w,0);x.closePath();x.fill()}})}
+function marFarLit(){const lx=marFrX+51,fl=.85+.15*Math.sin(t/5)*Math.sin(t/13),a=x.globalAlpha;x.globalCompositeOperation='lighter';
+  x.globalAlpha=a*fl;const g=marFarGlow();x.drawImage(g,lx-g.ox,-40-g.oy,g.w,g.h);x.globalAlpha=a*.55*fl;const c=marFarCone();x.drawImage(c,lx-c.ox,14,c.w,c.h);
+  x.globalAlpha=a*.8*fl;x.fillStyle='#ffd88a';for(let k=0;k<6;k++){const yy=-18+k*2.6,w=7-k*.7+Math.sin(t/7+k*1.3)*2;x.fillRect(lx-w/2+Math.sin(t/11+k)*1.4,yy,w,1)}
+  x.globalAlpha=a;x.globalCompositeOperation='source-over';x.fillStyle='#fff2c0';x.fillRect(marFrX+49.8,-42,2.9,3.5);x.fillStyle='rgba(255,226,150,.8)';x.fillRect(marFrX+37.8,-38.6,4.5,.7)}
+const marFarE=[0,marFarLit];
+function marFarol(off){if(marFrT<0){if(marNW<.6||marRainA>.3||marNav){marFrW=-1;return}if(marFrW<0)marFrW=t+(window.__farol?20:480);if(t<marFrW)return;marFrT=t}
+  const lx=W+30-(t-marFrT)*.8;marFrX=lx;if(lx<-120){marFrT=-1;marFrW=t+2600+Math.random()*1800;return}
+  marDI(marFarBoat(),lx,2);nlOcc(marFarOcc);if(nlOn)nlQ.push(marFarE);
+  if(lx>30&&lx<W-130){marOn.m5farol=1;if(!cbSaid.marfarol&&quiet()){cbSaid.marfarol=1;say(MAR5L.farol,150)}}}
+function marFarOcc(){x.rect(marFrX,0,64,10)}
+// ---- the Escape, the family's boat from Culebra, moored over the seagrass (strip 1310, clear of the lancha that crosses the reef): its white flybridge hull above the water
+// (the Culebra drawing, baked at 2x), the hull bottom seen from below (navy bottom paint, the white boot top, twin props and
+// rudders, the swim platform), and its line down to a mooring pin in the sand. At night its underwater lights are on (aqua).
+const MAR5E=1310;
+function marEscTop(){return marSpr('m5esc',160,130,30,110,()=>{const wl=-22;// drawn at y 2: the water's top edge is local -22
+  x.save();x.beginPath();x.rect(-40,-140,200,140+wl);x.clip();x.translate(0,wl-.6);x.scale(2,2);papiBoat(0,0,false);x.restore();
+  x.save();x.beginPath();x.rect(-40,-140,200,140+wl);x.clip();x.restore();
+  // the hull between the edge and the surface seen from below: washed with the water colour
+  x.fillStyle='rgba(206,236,244,.9)';x.beginPath();x.moveTo(-22,wl);x.quadraticCurveTo(28,wl,104,wl);x.lineTo(104,0);x.quadraticCurveTo(40,2,-14,0);x.closePath();x.fill();
+  x.fillStyle='rgba(150,226,234,.55)';x.fillRect(-24,wl,132,22);marWL(-22,106,wl);
+  // the bottom from below: navy antifouling, the white boot stripe, the keel line, strakes
+  x.fillStyle='#2c4766';x.beginPath();x.moveTo(-20,0);x.quadraticCurveTo(-4,14,30,16);x.lineTo(96,15);x.quadraticCurveTo(104,12,106,0);x.closePath();x.fill();
+  x.fillStyle='#e8f2f6';x.beginPath();x.moveTo(-20,0);x.quadraticCurveTo(40,3,106,0);x.lineTo(106,2.4);x.quadraticCurveTo(40,5.4,-18,2.4);x.closePath();x.fill();
+  x.strokeStyle='#3e5e80';x.lineWidth=1;x.beginPath();x.moveTo(0,8);x.quadraticCurveTo(40,12.4,98,11);x.moveTo(10,5);x.quadraticCurveTo(50,8,100,6.6);x.stroke();
+  x.strokeStyle='#1c2e44';x.lineWidth=1.6;x.beginPath();x.moveTo(6,13);x.quadraticCurveTo(40,16.6,92,15.4);x.stroke();
+  for(const sx of[78,90]){x.strokeStyle='#9aa4ae';x.lineWidth=1.2;x.beginPath();x.moveTo(sx-14,14);x.lineTo(sx,19);x.stroke();x.fillStyle='#c8a050';x.beginPath();marE(sx+1,19,1.6,3.4);x.fill();x.fillStyle='#d8b060';x.beginPath();marE(sx+1,16.4,1,1.6,.3);marE(sx+1,21.6,1,1.6,-.3);x.fill();
+    x.fillStyle='#7a8692';x.fillRect(sx+4,13,1.6,8)}
+  x.fillStyle='#b88a52';x.fillRect(100,-1,16,2.6);x.fillStyle='#8a6a42';x.fillRect(100,1.4,16,1)})}
+function marEscGlow(){return marSpr('m5egl',150,60,75,6,()=>{const g=x.createRadialGradient(0,6,3,0,6,72);g.addColorStop(0,'rgba(90,240,230,.72)');g.addColorStop(.4,'rgba(60,200,220,.3)');g.addColorStop(1,'rgba(60,200,220,0)');x.fillStyle=g;x.save();x.scale(1,.75);x.fillRect(-75,-8,150,80);x.restore()})}
+let marEsX=0;function marEscLit(){const c=marEscGlow(),a=x.globalAlpha;x.globalCompositeOperation='lighter';x.globalAlpha=a*(.8+.1*Math.sin(t/40));x.drawImage(c,marEsX+40-c.ox,10-c.oy,c.w,c.h);x.globalCompositeOperation='source-over';x.globalAlpha=a}
+const marEscE=[0,marEscLit];function marEscOcc(){x.rect(marEsX-20,0,126,16)}
+function marCosEscape(){const px=marSX(MAR5E);if(px<-60||px>W+60)return;marEsX=px;
+  // the mooring line from the bow down to its pin on the sand (a slow curve, the slack lying toward the stern)
+  const fy=MARBY+2;x.strokeStyle='#e8e2c8';x.lineWidth=1.1;x.beginPath();x.moveTo(px-14,10);x.quadraticCurveTo(px-30,260,px+40,fy-3);x.stroke();
+  x.fillStyle='#6a6a66';x.fillRect(px+37,fy-5,7,5);x.fillStyle='#8a8a84';x.fillRect(px+37,fy-5,7,1.4);x.fillStyle='#f08a1a';x.beginPath();marE(px-17,140,3.4,2.6);x.fill();// a small float on the line
+  marDI(marEscTop(),px,2);nlOcc(marEscOcc);if(nlOn&&marNW>.3)nlQ.push(marEscE);if(px>20&&px<W-110){marOn.m5esc=1;if(!cbSaid.marescape&&quiet()){cbSaid.marescape=1;say(MAR5L.escape,150)}}}
+// ---- the rainbow parrotfish (pez loro guacamayo, Scarus guacamaia): big, bronze-orange head and front, green body with scale
+// edges, the blue-green beak, a lunate tail with long tips. Body and tail baked; the tail beats at draw time.
+function marGuaBody(){return marSpr('m5gua',96,46,46,24,()=>{const b=()=>{x.beginPath();x.moveTo(-30,-1);x.bezierCurveTo(-20,-17,10,-20,28,-12);x.bezierCurveTo(37,-8,40,-2,39,2.4);x.bezierCurveTo(37,8,28,13,10,14);x.bezierCurveTo(-12,15,-24,9,-30,-1);x.closePath()};
+  x.fillStyle='#3e9a66';x.beginPath();x.moveTo(-18,-12);x.quadraticCurveTo(4,-24,24,-14);x.lineTo(18,-10);x.quadraticCurveTo(0,-14,-18,-8);x.closePath();x.fill();// dorsal
+  x.beginPath();x.moveTo(-14,10);x.quadraticCurveTo(0,20,14,14);x.lineTo(10,11);x.closePath();x.fill();x.strokeStyle='#5ab0e8';x.lineWidth=1;x.beginPath();x.moveTo(-18,-12);x.quadraticCurveTo(4,-24,24,-14);x.stroke();
+  b();const g=x.createLinearGradient(-30,0,40,0);g.addColorStop(0,'#2f8a5a');g.addColorStop(.45,'#4aa868');g.addColorStop(.62,'#c08a3a');g.addColorStop(1,'#c8642e');x.fillStyle=g;x.fill();
+  x.save();b();x.clip();x.strokeStyle='rgba(20,70,40,.45)';x.lineWidth=.7;for(let r=-14;r<16;r+=4.6)for(let k=-28;k<26;k+=5){x.beginPath();x.arc(k+(r/4.6%2?2.5:0),r,2.8,.4,2.7);x.stroke()}
+  x.fillStyle='rgba(255,236,190,.35)';x.beginPath();marE(8,-11,22,3);x.fill();x.fillStyle='rgba(0,30,10,.18)';x.fillRect(-32,6,74,10);x.restore();b();x.strokeStyle='#1e4a32';x.lineWidth=.9;x.stroke();
+  x.fillStyle='#5ad0b4';x.beginPath();x.moveTo(36,-4);x.quadraticCurveTo(41,-2,40.6,1.4);x.quadraticCurveTo(40,5,35.6,5.4);x.quadraticCurveTo(37.4,.6,36,-4);x.fill();x.strokeStyle='#1e6a5a';x.lineWidth=.6;x.beginPath();x.moveTo(36.6,.8);x.lineTo(40.4,1);x.stroke();
+  x.fillStyle='#f4dc6a';x.beginPath();x.arc(29,-5,3,0,7);x.fill();x.fillStyle='#1a1410';x.beginPath();x.arc(29.4,-5,1.9,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(28.6,-5.8,.7,0,7);x.fill();
+  x.strokeStyle='#e8a050';x.lineWidth=.8;x.beginPath();x.moveTo(23,-2);x.quadraticCurveTo(26,3,23,7);x.stroke();
+  x.fillStyle='rgba(120,200,240,.75)';x.beginPath();x.moveTo(18,2);x.quadraticCurveTo(10,4,8,9);x.quadraticCurveTo(14,8,19,5);x.closePath();x.fill()})}
+function marGuaTail(){return marSpr('m5guat',26,36,24,18,()=>{x.fillStyle='#2f8a5a';x.beginPath();x.moveTo(1,-4);x.quadraticCurveTo(-8,-8,-14,-16);x.quadraticCurveTo(-12,-6,-11,0);x.quadraticCurveTo(-12,6,-14,16);x.quadraticCurveTo(-8,8,1,4);x.closePath();x.fill();
+  x.strokeStyle='#5ab0e8';x.lineWidth=1;x.beginPath();x.moveTo(-14,-16);x.quadraticCurveTo(-12,-6,-11,0);x.quadraticCurveTo(-12,6,-14,16);x.stroke();x.strokeStyle='rgba(20,70,40,.5)';x.lineWidth=.5;for(const a of[-10,-4,4,10]){x.beginPath();x.moveTo(0,0);x.lineTo(-10,a);x.stroke()}})}
+function marGua(px,py,dir,s){const b=marGuaBody(),tl=marGuaTail();x.save();x.translate(px,py);x.scale(dir*s,s);x.save();x.translate(-29,-1);x.rotate(Math.sin(t/11)*.22);x.scale(1.35,1.35);x.drawImage(tl,-tl.ox,-tl.oy,tl.w,tl.h);x.restore();x.drawImage(b,-b.ox,-b.oy,b.w,b.h);x.restore()}
+// ---- the sirena: rare (about one game in 12, at most once a game), swimming slowly by in the blue of La Parguera, far behind the
+// columns. Long dark curly hair that streams back (3 baked frames), a red amapola in it, a pink scallop-shell top, a shimmering
+// teal-to-violet tail with scales, its fluke flicking; she waves once as she passes. Baked: body (3 hair frames), tail, fluke.
+let marSirGame=false;
+function marSirBody(f){return marSpr('m5sir'+f,70,60,30,46,()=>{// upright frame (hip at 0,0, head up, facing +x); drawn rotated so she swims forward
+  const SK='#c98d62',SKD='#a8704a',HA='#2a1a14',HB='#4a2e22',ph=f*2.1;
+  // the hair behind: a long mass from the crown down her back, streaming, with wavy curls at the ends (the head is tilted back to look ahead)
+  const HR=()=>{x.translate(2.6,-26);x.rotate(-.95);x.translate(-2.6,26)};x.save();x.translate(-6,3);x.fillStyle=HA;x.beginPath();x.moveTo(6,-41);x.bezierCurveTo(-4,-44,-12,-36,-12,-26);
+  for(let k=0;k<5;k++){const yy=-24+k*5.6,wv=Math.sin(ph+k*1.2)*2.4;x.quadraticCurveTo(-16+wv,yy+2,-13+wv*.5,yy+5.6)}
+  x.quadraticCurveTo(-8,0,-6,-6);x.bezierCurveTo(-6,-16,-2,-24,0,-30);x.closePath();x.fill();
+  x.strokeStyle=HB;x.lineWidth=.9;for(let k=0;k<4;k++){x.beginPath();x.moveTo(-2-k*2,-36);x.bezierCurveTo(-8-k*1.6,-28,-10+Math.sin(ph+k)*2,-18,-10-k*.8+Math.sin(ph+k*.7)*2,-6+k*1.4);x.stroke()}x.restore();
+  // the far arm, along her side
+  x.strokeStyle=SKD;x.lineWidth=2.6;x.beginPath();x.moveTo(-1,-23);x.quadraticCurveTo(-5,-15,-3,-8);x.stroke();
+  // the torso: shoulders, waist, hips (3/4 view)
+  x.fillStyle=SK;x.beginPath();x.moveTo(-4,-24);x.quadraticCurveTo(2,-26.4,8,-24);x.quadraticCurveTo(9,-18,6.6,-12);x.quadraticCurveTo(7,-5,7.4,0);x.lineTo(-5.4,0);x.quadraticCurveTo(-4.4,-6,-3.6,-12);x.quadraticCurveTo(-6,-18,-4,-24);x.closePath();x.fill();
+  x.fillStyle='rgba(255,220,190,.3)';x.beginPath();marE(3.6,-14,2,6);x.fill();
+  // the neck and head, the face in 3/4: nose, smile, the eye with lashes, a blush
+  x.fillStyle=SK;x.fillRect(.4,-28,4.6,6);x.save();HR();x.fillStyle=SK;x.beginPath();marE(3.4,-34,6,6.4);x.fill();x.beginPath();x.moveTo(8.4,-35);x.quadraticCurveTo(10.6,-33,9,-31.6);x.lineTo(8,-32);x.closePath();x.fill();
+  x.fillStyle='#f0909a';x.globalAlpha=.55;x.beginPath();marE(6.6,-31.6,1.8,1.1);x.fill();x.globalAlpha=1;
+  x.strokeStyle='#7a3a2a';x.lineWidth=.7;x.beginPath();x.moveTo(7.2,-29.6);x.quadraticCurveTo(8.2,-29,8.8,-29.8);x.stroke();
+  x.fillStyle='#1e120c';x.beginPath();marE(6.4,-35,1.2,1.5);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(6.1,-35.6,.45,0,7);x.fill();
+  x.strokeStyle='#1e120c';x.lineWidth=.55;x.beginPath();x.moveTo(5,-36.6);x.quadraticCurveTo(6.4,-37.4,7.8,-36.4);x.moveTo(7.6,-36.6);x.lineTo(8.6,-37.4);x.moveTo(7,-36.9);x.lineTo(7.6,-38);x.stroke();
+  x.strokeStyle='#3a2218';x.lineWidth=.6;x.beginPath();x.moveTo(4.6,-38.6);x.quadraticCurveTo(6.4,-39.4,8,-38.4);x.stroke();
+  // the hair in front: the crown and fringe, a curl over the shoulder, the red amapola (hibiscus) with its yellow stamen
+  x.fillStyle=HA;x.beginPath();x.moveTo(-3,-33);x.bezierCurveTo(-3,-42,6,-44,9.4,-38.4);x.quadraticCurveTo(6,-40,3.6,-38.6);x.quadraticCurveTo(1,-36,0,-30);x.closePath();x.fill();
+  x.beginPath();x.moveTo(0,-30);x.quadraticCurveTo(-2,-24,1,-20+Math.sin(ph)*.6);x.quadraticCurveTo(2,-24,1.6,-29);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.18)';x.beginPath();marE(2,-40.6,4,1,-.3);x.fill();
+  for(let k=0;k<5;k++){const a=k/5*6.2832;x.fillStyle=k%2?'#e8343a':'#f04a56';x.beginPath();marE(-1.6+Math.cos(a)*2,-39+Math.sin(a)*2,2,1.5,a);x.fill()}x.fillStyle='#f6d23a';x.beginPath();x.arc(-1.6,-39,.8,0,7);x.fill();x.restore();
+  // the shell top: two pink scallops with their ribs, a thin strap
+  for(const[a,b,r]of[[1,-17.4,3.4],[5.4,-17.8,3]]){x.fillStyle='#f4a8b8';x.beginPath();x.moveTo(a,b+r*.9);x.lineTo(a-r,b-r*.3);x.quadraticCurveTo(a,b-r*1.5,a+r,b-r*.3);x.closePath();x.fill();
+    x.strokeStyle='#d8708a';x.lineWidth=.45;for(let k=-2;k<=2;k++){x.beginPath();x.moveTo(a,b+r*.9);x.lineTo(a+k*r*.42,b-r*.95);x.stroke()}}
+  x.strokeStyle='#f4a8b8';x.lineWidth=.6;x.beginPath();x.moveTo(-2.4,-18);x.lineTo(-4,-19);x.stroke();
+  // where the tail begins: a scalloped fringe of scales round the hips
+  x.fillStyle='#2ab0a8';x.beginPath();x.moveTo(-5.6,-1.4);for(let k=0;k<5;k++){const xx=-5.6+k*2.6;x.quadraticCurveTo(xx+1.3,1.4,xx+2.6,-1.4)}x.lineTo(7.4,3);x.lineTo(-5.6,3);x.closePath();x.fill()})}
+function marSirTail(){return marSpr('m5sirt',30,56,13,2,()=>{// from the hips (0,0) down along +y to the fluke base at (0,46)
+  const tp=()=>{x.beginPath();x.moveTo(-6.4,0);x.bezierCurveTo(-7.6,14,-2,30,-1.6,46);x.lineTo(1.6,46);x.bezierCurveTo(3.6,30,8.4,14,7.6,0);x.closePath()};
+  const g=x.createLinearGradient(0,0,0,46);g.addColorStop(0,'#1fb0a6');g.addColorStop(.55,'#2a8ec8');g.addColorStop(1,'#7a5ad0');x.fillStyle=g;tp();x.fill();
+  x.save();tp();x.clip();for(let r=0;r<16;r++)for(let k=-3;k<4;k++){const yy=r*3,xx=k*2.6+(r%2?1.3:0);x.strokeStyle='rgba(220,255,250,.45)';x.lineWidth=.45;x.beginPath();x.arc(xx,yy,1.6,.3,2.84);x.stroke()}
+  x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.moveTo(4,2);x.bezierCurveTo(5,14,2.6,28,1.4,40);x.lineTo(.4,40);x.bezierCurveTo(1.6,28,3.4,14,2.4,2);x.closePath();x.fill();
+  x.fillStyle='#e8fffa';for(const[a,b]of[[2,8],[-2,16],[3,22],[0,31],[-3.4,6]]){x.beginPath();x.arc(a,b,.5,0,7);x.fill()}x.restore();
+  x.strokeStyle='#185a7a';x.lineWidth=.6;tp();x.stroke()})}
+function marSirFin(){return marSpr('m5sirf',44,24,22,2,()=>{const fp=()=>{x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-8,2,-18,4,-20,14);x.quadraticCurveTo(-12,9,-6,12);x.quadraticCurveTo(-2,8,0,10);x.quadraticCurveTo(2,8,6,12);x.quadraticCurveTo(12,9,20,14);x.bezierCurveTo(18,4,8,2,0,0);x.closePath()};
+  x.fillStyle='rgba(180,140,240,.78)';fp();x.fill();x.save();fp();x.clip();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=.5;for(let k=-5;k<=5;k++){x.beginPath();x.moveTo(0,1);x.quadraticCurveTo(k*2,6,k*4,16);x.stroke()}x.restore();x.strokeStyle='#6a4ab0';x.lineWidth=.6;fp();x.stroke()})}
+// the near arm: down along her (swimming), or up and waving (once, as she passes the middle)
+function marSirArm(wave,ph){const SK='#c98d62';x.strokeStyle=SK;x.lineCap='round';x.lineWidth=2.6;x.beginPath();x.moveTo(6,-23);
+  if(wave>0){const fa=-1.2-wave*.5+Math.sin(ph)*.35*wave;const ex=10,ey=-30;x.quadraticCurveTo(9,-27,ex,ey);x.lineTo(ex+Math.cos(fa)*7,ey+Math.sin(fa)*7);x.stroke();x.fillStyle=SK;x.beginPath();x.arc(ex+Math.cos(fa)*7.8,ey+Math.sin(fa)*7.8,1.6,0,7);x.fill()}
+  else{x.quadraticCurveTo(10,-15,8.6,-7);x.stroke();x.fillStyle=SK;x.beginPath();x.arc(8.4,-6.4,1.5,0,7);x.fill()}}
+// draw her: (px,py) the hips, swimming left; u 0..1 across the screen (for the wave), s the scale
+function marSirena(px,py,s,gt){const f=((gt/12)|0)%3,a=gt/26,wave=Math.max(0,1-Math.abs(px-W*.5)/70);x.save();x.translate(px,py+Math.sin(gt/40)*4);x.scale(-s,s);x.rotate(1.25+Math.sin(a)*.05);
+  // tail (behind the body), its fluke flicking at the end
+  const tl=marSirTail(),fi=marSirFin();x.save();x.rotate(.12+Math.sin(a)*.14);x.drawImage(tl,-tl.ox,-tl.oy,tl.w,tl.h);x.translate(0,46);x.rotate(Math.sin(a-1.1)*.35);x.drawImage(fi,-fi.ox,-fi.oy,fi.w,fi.h);x.restore();
+  const b=marSirBody(f);x.drawImage(b,-b.ox,-b.oy,b.w,b.h);marSirArm(wave,gt/5);x.restore();
+  // a few bubbles rising from her
+  for(let i=0;i<3;i++){const u=((gt*.7+i*30)%90)/90,c=marTrB(i);x.globalAlpha=(1-u)*.8;x.drawImage(c,px-14+i*6-c.ox+Math.sin(u*8+i)*2,py-30-u*50-c.oy,c.w,c.h)}x.globalAlpha=1}
+// ---- the eggs' drawing (strip / far layers) and their lines
+const MAR5L={farol:["¡Mira el botecito con su farol allá arriba! Están pescando de noche","Un pescador con su farol y su pava. Shhh, que se espantan los chillos","Esa lucecita arriba es un bote pescando. Qué bonito se ve desde aquí abajo"],
+  escape:["¡Ese es el Escape, el bote de la familia! ¿Qué hace en La Parguera?","¡El Escape anclado encima del arrecife! Desde abajo también se ve guapo"]};
+let marEgS0=0;
+{const e2=marEggs2;marEggs2=function(id,g,ex,ey){
+  if(id==='marfila'){// spiny lobsters walking single file over the sand, each one touching the one ahead with its antennae
+    if(g.t<2)marEgS0=marS+W+40;const s0=marEgS0-g.t*.3;for(let i=0;i<5;i++){const s=s0+i*34,px=marSX(s);if(px<-40||px>W+40)continue;const fy=marFloorTop(s)+3;marLob(px,fy-Math.abs(Math.sin(t/9+i))*.4,-1,.92,1,i*1.3,i?.18:.55)}return}
+  if(id==='marguacamayo'){// grazing along low over the reef: swims a little, stops to bite (nose down), swims on
+    if(g.t<2)marEgS0=marS+W+70;const s=marEgS0-g.t*.42,px=marSX(s);if(px<-80||px>W+80)return;const fy=marFloorTop(s),bite=(g.t%220)>180?Math.sin((g.t%220-180)/40*Math.PI)*4:0;
+    x.save();x.globalAlpha=.92;marGua(px,Math.min(fy-70,330)+bite*.5+Math.sin(g.t/40)*3,-1,.95);x.restore();return}
+  if(id==='marsirena'){x.save();x.globalAlpha=.94;marSirena(ex,ey,1.3,g.t);x.restore();return}
+  e2(id,g,ex,ey)}}
+Object.assign(MAREGG,{marfila:'strip',marguacamayo:'strip',marsirena:'far'});
+EGGS.mar.push(
+  {id:'marfila',v:.3,y:470,p:.004,min:3,wide:240,ok:()=>marRainA<.5&&!!(marOn.yerba||marOn.regreso),d:marEggDraw0,
+    l:["¡Una fila de langostas! Van en trencito, como en el tapón de la 52","Las langostas caminan en fila agarraditas de las antenas. Ni en la escuela nos portábamos así","¡El trencito de langostas! ¿Pa' dónde van? ¿Pa' Rincón?"]},
+  {id:'marguacamayo',v:.3,y:440,p:.003,min:4,wide:160,ok:()=>nightW()<.6&&!!(marOn.medialuna||marOn.jardin||marOn.regreso),d:marEggDraw0,
+    l:["¡Un pez loro guacamayo! Verde y anaranjado como yo… bueno, casi","Ese guacamayo es el pez loro más grande del Caribe. ¡Primo, qué grande estás!","Con ese pico se come el coral y lo hace arena. Mi primo el playero"]},
+  {id:'marsirena',water:1,v:.15,y:250,p:.004,min:5,wide:150,ok:()=>marSirGame&&rainA<.5&&!marOn.muelle,d:marEggDraw0,
+    l:["¡¿Una sirena?! ¡Una sirena en La Parguera! Nadie me va a creer","¡Me saludó la sirena! Hola, mamita, ¡qué pelo más lindo!","Una sirena boricua con una amapola en el pelo. Esto va pa' mi diario"]});
 function marRoll(){marTigreGame=!!window.__tigre||Math.random()<1/25;let last=0;try{last=+localStorage.getItem('marTinL')||0}catch(e){}
   marTinglarGame=!!window.__tinglar||(place==='mar'&&!last&&Math.random()<1/30);if(place==='mar'){try{localStorage.setItem('marTinL',marTinglarGame?'1':'0')}catch(e){}}
-  marDivRoll();marSpark=0;marTrail.length=0;marSparks.length=0;marDrops.length=0;marPopF=null;marBSt='ready';marFT={};marFTg=-1}
+  marSirGame=!!window.__sirena||Math.random()<1/12;marFrT=-1;marFrW=-1;marDivRoll();marSpark=0;marTrail.length=0;marSparks.length=0;marDrops.length=0;marPopF=null;marBSt='ready';marFT={};marFTg=-1}
 // ---- talk (each landmark once a game, like Lares), the careta line, the shark, dusk, Navidad, Reyes, huracán; the outfit grant
 function marTalk(){if(score>=15)id3Grant('buceo');marMorenaPick();if(!quiet())return;const C=cbSaid;
   if(!C.marhome&&t>60){C.marhome=1;say(MARL.home,170);return}
@@ -10629,7 +10993,7 @@ const braggyMAR=["¡La reina de La Parguera! 👑🐟", "¡Nadando sin aletas y 
 const MARWARM=["F|sargento|22","F|rascacio|0","F|sargento|0","F|agujon|0","F|cachicata|0","F|sargento|20","F|frances|30","F|leon|30","F|sargento|18","F|cachicata|22","F|barbero_juv|18","F|cachicata|26","F|barbero_juv|16","F|picua|30","F|sargento|16","F|cachicata|16","F|chucho|0","F|cuatroojos|22","F|peje_blanco|60","F|estrella|26","F|estrella|22","F|estrella|24","F|peje_blanco|0","C|cabezo|56|0","C|abanico|60|0","F|cotorro_princesa|24","F|colirrubia|28","F|estrella|28","C|cabezo|56|1","C|varas|54|1","F|estrella|20","F|estrella|16","C|cabezo|84|0","C|dedos|40|1","C|cerebro|40|1","C|cerebro|62|0","F|cotorro|36","C|cuerno|96|0","F|cotorro|0","F|barbero|30","F|barbero_juv|0","F|isabelita|0","C|soga|72|0","C|tubos|46|0","C|dedos|52|0","C|cabezo|70|1","F|cotorro_princesa|0","F|cuatroojos|0","F|isabelita|38","F|isabelita|36","C|cabezo|110|0","F|barbero|0","F|frances|0","F|erizo|30","F|cotorro_reina|40","F|anemona|36","C|abanico|74|0","C|plumas|62|0","C|varas|52|1","C|cerebro|56|1","C|abanico|84|0","F|cotorro_reina|0","F|mariposa|0","C|cabezo|76|1","C|plumas|78|1","C|tubos|40|1","F|gris|0","F|chapin|0","C|abanico|74|1","C|plumas|62|1","C|varas|52|0","C|abanico|96|1","C|plumas|100|0","C|plumas|72|1","C|cabezo|60|1","C|cerebro|40|0","C|varas|40|1","C|abanico|70|0","C|plumas|38|0","F|barbero_juv|22","C|varas|92|1","F|doncella|20","C|varas|64|0","F|doncella|0","C|abanico|104|0","C|varas|42|0","C|plumas|70|0","C|plumas|96|2","C|abanico|66|1","C|abanico|92|1","C|plumas|36|1","C|plumas|62|2","F|peje_blanco|52","C|varas|100|0","F|tiburon|70","C|cabezo|90|0","C|abanico_profundo|70|0","C|barril|26|0","C|tubos|32|0","C|dedos|44|0","C|varas|60|1","C|cerebro|44|1","F|colirrubia|30","F|colirrubia|0","C|cabezo|96|0","F|picua|0","C|tubos|58|0","C|coral_negro|70|0","C|vaso|62|0","F|criolla|20","C|abanico_profundo|62|0","C|tubos|36|0","C|barril|30|0","C|coral_negro|40|0","F|picua|60","F|criolla|24","C|barril|74|0","C|tubos|50|1","F|durgon|0","F|tiburon|92","F|langosta_sola|40","F|langosta_sola|34","F|morena_hoyo|40","C|tubos|34|1","C|oreja|32|1","C|coral_negro|44|1","C|oreja|70|0","C|soga|66|0","C|vaso|54|0","C|coral_negro|62|1","F|carey|56","F|criolla|0","F|gata|0","C|abanico_profundo|96|0","C|tubos|48|1","C|coral_negro|46|1","C|vaso|36|1","C|abanico_profundo|54|1","C|tubos|30|1","F|gata|62","F|durgon|30","C|barril|60|0","C|coral_negro|66|0","C|tubos|52|0","F|chucho|60","C|tubos|44|0","C|vaso|46|0","F|chapin|28","C|cerebro|50|1","C|abanico|70|1","F|lenguado|0","F|agujon|48","F|lenguado|44","F|cotorro_princesa|22","N|calamar|30","N|cotorro|40"];
 let marWI=0;
 function marWarm(){if(st==='play')return;if(marWI>=MARWARM.length){marPre();return}const t0=performance.now();
-  while(marWI<MARWARM.length&&performance.now()-t0<5){const k=MARWARM[marWI++].split('|');try{if(k[0]==='F')marFish(k[1],+k[2]);else if(k[0]==='N')marFishN(k[1],+k[2]);else marCor(k[1],+k[2],+k[3])}catch(e){}}}
+  while(marWI<MARWARM.length&&performance.now()-t0<5){const k=MARWARM[marWI++].split('|');try{if(k[0]==='F'&&MARTRT[k[1]])marTrt(k[1],+k[2]||0);else if(k[0]==='F')marFish(k[1],+k[2]);else if(k[0]==='N')marFishN(k[1],+k[2]);else marCor(k[1],+k[2],+k[3])}catch(e){}}}
 
 // ════ Round 3: more sea life, the cositas, the new eggs, and the divers (varied, rarer) ════
 // Everything here is placed by STRIP position (sx, fixed in the table) or tied to one column / one egg; sprites are cached in
@@ -10941,7 +11305,7 @@ function marPulpo(tr){if(!(tr.mk==='coral'||tr.mk==='gorgonia')||hash(tr.seed*91
   const px=tr.x+TW-6;marDI(c0,px,oy,1-k);if(k>0)marDI(c1,px,oy,k)}
 function marPulpoDraw(a,b){x.fillStyle=a;x.beginPath();marE(4,-6,8,7);x.fill();x.strokeStyle=a;x.lineCap='round';for(let k=0;k<5;k++){x.lineWidth=2.4-k*.2;x.beginPath();x.moveTo(-2+k*2,0);x.quadraticCurveTo(-6+k*4,8,-10+k*6,10+(k%2)*4);x.stroke()}
   x.fillStyle=b;for(let k=0;k<5;k++){x.beginPath();x.arc(2+k*1.6-4,-8+(k%2)*3,.9,0,7);x.fill()}x.fillStyle='#f4f0d0';x.beginPath();marE(8,-4,2,1.6);x.fill();x.fillStyle='#1a1a1a';x.fillRect(7,-4.4,2.4,.8)}
-function marCositas(){marCosLinea();marCosSeBusca();marCosPel();marCosKayak();marCosCaballito();marCosCasita();marCosCangrejo();marCosSombra()}
+function marCositas(){marCosRoca();marCosEscape();marCosLinea();marCosSeBusca();marCosPel();marCosKayak();marCosCaballito();marCosCasita();marCosCangrejo();marCosSombra()}
 function marMore(off){marS=off*1.3;marCR=0;marMoreLife();marCositas();marSlot1();marSlot2();marNew()}
 /*mar2:v1*/
 // ════ (mar2b) what sticks out of the water. Everything floating or standing at the surface is drawn whole: the part under the
@@ -11518,6 +11882,20 @@ const MARICO={
     g.fillStyle='#6cc0ee';g.fillRect(-16,-4,32,2);g.fillStyle='#5a7a42';g.beginPath();g.ellipse(-6,2,3,2,0,0,7);g.fill();g.restore();g.fillStyle='#f2c81e';g.beginPath();g.ellipse(27,13,5,3,0,0,7);g.fill();g.beginPath();g.moveTo(22,13);g.lineTo(19,10);g.lineTo(19,16);g.fill();g.fillStyle='#1a1a1a';g.fillRect(29,12,1.2,1.2)},
   'La parranda de peces':g=>{for(const[a,b]of[[12,14],[28,14]]){g.fillStyle=a<20?'#e8343a':'#f2c81e';g.beginPath();g.ellipse(a,b,6,7,0,0,7);g.fill();g.fillStyle='#7a4a24';g.fillRect(a-1.2,b+6,2.4,12)}
     g.fillStyle='#ffffff';g.beginPath();g.arc(10,12,1.4,0,7);g.arc(26,12,1.4,0,7);g.fill();g.fillStyle='#4ac0e8';g.beginPath();g.ellipse(20,32,7,4,0,0,7);g.fill();g.beginPath();g.moveTo(13,32);g.lineTo(9,28);g.lineTo(9,36);g.fill();g.fillStyle='#1a1a1a';g.fillRect(23,31,1.4,1.4)}};
+// (mar5) drawn album icons for the new finds of Bajo el Mar
+Object.assign(MARICO,{
+  'La fila de langostas':g=>{g.fillStyle='#e2d2a2';g.fillRect(2,30,36,8);for(let i=0;i<3;i++){const bx=11+i*10,by=29;g.fillStyle='#b8602c';g.beginPath();g.ellipse(bx+3,by-3,5,2.6,0,0,7);g.fill();g.fillStyle='#8a3e1a';g.beginPath();g.ellipse(bx-2.6,by-3,2.4,2,0,0,7);g.fill();
+    g.strokeStyle='#e89a4a';g.lineWidth=.8;for(let k=0;k<3;k++){g.beginPath();g.moveTo(bx+k*2,by-1);g.lineTo(bx+k*2-1,by+1);g.stroke()}g.strokeStyle='#c8743a';g.lineWidth=.9;g.beginPath();g.moveTo(bx-4,by-4);g.quadraticCurveTo(bx-6,by-11,bx-8+(i?1:0),by-(i?7:15));g.stroke()}},
+  'El pez loro guacamayo':g=>{g.fillStyle='#3e9a66';g.beginPath();g.moveTo(9,20);g.lineTo(3,12);g.lineTo(4,20);g.lineTo(3,28);g.closePath();g.fill();const gr=g.createLinearGradient(6,0,36,0);gr.addColorStop(0,'#2f8a5a');gr.addColorStop(.5,'#4aa868');gr.addColorStop(.7,'#c08a3a');gr.addColorStop(1,'#c8642e');
+    g.fillStyle=gr;g.beginPath();g.ellipse(21,20,15,9,0,0,7);g.fill();g.fillStyle='#5ad0b4';g.beginPath();g.ellipse(35,21,2.6,3,0,0,7);g.fill();g.fillStyle='#f4dc6a';g.beginPath();g.arc(30,17,2.2,0,7);g.fill();g.fillStyle='#1a1410';g.beginPath();g.arc(30.3,17,1.3,0,7);g.fill()},
+  'El bote del farol':g=>{g.fillStyle='#1c2a4a';g.fillRect(0,0,40,40);const gr=g.createRadialGradient(28,12,1,28,12,14);gr.addColorStop(0,'rgba(255,214,140,.95)');gr.addColorStop(1,'rgba(255,170,90,0)');g.fillStyle=gr;g.fillRect(10,0,30,30);
+    g.fillStyle='#f4f1e8';g.beginPath();g.moveTo(4,24);g.lineTo(36,25);g.lineTo(33,31);g.lineTo(8,31);g.closePath();g.fill();g.fillStyle='#1f8a8a';g.fillRect(6,26,29,1.6);g.fillStyle='#5a4a36';g.fillRect(31,10,1.2,15);g.fillStyle='#fff2c0';g.fillRect(26.6,12,3,3.6);
+    g.fillStyle='#d8bc6a';g.beginPath();g.ellipse(19,17.6,4.4,1,0,0,7);g.fill();g.fillStyle='#e9e4d6';g.fillRect(17,18,4,6);g.fillStyle='#ffd88a';for(let k=0;k<3;k++)g.fillRect(25,33+k*2.4,6-k*1.4,.8)},
+  '¡La sirena de La Parguera!':g=>{g.save();g.translate(19,21);g.rotate(.3);g.scale(.88,.88);const tg=g.createLinearGradient(0,-4,0,16);tg.addColorStop(0,'#1fb0a6');tg.addColorStop(1,'#7a5ad0');g.fillStyle=tg;g.beginPath();g.moveTo(-4,0);g.quadraticCurveTo(-3,10,0,14);g.quadraticCurveTo(3,10,4,0);g.fill();
+    g.fillStyle='rgba(180,140,240,.85)';g.beginPath();g.moveTo(0,13);g.quadraticCurveTo(-8,15,-9,19);g.quadraticCurveTo(-3,17,0,18);g.quadraticCurveTo(3,17,9,19);g.quadraticCurveTo(8,15,0,13);g.fill();
+    g.fillStyle='#c98d62';g.fillRect(-3.4,-9,6.8,9);g.beginPath();g.arc(0,-13,4.2,0,7);g.fill();g.fillStyle='#f4a8b8';g.beginPath();g.arc(-1.6,-5,1.6,0,7);g.arc(1.8,-5,1.6,0,7);g.fill();
+    g.fillStyle='#2a1a14';g.beginPath();g.moveTo(-4.6,-13);g.quadraticCurveTo(-5,-19,0,-18.4);g.quadraticCurveTo(5,-18,4.6,-14);g.quadraticCurveTo(1,-16,-1.6,-15);g.quadraticCurveTo(-4,-10,-8,-2);g.quadraticCurveTo(-7,-9,-4.6,-13);g.fill();
+    g.fillStyle='#e8343a';g.beginPath();g.arc(-3.4,-16.6,1.8,0,7);g.fill();g.fillStyle='#1e120c';g.fillRect(1.2,-13.6,1,1.2);g.restore()}});
 {const chip0=chip;chip=function(e,n,sub,ok){const d=chip0(e,n,sub,ok),f=ok&&MARICO[n];if(f){const b=d.querySelector('b'),c=document.createElement('canvas');c.width=c.height=80;c.style.width=c.style.height='1.45em';c.style.verticalAlign='middle';
   const g=c.getContext('2d');g.scale(2,2);try{f(g)}catch(er){}b.textContent='';b.append(c)}return d}}
 
