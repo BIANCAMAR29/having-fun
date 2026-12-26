@@ -70,6 +70,18 @@ button:focus-visible{outline:2px solid var(--sel)}
 .back a{color:var(--ink);border:0;background:var(--tile);border-radius:10px}
 @media (prefers-reduced-motion:reduce){button{transition:none}button:active{scale:1}}
 </style>
+<style id="pueblo1">/*pueblo:v1*/
+/* the app's webview never pans the page itself (scrollEnabled:false): body is the scroller, one visual viewport tall */
+html{height:100%;overflow:hidden;background:var(--bg)}
+body{height:100%;height:var(--pp-vh,100dvh);min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;touch-action:pan-y;background-attachment:local;transform:translateY(var(--pp-vt,0px));
+  scroll-padding:12px 0 calc(84px + var(--pp-sab,env(safe-area-inset-bottom)))}
+body>*{flex-shrink:0}
+main{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+/* while a field is being filled in, «¡Envíalo!» rides the top of the keyboard (or the bottom of the screen) */
+#f:focus-within #go{position:sticky;bottom:calc(8px + var(--pp-sab,env(safe-area-inset-bottom)));z-index:2}
+html.pp_kb{--pp-sab:0px}
+</style>
 </head>
 <body>
 <main>
@@ -159,6 +171,23 @@ async function loadTop(){
   }catch(e){}
 }
 loadTop();
+(function(){/*pueblo:v1*/
+ var R=document.documentElement,V=window.visualViewport,full=0,fT=0;
+ function fit(){
+  var h=V&&V.scale<=1.01?V.height:innerHeight;full=Math.max(full,h);
+  R.style.setProperty('--pp-vh',Math.round(h)+'px');
+  R.style.setProperty('--pp-vt',(V&&V.scale<=1.01?Math.max(0,Math.round(V.offsetTop)):0)+'px');
+  R.classList.toggle('pp_kb',h<full*.8);
+  if(scrollX||scrollY)scrollTo(0,0);
+ }
+ function show(){var a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+  fit();a.scrollIntoView({block:'center',inline:'nearest'})}
+ fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){full=0;setTimeout(fit,300)});
+ if(V){V.addEventListener('resize',function(){fit();clearTimeout(fT);fT=setTimeout(show,60)});V.addEventListener('scroll',fit)}
+ document.addEventListener('focusin',function(){clearTimeout(fT);fT=setTimeout(show,320)});
+ document.addEventListener('focusout',function(){setTimeout(fit,350)});
+ document.getElementById('f').addEventListener('submit',function(){setTimeout(function(){document.getElementById('msg').scrollIntoView({block:'nearest',behavior:'smooth'})},0)});
+})();
 </script>
 </body>
 </html>
