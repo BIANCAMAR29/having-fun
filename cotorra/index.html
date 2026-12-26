@@ -698,7 +698,7 @@ let rainA=0,raining=false,rainT=300,hDeb=[];
 const drops=Array.from({length:70},()=>({x:Math.random()*(W+40),y:Math.random()*H,l:8+Math.random()*8,v:7+Math.random()*3}));
 const ripples=Array.from({length:10},()=>({x:Math.random()*W,y:GROUND+10+Math.random()*50,l:Math.random()}));
 // Facts follow the setting: El Yunque on the forest levels, storms on Huracán, and the sky at night.
-const FACTS={luquillo:['Luquillo is called la Capital del Sol and la Riviera de Puerto Rico. People from Luquillo are nicknamed los come cocos, and the coconut palm is the town\u2019s official plant.','Luquillo takes its name from Loquillo, a Ta\u00edno cacique who held out against the Spanish in the mountains.','The Kioskos de Luquillo are a row of about sixty food kiosks along PR-3, next to the beach. On Friday and Saturday nights their bars stay open until 2 in the morning.','Balneario La Monserrate, Luquillo Beach, has Mar Sin Barreras, a ramp and special chairs so people with disabilities can get into the sea.','Leatherback sea turtles, called tinglar in Puerto Rico, nest on Luquillo\u2019s beaches. The town celebrates them every spring with the Festival del Tinglar.','The Parroquia San Jos\u00e9 was built in 1931. Inside, its carved wooden altar is framed by coconut palms.','The Casa Alcald\u00eda of Luquillo was finished in 1932.','773 Ice Cream & Co. is named after the town\u2019s zip code, 00773.','Behind the beach rises the Sierra de Luquillo with El Yunque, the only tropical rainforest in the United States National Forest System.'],mar:['La Parguera, in Lajas, takes its name from the pargo (snapper), a fish that has always been common in its waters.','La Pared, off La Parguera, is a wall reef: it starts at about 60 feet and drops past 200 feet into the deep blue.','Parrotfish (cotorros) are among the most abundant big fish on the reefs of La Parguera. They nibble algae off the coral, and much of the white sand is coral they have eaten and passed.','Yellowtail snappers (colirrubias) crowd under the dive boats of La Parguera, hoping for scraps.','Spiny lobsters hide in the cracks of the reef by day and come out to feed at night.','Lionfish are not from the Caribbean: they reached the reefs of La Parguera around 2009. Divers and fishers catch them to protect the native fish.','Christmas-tree worms live on the corals of Cayo Media Luna. They pull back into their tubes in a blink when something comes close.','The red mangroves of La Parguera stand on prop roots. Under the water those roots are a nursery: baby fish hide between them until they are big enough for the reef.','Manatees graze on the seagrass of the south coast. Boats must slow down in manatee zones: a propeller is their worst danger.','The University of Puerto Rico studies the sea from its marine lab on Isla Magueyes, right in front of La Parguera.'],lares:['Lares is called la Ciudad del Grito: on September 23, 1868, the Grito de Lares, the uprising against Spanish rule, began here. Every year the town remembers it in the Plaza de la Revolución.','The flag of the Grito, light blue and red with a white cross and a white star, was designed by Ramón Emeterio Betances. Today it is the official flag of the town of Lares.','Lares sits high in the Cordillera Central, among coffee farms. It is also called la Capital de la Montaña.','The Heladería Lares, on Calle Vilella since 1968, has made more than 500 flavours in its history, like maíz, arroz con habichuelas and bacalao.','La Tetita Lareña is famous for its tetitas, límbers frozen in a little plastic cone.','The Iglesia San José faces the Plaza de la Revolución. The parish was founded in the 1830s.','The singer José Feliciano grew up loving his hometown: Lares has a little plaza with his mural and the words Pueblo Mío.'],cayey:['Cayey is called la Ciudad de las Brumas, the City of Mists, for the fog that settles in its mountain valleys.','Cayey sits high in the Sierra de Cayey, in the mountains of central-eastern Puerto Rico.','Guavate, a barrio of Cayey, is famous for its lechoneras along PR-184, where whole pigs are roasted on the spit (lechón asado).','The painter Ramón Frade (1875–1954) was born in Cayey. His painting El pan nuestro shows a jíbaro carrying his harvest.','The church on the plaza is the parish of Nuestra Señora de la Asunción, and Cayey celebrates its patron saint in August.','The Monumento al Jíbaro Puertorriqueño stands beside the PR-52. Everybody calls it the Jíbaro of Cayey, but it sits just over the line, in Salinas.','Las Tetas de Cayey are two rocky twin peaks of the Sierra de Cayey that you can see from the PR-52.','The University of Puerto Rico has a campus in Cayey.'],sabanera:['Sabanera is in barrio Navarro, Gurabo, in the green valley of the Río Gurabo in eastern Puerto Rico.','Gurabo is called la Ciudad de las Escaleras, the City of Stairs, for the long step streets that climb the hill in its old town.','Gurabo became a town in 1815. Before that, its land was part of Caguas.','Long before the houses, the land by the river grew sugar cane. Records of historic sites place the ruins of a 19th-century sugar estate, Hacienda Felicidad, in barrio Navarro.','The flamboyán (Delonix regia) comes from Madagascar, but it has become a symbol of Puerto Rico. It covers itself in red-orange flowers in late spring and summer.','In Puerto Rico the hibiscus flower is called amapola.','Green iguanas are not native to Puerto Rico. They arrived as pets, and now they sunbathe all over the island.','The coquí gets its name from its call: co-quí! Only the males sing.'],yunque:['The Ta\u00edno believed the good spirit Yuk\u00edy\u00fa lived on top of El Yunque and protected them from Jurac\u00e1n, the spirit of storms.','The Iguaca Aviary in El Yunque breeds Puerto Rican parrots to help bring them back. Captive-bred parrots were first released in El Yunque in 2000.','Ta\u00edno petroglyphs, faces and figures carved into stone, can be found on boulders along El Yunque\u2019s rivers.','La Mina Falls is one of El Yunque\u2019s most popular waterfalls. People swim in the pool below it.','The little stone tower on Mt. Britton was built in the 1930s by the Civilian Conservation Corps.','The San Pedrito, or Puerto Rican tody, is a tiny green bird with a red throat found only in Puerto Rico.','Lagartijos (anoles) bob up and down and flash a colorful throat fan to show off.','El Yunque averages about 120 inches of rain a year.','El Yunque is the only tropical rainforest in the U.S. National Forest System.','It\u2019s the smallest forest in that system, and one of the most diverse.','El Yunque has been a protected forest since 1903.','El Toro is the highest peak in the Sierra de Luquillo.','El Yunque has four kinds of forest: tabonuco, palo colorado, sierra palm and dwarf forest.','Cotorras nest in tree hollows, like old palo colorado trees, but can\u2019t dig their own.','Hurricane María wiped out El Yunque\u2019s wild cotorras in 2017. Aviary-raised birds are bringing them back.','A 2026 estimate puts El Yunque\u2019s wild cotorras at about 100.','Coquís sing mostly from dusk until dawn.','Puerto Rico\u2019s cucubano fireflies glow from lights near their heads instead of flashing their tails.','Only male coquís sing. The co warns other males and the quí calls to females.','97 kinds of birds live in El Yunque, and 45 of them are migratory.','People often mistake the tiny San Pedrito for a hummingbird.','Sierra palms can grow about 45 feet tall.','Yokahú Tower was built in the early 1960s.','Crested, giant and emerald anoles all live in El Yunque.','The cotorra\u2019s favourite food is sierra palm fruit.','13 of Puerto Rico\u2019s 17 native coquí species live in El Yunque.','The name may come from the Taíno word Yuké, for its cloud-covered peaks.','The cotorra is Puerto Rico\u2019s only native parrot, and it\u2019s endangered.','The little green bird with a red throat is the San Pedrito.','La Coca Falls drops 85 feet onto huge rocks beside the road.','Yokahú Tower is 69 feet tall.','The zumbadorcito de Puerto Rico, the Puerto Rican emerald, is a tiny hummingbird found only on the island.','The múcaro, the Puerto Rican screech owl, lives only in Puerto Rico and hunts at night.','The Puerto Rican boa is the island\u2019s biggest native snake. It\u2019s found only here, isn\u2019t venomous, and is protected.','In Puerto Rico, the bromeliads that grow on tree trunks are called curujeyes.','Dozens of kinds of wild orchids grow in El Yunque, many of them up on tree trunks.','The black-and-yellow caterpillar with the red head is the tetrio sphinx. Its bright colors warn birds to leave it alone.','Heliconias are also called lobster claws, or platanillos.','Torch ginger, the bast\u00f3n del emperador, comes from Southeast Asia and grows all over Puerto Rico.','PR-191 is the road that winds up into El Yunque.','La Mina Falls is fed by the R\u00edo La Mina, which flows down from the Palo Colorado area.','The bamboo along El Yunque\u2019s roads isn\u2019t native. It was planted to hold the soil on the slopes.','From the towers on a clear day you can see all the way to the Atlantic and the islands off Fajardo.','El Yunque\u2019s rivers have natural pools for swimming, like the ones at Juan Diego Falls.'],
+const FACTS={luquillo:['Luquillo is called la Capital del Sol and la Riviera de Puerto Rico. People from Luquillo are nicknamed los come cocos, and the coconut palm is the town\u2019s official plant.','Luquillo takes its name from Loquillo, a Ta\u00edno cacique who held out against the Spanish in the mountains.','The Kioskos de Luquillo are a row of about sixty food kiosks along PR-3, next to the beach. On Friday and Saturday nights their bars stay open until 2 in the morning.','Balneario La Monserrate, Luquillo Beach, has Mar Sin Barreras, a ramp and special chairs so people with disabilities can get into the sea.','Leatherback sea turtles, called tinglar in Puerto Rico, nest on Luquillo\u2019s beaches. The town celebrates them every spring with the Festival del Tinglar.','The Parroquia San Jos\u00e9 was built in 1931. Inside, its carved wooden altar is framed by coconut palms.','The Casa Alcald\u00eda of Luquillo was finished in 1932.','773 Ice Cream & Co. is named after the town\u2019s zip code, 00773.','Behind the beach rises the Sierra de Luquillo with El Yunque, the only tropical rainforest in the United States National Forest System.'],mar:['La Parguera, in Lajas, takes its name from the pargo (snapper), a fish that has always been common in its waters.','La Pared, off La Parguera, is a wall reef: it starts at about 60 feet and drops past 200 feet into the deep blue.','Parrotfish (cotorros) are among the most abundant big fish on the reefs of La Parguera. They nibble algae off the coral, and much of the white sand is coral they have eaten and passed.','Yellowtail snappers (colirrubias) crowd under the dive boats of La Parguera, hoping for scraps.','Spiny lobsters hide in the cracks of the reef by day and come out to feed at night.','Lionfish are not from the Caribbean: they reached the reefs of La Parguera around 2009. Divers and fishers catch them to protect the native fish.','Christmas-tree worms live on the corals of Cayo Media Luna. They pull back into their tubes in a blink when something comes close.','The red mangroves of La Parguera stand on prop roots. Under the water those roots are a nursery: baby fish hide between them until they are big enough for the reef.','Manatees graze on the seagrass of the south coast. Boats must slow down in manatee zones: a propeller is their worst danger.','The University of Puerto Rico studies the sea from its marine lab on Isla Magueyes, right in front of La Parguera.','The mero guasa (Goliath grouper) can pass 800 pounds and 8 feet. It is fully protected in Puerto Rico: catching or keeping one is against the law.','Mona Island is one of the biggest nesting places of the carey (hawksbill turtle) in the whole Caribbean, and the carey eats mostly sponges off the reef.','The queen conch (carrucho) looks around with two eyes on stalks, each one moving on its own. In Puerto Rico its season closes from August to October so the young can grow.','The Caribbean reef octopus changes colour in a blink, hunts at night and loves to eat spiny lobsters.','The long-spined sea urchin keeps the reef clean by grazing algae. A die-off in 1983 killed most of them, and another hit Puerto Rico in 2022.','The flamingo tongue snail eats sea fans and keeps their chemical defences in its own body.','Elkhorn coral, the cuerno de alce of the shallow reef, is a threatened species, and the waters around Puerto Rico are protected as its critical habitat.'],lares:['Lares is called la Ciudad del Grito: on September 23, 1868, the Grito de Lares, the uprising against Spanish rule, began here. Every year the town remembers it in the Plaza de la Revolución.','The flag of the Grito, light blue and red with a white cross and a white star, was designed by Ramón Emeterio Betances. Today it is the official flag of the town of Lares.','Lares sits high in the Cordillera Central, among coffee farms. It is also called la Capital de la Montaña.','The Heladería Lares, on Calle Vilella since 1968, has made more than 500 flavours in its history, like maíz, arroz con habichuelas and bacalao.','La Tetita Lareña is famous for its tetitas, límbers frozen in a little plastic cone.','The Iglesia San José faces the Plaza de la Revolución. The parish was founded in the 1830s.','The singer José Feliciano grew up loving his hometown: Lares has a little plaza with his mural and the words Pueblo Mío.'],cayey:['Cayey is called la Ciudad de las Brumas, the City of Mists, for the fog that settles in its mountain valleys.','Cayey sits high in the Sierra de Cayey, in the mountains of central-eastern Puerto Rico.','Guavate, a barrio of Cayey, is famous for its lechoneras along PR-184, where whole pigs are roasted on the spit (lechón asado).','The painter Ramón Frade (1875–1954) was born in Cayey. His painting El pan nuestro shows a jíbaro carrying his harvest.','The church on the plaza is the parish of Nuestra Señora de la Asunción, and Cayey celebrates its patron saint in August.','The Monumento al Jíbaro Puertorriqueño stands beside the PR-52. Everybody calls it the Jíbaro of Cayey, but it sits just over the line, in Salinas.','Las Tetas de Cayey are two rocky twin peaks of the Sierra de Cayey that you can see from the PR-52.','The University of Puerto Rico has a campus in Cayey.'],sabanera:['Sabanera is in barrio Navarro, Gurabo, in the green valley of the Río Gurabo in eastern Puerto Rico.','Gurabo is called la Ciudad de las Escaleras, the City of Stairs, for the long step streets that climb the hill in its old town.','Gurabo became a town in 1815. Before that, its land was part of Caguas.','Long before the houses, the land by the river grew sugar cane. Records of historic sites place the ruins of a 19th-century sugar estate, Hacienda Felicidad, in barrio Navarro.','The flamboyán (Delonix regia) comes from Madagascar, but it has become a symbol of Puerto Rico. It covers itself in red-orange flowers in late spring and summer.','In Puerto Rico the hibiscus flower is called amapola.','Green iguanas are not native to Puerto Rico. They arrived as pets, and now they sunbathe all over the island.','The coquí gets its name from its call: co-quí! Only the males sing.'],yunque:['The Ta\u00edno believed the good spirit Yuk\u00edy\u00fa lived on top of El Yunque and protected them from Jurac\u00e1n, the spirit of storms.','The Iguaca Aviary in El Yunque breeds Puerto Rican parrots to help bring them back. Captive-bred parrots were first released in El Yunque in 2000.','Ta\u00edno petroglyphs, faces and figures carved into stone, can be found on boulders along El Yunque\u2019s rivers.','La Mina Falls is one of El Yunque\u2019s most popular waterfalls. People swim in the pool below it.','The little stone tower on Mt. Britton was built in the 1930s by the Civilian Conservation Corps.','The San Pedrito, or Puerto Rican tody, is a tiny green bird with a red throat found only in Puerto Rico.','Lagartijos (anoles) bob up and down and flash a colorful throat fan to show off.','El Yunque averages about 120 inches of rain a year.','El Yunque is the only tropical rainforest in the U.S. National Forest System.','It\u2019s the smallest forest in that system, and one of the most diverse.','El Yunque has been a protected forest since 1903.','El Toro is the highest peak in the Sierra de Luquillo.','El Yunque has four kinds of forest: tabonuco, palo colorado, sierra palm and dwarf forest.','Cotorras nest in tree hollows, like old palo colorado trees, but can\u2019t dig their own.','Hurricane María wiped out El Yunque\u2019s wild cotorras in 2017. Aviary-raised birds are bringing them back.','A 2026 estimate puts El Yunque\u2019s wild cotorras at about 100.','Coquís sing mostly from dusk until dawn.','Puerto Rico\u2019s cucubano fireflies glow from lights near their heads instead of flashing their tails.','Only male coquís sing. The co warns other males and the quí calls to females.','97 kinds of birds live in El Yunque, and 45 of them are migratory.','People often mistake the tiny San Pedrito for a hummingbird.','Sierra palms can grow about 45 feet tall.','Yokahú Tower was built in the early 1960s.','Crested, giant and emerald anoles all live in El Yunque.','The cotorra\u2019s favourite food is sierra palm fruit.','13 of Puerto Rico\u2019s 17 native coquí species live in El Yunque.','The name may come from the Taíno word Yuké, for its cloud-covered peaks.','The cotorra is Puerto Rico\u2019s only native parrot, and it\u2019s endangered.','The little green bird with a red throat is the San Pedrito.','La Coca Falls drops 85 feet onto huge rocks beside the road.','Yokahú Tower is 69 feet tall.','The zumbadorcito de Puerto Rico, the Puerto Rican emerald, is a tiny hummingbird found only on the island.','The múcaro, the Puerto Rican screech owl, lives only in Puerto Rico and hunts at night.','The Puerto Rican boa is the island\u2019s biggest native snake. It\u2019s found only here, isn\u2019t venomous, and is protected.','In Puerto Rico, the bromeliads that grow on tree trunks are called curujeyes.','Dozens of kinds of wild orchids grow in El Yunque, many of them up on tree trunks.','The black-and-yellow caterpillar with the red head is the tetrio sphinx. Its bright colors warn birds to leave it alone.','Heliconias are also called lobster claws, or platanillos.','Torch ginger, the bast\u00f3n del emperador, comes from Southeast Asia and grows all over Puerto Rico.','PR-191 is the road that winds up into El Yunque.','La Mina Falls is fed by the R\u00edo La Mina, which flows down from the Palo Colorado area.','The bamboo along El Yunque\u2019s roads isn\u2019t native. It was planted to hold the soil on the slopes.','From the towers on a clear day you can see all the way to the Atlantic and the islands off Fajardo.','El Yunque\u2019s rivers have natural pools for swimming, like the ones at Juan Diego Falls.'],
   hurricane:['The word hurricane comes from the Spanish hurac\u00e1n, likely from Jurac\u00e1n, a Ta\u00edno storm spirit.','Guabancex was the Ta\u00edno spirit of storms, often shown with arms curling in a spiral.','The Atlantic hurricane season runs from June 1 to November 30.','Hurricane Mar\u00eda hit Puerto Rico near Yabucoa on September 20, 2017, as a Category 4 storm.','Puerto Ricans used to name hurricanes after the saint\u2019s day they hit, like San Ciriaco in 1899 and San Felipe in 1928.','San Felipe II, in 1928, is the only Category 5 hurricane on record to hit Puerto Rico.','In the Northern Hemisphere, hurricanes spin counter-clockwise.','A tropical storm becomes a hurricane when its winds reach 74 mph.','Hurricane Hugo hit El Yunque hard in 1989, and the forest grew back.','The busiest stretch of hurricane season is usually August to October.'],
   sanjuan:['Construction on El Morro began in 1539.','El Morro and Castillo San Crist\u00f3bal became part of the National Park Service in 1949.','The big lawn in front of El Morro is a favourite spot for flying chiringas.','The garita, a Spanish sentry box on the old city walls, is a symbol of Puerto Rico.','Old San Juan\u2019s blue cobblestones are called adoquines. The story goes that they came over as ship ballast.','Piraguas are named for their pyramid shape. Pirag\u00fceros sell them from colorful pushcarts.','Favourite piragua flavours include frambuesa, tamarindo, coco, pi\u00f1a and ajonjol\u00ed.','In Puerto Rico, mantecado is the word for vanilla-style ice cream. Coco and parcha (passion fruit) are favourites too.','La Fortaleza is the oldest executive mansion still in use in the Western Hemisphere.','Calle de la Fortaleza is nicknamed Umbrella Street for the colorful umbrellas hung above it.','Old San Juan\u2019s forts and La Fortaleza are a UNESCO World Heritage Site.','Castillo San Crist\u00f3bal is the largest fort Spain built in the Americas.','The top of El Morro\u2019s lighthouse was destroyed in the 1898 bombardment of San Juan.','A colony of street cats lives along the Paseo del Morro, looked after by volunteers.','The flag door in Old San Juan was painted in 2012 by a group of printmakers. In 2016 it was repainted in black and white as a protest against the federal oversight board, and it\u2019s still black and white.','Capilla del Cristo sits at the end of Calle del Cristo. Legend says it was built where a young rider went over the wall during a horse race in the 1750s.','The Ra\u00edces fountain on Paseo de la Princesa, by sculptor Luis Sanguino (1992), celebrates Puerto Rico\u2019s Ta\u00edno, Spanish and African roots.','Juan Ponce de Le\u00f3n is buried in the Catedral de San Juan Bautista.','La Fortaleza\u2019s blue facade sits at the end of Calle de la Fortaleza.','La Garita del Diablo, on the walls by Castillo San Crist\u00f3bal, is named for a legend about soldiers who vanished from it at night.','Every January the Fiestas de la Calle San Sebasti\u00e1n (la SanSe) fill Old San Juan with music and cabezudos, dancers in giant painted heads.','The T\u00f3tem Tel\u00farico in Plaza del Quinto Centenario is a ceramic column by Jaime Su\u00e1rez, made in 1992 with clay and granite from across the Americas.','Some summer days, dust from the Sahara Desert drifts across the Atlantic and turns Puerto Rico\u2019s sky hazy.'],
   caguas:['Caguas calls itself "Centro y Coraz\u00f3n de Puerto Rico": it sits near the middle of the island, where the highways meet.','At Christmas the old Casa Alcald\u00eda and Plaza Palmer get covered in lights, with a giant light tree, arches and stars.','Caguas is named after Caguax, the Ta\u00edno cacique of the Turabo valley when the Spanish arrived.','Caguas sits in the Valle del Turabo, a valley ringed by mountains in the middle of the island.','Caguas is called La Ciudad Criolla and La Cuna de los Trovadores.','Caguas was founded in 1775 as San Sebasti\u00e1n del Pi\u00f1al de Caguax.','The pineapples on the Caguas coat of arms stand for El Pi\u00f1al, the town\u2019s old name.','The flower clock in Plaza Palmer has 12 faces of famous cag\u00fce\u00f1os around its edge.','La India, the Monumento a la Herencia Ta\u00edna, is a bronze Ta\u00edna woman with open arms.','The Catedral Dulce Nombre de Jes\u00fas looks out over Plaza Palmer.','The old Casa Alcald\u00eda on Plaza Palmer now houses the Museo de Historia de Caguas.','Caguas got its title of city in 1894.','The Criollos de Caguas are one of Puerto Rico\u2019s winter baseball teams.','For Christmas, the old Casa Alcald\u00eda in Caguas lights up with poinsettias and \u201cLe Lo Lai\u201d.','Puerto Rico\u2019s Christmas season is one of the longest anywhere, running past Three Kings Day into the Octavitas.','The Museo de Arte de Caguas sits in the old town, a short walk from Plaza Palmer.','The Caguas trolley gives free rides around the old town.','Paseo Gautier Ben\u00edtez is named after Caguas-born Jos\u00e9 Gautier Ben\u00edtez, the great poet of Puerto Rican Romanticism.','Abelardo D\u00edaz Alfaro, author of Terrazo (1947), was born in Caguas.','The Centro Musical Criollo Jos\u00e9 Ignacio Quint\u00f3n plays only Puerto Rican folk music, inside a church built in 1909.','Composer Jos\u00e9 Ignacio Quint\u00f3n, famous for his danzas, was born in Caguas in 1881.','The Criollos de Caguas have won five Caribbean Series: 1954, 1974, 1987, 2017 and 2018.','Boxing champ Miguel Cotto was born in Caguas in 1980.','Francisco Lindor and Alex Cora were both born in Caguas.','Caguas tobacco was so prized that Cuba reportedly imported it for its cigars. The Museo del Tabaco tells the story.','The Centro de Bellas Artes de Caguas was built where the General Cigar Company used to be.','CIMATEC opened in 2008, the first school in Puerto Rico sponsored by a municipality.','The Ritmo monument honors bomba: two bronze dancers and a giant drummer on his barril.','The Jard\u00edn Bot\u00e1nico y Cultural William Miranda Mar\u00edn opened in Caguas in 2007.','Caguas turned 250 in 2025.','Caguas opened its new Casa Alcald\u00eda in 2010, named after longtime mayor William Miranda Mar\u00edn.','At Christmas, the Estrella de la Paz lights up on a hilltop in La Mesa, above the Caguas valley. It grew from 20 feet to 105 feet tall.','Caguas tobacco was dried in wooden ranchos de tabaco out in the hills.','Every Christmas season, Caguas holds a Promesa a los Tres Santos Reyes on the cathedral steps.','Las Catalinas Mall opened in Caguas on December 4, 1997, and was renamed Shops at Caguas in 2023.','Plaza Centro Mall started as an open-air center, and in 2000 it was joined to its newer enclosed half.','Inside the Centro de Bellas Artes de Caguas, a wall of bright stained glass glows under a skylight.','The Criollos de Caguas play at the Estadio Yldefonso Sol\u00e1 Morales.','The Autopista Luis A. Ferr\u00e9, PR-52, runs through Caguas on its way between San Juan and Ponce.','Lots of Puerto Rican houses keep a tinaco, a water tank, on the roof for when the water goes out.','Rebar sticking up from a roof in Puerto Rico usually means a second floor is coming\u2026 someday.','Puerto Rican houses are built in concrete to stand up to hurricanes, with rejas on the windows and doors.','Limbers are frozen juice in a cup, often sold from home freezers. Legend says the name comes from aviator Charles Lindbergh, who visited Puerto Rico in 1928.'],
@@ -2662,6 +2662,9 @@ ALB.arecibo.push(['sapo','🐸','El sapo concho',()=>!!id2G.sapoSaw]);ALB.luquil
 ALB.cayey.push(['pastelhoja','🎄','El pastel en hoja',()=>!!ID2.ate.pastelhoja]);ALB.sanjuan.push(['piragua','🍧','La piragua',()=>!!ID2.ate.piragua]);
 ALB.lares.push(['almojabana','🧆','La almojábana',()=>!!ID2.ate.almojabana],['heladoarroz','🍨','Helado de arroz con habichuelas',()=>!!ID2.ate.heladoarroz]);
 ALB.mar=[['marmedialuna','🪸','El arrecife de Media Luna',()=>cbSaid.marmedialuna],['marpared','🖤','El coral negro de La Pared',()=>cbSaid.marpared],['marmanati','🥹','Mamá manatí comiendo yerba',()=>cbSaid.eggmarmanati],['marcarey','🐢','El carey y su esponja',()=>cbSaid.eggmarcarey],['marmorena','😬','La morena verde',()=>cbSaid.eggmarmorena],['marleon','🦁','El pez león (invasor)',()=>cbSaid.eggmarleon],['marchucho','🪽','La raya águila de La Pared',()=>cbSaid.eggmarchucho],['marchapin','🐟','Primo chapín',()=>cbSaid.eggmarchapin],['marchispas','✨','Chispitas de noche',()=>place==='mar'&&nightW()>.5&&marSpark>=20],['margusano','🎄','Los arbolitos del arrecife',()=>cbSaid.eggmargusano],['marjardin','🪸','El jardín de abanicos',()=>cbSaid.marjardin],['marcolirrubias','🐟','Las colirrubias del bote',()=>cbSaid.marsubida],['martinglar','🐢','¡El tinglar de paso!',()=>cbSaid.eggmartinglar],['martiburon','🦈','El tiburón de La Pared',()=>cbSaid.martiburon],['martigre','🦈','¡Un tiburón tigre!',()=>cbSaid.eggmartigre],['marcofresi','🏴‍☠️','El cofre de Cofresí',()=>cbSaid.eggmarcofresi],['marbotella','🍾','Un mensaje en una botella',()=>cbSaid.eggmarbotella],['marselfie','📸','El photobomb de la tortuga',()=>cbSaid.eggmarselfie],['marboda','💍','La pedida bajo el agua',()=>cbSaid.eggmarboda],['marparguerita','🛶','La yola La Parguerita',()=>cbSaid.eggmarparguerita],['marparranda','🎶','La parranda de peces',()=>cbSaid.eggmarparranda]];
+/*mar2b*/ALB.mar.push(['pulpo','🐙','El vasito de ensalada de pulpo',()=>!!ID2.ate.pulpo],['carrucho','🐚','La ensalada de carrucho',()=>!!ID2.ate.carrucho],['empL','🦞','La empanadilla de langosta',()=>!!ID2.ate.empL],
+  ['marpulpo','🐙','El pulpo que se pone colorao',()=>cbSaid.marpulpo],['marguasa','🐟','¡El mero guasa de La Pared!',()=>cbSaid.marguasa],['mardelfin','🐬','¡Los delfines brincando!',()=>cbSaid.mardelfin]);
+
 ALB.caborojo=[['crsalinas','🩷','Las Salinas rosadas',()=>cbSaid.crestanques],['crmontana','🧂','La montaña de sal',()=>cbSaid.crmontana],['crfaro','🗼','El Faro Los Morrillos',()=>cbSaid.crfaro],['crpuente','🪨','El Puente de Piedra',()=>cbSaid.crpuente],['crbandera','🇵🇷','El muelle de la bandera',()=>cbSaid.crbandera],['crsuerte','🛶','La yola Suerte',()=>cbSaid.crpescadores],['crestrellas','⭐','Estrellas de mar en Los Pozos',()=>cbSaid.crpozos],['chillo','🐟','El chillo frito',()=>!!ID2.ate.chillo],['sorullos','🌽','Los sorullitos con mayoketchup',()=>!!ID2.ate.sorullos],['ostiones','🦪','Los ostiones',()=>!!ID2.ate.ostiones],['crmariquita','💛','La mariquita (en peligro)',()=>cbSaid.eggcrmariquita],['crgallareta','💜','La gallareta azul',()=>cbSaid.eggcrgallareta],['crmono','🐒','El mono patas escondido',()=>cbSaid.eggcrmono],['crovni','🛸','Un OVNI sobre la laguna',()=>cbSaid.eggcrovni],['crabducida','👽','¡Abducida en Cabo Rojo!',()=>false],['crarco','🌅','El sol dentro del Puente',()=>cbSaid.crmomento],['crfaronoche','🌌','El faro de noche',()=>place==='caborojo'&&!!crOn.faronoche],['crnavidad','🎄','La estrellita de la sal',()=>crN&&cbSaid.crmontana]];
 ALB.sabanera.push(['sbladra','🐶','Lucas te ladró',()=>false]);ALB.sanjuan.push(['anflow','🥤','El pasito del vasito rojo',()=>false],['nochesj','🌊','La Noche de San Juan',()=>false]);
 for(const m of MAPS)if(ALB[m])ALB[m].push(['cdor_'+m,'🌟','Coquí dorado escondido',()=>!!(hcq&&hcq.found&&hcq.m===m)]);
@@ -8931,6 +8934,164 @@ def('anemona',{box:[-52,-62,52,8],frames:6,label:'anémona gigante · giant Cari
     E(tx,ty,row?2.6:2.3,row?2.4:2.1,a);F(row?RG(tx-1,ty-1,0,tx,ty,3.2,[0,'#f0b8ee',.55,'#c068cc',1,'#8a3aa8']):'#9a5aa8');S('#6a2a7a',.6)}
     if(!row)F('#e0b088',P('M-11,-20 C-6,-24 6,-24 11,-20 C6,-18 -6,-18 -11,-20 Z'))}
 });
+// ---- (mar2b) new species for Bajo el Mar, same helpers and conventions as the rest of fish_lib (100 units = size px, faces right)
+// mero cherna (Nassau grouper): pale tan with five dark bars, the black saddle on the tail stock, the dark stripe through the eye
+// and the "tuning fork" on the forehead, a big jutting lower jaw
+function grouperBody(t,o){const ty=Math.sin(t)*o.sw;
+  const body=P(o.body);
+  // caudal fin (rounded), soft dorsal, anal, then the body over them
+  fin(o.tA,o.tB,o.tail.map(p=>[p[0],p[1]+ty*(p[0]<o.tA[0]-6?1:.5)]),LG(o.tA[0],0,o.tail[1][0],0,[0,o.finC,1,o.finC2]),o.ol,7,o.ray,.5,.4);
+  fin(o.sdA,o.sdB,o.sd,LG(0,o.sdA[1]-8,0,o.sdA[1],[0,o.finC2,1,o.finC]),o.ol,6,o.ray,.5,.35);
+  fin(o.anA,o.anB,o.an,LG(0,o.anA[1],0,o.anA[1]+8,[0,o.finC,1,o.finC2]),o.ol,5,o.ray,.5,.35);
+  // the spiny dorsal: membranes notched between the spines
+  const sp=fin(o.dA,o.dB,o.d,LG(0,o.dA[1]-7,0,o.dA[1],[0,o.finC2,1,o.finC]),o.ol,0);
+  clip(sp,()=>{c.strokeStyle=o.ray;lw(.6);c.beginPath();for(let k=0;k<o.d.length;k+=2){const p=o.d[k];c.moveTo(p[0]+1.2,o.dA[1]+1);c.lineTo(p[0],p[1])}c.stroke()});
+  F(LG(0,o.top,0,o.bot,o.bg),body);
+  o.marks(body);
+  scales(body,-36,46,o.top+2,o.bot-1,3.2,o.scale,.18,.5);
+  sheen(body,8,o.bot-6,30,6,o.belly,.7);
+  gloss(o.gl,'#fff8e8',.35);
+  // gill cover edge and the mouth
+  S(o.gillC,.8,P(o.gill));o.mouth();
+  S(o.ol,1,body);
+  // pelvic and pectoral fins in front
+  fin(o.pvA,o.pvB,o.pv,o.finC,o.ol,3,o.ray,.5,.4);
+  pec(o.pc[0],o.pc[1],o.pc[2],o.pecC,o.ol,o.ray,t,{droop:.5,flap:.1,h:1.3})}
+def('mero',{box:[-56,-27,54,27],frames:4,label:'mero cherna · Nassau grouper'},function(t,N){
+  grouperBody(t,{sw:2.2,ol:'#5a4230',ray:'#7a5a40',finC:'#b89a78',finC2:'#d8c4a2',pecC:'rgba(220,196,160,.85)',scale:'#7a5c42',belly:'#fff6e6',gillC:'#8a6a50',
+    body:'M49,-1 C48,-8 40,-15 26,-17 C10,-19 -12,-16 -26,-10 C-32,-7 -36,-5 -38,-4.4 L-38,4.4 C-34,5.6 -28,8 -20,11 C-4,16 16,17 30,14.6 C40,12.4 47,8.4 51.6,4.4 C51.8,2.4 50.4,.4 49,-1 Z',
+    top:-19,bot:17,bg:[0,'#9a7c5c',.35,'#c8b08c',.7,'#e8dcc2',1,'#f6efe0'],
+    gl:'M44,-7 C38,-13 26,-16.4 10,-17.6 C22,-15.4 34,-12.4 42,-6.4 Z',
+    tA:[-37,-4.6],tB:[-37,4.6],tail:[[-44,-10],[-51,-11.4],[-54.4,-5],[-55,0],[-54.4,5],[-51,11.4],[-44,10]],
+    dA:[22,-16.6],dB:[-6,-17.6],d:[[20,-23.4],[17,-20.4],[13.4,-24.6],[10,-20.8],[6.6,-24.8],[3.2,-21],[-.4,-24.4],[-3.6,-20.6],[-6.6,-21.6]],
+    sdA:[-6,-17.6],sdB:[-28,-9],sd:[[-9,-25.6],[-17,-25.6],[-24,-20.6],[-29.4,-13]],
+    anA:[-12,13.4],anB:[-30,7.4],an:[[-15,20.6],[-23,20],[-30.6,12.6]],
+    pvA:[16,15.6],pvB:[9,16.2],pv:[[10.6,24.6],[5,22.6]],pc:[20,4,17],
+    gill:'M30,-13 C25,-6 24.4,3 27.4,12',
+    marks:(body)=>clip(body,()=>{
+      // five dark bars, a little ragged and leaning, the middle ones forked at the top like the real fish
+      const bars=[[33,4.2,.1],[17,5.4,.16],[1,5.6,.12],[-14,5,.14],[-27,4.2,.08]];
+      for(let i=0;i<bars.length;i++){const[bx,w,lean]=bars[i];c.beginPath();const top=-20,bot=18;c.moveTo(bx-w+lean*20,top);
+        for(let k=0;k<=6;k++){const u=k/6,y=lerp(top,bot,u);c.lineTo(bx+w+lean*(10-u*20)+Math.sin(i*3+k*1.9)*1,y)}
+        for(let k=6;k>=0;k--){const u=k/6,y=lerp(top,bot,u);c.lineTo(bx-w+lean*(10-u*20)+Math.sin(i*5+k*2.3)*1,y)}c.closePath();
+        c.globalAlpha=i===0?.55:.68;c.fillStyle=i%2?'#5e3e28':'#6a482e';c.fill();c.globalAlpha=1;
+        if(i>0&&i<4){c.fillStyle='#efe4cc';c.beginPath();c.moveTo(bx+lean*10-.8,top);c.lineTo(bx+lean*8+.8,top);c.lineTo(bx+lean*6,-12);c.closePath();c.fill()}}
+      // the black saddle on the tail stock
+      E(-33.4,-3.4,4.6,3.4,-.2);F('#1e1610');
+      // the head: dark stripe snout-eye-nape, the forked "tuning fork" on the forehead, a row of dark dots under the eye
+      c.strokeStyle='#4a2e1c';lw(2.6);c.beginPath();c.moveTo(49,-3.6);c.quadraticCurveTo(42,-7,37,-8.4);c.quadraticCurveTo(30,-10.4,22,-17);c.stroke();
+      lw(1.3);c.beginPath();c.moveTo(44,-9.6);c.quadraticCurveTo(39,-13,33,-15.6);c.moveTo(39.6,-11.6);c.lineTo(36,-16.2);c.stroke();
+      for(const[a,b]of[[40,-2.6],[42.6,-3.4],[38.4,.2],[41,.4],[44.6,-1.4]]){E(a,b,.75,.75);F('#2a1a10')}}),
+    mouth:()=>{S('#4a3022',1,P('M51.6,3.4 C47,4.4 43,4.6 40.4,3.6'));F('#e8d8bc',P('M51.6,4.4 C48,6.6 44,7 40.6,5.4 C44,5.6 48,5.2 51.6,4.4 Z'));
+      eye(36.4,-8,3.3,'#c8963a','#2a1a10',{pupil:.55})}});
+});
+// mero guasa (Goliath grouper): huge and heavy, broad flat head, tiny eyes, rounded fins; olive-brown, oblique darker bars and
+// small black spots over the head, the front of the body and the fins
+def('guasa',{box:[-58,-33,58,31],frames:4,label:'mero guasa · Goliath grouper'},function(t,N){
+  grouperBody(t,{sw:1.6,ol:'#4a3e22',ray:'#6a5a34',finC:'#8a7a4a',finC2:'#a8965e',pecC:'rgba(170,150,96,.9)',scale:'#5a4c2a',belly:'#efe4bc',gillC:'#5a4a2a',
+    body:'M52,-1 C51,-11 42,-21 24,-24 C4,-27 -18,-22 -30,-12 C-35,-8 -38,-6.4 -39.4,-5.4 L-39.4,5.4 C-35,7.4 -28,12 -16,16.4 C2,22.4 26,22.4 40,16.4 C48,12.4 52.4,7.4 53.6,3 C53.4,1.4 52.8,0 52,-1 Z',
+    top:-27,bot:23,bg:[0,'#6e6236',.4,'#9a8a54',.75,'#bcae78',1,'#d8cc9c'],
+    gl:'M46,-12 C38,-19 24,-23 6,-24.4 C22,-21.6 36,-17.6 44,-10.4 Z',
+    tA:[-38.4,-5.6],tB:[-38.4,5.6],tail:[[-46,-13],[-52.4,-12],[-56.6,-5],[-57.4,1],[-56,8],[-51,14],[-45,13]],
+    dA:[20,-23.6],dB:[-4,-25.6],d:[[18,-28],[15,-26.4],[11.6,-29],[8.4,-27],[5,-29.6],[1.8,-27.6],[-1.4,-29.8],[-4.4,-27.6]],
+    sdA:[-4,-25.6],sdB:[-30,-12],sd:[[-8,-31],[-17,-31],[-25,-26],[-31.6,-17]],
+    anA:[-12,18],anB:[-32,8.6],an:[[-15,25.4],[-24,24.6],[-33,14]],
+    pvA:[18,20.6],pvB:[10,21.4],pv:[[12,30],[6,28]],pc:[22,5,19],
+    gill:'M30,-17 C24,-8 23.6,6 27,17',
+    marks:(body)=>clip(body,()=>{
+      for(let i=0;i<5;i++){const bx=30-i*14;c.beginPath();c.moveTo(bx+6,-28);c.quadraticCurveTo(bx-2,-4,bx-8,24);c.lineTo(bx-2,24);c.quadraticCurveTo(bx+5,-4,bx+12,-28);c.closePath();c.fillStyle='rgba(70,56,26,.32)';c.fill()}
+      E(10,-6,26,14);F('rgba(200,184,120,.18)');
+      // small black spots: dense on the head and the front, fewer to the back
+      for(let i=0;i<120;i++){const a=hh(i*3.1),b=hh(i*7.7),px=-30+Math.pow(a,.6)*82,py=-22+b*42;if(hh(i*2.3)>(px+34)/80+.15)continue;E(px,py,.5+hh(i)*.5,.5+hh(i)*.5);F('rgba(26,20,10,.8)')}}),
+    mouth:()=>{F('#d8cc9c',P('M53.4,3 C50,7.8 44,9 37,7 C43,6.4 49,5 53.4,3 Z'));S('#3a2e18',1.1,P('M53.6,2.6 C48,5 43,5.6 37,4.6'));S('#3a2e18',.7,P('M37,4.6 C35.4,5.6 35.6,7.4 37,7'));
+      eye(38,-10.4,2.3,'#a8822e','#1e160a',{pupil:.6})}});
+});
+// cachúa (queen triggerfish): a deep diamond body, blue-green above and gold below, the two electric-blue stripes on the face,
+// lines radiating from the eye, the trigger spine, and the long streamers on the soft fins and the lunate tail
+def('cachua',{box:[-58,-38,48,38],frames:4,label:'cachúa · queen triggerfish'},function(t,N){const ty=Math.sin(t)*1.8;
+  const body=P('M44,-2 C42,-8 36,-14 26,-20 C16,-26 4,-27 -6,-24 C-16,-20 -24,-12 -28,-6 L-28,6 C-24,12 -14,20 -2,24 C10,26 22,22 32,14 C38,9 43,4 44,-2 Z');
+  const fc=LG(0,-30,0,30,[0,'#4a9ab8',.5,'#5ab0c0',1,'#3a8aa8']);
+  fin([-27,-5],[-27,5],[[-38,-10+ty],[-46,-20+ty],[-56,-27+ty],[-46,-12+ty],[-42,0+ty],[-46,12+ty],[-56,27+ty],[-46,20+ty],[-38,10+ty]],fc,'#1e5a76',8,'#2a6a88',.5,.4);
+  fin([-4,-24],[-26,-9],[[-10,-30],[-22,-36],[-36,-38],[-30,-26],[-27,-14]],fc,'#1e5a76',6,'#2a6a88',.5,.4);
+  fin([-4,24],[-26,9],[[-10,30],[-22,36],[-36,38],[-30,26],[-27,14]],fc,'#1e5a76',6,'#2a6a88',.5,.4);
+  // the first dorsal: the trigger spine folded in a groove
+  F('#3a7a96',P('M10,-25.4 L6,-31.4 L3,-30.6 L2,-25.8 Z'));S('#1e5a76',.7,P('M10,-25.4 L6,-31.4 L3,-30.6 L2,-25.8'));
+  F(LG(0,-26,0,26,[0,'#5e8ea8',.42,'#7aa4b0',.62,'#c8b46a',1,'#e8cc6a']),body);
+  clip(body,()=>{// gold on the throat and belly, dark tiles of the scales, the blue ring round the tail stock
+    F('rgba(240,196,90,.55)',P('M44,-2 C40,6 30,16 14,22 C26,26 40,14 44,-2 Z'));
+    c.strokeStyle='rgba(30,70,96,.16)';lw(.4);for(let gx=-26;gx<40;gx+=4.2){c.beginPath();c.moveTo(gx,-28);c.lineTo(gx+10,28);c.stroke();c.beginPath();c.moveTo(gx+10,-28);c.lineTo(gx,28);c.stroke()}
+    c.strokeStyle='#3ad0ff';lw(1.8);c.beginPath();c.moveTo(-24,-9);c.quadraticCurveTo(-20,0,-24,9);c.stroke();
+    // the two electric-blue face stripes, from the mouth back under the eye and to the pectoral
+    c.strokeStyle='#22b8f0';lw(2.4);c.beginPath();c.moveTo(43,.6);c.quadraticCurveTo(30,4,16,1);c.moveTo(42,4.4);c.quadraticCurveTo(30,12,10,12.6);c.stroke();
+    c.strokeStyle='#9ae8ff';lw(.7);c.beginPath();c.moveTo(42,.4);c.quadraticCurveTo(30,3.4,17,.4);c.moveTo(41,4);c.quadraticCurveTo(30,11.2,11,11.8);c.stroke();
+    // dark lines radiating from the eye
+    c.strokeStyle='rgba(30,44,60,.7)';lw(.8);c.beginPath();for(let k=0;k<8;k++){const a=k/8*P2+.2;c.moveTo(26+Math.cos(a)*4,-11+Math.sin(a)*4);c.lineTo(26+Math.cos(a)*8.4,-11+Math.sin(a)*8)}c.stroke()});
+  gloss('M36,-12 C30,-19 18,-24 4,-25.4 C18,-22 28,-17 34,-10 Z','#ffffff',.35);
+  S('#1e4a66',1,body);
+  S('#1e3a4a',.8,P('M44,-2 C42,0 41,1 40,1.4'));E(43.4,-1.2,1.2,1);F('#f0d8a0');
+  eye(26,-11,3,'#e8b23a','#1a2430',{pupil:.5});
+  pec(12,2,11,'rgba(120,200,230,.75)','#1e5a76','#2a6a88',t,{droop:.4,flap:.14,h:1.1})});
+// pulpo de arrecife (Caribbean reef octopus): the mantle raised behind the head, the eyes with their horizontal pupils and the little
+// horn papillae over them, eight tapering arms with rows of suckers on their undersides, the skin mottled; two palettes: on the reef
+// (blue-green with brown mottling) and blended in with the tan of a column (camouflage)
+function octoArm(pts,w0,col,under,sk,suck){// a tapering arm along a smooth polyline, suckers on its underside
+  const n=pts.length,L=[],R=[];for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,u=i/(n-1),w=w0*(1-u*.88)+.25;
+    L.push([pts[i][0]-dy/d*w,pts[i][1]+dx/d*w]);R.push([pts[i][0]+dy/d*w,pts[i][1]-dx/d*w])}
+  const p=smooth(L.concat(R.reverse()),true);F(col,p);
+  clip(p,()=>{c.strokeStyle=under;lw(w0*.9);c.globalAlpha=.75;c.beginPath();c.moveTo(L[0][0],L[0][1]);for(let i=1;i<n;i++)c.lineTo(L[i][0],L[i][1]);c.stroke();c.globalAlpha=1;
+    for(let i=1;i<n-2;i+=2){E(pts[i][0]+(R[i][0]-pts[i][0])*.3,pts[i][1]+(R[i][1]-pts[i][1])*.3,.9*(1-i/n)+.3,.6*(1-i/n)+.25);F(sk)}});
+  if(suck)for(let i=1;i<n-1;i++){const s=(1-i/n)*1.3+.35,q=[L[i][0]+(pts[i][0]-L[i][0])*.15,L[i][1]+(pts[i][1]-L[i][1])*.15];E(q[0],q[1],s,s*.8);F(suck[0]);S(suck[1],.35)}
+  S(sk,.6,p)}
+function octo(t,pal){const ph=t;
+  // arm paths: from the base ring round the head, down to the sand and curling; the walking ones swing with t
+  const arm=(bx,by,ang,len,curl,sw,i)=>{const pts=[];let a=ang,x0=bx,y0=by;const seg=len/12;for(let k=0;k<13;k++){pts.push([x0,y0]);a+=curl*(k/12)+Math.sin(ph+i*1.3+k*.35)*sw*.06;x0+=Math.cos(a)*seg;y0+=Math.sin(a)*seg;if(y0>16){y0=16;a=Math.min(a,.1)}}return pts};
+  const back=[[-6,-6,2.4,30,.16,1,0],[-2,-4,2.0,34,.2,1,1],[4,-4,1.4,30,-.1,1,2],[10,-6,1.0,34,-.16,1,3]],
+        front=[[-8,-4,2.8,28,.2,1.4,4],[0,-2,1.9,36,.14,1.4,5],[8,-2,1.2,34,-.12,1.4,6],[14,-6,.3,26,.34,1.6,7]];
+  for(const[a,b,an,l,cu,s,i]of back)octoArm(arm(a,b,an,l,cu,s,i),3,pal.armB,pal.under,pal.ol,null);
+  // the mantle, raised and pointing back
+  const man=P('M4,-10 C-2,-12 -10,-20 -18,-32 C-24,-41 -22,-48 -14,-49 C-5,-50 2,-42 6,-32 C9,-24 10,-16 8,-10 Z');
+  F(LG(-20,-50,8,-10,[0,pal.m1,.6,pal.m2,1,pal.m3]),man);
+  clip(man,()=>{for(let i=0;i<26;i++){E(-18+hh(i*2.1)*26,-48+hh(i*5.3)*38,1.2+hh(i)*2.2,.9+hh(i*3)*1.6,hh(i*7)*3);F(pal.mot)}
+    for(let i=0;i<30;i++){E(-18+hh(i*4.7)*26,-48+hh(i*1.9)*38,.45,.45);F(pal.pap)}
+    alpha(NIGHT?.3:.55,()=>F(pal.hi,P('M-16,-46 C-11,-49 -5,-46 -2,-40 C-6,-43 -11,-44 -16,-46 Z')))});
+  S(pal.ol,.9,man);
+  // the head with the two eyes on top, papillae horns over them
+  const head=P('M-2,-8 C-4,-14 0,-20 7,-20 C14,-20 18,-14 17,-8 C16,-3 10,0 6,0 C2,0 -1,-3 -2,-8 Z');F(LG(0,-20,0,0,[0,pal.m2,1,pal.m3]),head);
+  clip(head,()=>{for(let i=0;i<10;i++){E(-1+hh(i*3.3)*18,-19+hh(i*6.1)*18,1+hh(i)*1.4,.8+hh(i)*1,0);F(pal.mot)}});S(pal.ol,.8,head);
+  for(const[ex,ey]of[[4.4,-14.6],[12.6,-15]]){E(ex,ey,2.5,2.7);F(pal.eyeR);S(pal.ol,.6);E(ex,ey,1.9,2);F('#e8d890');E(ex+.2,ey+.1,1.5,.55,.12);F('#1a1410');
+    alpha(NIGHT?.4:1,()=>{E(ex-.6,ey-1,.6,.5);F('#ffffff')});F(pal.m1,P(`M${ex-2.4},${ey-2.8} L${ex-.6},${ey-6.4} L${ex+1},${ey-2.8} Z`))}
+  // the funnel (siphon) at the side
+  F(pal.m3,P('M-1,-6 C-5,-6 -8,-4 -9,-2 C-6,-2 -3,-3 -1,-4 Z'));
+  // web between the front arms, then the front arms with their suckers
+  F(pal.armF,P('M-6,-4 C-6,2 6,4 16,-4 C10,-2 2,-1 -6,-4 Z'));
+  for(const[a,b,an,l,cu,s,i]of front)octoArm(arm(a,b,an,l,cu,s,i),3.4,pal.armF,pal.under,pal.ol,[pal.suck,pal.suckR])}
+def('pulpoC',{box:[-50,-52,52,20],frames:6,label:'pulpo · Caribbean reef octopus'},function(t,N){
+  octo(t,{m1:'#2e7a86',m2:'#4a9aa0',m3:'#6ab0a8',armB:'#3a7a80',armF:'#4c9298',under:'#c8d8c4',ol:'#1e4a52',mot:'rgba(140,86,50,.55)',pap:'rgba(220,240,230,.7)',hi:'#bfe8e0',eyeR:'#6a4a2a',suck:'#f0e8d8',suckR:'#9a8a78'})});
+def('pulpoR',{box:[-50,-52,52,20],frames:6,label:'pulpo · reef octopus, red (alarmed)'},function(t,N){
+  octo(t,{m1:'#a8322a',m2:'#c8503a',m3:'#e07a5a',armB:'#a8402e',armF:'#c25a42',under:'#f4d0c0',ol:'#5a1a14',mot:'rgba(120,30,20,.5)',pap:'rgba(255,220,200,.75)',hi:'#ffd0c0',eyeR:'#7a2a1a',suck:'#fff0e4',suckR:'#b87a6a'})});
+def('pulpoT',{box:[-50,-52,52,20],frames:6,label:'pulpo · reef octopus, camouflaged'},function(t,N){
+  octo(t,{m1:'#a87c48',m2:'#c49a5e',m3:'#ddb880',armB:'#b08650',armF:'#c49a62',under:'#ecdcb8',ol:'#6a4a26',mot:'rgba(110,70,30,.45)',pap:'rgba(250,236,200,.75)',hi:'#f4e0b8',eyeR:'#8a6a3a',suck:'#f6ecd4',suckR:'#a88a60'})});
+// tonina / delfín nariz de botella (bottlenose dolphin): countershaded grey, the melon and the short beak, the curved dorsal fin,
+// the flukes beating up and down
+def('delfin',{box:[-68,-30,62,24],frames:4,label:'delfín · bottlenose dolphin'},function(t,N){const fy=Math.sin(t)*4.6,st=Math.sin(t)*1.6;
+  const body=P(`M58,2.4 C57,.4 52,-1 47,-3 C45,-10 37,-13.4 26,-13.4 C8,-13.6 -16,-10.6 -34,-5.6 C-42,${-3.4+st*.4} -48,${-2+st} -53,${-1.2+st} L-53,${2+st} C-46,${3.6+st*.6} -38,6 -28,8.4 C-8,12.6 14,12.6 30,9.6 C40,7.6 50,6.4 56,4.6 C57.6,4 58.4,3.2 58,2.4 Z`);
+  // the flukes, seen edge-on: a thin blade that rises and falls
+  const fl=P(`M-50,${-1+st} C-56,${-3+fy} -62,${-4.6+fy} -67,${-3.6+fy} C-64,${-1+fy} -64,${1+fy} -67,${3+fy} C-62,${3.6+fy} -56,${2.6+fy} -50,${2+st} Z`);
+  F('#5e6c7a',fl);S('#2e3a46',.8,fl);
+  // the dorsal fin, curved back
+  const df=P('M-1,-12.6 C-4,-18 -9,-25 -17,-28 C-16,-22 -16,-15 -17,-10 Z');F(LG(0,-28,0,-11,[0,'#4a5866',1,'#62707e']),df);S('#2e3a46',.9,df);
+  F(LG(0,-14,0,12,[0,'#566472',.35,'#7a8896',.62,'#aab4be',1,'#e4e8ec']),body);
+  clip(body,()=>{F('rgba(80,94,108,.6)',P('M46,-3 C30,-10 0,-10 -30,-4 C-10,-6 20,-5 34,-2 C40,-1 44,-1 46,-3 Z'));// the cape
+    F('rgba(255,255,255,.5)',P('M40,5 C20,9 -6,10 -24,6 C-4,12 22,12 40,7 Z'));
+    alpha(N?.2:.4,()=>F('#ffffff',P('M44,-5 C36,-11 22,-12.6 6,-12.4 C22,-11 34,-9 42,-3.6 Z')))});
+  S('#2e3a46',1,body);
+  S('#2e3a46',.8,P('M47,-3 C49,-.4 52,1 58,2.4'));// the crease of the melon
+  S('#3a4652',.9,P('M58,3 C53,4.4 48,4.8 44,3.6 C42.6,3.2 41.6,2.2 41,1'));// the smile
+  E(39,-2.6,1.6,1.4);F('#141a20');alpha(N?.4:1,()=>{E(38.6,-3.1,.5,.45);F('#ffffff')});
+  S('#3a4652',.7,P('M33,-12.6 C34,-13.6 36,-13.6 37,-12.8'));// the blowhole
+  const pf=P('M28,6 C24,10 20,14 15,17 C17,12 20,8 23,5.4 Z');F('#6a7886',pf);S('#2e3a46',.8,pf)});
+for(const[k,v]of[['mero',58],['guasa',150],['cachua',40],['pulpoC',62],['pulpoR',62],['pulpoT',30],['delfin',110]])META[k].game=v;
+
 // in-game sizes (px, nose-to-tail) from the spec scale notes: a diver is ~30 px, Guayaba's bubble ~62 px.
 const GAME={colirrubia:34,sargento:24,cachicata:30,isabelita:40,cotorro:44,cotorro_reina:44,cotorro_princesa:40,frances:40,gris:40,cuatroojos:26,mariposa:26,
   barbero:32,barbero_juv:26,doncella:22,erizo:36,erizo_inflado:40,agujon:54,picua:60,leon:42,chapin:28,durgon:32,criolla:28,morena:60,gata:72,tiburon:95,tigre:120,
@@ -9225,10 +9386,10 @@ const marSC=new Map();
 function marSpr(key,w,h,ox,oy,fn){let c=marSC.get(key);const K=marK;
   if(!c||c.K!==K){if(c)c.width=c.height=0;c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w*K));c.height=Math.max(1,Math.ceil(h*K));const g=c.getContext('2d');g.setTransform(K,0,0,K,ox*K,oy*K);g.lineJoin='round';g.lineCap='round';
     const px=x;x=g;try{fn(g)}finally{x=px}c.K=K;c.w=w;c.h=h;c.ox=ox;c.oy=oy;marSC.set(key,c)}
-  c.u=marFr;return c}
+  c.u=marFr;if(c.tp===undefined){const T=marTopSpec(key);c.tp=T?marSpr(key+'^T',T[0],T[1],T[2],T[3],()=>marTopBake(T)):null}else if(c.tp)c.tp.u=marFr;return c}
 // draw a sprite with its origin at (px,py), snapped to whole device pixels (crisp, no shimmer)
 function marDI(c,px,py,a){if(a!==undefined&&a<1){if(a<=0)return;x.globalAlpha=a}
-  marBl(c,0,0,c.width,c.height,px-c.ox,py-c.oy,c.w,c.h);if(a!==undefined)x.globalAlpha=1}// (mar2) a 1:1 device-pixel copy (was resampled every frame)
+  marBl(c,0,0,c.width,c.height,px-c.ox,py-c.oy,c.w,c.h);if(c.tp){const q=c.tp;marBl(q,0,0,q.width,q.height,px-q.ox,py-q.oy,q.w,q.h)}if(a!==undefined)x.globalAlpha=1}// (mar2) a 1:1 device-pixel copy (was resampled every frame)
 // sprites not used for a while are freed (only the zones near the screen keep their pictures)
 function marGC(){if(marFr%240||marSC.size<520)return;/* the whole map fits (~30 MB): nothing is freed during normal play, so nothing is ever re-baked mid-flight */for(const[k,c]of marSC)if(marFr-c.u>900){c.width=c.height=0;marSC.delete(k)}}
 // the sea life libraries: baked per species at its in-game size, at the screen's resolution
@@ -9954,7 +10115,7 @@ function marL_regreso(px,by){const vis=(a,b)=>px+b>-80&&px+a<W+80;
   {const lx=px+1500-((t*1.2)%1700);if(lx>-120&&lx<W+40&&lx>px-120&&lx<px+1500)marDI(marYola(1),lx,2)}
   marCaustic(px,1500)}
 // the lab pier: a concrete deck, four square pilings with cross-bracing, and a white instrument cylinder on its cable
-function marLabPier(px,by){const c=marSpr('lab',320,496,10,6,()=>{x.fillStyle='#8a8a84';x.fillRect(-6,-6,316,14);x.fillStyle='#6a6a66';x.fillRect(-6,6,316,4);x.fillStyle='rgba(255,255,240,.4)';for(let k=4;k<310;k+=26)x.fillRect(k,-6,2,10);
+function marLabPier(px,by){const c=marSpr('lab',320,496,10,6,()=>{x.fillStyle='rgba(20,60,70,.2)';x.fillRect(-6,-6,316,16);
     for(const dx of[10,100,190,280]){x.fillStyle='#9fb6bc';x.fillRect(dx,8,16,476);x.fillStyle='#86a0a8';x.fillRect(dx+10,8,6,476);/* hazed blue-grey: the lab's legs must not read as columns */x.fillStyle='#5a7a42';x.fillRect(dx,8,16,24);x.fillStyle='#6a8a4a';x.fillRect(dx,8,7,20);
       x.fillStyle='#e8a050';x.beginPath();marE(dx+3,200+dx*.3,3,4.4);x.fill();x.fillStyle='#c8483a';x.beginPath();marE(dx+13,320-dx*.2,2.6,3.6);x.fill();
       x.fillStyle='#e2d2a2';x.beginPath();x.moveTo(dx-8,486);x.quadraticCurveTo(dx+8,476,dx+24,486);x.closePath();x.fill()}
@@ -10084,7 +10245,8 @@ function marFoot(sk){return marSpr('ft'+sk,74,20,17,14,()=>{const C=sk==='mangle
 function marPL_ft(){return marSpr('ftP2',100,34,30,24,marPL_foot)}// (mar2) the piling's foot: rubble, a brain coral head, a fan, a sponge
 const MARRF={pilote:'sargento',mangle:'cachicata',coral:'cuatroojos',gorgonia:'barbero_juv',pared:'criolla'};
 const MARMG=[0,2,3,0,1,5,2,0,4,0,2,5,1,0,3,2,0,4,5,0];
-function marObstacle(tr){if(tr.mk===undefined){tr.mk=marSkinAt(tr);tr.wd=tr.seed<.4;tr.lad=tr.mk==='pilote'&&tr.seed<.3;tr.sv=(tr.seed*997|0)%3}
+function marObstacle(tr){const wo=marWO();x.save();x.beginPath();x.rect(-80,wo-20,W+160,H+EX+400);x.clip();try{marObstacle0(tr)}finally{x.restore()}if(EX>0&&tr.mk!==undefined&&tr.x<W+100&&tr.x>-120)marDryPile(tr.x,wo,tr.sv)}
+function marObstacle0(tr){if(tr.mk===undefined){tr.mk=marSkinAt(tr);tr.wd=tr.seed<.4;tr.lad=tr.mk==='pilote'&&tr.seed<.3;tr.sv=(tr.seed*997|0)%3}
   const{x:px,g}=tr,b=g+tr.gp,sk=tr.mk,wd=sk==='pilote'&&tr.wd;if(px>W+100||px<-120)return;
   // the upper column, from the cap up and off the top of the screen; the lower one from its cap down into the sand
   const sv=sk==='mangle'?i=>MARMG[(i*3+(tr.seed*97|0))%MARMG.length]:sk==='pilote'?i=>(i*5+tr.sv*2+(tr.seed*61|0))%6:i=>(i+tr.sv)%3;// pilote: six looks, never the same twice in a row// the timber piles: mostly clean wood, a patch now and then (order from the seed)
@@ -10612,7 +10774,7 @@ function marCosKayak(){if(marNW>.3)return;const px=marSX(1500)+Math.sin(t/240)*2
     x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=.8;x.beginPath();x.arc(bx,by+10,1.4,0,7);x.arc(bx+3,by+6,1,0,7);x.stroke()}}
 // a stilt house of La Parguera from below: the deck at the surface, its stilts down to the grass, a ladder, a little boat tied
 function marCosCasita(){const px=marSX(6160);if(px<-160||px>W+40)return;const c=marSpr('casita',150,500,10,8,()=>{x.fillStyle='rgba(240,150,170,.5)';x.fillRect(-4,-8,130,6);// the pink house, refracted above the surface
-  x.fillStyle='#5a4a3a';x.fillRect(-6,-2,134,9);x.fillStyle='#3e3228';x.fillRect(-6,7,134,3);x.fillStyle='rgba(255,255,240,.45)';for(let k=0;k<128;k+=11)x.fillRect(k,-2,1.4,8);
+  x.fillStyle='rgba(20,60,70,.2)';x.fillRect(-6,-2,134,12);
   for(const dx of[0,40,80,118]){x.fillStyle='#6a5a48';x.fillRect(dx,8,7,476);x.fillStyle='#584a3a';x.fillRect(dx+4,8,3,476);x.fillStyle='#5a7a42';x.fillRect(dx,8,7,16);x.fillStyle='#8a9a6a';x.beginPath();marE(dx+3,300+dx*.4,3.4,5);x.fill()}
   x.fillStyle='#8a8a84';for(let r=16;r<90;r+=10)x.fillRect(48,r,24,1.4);x.fillRect(48,10,1.6,80);x.fillRect(70,10,1.6,80)});marDI(c,px,6);
   nlOcc(()=>{x.rect(px-6,0,134,16)});marDI(marYola(0),px+130,2);if(marNW>.3)nlGlow(px+60,10,40,'#ffd8a0')}
@@ -10658,7 +10820,450 @@ function marPulpo(tr){if(!(tr.mk==='coral'||tr.mk==='gorgonia')||hash(tr.seed*91
 function marPulpoDraw(a,b){x.fillStyle=a;x.beginPath();marE(4,-6,8,7);x.fill();x.strokeStyle=a;x.lineCap='round';for(let k=0;k<5;k++){x.lineWidth=2.4-k*.2;x.beginPath();x.moveTo(-2+k*2,0);x.quadraticCurveTo(-6+k*4,8,-10+k*6,10+(k%2)*4);x.stroke()}
   x.fillStyle=b;for(let k=0;k<5;k++){x.beginPath();x.arc(2+k*1.6-4,-8+(k%2)*3,.9,0,7);x.fill()}x.fillStyle='#f4f0d0';x.beginPath();marE(8,-4,2,1.6);x.fill();x.fillStyle='#1a1a1a';x.fillRect(7,-4.4,2.4,.8)}
 function marCositas(){marCosLinea();marCosSeBusca();marCosPel();marCosKayak();marCosCaballito();marCosCasita();marCosCangrejo();marCosSombra()}
-function marMore(off){marS=off*1.3;marCR=0;marMoreLife();marCositas();marSlot1();marSlot2()}
+function marMore(off){marS=off*1.3;marCR=0;marMoreLife();marCositas();marSlot1();marSlot2();marNew()}
+/*mar2:v1*/
+// ════ (mar2b) what sticks out of the water. Everything floating or standing at the surface is drawn whole: the part under the
+// surface (the old sprite) AND the part above it, so with the sky in view nothing ends in a straight line at the waterline.
+// Each top is a sprite baked once, with the same origin as the sprite it belongs to (marSpr hangs it on that sprite as c.tp and
+// marDI puts it down right after), so it moves, fades and loops exactly with it. Local y of the waterline = -(the sprite's draw y).
+// the bright line where the water meets a hull or a post: a thin wavy band with a little foam at both ends
+function marWL(x0,x1,y){x.fillStyle='rgba(236,252,250,.92)';x.beginPath();x.moveTo(x0,y+1.4);for(let i=x0;i<=x1;i+=3)x.lineTo(i,y-.8+Math.sin(i*.55)*.6);x.lineTo(x1,y+1.4);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.95)';x.beginPath();marE(x0+1,y+.2,3.4,1.4);marE(x1-1,y+.2,3.4,1.4);x.fill();x.strokeStyle='rgba(40,90,110,.25)';x.lineWidth=.6;x.beginPath();x.moveTo(x0+2,y+1.6);x.lineTo(x1-2,y+1.6);x.stroke()}
+// wooden siding, louvred "Miami" windows, zinc roofs: the casetas of La Parguera (walls, trim and roof colours per house)
+function marJal(wx,wy,w,h,fr,sl){x.fillStyle=fr;x.fillRect(wx-1,wy-1,w+2,h+2);x.fillStyle='#3a4a52';x.fillRect(wx,wy,w,h);
+  for(let k=0;k<h;k+=1.8){x.fillStyle=sl;x.fillRect(wx+.3,wy+k,w-.6,1.1);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(wx+.3,wy+k+1.1,w-.6,.4)}
+  x.fillStyle=fr;x.fillRect(wx+w/2-.4,wy,.8,h)}
+function marCaseta(hx,hy,w,h,o){// hy: the floor line; the house stands on it
+  const top=hy-h;x.fillStyle=o.wall;x.fillRect(hx,top,w,h);
+  x.fillStyle=o.wall2;for(let y=top+3;y<hy;y+=3.2)x.fillRect(hx,y,w,.7);// clapboard siding
+  x.fillStyle='rgba(255,255,255,.22)';x.fillRect(hx,top,w*.18,h);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(hx+w*.86,top,w*.14,h);
+  x.fillStyle=o.trim;x.fillRect(hx-1,top,2.2,h);x.fillRect(hx+w-1.2,top,2.2,h);x.fillRect(hx-1,hy-2,w+2,2);
+  // windows and the door
+  const nw=Math.max(1,Math.round((w-14)/22));for(let i=0;i<nw;i++){const wx=hx+6+i*((w-12)/nw)+((w-12)/nw-11)/2;if(o.door&&Math.abs(wx+5.5-(hx+o.door))<9)continue;marJal(wx,top+h*.28,11,h*.36,o.trim,o.slat)}
+  if(o.door){const dx=hx+o.door-5;x.fillStyle=o.trim;x.fillRect(dx-1,hy-h*.66-1,12,h*.66+1);x.fillStyle=o.doorC;x.fillRect(dx,hy-h*.66,10,h*.66-2);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(dx+1.4,hy-h*.6,3,h*.24);x.fillRect(dx+5.6,hy-h*.6,3,h*.24);x.fillRect(dx+1.4,hy-h*.3,3,h*.2);x.fillRect(dx+5.6,hy-h*.3,3,h*.2);x.fillStyle='#d8c070';x.beginPath();x.arc(dx+8.4,hy-h*.33,.7,0,7);x.fill()}
+  // the zinc roof: a low hip with an overhang, corrugations, a darker eave and the ridge cap
+  const ov=4,rh=o.rh||14;x.fillStyle=o.roof;x.beginPath();x.moveTo(hx-ov,top+1);x.lineTo(hx+w+ov,top+1);x.lineTo(hx+w-rh*.9,top-rh);x.lineTo(hx+rh*.9,top-rh);x.closePath();x.fill();
+  x.save();x.clip();x.strokeStyle=o.roof2;x.lineWidth=.7;for(let k=hx-ov;k<hx+w+ov;k+=2.4){x.beginPath();x.moveTo(k,top+1);x.lineTo(k+(hx+w/2-k)*.12,top-rh);x.stroke()}x.fillStyle='rgba(255,255,255,.18)';x.fillRect(hx-ov,top-rh,(w+2*ov)*.4,rh+2);x.restore();
+  x.fillStyle=o.roof2;x.fillRect(hx-ov-.5,top,w+2*ov+1,1.8);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(hx,top+1.8,w,1.6);x.fillStyle=o.roof2;x.fillRect(hx+rh*.9,top-rh-.6,w-rh*1.8,1.4)}
+function marRail(x0,x1,y,h,col,step){x.fillStyle=col;for(let k=x0;k<=x1;k+=step||5)x.fillRect(k,y-h,1.1,h);x.fillRect(x0-1,y-h-1.2,x1-x0+2.2,1.6);x.fillRect(x0-1,y-h*.45,x1-x0+2.2,.9)}
+// a small rigid PR flag (static), light blue triangle, at (fx,fy) = the top of its pole
+function marFlagS(fx,fy,s){x.save();x.translate(fx,fy);x.scale(s,s);const w=14,h=9;for(let i=0;i<5;i++){x.fillStyle=i%2?'#ffffff':'#e8343a';x.fillRect(0,i*h/5,w,h/5+.15)}
+  x.fillStyle='#6cc0ee';x.beginPath();x.moveTo(0,0);x.lineTo(w*.5,h/2);x.lineTo(0,h);x.closePath();x.fill();
+  x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?.8:2;x.lineTo(2.9+Math.cos(a)*r,h/2+Math.sin(a)*r)}x.closePath();x.fill();x.restore()}
+// a brown pelican perched (a post top, a railing): grey-brown body, white head and neck, the long bill with its pouch tucked in
+function marPelPerch(px,py){x.save();x.translate(px,py);
+  x.fillStyle='#3a3026';x.fillRect(-1.6,-3,1,3);x.fillRect(1,-3,1,3);
+  x.fillStyle='#6e6458';x.beginPath();x.moveTo(-9,-6);x.quadraticCurveTo(-8,-14,0,-15);x.quadraticCurveTo(7,-14,7,-8);x.quadraticCurveTo(4,-2,-3,-3);x.quadraticCurveTo(-8,-3,-9,-6);x.fill();
+  x.fillStyle='#8a8070';x.beginPath();x.moveTo(-7,-8);x.quadraticCurveTo(-4,-13,3,-13);x.quadraticCurveTo(-1,-10,-7,-8);x.fill();
+  x.strokeStyle='#4a4238';x.lineWidth=.5;for(let k=0;k<4;k++){x.beginPath();x.moveTo(-6+k*2.6,-6.6);x.lineTo(-3+k*2.6,-11.6);x.stroke()}
+  x.fillStyle='#f2ead6';x.beginPath();x.moveTo(3,-14);x.quadraticCurveTo(6,-19,4.6,-24);x.lineTo(7.4,-24);x.quadraticCurveTo(8.6,-18,6.4,-13);x.closePath();x.fill();
+  x.fillStyle='#fbf6e8';x.beginPath();marE(6,-25,2.8,2.4);x.fill();x.fillStyle='#e8cc6a';x.beginPath();marE(5.4,-26.4,1.8,.8);x.fill();
+  x.fillStyle='#c8a46a';x.beginPath();x.moveTo(8,-25.6);x.lineTo(17,-17);x.lineTo(16,-16);x.lineTo(7.6,-23.6);x.closePath();x.fill();
+  x.fillStyle='#a88a6a';x.beginPath();x.moveTo(7.6,-23.6);x.quadraticCurveTo(10,-18,16,-16.4);x.lineTo(8.6,-22);x.closePath();x.fill();
+  x.fillStyle='#1a1a1a';x.beginPath();x.arc(6.6,-25.4,.55,0,7);x.fill();x.restore()}
+// ---- the tops. The water's top edge, seen from the side, is screen y -20 (the sky starts above it); a top is baked in the
+// sprite's local frame, so its waterline is wl = -20 - (the y it is drawn at). The part of a hull or a post between that edge and
+// the underside view is washed with the water colour (seen through the water), and a bright ripple marks where it meets the edge.
+var MARTOPS={};
+const MARWT=-20;
+// yola: kind 0 a white wooden skiff with a teal band, kind 1 a blue lancha with a centre console. Drawn at y 2.
+MARTOPS.yola=(kind)=>{const L=kind?96:78,wl=MARWT-2;return[L+40,62,14,56,()=>{
+  const C=kind?['#2a6ab0','#1e4e86','#f6f6f0','#163a66']:['#f4f1e8','#d6d0c0','#1f8a8a','#7a5a3a'],g0=wl-15;
+  const hull=()=>{x.beginPath();x.moveTo(0,wl+1);x.quadraticCurveTo(-5,wl-4,-4,g0);x.quadraticCurveTo(L*.3,g0+4.4,L+2,g0+5.6);x.lineTo(L+2,wl+1);x.closePath()};
+  const g=x.createLinearGradient(0,g0,0,wl);g.addColorStop(0,C[0]);g.addColorStop(1,C[1]);x.fillStyle=g;hull();x.fill();
+  x.save();hull();x.clip();
+  x.fillStyle=C[2];x.beginPath();x.moveTo(-6,g0+1.6);x.quadraticCurveTo(L*.3,g0+6,L+4,g0+7.2);x.lineTo(L+4,g0+9.2);x.quadraticCurveTo(L*.3,g0+8.2,-6,g0+4.6);x.closePath();x.fill();// the band
+  x.strokeStyle='rgba(0,0,0,.14)';x.lineWidth=.6;x.beginPath();x.moveTo(-4,wl-4.4);x.quadraticCurveTo(L*.3,wl-3.6,L+4,wl-3.4);x.stroke();// plank seam
+  x.fillStyle=kind?'#f6f6f0':'#c8342a';x.fillRect(-6,wl-1.8,L+12,1.8);// boot stripe at the waterline
+  x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.moveTo(-4,g0+.6);x.quadraticCurveTo(L*.3,g0+5,L+4,g0+6.2);x.lineTo(L+4,g0+7);x.quadraticCurveTo(L*.3,g0+5.8,-4,g0+1.8);x.fill();x.restore();
+  x.strokeStyle=C[3];x.lineWidth=1.8;x.beginPath();x.moveTo(-4.4,g0-.2);x.quadraticCurveTo(L*.3,g0+3.8,L+2.6,g0+5);x.stroke();// gunwale
+  x.fillStyle='#8a8e94';x.beginPath();x.arc(-2.4,g0+5,.9,0,7);x.fill();// bow eye
+  x.fillStyle=kind?'#f6f6f0':'#2a2a2a';x.font='700 3.4px Arial,sans-serif';x.textBaseline='middle';x.textAlign='left';x.fillText(kind?'PR-2718-LJ':'PR-0412-LJ',5,wl-5);// the registration on the bow
+  if(kind){// centre console and its windshield, a grab rail
+    const cx=L*.42,b=g0+4.6;x.fillStyle='#e8ecee';x.beginPath();x.roundRect(cx,b-10,14,11,1.6);x.fill();x.fillStyle='#c8d0d4';x.fillRect(cx+10,b-10,4,11);
+    x.fillStyle='#2a3a48';x.beginPath();x.moveTo(cx+1,b-10);x.lineTo(cx+3,b-15);x.lineTo(cx+12,b-15);x.lineTo(cx+13,b-10);x.closePath();x.fill();x.fillStyle='rgba(200,230,255,.5)';x.fillRect(cx+4,b-14,3,3.4);
+    x.strokeStyle='#b8c0c6';x.lineWidth=.9;x.beginPath();x.moveTo(cx-2,b);x.lineTo(cx-2,b-7);x.lineTo(cx+1,b-9);x.stroke()}
+  else{// a cooler and a coiled line on the deck, seen over the gunwale
+    const b=g0+4;x.fillStyle='#f0f0ea';x.fillRect(L*.5,b-4.4,10,4.4);x.fillStyle='#2f7fd0';x.fillRect(L*.5,b-4.4,10,1.4);
+    x.strokeStyle='#c8a060';x.lineWidth=.8;x.beginPath();x.ellipse(L*.22,b-.6,3.6,1.4,0,Math.PI,0);x.stroke()}
+  // the outboard: leg down into the water, cowling, tiller arm
+  const sx=L+1,b=g0+5.6;x.fillStyle='#2a2a2e';x.fillRect(sx-1.5,b,4.6,-b+2);x.fillStyle='#3a3a40';x.fillRect(sx-3,b-1,8,2);
+  const cg=x.createLinearGradient(0,b-14,0,b);cg.addColorStop(0,'#4e5258');cg.addColorStop(1,'#26282c');x.fillStyle=cg;x.beginPath();x.roundRect(sx-4,b-14,12,14,3.4);x.fill();
+  x.fillStyle='#e8e8e4';x.fillRect(sx-4,b-7,12,1.2);x.fillStyle='rgba(255,255,255,.3)';x.fillRect(sx-2.6,b-13,3,5);
+  x.strokeStyle='#1c1c20';x.lineWidth=1.6;x.beginPath();x.moveTo(sx-4,b-4);x.lineTo(sx-14,b-6);x.stroke();x.fillStyle='#1c1c20';x.beginPath();x.roundRect(sx-17,b-7.4,5,2.8,1.2);x.fill()},wl,[[-6,L+6]]]};
+// the dive boat: white hull with navy stripes, the console under a navy T-top, the tank rack, the dive flag and a small PR flag (static)
+MARTOPS.boat=()=>{const L=168,wl=MARWT-2;return[L+50,110,16,104,()=>{const g0=wl-22;
+  const hull=()=>{x.beginPath();x.moveTo(0,wl+1);x.quadraticCurveTo(-8,wl-6,-10,g0);x.quadraticCurveTo(40,g0+7,L+2,g0+11);x.lineTo(L+2,wl+1);x.closePath()};
+  let g=x.createLinearGradient(0,g0,0,wl);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#d8e2e6');x.fillStyle=g;hull();x.fill();
+  x.save();hull();x.clip();x.fillStyle='#1e3a6a';x.beginPath();x.moveTo(-12,g0+4);x.quadraticCurveTo(40,g0+10,L+4,g0+13.6);x.lineTo(L+4,g0+16);x.quadraticCurveTo(40,g0+12.6,-12,g0+7);x.closePath();x.fill();
+    x.fillStyle='#2f7fb0';x.fillRect(-12,wl-2.6,L+20,2.6);x.fillStyle='rgba(0,0,0,.08)';x.fillRect(-12,wl-8,L+20,1);
+    x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.moveTo(-10,g0+1);x.quadraticCurveTo(40,g0+8,L+4,g0+11.6);x.lineTo(L+4,g0+12.6);x.quadraticCurveTo(40,g0+9,-10,g0+2.6);x.fill();x.restore();
+  x.strokeStyle='#9aa4aa';x.lineWidth=1.2;x.beginPath();x.moveTo(-10.4,g0-.4);x.quadraticCurveTo(40,g0+6.6,L+2.4,g0+10.6);x.stroke();
+  const gy=u=>g0+u/(L+12)*11+1;// the gunwale height along the boat
+  // the bow rail (stainless, on stanchions)
+  x.strokeStyle='#c8d0d4';x.lineWidth=.9;x.beginPath();x.moveTo(-8,g0-7);x.quadraticCurveTo(20,gy(20)-7,48,gy(48)-7);for(const k of[-6,6,20,34,46]){x.moveTo(k,gy(k)-1);x.lineTo(k,gy(k)-7)}x.stroke();
+  // the T-top: posts, the navy canvas with its valance
+  const tb=gy(84);x.fillStyle='#b8c0c6';x.fillRect(52,tb-40,1.8,40);x.fillRect(116,tb-40,1.8,40);
+  x.fillStyle='#1e3a6a';x.beginPath();x.roundRect(44,tb-44,82,5,2);x.fill();x.fillStyle='#16305a';x.fillRect(46,tb-39.4,78,2.2);x.fillStyle='rgba(255,255,255,.18)';x.fillRect(46,tb-43.6,60,1.2);
+  // the console with its windshield and the captain's seat
+  x.fillStyle='#f2f4f4';x.beginPath();x.roundRect(64,tb-16,30,17,2);x.fill();x.fillStyle='#d8dee0';x.fillRect(86,tb-16,8,17);
+  x.fillStyle='#2a3a4a';x.beginPath();x.moveTo(64,tb-16);x.lineTo(68,tb-24);x.lineTo(92,tb-24);x.lineTo(94,tb-16);x.closePath();x.fill();x.fillStyle='rgba(200,232,255,.45)';x.beginPath();x.moveTo(70,tb-23);x.lineTo(75,tb-23);x.lineTo(72,tb-17);x.lineTo(67,tb-17);x.closePath();x.fill();
+  x.fillStyle='#e8e2d4';x.beginPath();x.roundRect(98,tb-12,10,6,1.6);x.fill();x.fillStyle='#c8c0b0';x.fillRect(100,tb-6,2,6);
+  // the tank rack along the gunwale: upright tanks with their valves, some with a BCD on
+  const TK=['#f2c81e','#c8ccd0','#2f7fd0','#f2c81e','#c8ccd0','#e8343a'];for(let i=0;i<6;i++){const tx=112+i*7.2,bb=gy(tx)+1,th=14+(i%2)*1.4;
+    x.fillStyle=TK[i];x.beginPath();x.roundRect(tx,bb-th,5.4,th,2.6);x.fill();x.fillStyle='rgba(255,255,255,.35)';x.fillRect(tx+1,bb-th+2,1.2,th-4);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(tx+3.8,bb-th+2,1.2,th-3);
+    x.fillStyle='#3a3e44';x.fillRect(tx+1.6,bb-th-3,2.2,3.2);x.fillRect(tx+.4,bb-th-2.4,4.6,1);if(i%3===1){x.fillStyle='#1c1c22';x.beginPath();x.roundRect(tx-1,bb-th+3,7.4,8,2);x.fill()}}
+  x.fillStyle='#8a8e94';x.fillRect(110,gy(130)-5,46,1.4);
+  // the dive flag on its short mast (red with the white diagonal; rigid) and a small PR flag on the T-top
+  const fb=gy(158);x.fillStyle='#b8c0c6';x.fillRect(158,fb-44,1.4,44);x.fillStyle='#d8342e';x.fillRect(159.4,fb-44,15,11);x.fillStyle='#ffffff';x.beginPath();x.moveTo(159.4,fb-44);x.lineTo(162.4,fb-44);x.lineTo(174.4,fb-35.4);x.lineTo(174.4,fb-33);x.lineTo(171.4,fb-33);x.lineTo(159.4,fb-41.6);x.closePath();x.fill();
+  x.fillStyle='#b8c0c6';x.fillRect(122,tb-58,1,14);marFlagS(123,tb-58,.8);
+  // the swim ladder's handrails above the transom, the twin outboards with their legs in the water
+  const lb=gy(L-25);x.strokeStyle='#c8ccd0';x.lineWidth=1.6;x.beginPath();x.moveTo(L-29.2,0);x.lineTo(L-29.2,lb-6);x.quadraticCurveTo(L-29,lb-12,L-34,lb-12);x.moveTo(L-21.2,0);x.lineTo(L-21.2,lb-6);x.quadraticCurveTo(L-21,lb-12,L-16,lb-12);x.stroke();
+  x.fillStyle='#c8ccd0';for(let r=lb+2;r<0;r+=6)x.fillRect(L-29.2,r,8,1.2);
+  for(const sx of[L-1,L+9]){const b=gy(L)+2;x.fillStyle='#2a2a2e';x.fillRect(sx-2,b,5,-b+2);const cg=x.createLinearGradient(0,b-18,0,b);cg.addColorStop(0,'#f0f0ec');cg.addColorStop(1,'#b8bcbe');x.fillStyle=cg;x.beginPath();x.roundRect(sx-5,b-18,11,18,3.6);x.fill();
+    x.fillStyle='#2a2a2e';x.fillRect(sx-5,b-8,11,1.4);x.fillStyle='rgba(255,255,255,.6)';x.fillRect(sx-3.4,b-16.4,2.4,6)}},wl,[[-12,L+16]]]};
+// the La Parguera pier: piles up out of the water to the deck, two wooden casetas on it, railings, lamp posts, a pelican on a
+// pile top and a PR flag on a pole (static). Drawn at y 0, the deck from below was the old sprite (the dark beam under the edge).
+MARTOPS.deck=(w)=>{const wl=MARWT,dk=wl-12;return[w+24,130,12,124,()=>{
+  for(const[dx,v]of[[24,0],[118,2],[212,1],[314,0]]){const pw=v===2?12:14,C=v===2?['#8a6a4a','#6e523a']:['#b8b4a8','#9c988c'];x.fillStyle=C[0];x.fillRect(dx,dk,pw,16-dk);x.fillStyle=C[1];x.fillRect(dx+pw*.64,dk,pw*.36,16-dk);
+    x.fillStyle='#5a7a42';x.fillRect(dx-.4,wl-3,pw+.8,19-wl);x.fillStyle='#6a8a4a';x.fillRect(dx-.4,wl-3,pw*.5,19-wl);x.fillStyle='#e8e4d6';for(let k=0;k<4;k++){x.beginPath();x.arc(dx+2+k*3.2,wl-1.6+(k%2)*1.4,.9,0,7);x.fill()}}
+  // the deck's edge: the stringer, the plank ends, a fender rail
+  x.fillStyle='#7a5a3a';x.fillRect(0,dk,w,6);x.fillStyle='#8e6c48';x.fillRect(0,dk,w,2.4);x.fillStyle='rgba(0,0,0,.2)';for(let k=8;k<w;k+=17)x.fillRect(k,dk,.8,6);x.fillStyle='#b8986e';x.fillRect(-1,dk-1.4,w+2,1.6);
+  x.fillStyle='#3a3a3a';for(let k=40;k<w;k+=90){x.beginPath();x.roundRect(k,dk+5,8,5,2);x.fill()}// rubber fenders
+  marCaseta(10,dk-1,128,40,{wall:'#4ab8b0',wall2:'#3a9e98',trim:'#f6f4ec',slat:'#e8eee8',roof:'#b8484a',roof2:'#8e3436',door:64,doorC:'#2f6aa8',rh:12});
+  marCaseta(176,dk-1,140,44,{wall:'#f2c84a',wall2:'#dcb03a',trim:'#ffffff',slat:'#f4f0e0',roof:'#3e8a5a',roof2:'#2c6a44',door:40,doorC:'#c8342a',rh:13});
+  marRail(6,140,dk-1,9,'#f2f0e8',5);marRail(172,320,dk-1,9,'#f2f0e8',5);
+  // a pole with a PR flag on the first house, a hammock on the second's porch, a plastic chair
+  x.fillStyle='#d8dcdc';x.fillRect(132,dk-70,1.2,30);marFlagS(133.2,dk-70,1);
+  x.strokeStyle='#e8343a';x.lineWidth=1.2;x.beginPath();x.moveTo(250,dk-30);x.quadraticCurveTo(266,dk-18,282,dk-30);x.stroke();x.strokeStyle='#f2c81e';x.beginPath();x.moveTo(250,dk-29);x.quadraticCurveTo(266,dk-16.4,282,dk-29);x.stroke();
+  x.fillStyle='#f4f4f0';x.fillRect(30,dk-8,7,1.4);x.fillRect(30,dk-8,1,7);x.fillRect(36,dk-8,1,7);x.fillRect(35.6,dk-15,1.2,8);
+  // lamp posts
+  for(const lx of[156,330]){x.fillStyle='#2e4a3a';x.fillRect(lx,dk-52,1.8,52);x.fillRect(lx-2,dk-3,5.8,2);x.fillStyle='#24382e';x.beginPath();x.moveTo(lx-3,dk-56);x.lineTo(lx+4.8,dk-56);x.lineTo(lx+3,dk-60);x.lineTo(lx-1.2,dk-60);x.closePath();x.fill();
+    x.fillStyle='#fff4c8';x.fillRect(lx-2,dk-56,5.8,4);x.fillStyle='#24382e';x.fillRect(lx-2.6,dk-52.4,7,1.2)}
+  // a pile top standing up through the deck between the houses, a pelican on it
+  x.fillStyle='#8a6a4a';x.fillRect(158,dk-12,8,12);x.fillStyle='#a88a68';x.fillRect(158,dk-12,8,1.6);x.fillStyle='rgba(0,0,0,.2)';x.fillRect(163,dk-12,3,12);marPelPerch(162,dk-12)},wl,[[22,40],[116,132],[210,228],[312,330]]]};
+// the Isla Magueyes lab pier: legs up out of the water, the concrete slab, a pipe railing, a lamp post, a life ring, a small white
+// lab with a weather mast and a solar panel. Drawn at y 8.
+MARTOPS.lab=()=>{const wl=MARWT-8,dk=wl-12;return[330,124,12,116,()=>{
+  for(const dx of[10,100,190,280]){x.fillStyle='#9fb6bc';x.fillRect(dx,dk,16,-dk+9);x.fillStyle='#86a0a8';x.fillRect(dx+10,dk,6,-dk+9);x.fillStyle='#5a7a42';x.fillRect(dx,wl-3,16,-wl+12);x.fillStyle='#6a8a4a';x.fillRect(dx,wl-3,7,-wl+12)}
+  x.fillStyle='#a8a8a0';x.fillRect(-6,dk,316,8);x.fillStyle='#bcbcb4';x.fillRect(-6,dk,316,2.4);x.fillStyle='rgba(0,0,0,.14)';for(let k=20;k<310;k+=46)x.fillRect(k,dk,1,8);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(-6,dk+8,316,1.4);
+  const fl=dk;// the floor of the deck
+  x.fillStyle='#eef0ec';x.fillRect(196,fl-36,100,36);x.fillStyle='#d8dcd8';x.fillRect(280,fl-36,16,36);x.fillStyle='#1c5a8a';x.fillRect(196,fl-14,100,3);
+  x.fillStyle='#c8ccc8';x.fillRect(192,fl-40,108,4.4);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(196,fl-35.6,100,1.6);
+  for(const wx of[206,256]){x.fillStyle='#f8f8f4';x.fillRect(wx-1,fl-31,20,13);x.fillStyle='#3a5468';x.fillRect(wx,fl-30,18,11);x.fillStyle='rgba(200,235,255,.45)';x.beginPath();x.moveTo(wx+2,fl-30);x.lineTo(wx+7,fl-30);x.lineTo(wx+3,fl-19);x.lineTo(wx,fl-19);x.closePath();x.fill();x.fillStyle='#f8f8f4';x.fillRect(wx+8.4,fl-30,1.2,11)}
+  x.fillStyle='#1c5a8a';x.fillRect(236,fl-28,12,28);x.fillStyle='#d8dcd8';x.beginPath();x.arc(245.6,fl-14,.8,0,7);x.fill();
+  x.fillStyle='#6a7076';x.fillRect(214,fl-64,1.4,24);x.fillRect(208,fl-62,13,.9);for(const cx of[208,221]){x.beginPath();x.arc(cx,fl-63,1.6,0,7);x.fill()}x.beginPath();x.moveTo(214,fl-67);x.lineTo(219,fl-66);x.lineTo(214,fl-65);x.closePath();x.fill();
+  x.fillStyle='#24344a';x.beginPath();x.moveTo(262,fl-40);x.lineTo(286,fl-40);x.lineTo(282,fl-48);x.lineTo(266,fl-48);x.closePath();x.fill();x.strokeStyle='#8aa0b8';x.lineWidth=.5;x.beginPath();for(let k=1;k<4;k++){x.moveTo(262+k*6,fl-40);x.lineTo(266+k*4,fl-48)}x.stroke();
+  x.fillStyle='#d8dcdc';for(let k=-4;k<192;k+=24)x.fillRect(k,fl-18,1.6,18);x.fillRect(-5,fl-18.6,196,1.8);x.fillRect(-5,fl-10,196,1.2);
+  x.fillStyle='#3a4248';x.fillRect(150,fl-54,1.8,54);x.beginPath();x.moveTo(146,fl-56);x.lineTo(156,fl-56);x.lineTo(154,fl-60);x.lineTo(148,fl-60);x.closePath();x.fill();x.fillStyle='#f4f8ff';x.fillRect(147.4,fl-56,7.2,3);
+  x.lineWidth=2.4;x.strokeStyle='#f08a1a';x.beginPath();x.arc(66,fl-10,4.6,0,7);x.stroke();x.strokeStyle='#ffffff';x.setLineDash([2.4,4.8]);x.beginPath();x.arc(66,fl-10,4.6,0,7);x.stroke();x.setLineDash([])},wl,[[8,28],[98,118],[188,208],[278,298]]]};
+// the pink stilt house (casita) near the end of the run: stilts out of the water, the deck, the house, the ladder, a plant and the
+// flag (static). Drawn at y 6.
+MARTOPS.casita=()=>{const wl=MARWT-6,dk=wl-12;return[150,124,10,118,()=>{
+  for(const dx of[0,40,80,118]){x.fillStyle='#6a5a48';x.fillRect(dx,dk,7,-dk+9);x.fillStyle='#584a3a';x.fillRect(dx+4,dk,3,-dk+9);x.fillStyle='#5a7a42';x.fillRect(dx,wl-2,7,-wl+11)}
+  x.strokeStyle='#5a4a3a';x.lineWidth=1.4;x.beginPath();x.moveTo(7,wl-2);x.lineTo(40,dk+6);x.moveTo(40,wl-2);x.lineTo(7,dk+6);x.moveTo(87,wl-2);x.lineTo(118,dk+6);x.moveTo(118,wl-2);x.lineTo(87,dk+6);x.stroke();
+  x.fillStyle='#7a6650';x.fillRect(-6,dk,134,6);x.fillStyle='#8e7a60';x.fillRect(-6,dk,134,2);x.fillStyle='rgba(0,0,0,.2)';for(let k=0;k<128;k+=11)x.fillRect(k,dk,.8,6);
+  marCaseta(4,dk,108,42,{wall:'#f4a6b8',wall2:'#e08aa0',trim:'#ffffff',slat:'#dff2f8',roof:'#b8bcc0',roof2:'#8a9096',door:58,doorC:'#2f8ac8',rh:14});
+  marRail(-6,128,dk,9,'#ffffff',4.4);
+  x.fillStyle='#c8683a';x.beginPath();x.moveTo(98,dk-9);x.lineTo(106,dk-9);x.lineTo(105,dk-.6);x.lineTo(99,dk-.6);x.closePath();x.fill();
+  x.fillStyle='#3f8a3a';for(let k=0;k<7;k++){x.beginPath();x.ellipse(102+Math.cos(k*.9)*3.4,dk-12-Math.sin(k*.9+.3)*3,3,1.2,k*.9,0,7);x.fill()}
+  x.fillStyle='#8a8a84';x.fillRect(48,dk,1.6,-dk+10);x.fillRect(70,dk,1.6,-dk+10);for(let r=dk+3;r<10;r+=5)x.fillRect(48,r,23.6,1.4);
+  x.fillStyle='#d8dcdc';x.fillRect(116,dk-74,1.2,32);marFlagS(117.2,dk-74,1)},wl,[[-2,10],[38,50],[46,74],[78,90],[116,128]]]};
+// the kayak: the hull (sitting at the surface) and the paddler (vest, sun hat); the paddle is live (marCosKayak). Drawn at y 8.
+MARTOPS.kayak=()=>{const wl=MARWT-8;return[110,70,55,64,()=>{const skin='#c48a5e',b=wl+3;
+  x.fillStyle='#d8aa10';x.beginPath();x.moveTo(-44,b);x.quadraticCurveTo(0,b+2,44,b);x.lineTo(42,wl+1);x.quadraticCurveTo(0,wl+2.6,-42,wl+1);x.closePath();x.fill();
+  x.fillStyle='#f2c81e';x.beginPath();x.moveTo(-46,b-1);x.quadraticCurveTo(-30,b-8,0,b-9);x.quadraticCurveTo(30,b-8,46,b-1);x.quadraticCurveTo(0,b+2,-46,b-1);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.4)';x.beginPath();x.moveTo(-36,b-4.4);x.quadraticCurveTo(-10,b-8.4,10,b-8.4);x.quadraticCurveTo(-10,b-7.2,-36,b-3.6);x.fill();
+  x.strokeStyle='#2a2a2e';x.lineWidth=.6;x.beginPath();x.moveTo(-40,b-3);x.lineTo(-20,b-6.4);x.moveTo(20,b-6.4);x.lineTo(40,b-3);x.stroke();// deck lines
+  x.fillStyle='#1c1c22';x.beginPath();x.ellipse(0,b-8.6,9,1.8,0,0,7);x.fill();// the cockpit rim
+  const y0=b-9;// the paddler: life vest, arms forward to the paddle grip, head with sunglasses and a wide sun hat
+  x.fillStyle='#f08a1a';x.beginPath();x.roundRect(-5.6,y0-13,11,14,3.4);x.fill();x.fillStyle='rgba(0,0,0,.18)';x.fillRect(-5.6,y0-5,11,1.4);x.fillStyle='#1c1c22';x.fillRect(-5.6,y0-8.6,11,1);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(-4.4,y0-12,2,10);
+  x.strokeStyle=skin;x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(3,y0-11);x.quadraticCurveTo(8,y0-9,4,y0-8);x.moveTo(-3,y0-11);x.quadraticCurveTo(-2,y0-7,0,y0-8);x.stroke();
+  x.fillStyle=skin;x.beginPath();x.roundRect(-1.6,y0-16,3.2,3.6,1);x.fill();x.beginPath();marE(.6,y0-19.4,3.8,4.2);x.fill();
+  x.fillStyle='#1c1c22';x.beginPath();x.roundRect(1,y0-20.6,3.6,1.6,.6);x.fill();
+  x.fillStyle='#e8d8a8';x.beginPath();x.ellipse(.2,y0-22.4,8.4,1.6,-.04,0,7);x.fill();x.beginPath();x.ellipse(.2,y0-24,4.4,2.8,0,Math.PI,0);x.fill();x.fillStyle='#2f7fd0';x.fillRect(-4.2,y0-23.6,8.8,1)},wl,[[-46,46]]]};
+// channel and manatee buoys above the water (the float under it was the old sprite). Drawn at y 14.
+MARTOPS.buoy=(kind)=>{const wl=MARWT-14;return[40,90,20,84,()=>{
+  if(kind==='manati'){// a white spar with orange bands and the orange diamond of a regulatory buoy
+    let g=x.createLinearGradient(-8,0,8,0);g.addColorStop(0,'#ffffff');g.addColorStop(.7,'#ecece6');g.addColorStop(1,'#c8c8c2');x.fillStyle=g;x.fillRect(-7,wl-30,14,-wl+24);
+    x.fillStyle='#f08a1a';x.fillRect(-7,wl-30,14,4);x.fillRect(-7,wl-7,14,3.4);x.strokeStyle='#f08a1a';x.lineWidth=1.4;x.beginPath();x.moveTo(0,wl-23.4);x.lineTo(4.6,wl-17.6);x.lineTo(0,wl-11.8);x.lineTo(-4.6,wl-17.6);x.closePath();x.stroke();
+    x.fillStyle='#d87010';x.beginPath();x.ellipse(0,wl-30,7,1.8,0,0,7);x.fill();x.fillRect(-1,wl-36,2,6);x.beginPath();x.arc(0,wl-36.4,1.8,0,7);x.fill();return}
+  const c=kind==='verde'?['#3aa858','#2f9a4a','#237a3a']:['#e8443a','#d8342e','#b02822'],lc=kind==='verde'?'#5aff7a':'#ff6a5a';
+  let g=x.createLinearGradient(-8,0,8,0);g.addColorStop(0,c[0]);g.addColorStop(.6,c[1]);g.addColorStop(1,c[2]);x.fillStyle=g;
+  if(kind==='verde'){x.fillRect(-7,wl-26,14,-wl+20);x.fillStyle='rgba(0,0,0,.15)';x.fillRect(-7,wl-12,14,1.2);x.fillRect(-7,wl-20,14,1.2);x.fillStyle=c[2];x.beginPath();x.ellipse(0,wl-26,7,1.8,0,0,7);x.fill()}
+  else{x.beginPath();x.moveTo(-7,-6);x.lineTo(-7,wl-16);x.lineTo(0,wl-34);x.lineTo(7,wl-16);x.lineTo(7,-6);x.closePath();x.fill();x.fillStyle='rgba(0,0,0,.15)';x.fillRect(-7,wl-8,14,1.2)}
+  x.fillStyle='#ffffff';x.font='700 7px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(kind==='verde'?'3':'4',-1,wl-(kind==='verde'?16:12));
+  const ty=kind==='verde'?wl-26:wl-34;x.strokeStyle='#5a5a5a';x.lineWidth=.8;x.beginPath();x.moveTo(-3.6,ty);x.lineTo(-1,ty-9);x.moveTo(3.6,ty);x.lineTo(1,ty-9);x.moveTo(-2.6,ty-4);x.lineTo(2.6,ty-4);x.stroke();
+  x.fillStyle='#3a3a3a';x.fillRect(-2,ty-10,4,1.6);x.fillStyle=lc;x.beginPath();x.roundRect(-1.6,ty-14,3.2,4,1);x.fill();x.fillStyle='#3a3a3a';x.fillRect(-2,ty-15,4,1.2)},wl,[[-9,9]]]};
+// red mangroves: the arching prop roots out of the water, the trunks, the dense glossy canopy with its hanging propagules; on one a
+// great egret, on another an iguana sunning on a branch, on the third a yellow warbler (canario de mangle). Drawn at y 6.
+MARTOPS.roots=(v)=>{const wl=MARWT-6,segs=[];for(let b=0;b<2;b++){const cx=24+b*70+hash(b*3.3+v*1.7)*14,n=3+((b+v)%2);for(let k=0;k<n;k++){const sp=k-(n-1)/2,bx=cx+sp*10;segs.push([bx-5,bx+5])}}
+  return[236,160,40,154,()=>{
+  const crown=u=>wl-70-34*Math.sin(Math.PI*Math.min(1,Math.max(0,(u+24)/196)));
+  const tips=[];
+  for(let b=0;b<2;b++){const cx=24+b*70+hash(b*3.3+v*1.7)*14,n=3+((b+v)%2),jx=cx+(b?-6:6),jy=wl-26-hash(v+b*5)*6;
+    // the prop roots: from under the water (where the hanging roots below begin), arching out and up into the trunk
+    for(let k=0;k<n;k++){const sp=k-(n-1)/2,bx=cx+sp*7,w=Math.max(3,6.4-Math.abs(sp)*1.1);x.strokeStyle=MARMC[k%3];x.lineWidth=w;x.beginPath();x.moveTo(bx,-2);x.lineTo(bx+sp*3,wl);x.quadraticCurveTo(bx+sp*10,wl-16,jx+sp*2,jy);x.stroke();
+      x.strokeStyle='rgba(255,220,180,.25)';x.lineWidth=.9;x.beginPath();x.moveTo(bx+sp*3-w*.3,wl);x.quadraticCurveTo(bx+sp*10-w*.3,wl-16,jx+sp*2-w*.3,jy);x.stroke();
+      x.fillStyle='#c8c0b0';for(let o=0;o<3;o++){x.beginPath();marE(bx+sp*3+(o-1)*1.6,wl-1-o*1.3,1.5,1);x.fill()}}// oysters at the tide line
+    // the trunk and its branches up into the crown
+    x.strokeStyle='#5a3a26';x.lineWidth=5.4;x.beginPath();x.moveTo(jx,jy+2);x.quadraticCurveTo(jx+2,jy-12,jx+(b?-4:4),jy-24);x.stroke();
+    for(let k=0;k<5;k++){const tx=jx+(k-2)*22+hash(k+b*7+v)*10,ty=crown(tx)+12+hash(k*3+v)*14;tips.push([tx,ty]);x.strokeStyle='#6a4430';x.lineWidth=2.6-k%2;x.beginPath();x.moveTo(jx+(b?-4:4),jy-22);x.quadraticCurveTo((jx+tx)/2,jy-30,tx,ty);x.stroke()}}
+  // the canopy: clusters of thick elliptic leaves, dark at the back and below, glossy and lighter on top; drawn back to front
+  const LV=[['#24481f','#2c5626'],['#2f5f28','#3a7030'],['#3f7a34','#4e8c3c'],['#5a9a44','#74b050']];
+  for(let layer=0;layer<4;layer++){for(let i=0;i<22;i++){const u=-18+i*8.6+hash(i*1.7+layer*9+v)*8,cy=crown(u)+10-layer*3+hash(i*2.9+layer+v*3)*(26-layer*5)+(layer===0?14:0);
+      const n=7+(i%3);for(let k=0;k<n;k++){const a=k/n*6.2832+hash(i+k*.7)*.6,r=3.4+hash(k*2.1+i)*2.6,lx=u+Math.cos(a)*r,ly=cy+Math.sin(a)*r*.7;
+        x.fillStyle=LV[layer][(k+i)%2];x.beginPath();x.ellipse(lx,ly,3.6,1.6,a,0,7);x.fill();
+        if(layer>1){x.strokeStyle='rgba(20,40,16,.35)';x.lineWidth=.35;x.beginPath();x.moveTo(lx-Math.cos(a)*3,ly-Math.sin(a)*3);x.lineTo(lx+Math.cos(a)*3,ly+Math.sin(a)*3);x.stroke()}
+        if(layer===3&&k%3===0){x.fillStyle='rgba(230,255,200,.45)';x.beginPath();x.ellipse(lx-.6,ly-.5,1.4,.5,a,0,7);x.fill()}}}}
+  // propagules hanging under the crown (long green pencils, a brown cap where they hang)
+  for(let k=0;k<7;k++){const px=-8+k*25+hash(k*4.4+v)*12,py=crown(px)+36+hash(k+v)*8,L=12+hash(k*2.2+v)*7;x.strokeStyle='#4e6a2a';x.lineWidth=1.5;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+1,py+L*.5,px+.4,py+L);x.stroke();x.fillStyle='#7a5a30';x.fillRect(px-1,py-1.4,2,2.2);x.fillStyle='#8a9a4a';x.fillRect(px-.4,py+L-2,.9,2)}
+  if(v===1){const ex=tips[2][0],ey=crown(ex)+2;// great egret: white, S-necked, yellow bill, black legs
+    x.strokeStyle='#1a1a1a';x.lineWidth=.8;x.beginPath();x.moveTo(ex-1,ey);x.lineTo(ex-1.6,ey+6);x.moveTo(ex+1.4,ey);x.lineTo(ex+1.8,ey+6);x.stroke();
+    x.fillStyle='#fbfbf6';x.beginPath();x.moveTo(ex-7,ey-2);x.quadraticCurveTo(ex-4,ey-9,ex+3,ey-8);x.quadraticCurveTo(ex+5,ey-4,ex+1,ey+.6);x.quadraticCurveTo(ex-4,ey+1,ex-7,ey-2);x.fill();
+    x.strokeStyle='#fbfbf6';x.lineWidth=2;x.beginPath();x.moveTo(ex+2,ey-8);x.bezierCurveTo(ex+7,ey-12,ex+1,ey-16,ex+4,ey-21);x.stroke();x.fillStyle='#fbfbf6';x.beginPath();marE(ex+4.6,ey-21.6,2,1.6);x.fill();
+    x.fillStyle='#e8c02a';x.beginPath();x.moveTo(ex+6,ey-22.4);x.lineTo(ex+13,ey-21.4);x.lineTo(ex+6,ey-20.8);x.closePath();x.fill();x.fillStyle='#1a1a1a';x.beginPath();x.arc(ex+5,ey-22,.45,0,7);x.fill();
+    x.strokeStyle='rgba(150,160,170,.7)';x.lineWidth=.4;x.beginPath();x.moveTo(ex-5,ey-3);x.lineTo(ex+1,ey-5);x.moveTo(ex-4,ey-1.4);x.lineTo(ex+1,ey-3.4);x.stroke()}
+  else if(v===2){const bx=tips[1][0]+6,by=tips[1][1]+8;// the iguana sunning on a low branch: grey-green, banded tail hanging, the crest and the dewlap
+    x.strokeStyle='#5a3a26';x.lineWidth=2.4;x.beginPath();x.moveTo(bx-18,by+2);x.lineTo(bx+20,by-1);x.stroke();
+    x.fillStyle='#7a9a5a';x.beginPath();x.moveTo(bx-12,by-1);x.quadraticCurveTo(bx-4,by-6,bx+8,by-4.4);x.quadraticCurveTo(bx+14,by-5,bx+16,by-3);x.quadraticCurveTo(bx+14,by-.4,bx+8,by-.6);x.quadraticCurveTo(bx-4,by+.6,bx-12,by+.6);x.closePath();x.fill();
+    x.fillStyle='#8aaa66';x.beginPath();marE(bx+13,by-3.6,3.4,2.2);x.fill();x.fillStyle='#c8b070';x.beginPath();x.moveTo(bx+11,by-1.6);x.quadraticCurveTo(bx+12,by+2.4,bx+14,by-1.2);x.fill();
+    x.strokeStyle='#5a7a42';x.lineWidth=.5;x.beginPath();for(let k=0;k<8;k++){x.moveTo(bx-8+k*2.6,by-4.4-Math.sin(k*.4)*.8);x.lineTo(bx-7.4+k*2.6,by-6-Math.sin(k*.4)*.8)}x.stroke();
+    x.fillStyle='#1a1a1a';x.beginPath();x.arc(bx+14,by-4.4,.5,0,7);x.fill();
+    x.strokeStyle='#7a9a5a';x.lineWidth=1.8;x.beginPath();x.moveTo(bx-12,by);x.quadraticCurveTo(bx-18,by+4,bx-17,by+16);x.stroke();x.strokeStyle='#4a5a36';x.lineWidth=1.9;x.setLineDash([1.4,1.8]);x.beginPath();x.moveTo(bx-13,by+.6);x.quadraticCurveTo(bx-18,by+4,bx-17,by+16);x.stroke();x.setLineDash([]);
+    x.strokeStyle='#6a8a4a';x.lineWidth=1;x.beginPath();x.moveTo(bx-6,by);x.lineTo(bx-7,by+3);x.moveTo(bx+6,by-1);x.lineTo(bx+7,by+2.4);x.stroke()}
+  else{const wx=tips[3][0],wy=crown(wx)+16;// a yellow warbler on a twig
+    x.strokeStyle='#6a4430';x.lineWidth=1;x.beginPath();x.moveTo(wx-6,wy+.4);x.lineTo(wx+6,wy-.4);x.stroke();
+    x.fillStyle='#f2d22a';x.beginPath();marE(wx,wy-2.4,2.8,2);x.fill();x.beginPath();marE(wx+2.2,wy-4.4,1.6,1.5);x.fill();x.fillStyle='#c8a818';x.beginPath();x.moveTo(wx-2,wy-3);x.lineTo(wx-5.4,wy-2);x.lineTo(wx-2,wy-1.4);x.fill();
+    x.strokeStyle='#d8682a';x.lineWidth=.35;x.beginPath();x.moveTo(wx-.6,wy-2);x.lineTo(wx+.4,wy-.8);x.moveTo(wx+.6,wy-2.2);x.lineTo(wx+1.4,wy-1);x.stroke();x.fillStyle='#1a1a1a';x.beginPath();x.arc(wx+2.7,wy-4.7,.35,0,7);x.fill();
+    x.fillStyle='#8a7a5a';x.beginPath();x.moveTo(wx+3.6,wy-4.6);x.lineTo(wx+5,wy-4.2);x.lineTo(wx+3.6,wy-3.8);x.fill()}},wl,segs]};
+// the pier rows behind (mid: off*.6, far: off*.3), in the haze: posts up out of the water to a deck, a caseta or two on it (they
+// sit on the floor line of their layer, a few px up or down: the posts reach down into the water so they never float)
+MARTOPS.mp=(v)=>{const wl=-488,dk=wl-6;return[106,70,14,534,()=>{const W0=[44,52,38][v],Wl=['#b4ccd4','#c0d4da','#a8c4d0'][v],Rf=['#9cb8c4','#a8bcc6','#94b2c0'][v],D='#8eaebc';
+  for(let k=0;k<3;k++){const px=k*28+v*4,w=10-k*1.5;x.fillStyle=k%2?'#9cbcc8':'#a4c2cc';x.fillRect(px,dk,w,-dk-470+2)}
+  x.fillStyle=D;x.fillRect(-10,dk,100,3);x.fillStyle='#b8d0d8';x.fillRect(-10,dk,100,1);
+  x.fillStyle=Wl;x.fillRect(-4,dk-22,W0,22);x.fillStyle=Rf;x.beginPath();x.moveTo(-8,dk-21);x.lineTo(W0,dk-21);x.lineTo(W0-7,dk-31);x.lineTo(3,dk-31);x.closePath();x.fill();
+  x.fillStyle=D;for(let k=0;k<Math.floor(W0/14);k++)x.fillRect(3+k*14,dk-16,7,7);x.fillStyle='#c8dce2';for(let k=W0+2;k<88;k+=4.4)x.fillRect(k,dk-7,.9,7);x.fillRect(W0,dk-8,90-W0,1.2)},wl,null]};
+MARTOPS.fp=()=>{const wl=-463,dk=wl-5;return[132,64,10,500,()=>{x.globalAlpha=.55;const C='#9ad6ea',C2='#86c6de';x.fillStyle=C;
+  for(let k=0;k<3;k++){const s=1-k*.18,px=k*34;x.fillRect(px,dk,7*s,-dk-440)}x.fillRect(-6,dk,124,3);
+  x.fillRect(8,dk-18,40,18);x.beginPath();x.moveTo(4,dk-17);x.lineTo(52,dk-17);x.lineTo(45,dk-26);x.lineTo(11,dk-26);x.closePath();x.fill();
+  x.fillRect(66,dk-13,30,13);x.beginPath();x.moveTo(63,dk-12);x.lineTo(99,dk-12);x.lineTo(93,dk-19);x.lineTo(69,dk-19);x.closePath();x.fill();
+  x.fillStyle=C2;x.fillRect(15,dk-13,7,5);x.fillRect(32,dk-13,7,5);x.fillRect(76,dk-10,7,4);x.globalAlpha=1},wl,null]};
+// which sprite has a top: the key of the underwater sprite -> its top spec (looked up once per key)
+var MARTOPK=new Map();
+function marTopSpec(key){let s=MARTOPK.get(key);if(s!==undefined)return s;s=null;let m;
+  if((m=/^yola([01])$/.exec(key)))s=MARTOPS.yola(+m[1]);else if(key==='boat')s=MARTOPS.boat();else if((m=/^deck(\d+)$/.exec(key)))s=MARTOPS.deck(+m[1]);
+  else if(key==='lab')s=MARTOPS.lab();else if(key==='casita')s=MARTOPS.casita();else if(key==='kayak')s=MARTOPS.kayak();
+  else if((m=/^buoy(manati|verde|roja)\d+$/.exec(key)))s=MARTOPS.buoy(m[1]);else if((m=/^rootsH3(\d)$/.exec(key)))s=MARTOPS.roots(+m[1]);else if(key==='fp0')s=MARTOPS.fp();else if((m=/^mp(\d)$/.exec(key)))s=MARTOPS.mp(+m[1]);
+  MARTOPK.set(key,s);return s}
+// bake a top: the drawing, then the water wash over what is below the edge, then the bright ripple line(s) at the edge
+function marTopBake(sp){const[w,h,ox,oy,fn,wl,segs]=sp;sp[4]();x.save();x.globalCompositeOperation='source-atop';
+  const g=x.createLinearGradient(0,wl,0,wl+22);g.addColorStop(0,'rgba(150,228,236,.42)');g.addColorStop(.5,'rgba(140,222,232,.58)');g.addColorStop(1,'rgba(150,226,234,.66)');x.fillStyle=g;x.fillRect(-ox-2,wl,w+4,20);x.restore();
+  if(segs)for(const[a,b]of segs)marWL(a,b,wl)}
+
+// ════ (mar2b) more sea life along the run, redrawn bottom critters, and the cositas that cross the surface ════
+// static pieces (baked once): the old anchor with its chain and its growth, sea cucumbers, the flamingo tongue, the long-spined
+// urchin and the queen conch (both redrawn with their real anatomy)
+function marAncla(){return marSpr('ancla4',174,78,70,62,()=>{
+  // an old admiralty anchor lying on its side in the sand: the ring, the stock across the top of the shank, the shank, the crown
+  // and its two curved arms ending in spade flukes (one dug into the sand), the chain trailing off; rusted, with life on it
+  const R=['#7a4630','#5a3020','#9a6040'];
+  const bar=(pts,w)=>{const p=new Path2D();p.moveTo(pts[0],pts[1]);if(pts.length===4)p.lineTo(pts[2],pts[3]);else p.quadraticCurveTo(pts[2],pts[3],pts[4],pts[5]);
+    x.strokeStyle=R[1];x.lineWidth=w+1.4;x.stroke(p);x.strokeStyle=R[0];x.lineWidth=w;x.stroke(p);x.strokeStyle='rgba(255,190,140,.38)';x.lineWidth=w*.3;x.save();x.translate(-w*.18,-w*.22);x.stroke(p);x.restore()};
+  const fluke=(cx,cy,ang,s)=>{x.save();x.translate(cx,cy);x.rotate(ang);x.scale(s,s);x.fillStyle=R[0];x.beginPath();x.moveTo(0,-1);x.lineTo(-6,-7);x.quadraticCurveTo(-1,-11,6,-12.6);x.quadraticCurveTo(4,-5,1,1.6);x.closePath();x.fill();
+    x.strokeStyle=R[1];x.lineWidth=1;x.stroke();x.fillStyle='rgba(255,190,140,.3)';x.beginPath();x.moveTo(-3,-6);x.quadraticCurveTo(0,-9,4,-10.4);x.quadraticCurveTo(0,-8,-3,-5);x.fill();x.restore()};
+  // the chain, behind: from the ring down to the sand and away to the right
+  for(let i=0;i<13;i++){const u=i/12,cx=46+u*20+(u>.45?(u-.45)*44:0),cy=-40+Math.min(1,u*2.1)*38+Math.sin(i*1.7)*.5,v=i%2,an=u<.45?1.1:.15;
+    x.strokeStyle='#4a2c1e';x.lineWidth=v?1.4:2.2;x.beginPath();x.ellipse(cx,cy,v?3.4:3.6,v?.9:2,an,0,7);x.stroke();x.strokeStyle='rgba(210,120,70,.55)';x.lineWidth=.6;x.beginPath();x.ellipse(cx,cy-.3,v?2.8:3,v?.5:1.4,an,Math.PI,6.2);x.stroke()}
+  // the buried arm: just its fluke tip showing out of the sand
+  fluke(-6,2,2.5,.62);
+  // the shank (crown at the left on the sand, rising to the ring at the right), the raised arm, the stock, the ring
+  bar([-30,-4,40,-40],6);
+  bar([-30,-4,-48,-6,-52,-26],5);fluke(-52,-26,-.5,1);
+  x.fillStyle=R[1];x.beginPath();x.arc(-30,-4,4.4,0,7);x.fill();x.fillStyle=R[0];x.beginPath();x.arc(-30.6,-4.6,3.4,0,7);x.fill();// the crown
+  bar([24,-54,40,-20],4);for(const[a,b]of[[24,-54],[40,-20]]){x.fillStyle=R[1];x.beginPath();x.arc(a,b,3,0,7);x.fill();x.fillStyle=R[2];x.beginPath();x.arc(a-.6,b-.6,1.6,0,7);x.fill()}// the stock and its ball ends
+  x.strokeStyle=R[1];x.lineWidth=3.4;x.beginPath();x.arc(45,-43,5.4,0,7);x.stroke();x.strokeStyle=R[0];x.lineWidth=2.2;x.beginPath();x.arc(45,-43,5.4,0,7);x.stroke();x.strokeStyle='rgba(255,190,140,.45)';x.lineWidth=.7;x.beginPath();x.arc(45,-43,5.4,3.4,5.2);x.stroke();
+  // rust: blooms and dark pits along the iron
+  for(let i=0;i<30;i++){const u=hash(i*3.3),cx=-28+u*66,cy=-5-u*34+(hash(i*7.1)-.5)*3.6;x.fillStyle=i%3?'rgba(214,120,60,.55)':'rgba(40,20,12,.5)';x.beginPath();marE(cx,cy,.6+hash(i)*1,.5+hash(i*2)*.6);x.fill()}
+  // what lives on it: crusts of pink coralline algae (irregular, lumpy), an orange encrusting sponge with its pores, purple tunicates,
+  // a young purple sea fan growing up from the shank, a tuft of green algae
+  const crust=(cx,cy,r,sd)=>{x.fillStyle='#d88aa4';x.beginPath();for(let k=0;k<10;k++){const a=k/10*6.283,rr=r*(.75+hash(sd+k)*.45);x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.62)}x.closePath();x.fill();
+    x.fillStyle='#f0b4c6';for(let k=0;k<4;k++){x.beginPath();marE(cx-r*.4+k*r*.3,cy-r*.15+(k%2)*r*.2,r*.16,r*.12);x.fill()}};
+  crust(-14,-11.6,4,1);crust(8,-23.4,3.4,2);crust(-44,-12,3,3);
+  x.fillStyle='#e8842a';x.beginPath();marE(-2,-17.2,4.2,3);marE(1.6,-19,2.8,2.2);x.fill();x.fillStyle='#c8641a';for(const[a,b]of[[-3,-17.4],[1.4,-19.4],[-.4,-15.8],[-5,-16.4]]){x.beginPath();x.arc(a,b,.7,0,7);x.fill()}
+  for(const[a,b]of[[-38,-6.4],[-41,-10],[30,-34]]){x.fillStyle='#7a3aa8';x.beginPath();marE(a,b,1.8,2.6);x.fill();x.fillStyle='#b88ae0';x.beginPath();marE(a,b-1.8,.9,.6);x.fill()}
+  // a young sea rod (gorgonian) growing up from the shank: purple branches, forking, with the fuzz of open polyps
+  const rod=(x0,y0,x1,y1,cx,cy,w)=>{x.strokeStyle='#7a2a90';x.lineWidth=w+.8;x.beginPath();x.moveTo(x0,y0);x.quadraticCurveTo(cx,cy,x1,y1);x.stroke();x.strokeStyle='#b060c8';x.lineWidth=w;x.stroke();
+    x.fillStyle='#e0b0f0';for(let k=1;k<6;k++){const u=k/6,px=(1-u)*(1-u)*x0+2*(1-u)*u*cx+u*u*x1,py=(1-u)*(1-u)*y0+2*(1-u)*u*cy+u*u*y1;x.beginPath();x.arc(px+(k%2?-.6:.6)*w,py,.45,0,7);x.fill()}};
+  rod(14,-27,12,-52,11,-40,1.8);rod(12,-38,3,-50,6,-42,1.3);rod(12,-44,20,-56,17,-48,1.2);rod(6,-45,1,-55,3,-50,.9);rod(13,-32,22,-42,19,-34,1.1);
+  x.fillStyle='#5a9a3a';for(let k=0;k<6;k++){x.beginPath();marE(-24+k*1.6,-7.4-k*.4,.7,2.4,-.4+k*.15);x.fill()}
+  // the sand heaped over the crown and the buried arm
+  x.fillStyle='#d8c898';x.beginPath();x.moveTo(-44,3);x.quadraticCurveTo(-24,-5,-2,3);x.closePath();x.fill();x.fillStyle='#e8dcb0';x.beginPath();x.moveTo(-38,1.6);x.quadraticCurveTo(-24,-3,-8,1.6);x.quadraticCurveTo(-24,-1,-38,1.6);x.fill()})}
+function marPepino(v){return marSpr('pepino'+v,56,18,28,13,()=>{
+  x.fillStyle='rgba(60,40,20,.18)';x.beginPath();marE(0,2,22,2.2);x.fill();
+  const C=v?['#4a3428','#5e4434','#2e2018','#c89a8a']:['#c8843a','#dca058','#8a5422','#f0d6a0'];
+  const body=()=>{x.beginPath();x.moveTo(-21,0);x.bezierCurveTo(-22,-7,-12,-9.6,0,-9);x.bezierCurveTo(12,-9.6,21,-7,21,-2);x.bezierCurveTo(21,1.4,12,1.6,0,1.4);x.bezierCurveTo(-12,1.6,-20,1.6,-21,0);x.closePath()};
+  let g=x.createLinearGradient(0,-10,0,2);g.addColorStop(0,C[1]);g.addColorStop(.6,C[0]);g.addColorStop(1,C[2]);x.fillStyle=g;body();x.fill();
+  x.save();body();x.clip();
+  if(!v){// three-rowed sea cucumber: dark brown blotches in rows and pale-tipped warts
+    for(let i=0;i<16;i++){x.fillStyle='rgba(90,46,16,.75)';x.beginPath();marE(-17+i*2.3,-6.4+(i%3)*2.4,1.5,1.1);x.fill()}
+    for(let i=0;i<18;i++){x.fillStyle=C[3];x.beginPath();x.arc(-18+i*2.1+hash(i)*.8,-8.4+(i%2)*1.2,.6,0,7);x.fill()}}
+  else{// donkey-dung sea cucumber: dark, rough, the paler pinkish sole
+    for(let i=0;i<40;i++){x.fillStyle=i%2?'rgba(90,64,50,.8)':'rgba(20,12,8,.5)';x.beginPath();x.arc(-19+hash(i*3.1)*38,-9+hash(i*5.7)*9,.5+hash(i)*.7,0,7);x.fill()}
+    x.fillStyle=C[3];x.fillRect(-22,-.4,44,2)}
+  x.fillStyle='rgba(255,255,255,.25)';x.beginPath();marE(-4,-7.4,12,1.4);x.fill();x.restore();
+  x.strokeStyle=C[2];x.lineWidth=.6;body();x.stroke();
+  // the feeding tentacles at the front, sweeping the sand; the tube feet under the sole
+  x.strokeStyle=v?'#8a6a5a':'#f0d6a0';x.lineWidth=.6;for(let k=0;k<6;k++){const a=Math.PI*.6+k*.24;x.beginPath();x.moveTo(20,-3);x.lineTo(20+Math.cos(a-Math.PI)*-4,-3+Math.sin(a)*3);x.stroke();x.beginPath();x.arc(20+Math.cos(a-Math.PI)*-4.4,-3+Math.sin(a)*3.3,.6,0,7);x.stroke()}
+  x.fillStyle=v?'#a8807a':'#e8c88a';for(let k=0;k<12;k++){x.fillRect(-17+k*3,1.2,.6,1)}})}
+function marLengua(){return marSpr('lengua3',22,17,11,11,()=>{x.scale(1.4,1.4);x.fillStyle='#b8a882';x.beginPath();marE(0,1.4,5.4,1.2);x.fill();
+  x.fillStyle='#f6ead0';x.beginPath();marE(0,-1,5,3);x.fill();
+  // the mantle's leopard spots: orange-gold with black rims
+  for(const[a,b,r]of[[-3,-1.6,1.1],[0,-2.4,1.2],[3,-1.4,1],[-1.4,.4,.9],[1.8,.4,.9],[-4,.2,.7],[4.2,-.4,.6]]){x.fillStyle='#1a1410';x.beginPath();marE(a,b,r+.35,r*.8+.3);x.fill();x.fillStyle='#f0a032';x.beginPath();marE(a,b,r,r*.8);x.fill()}
+  x.fillStyle='rgba(255,255,255,.7)';x.beginPath();marE(-1.4,-3,2,.6);x.fill()})}
+marUrchin=function(){return marSpr('urch4',46,36,23,29,()=>{// Diadema: long black needle spines, the dark test with blue iridescent lines, the white anal cone
+  x.fillStyle='rgba(40,30,30,.2)';x.beginPath();marE(0,0,10,1.6);x.fill();
+  for(let i=0;i<34;i++){const a=Math.PI*1.04+i/33*Math.PI*.92+(hash(i)-.5)*.08,L=10+hash(i*2.7)*9+(Math.abs(i-16)<8?4:0),bx=Math.cos(a)*4,by=-3.4+Math.sin(a)*3.4,ex=Math.cos(a)*L,ey=-3.4+Math.sin(a)*L;
+    x.fillStyle=i%5===2?'#5a5458':'#141014';x.beginPath();x.moveTo(bx-Math.sin(a)*.55,by+Math.cos(a)*.55);x.lineTo(ex,ey);x.lineTo(bx+Math.sin(a)*.55,by-Math.cos(a)*.55);x.closePath();x.fill();
+    if(i%5===2){x.strokeStyle='rgba(220,220,220,.5)';x.lineWidth=.4;x.setLineDash([1,1.6]);x.beginPath();x.moveTo(bx,by);x.lineTo(ex,ey);x.stroke();x.setLineDash([])}}
+  x.fillStyle='#1e1418';x.beginPath();marE(0,-3,5.4,4);x.fill();
+  x.strokeStyle='#3a8ad8';x.lineWidth=.5;x.beginPath();for(let k=0;k<5;k++){x.moveTo(-3.6+k*1.8,-5.4);x.lineTo(-3+k*1.4,-1.4)}x.stroke();x.fillStyle='#5ab8ff';for(let k=0;k<5;k++){x.beginPath();x.arc(-3.6+k*1.8,-5.2,.35,0,7);x.fill()}
+  x.fillStyle='#e8e4ea';x.beginPath();marE(0,-6.6,1.2,1);x.fill();x.fillStyle='#ff9a7a';x.beginPath();x.arc(0,-6.9,.4,0,7);x.fill()})};
+marConch=function(){return marSpr('conch3',40,26,18,17,()=>{// queen conch: the knobbed spire, the heavy body whorl, the flared glossy pink lip, the eye stalks
+  x.fillStyle='rgba(60,40,20,.2)';x.beginPath();marE(1,2.4,14,1.8);x.fill();
+  let g=x.createLinearGradient(-12,-12,6,2);g.addColorStop(0,'#e8cfa0');g.addColorStop(.6,'#c89a68');g.addColorStop(1,'#9a6e44');x.fillStyle=g;
+  x.beginPath();x.moveTo(-13,1.6);x.quadraticCurveTo(-14,-6,-8,-9);x.lineTo(-5,-13);x.lineTo(-3,-9.6);x.lineTo(0,-12.4);x.lineTo(1.6,-9);x.lineTo(5,-11);x.lineTo(5.6,-7);x.quadraticCurveTo(9,-4,9,1.6);x.closePath();x.fill();
+  x.strokeStyle='rgba(120,80,40,.5)';x.lineWidth=.5;for(let k=0;k<4;k++){x.beginPath();x.moveTo(-11+k*4,1);x.quadraticCurveTo(-10+k*4,-4,-7+k*4,-8);x.stroke()}
+  x.fillStyle='#f6e6c8';for(const[a,b]of[[-5,-12.4],[0,-11.8],[5,-10.4]]){x.beginPath();marE(a,b,.8,.6);x.fill()}
+  // the spire tip, to the back
+  x.fillStyle='#d8b888';x.beginPath();x.moveTo(-13,-2);x.lineTo(-17,-5.4);x.lineTo(-12.4,-5);x.closePath();x.fill();
+  // the flared lip, pink and glossy
+  g=x.createLinearGradient(4,-10,14,2);g.addColorStop(0,'#f8c8b8');g.addColorStop(.5,'#f29a92');g.addColorStop(1,'#e07a6a');x.fillStyle=g;
+  x.beginPath();x.moveTo(1,2);x.quadraticCurveTo(4,-8,8,-12);x.quadraticCurveTo(14,-9,15,-3);x.quadraticCurveTo(14,1.6,9,2.4);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();marE(9,-7,1.4,3.6,-.4);x.fill();x.strokeStyle='#c8605a';x.lineWidth=.6;x.beginPath();x.moveTo(1,2);x.quadraticCurveTo(4,-8,8,-12);x.quadraticCurveTo(14,-9,15,-3);x.stroke();
+  // the eye stalks peeking from under the lip, and the claw-like operculum
+  x.strokeStyle='#8a6a52';x.lineWidth=.9;x.beginPath();x.moveTo(11,1.6);x.quadraticCurveTo(15,1,17,-1.4);x.moveTo(10,2);x.quadraticCurveTo(14,2.4,17.4,1.4);x.stroke();
+  for(const[a,b]of[[17.2,-1.8],[17.6,1.2]]){x.fillStyle='#e8d870';x.beginPath();x.arc(a,b,.9,0,7);x.fill();x.fillStyle='#1a1a1a';x.beginPath();x.arc(a+.2,b,.45,0,7);x.fill()}
+  x.fillStyle='#6a4a2a';x.beginPath();x.moveTo(6,2.4);x.quadraticCurveTo(9,3.6,12,2.6);x.lineTo(7,2);x.fill()})};
+// the brown pelican: gliding (wings spread) and resting on the water
+function marPelFly(){return marSpr('pelfly2',96,40,48,22,()=>{
+  // the far wing (darker), the body, the near wing with its dark primaries, the white head, the bill and pouch
+  x.fillStyle='#5a5248';x.beginPath();x.moveTo(-4,-2);x.quadraticCurveTo(-10,-14,-30,-16);x.lineTo(-40,-12);x.quadraticCurveTo(-20,-8,-8,0);x.closePath();x.fill();
+  x.fillStyle='#7a7064';x.beginPath();x.moveTo(-22,0);x.quadraticCurveTo(-12,-6,8,-4);x.quadraticCurveTo(14,-2,14,1);x.quadraticCurveTo(0,5,-22,2);x.closePath();x.fill();
+  x.fillStyle='#5e564c';x.beginPath();x.moveTo(-24,1);x.lineTo(-30,0);x.lineTo(-28,3);x.closePath();x.fill();
+  x.fillStyle='#8a8072';x.beginPath();x.moveTo(-2,0);x.quadraticCurveTo(-6,10,-22,14);x.lineTo(-44,12);x.quadraticCurveTo(-30,6,-14,1);x.closePath();x.fill();
+  x.fillStyle='#3a332c';for(let k=0;k<6;k++){x.beginPath();x.moveTo(-26-k*3,12.6-k*.3);x.lineTo(-30-k*3,16-k*.2);x.lineTo(-28-k*3,12.4-k*.3);x.closePath();x.fill()}
+  x.strokeStyle='#6a6052';x.lineWidth=.45;for(let k=0;k<6;k++){x.beginPath();x.moveTo(-6-k*3,2+k);x.lineTo(-10-k*3,7+k);x.stroke()}
+  x.fillStyle='#f2ead6';x.beginPath();x.moveTo(8,-4);x.quadraticCurveTo(14,-8,16,-6);x.quadraticCurveTo(14,-2,10,0);x.closePath();x.fill();
+  x.fillStyle='#fbf6e8';x.beginPath();marE(17,-6.6,3.2,2.6);x.fill();x.fillStyle='#e8cc6a';x.beginPath();marE(16.4,-8.4,2,.9);x.fill();
+  x.fillStyle='#c8a46a';x.beginPath();x.moveTo(19.6,-7.6);x.lineTo(40,-4);x.lineTo(39.4,-2.8);x.lineTo(19.6,-5.4);x.closePath();x.fill();x.fillStyle='#a88a6a';x.beginPath();x.moveTo(19.6,-5.4);x.quadraticCurveTo(28,-1.4,39,-3);x.lineTo(20,-4.4);x.fill();
+  x.fillStyle='#1a1a1a';x.beginPath();x.arc(18,-7.4,.6,0,7);x.fill();x.fillStyle='#3a332c';x.beginPath();x.moveTo(-14,3);x.lineTo(-20,6);x.lineTo(-12,4.6);x.fill()})}
+function marPelSit(){return marSpr('pelsit',60,40,30,30,()=>{
+  x.fillStyle='#7a7064';x.beginPath();x.moveTo(-16,0);x.quadraticCurveTo(-16,-9,-2,-10);x.quadraticCurveTo(10,-10,12,-4);x.quadraticCurveTo(12,0,8,1);x.lineTo(-14,1);x.closePath();x.fill();
+  x.fillStyle='#5a5248';x.beginPath();x.moveTo(-15,-2);x.quadraticCurveTo(-8,-9,4,-8);x.quadraticCurveTo(-4,-5,-15,-1);x.fill();x.fillStyle='#3a332c';x.beginPath();x.moveTo(-15,-1);x.lineTo(-20,-3);x.lineTo(-15,-3.4);x.fill();
+  x.strokeStyle='#6a6052';x.lineWidth=.45;for(let k=0;k<5;k++){x.beginPath();x.moveTo(-10+k*3,-3);x.lineTo(-7+k*3,-7.6);x.stroke()}
+  x.fillStyle='#f2ead6';x.beginPath();x.moveTo(6,-8);x.quadraticCurveTo(12,-14,8,-20);x.lineTo(11,-21);x.quadraticCurveTo(16,-14,10,-6);x.closePath();x.fill();
+  x.fillStyle='#fbf6e8';x.beginPath();marE(10,-22,3,2.5);x.fill();x.fillStyle='#e8cc6a';x.beginPath();marE(9.4,-23.6,1.8,.8);x.fill();
+  x.fillStyle='#c8a46a';x.beginPath();x.moveTo(12.4,-23);x.lineTo(19,-8);x.lineTo(17.6,-7.6);x.lineTo(11.4,-20.6);x.closePath();x.fill();x.fillStyle='#a88a6a';x.beginPath();x.moveTo(11.4,-20.6);x.quadraticCurveTo(13,-12,17.8,-8.4);x.lineTo(12,-19);x.fill();
+  x.fillStyle='#1a1a1a';x.beginPath();x.arc(10.6,-22.4,.55,0,7);x.fill();marWL(-18,14,1)})}
+// a splash where something breaks the surface: a ring on the water and drops flying up and falling back (from its age, no arrays)
+function marSplash(sx,a,s){if(a<0||a>46)return;s=s||1;const k=a/46;x.globalAlpha=1-k;x.strokeStyle='#ffffff';x.lineWidth=1.4;x.beginPath();x.ellipse(sx,2,(5+k*22)*s,(1.2+k*2.4)*s,0,0,7);x.stroke();
+  x.fillStyle='#f4fdff';for(let i=0;i<8;i++){const vx=(i-3.5)*.5*s,vy=(-2.4-(i%3)*.8)*s,tt=a*.9,px=sx+vx*tt,py=-1+vy*tt+.1*tt*tt;if(py<2){x.beginPath();x.arc(px,py,(1.4-(i%2)*.5)*s,0,7);x.fill()}}x.globalAlpha=1}
+// the pelican now comes in gliding over the water, folds and plunges, comes up with its sardina and sits on the water
+marCosPel=function(){if(marNW>.3)return;const px=marSX(1200);if(px<-140||px>W+140)return;const u=Math.max(0,Math.min(1,(W+80-px)/(W+160)));if(u<=0||u>=1)return;
+  if(u<.2){x.save();x.translate(px,-64+Math.sin(t/50)*3);x.rotate(.06*Math.sin(t/70));marDI(marPelFly(),0,0);x.restore();return}
+  if(u<.3){const k=(u-.2)/.1,y=-64+78*k*k,ang=1.25*Math.sqrt(k);x.save();x.translate(px,y);x.rotate(ang);marDI(marPelicano(),0,0);x.restore();if(k>.85)marSplash(px+6,(k-.85)*60,.8);return}
+  if(u>=.82){const b=Math.sin(t/40)*.8;marDI(marPelSit(),px,1+b);marSplash(px,(u-.82)*600,.6);return}
+  marSplash(px+6,(u-.3)*600+9,.8);
+  const dv=u<.4?(u-.3)/.1:u<.55?1:1-(u-.55)/.27,y=14+dv*86,ang=u<.55?1.25-0.1*(u-.3)/.25:-.9;x.save();x.translate(px,y);x.rotate(ang);marDI(marPelicano(),0,0);
+  if(u>.45&&u<.8){const c=marSard();x.globalAlpha=Math.min(1,(u-.45)/.06,(.8-u)/.06);x.drawImage(c,32,-6,c.w,c.h);x.globalAlpha=1}x.restore();
+  if(u<.45){x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1;for(let i=0;i<7;i++){const bx=px-10+hash(i*3.3)*20,by=y-10-((t*.8+i*9)%Math.max(8,y-14));if(by>14){x.beginPath();x.arc(bx,by,1+hash(i)*2,0,7);x.stroke()}}}};
+// the kayak: the hull (and its top: deck and paddler) and the paddle, whole, one blade in the water and the other in the air
+marCosKayak=function(){if(marNW>.3)return;const px=marSX(1500)+Math.sin(t/240)*20;if(px<-80||px>W+80)return;const c=marSpr('kayak',100,20,50,6,()=>{x.fillStyle='#f2c81e';x.beginPath();x.moveTo(-44,0);x.quadraticCurveTo(0,10,44,0);x.quadraticCurveTo(0,4,-44,0);x.fill();x.fillStyle='#c89a10';x.beginPath();x.moveTo(-40,1);x.quadraticCurveTo(0,8,40,1);x.quadraticCurveTo(0,6,-40,1);x.fill();
+  x.fillStyle='#2a4a6a';x.beginPath();x.roundRect(-6,2,12,6,2);x.fill();x.fillStyle='#c48a5e';x.beginPath();x.roundRect(4,3,10,3,1.4);x.roundRect(-14,3,10,3,1.4);x.fill()});
+  marDI(c,px,8);// the paddle: held at the paddler's hands (y -33), one blade dipping into the water's edge, the other up in the air
+  const ph=(t%80)/80,side=ph<.5?1:-1,dip=Math.sin((ph%.5)*2*Math.PI),hx=px+2,hy=-33,lx=px+side*(27+dip*3),ly=-17+dip*4,ux=2*hx-lx,uy=2*hy-ly,an=Math.atan2(ly-uy,lx-ux);
+  x.strokeStyle='#3a3a3e';x.lineWidth=1.6;x.lineCap='round';x.beginPath();x.moveTo(ux,uy);x.lineTo(lx,ly);x.stroke();
+  x.fillStyle='#e8343a';x.beginPath();x.ellipse(ux,uy,5.4,2.4,an,0,7);x.fill();x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(ux,uy,3,.8,an,0,7);x.fill();
+  x.globalAlpha=ly>-20?.45:1;x.fillStyle='#e8343a';x.beginPath();x.ellipse(lx,ly,5.4,2.4,an,0,7);x.fill();x.globalAlpha=1;
+  if(dip>.2){x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(lx,-19.4,4+dip*2,1,0,0,7);x.fill();x.beginPath();x.arc(lx-side*5,-23-dip*3,.9,0,7);x.arc(lx-side*8,-21-dip*2,.7,0,7);x.fill()}
+  else{x.fillStyle='rgba(240,252,255,.9)';for(let i=0;i<3;i++){const d=((t+i*7)%20)/20;x.beginPath();x.arc(ux+(i-1)*1.4,uy+3+d*12,.7,0,7);x.fill()}}};
+// the lancha crossing over the reef: a real boat now (hull, console, outboard), its prop wash trailing behind it
+marCosSombra=function(){if(marNW>.3||!(marOn.medialuna||marOn.jardin||marOn.borde||marOn.pared))return;const T=2700,u=(t%T)/T;if(u>.3)return;const lx=W+140-u/.3*(W+280);
+  marDI(marYola(1),lx-48,2);x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1;for(let i=0;i<7;i++){const bx=lx+56+i*13,by=18+(i%3)*4+i*.6;if(bx>-10&&bx<W+10){x.beginPath();x.arc(bx,by,1.4+(i%2),0,7);x.stroke()}}
+  marSplash(lx+52,(t%23),.5)};
+// the octopus on a column: now the real reef octopus, red when Guayaba is far, blending into the column's tan as she comes close
+marPulpo=function(tr){if(!(tr.mk==='coral'||tr.mk==='gorgonia')||hash(tr.seed*91.7)>.11)return;const b=tr.g+tr.gp,oy=b+40+(tr.seed*13%1)*60;if(oy>GROUND-24)return;
+  const d=Math.abs(tr.x+20-BX),k=Math.max(0,Math.min(1,(140-d)/90)),px=tr.x+TW-4,a0=x.globalAlpha;
+  if(k<1){x.globalAlpha=a0*(1-k);drawFish(x,marFish('pulpoR',30),px,oy,-1,0)}if(k>0){x.globalAlpha=a0*k;drawFish(x,marFish('pulpoT',30),px,oy,-1,0)}x.globalAlpha=a0};
+// ---- the new residents and the two rare visitors (strip positions, like the rest: nothing is placed by screen x)
+let marG2={guasa:false,delf:false,dT:-1},marPulK=0;
+const marRoll0=marRoll;marRoll=function(){marRoll0();marG2.guasa=!!window.__guasa||Math.random()<.3;marG2.delf=!!window.__delf||Math.random()<.2;marG2.dT=-1;marPulK=0};
+function marSw2(n,s,y,rg,per,ph){const px=marSX(s);if(px<-rg-100||px>W+rg+100)return false;marSwim(n,px,y,rg,per,ph);return px>30&&px<W-30}
+function marNew(){
+  // mero cherna: one cruising past the Media Luna heads, one on La Pared; cachúas on the reef and in the garden
+  if(marSw2('mero',2230,428,46,760,.3))marOn.mero=1;if(marSw2('mero',3660,372,34,700,1.7))marOn.mero=1;
+  if(marSw2('cachua',1930,450,30,460,2.1))marOn.cachua=1;if(marSw2('cachua',2790,404,40,540,.9))marOn.cachua=1;
+  // the octopus walking over the sand of the seagrass flats: it blushes red when Guayaba comes close (and at night, hunting)
+  {const s=3080,px=marSX(s);if(px>-90&&px<W+90){const a=t/360,wx=px+Math.sin(a)*34,dir=Math.cos(a)>=0?1:-1,fy=marFloorTop(s)-12,near=st==='play'&&Math.abs(wx-BX)<90;
+    marPulK+=((near||marNW>.5?1:0)-marPulK)*.04;const a0=x.globalAlpha;
+    if(marPulK<.99){x.globalAlpha=a0*(1-marPulK);drawFish(x,marFish('pulpoC'),wx,fy,dir,t/16)}if(marPulK>.01){x.globalAlpha=a0*marPulK;drawFish(x,marFish('pulpoR'),wx,fy,dir,t/16)}x.globalAlpha=a0;
+    if(wx>30&&wx<W-30){marOn.pulpo=1;if(near&&marPulK>.7)cbSaid.marpulpo=1}}}
+  // the old anchor on the sand off the lab pier, a spiny lobster living under its arm
+  {const s=5260,px=marSX(s);if(px>-130&&px<W+130){const fy=marFloorTop(s)+2;marPut(marAncla(),px,fy,1);drawFish(x,marFish('langosta_sola',40),px+8,fy-4,1,t/40);if(px>30&&px<W-30)marOn.ancla=1}}
+  // sea cucumbers on the sand, flamingo tongues on the sea fans of the garden
+  for(const[s,v]of[[1430,0],[5120,1],[6300,0]]){const px=marSX(s);if(px>-40&&px<W+40){marPut(marPepino(v),px,marFloorTop(s)+2);if(px>30&&px<W-30)marOn.pepino=1}}
+  for(const dx of[100,190,282]){const px=marSX(2560+dx);if(px>-20&&px<W+20){marDI(marLengua(),px+2,MARBY-6);if(px>30&&px<W-30)marOn.lengua=1}}
+  // rare: the Goliath grouper under La Pared (about one run in three, from 20 pts)
+  if(marG2.guasa&&score>=20){const px=marSX(3980);if(px>-140&&px<W+140){marSwim('guasa',px,436,16,1300,.6);if(px>40&&px<W-40){marOn.guasa=1;cbSaid.marguasa=1}}}
+  // rare: a pod of dolphins passing high in the blue, each one leaping out of the water in turn (one run in five, from 35 pts, by day)
+  if(marG2.delf&&marG2.dT<0&&score>=35&&marNW<.4&&st==='play')marG2.dT=0;
+  if(marG2.dT>=0){const T=marG2.dT++;if(T>660){marG2.dT=-2;marG2.delf=false}else marDelf(T)}}
+function marDelf(T){const c=marFish('delfin');
+  for(let i=0;i<3;i++){const dx=W+170-T*2.3+i*66,base=92+i*24+Math.sin(T/34+i*2)*6;if(dx<-150||dx>W+170)continue;
+    let y=base,vy=Math.cos(T/34+i*2)*6/34;const b0=150+i*80,H0=base+44;
+    if(T>b0&&T<b0+96){const u=(T-b0)/96;y=base-Math.sin(u*Math.PI)*H0;vy=-Math.cos(u*Math.PI)*Math.PI*H0/96}
+    x.save();x.translate(dx,y);x.rotate(Math.atan2(-vy,2.3));drawFish(x,c,0,0,-1,T/6);x.restore();
+    // the splashes where it leaves the water and where it dives back in
+    const r=base/H0,u1=Math.asin(Math.min(1,r))/Math.PI,t1=b0+u1*96,t2=b0+(1-u1)*96;for(const tc of[t1,t2])if(T>=tc)marSplash(W+170-tc*2.3+i*66,T-tc,1.1);
+    if(dx>20&&dx<W-20){marOn.delfin=1;cbSaid.mardelfin=1}}}
+// what Guayaba says about them (clean)
+Object.assign(MARL,{mero:["¡Un mero! Con esa cara de bravo parece que le debo chavos 😂","El mero con sus rayas parece que salió en pijama 🐟"],
+  cachua:["¡Una cachúa! Con ese maquillaje azul va pa' una boda 💅","Esa cachúa tiene los ojos pintaos mejor que yo 👀"],
+  pulpo:["¡Un pulpo! Ocho brazos y yo sin poder con dos bolsas del colmado 😂","¡El pulpo se puso colorao! Tranquilo, mi amor, que no soy de la ensalada 😅"],
+  ancla:["Un ancla vieja y una langosta viviendo debajo. Alquiler barato, mano ⚓"],
+  pepino:["Eso es un pepino de mar. No, no va en la ensalada 😂","El pepino de mar limpia la arena. Más trabajador que mi primo 😂"],
+  lengua:["Esos caracolitos en el abanico parecen uñas recién pintás 💅"],
+  guasa:["¡UN MERO GUASA! Es más grande que el carro de papi 😳","¡El mero guasa! Está protegido: se mira y no se toca 💚"],
+  delfin:["¡Delfines! ¡Wepa, que vienen brincando! ✨","¡Los delfines me saludaron! Ya soy famosa ✨"]});
+
+// the pier deck now stands above the water (its top): from below only its shadow on the surface is left
+marDeck=function(w){return marSpr('deck'+w,w+4,30,2,2,()=>{const g=x.createLinearGradient(0,-2,0,16);g.addColorStop(0,'rgba(20,60,70,.22)');g.addColorStop(1,'rgba(20,60,70,0)');x.fillStyle=g;x.fillRect(0,-2,w,18)})};
+// ---- the obstacles above the water: no coral or sponges in the air. Above the water's edge each column is a dry, weathered timber
+// pile (the reef grew on old pilings), with a collar of slime, oysters and barnacles at the waterline and the ripple around it.
+// marWO: the y offset of the pass being drawn (the sky extension of an obstacle is drawn into its own canvas, shifted by EX).
+function marWO(){return x&&x.canvas&&x.canvas!==cv?EX:0}
+function marDryPile(px,wo,v){const H=Math.ceil((EX+90)/40)*40;
+  marDI(marSpr('dry'+H+'_'+v,64,H+18,12,H,()=>{
+    // the timber: grey-brown, lighter on its lit side, darker on the shade side, long grain, a few cracks, iron straps with bolts
+    const g=x.createLinearGradient(2,0,38,0);g.addColorStop(0,'#8a7a66');g.addColorStop(.25,'#a8977e');g.addColorStop(.6,'#8e7d68');g.addColorStop(1,'#5e5040');
+    x.fillStyle=g;x.fillRect(2,-H,36,H);
+    x.strokeStyle='rgba(60,46,32,.35)';x.lineWidth=.6;for(let k=0;k<7;k++){const gx=6+k*4.8+hash(k+v*7)*2;x.beginPath();x.moveTo(gx,-H);for(let y=-H;y<=0;y+=24)x.lineTo(gx+Math.sin(y*.05+k+v)*.8,y);x.stroke()}
+    x.strokeStyle='rgba(40,30,20,.55)';x.lineWidth=1;for(let k=0;k<5;k++){const cx=8+hash(k*3.1+v)*24,cy=-20-hash(k*5.7+v)*(H-40),L=10+hash(k+v*3)*22;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+.8,cy-L*.5);x.lineTo(cx-.2,cy-L);x.stroke()}
+    x.fillStyle='rgba(255,250,235,.18)';x.fillRect(6,-H,5,H);
+    for(let y=-60-v*14;y>-H+20;y-=96){x.fillStyle='#3e3a36';x.fillRect(1,y,38,4);x.fillStyle='rgba(200,110,60,.55)';x.fillRect(1,y+3,38,1);x.fillStyle='#6a625a';for(const bx of[7,20,33]){x.beginPath();x.arc(bx,y+2,1.2,0,7);x.fill()}
+      x.fillStyle='rgba(150,70,40,.35)';x.fillRect(4,y+4,2,7);x.fillRect(30,y+4,1.6,5)}// rust runs under the straps
+    // a gull's whitewash streak near the top, a coil of old rope
+    x.fillStyle='rgba(245,245,235,.6)';x.fillRect(28,-H+8,3,40);x.fillRect(29,-H+48,1.6,14);
+    if(v%2){x.strokeStyle='#c8a868';x.lineWidth=1.6;for(let k=0;k<3;k++){x.beginPath();x.ellipse(20,-50-k*2.6,19.6,2.4,0,0,Math.PI);x.stroke()}x.strokeStyle='#a88848';x.beginPath();x.moveTo(36,-49);x.quadraticCurveTo(42,-40,40,-30);x.stroke()}
+    // the collar at the waterline: dark wet wood, green slime, oysters and barnacles, wider than the pile (it covers the reef's top)
+    x.fillStyle='#4a3e30';x.fillRect(2,-16,36,16);
+    x.fillStyle='#4e6e3a';x.beginPath();x.moveTo(-8,4);x.lineTo(-8,-6);for(let k=0;k<=12;k++)x.lineTo(-8+k*4.67,-8-(k%2?5:1.5)-((k*7+v)%3));x.lineTo(48,4);x.closePath();x.fill();
+    x.fillStyle='#6a8a4a';x.beginPath();x.moveTo(-8,4);x.lineTo(-8,-5);for(let k=0;k<=12;k++)x.lineTo(-8+k*4.67,-6-(k%2?2.6:.6));x.lineTo(48,4);x.closePath();x.fill();
+    for(let k=0;k<11;k++){const bx=-6+k*5+hash(k+v)*2,by=-3-hash(k*2.3+v)*4;x.fillStyle='#d8d0c0';x.beginPath();marE(bx,by,2.4,1.6,hash(k)*.6);x.fill();x.fillStyle='#8a8278';x.beginPath();marE(bx,by-.3,1,.6);x.fill()}
+    for(let k=0;k<6;k++){const bx=4+k*6,by=-12-hash(k*4.1+v)*3;x.fillStyle='#e8e4d8';x.beginPath();x.arc(bx,by,1.3,0,7);x.fill();x.fillStyle='#7a746a';x.beginPath();x.arc(bx,by,.5,0,7);x.fill()}
+    marWL(-10,50,0)}),px,wo-20)}
+
 
 // ---------- 4 · the new eggs (rare; album keys) ----------
 // diver eggs (selfie, proposal) only fire far (>= 650 px of strip) from the diver slots, so divers stay spaced out
@@ -26351,6 +26956,10 @@ RARE_L.piragua=['¡Piragua de frambuesa! La lluvia se fue pa’l carajo ☀️�
 RARE_L.almojabana=['¡Almojábanas de Lares! Arroz y queso, ¡ay, mi madre! 😋','¡Una almojábana con cafecito! Que nadie me hable 😌☕','¡Almojábana! La fritura de Lares, que lo sepa el mundo, carajo 💚🇵🇷'];
 RARE_L.heladoarroz=['¡Helado de arroz con habichuelas! Brrr… se me congeló hasta el pico 🥶','¡Arroz con habichuelas… en helado! Esto solo pasa en Lares, puñeta 🥶😂','¡Habichuelas en el helado! Mami, ¿esto cuenta como almuerzo? 🍨😂','¡Me falta el pollo guisao y es almuerzo completo! 🥶😂','¡Arroz y habichuelas en barquilla! En Lares no se juega, puñeta 🍨🥶'];
 RARE_L.chillo=['¡Chillo frito entero! Con tostones y aguacate. Me muero aquí mismo 🐟😍','¡Chillo! Crujiente por fuera, jugosito por dentro. Como yo 🐟💅','Ese chillo vino con arroz, habichuelas y limón. Esto es el oeste, mano 🍋'];RARE_L.sorullos=['¡Sorullitos con mayoketchup! Ay, mi madre 🌽💛','¡Sorullitos calientes! Que nadie me hable 🌽🤤'];RARE_L.ostiones=['¡Ostiones con picante! La boca en fuego 🦪🔥','¡Una docena de ostiones! Picante hasta en las plumas 🦪🌶️'];
+/*mar2b*/RARE.pulpo={p:3,w:0,n:'¡Ensalada de pulpo!',c:['#c8507a','#f4e8b0','#4ea02a']};RARE.carrucho={p:3,w:0,n:'¡Ensalada de carrucho!',c:['#f4a09a','#fbf4ea','#d8282a']};RARE.empL={p:3,w:0,n:'¡Empanadilla de langosta!',c:['#dc9a40','#e8603a','#fff0c0']};
+RARE_L.pulpo=['¡Un vasito de ensalada de pulpo! Con su limoncito, como en La Parguera 🐙🍋','¡Ensalada de pulpo bien fría! Esto es vida, mano 🐙','¡Pulpo en vasito! Tranquilo, amigo pulpo, que este no eres tú 😅'];
+RARE_L.carrucho=['¡Ensalada de carrucho! Fresquita, con su limón y su cilantro 🐚🍋','¡Carrucho! Del agua al vasito, como debe ser 🐚😋'];
+RARE_L.empL=['¡Empanadilla de langosta! Bien rellena, que se le sale la langosta 🦞😋','¡Empanadilla de langosta con mayoketchup! Ay, bendito, qué rico 🦞'];
 function rareK(){let s=0;for(const k in RARE)s+=RARE[k].w;let r=Math.random()*s;for(const k in RARE){r-=RARE[k].w;if(r<=0)return k}return 'carambola'}
 function grabRare(it){id1Rare(it.k);id2Rare(it);const R=RARE[it.k],n=R.p*(pw.pit?2:1);score+=n;frCount++;pop=1;pops.push({x:it.x,y:it.y-12,s:R.n+' +'+n,l:1.5});
   try{tone(988,1318,.08,.05,'triangle');tone(1318,1760,.1,.045,'triangle',.07);tone(1568,2093,.14,.04,'triangle',.14)}catch(e){}
@@ -27258,6 +27867,126 @@ CMF.guayaba={r:17,f(){let gr;
   const bx=4.3,by=7.9;x.fillStyle='#7a5628';x.beginPath();for(let q=0;q<5;q++){const u=-1.2+q*1.2566,v=u+.628;x.lineTo(bx+Math.cos(u)*1.9,by+Math.sin(u)*1.5);x.lineTo(bx+Math.cos(v)*.75,by+Math.sin(v)*.6)}x.closePath();x.fill();
   x.fillStyle='#4a3216';x.beginPath();x.arc(bx,by,.5,0,7);x.fill();x.fillStyle='rgba(255,230,180,.5)';x.beginPath();x.arc(bx-.15,by-.18,.18,0,7);x.fill();
 }};
+// ════ (mar2b) mariscos for Bajo el Mar, in the same style as the R3 foods (±12 units, a soft shadow, outlines in a darker tone)
+// the pieces of octopus in the salad: a cut slice of tentacle (pale flesh, purple-pink skin on one side, one or two suckers) 
+function cmfOcto(a,b,r,rot,sd){x.save();x.translate(a,b);x.rotate(rot);
+  x.fillStyle='#f6e8e0';cmfBlob(0,0,r,r*.74,sd,.12,16);x.fill();
+  x.save();cmfBlob(0,0,r,r*.74,sd,.12,16);x.clip();
+  let g=x.createLinearGradient(0,-r,0,r);g.addColorStop(0,'#a8406a');g.addColorStop(1,'#d07090');x.fillStyle=g;x.beginPath();x.ellipse(0,-r*.86,r*1.3,r*.62,0,0,7);x.fill();
+  x.fillStyle='rgba(120,30,60,.4)';for(let i=0;i<4;i++){x.beginPath();x.arc(-r*.6+i*r*.4,-r*.5+hash(sd+i)*.4,.25,0,7);x.fill()}
+  x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.ellipse(r*.2,r*.18,r*.5,r*.2,.2,0,7);x.fill();x.restore();
+  // a sucker on the cut edge: a cream ring with its hollow
+  x.fillStyle='#fbefe6';x.beginPath();x.arc(r*.62,r*.34,r*.32,0,7);x.fill();cmfLn('#c88a96',.3);x.stroke();x.fillStyle='#e0b8b8';x.beginPath();x.arc(r*.62,r*.34,r*.14,0,7);x.fill();
+  cmfLn('#8a3a58',.35);cmfBlob(0,0,r,r*.74,sd,.12,16);x.stroke();x.restore()}
+// the confetti of the salad: diced red and green pepper, onion slivers, cilantro leaves, a dot of olive
+function cmfConf(P){for(const[a,b,k,rot]of P){x.save();x.translate(a,b);x.rotate(rot);
+  if(k===0){x.fillStyle='#d8282a';x.beginPath();x.roundRect(-.7,-.6,1.4,1.2,.3);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.fillRect(-.5,-.5,.6,.25)}
+  else if(k===1){x.fillStyle='#4ea02a';x.beginPath();x.roundRect(-.7,-.55,1.4,1.1,.3);x.fill();x.fillStyle='rgba(220,255,180,.5)';x.fillRect(-.5,-.45,.6,.22)}
+  else if(k===2){cmfLn('#f4ecf6',.55);x.beginPath();x.arc(0,1.2,1.6,-2.4,-.7);x.stroke();cmfLn('#c8a8d8',.2);x.beginPath();x.arc(0,1.2,1.9,-2.3,-.8);x.stroke()}
+  else if(k===3){x.fillStyle='#2e8a2a';for(let j=0;j<3;j++){x.beginPath();x.ellipse(Math.cos(j*2.1)*.7,Math.sin(j*2.1)*.7,.8,.5,j*2.1,0,7);x.fill()}cmfLn('#1e6a1e',.2);x.beginPath();x.moveTo(0,0);x.lineTo(.2,1.4);x.stroke()}
+  else{x.fillStyle='#3a2a2a';x.beginPath();x.ellipse(0,0,.7,.55,0,0,7);x.fill();x.fillStyle='#d8282a';x.beginPath();x.arc(.1,0,.25,0,7);x.fill()}x.restore()}}
+// 1. Vasito de ensalada de pulpo (the kiosk cup of La Parguera, Boquerón, Piñones): a clear plastic cup, its ribbed foot and its
+// rolled rim, packed with octopus pieces in oil and lime with peppers, onion and cilantro, seen through the plastic (softened,
+// with the plastic's highlights over it), a heap above the rim, a white plastic fork stuck in and a lime wedge on the rim.
+CMF.pulpo={r:17,f(){
+  cmfSh(0,12,7.4,.18);
+  const cup=()=>{x.beginPath();x.moveTo(-8.4,-5);x.lineTo(8.4,-5);x.lineTo(6,11.4);x.quadraticCurveTo(0,12.6,-6,11.4);x.closePath()};
+  // the fork, behind the heap
+  x.save();x.translate(4.2,-7);x.rotate(.34);x.fillStyle='#f6f6f4';x.beginPath();x.roundRect(-.7,-9.6,1.4,9,.6);x.fill();x.beginPath();x.moveTo(-1.6,-9);x.lineTo(1.6,-9);x.lineTo(1.4,-10.6);x.lineTo(-1.4,-10.6);x.closePath();x.fill();
+  for(let i=0;i<4;i++)x.fillRect(-1.6+i*.95,-13.4,.6,3);cmfLn('#b8bcc0',.3);x.strokeRect(-.7,-9.6,1.4,9);x.restore();
+  // inside the cup: the salad (the oily marinade, the pieces), clipped to the cup
+  x.save();cup();x.clip();
+  let g=x.createLinearGradient(0,-5,0,12);g.addColorStop(0,'#f4e8b0');g.addColorStop(1,'#e0c878');x.fillStyle=g;x.fillRect(-9,-5,18,18);
+  for(let i=0;i<9;i++){const a=-5.6+(i%3)*5.2+hash(i*1.3)*1.4,b=-1.4+Math.floor(i/3)*4.4+hash(i*2.7);cmfOcto(a,b,2.1,hash(i*4.1)*6,i+3)}
+  cmfConf([[-3,1.2,0,.4],[3.6,3.4,1,.9],[-5.4,6,2,.2],[1,7.4,0,1.2],[5,8.4,3,.4],[-1.6,9.6,1,.3],[4,-.2,2,2.4],[-4,3.4,3,1.1],[2,1.4,4,0]]);
+  // the plastic: a faint grey film, darker at the sides, the vertical highlights, the ridges of the foot
+  g=x.createLinearGradient(-8.4,0,8.4,0);g.addColorStop(0,'rgba(170,190,200,.4)');g.addColorStop(.18,'rgba(255,255,255,.12)');g.addColorStop(.75,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(150,170,184,.45)');x.fillStyle=g;x.fillRect(-9,-5,18,18);
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.moveTo(-6.6,-4);x.lineTo(-5.4,-4);x.lineTo(-4.4,10);x.lineTo(-5.4,10);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.moveTo(5.2,-4);x.lineTo(5.8,-4);x.lineTo(4.4,10);x.lineTo(3.9,10);x.closePath();x.fill();
+  cmfLn('rgba(140,160,170,.5)',.25);for(let i=0;i<7;i++){const u=-5+i*1.66;x.beginPath();x.moveTo(u,9.4);x.lineTo(u*.98,11.6);x.stroke()}x.restore();
+  cmfLn('#8aa0ac',.5);cup();x.stroke();
+  // the heap above the rim (front pieces fully seen), a wet sheen
+  for(const[a,b,r,rot,sd]of[[-4.6,-6.2,2.3,.4,11],[.2,-7.4,2.5,-.3,12],[4.4,-6,2.2,.9,13],[-1.8,-5,2.1,2,14],[2.4,-4.8,2,3.1,15]])cmfOcto(a,b,r,rot,sd);
+  cmfConf([[-2.6,-8.4,3,.3],[2.8,-8.6,0,.7],[-5.6,-4.6,1,.2],[5.8,-4.4,2,2.6],[0,-5.6,3,2.2],[-.6,-9.2,0,1.6]]);
+  // the rolled rim of the cup over the heap's foot
+  x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.ellipse(0,-5,8.6,1.2,0,0,Math.PI);x.lineTo(-8.6,-5);x.fill();cmfLn('#9ab0bc',.45);x.beginPath();x.ellipse(0,-5,8.6,1.2,0,0,Math.PI);x.stroke();
+  cmfLn('rgba(150,170,184,.7)',.35);x.beginPath();x.moveTo(-8.6,-5);x.lineTo(8.6,-5);x.stroke();
+  // the lime wedge on the rim
+  x.save();x.translate(-7.6,-6.6);x.rotate(-.6);x.fillStyle='#3e9a2e';x.beginPath();x.arc(0,0,2.8,Math.PI,0);x.closePath();x.fill();x.fillStyle='#d8f08a';x.beginPath();x.arc(0,0,2.25,Math.PI,0);x.closePath();x.fill();
+  cmfLn('#bcd86a',.3);x.beginPath();for(const u of[3.6,4.3,5,5.7]){x.moveTo(0,-.1);x.lineTo(Math.cos(u)*2,Math.sin(u)*2)}x.stroke();cmfLn('#26641c',.4);x.beginPath();x.arc(0,0,2.8,Math.PI,0);x.closePath();x.stroke();x.restore()}};
+// 2. Ensalada de carrucho (queen conch salad, the way the kiosks serve it): a white bowl heaped with strips of conch (white flesh with
+// a peach-orange edge), peppers, onion and cilantro, glistening with lime, and behind it the conch shell itself with its flared,
+// glossy pink lip and the knobbed spire.
+CMF.carrucho={r:17,f(){
+  cmfSh(0,11.4,11);
+  // the shell behind, leaning left: the knobbed spire, the body whorl, the pink lip opening towards us
+  x.save();x.translate(-3,-3.4);x.rotate(-.35);
+  let g=x.createLinearGradient(-9,-8,6,4);g.addColorStop(0,'#f0dcb4');g.addColorStop(.6,'#d4a878');g.addColorStop(1,'#a87a4e');x.fillStyle=g;
+  x.beginPath();x.moveTo(-10,1);x.quadraticCurveTo(-10,-5,-5,-7);x.lineTo(-3.4,-10);x.lineTo(-1.6,-7.4);x.lineTo(.6,-9.6);x.lineTo(1.8,-6.6);x.lineTo(4.4,-8);x.lineTo(4.4,-4.6);x.quadraticCurveTo(7,-2,6.6,2);x.closePath();x.fill();
+  cmfLn('rgba(130,90,50,.5)',.35);for(let k=0;k<4;k++){x.beginPath();x.moveTo(-8.6+k*3.6,.6);x.quadraticCurveTo(-7.8+k*3.6,-3,-5.4+k*3.6,-6);x.stroke()}
+  x.fillStyle='#fbf0dc';for(const[a,b]of[[-3.4,-9.6],[.6,-9.2],[4.4,-7.6]]){x.beginPath();x.ellipse(a,b,.6,.45,0,0,7);x.fill()}
+  x.fillStyle='#d8b888';x.beginPath();x.moveTo(-10,-1.6);x.lineTo(-13.4,-4.6);x.lineTo(-9.4,-4.4);x.closePath();x.fill();cmfLn('#8a6a44',.35);x.stroke();
+  g=x.createLinearGradient(2,-8,11,2);g.addColorStop(0,'#fbd2c4');g.addColorStop(.5,'#f4a09a');g.addColorStop(1,'#e2786c');x.fillStyle=g;
+  x.beginPath();x.moveTo(-1,2);x.quadraticCurveTo(2,-6,6,-9.6);x.quadraticCurveTo(11,-7,11.4,-2);x.quadraticCurveTo(10.6,1.6,6.4,2.4);x.closePath();x.fill();
+  x.fillStyle='#d8605a';x.beginPath();x.ellipse(5,-1.4,1.6,3.4,-.4,0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.ellipse(8,-5.4,1,2.8,-.4,0,7);x.fill();
+  cmfLn('#b85a50',.45);x.beginPath();x.moveTo(-1,2);x.quadraticCurveTo(2,-6,6,-9.6);x.quadraticCurveTo(11,-7,11.4,-2);x.quadraticCurveTo(10.6,1.6,6.4,2.4);x.stroke();
+  cmfLn('#7a5634',.45);x.beginPath();x.moveTo(-10,1);x.quadraticCurveTo(-10,-5,-5,-7);x.lineTo(-3.4,-10);x.lineTo(-1.6,-7.4);x.lineTo(.6,-9.6);x.lineTo(1.8,-6.6);x.lineTo(4.4,-8);x.stroke();x.restore();
+  // the bowl: white with a blue rim line, its inside shadow
+  const bowl=()=>{x.beginPath();x.moveTo(-11,1.6);x.quadraticCurveTo(-10,10.6,0,10.8);x.quadraticCurveTo(10,10.6,11,1.6);x.closePath()};
+  g=x.createLinearGradient(0,1,0,11);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#dfe6ea');x.fillStyle=g;bowl();x.fill();
+  x.fillStyle='rgba(120,140,150,.18)';x.beginPath();x.ellipse(-3,6,5,3.4,.3,0,7);x.fill();cmfLn('#2f6aa8',.55);x.beginPath();x.moveTo(-10.4,4.2);x.quadraticCurveTo(0,6.8,10.4,4.2);x.stroke();
+  cmfLn('#9aa8b0',.5);bowl();x.stroke();
+  // the heap: conch strips (white flesh, a peach edge), back to front
+  const strip=(a,b,l,rot,sd)=>{x.save();x.translate(a,b);x.rotate(rot);x.fillStyle='#fbf4ea';cmfBlob(0,0,l,l*.42,sd,.14,16);x.fill();
+    x.save();cmfBlob(0,0,l,l*.42,sd,.14,16);x.clip();x.fillStyle='#f4b88a';x.beginPath();x.ellipse(0,-l*.5,l*1.2,l*.26,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.ellipse(-l*.2,l*.05,l*.5,l*.1,0,0,7);x.fill();x.restore();
+    cmfLn('#c89a78',.3);cmfBlob(0,0,l,l*.42,sd,.14,16);x.stroke();x.restore()};
+  for(const[a,b,l,rot,sd]of[[-6,1,2.6,.3,1],[-1.6,-.4,2.8,-.2,2],[3.2,0,2.6,.5,3],[7,1.4,2.2,-.4,4],[-4,2.6,2.7,-.5,5],[1,2.4,2.9,.15,6],[5.4,3,2.4,.8,7],[-7.6,3,2,.6,8]])strip(a,b,l,rot,sd);
+  cmfConf([[-5,-.4,0,.3],[2,-1.6,1,.8],[-2.6,1.4,2,.2],[6,0,3,.5],[-.4,3.4,0,1.1],[4,1.6,2,2.2],[-7.4,1.4,3,1.4],[1.6,.4,0,.4],[-3.4,-1.8,1,2],[7.8,2.6,0,0]]);
+  x.fillStyle='rgba(255,255,255,.8)';for(const[a,b]of[[-1,-.8],[3.6,-.6],[-5.4,1.2]]){x.beginPath();x.ellipse(a,b,.8,.3,-.3,0,7);x.fill()}// the lime juice shine
+  // the rim line over the heap's foot
+  cmfLn('#9aa8b0',.5);x.beginPath();x.moveTo(-11,1.6);x.quadraticCurveTo(0,4.6,11,1.6);x.stroke()}};
+// 3. Empanadilla de langosta (the beach-kiosk turnover): a big half moon of fried dough, golden with darker blisters, the edge
+// crimped with a fork, a bite taken from one corner showing the filling (chunks of spiny lobster, red-orange outside and white inside,
+// in its sofrito), on a paper sheet, with a little cup of mayoketchup.
+CMF.empL={r:17,f(){
+  cmfSh(0,10.8,11.6);
+  // the paper sheet
+  x.fillStyle='#fbf8ee';x.beginPath();x.moveTo(-12,5.4);x.lineTo(-3,1.4);x.lineTo(12.4,4);x.lineTo(3.6,10.4);x.closePath();x.fill();cmfLn('#c8c0b0',.4);x.stroke();
+  cmfLn('rgba(200,80,60,.35)',.4);x.beginPath();x.moveTo(-9,5.6);x.lineTo(5.4,8.6);x.moveTo(-6,4.2);x.lineTo(8.4,6.8);x.stroke();
+  // the mayoketchup cup at the back
+  x.fillStyle='#ffffff';x.beginPath();x.moveTo(5.6,-6.8);x.lineTo(11.4,-6.8);x.lineTo(10.6,-2.2);x.lineTo(6.4,-2.2);x.closePath();x.fill();cmfLn('#b8bcc0',.4);x.stroke();
+  x.fillStyle='#f0905a';x.beginPath();x.ellipse(8.5,-6.8,2.9,.9,0,0,7);x.fill();x.fillStyle='rgba(255,230,200,.8)';x.beginPath();x.ellipse(7.8,-7,1.2,.3,0,0,7);x.fill();
+  cmfLn('#ccd0d2',.35);for(let i=0;i<4;i++){x.beginPath();x.moveTo(6.4+i*1.4,-6);x.lineTo(6.8+i*1.2,-2.6);x.stroke()}
+  // the empanadilla: a half moon lying on the paper, rotated a little, the bite on the right corner
+  x.save();x.translate(-1,1.2);x.rotate(-.12);
+  const moon=()=>{x.beginPath();x.moveTo(-11,3.2);x.bezierCurveTo(-11,-8.4,9.4,-8.4,10.6,1.2);x.lineTo(10.6,1.2);
+    // the bite: three round tooth scallops cutting the right end
+    x.arc(10.4,-.6,1.9,1.2,3.6,false);x.arc(8.4,-3,1.9,.9,3.2,false);x.arc(7.6,-5.6,1.4,1.2,3.2,false);
+    x.quadraticCurveTo(-2,-7.6,-9.6,-2.4);x.quadraticCurveTo(-11.6,.6,-11,3.2);x.closePath()};
+  // the body (fill everything first so the bite reads as a hole in it)
+  const body=()=>{x.beginPath();x.moveTo(-11,3.2);x.bezierCurveTo(-11,-8.4,9.4,-8.4,10.6,1.2);x.quadraticCurveTo(10.4,4,6,4.6);x.lineTo(-8,4.6);x.quadraticCurveTo(-11,4.4,-11,3.2);x.closePath()};
+  let g=x.createLinearGradient(0,-7,0,5);g.addColorStop(0,'#f2c068');g.addColorStop(.55,'#dc9a40');g.addColorStop(1,'#a8641e');x.fillStyle=g;body();x.fill();
+  x.save();body();x.clip();
+  // blisters and toasted spots
+  for(let i=0;i<26;i++){const a=-9+hash(i*3.7)*18,b=-5+hash(i*5.1)*8.6;x.fillStyle=i%3?'rgba(160,84,20,.4)':'rgba(255,232,170,.75)';x.beginPath();x.ellipse(a,b,.5+hash(i)*.7,.35+hash(i*2)*.4,hash(i*7)*3,0,7);x.fill()}
+  x.fillStyle='rgba(255,240,200,.45)';x.beginPath();x.ellipse(-2,-4.4,6.4,1.2,-.1,0,7);x.fill();
+  // the bite: the filling in the hole (lobster chunks, sofrito), the cut dough wall around it
+  x.fillStyle='#f6e0b0';x.beginPath();x.arc(9.2,-2,4.2,0,7);x.fill();
+  x.fillStyle='#c84a2a';x.beginPath();x.arc(9,-2.4,3.4,0,7);x.fill();
+  for(const[a,b,r,c]of[[8,-3,1.4,'#e8603a'],[10,-1.2,1.2,'#f07a4a'],[8.6,-.6,1,'#fff2e6'],[10.2,-3.6,.9,'#fff2e6'],[7.4,-1.6,.8,'#e04a2a']]){x.fillStyle=c;x.beginPath();x.ellipse(a,b,r,r*.8,0,0,7);x.fill()}
+  x.fillStyle='#3e8a2a';for(const[a,b]of[[9.2,-1.8],[7.8,-3.6]])x.fillRect(a,b,.8,.6);x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.ellipse(8.2,-3.4,.6,.25,0,0,7);x.fill();
+  x.restore();
+  cmfLn('#8a4a14',.5);x.beginPath();x.moveTo(-11,3.2);x.bezierCurveTo(-11,-8.4,6.6,-8.6,7,-6.2);x.stroke();x.beginPath();x.moveTo(10.6,1.2);x.quadraticCurveTo(10.4,4,6,4.6);x.lineTo(-8,4.6);x.quadraticCurveTo(-11,4.4,-11,3.2);x.stroke();
+  cmfLn('#a8601c',.35);x.beginPath();x.arc(9.2,-2,4.2,2.2,5.6,true);x.stroke();// the bitten edge
+  // the crimped edge: a thicker band along the curve, pressed with the fork's tines
+  x.save();x.beginPath();x.moveTo(-11,3.2);x.bezierCurveTo(-11,-8.4,6.6,-8.6,7,-6.2);x.lineWidth=2.4;x.strokeStyle='#e8a84c';x.stroke();x.restore();
+  cmfLn('#9a5216',.35);for(let i=0;i<13;i++){const u=i/12,a=-11+u*u*0+u*17.6,bez=(p0,p1,p2,p3,s)=>(1-s)**3*p0+3*(1-s)**2*s*p1+3*(1-s)*s*s*p2+s**3*p3,px=bez(-11,-11,6.6,7,u*.98),py=bez(3.2,-8.4,-8.6,-6.2,u*.98),qx=bez(-11,-11,6.6,7,u*.98+.01),qy=bez(3.2,-8.4,-8.6,-6.2,u*.98+.01),d=Math.hypot(qx-px,qy-py)||1,nx=-(qy-py)/d,ny=(qx-px)/d;
+    x.beginPath();x.moveTo(px-nx*1.1,py-ny*1.1);x.lineTo(px+nx*1.1,py+ny*1.1);x.stroke()}
+  x.restore()}};
+// the mariscos are antojitos (like the chillo and the ostiones of Cabo Rojo): weight 0 in the rare draw, brought out on this map only
+Object.assign(id2Food,{pulpo:['🐙','El vasito de ensalada de pulpo'],carrucho:['🐚','La ensalada de carrucho'],empL:['🦞','La empanadilla de langosta']});
+{const w0=id2W;id2W=function(k){if(place==='mar'){if(k==='pulpo')return .4;if(k==='carrucho')return .3;if(k==='empL')return .3;if(k==='alcapurria'||k==='chillo')return .2;if(k==='ostiones')return .15}return w0(k)}}
+
 function drawItem(k,ix,iy,s){if(CMF[k]&&!(k==='mofongoD'&&place==='mar'))return cmfItem(k,ix,iy,s);if(k==='mofongoD')return id3Item(ix,iy,s);if(id2Food[k])return id2Item(k,ix,iy,s);if(k==='cuerito'||k==='coquito')return id1Item(k,ix,iy,s);if(RARE[k])return drawRare(k,ix,iy,s);x.save();x.translate(ix,iy);x.scale(s,s);x.lineJoin='round';x.lineCap='round';
   if(k==='guayaba'){const sh=(a,b,rx)=>{x.fillStyle='rgba(40,30,10,.16)';x.beginPath();x.ellipse(a,b,rx,1.4,0,0,7);x.fill()};
     // the hero: a light-green guava with a bite out of it showing the pink inside and its little cream seeds
@@ -30045,6 +30774,13 @@ var SPP=[
  [/^¡Ay, bendito! «(.+)» ya tiene dueño\. Escoge uno de estos o inventa otro\. ¿Es tuyo\? Toca aquí pa' pegar tu código\.$/,function(m){return '¡Ay, bendito! «'+m[1]+'» ya tiene owner. Pick uno de estos o inventa otro. ¿Es tuyo? Tap aquí pa\' paste tu code.'}],
  [/^✓ Este código es de «(.+)»\. Dale Guardar y es tuyo aquí también\.$/,function(m){return '✓ Este code es de «'+m[1]+'». Dale Save y es tuyo aquí también.'}],
  [/^🔒 «(.+)» es de otro teléfono: no guardé esta puntuación\. Pega tu código o cámbiate el nombre\.$/,function(m){return '🔒 «'+m[1]+'» es de otro phone: no saved este score. Paste tu code o change el name.'}]];
+/*mar2b*/Object.assign(D,{'¡Ensalada de pulpo!':'Octopus salad!','¡Ensalada de carrucho!':'Conch salad!','¡Empanadilla de langosta!':'Lobster turnover!',
+  'El vasito de ensalada de pulpo':'The little cup of octopus salad','La ensalada de carrucho':'The conch salad','La empanadilla de langosta':'The lobster empanadilla',
+  'El pulpo que se pone colorao':'The octopus that blushes red','¡El mero guasa de La Pared!':'The Goliath grouper of La Pared!','¡Los delfines brincando!':'The leaping dolphins!'});
+Object.assign(SP,{'¡Ensalada de pulpo!':'¡Octopus salad, mano!','¡Ensalada de carrucho!':'¡Conch salad, mano!','¡Empanadilla de langosta!':'¡Empanadilla de lobster!',
+  'El vasito de ensalada de pulpo':'El vasito de octopus salad','La ensalada de carrucho':'La conch salad','La empanadilla de langosta':'La empanadilla de lobster',
+  'El pulpo que se pone colorao':'El octopus que se pone red','¡El mero guasa de La Pared!':'¡El Goliath grouper de La Pared!','¡Los delfines brincando!':'¡Los dolphins brincando!'});
+
 var C=new Map();
 function tr(s){if(C.has(s))return C.get(s);var r=null,t=s;if(L==='sp'){if(SP.hasOwnProperty(t))r=SP[t];else for(var i=0;i<SPP.length&&r===null;i++){var m=SPP[i][0].exec(t);if(m)r=SPP[i][1](m)}}
   if(r===null){if(D.hasOwnProperty(t))r=D[t];else for(var i=0;i<PAT.length&&r===null;i++){var m=PAT[i][0].exec(t);if(m)r=PAT[i][1](m)}}
