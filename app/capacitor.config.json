@@ -9,6 +9,9 @@
     "scrollEnabled": false,
     "preferredContentMode": "mobile"
   },
+  "android": {
+    "backgroundColor": "#1d1430"
+  },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 1200,
@@ -22,7 +25,13 @@
       "style": "DARK"
     },
     "LocalNotifications": {
-      "iconColor": "#2f9e44"
+      "iconColor": "#2f9e44",
+      "smallIcon": "ic_stat_guayaba"
+    },
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
     }
   }
 }

@@ -9,9 +9,9 @@ https://biancamar29.github.io/having-fun/cotorra/ (GitHub Pages, de la rama clau
 2. Si no llega a tiempo, abre la última copia buena que guardó en el teléfono y baja la nueva para la próxima vez.
 3. Sin internet y sin copia guardada, abre la copia que vino dentro de la app.
 
-La app nunca sale de capacitor://localhost, así que el récord, el álbum, los ajustes y las vibraciones siguen igual.
+La app nunca sale de capacitor://localhost (https://localhost en Android), así que el récord, el álbum, los ajustes y las vibraciones siguen igual.
 
-En Ajustes (el engranaje arriba, al lado del sonido), al final del grupo «En el iPhone» dice cuál está usando: «Juego al día (en vivo)», «Juego guardado» o «Juego que vino con la app».
+En Ajustes (el engranaje arriba, al lado del sonido), al final del grupo «En el iPhone» («En el teléfono» en Android) dice cuál está usando: «Juego al día (en vivo)», «Juego guardado» o «Juego que vino con la app».
 
 ## El chequeo (el freno de seguridad)
 

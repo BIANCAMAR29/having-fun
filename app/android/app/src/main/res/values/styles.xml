@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base application theme. Dark like the game, so nothing flashes white. -->
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/vg_bg</item>
+        <item name="colorPrimaryDark">@color/vg_bg</item>
+        <item name="colorAccent">#FFC145</item>
+        <item name="android:windowBackground">@color/vg_bg</item>
+    </style>
+
+    <!-- The game's theme. Edge to edge: the game draws under the status bar like on iPhone and
+         keeps its buttons clear with env(safe-area-inset-*). Where the system still paints the
+         bars (Android 14 and older), they are the game's purple with light icons. -->
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowBackground">@color/vg_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/vg_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Launch (Android 12+ splash API, also used on older versions through core-splashscreen):
+         Guayaba alone on the game's purple, no circle behind her. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/vg_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:windowBackground">@color/vg_bg</item>
+        <item name="android:background">@drawable/splash</item>
+    </style>
+</resources>

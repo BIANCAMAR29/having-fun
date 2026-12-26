@@ -1,4 +1,7 @@
-# ¡Vuela, Guayaba! iOS build on Codemagic cloud Macs.
+# ¡Vuela, Guayaba! iOS and Android builds on Codemagic cloud Macs.
+# Workflows: ios-testflight (iOS, starts by itself on app/ pushes), android-play (Android, manual),
+# android-keystore (Android, manual, run once to make the upload key). Owner steps: app/CODEMAGIC_STEPS.md
+# (iOS) and app/ANDROID_STEPS.md (Android).
 #
 # WHERE THIS FILE GOES: Codemagic only reads codemagic.yaml from the ROOT of the repository.
 # In biancamar29/having-fun it must sit at the repo root (next to cotorra/ and app/),
@@ -41,6 +44,8 @@ workflows:
         excludes:
           - 'app/www/'                # build output (rebuilt from cotorra/ in the build anyway)
           - '**/*.md'                 # notes only
+          - 'app/android/'            # Android-only files (android-play below builds those)
+          - 'app/android-store/'
     working_directory: app
     integrations:
       app_store_connect: guayaba      # must match the key name in Codemagic > Integrations > Developer Portal
@@ -132,3 +137,118 @@ workflows:
         beta_groups:
           - Equipo
         submit_to_app_store: false
+
+  # ── Android ──────────────────────────────────────────────────────────────────────────────────────
+  # Signed release AAB (for Google Play) and APK (to install by hand on an Android phone).
+  # Manual only for now: there is no triggering section, so pushes never start it. Start it from
+  # Codemagic > Start new build > workflow «Android a Google Play» (app/ANDROID_STEPS.md).
+  # Checked against codemagic-docs (Ionic Capacitor quick start, signing-android, google-play; Dec 2026).
+  android-play:
+    name: Android a Google Play
+    instance_type: mac_mini_m2        # has the Android SDK; same free minutes as the iOS build
+    max_build_duration: 60
+    working_directory: app
+    environment:
+      # Upload key saved in Codemagic > Team settings > codemagic.yaml settings > Code signing identities >
+      # Android keystores, with Reference name exactly vuela_keystore. Codemagic hands it to Gradle as
+      # CM_KEYSTORE_PATH / CM_KEYSTORE_PASSWORD / CM_KEY_ALIAS / CM_KEY_PASSWORD (android/app/build.gradle).
+      android_signing:
+        - vuela_keystore
+      # Google Play upload: uncomment once Play Console is set up (ANDROID_STEPS.md, Parte D). The group
+      # holds GCLOUD_SERVICE_ACCOUNT_CREDENTIALS (the service account JSON, marked Secret in Codemagic).
+      # groups:
+      #   - google_play
+      vars:
+        PACKAGE_NAME: pr.vuelaguayaba.app
+        VERSION_NAME: "1.0.0"          # what people see in Google Play; raise it for a big new version
+      node: 24          # Capacitor 9 CLI refuses older Node
+      java: 21          # Capacitor 9 / Android Gradle Plugin 9 compile with Java 21
+    scripts:
+      - name: Tool versions
+        script: |
+          node -v
+          java -version
+      - name: Install npm dependencies
+        script: |
+          npm ci
+      - name: Build www from the live game
+        script: |
+          node build.mjs ../cotorra/index.html
+      - name: Point Gradle at the Android SDK
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+      - name: Copy web assets and native plugins into the Android project
+        script: |
+          npx cap sync android
+      - name: Pick the version code
+        script: |
+          set -e
+          # Every upload to Google Play needs a higher versionCode. BUILD_NUMBER is Codemagic's own counter
+          # for this workflow (1, 2, 3 ...). Once Google Play is connected, use one more than the highest
+          # version code already there, if that is higher.
+          NEW=$BUILD_NUMBER
+          if [ -n "$GCLOUD_SERVICE_ACCOUNT_CREDENTIALS" ]; then
+            LATEST=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" 2>/dev/null || true)
+            if [ -n "$LATEST" ] && [ "$LATEST" -ge "$NEW" ]; then NEW=$((LATEST + 1)); fi
+            echo "Google Play latest: ${LATEST:-none}"
+          fi
+          echo "This build: versionCode $NEW, versionName $VERSION_NAME"
+          echo "VERSION_CODE=$NEW" >> $CM_ENV
+      - name: Build signed AAB and APK
+        script: |
+          set -e
+          cd android
+          ./gradlew bundleRelease assembleRelease \
+            -PversionCode=$VERSION_CODE \
+            -PversionName=$VERSION_NAME
+      - name: Put the AAB and APK where Codemagic finds them
+        script: |
+          set -e
+          OUT="$CM_BUILD_DIR/android_out"
+          mkdir -p "$OUT"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$OUT/vuela-guayaba-$VERSION_CODE.aab"
+          cp android/app/build/outputs/apk/release/app-release.apk "$OUT/vuela-guayaba-$VERSION_CODE.apk"
+          ls -la "$OUT"
+    artifacts:
+      - $CM_BUILD_DIR/android_out/*.aab
+      - $CM_BUILD_DIR/android_out/*.apk
+      - $CM_BUILD_DIR/app/android/app/build/outputs/mapping/release/mapping.txt   # R8: makes crash reports readable
+    # Uncomment with the groups lines above once Play Console is ready. The very first AAB is uploaded
+    # by hand in Play Console (Google requires it); after that Codemagic uploads each build to the
+    # Internal testing track as a draft, and you press «Iniciar lanzamiento» in Play Console.
+    # publishing:
+    #   google_play:
+    #     credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+    #     track: internal
+    #     submit_as_draft: true
+
+  # Run ONCE, only if you have no upload key yet (ANDROID_STEPS.md, Parte B). Makes a new Android upload
+  # key on the Codemagic machine with the password saved in Codemagic (group android_keystore, variable
+  # UPLOAD_KEYSTORE_PASSWORD, marked Secret), and leaves it as a download on the build page. Nothing is
+  # printed in the log and nothing goes into the repo.
+  android-keystore:
+    name: Android crear llave (una vez)
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    environment:
+      groups:
+        - android_keystore
+      java: 21
+    scripts:
+      - name: Make the upload keystore
+        script: |
+          set -e
+          if [ -z "$UPLOAD_KEYSTORE_PASSWORD" ] || [ ${#UPLOAD_KEYSTORE_PASSWORD} -lt 8 ]; then
+            echo "Add UPLOAD_KEYSTORE_PASSWORD (8 or more characters, Secret) to the android_keystore group first."
+            exit 1
+          fi
+          mkdir -p "$CM_BUILD_DIR/keystore_out"
+          keytool -genkeypair -v -storetype PKCS12 \
+            -keystore "$CM_BUILD_DIR/keystore_out/vuela-guayaba-upload.jks" \
+            -alias upload -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass:env UPLOAD_KEYSTORE_PASSWORD -keypass:env UPLOAD_KEYSTORE_PASSWORD \
+            -dname "CN=Vuela Guayaba, O=Vuela Guayaba, C=PR"
+          keytool -list -keystore "$CM_BUILD_DIR/keystore_out/vuela-guayaba-upload.jks" \
+            -storepass:env UPLOAD_KEYSTORE_PASSWORD | grep -i 'fingerprint\|upload'
+    artifacts:
+      - $CM_BUILD_DIR/keystore_out/*.jks

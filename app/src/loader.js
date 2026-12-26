@@ -1,7 +1,8 @@
 /* ¡Vuela, Guayaba! app loader (www/loader.js, loaded by www/index.html).
  *
  * Every time the app opens it tries to boot the newest game from GitHub Pages, so game
- * changes reach the iPhone without a new app build. The page stays on capacitor://localhost:
+ * changes reach the phone without a new app build. The page stays on the app's own origin
+ * (capacitor://localhost on iOS, https://localhost on Android):
  * the game is written into this same document (document.open/write), so localStorage,
  * the native plugins and app-native.js work exactly as with the bundled copy.
  *
@@ -55,7 +56,7 @@
     // bundled Fredoka instead of Google Fonts (works offline, no font flash)
     html = html.replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\n?/g, '');
     html = html.replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*family=Fredoka[^"]*" rel="stylesheet">/, '<link rel="stylesheet" href="fonts/fredoka.css">');
-    // native bridge, from the app (relative to capacitor://localhost/)
+    // native bridge, from the app (relative to capacitor://localhost/ or https://localhost/)
     var i = html.lastIndexOf('</body>');
     return html.slice(0, i) + '<script src="app-native.js"></script>\n' + html.slice(i);
   }
