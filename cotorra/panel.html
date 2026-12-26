@@ -38,6 +38,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .bars li:hover .bar,.bars li:focus .bar{background:#ffd770}
 .bars .val{text-align:right;font-variant-numeric:tabular-nums}
 .bars .val small{display:block;font-size:11px;color:var(--mute);line-height:1}
+#ropa li{grid-template-columns:8.6em 1fr 5.6em}
+#ropa .val small{white-space:nowrap}
+#ropa .lab{white-space:normal;line-height:1.15}
 .days{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid #ffffff33;padding-top:6px}
 .days div{flex:1;background:var(--sun);border-radius:3px 3px 0 0;min-height:2px;position:relative}
 .days div:hover{background:#ffd770}
@@ -93,6 +96,11 @@ th:not(:first-child),td:not(:first-child){text-align:right}
     </section>
 
     <section class="box">
+      <h2>Ropa más usada <small id="ropaSub">partidas</small></h2>
+      <ul class="bars" id="ropa"></ul>
+    </section>
+
+    <section class="box">
       <h2>Por día <small>últimos 30 días</small></h2>
       <div class="days" id="dias" role="img"></div>
       <div class="daysx"><span id="d0"></span><span id="d1"></span></div>
@@ -121,7 +129,9 @@ th:not(:first-child),td:not(:first-child){text-align:right}
 <script>
 const SB_URL='https://hwosgfnelretbfwnfvow.supabase.co',SB_KEY='sb_publishable_gMxlQkH6AFIbGC3nQ4OdVQ_SUbX9LqU';
 const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
-const MAPN={yunque:'El Yunque',sanjuan:'San Juan',caguas:'Caguas',culebra:'Culebra',camuy:'Camuy',biobay:'Bio Bay',ponce:'Ponce',rincon:'Rincón'};
+const MAPN={yunque:'El Yunque',sanjuan:'San Juan',caguas:'Caguas',culebra:'Culebra',camuy:'Camuy',biobay:'Bio Bay',ponce:'Ponce',rincon:'Rincón',distrito:'Distrito',mayaguez:'Mayagüez',arecibo:'Arecibo',sabanera:'Sabanera',luquillo:'Luquillo',cayey:'Cayey',lares:'Lares',caborojo:'Cabo Rojo',mar:'Bajo el Mar'};
+// outfit names as the game shows them (id → name)
+const OFN={none:'Sin outfit',jibaro:'Jíbaro',gafas:'Gafitas de playa',santa:'Gorrito de Santa boricua',flag:'Bandera',corbata:'Uniforme CIMATEC',casco:'Casco de cueva',maga:'Flor de maga',surf:'Tabla de surf',gorra:'Gorra',zip:'Casco de zipline',dubi:'Dubi',vejigante:'Careta de vejigante',anyo:'Diadema Happy New Year',pina:'Piña colada',birrete:'Birrete del Colegio',cacica:'Guanín taíno',benito:'Vibras de Benito',corona:'Corona de Miss Universe',careta:'Careta de Hatillo',cuatro:'Cuatro a la espalda',rolos:'Rolos y pañuelo',pandero:'Pandero de plena',toalla:'Toalla de playa',chancleta:'Chancleta en el pico',coronaflam:'Corona de flamboyán',suguay:'Con su guayaba',guiro:'Güiro con su púa',gorracang:'Gorra con cangrejito',reymago:'Corona de Rey Mago',corona2:'Corona nueva de Miss Universe',buceo:'Careta de buceo',otro:'Otro (outfit nuevo)'};
 const NIVN={easy:'Easy',medium:'Medium',hard:'Hard',hurricane:'Huracán'};
 const $=id=>document.getElementById(id),tip=$('tip');
 const fmt=n=>Number(n||0).toLocaleString('es-PR');
@@ -144,7 +154,8 @@ function render(d){
   const last30=[];for(let i=29;i>=0;i--){const k=new Date(Date.now()-4*3600e3-i*864e5).toISOString().slice(0,10);last30.push([k,byDay[k]||0])}
   $('tHoy').textContent=fmt(byDay[hoy]||0);$('tSem').textContent=fmt(last30.slice(-7).reduce((a,r)=>a+r[1],0));
   $('tTot').textContent=fmt(d.total||0);$('tProm').textContent=d.total?(d.pts/d.total).toFixed(1):'0';
-  bars($('mapas'),(d.mapas||[]).map(r=>[MAPN[r.mapa]||r.mapa,r.n,(r.n?(r.pts/r.n).toFixed(1):'0')+' pts']));
+  const ms=(d.mapas||[]).slice().sort((a,b)=>(b.n||0)-(a.n||0)),msk=new Set(ms.map(r=>r.mapa));for(const k in MAPN)if(!msk.has(k))ms.push({mapa:k,n:0,pts:0});
+  bars($('mapas'),ms.map(r=>[MAPN[r.mapa]||r.mapa,r.n||0,r.n?(r.pts/r.n).toFixed(1)+' pts':null]));
   bars($('niveles'),(d.niveles||[]).map(r=>[NIVN[r.nivel]||r.nivel,r.n]));
   const mx=Math.max(1,...last30.map(r=>r[1])),D=$('dias');D.replaceChildren(...last30.map(([k,n])=>{const b=document.createElement('div');b.style.height=(n/mx*100)+'%';hover(b,k.slice(5).replace('-','/')+': '+fmt(n)+' partidas');return b}));
   D.setAttribute('aria-label','Partidas por día, últimos 30 días');$('d0').textContent=last30[0][0].slice(5).replace('-','/');$('d1').textContent='hoy';
@@ -166,8 +177,19 @@ async function load(){$('msg').textContent='';
   try{const r=await fetch(SB_URL+'/rest/v1/rpc/panel_guayaba',{method:'POST',headers:H,body:JSON.stringify({p_clave:clave})});
     if(r.status===404){$('msg').textContent='Falta correr el SQL del panel en Supabase.';showLogin();return}
     const d=await r.json();if(!r.ok||!d||d.error){$('msg').textContent=d&&d.error==='clave'?'Esa clave no es. Trata otra vez.':'No pude cargar el panel.';showLogin();return}
-    try{localStorage.setItem('guayabaPanel',clave)}catch(e){}$('login').hidden=true;$('app').hidden=false;render(d)}
+    try{localStorage.setItem('guayabaPanel',clave)}catch(e){}$('login').hidden=true;$('app').hidden=false;render(d);loadRopa()}
   catch(e){$('msg').textContent='No pude conectarme. ¿Tienes internet?';showLogin()}}
+// «Ropa más usada»: its own rpc (5_outfits.sql). Until that SQL is run, the section just says so.
+function ropaMsg(t){const p=document.createElement('p');p.className='empty';p.textContent=t;$('ropa').replaceChildren(p);$('ropaSub').textContent='partidas'}
+async function loadRopa(){
+  try{const r=await fetch(SB_URL+'/rest/v1/rpc/panel_outfits',{method:'POST',headers:H,body:JSON.stringify({p_clave:clave})});
+    if(r.status===404){ropaMsg("Corre 5_outfits.sql pa' ver esto.");return}
+    const d=await r.json();if(!r.ok||!d||d.error||!Array.isArray(d.outfits)){ropaMsg('No pude cargar la ropa.');return}
+    const rows=d.outfits.slice().sort((a,b)=>(b.n||0)-(a.n||0)||(b.n7||0)-(a.n7||0));
+    bars($('ropa'),rows.map(r=>[OFN[r.outfit]||r.outfit,r.n||0,fmt(r.n7)+' en 7 días']));
+    if(!rows.length)ropaMsg('Nada todavía: se empieza a contar desde que corres el SQL.');
+    else if(d.desde)$('ropaSub').textContent='partidas desde el '+new Date(d.desde+'T12:00:00').toLocaleDateString('es-PR',{day:'numeric',month:'short'})}
+  catch(e){ropaMsg('No pude cargar la ropa.')}}
 function showLogin(){$('login').hidden=false;$('app').hidden=true}
 $('lf').addEventListener('submit',e=>{e.preventDefault();clave=$('clave').value.trim();if(clave)load()});
 $('ref').onclick=load;
