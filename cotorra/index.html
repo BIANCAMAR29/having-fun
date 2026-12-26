@@ -9031,46 +9031,96 @@ def('cachua',{box:[-58,-38,48,38],frames:4,label:'cachúa · queen triggerfish'}
   S('#1e3a4a',.8,P('M44,-2 C42,0 41,1 40,1.4'));E(43.4,-1.2,1.2,1);F('#f0d8a0');
   eye(26,-11,3,'#e8b23a','#1a2430',{pupil:.5});
   pec(12,2,11,'rgba(120,200,230,.75)','#1e5a76','#2a6a88',t,{droop:.4,flap:.14,h:1.1})});
-// pulpo de arrecife (Caribbean reef octopus): the mantle raised behind the head, the eyes with their horizontal pupils and the little
-// horn papillae over them, eight tapering arms with rows of suckers on their undersides, the skin mottled; two palettes: on the reef
-// (blue-green with brown mottling) and blended in with the tan of a column (camouflage)
-function octoArm(pts,w0,col,under,sk,suck){// a tapering arm along a smooth polyline, suckers on its underside
-  const n=pts.length,L=[],R=[];for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,u=i/(n-1),w=w0*(1-u*.88)+.25;
-    L.push([pts[i][0]-dy/d*w,pts[i][1]+dx/d*w]);R.push([pts[i][0]+dy/d*w,pts[i][1]-dx/d*w])}
-  const p=smooth(L.concat(R.reverse()),true);F(col,p);
-  clip(p,()=>{c.strokeStyle=under;lw(w0*.9);c.globalAlpha=.75;c.beginPath();c.moveTo(L[0][0],L[0][1]);for(let i=1;i<n;i++)c.lineTo(L[i][0],L[i][1]);c.stroke();c.globalAlpha=1;
-    for(let i=1;i<n-2;i+=2){E(pts[i][0]+(R[i][0]-pts[i][0])*.3,pts[i][1]+(R[i][1]-pts[i][1])*.3,.9*(1-i/n)+.3,.6*(1-i/n)+.25);F(sk)}});
-  if(suck)for(let i=1;i<n-1;i++){const s=(1-i/n)*1.3+.35,q=[L[i][0]+(pts[i][0]-L[i][0])*.15,L[i][1]+(pts[i][1]-L[i][1])*.15];E(q[0],q[1],s,s*.8);F(suck[0]);S(suck[1],.35)}
-  S(sk,.6,p)}
-function octo(t,pal){const ph=t;
-  // arm paths: from the base ring round the head, down to the sand and curling; the walking ones swing with t
-  const arm=(bx,by,ang,len,curl,sw,i)=>{const pts=[];let a=ang,x0=bx,y0=by;const seg=len/12;for(let k=0;k<13;k++){pts.push([x0,y0]);a+=curl*(k/12)+Math.sin(ph+i*1.3+k*.35)*sw*.06;x0+=Math.cos(a)*seg;y0+=Math.sin(a)*seg;if(y0>16){y0=16;a=Math.min(a,.1)}}return pts};
-  const back=[[-6,-6,2.4,30,.16,1,0],[-2,-4,2.0,34,.2,1,1],[4,-4,1.4,30,-.1,1,2],[10,-6,1.0,34,-.16,1,3]],
-        front=[[-8,-4,2.8,28,.2,1.4,4],[0,-2,1.9,36,.14,1.4,5],[8,-2,1.2,34,-.12,1.4,6],[14,-6,.3,26,.34,1.6,7]];
-  for(const[a,b,an,l,cu,s,i]of back)octoArm(arm(a,b,an,l,cu,s,i),3,pal.armB,pal.under,pal.ol,null);
-  // the mantle, raised and pointing back
-  const man=P('M4,-10 C-2,-12 -10,-20 -18,-32 C-24,-41 -22,-48 -14,-49 C-5,-50 2,-42 6,-32 C9,-24 10,-16 8,-10 Z');
-  F(LG(-20,-50,8,-10,[0,pal.m1,.6,pal.m2,1,pal.m3]),man);
-  clip(man,()=>{for(let i=0;i<26;i++){E(-18+hh(i*2.1)*26,-48+hh(i*5.3)*38,1.2+hh(i)*2.2,.9+hh(i*3)*1.6,hh(i*7)*3);F(pal.mot)}
-    for(let i=0;i<30;i++){E(-18+hh(i*4.7)*26,-48+hh(i*1.9)*38,.45,.45);F(pal.pap)}
-    alpha(NIGHT?.3:.55,()=>F(pal.hi,P('M-16,-46 C-11,-49 -5,-46 -2,-40 C-6,-43 -11,-44 -16,-46 Z')))});
-  S(pal.ol,.9,man);
-  // the head with the two eyes on top, papillae horns over them
-  const head=P('M-2,-8 C-4,-14 0,-20 7,-20 C14,-20 18,-14 17,-8 C16,-3 10,0 6,0 C2,0 -1,-3 -2,-8 Z');F(LG(0,-20,0,0,[0,pal.m2,1,pal.m3]),head);
-  clip(head,()=>{for(let i=0;i<10;i++){E(-1+hh(i*3.3)*18,-19+hh(i*6.1)*18,1+hh(i)*1.4,.8+hh(i)*1,0);F(pal.mot)}});S(pal.ol,.8,head);
-  for(const[ex,ey]of[[4.4,-14.6],[12.6,-15]]){E(ex,ey,2.5,2.7);F(pal.eyeR);S(pal.ol,.6);E(ex,ey,1.9,2);F('#e8d890');E(ex+.2,ey+.1,1.5,.55,.12);F('#1a1410');
-    alpha(NIGHT?.4:1,()=>{E(ex-.6,ey-1,.6,.5);F('#ffffff')});F(pal.m1,P(`M${ex-2.4},${ey-2.8} L${ex-.6},${ey-6.4} L${ex+1},${ey-2.8} Z`))}
-  // the funnel (siphon) at the side
-  F(pal.m3,P('M-1,-6 C-5,-6 -8,-4 -9,-2 C-6,-2 -3,-3 -1,-4 Z'));
-  // web between the front arms, then the front arms with their suckers
-  F(pal.armF,P('M-6,-4 C-6,2 6,4 16,-4 C10,-2 2,-1 -6,-4 Z'));
-  for(const[a,b,an,l,cu,s,i]of front)octoArm(arm(a,b,an,l,cu,s,i),3.4,pal.armF,pal.under,pal.ol,[pal.suck,pal.suckR])}
-def('pulpoC',{box:[-50,-52,52,20],frames:6,label:'pulpo · Caribbean reef octopus'},function(t,N){
-  octo(t,{m1:'#2e7a86',m2:'#4a9aa0',m3:'#6ab0a8',armB:'#3a7a80',armF:'#4c9298',under:'#c8d8c4',ol:'#1e4a52',mot:'rgba(140,86,50,.55)',pap:'rgba(220,240,230,.7)',hi:'#bfe8e0',eyeR:'#6a4a2a',suck:'#f0e8d8',suckR:'#9a8a78'})});
-def('pulpoR',{box:[-50,-52,52,20],frames:6,label:'pulpo · reef octopus, red (alarmed)'},function(t,N){
-  octo(t,{m1:'#a8322a',m2:'#c8503a',m3:'#e07a5a',armB:'#a8402e',armF:'#c25a42',under:'#f4d0c0',ol:'#5a1a14',mot:'rgba(120,30,20,.5)',pap:'rgba(255,220,200,.75)',hi:'#ffd0c0',eyeR:'#7a2a1a',suck:'#fff0e4',suckR:'#b87a6a'})});
-def('pulpoT',{box:[-50,-52,52,20],frames:6,label:'pulpo · reef octopus, camouflaged'},function(t,N){
-  octo(t,{m1:'#a87c48',m2:'#c49a5e',m3:'#ddb880',armB:'#b08650',armF:'#c49a62',under:'#ecdcb8',ol:'#6a4a26',mot:'rgba(110,70,30,.45)',pap:'rgba(250,236,200,.75)',hi:'#f4e0b8',eyeR:'#8a6a3a',suck:'#f6ecd4',suckR:'#a88a60'})});
+// pulpo de arrecife (Caribbean reef octopus, Octopus briareus) /*pulpo2:v1*/: ONE soft body, the bulbous mantle flowing back and up
+// out of the head; the big eye on the SIDE of the head (dark ring, gold iris, horizontal bar pupil, a heavy lid and a brow ridge);
+// the far eye just showing over the crown; a skin web joining the arm bases; eight thick arms that taper and curl at the tips, the
+// pale suckers along their undersides; mottled skin with papillae; lit from above with a rim. Baked to frames like every fish
+// (the arms sway by phase), so in game it is still ONE drawImage. Three skins: teal reef, red (alarmed), tan (camouflaged).
+const OCT_L=[-.38,-.92];// the light, from above and a little behind
+// the centreline of an arm: 17 points. ang = start direction, k0 = steady bend, k1 = the curl of the tip (sign = which way),
+// sw = sway with the phase. The sand at y=G turns an arm along the floor (it keeps its heading) until the tip lifts off it.
+function octoPts(bx,by,ang,len,k0,k1,sw,ph,G){const pts=[[bx,by]];let a=ang+Math.sin(ph)*sw*.05,x0=bx,y0=by;const n=16,sg=len/n;
+  for(let i=1;i<=n;i++){const u=i/n,r=Math.max(0,(u-.42)/.58);a+=(k0+k1*Math.pow(r,1.5)+Math.sin(ph+u*2.2)*sw*.009)*sg;
+    x0+=Math.cos(a)*sg;y0+=Math.sin(a)*sg;if(y0>G){y0=G;a=Math.cos(a)>=0?Math.min(0,a- (a>Math.PI?P2:0)):Math.PI}pts.push([x0,y0])}return pts}
+function octoLimb(pts,w0,pal,far){const n=pts.length,L=[],R=[],N=[],W=[];
+  for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,u=i/(n-1),w=w0*Math.pow(1-u,.8)+.34;
+    N.push([-dy/d,dx/d]);W.push(w);L.push([pts[i][0]-dy/d*w,pts[i][1]+dx/d*w]);R.push([pts[i][0]+dy/d*w,pts[i][1]-dx/d*w])}
+  // the oral (sucker) side: the side that faces the sand near the base; it stays on that side all the way to the tip
+  const q=N[4],sd=q[1]>=0?1:-1;
+  const p=smooth(L.concat(R.slice().reverse()),true);F(far?pal.armB:pal.armF,p);
+  // a soft band along the arm (no overlapping strokes): centre offset o(i) across the arm, half width h(i)
+  const band=(o,h,col,al)=>{const A=[],B=[];for(let i=0;i<n;i++){const oi=o(i),hi=h(i);A.push([pts[i][0]+N[i][0]*(oi-hi),pts[i][1]+N[i][1]*(oi-hi)]);B.push([pts[i][0]+N[i][0]*(oi+hi),pts[i][1]+N[i][1]*(oi+hi)])}
+    alpha(al,()=>F(col,smooth(A.concat(B.reverse()),true)))};
+  const lt=i=>(N[i][0]*OCT_L[0]+N[i][1]*OCT_L[1])*W[i]*.6;
+  clip(p,()=>{
+    // the pale underside along the oral edge, the mottling, then the round shading (shade away from the light, a sheen towards it)
+    band(i=>sd*W[i],i=>W[i]*.42,pal.under,far?.45:.85);
+    for(let i=1;i<n-3;i+=2){const h=hh(i*3.7+pts[0][0]),o=(h-.5)*W[i]*.9;E(pts[i][0]+N[i][0]*o,pts[i][1]+N[i][1]*o,W[i]*.55,W[i]*.4,Math.atan2(N[i][0],-N[i][1]));F(pal.mot)}
+    band(i=>-lt(i)*1.1,i=>W[i]*.5,pal.ol,far?.45:.32);
+    band(lt,i=>W[i]*.26,pal.hi,NIGHT?.2:.5)});
+  S(pal.ol,.8,p);
+  // the suckers: pale cups along the oral edge, standing a little proud of it (a beaded edge), smaller to the tip
+  for(let i=2;i<n-1;i++){const w=W[i],r=Math.max(.4,w*.38),ox=pts[i][0]+N[i][0]*sd*w*.78,oy=pts[i][1]+N[i][1]*sd*w*.74;
+    E(ox,oy,r,r);F(far?pal.suckB:pal.suck);S(pal.suckR,.4);if(r>.7){E(ox,oy,r*.42,r*.42);F(pal.suckR)}}}
+// the web between neighbouring arm bases: it runs out along both arms and sags between them
+function octoWeb(arms,u,pal,far){const k=Math.round(u*16),p=new Path2D(),a0=arms[0];p.moveTo(a0[0][0],a0[0][1]);p.lineTo(a0[k][0],a0[k][1]);const e=new Path2D();e.moveTo(a0[k][0],a0[k][1]);
+  for(let j=1;j<arms.length;j++){const A=arms[j-1][k],B=arms[j][k],C0=arms[j-1][0],C1=arms[j][0],mx=(A[0]+B[0])/2*.6+(C0[0]+C1[0])/2*.4,my=(A[1]+B[1])/2*.6+(C0[1]+C1[1])/2*.4;
+    p.quadraticCurveTo(mx,my,B[0],B[1]);e.quadraticCurveTo(mx,my,B[0],B[1])}
+  const z=arms[arms.length-1];p.lineTo(z[0][0],z[0][1]);p.closePath();
+  F(LG(0,-6,0,16,[0,far?pal.webB:pal.web,1,far?pal.webB:pal.webE]),p);
+  if(!far)alpha(NIGHT?.2:.5,()=>{at(0,-.9,0,()=>S(pal.hi,1.1,e))});S(pal.ol,.7,e)}
+function octo(t,pal){const G=15,bob=Math.sin(t*2)*.7;
+  // the arms: [base x, base y, heading, length, bend, tip curl, sway, phase offset]
+  const back=[[-8,-6+bob,2.05,50,.04,.4,1,0],[0,-3+bob,1.6,36,.05,.55,1.2,1.7],[10,-3+bob,1.0,46,-.04,-.42,1.2,3.1],[17,-6+bob,.3,48,-.03,-.45,1.6,4.4]],
+        front=[[-6,-2+bob,2.3,60,.03,.3,1,.8],[2,0+bob,1.75,42,.04,.5,1.4,2.4],[11,0+bob,1.2,58,-.03,-.32,1.4,3.8],[19,-4+bob,.55,46,-.03,-.5,1.8,5.3]];
+  const mk=A=>A.map(([a,b,h,l,k0,k1,sw,o])=>octoPts(a,b,h,l,k0,k1,sw,t+o,G));
+  const BA=mk(back),FA=mk(front);
+  // the far arms and their web, in shadow
+  octoWeb(BA,.32,pal,true);
+  for(const a of BA)octoLimb(a,3.8,pal,true);
+  // the far eye, just over the crown of the head
+  const ey=-16+bob;E(19,ey-6.6,3,2.8);F(pal.m2);S(pal.ol,.7);
+  // the body: head and mantle in one soft shape (the mantle flowing back and up from behind the eye)
+  const b=[[18,-1],[24,-9],[24,-18],[19,-25],[11,-28],[4,-34],[-5,-42],[-17,-45],[-27,-40],[-30,-29],[-25,-18],[-15,-10],[-5,-4],[7,0]].map(([u,v])=>[u,v+bob]);
+  const body=smooth(b,true);
+  F(RG(-12,-36+bob,2,-4,-22+bob,36,[0,pal.m3,.45,pal.m2,1,pal.m1]),body);
+  clip(body,()=>{
+    // mottling: the reef octopus' rusty blotches, then the papillae (a light tip with a little shadow under it)
+    for(let i=0;i<14;i++){E(-24+hh(i*6.3)*44,-40+hh(i*8.9)*36+bob,3+hh(i*1.1)*3,2+hh(i*2.9)*2,hh(i*4.4)*3);F(pal.mot2)}
+    for(let i=0;i<64;i++){const u=hh(i*2.13),v=hh(i*5.31);E(-26+u*48,-42+v*40+bob,.7+hh(i*1.7)*1.5,.5+hh(i*3.3)*1.1,hh(i*7.1)*3);F(pal.mot)}
+    for(let i=0;i<44;i++){const px=-26+hh(i*4.71)*48,py=-42+hh(i*1.93)*40+bob,r=.38+hh(i*9.1)*.4;E(px+.25,py+.45,r,r);F(pal.papS);E(px,py,r,r);F(pal.pap)}
+    // under the body: the shade, then the rim of light along the top and the bounce light from the sand
+    F(LG(0,-30+bob,0,0+bob,[0,'rgba(0,0,0,0)',1,pal.sh]));
+    at(0,2.4,0,()=>{c.globalAlpha=NIGHT?.25:.55;S(pal.hi,3.6,body)});
+    at(0,-2.2,0,()=>{c.globalAlpha=.25;S(pal.m3,2.6,body)});
+    alpha(NIGHT?.15:.32,()=>{E(-14,-35+bob,6,3.2,-.55);F(pal.gl)});
+    // the soft crease where the mantle sac meets the head, behind the eye
+    alpha(.3,()=>S(pal.ol,1.2,P(`M10,${-29+bob} C5,${-22+bob} 3,${-15+bob} 3,${-6+bob}`)));alpha(NIGHT?.15:.35,()=>S(pal.hi,.8,P(`M12,${-28+bob} C7,${-21+bob} 5,${-14+bob} 5,${-6+bob}`)))});
+  S(pal.ol,1,body);
+  // the web between the near arms, over the crown
+  octoWeb(FA,.34,pal,false);
+  for(const a of FA)octoLimb(a,4.3,pal,false);
+  // the near eye on the side of the head: a raised socket, the dark ring, the gold iris, the bar pupil, the lid and the brow
+  const ex=14,eR=5;E(ex,ey,eR+1.6,eR+1.4);F(pal.m3);S(pal.ol,.6);
+  E(ex,ey,eR,eR);F(pal.eyeR);
+  E(ex,ey,eR*.8,eR*.8);F(RG(ex-1,ey-1.2,.4,ex,ey,eR*.8,[0,'#fff4b8',.55,'#e8c25a',1,'#b8862e']));
+  F('#140e0a',P(`M${ex-2.9},${ey-.9} L${ex+2.9},${ey-.9} Q${ex+3.9},${ey} ${ex+2.9},${ey+.9} L${ex-2.9},${ey+.9} Q${ex-3.9},${ey} ${ex-2.9},${ey-.9} Z`));
+  alpha(NIGHT?.4:1,()=>{E(ex-1.6,ey-1.9,1.1,.9,-.4);F('#ffffff');E(ex+1.8,ey+1.6,.5,.5);F('rgba(255,255,255,.7)')});
+  E(ex,ey,eR+.1,eR+.1);c.save();c.clip();F(pal.m2,P(`M${ex-6},${ey-6} L${ex+6},${ey-6} L${ex+6},${ey-3.2} Q${ex},${ey-4.6} ${ex-6},${ey-2.8} Z`));
+  S(pal.ol,.7,P(`M${ex-6},${ey-2.8} Q${ex},${ey-4.6} ${ex+6},${ey-3.2}`));c.restore();
+  S(pal.ol,.9,P(`M${ex-6.4},${ey-4} Q${ex-1},${ey-8.6} ${ex+6.2},${ey-5.4}`));
+  alpha(NIGHT?.3:.7,()=>S(pal.hi,.7,P(`M${ex-5.6},${ey-5} Q${ex-1},${ey-9.2} ${ex+5},${ey-6.6}`)));
+  for(const[u,v,r]of[[-3,-7.4,1],[1.4,-8,1.2],[5,-6.6,.8]]){E(ex+u,ey+v,r,r*.85);F(pal.m3);S(pal.ol,.45);alpha(NIGHT?.3:.8,()=>{E(ex+u-.25,ey+v-.3,r*.4,r*.3);F(pal.hi)})}}
+const OCT_PAL={
+  C:{m1:'#1c5e6c',m2:'#3a8e98',m3:'#7cc6bc',armB:'#24606c',armF:'#3a8a94',web:'#2e7682',webE:'#5aa8aa',webB:'#24586a',under:'#c4ddd0',ol:'#123c48',mot:'rgba(150,84,44,.5)',mot2:'rgba(120,80,60,.16)',
+     pap:'rgba(214,244,232,.75)',papS:'rgba(10,40,50,.35)',hi:'#c6f0e4',gl:'#ffffff',sh:'rgba(10,36,46,.45)',eyeR:'#4a2e1a',suck:'#f2ead8',suckB:'#b8c8bc',suckR:'#8a7a68'},
+  R:{m1:'#8a2418',m2:'#c44a34',m3:'#ec8a6a',armB:'#8e2c1e',armF:'#c04c36',web:'#a63e2c',webE:'#da7458',webB:'#842a1e',under:'#f8d4c4',ol:'#4e140c',mot:'rgba(110,24,14,.45)',mot2:'rgba(255,190,160,.14)',
+     pap:'rgba(255,224,206,.8)',papS:'rgba(70,10,4,.35)',hi:'#ffd2c0',gl:'#ffffff',sh:'rgba(60,10,4,.45)',eyeR:'#5a1a0e',suck:'#fff0e4',suckB:'#e0b4a4',suckR:'#a86a5a'},
+  T:{m1:'#86602e',m2:'#b48a52',m3:'#dcbc86',armB:'#8e6a38',armF:'#b88e56',web:'#9c7444',webE:'#d0ac78',webB:'#86643a',under:'#efe0bc',ol:'#5a3e1a',mot:'rgba(110,70,30,.45)',mot2:'rgba(90,60,30,.18)',
+     pap:'rgba(250,236,204,.85)',papS:'rgba(60,40,14,.35)',hi:'#f6e4bc',gl:'#ffffff',sh:'rgba(60,40,14,.42)',eyeR:'#5a3a1a',suck:'#f8eed6',suckB:'#d4c0a0',suckR:'#a0825a'}};
+def('pulpoC',{box:[-66,-50,70,22],frames:6,label:'pulpo · Caribbean reef octopus'},function(t,N){octo(t,OCT_PAL.C)});
+def('pulpoR',{box:[-66,-50,70,22],frames:6,label:'pulpo · reef octopus, red (alarmed)'},function(t,N){octo(t,OCT_PAL.R)});
+def('pulpoT',{box:[-66,-50,70,22],frames:6,label:'pulpo · reef octopus, camouflaged'},function(t,N){octo(t,OCT_PAL.T)});
 // tonina / delfín nariz de botella (bottlenose dolphin): countershaded grey, the melon and the short beak, the curved dorsal fin,
 // the flukes beating up and down
 def('delfin',{box:[-68,-30,62,24],frames:4,label:'delfín · bottlenose dolphin'},function(t,N){const fy=Math.sin(t)*4.6,st=Math.sin(t)*1.6;
@@ -11193,9 +11243,10 @@ marCosSombra=function(){if(marNW>.3||!(marOn.medialuna||marOn.jardin||marOn.bord
   marDI(marYola(1),lx-48,2);x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1;for(let i=0;i<7;i++){const bx=lx+56+i*13,by=18+(i%3)*4+i*.6;if(bx>-10&&bx<W+10){x.beginPath();x.arc(bx,by,1.4+(i%2),0,7);x.stroke()}}
   marSplash(lx+52,(t%23),.5)};
 // the octopus on a column: now the real reef octopus, red when Guayaba is far, blending into the column's tan as she comes close
+/*pulpo2:v1*/var PULPO2_W=70,PULPO2_C=40;// (pulpo2) sizes in px per 100 units: the walker on the sand, the one on a column
 marPulpo=function(tr){if(!(tr.mk==='coral'||tr.mk==='gorgonia')||hash(tr.seed*91.7)>.11)return;const b=tr.g+tr.gp,oy=b+40+(tr.seed*13%1)*60;if(oy>GROUND-24)return;
   const d=Math.abs(tr.x+20-BX),k=Math.max(0,Math.min(1,(140-d)/90)),px=tr.x+TW-4,a0=x.globalAlpha;
-  if(k<1){x.globalAlpha=a0*(1-k);drawFish(x,marFish('pulpoR',30),px,oy,-1,0)}if(k>0){x.globalAlpha=a0*k;drawFish(x,marFish('pulpoT',30),px,oy,-1,0)}x.globalAlpha=a0};
+  if(k<1){x.globalAlpha=a0*(1-k);drawFish(x,marFish('pulpoR',PULPO2_C),px,oy,-1,0)}if(k>0){x.globalAlpha=a0*k;drawFish(x,marFish('pulpoT',PULPO2_C),px,oy,-1,0)}x.globalAlpha=a0};
 // ---- the new residents and the two rare visitors (strip positions, like the rest: nothing is placed by screen x)
 let marG2={guasa:false,delf:false,dT:-1},marPulK=0;
 const marRoll0=marRoll;marRoll=function(){marRoll0();marG2.guasa=!!window.__guasa||Math.random()<.3;marG2.delf=!!window.__delf||Math.random()<.2;marG2.dT=-1;marPulK=0};
@@ -11207,7 +11258,7 @@ function marNew(){
   // the octopus walking over the sand of the seagrass flats: it blushes red when Guayaba comes close (and at night, hunting)
   {const s=3080,px=marSX(s);if(px>-90&&px<W+90){const a=t/360,wx=px+Math.sin(a)*34,dir=Math.cos(a)>=0?1:-1,fy=marFloorTop(s)-12,near=st==='play'&&Math.abs(wx-BX)<90;
     marPulK+=((near||marNW>.5?1:0)-marPulK)*.04;const a0=x.globalAlpha;
-    if(marPulK<.99){x.globalAlpha=a0*(1-marPulK);drawFish(x,marFish('pulpoC'),wx,fy,dir,t/16)}if(marPulK>.01){x.globalAlpha=a0*marPulK;drawFish(x,marFish('pulpoR'),wx,fy,dir,t/16)}x.globalAlpha=a0;
+    if(marPulK<.99){x.globalAlpha=a0*(1-marPulK);drawFish(x,marFish('pulpoC',PULPO2_W),wx,fy,dir,t/16)}if(marPulK>.01){x.globalAlpha=a0*marPulK;drawFish(x,marFish('pulpoR',PULPO2_W),wx,fy,dir,t/16)}x.globalAlpha=a0;
     if(wx>30&&wx<W-30){marOn.pulpo=1;if(near&&marPulK>.7)cbSaid.marpulpo=1}}}
   // the old anchor on the sand off the lab pier, a spiny lobster living under its arm
   {const s=5260,px=marSX(s);if(px>-130&&px<W+130){const fy=marFloorTop(s)+2;marPut(marAncla(),px,fy,1);drawFish(x,marFish('langosta_sola',40),px+8,fy-4,1,t/40);if(px>30&&px<W-30)marOn.ancla=1}}
@@ -11357,7 +11408,7 @@ function marPreStep(k){const N=Math.round(MARP/120),E=EGGS.mar.length;
     const tr=[0,1].map(i=>({x:60+i*170,g:120+((k*37+i*91)%170),gp:150,seed:((k*.137+i*.29)%1),done:false}));for(const q of tr)marObstacle(q)}
   else if(k<N*2+E){const kk=EGGS.mar[k-N*2];egg={k:kk,x:150,y:kk.y,t:10,vy:0,said:1};marEggs('far');marEggs('strip');try{eggDraw()}catch(e){}}
   else if(k<N*2+E+3){const j=k-N*2-E;for(const kind of['rock','mud','grass','reef','sand'])marFrontTile(kind,j);marFrontBase();
-    if(j===0){marSpr('pulpoR',40,34,20,16,()=>marPulpoDraw('#c8462a','#e8806a'));marSpr('pulpoT',40,34,20,16,()=>marPulpoDraw('#c89a5c','#e2c08a'))}
+    if(j===0){marSpr('pulpoR',40,34,20,16,()=>marPulpoDraw('#c8462a','#e8806a'));marSpr('pulpoT',40,34,20,16,()=>marPulpoDraw('#c89a5c','#e2c08a'));marFish('pulpoC',PULPO2_W);marFish('pulpoR',PULPO2_W);marFish('pulpoR',PULPO2_C);marFish('pulpoT',PULPO2_C)}
     if(j===1){for(const n of[0,1]){marNW=n;try{marBubBack();marBubFront()}catch(e){}}}}
   else{const j=k-N*2-E-3;
     if(j<12){const t0=t;for(const sx of MARPRE_T){const off=(sx-180)/1.3;oX=off;t=t0+j*10;marMore(off)}t=t0}
