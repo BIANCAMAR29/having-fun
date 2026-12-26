@@ -30872,6 +30872,139 @@ GB.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||!t.closest('
   'html:not(#_n1):not(#_n2):not(#_n3):not(#_n4):not(#_n5):not(#_n6) body #card #gobd .gb_nmc i{font-style:normal;font-weight:700}';
   document.head.appendChild(s)}
 window.__wn={open:wn_open,close:wn_close,steps:wn_steps,state:()=>({on:wn_on,st:wn_st.slice(),i:wn_i,nudge:wn_nudge,busy:wn_busy})}; // pa' las pruebas
+/*codigo:v1*/
+// ══ codigo (26 dic 2026): «Tu código» is easy to keep and easy to find. See fixes/codigo/patch.py for the why.
+// The código never leaves this phone from here: it is only shown, copied to this phone's clipboard, or drawn into a picture the player
+// saves through the share sheet. Nothing here logs it or sends it to the server.
+(function cg_init(){try{
+ const K_SEEN='cotorraCgSeen',K_KEPT='cotorraCgKept',K_NUDGE='cotorraCgNudge',K_N='cotorraCgN';
+ const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const T=(es,en)=>{try{return nmT(es,en)}catch(e){return es}};
+ const sbOn=()=>{try{return !!sb}catch(e){return false}};
+ const IC_CP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 5.5v-.5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  IC_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  IC_PH='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="10" r="1.9" fill="currentColor"/><path d="M4.5 17.5l5-4.5 3.5 3 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+ // one box (code, Copiar, Guardar foto, note); used in Tu perfil and in the reminder sheet
+ function mkBox(paste){const b=document.createElement('div');b.className='cg_box';
+  b.innerHTML='<p class="cg_rm" hidden></p><p class="cg_lbl"></p><b class="cg_code" translate="no"></b><div class="cg_btns"><button type="button" class="cg_cp"></button><button type="button" class="cg_ph"></button></div><p class="cg_nt" aria-live="polite"></p>'+(paste?'<button type="button" class="cg_pst"></button>':'');
+  const cp=b.querySelector('.cg_cp'),ph=b.querySelector('.cg_ph');
+  cp.addEventListener('click',e=>{e.stopPropagation();copy(b)});ph.addEventListener('click',e=>{e.stopPropagation();photo(b)});
+  b.addEventListener('pointerdown',e=>e.stopPropagation());
+  if(paste)b.querySelector('.cg_pst').addEventListener('click',e=>{e.stopPropagation();openPaste()});return b}
+ function paint(b){const has=!!nick;b.classList.toggle('cg_nonick',!has);
+  for(const el of b.querySelectorAll('.cg_lbl,.cg_code,.cg_btns,.cg_nt'))el.classList.toggle('cg_hide',!has);
+  b.querySelector('.cg_lbl').textContent=T('Tu código','Your code');b.querySelector('.cg_code').textContent=clave;
+  const cp=b.querySelector('.cg_cp');if(!cp.classList.contains('cg_ok'))cp.innerHTML=IC_CP+'<span>'+T('Copiar','Copy')+'</span>';
+  if(!b.dataset.busy)b.querySelector('.cg_ph').innerHTML=IC_PH+'<span>'+T('Guardar foto','Save photo')+'</span>';
+  if(!b.dataset.msg)b.querySelector('.cg_nt').textContent=T('Es la llave de tu nombre. No se lo des a nadie.','It’s the key to your name. Don’t give it to anyone.');
+  const ps=b.querySelector('.cg_pst');if(ps)ps.textContent=has?T('¿Teléfono nuevo? Pega aquí el código del otro','New phone? Paste your old code here'):T('¿Ya tenías nombre en otro teléfono? Pega tu código','Had a name on another phone? Paste your code')}
+ function note(b,t,ms){const nt=b.querySelector('.cg_nt');b.dataset.msg=1;nt.textContent=t;clearTimeout(b._nt);b._nt=setTimeout(()=>{delete b.dataset.msg;paint(b)},ms||3200)}
+ function kept(){put(K_KEPT,'1')}
+ // ── Copiar: the clipboard API, then the old textarea trick (older iOS), then «hold your finger on it»
+ function copyOld(){const t=document.createElement('textarea');t.value=clave;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.append(t);let ok=false;try{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy');s.removeAllRanges()}catch(e){}t.remove();return ok}
+ async function copy(b){const cp=b.querySelector('.cg_cp');let ok=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(clave);ok=true}}catch(e){}
+  if(!ok)ok=copyOld();
+  if(ok){kept();cp.classList.add('cg_ok');cp.innerHTML=IC_OK+'<span>'+T('¡Copiado!','Copied!')+'</span>';try{window.gHaptic&&gHaptic('light')}catch(e){}
+   clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.classList.remove('cg_ok');paint(b)},2200)}
+  else{try{const r=document.createRange();r.selectNodeContents(b.querySelector('.cg_code'));const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}
+   note(b,T('Mantén el dedo en el código pa\' copiarlo.','Press and hold the code to copy it.'),4500)}}
+ // ── Guardar foto: a 1080×1350 card in Palette A, made ahead of the tap so the share sheet opens inside the tap (Safari needs that)
+ let png=null,pngK='',pngP=null;
+ function cgBird(Kz){const c=document.createElement('canvas');c.width=64*Kz;c.height=60*Kz;const g=c.getContext('2d'),px=x,po=outfit,pb=bird,pbs=bs,pst=st;
+  try{x=g;outfit='none';bird={y:50,v:0,a:0};bs=1;st='ready';g.scale(Kz,Kz);g.translate(32-BX,-20);drawBird()}catch(e){}finally{x=px;outfit=po;bird=pb;bs=pbs;st=pst}return c}
+ function rr(g,x0,y0,w,h,r){g.beginPath();g.moveTo(x0+r,y0);g.arcTo(x0+w,y0,x0+w,y0+h,r);g.arcTo(x0+w,y0+h,x0,y0+h,r);g.arcTo(x0,y0+h,x0,y0,r);g.arcTo(x0,y0,x0+w,y0,r);g.closePath()}
+ function wrap(g,t,maxW){const w=t.split(' '),L=[];let l='';for(const s of w){const q=l?l+' '+s:s;if(g.measureText(q).width>maxW&&l){L.push(l);l=s}else l=q}if(l)L.push(l);return L}
+ async function fonts(){try{if(document.fonts&&document.fonts.load)await Promise.race([Promise.all([document.fonts.load('700 96px Fredoka'),document.fonts.load('500 40px Fredoka')]),new Promise(r=>setTimeout(r,1500))])}catch(e){}}
+ async function draw(){await fonts();const W0=1080,H0=1350,c=document.createElement('canvas');c.width=W0;c.height=H0;const g=c.getContext('2d');
+  const SUR='#1d1430',CARD='#2b1d40',TXT='#fff3e6',CTA='#ffc145',ACC='#ff8a6b',TTL='#ff9b7a',MONO='Menlo, ui-monospace, "SF Mono", SFMono-Regular, Consolas, "DejaVu Sans Mono", monospace';
+  g.fillStyle=SUR;g.fillRect(0,0,W0,H0);
+  // two soft Palette A glows behind the card
+  for(const [cx,cy,r,col] of [[160,170,420,'#ff8a6b2a'],[960,1220,460,'#ffc14522']]){const q=g.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,col);q.addColorStop(1,'#1d143000');g.fillStyle=q;g.fillRect(0,0,W0,H0)}
+  const X0=64,Y0=64,CW=W0-128,CH=H0-128;g.fillStyle=CARD;rr(g,X0,Y0,CW,CH,56);g.fill();g.strokeStyle='#ffffff14';g.lineWidth=3;g.stroke();
+  g.textAlign='center';g.textBaseline='alphabetic';const MX=W0/2,MW=CW-120;
+  // Guayaba (the game's own drawing, no outfit)
+  const bd=cgBird(6);g.drawImage(bd,MX-bd.width/2,96);
+  // ¡Vuela, Guayaba!
+  let fs=104;g.font='700 '+fs+'px Fredoka, sans-serif';const t1='¡Vuela, ',t2='Guayaba!';let w1=g.measureText(t1).width,w2=g.measureText(t2).width;
+  if(w1+w2>MW){fs=Math.floor(fs*MW/(w1+w2));g.font='700 '+fs+'px Fredoka, sans-serif';w1=g.measureText(t1).width;w2=g.measureText(t2).width}
+  g.textAlign='left';const tx=MX-(w1+w2)/2;g.fillStyle=TXT;g.fillText(t1,tx,560);g.fillStyle=TTL;g.fillText(t2,tx+w1,560);g.textAlign='center';
+  g.fillStyle='#ffffff1c';g.fillRect(MX-300,610,600,3);
+  // the name
+  g.fillStyle=ACC;g.font='700 40px Fredoka, sans-serif';g.fillText(T('Tu nombre','Your name'),MX,690);
+  let nf=84;g.font='700 '+nf+'px Fredoka, sans-serif';const nm=String(nick||'').slice(0,16);while(g.measureText(nm).width>MW&&nf>40){nf-=4;g.font='700 '+nf+'px Fredoka, sans-serif'}
+  g.fillStyle=TXT;g.fillText(nm,MX,780);
+  // the código, big, in a gold-edged slot
+  g.fillStyle=ACC;g.font='700 40px Fredoka, sans-serif';g.fillText(T('Tu código','Your code'),MX,876);
+  const BX0=X0+56,BW=CW-112;g.fillStyle=SUR;rr(g,BX0,906,BW,150,30);g.fill();g.strokeStyle=CTA;g.lineWidth=5;g.stroke();
+  let cf=80;g.font='700 '+cf+'px '+MONO;while(g.measureText(clave).width>BW-70&&cf>40){cf-=2;g.font='700 '+cf+'px '+MONO}
+  g.fillStyle=CTA;g.textBaseline='middle';g.fillText(clave,MX,982);g.textBaseline='alphabetic';
+  // what it is for
+  g.fillStyle=TXT;g.font='500 42px Fredoka, sans-serif';const L=wrap(g,T('Guarda esta foto. Con este código recuperas tu nombre en otro teléfono.','Keep this photo. With this code you get your name back on another phone.'),MW-20);
+  L.slice(0,3).forEach((l,i)=>g.fillText(l,MX,1132+i*54));
+  g.fillStyle='#d6c2cf';g.font='500 32px Fredoka, sans-serif';g.fillText(T('Es secreto: no se lo enseñes a nadie.','It’s secret: don’t show it to anyone.'),MX,1132+Math.min(3,L.length)*54+22);
+  return new Promise(r=>{try{c.toBlob(bl=>r(bl),'image/png')}catch(e){r(null)}})}
+ const key=()=>clave+'|'+nick+'|'+T('es','en');
+ function prep(){const k=key();if(png&&pngK===k)return Promise.resolve(png);if(pngP&&pngP.k===k)return pngP;const p=draw().then(bl=>{if(pngK!==k||!png){png=bl;pngK=k}return bl});p.k=k;pngP=p;return p}
+ function prepSoon(){setTimeout(()=>{const f=()=>{try{prep()}catch(e){}};if(window.requestIdleCallback)requestIdleCallback(f,{timeout:1500});else f()},450)}
+ const FN=()=>'vuela-guayaba-codigo-'+String(nick||'').replace(/[^A-Za-z0-9]+/g,'').slice(0,16).toLowerCase()+'.png';
+ function dl(bl){const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=FN();a.rel='noopener';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
+ async function photo(b){if(b.dataset.busy)return;const ph=b.querySelector('.cg_ph');b.dataset.busy=1;
+  try{let bl=(png&&pngK===key())?png:null;if(!bl){ph.innerHTML=IC_PH+'<span>'+T('Un momento…','One sec…')+'</span>';bl=await prep()}
+   if(!bl){note(b,T('No pude hacer la foto. Usa Copiar.','Couldn’t make the photo. Use Copy.'));return}
+   let f=null;try{f=new File([bl],FN(),{type:'image/png'})}catch(e){}
+   let can=false;try{can=!!(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+   if(can){try{await navigator.share({files:[f]});kept();note(b,T('¡Listo! Búscala en tus fotos.','Done! Look for it in your photos.'));return}
+    catch(e){if(e&&e.name==='AbortError')return}}
+   dl(bl);kept();note(b,T('¡Listo! La foto se bajó a tu teléfono.','Done! The photo downloaded to your phone.'))}
+  catch(e){}finally{delete b.dataset.busy;paint(b)}}
+ // ── the paste-a-code flow (the old #cod box), opened from the link in the box
+ function openPaste(){try{CODD.hidden=false;CODD.open=true;setTimeout(()=>{try{CODD.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},30)}catch(e){}}
+ function pasteLabel(){try{const s=CODD.querySelector('summary');if(s){s.dataset.ch=1;s.textContent=T('¿Teléfono nuevo? Pega tu código aquí','New phone? Paste your code here')}
+  const p1=CODV.parentNode;p1.classList.toggle('cg_hide',!!nick&&sbOn());if(typeof NMW!=='undefined')NMW.classList.toggle('cg_hide',!!nick&&sbOn())}catch(e){}}
+ // a pasted code that finds its name: make sure the answer is on screen
+ try{new MutationObserver(()=>{if(!NMK.hidden)setTimeout(()=>{try{const sc=NMK.closest('.shc');if(sc){const r=NMK.getBoundingClientRect(),q=sc.getBoundingClientRect();if(r.bottom>q.bottom-16)sc.scrollTop+=r.bottom-q.bottom+20}else NMK.scrollIntoView({block:'nearest'})}catch(e){}},80)}).observe(NMK,{attributes:true,attributeFilter:['hidden'],childList:true})}catch(e){}
+ // ── «Tu código» in Tu perfil (the gear on the home card), right under «Tu nombre en el ranking»
+ const PB=mkBox(true);PB.id='cg_pf';PB.hidden=true;
+ {const pn=CH_PS.b.querySelector('.ch_pn');if(pn)pn.after(PB);else CH_PS.b.prepend(PB)}
+ function paintPf(){PB.hidden=!sbOn();if(!PB.hidden)paint(PB);pasteLabel();if(nick&&!PB.hidden)prepSoon()}
+ new MutationObserver(()=>{if(!CH_PS.sh.hidden)paintPf();else{PB.classList.remove('cg_hi');PB.querySelector('.cg_rm').hidden=true}}).observe(CH_PS.sh,{attributes:true,attributeFilter:['hidden']});
+ // ── the reminder sheet (first name, and one gentle nudge later)
+ const RS=ret_sheet('cg_sh','');const RB=mkBox(false),RW=document.createElement('p'),RL=document.createElement('button'),RP=document.createElement('p');
+ RP.className='cg_lead';RW.className='cg_where';RL.type='button';RL.className='cg_later';RS.b.append(RP,RB,RW,RL);
+ RL.addEventListener('click',e=>{e.stopPropagation();ret_close(RS.sh)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!RS.sh.hidden)ret_close(RS.sh)},true);
+ let rsKind='';
+ function paintRs(){const h=RS.sh.querySelector('h3'),nq=String(nick||'').slice(0,16),nm='«'+nq+'»',ne='“'+nq+'”';
+  if(rsKind==='first'){h.textContent=T('Guarda tu código pa\' no perder tu nombre','Save your code so you don’t lose your name');RP.textContent=T('Si cambias de teléfono o borras el juego, con este código recuperas '+nm+' y tu progreso.','If you change phones or delete the game, this code gets you '+ne+' and your progress back.')}
+  else{h.textContent=T('¿Ya guardaste tu código?','Did you save your code?');RP.textContent=rsKind==='top'?T('¡Estás en el top 10! Guarda tu código pa\' no perder '+nm+' si cambias de teléfono.','You’re in the top 10! Save your code so you don’t lose '+ne+' if you change phones.')
+   :T('Ya llevas un montón de partidas. Guarda tu código pa\' no perder '+nm+' si cambias de teléfono.','You’ve played a bunch of games. Save your code so you don’t lose '+ne+' if you change phones.')}
+  RW.textContent=T('Siempre lo tienes en Tu perfil: el engranaje en la pantalla de inicio.','It’s always in Your profile: the gear on the home screen.');
+  RL.textContent=rsKind==='first'?T('Después','Later'):T('Ahora no','Not now');paint(RB)}
+ // something else on screen? (the first-open card, a sheet, the album, the keyboard) — then wait
+ function busy(){try{if(st==='play'||ov.classList.contains('off'))return true;const wn=document.getElementById('wn');if(wn&&!wn.hidden)return true;
+   if(document.querySelector('.sht:not([hidden])'))return true;const al=document.getElementById('alb');if(al&&!al.hidden)return true;
+   const ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return true}catch(e){return true}return false}
+ function show(kind){rsKind=kind;paintRs();ret_open(RS,null);prepSoon()}
+ // the watcher: a new name on this phone → the reminder once; later, one nudge (top 10, or 20 games) if the code was never copied or saved
+ let last=nick,want='',due=0,lastSt='',n0=+(ls(K_N)||0);
+ setInterval(()=>{try{
+  if(st==='over'&&lastSt&&lastSt!=='over'){n0++;put(K_N,String(n0))}lastSt=st;
+  if(st==='play')return;
+  if(nick&&nick!==last){last=nick;if(!ls(K_SEEN)&&sbOn()){
+    if(!CH_PS.sh.hidden){put(K_SEEN,'1');paintPf();PB.classList.add('cg_hi');const rm=PB.querySelector('.cg_rm');rm.textContent=T('Guarda tu código pa\' no perder tu nombre','Save your code so you don’t lose your name');rm.hidden=false;try{PB.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+    else{want='first';due=Date.now()+700}}}
+  if(!want&&nick&&sbOn()&&ls(K_SEEN)!=null&&!ls(K_KEPT)&&!ls(K_NUDGE)){let top=false;try{top=!!(me&&Array.isArray(rows)&&rows.slice(0,10).some(r=>r.id===me)&&Math.max(best,myBest)>0)}catch(e){}
+    if(top||n0>=20){want=top?'top':'games';due=Date.now()+(st==='over'?1600:300)}}
+   if(want&&Date.now()>=due&&!busy()){let ok=true;try{ok=NM!==null;if(!ok)nmOn()}catch(e){}if(!ok)return;
+   if(want==='first')put(K_SEEN,'1');else put(K_NUDGE,'1');show(want);want=''}
+ }catch(e){}},700);
+ // players who already had a name before this update never saw the first reminder: they count as seen, so they only get the one nudge
+ if(nick&&ls(K_SEEN)==null)put(K_SEEN,'0');
+ // language switch: repaint what is open
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-glang],#glang'))setTimeout(()=>{try{if(!CH_PS.sh.hidden)paintPf();if(!RS.sh.hidden)paintRs()}catch(_){}},60)},true);
+ window.__cg=1}catch(e){window.__cgerr=String(e&&e.message||e)}})();
 window.__pz={ind:pz_ind,rec:pz_rec,over:pz_over}; // pa' las pruebas
 }
 </script>
@@ -32085,6 +32218,37 @@ html body #cgr_ts{left:12px;max-width:calc(100vw - 166px);transform:none}
 html body #cgr_ts.out{transform:translate(0,-14px)}
 @media (max-width:359px){html body #gj_toast:not(.gj_wide),html body #cgr_ts{left:8px;max-width:calc(100vw - 16px);min-width:0;top:calc(env(safe-area-inset-top,0px) + 72px)}}
 @media (prefers-reduced-motion:reduce){html body #gj_toast:not(.gj_wide),html body #gj_toast.on:not(.gj_wide),html body #gj_toast.out:not(.gj_wide){translate:0 0}html body #cgr_ts.out{transform:none}}
+</style>
+<style>/*codigo:v1*/
+/* «Tu código»: the box in Tu perfil and the reminder sheet (Palette A) */
+.cg_box{margin:.2em 0 .9em;padding:.85em .9em .8em;border-radius:14px;background:var(--p-tile,#3a2952);text-align:center}
+.cg_box[hidden],.cg_hide,#cg_sh .cg_where:empty{display:none!important}
+.shc .cg_box .cg_lbl{margin:0 0 .3em;font:700 .86em Fredoka,sans-serif;color:var(--p-title,#ff9b7a)!important;opacity:1;text-align:center}
+#ch_ps #nf #codin{width:100%;max-width:17em;letter-spacing:.03em}
+#ch_ps #cod[open]{padding-bottom:1.6em}
+.cg_code{display:block;margin:0 auto .55em;padding:.35em .2em;border-radius:10px;background:var(--p-surface,#1d1430);color:var(--p-text,#fff3e6);
+  font:700 clamp(18px,5.6vw,23px)/1.25 Menlo,ui-monospace,"SF Mono",SFMono-Regular,Consolas,"DejaVu Sans Mono",monospace;letter-spacing:.06em;white-space:nowrap;
+  -webkit-user-select:all;user-select:all;-webkit-touch-callout:default}
+.cg_btns{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.cg_btns button{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;padding:0 .6em;border:0;border-radius:var(--r-btn,10px);
+  font:700 .98em Fredoka,sans-serif;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+.cg_btns button:active{transform:scale(.96)}
+.cg_btns button svg{width:1.15em;height:1.15em;flex:none}
+.cg_btns .cg_cp{background:var(--p-soft,#4a2c4c);color:var(--p-accentText,#ffb08f)}
+.cg_btns .cg_cp.cg_ok{background:var(--p-success,#3fcfc4);color:var(--p-selText,#0b2b33)}
+.cg_btns .cg_ph{background:var(--p-cta,#ffc145);color:var(--p-ctaText,#2b1405);box-shadow:0 3px 0 var(--p-ctaEdge,#c27c12)}
+.shc .cg_box .cg_nt{margin:.6em 0 0;font-size:.8em;line-height:1.3;opacity:.85;color:var(--p-muted,#d6c2cf);text-align:center}
+.cg_box .cg_rm{margin:0 0 .55em;font:700 .92em/1.25 Fredoka,sans-serif;color:var(--p-cta,#ffc145);opacity:1}
+.cg_box.cg_hi{box-shadow:0 0 0 2px var(--p-cta,#ffc145)}
+.cg_pst{display:flex;width:100%;align-items:center;justify-content:space-between;gap:.5em;margin:.7em 0 0;padding:.55em .2em 0;border:0;border-top:1px solid #ffffff1f;background:none;
+  font:600 .85em Fredoka,sans-serif;color:var(--p-accentText,#ffb08f);text-align:left;cursor:pointer;min-height:40px}
+.cg_pst::after{content:"›";font-size:1.3em;line-height:1}
+.cg_box.cg_nonick .cg_pst{margin:0;padding:0 .2em;border:0}
+#cg_sh .shc h3{margin-right:2.2em;line-height:1.2}
+#cg_sh .cg_box{margin:.7em 0 .6em}
+#cg_sh .cg_where{margin:.1em 0 .4em;text-align:center;font-size:.82em}
+#cg_sh .cg_later{display:block;margin:.2em auto 0;min-height:40px;padding:0 1.2em;border:0;background:none;font:600 .9em Fredoka,sans-serif;color:var(--p-muted,#d6c2cf);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cg_btns button{transition:none}}
 </style>
 </body>
 </html>
