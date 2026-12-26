@@ -364,12 +364,12 @@ html.g-fill main{position:fixed;left:0;right:0;top:0;height:var(--vh,100dvh);pad
 html.g-fill #wrap{position:absolute;left:0;right:0;bottom:0;top:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
 html.g-fill canvas#c{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important}
 html.g-fill header{position:fixed;left:0;right:0;top:0;z-index:30;max-width:none!important;width:auto;margin:0;box-sizing:border-box;
-  padding:calc(env(safe-area-inset-top) + 6px) 14px 10px!important;background:linear-gradient(rgba(12,59,44,.5),rgba(12,59,44,.28) 62%,rgba(12,59,44,0));pointer-events:none}
+  padding:calc(env(safe-area-inset-top) + 6px) 14px 10px!important;background:linear-gradient(rgba(18,11,30,.5),rgba(18,11,30,.28) 62%,rgba(18,11,30,0));pointer-events:none}/*hdrscrim:v1*/
 html.g-fill header>*{pointer-events:auto}
 html.g-fill header h1,html.g-fill header p{text-shadow:0 1px 2px rgba(6,32,22,.55),0 0 10px rgba(6,32,22,.35)}
 html.g-fill #ov{padding:calc(env(safe-area-inset-top) + 92px) 8px calc(env(safe-area-inset-bottom) + 10px)}
 html.g-fill #upd{position:fixed;left:0;right:0;top:env(safe-area-inset-top);z-index:31}
-html.g-fill footer{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);background:linear-gradient(rgba(12,59,44,0),rgba(12,59,44,.55));opacity:1}
+html.g-fill footer{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);background:linear-gradient(rgba(18,11,30,0),rgba(18,11,30,.55));opacity:1}
 html.g-fill body:has(#ov.off) footer{display:none}
 </style>
 <style id="gjuice">
@@ -871,7 +871,7 @@ function flap(){try{window.__vgN&&window.__vgN('flap',{st:st})}catch(e){}
   if(st==='play'){bird.v=FLAP*(MODES[mode].fk||1)*(pw.med>0?.86:1)*slowK;flSq=1;whoosh();id3Flap();marTap()}
   else if(st==='over'&&t>36){reset();st='play';ov.classList.add('off');progStart();bird.v=FLAP*(MODES[mode].fk||1)*slowK;whoosh()}
 }
-function show(a,b,c){T.replaceChildren(...sfT(a).split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const rc=/ New record$/.test(a),cd=document.getElementById('card');if(cd){cd.classList.toggle('g_rec',rc);cd.classList.toggle('g_home',st!=='over')}const n=T.lastChild;if(rc&&n&&n.nodeType===3&&/ New record$/.test(n.data)){n.data=n.data.replace(/ New record$/,' ');const e=document.createElement('em');e.className='g_nr';e.textContent='¡Récord nuevo!';T.append(e)}}{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),sfT(talk.s))}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ toca pa\' volar otra vez ↻':'✦ toca pa\' volar ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh;{const mb=document.getElementById('mapb');if(mb)mb.hidden=sh}try{ret_show(sh)}catch(e){}try{dc_show(sh)}catch(e){}try{sf_go()}catch(e){}try{gb_show()}catch(e){}}
+function show(a,b,c){T.replaceChildren(...sfT(a).split(/(Guayaba)/).map(s=>{if(s!=='Guayaba')return s;const e=document.createElement('span');e.textContent=s;return e}));{const rc=/ New record$/.test(a),cd=document.getElementById('card');if(cd){cd.classList.toggle('g_rec',rc);cd.classList.toggle('g_home',st!=='over')}const n=T.lastChild;if(rc&&n&&n.nodeType===3&&/ New record$/.test(n.data)){n.data=n.data.replace(/ New record$/,' ');const e=document.createElement('em');e.className='g_nr';e.textContent='¡Récord nuevo!';T.append(e)}}{const Q=document.getElementById('q'),q=st==='over'&&talk&&talk.l>999;Q.hidden=!q;if(q)Q.replaceChildren(guayIcon(),sfT(noEmo(talk.s)))/*cardemo:v1*/}M.textContent=b;S.textContent=c;HI.hidden=false;HI.textContent=st==='over'?'↻ toca pa\' volar otra vez ↻':'✦ toca pa\' volar ✦';const sh=!(st==='over'&&score>0);document.getElementById('shr').hidden=sh;document.getElementById('pho').hidden=sh;{const mb=document.getElementById('mapb');if(mb)mb.hidden=sh}try{ret_show(sh)}catch(e){}try{dc_show(sh)}catch(e){}try{sf_go()}catch(e){}try{gb_show()}catch(e){}}
 
 let ac,sound=true;try{sound=localStorage.getItem('cotorraSound')!=='off'}catch(e){}
 try{if(document.documentElement.classList.contains('g-app'))navigator.audioSession&&(navigator.audioSession.type='ambient')}catch(e){}
@@ -2764,6 +2764,8 @@ function id1Step(){if(frCount>id1fc){ID1.fr+=frCount-id1fc;id1fc=frCount;if(!ID1
     if(PG.med.navlarga||id1DecDays()>=7)id1Grant('cuatro')}
   // the SanSe: completed when the whole crowd went by and she's still flying
   if(star&&star.k==='sanse')id1G.sanse=1;else if(id1G.sanse===1&&!star){id1G.sanse=2;id1Grant('pandero')}
+  // the Carnaval Ponceño: fly through the whole parade → «Con sus maracas»
+  try{mrcStep()}catch(e){}
   // Dec 28: Hatillo's Máscaras run through Arecibo; then the inocentada on the counter
   if(id1Dec28()){if(score>=28&&!id1G.c28){id1G.c28=1;id1Grant('careta')}
     if(place==='arecibo'&&!id1G.msk&&score>=4&&mode!=='hurricane'&&Math.random()<.01){id1G.msk=1;id1Msk={x:W+40,said:0}}
@@ -3255,6 +3257,53 @@ const ID2OF=[{id:'guiro',label:'Güiro con su púa',how:'Llega a la noche con 15
   {id:'reymago',label:'Corona de Rey Mago',how:'El regalo de Reyes (6 de enero, 3 mapas)'},{id:'corona2',label:'Corona nueva de Miss Universe',how:'Centenaria x6: 100 pts en 6 mapas'}];
 for(const o of ID2OF)OUTFITS.push({...o,need:1e9});
 const id2OFid=new Set(ID2OF.map(o=>o.id));
+/*maracas:v1*/
+// ══ mrc_: the outfit «Con sus maracas» (Dec 26 2026). A pair of Puerto Rican maracas, one in each foot: higüera gourds on turned wooden
+// handles, painted bright. Unlocked by flying through the whole Carnaval Ponceño parade in Ponce (the momento estrella past 30 pts).
+OUTFITS.push({id:'maracas',label:'Con sus maracas',how:'Aguanta el Carnaval de Ponce completo',need:1e9});
+const mrcL=['¡Maracas de higüera! Chiqui-chiqui, que llegó el Carnaval','¡Con mis maracas! Ahora sí que soy la reina de la comparsa','¡Wepa! Las maracas suenan mejor que los vejigantes'];
+function mrcGrant(){if(OF_GF.maracas)return;id1Grant('maracas');try{say(mrcL,170)}catch(e){}}
+// (called from id1Step while playing) the Carnaval is on screen → mark; the parade is gone and she's still flying → the maracas
+function mrcStep(){if(star&&star.k==='carnaval')id1G.mrc=1;else if(id1G.mrc===1&&!star){id1G.mrc=2;mrcGrant()}}
+// one maraca in its own frame: the grip at (0,0) (her toes), the handle down +y, the gourd centred at (0,9.2)
+// P: [shade, lit, mid, band, band line, dots, motif]
+function mrcPaint(P,flower){
+  const G=()=>{x.beginPath();x.moveTo(0,4.6);x.bezierCurveTo(2.6,4.6,4,6.6,4,9.4);x.bezierCurveTo(4,11.9,2.3,13.4,0,13.4);x.bezierCurveTo(-2.3,13.4,-4,11.9,-4,9.4);x.bezierCurveTo(-4,6.6,-2.6,4.6,0,4.6);x.closePath()};
+  // the handle: turned wood, a little knob at the end she holds, a ring where it goes into the gourd
+  const H=()=>{x.beginPath();x.moveTo(-.62,-1);x.lineTo(.62,-1);x.lineTo(.82,5.4);x.lineTo(-.82,5.4);x.closePath()};
+  x.fillStyle='#6a3a16';H();x.fill();x.save();H();x.clip();x.fillStyle='#b8783a';x.fillRect(-.4,-1.2,.9,7);x.fillStyle='#e0a868';x.fillRect(-.05,-1.2,.35,7);
+    x.fillStyle='#8a4a1c';x.fillRect(-1,1.1,2,.3);x.fillRect(-1,3.6,2,.3);x.restore(); // two turned rings
+  x.fillStyle='#7a4418';x.beginPath();x.ellipse(0,-1.5,1.05,.85,0,0,7);x.fill();x.fillStyle='#c8884a';x.beginPath();x.ellipse(.25,-1.75,.5,.38,0,0,7);x.fill();
+  // the gourd: a deep base and a lighter copy shifted up-right with a soft radial light (the logo's glossy volume)
+  x.save();G();x.fillStyle=P[0];x.fill();x.clip();x.save();x.translate(.55,-.5);G();const g=x.createRadialGradient(1.2,7.4,0,1.2,7.4,6.4);g.addColorStop(0,P[1]);g.addColorStop(.6,P[2]);g.addColorStop(1,P[2]);x.fillStyle=g;x.fill();x.restore();
+    // the painted band round its middle
+    x.fillStyle=P[3];x.beginPath();x.moveTo(-5,8.3);x.quadraticCurveTo(0,9.3,5,8.3);x.lineTo(5,10.7);x.quadraticCurveTo(0,11.7,-5,10.7);x.closePath();x.fill();
+    x.strokeStyle=P[4];x.lineWidth=.42;x.beginPath();for(let i=0;i<=10;i++){const u=-4.4+i*.88;x.lineTo(u,9.1+(i%2?.95:0)+.18*(1-u*u/16))}x.stroke();
+    x.strokeStyle='#00000030';x.lineWidth=.25;x.beginPath();x.moveTo(-5,8.3);x.quadraticCurveTo(0,9.3,5,8.3);x.moveTo(-5,10.7);x.quadraticCurveTo(0,11.7,5,10.7);x.stroke();
+    // dots above the band, the motif below
+    x.fillStyle=P[5];for(const[a,b,r]of[[-2.2,6.9,.42],[-.4,6.1,.48],[1.6,6.5,.45],[2.9,7.6,.36],[-3.1,8,.32],[.6,7.6,.34]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+    if(flower){for(const[cx,cy]of[[-1.4,12.1],[1.7,11.9]]){x.fillStyle=P[6];for(let k=0;k<5;k++){const a=k*1.2566-1.57;x.beginPath();x.ellipse(cx+Math.cos(a)*.62,cy+Math.sin(a)*.62,.42,.3,a,0,7);x.fill()}x.fillStyle=P[3];x.beginPath();x.arc(cx,cy,.3,0,7);x.fill()}}
+    else{x.fillStyle=P[6];x.beginPath();for(let k=0;k<4;k++){const u=-2.4+k*1.6;x.moveTo(u-.62,11.5);x.lineTo(u+.62,11.5);x.lineTo(u,12.7)}x.fill()}
+    // the shade crescent on the far (lower-left) side, then the shine
+    x.fillStyle='#2a08184a';x.beginPath();x.moveTo(0,4.6);x.bezierCurveTo(-2.6,4.6,-4,6.6,-4,9.4);x.bezierCurveTo(-4,11.9,-2.3,13.4,0,13.4);x.bezierCurveTo(-1.2,13,-2.7,11.4,-2.8,9.4);x.bezierCurveTo(-2.9,7,-1.8,5.2,0,4.6);x.closePath();x.fill();
+    x.fillStyle='#ffffffd0';x.beginPath();x.ellipse(1.7,6.9,1.2,.62,-.75,0,7);x.fill();x.fillStyle='#ffffff90';x.beginPath();x.arc(2.85,8.6,.32,0,7);x.fill();
+  x.restore();
+  // where the gourd meets the handle: a little wooden collar
+  x.fillStyle='#7a4418';x.beginPath();x.ellipse(0,5,1.2,.55,0,0,7);x.fill();x.fillStyle='#c8884a';x.fillRect(-.5,4.7,.8,.22)}
+const MRC_A=['#9a1420','#ff8a6a','#e8343a','#ffd23d','#1f8a4a','#fff6e0','#2b7de0'],MRC_B=['#0e5e5c','#8ef0e4','#2bb3b0','#e8343a','#ffffff','#ffd23d','#ffd23d'];
+const mrcPA=()=>mrcPaint(MRC_A,false),mrcPB=()=>mrcPaint(MRC_B,true);
+// one maraca at foot (fx,fy), turned by a, with the motion ticks k (0..1) on side sg, and her toes curled round the handle
+function mrcOne(fx,fy,a,key,fn,k,sg){x.save();x.translate(fx,fy);x.rotate(a);x.scale(1.25,1.25);ofxSpr(key,-4.6,-2.8,9.2,16.8,fn);
+  if(k>0){x.globalAlpha=k*.85;x.strokeStyle='#ffffff';x.lineWidth=.55;x.beginPath();x.arc(0,9.2,5.6,sg>0?-.55:Math.PI-.55,sg>0?.55:Math.PI+.55);x.stroke();
+    x.lineWidth=.45;x.beginPath();x.arc(0,9.2,6.9,sg>0?-.32:Math.PI-.32,sg>0?.32:Math.PI+.32);x.stroke();x.globalAlpha=1}
+  // her foot (in body coordinates, not turned with the maraca): a short leg out of the belly and zygodactyl toes curled round the handle
+  x.rotate(-a);x.strokeStyle='#9c7d62';x.lineWidth=1.25;x.beginPath();x.moveTo(-.2,-1.6);x.lineTo(0,-.3);x.stroke();x.strokeStyle='#bfa58a';x.lineWidth=.9;x.stroke();
+  x.rotate(a);x.fillStyle='#bfa58a';x.strokeStyle='#9c7d62';x.lineWidth=.4;x.beginPath();x.ellipse(-.62,.15,.95,1.25,.25,0,7);x.fill();x.stroke();x.beginPath();x.ellipse(.68,.2,.9,1.2,-.25,0,7);x.fill();x.stroke();
+  x.fillStyle='#d8c4ac';x.beginPath();x.ellipse(-.8,-.25,.38,.5,.25,0,7);x.ellipse(.5,-.2,.36,.48,-.25,0,7);x.fill();x.restore()}
+// drawn in her frame (body centre -1,3; the feet under the belly at y ~14): the gourds hang out in a V, and swing with the wings
+function mrcOutfit(dead){if(ofBk)return;const f=dead?0:Math.sin(t*(st==='play'?.8:.3)),sw=f*.24,k=dead||st!=='play'?0:Math.max(0,(Math.abs(f)-.62)/.38),sg=f>0?-1:1;
+  mrcOne(.4,13.4,.86+sw,'mrcB',mrcPB,k,sg);mrcOne(5.6,13.2,-.8+sw,'mrcA',mrcPA,k,sg)}
+
 // ---- the antojitos súper raros (their RARE entries have weight 0; they only come out through id2RareK, by place and season)
 const id2Food={alcapurria:['🥟','La alcapurria'],pastelhoja:['🎄','El pastel en hoja'],piragua:['🍧','La piragua'],almojabana:['🧆','La almojábana'],heladoarroz:['🍨','Helado de arroz con habichuelas'],chillo:['🐟','El chillo frito'],sorullos:['🌽','Los sorullitos'],ostiones:['🦪','Los ostiones']};
 function id2W(k){const p=place;
@@ -3546,7 +3595,7 @@ function drawBanner(){const b=banners[0];if(!b)return;b.l--;if(b.l<=0){banners.s
 // so the wing flaps over them instead of the pole/machete pasted on top of the wing
 var ofBk=false;const OFBK=new Set(['flag','jibaro','toalla']); // the rolled towel (toalla) rides on her back, under the near wing
 function ofBack(dead){if(!OFBK.has(outfit))return;ofBk=true;x.save();try{drawOutfit(dead)}catch(e){}finally{ofBk=false;x.restore()}}
-function drawOutfit(dead){const o=marOf(outfit);if(o==='suguay'){gqSuguay(dead);return}if(o==='buceo'){marBuceo(dead);return}x.lineJoin='round';if(id3OFid.has(o)){id3Outfit(o,dead);return}if(id2OFid.has(o)){id2Outfit(o,dead);return}if(id1OFid.has(o)){id1Outfit(o,dead);return}
+function drawOutfit(dead){const o=marOf(outfit);if(o==='suguay'){gqSuguay(dead);return}if(o==='buceo'){marBuceo(dead);return}x.lineJoin='round';if(id3OFid.has(o)){id3Outfit(o,dead);return}if(id2OFid.has(o)){id2Outfit(o,dead);return}if(o==='maracas'){mrcOutfit(dead);return}if(id1OFid.has(o)){id1Outfit(o,dead);return}
   if(o==='jibaro'){ // el jíbaro: the pava, a red pañuelo tied round the neck, and a little toy machete
     if(ofBk){ // (drawn under the near wing; her note "no puede agarrar x las patas") the machete is not held by the feet any more: it rides in a
       // leather sheath (vaina) at her side, hung from a cord round her neck, the wooden handle sticking out in front of the wing
@@ -7557,7 +7606,7 @@ function crAbdStep(){if(!crAbdPlan)crAbdRoll();
   if(f===50)say(CRL.abduce,200);
   if(f>=128){bird.y=-90;bird.v=0}
   if(f>=150){try{const A=JSON.parse(localStorage.getItem('cotorraOvniAbd')||'{"n":0,"g":-99}');localStorage.setItem('cotorraOvniAbd',JSON.stringify({n:A.n+1,g:+localStorage.getItem('cotorraCrGames')||0}))}catch(e){}
-    a.gone=1;die();shake=0;const L=CRL.abduceEnd[Math.random()*CRL.abduceEnd.length|0];talk={s:L,l:9999};lastCrash=L;try{const Q=document.getElementById('q');if(Q){Q.hidden=false;Q.replaceChildren(guayIcon(),sfT(L))}}catch(e){}try{gotAlb('crabducida','🛸','¡Abducida en Cabo Rojo!')}catch(e){}}
+    a.gone=1;die();shake=0;const L=CRL.abduceEnd[Math.random()*CRL.abduceEnd.length|0];talk={s:L,l:9999};lastCrash=L;try{const Q=document.getElementById('q');if(Q){Q.hidden=false;Q.replaceChildren(guayIcon(),sfT(noEmo(L)))}}catch(e){}try{gotAlb('crabducida','🛸','¡Abducida en Cabo Rojo!')}catch(e){}}
   return true}
 function crAbdDraw(){const a=crAbd;if(!a||a.gone||a.sy==null)return;const hx=a.x,hy=a.sy;
   if(a.beam>0){const yb=Math.min(GROUND,bird.y+26),beam=()=>{x.moveTo(hx-7,hy+2);x.lineTo(hx+7,hy+2);x.lineTo(hx+26,yb);x.lineTo(hx-26,yb);x.closePath()};
@@ -31305,6 +31354,9 @@ html.i3:not(#_i):not(#_j) body :is(#card #of>button,#card #plb,.shc #pl button,#
 
 /* ---------- game over: Compacta (only what you need to go again) ---------- */
 html.i3:not(#_i):not(#_j) body #card:not(.g_home) :is(.fact,#of,#ch_lb){display:none!important}
+/* maracas: the game-over card keeps the Outfit / Álbum row (under the leaderboard), so the outfit can be changed right after a crash; the retos and Top chips stay home-only */
+html.i3:not(#_i):not(#_j):not(#_k) body #card:not(.g_home) #of{display:grid!important}
+html.i3:not(#_i):not(#_j):not(#_k) body #card:not(.g_home) #of>:not(#ofb,#albb){display:none!important}
 html.i3:not(#_i):not(#_j) body #card .g_nr{background:var(--p-sel);color:var(--p-selText);box-shadow:none}
 html.i3:not(#_i):not(#_j) body #card.g_rec{box-shadow:0 24px 48px -16px color-mix(in srgb,var(--p-scrim) 80%,transparent)}
 
