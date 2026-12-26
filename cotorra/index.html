@@ -1862,7 +1862,7 @@ function nv_parranda(gx,fy,tt){if(place==='biobay')nv_parBote(gx,fy);
   for(let i=0;i<NV_PAR.length;i++){const o=Object.assign({i},NV_PAR[i]),px=gx+i*15+(i%2)*2-(o.kid?2:0),f=fy+(i%2)*1.5;if(px<-24||px>W+24)continue;
     x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(px,f,o.kid?4:5,1.3,0,0,7);x.fill();const ty=nv_person(px,f,o);if(o.in==='coquito')nv_coquito(px,ty,i,o);else nv_inst(o.in,px,ty,i,o)}
   nv_notes(gx+30,fy-30,70,7,2);
-  if(tt>30&&tt<330)nv_bub('¡Abre la puerta, que llegó la parranda! 🎶',gx+30,fy-31)}
+  if(tt>30&&tt<330)nv_bub('¡Abre la puerta, que llegó la parranda!',gx+30,fy-31)}
 // ── 3. los Reyes Magos — in Puerto Rico they come on horseback. As in the island's santos de palo: Melchor, the dark-skinned king,
 // rides in the middle on a white horse; Gaspar (the eldest, white beard) leads with the incienso; Baltasar (the youngest) brings the mirra.
 const NV_REY=[
@@ -26607,7 +26607,7 @@ function heliconia(hx,hy){yqJ_lobster(hx,hy+2,.85,'#ff2a36','#ffd23a')}
 function flower(fx,fy,r){for(let k=0;k<5;k++){const a=k*1.256;x.beginPath();x.arc(fx+Math.cos(a)*r,fy+Math.sin(a)*r,r*.8,0,7);x.fill()}x.fillStyle='#fff3a0';x.beginPath();x.arc(fx,fy,r*.6,0,7);x.fill()}
 // pfB_ (perf): the bubble's line break and width are measured once per line of talk (and font state), not every frame
 const pfB_C=new Map();let gjB_s='',gjB_t=0,gjB_d=1;
-function bubble(txt){x.save();x.font='700 15px Fredoka,sans-serif';const pk=txt+'|'+(document.fonts?document.fonts.status:'');let pc=pfB_C.get(pk);
+/*noemo:v1*/const noEmoC=new Map();function noEmo(s){let r=noEmoC.get(s);if(r===undefined){r=String(s).replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u200d\ufe0f\u20e3]/gu,'').replace(/[ \t]{2,}/g,' ').replace(/ +([.,!?…])/g,'$1').trim()||String(s);noEmoC.set(s,r)}return r}function bubble(txt){txt=noEmo(txt);x.save();x.font='700 15px Fredoka,sans-serif';const pk=txt+'|'+(document.fonts?document.fonts.status:'');let pc=pfB_C.get(pk);
   if(!pc){txt=sfT(txt);let L=[txt];
   if(x.measureText(txt).width>W-70){const ws=txt.split(' ');let best=null;for(let k=1;k<ws.length;k++){const a=ws.slice(0,k).join(' '),b=ws.slice(k).join(' '),m=Math.max(x.measureText(a).width,x.measureText(b).width);if(!best||m<best[0])best=[m,a,b]}L=[best[1],best[2]]}
   pc={L,w:Math.min(Math.max(...L.map(l=>x.measureText(l).width)),W-40)};if(pfB_C.size>300)pfB_C.clear();pfB_C.set(pk,pc)}
