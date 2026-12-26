@@ -3596,6 +3596,69 @@ function drawBanner(){const b=banners[0];if(!b)return;b.l--;if(b.l<=0){banners.s
 // so the wing flaps over them instead of the pole/machete pasted on top of the wing
 var ofBk=false;const OFBK=new Set(['flag','jibaro','toalla']); // the rolled towel (toalla) rides on her back, under the near wing
 function ofBack(dead){if(!OFBK.has(outfit))return;ofBk=true;x.save();try{drawOutfit(dead)}catch(e){}finally{ofBk=false;x.restore()}}
+// (dubi3) Año Nuevo: band points for the springs and the tinsel glints (filled once), the glitter on the letters, and one glitter star
+let ANYO3=null,ANYO3K='';const ANYO3_GL=[[-5.4,-2.6],[-2.6,-3.6],[.4,-2.4],[3.2,-3.5],[5.6,-2.2],[-4.6,1.9],[-1.4,1.5],[1.8,1.6],[4.8,1.9]];
+function anyoStar(r){const pts=()=>{x.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*.5:r,a=-Math.PI/2+k*Math.PI/5;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath()};
+  x.lineJoin='round';x.strokeStyle='#4f5562';x.lineWidth=1;pts();x.stroke(); // a rounded chrome rim
+  const g=x.createRadialGradient(-r*.25,-r*.3,r*.1,0,0,r*1.05);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#dde1e8');g.addColorStop(1,'#9aa1ae');x.fillStyle=g;pts();x.fill();
+  x.strokeStyle='#eef1f6';x.lineWidth=.3;pts();x.stroke();
+  x.strokeStyle='#ffffffe0';x.lineWidth=.45;x.lineCap='round';x.beginPath();x.moveTo(-r*.08,-r*.82);x.lineTo(-r*.3,-r*.42);x.lineTo(-r*.78,-r*.3);x.stroke(); // the shine on the top arm
+  x.fillStyle='#ffffff';for(let k=0;k<5;k++){const a=-Math.PI/2+k*1.2566+.3;x.beginPath();x.arc(Math.cos(a)*r*.62,Math.sin(a)*r*.62,.22,0,7);x.fill()} // glitter
+  x.fillStyle='#7d8493';for(let k=0;k<5;k++){const a=-Math.PI/2+k*1.2566-.35;x.beginPath();x.arc(Math.cos(a)*r*.5,Math.sin(a)*r*.5,.16,0,7);x.fill()}}
+function anyo3StarA(){anyoStar(4)}function anyo3StarB(){anyoStar(3.8)}
+// (dubi3) the dubi, painted once into its sprite
+function dubi3Paint(){x.save();x.translate(11,-7);
+      const cap=()=>{x.beginPath();x.arc(0,0,12.3,Math.PI*.92,-Math.PI*.2);x.bezierCurveTo(5,-6.5,-3,-6,-12.2,1.8);x.closePath()};
+      const g=x.createLinearGradient(-10,-12,8,-2);g.addColorStop(0,'#2f9a42');g.addColorStop(.45,'#6fd47c');g.addColorStop(.55,'#45b852');g.addColorStop(1,'#2a8a3a');
+      x.fillStyle=g;cap();x.fill();
+      x.save();cap();x.clip();
+        // the combed strands, sweeping round the head in one direction (the wrap), fine and many so it reads as hair, not a helmet
+        x.lineCap='round';for(let k=0;k<13;k++){const r=5.2+k*.58;x.strokeStyle=k%2?'#1f6b3466':'#a6f0ae55';x.lineWidth=.35;x.beginPath();x.arc(0,0,r,Math.PI*1.02+(k%3)*.06,Math.PI*1.86-(k%4)*.05);x.stroke()}
+        x.strokeStyle='#1f6b3488';x.lineWidth=.5;x.beginPath();x.moveTo(-10.6,-1.6);x.quadraticCurveTo(-7,-7.6,.4,-9.2);x.stroke(); // where the wrap tucks under
+        x.strokeStyle='#ffffff70';x.lineWidth=1.3;x.beginPath();x.arc(0,0,9.4,Math.PI*1.12,Math.PI*1.42);x.stroke(); // the glossy sheen
+        x.strokeStyle='#ffffff40';x.lineWidth=.6;x.beginPath();x.arc(0,0,7.2,Math.PI*1.2,Math.PI*1.36);x.stroke();
+      x.restore();
+      x.strokeStyle='#1f6b34';x.lineWidth=1;cap();x.stroke();
+      // the pinches: small silver duckbill clips, in the old pins' places (hinge at the old bend, point at the old tips)
+      for(const[a,r0]of[[-2.86,6.3],[-2.42,6],[-1.98,6],[-1.56,6.5],[-1.16,7.8]]){x.save();x.rotate(a);x.translate(r0,0);x.lineCap='round';x.lineJoin='round';
+        const L=12.35-r0,bill=()=>{x.beginPath();x.moveTo(.9,-.62);x.lineTo(L-1.9,-.42);x.quadraticCurveTo(L-.7,-.3,L,.12);x.quadraticCurveTo(L-.9,.4,L-1.9,.42);x.lineTo(.9,.56);x.closePath()},
+          hinge=()=>{x.beginPath();x.roundRect(-.35,-.82,1.75,1.6,.3)};
+        x.save();x.translate(-r0,0);x.rotate(-a);cap();x.rotate(a);x.translate(r0,0);x.clip();x.translate(.28,.38);x.fillStyle='#14502a5a';bill();x.fill();hinge();x.fill();x.restore(); // its shadow on the wrap
+        x.fillStyle='#8a929e';x.strokeStyle='#2c3138';x.lineWidth=.22;x.beginPath();x.moveTo(1,.3);x.lineTo(L-1.6,.5);x.quadraticCurveTo(L-.6,.42,L-.15,.2);x.lineTo(L-1.6,.78);x.lineTo(1,.86);x.closePath();x.fill();x.stroke(); // the lower jaw
+        const gb=x.createLinearGradient(0,-.62,0,.56);gb.addColorStop(0,'#ffffff');gb.addColorStop(.4,'#dfe4ea');gb.addColorStop(1,'#929aa6');x.fillStyle=gb;
+        bill();x.fill();x.strokeStyle='#2c3138';x.lineWidth=.26;x.stroke();
+        x.strokeStyle='#ffffffe0';x.lineWidth=.18;x.beginPath();x.moveTo(1.4,-.36);x.lineTo(L-2.2,-.24);x.stroke(); // the shine along the top
+        x.strokeStyle='#3a404a';x.lineWidth=.3;x.beginPath();x.moveTo(1.7,.02);x.lineTo(2.6,.02);x.stroke(); // the slot
+        x.fillStyle='#3a404a';for(let k=0;k<3;k++){x.beginPath();x.arc(3.3+k*(L-5.6)/2,.02,.17,0,7);x.fill()} // the punched holes
+        x.fillStyle='#c9cfd8';hinge();x.fill();x.strokeStyle='#2c3138';x.lineWidth=.24;x.stroke(); // the little box hinge
+        x.strokeStyle='#ffffff';x.lineWidth=.2;x.beginPath();x.moveTo(-.1,-.5);x.lineTo(1.1,-.5);x.stroke();
+        x.fillStyle='#4a525e';x.beginPath();x.arc(.85,.35,.17,0,7);x.fill();
+        x.restore()}
+      x.restore()}
+// (dubi3) the Año Nuevo diadema's still parts (band, tinsel, letters, spring caps), painted once into its sprite
+function anyo3Paint(){const[cx,cy]=ofxBandP(.5,-.6);
+      // the tinsel: a fan of fine silver strands rising from the middle of the band, behind the letters
+      for(let k=0;k<46;k++){const q=k/45,a=-Math.PI/2+(q-.5)*2.5+((k*7)%5-2)*.03,l=4.6+((k*5)%4)*.7-Math.abs(q-.5)*2.2,u=.4+q*.2,[px,py]=ofxBandP(u,-.6);
+        x.strokeStyle=['#b9c0cc','#f4f6fa','#8c94a2','#dfe3ea'][k%4];x.lineWidth=.42;x.beginPath();x.moveTo(px,py);
+        x.quadraticCurveTo(px+Math.cos(a+.3)*l*.55,py+Math.sin(a+.3)*l*.55,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
+      x.fillStyle='#ffffff';for(let k=0;k<9;k++){const a=-Math.PI/2+(k/8-.5)*2.6,l=2.2+(k%3)*.7;x.beginPath();x.arc(cx+Math.cos(a)*l,cy+Math.sin(a)*l,.2,0,7);x.fill()}
+      // the letters: HAPPY on a gentle arch, NEW YEAR under it, silver glitter with a dark edge and a bright top
+      const tl=(s,fs,y0,arc,sp)=>{x.font='700 '+fs+'px Fredoka,sans-serif';let w=0;const ws=[];for(const ch of s){const cw=x.measureText(ch).width+sp;ws.push(cw);w+=cw}w-=sp;
+        let ox=-w/2;const R=arc;for(let i=0;i<s.length;i++){const ch=s[i],m=ox+ws[i]/2-sp/2;ox+=ws[i];if(ch===' ')continue;const an=m/R;x.save();x.translate(Math.sin(an)*R,y0+R-Math.cos(an)*R);x.rotate(an);
+          x.strokeStyle='#262a36';x.lineWidth=fs*.26;x.strokeText(ch,0,0);
+          const g=x.createLinearGradient(0,-fs*.42,0,fs*.38);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#e9ecf2');g.addColorStop(.55,'#c3c9d4');g.addColorStop(1,'#9aa2b0');x.fillStyle=g;x.fillText(ch,0,0);x.restore()}};
+      const[lx,ly]=ofxBandP(.5,-7.4);x.save();x.translate(lx,ly);x.rotate(-.04);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+        tl('HAPPY',4.5,-2.9,16,.15);tl('NEW YEAR',3.15,1.7,40,.06);
+        x.fillStyle='#ffffff';for(const[a,b]of ANYO3_GL){x.beginPath();x.arc(a,b,.2,0,7);x.fill()}x.restore();
+      // the band: black satin, cut by the head's outline at both ends (it wraps round), a soft shine and a row of little rhinestones
+      x.save();ofxHeadClip();x.strokeStyle='#0b0b10';x.lineWidth=2.7;ofxBandPath();x.stroke();x.strokeStyle='#24242e';x.lineWidth=1.9;ofxBandPath();x.stroke();
+        x.strokeStyle='#5c5c6c';x.lineWidth=.5;ofxBandPath(-.55,.04,.96);x.stroke();x.strokeStyle='#c8c8d6';x.lineWidth=.32;ofxBandPath(-.6,.22,.42);x.stroke();
+        for(let k=0;k<7;k++){const[px,py]=ofxBandP(.1+k*.13,.15);x.fillStyle='#9aa0ae';x.beginPath();x.arc(px,py,.3,0,7);x.fill();x.fillStyle='#ffffff';x.beginPath();x.arc(px-.08,py-.08,.13,0,7);x.fill()}x.restore();
+      // the silver caps the springs stand in
+      for(const u of[.14,.84]){const[px,py]=ofxBandP(u,-1),[ax,ay]=ofxBandP(u+.01),[bx2,by2]=ofxBandP(u-.01);x.save();x.translate(px,py);x.rotate(Math.atan2(ay-by2,ax-bx2));
+        const g=x.createLinearGradient(-.9,0,.9,0);g.addColorStop(0,'#8a919e');g.addColorStop(.4,'#f2f4f8');g.addColorStop(1,'#7c8390');x.fillStyle=g;x.beginPath();x.roundRect(-.9,-.6,1.8,1.5,.35);x.fill();
+        x.strokeStyle='#4a505c';x.lineWidth=.28;x.stroke();x.restore()}
+}
 function drawOutfit(dead){const o=marOf(outfit);if(o==='suguay'){gqSuguay(dead);return}if(o==='buceo'){marBuceo(dead);return}x.lineJoin='round';if(id3OFid.has(o)){id3Outfit(o,dead);return}if(id2OFid.has(o)){id2Outfit(o,dead);return}if(o==='maracas'){mrcOutfit(dead);return}if(id1OFid.has(o)){id1Outfit(o,dead);return}
   if(o==='jibaro'){ // el jíbaro: the pava, a red pañuelo tied round the neck, and a little toy machete
     if(ofBk){ // (drawn under the near wing; her note "no puede agarrar x las patas") the machete is not held by the feet any more: it rides in a
@@ -3807,33 +3870,28 @@ function drawOutfit(dead){const o=marOf(outfit);if(o==='suguay'){gqSuguay(dead);
     x.fillStyle='#ffffffbb';x.beginPath();x.ellipse(12.3,-10,1.4,.8,-.6,0,7);x.fill();x.beginPath();x.ellipse(20.6,-14,.7,.45,-.6,0,7);x.fill()}
   if(o==='anyo'){ // ¡Feliz Año Nuevo! (round 2, after her photo of a real New Year diadema): a plain black headband that GRIPS the head
     // (it lies on the head from the back over the top to the forehead, well above the eye, both ends wrap round it: ofxBand), a silver
-    // tinsel tuft standing in the middle, silver glitter "HAPPY NEW YEAR" letters rising behind the tinsel, and two silver glitter stars on
-    // springy wires that bob, each with a little LED (purple and green) in the middle. Band, letters and tinsel are painted once (ofxSpr);
-    // only the springs, the stars and their lights move
-    const yr=(()=>{const d=new Date();return d.getMonth()>=9?d.getFullYear()+1:d.getFullYear()})(); // (the old plaque's year; kept for the sprite key)
-    const twk=(sx,sy,s,a)=>{if(a<=.05)return;x.strokeStyle='rgba(255,255,255,'+a+')';x.lineWidth=.45;x.beginPath();x.moveTo(sx-s,sy);x.lineTo(sx+s,sy);x.moveTo(sx,sy-s);x.lineTo(sx,sy+s);x.stroke()}; // glints on the tinsel
-    const star=(sx,sy,r,led,rot)=>{x.save();x.translate(sx,sy);x.rotate(rot);x.fillStyle='#c9ced8';x.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*.48:r,a=-Math.PI/2+k*Math.PI/5;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();x.fill();x.strokeStyle='#6a707c';x.lineWidth=.45;x.stroke();
-      x.fillStyle='#ffffffb0';for(let k=0;k<5;k++){const a=-Math.PI/2+k*1.2566;x.beginPath();x.arc(Math.cos(a)*r*.55,Math.sin(a)*r*.55,.28,0,7);x.fill()} // glitter
-      const on=dead?.6:.65+.35*Math.sin(t*.15+sx);x.globalAlpha=on*.45;x.fillStyle=led;x.beginPath();x.arc(0,0,r*.62,0,7);x.fill();x.globalAlpha=1; // the LED's glow
-      x.fillStyle=led;x.beginPath();x.arc(0,0,r*.3,0,7);x.fill();x.fillStyle='#ffffff';x.beginPath();x.arc(0,0,r*.15,0,7);x.fill();x.restore()};
-    // the two springs: coiled silver wires standing on the band, the stars bob and sway gently
-    const sp=[[.14,9.6,-.75,0,'#9a5cff',4],[.84,9,.62,2.1,'#3ee86a',3.8]].map(([u,len,lean,ph,c,r])=>{const[bx,by]=ofxBandP(u,-1),sw=dead?0:Math.sin(t*.09+ph)*.13,d=-Math.PI/2+lean+sw;return{bx,by,ex:bx+Math.cos(d)*len,ey:by+Math.sin(d)*len+(dead?0:Math.sin(t*.12+ph)*1.1),c,r,sw}});
-    x.save();x.strokeStyle='#b8bcc6';x.lineWidth=.5;for(const s of sp){const dx=s.ex-s.bx,dy=s.ey-s.by,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;x.beginPath();for(let k=0;k<=24;k++){const q=k/24,w=Math.sin(q*Math.PI*9)*.85*Math.min(1,q*6,(1-q)*6),px=s.bx+dx*q+nx*w,py=s.by+dy*q+ny*w;k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}x.restore();
-    ofxSpr('anyo2'+yr,-4,-31,30,23,()=>{
-      // the letters: silver glitter cut-outs standing on the band behind the tinsel, two lines, dark edge so they read
-      const[lx,ly]=ofxBandP(.5,-7.2),[ax,ay]=ofxBandP(.54),[bx2,by2]=ofxBandP(.46);x.save();x.translate(lx,ly);x.rotate(Math.atan2(ay-by2,ax-bx2)*.6);
-        x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='#3a3f4a';
-        x.save();x.scale(.8,.8);x.font='700 5.5px Fredoka,sans-serif';x.lineWidth=1.1;x.strokeText('HAPPY',0,-2.9);x.fillStyle='#e6e9f0';x.fillText('HAPPY',0,-2.9);x.restore();
-        x.font='700 3.3px Fredoka,sans-serif';x.lineWidth=.8;x.strokeText('NEW YEAR',0,1.4);x.fillStyle='#e6e9f0';x.fillText('NEW YEAR',0,1.4);
-        x.fillStyle='#ffffff';for(const[a,b]of[[-4.6,-3],[-1.4,-1.6],[2.2,-3.2],[4.8,-1.8],[-3.2,1.6],[.6,.9],[3.4,1.7]]){x.beginPath();x.arc(a,b,.22,0,7);x.fill()}x.restore();
-      // the silver tinsel tuft in the middle of the band
-      for(let k=0;k<40;k++){const u=.32+k*.009,[px,py]=ofxBandP(u,-.7),a=-Math.PI/2+((k*7)%9-4)*.19,l=3.2+((k*5)%4)*.7;x.strokeStyle=['#c4cad4','#f6f7fa','#8f96a4','#e2e5ec'][k%4];x.lineWidth=.5;
-        x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a+.35)*l*.55,py+Math.sin(a+.35)*l*.55,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
-      // the band: black, a thin shine; cut by the head's outline at both ends (it wraps round)
-      x.save();ofxHeadClip();x.strokeStyle='#000000';x.lineWidth=2.5;ofxBandPath();x.stroke();x.strokeStyle='#26262c';x.lineWidth=1.7;ofxBandPath();x.stroke();
-        x.strokeStyle='#6a6a76';x.lineWidth=.4;ofxBandPath(-.45,.04,.96);x.stroke();x.restore()});
-    if(!dead)for(let k=0;k<3;k++){const tw=Math.sin(t*.22+k*2.3);const[gx,gy]=ofxBandP(.4+k*.1,-3.4);twk(gx,gy,.5+Math.max(0,tw)*.7,Math.max(0,tw)*.8)}
-    for(const s of sp)star(s.ex,s.ey,s.r,s.c,s.sw*2)}
+    // tinsel fan, "HAPPY NEW YEAR" glitter letters and two silver glitter stars on springy wires that bob, each with a little LED (purple
+    // and green). (dubi3, her note «make it look better, but I like the little stars»): the stars stay and get a rounded shape, a soft
+    // metallic shading, a shine and a chrome rim; the tinsel now fans out BEHIND the letters (it used to cover NEW YEAR); the letters are
+    // bigger, evenly spaced on a gentle arch, with a dark edge, a bright top and glitter; the band is black satin with a shine and a row of
+    // little rhinestones; each spring stands in a silver cap on the band and is drawn as a two-tone coil. Band, letters, tinsel and the
+    // stars' bodies are painted once (ofxSpr); per frame only the springs are stroked, the star sprites drawn and the LEDs pulse,
+    // with no arrays or strings made per frame
+    if(!ANYO3){ANYO3=new Float64Array(12);{const d=new Date();ANYO3K='anyo3'+(d.getMonth()>=9?d.getFullYear()+1:d.getFullYear())} // (the year only keys the sprite)
+      let p=ofxBandP(.14,-1);ANYO3[0]=p[0];ANYO3[1]=p[1];p=ofxBandP(.84,-1);ANYO3[2]=p[0];ANYO3[3]=p[1];
+      for(let k=0;k<4;k++){p=ofxBandP(.38+k*.08,-2.6-(k%2)*.9);ANYO3[4+k*2]=p[0];ANYO3[5+k*2]=p[1]}}
+    ofxSpr(ANYO3K,-8,-34,38,27,anyo3Paint);
+    // the springs: a two-tone coil from the cap to the star; the stars bob and sway gently
+    for(let i=0;i<2;i++){const bx=ANYO3[i*2],by=ANYO3[i*2+1],len=i?9:9.6,lean=i?.62:-.75,ph=i?2.1:0,sw=dead?0:Math.sin(t*.09+ph)*.13,d=-Math.PI/2+lean+sw,
+        ex=bx+Math.cos(d)*len,ey=by+Math.sin(d)*len+(dead?0:Math.sin(t*.12+ph)*1.1),dx=ex-bx,dy=ey-by,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+      for(let pass=0;pass<2;pass++){x.strokeStyle=pass?'#eef0f4':'#6f7682';x.lineWidth=pass?.3:.72;x.beginPath();
+        for(let k=0;k<=26;k++){const q=k/26,w=Math.sin(q*Math.PI*9)*.85*Math.min(1,q*6,(1-q)*6),px=bx+dx*q+nx*w,py=by+dy*q+ny*w-(pass?.12:0);k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+      const r=i?3.8:4;x.save();x.translate(ex,ey);x.rotate(sw*2);ofxSpr(i?'anyo3sB':'anyo3sA',-r-.8,-r-.8,2*r+1.6,2*r+1.6,i?anyo3StarB:anyo3StarA);
+        const on=dead?.6:.65+.35*Math.sin(t*.15+ex);x.globalAlpha=on*.5;x.fillStyle=i?'#3ee86a':'#9a5cff';x.beginPath();x.arc(0,0,r*.6,0,7);x.fill();x.globalAlpha=1; // the LED's glow
+        x.beginPath();x.arc(0,0,r*.3,0,7);x.fill();x.fillStyle='#ffffff';x.beginPath();x.arc(-r*.06,-r*.07,r*.13,0,7);x.fill();x.restore()}
+    // little glints that come and go on the tinsel
+    if(!dead){x.strokeStyle='#ffffff';x.lineWidth=.45;for(let k=0;k<4;k++){const tw=Math.sin(t*.22+k*2.3);if(tw<=.05)continue;const gx=ANYO3[4+k*2],gy=ANYO3[5+k*2],s=.5+tw*.7;
+      x.globalAlpha=tw*.85;x.beginPath();x.moveTo(gx-s,gy);x.lineTo(gx+s,gy);x.moveTo(gx,gy-s);x.lineTo(gx,gy+s);x.stroke()}x.globalAlpha=1}}
   if(o==='flag'&&ofBk){ // (drawn under the near wing) tiny Puerto Rico flag on a stick: 5 red/white stripes, light-blue triangle, white star.
     // (round 2, her note "la bandera tiene que estar alineada con el palo"): the flag is ATTACHED to the pole: its hoist edge (the triangle
     // side) runs exactly along the pole, from just under the gold ball down, and it flies out to the right of the pole. Only the fly end
@@ -3931,7 +3989,7 @@ function drawOutfit(dead){const o=marOf(outfit);if(o==='suguay'){gqSuguay(dead);
       x.font='700 5.6px Fredoka,sans-serif';x.textAlign='center';x.textBaseline='middle';x.strokeStyle='#1f4fa8';x.lineWidth=.78;x.strokeText('PR',2.4,-8.6);x.fillStyle='#fff';x.fillText('PR',2.4,-8.6);
       x.fillStyle='#c81f2a';x.beginPath();x.ellipse(0,-14.9,1.8,.9,0,0,7);x.fill();x.strokeStyle='#8f1520';x.lineWidth=.4;x.stroke(); // button
       x.restore()})}
-  if(o==='dubi'){ // el dubi: no hair, so she wraps her head feathers flat ROUND her head (like a real dubi: the hair combed round the head
+  if(o==='dubi'){ /*dubi3:v2*/ // el dubi: no hair, so she wraps her head feathers flat ROUND her head (like a real dubi: the hair combed round the head
     // in one direction, smooth and shiny) and holds it with pinchos. (round 3, her note "Keep trying pero mejor", after the round-2 note
     // "no parecen hair clips, muy gordos; 4 o 5; el clip en la otra dirección; más estrecho al final, en punta"): real bobby pins are
     // thin dark wire, one prong straight and one crimped in little waves, a round bend at the closed end and tiny rubber tips. Five of them
@@ -3939,30 +3997,10 @@ function drawOutfit(dead){const o=marOf(outfit);if(o==='suguay'){gqSuguay(dead);
     // the combed strands sweeping round the head and a glossy sheen. (food4, her r2 vote «casi»: polished) the pins are a touch bolder so the
     // crimp reads at game size, each casts a soft shadow on the wrap (they lie ON the hair) and has a bright glint on the bend; the hair
     // between them is pressed flat in a little groove. Painted once (ofxSpr): no per-frame cost
-    ofxSpr('dubi4',-3,-21,28,18,()=>{x.save();x.translate(11,-7);
-      const cap=()=>{x.beginPath();x.arc(0,0,12.3,Math.PI*.92,-Math.PI*.2);x.bezierCurveTo(5,-6.5,-3,-6,-12.2,1.8);x.closePath()};
-      const g=x.createLinearGradient(-10,-12,8,-2);g.addColorStop(0,'#2f9a42');g.addColorStop(.45,'#6fd47c');g.addColorStop(.55,'#45b852');g.addColorStop(1,'#2a8a3a');
-      x.fillStyle=g;cap();x.fill();
-      x.save();cap();x.clip();
-        // the combed strands, sweeping round the head in one direction (the wrap), fine and many so it reads as hair, not a helmet
-        x.lineCap='round';for(let k=0;k<13;k++){const r=5.2+k*.58;x.strokeStyle=k%2?'#1f6b3466':'#a6f0ae55';x.lineWidth=.35;x.beginPath();x.arc(0,0,r,Math.PI*1.02+(k%3)*.06,Math.PI*1.86-(k%4)*.05);x.stroke()}
-        x.strokeStyle='#1f6b3488';x.lineWidth=.5;x.beginPath();x.moveTo(-10.6,-1.6);x.quadraticCurveTo(-7,-7.6,.4,-9.2);x.stroke(); // where the wrap tucks under
-        x.strokeStyle='#ffffff70';x.lineWidth=1.3;x.beginPath();x.arc(0,0,9.4,Math.PI*1.12,Math.PI*1.42);x.stroke(); // the glossy sheen
-        x.strokeStyle='#ffffff40';x.lineWidth=.6;x.beginPath();x.arc(0,0,7.2,Math.PI*1.2,Math.PI*1.36);x.stroke();
-      x.restore();
-      x.strokeStyle='#1f6b34';x.lineWidth=1;cap();x.stroke();
-      // the pinchos
-      for(const[a,r0]of[[-2.86,6.3],[-2.42,6],[-1.98,6],[-1.56,6.5],[-1.16,7.8]]){x.save();x.rotate(a);x.lineCap='round';x.lineJoin='round';
-        const L=12.4,w=.42,top=()=>{x.beginPath();x.moveTo(r0,-w);for(let k=1;k<=14;k++){const q=k/14;x.lineTo(r0+(L-r0)*q,-w+q*.2+Math.sin(q*Math.PI*5)*.2*(q>.08?1:0))}},
-          bot=()=>{x.beginPath();x.moveTo(r0,w);x.lineTo(L,.12)},bend=()=>{x.beginPath();x.arc(r0,0,w,Math.PI/2,Math.PI*1.5)};
-        x.save();x.rotate(-a);cap();x.rotate(a);x.clip();x.translate(.25,.35);x.strokeStyle='#14502a55';x.lineWidth=1.1;top();x.stroke();bot();x.stroke();bend();x.stroke();x.restore(); // its shadow on the wrap
-        x.strokeStyle='#2c3138';x.lineWidth=.86;top();x.stroke();bot();x.stroke();bend();x.stroke(); // a fine dark edge so they read on the green
-        x.strokeStyle='#d4dae2';x.lineWidth=.46;top();x.stroke();bot();x.stroke();bend();x.stroke(); // the metal
-        x.strokeStyle='#ffffffd0';x.lineWidth=.18;x.beginPath();x.moveTo(r0+1.2,-w-.05);x.lineTo(r0+3.6,-w+.02);x.stroke();
-        x.fillStyle='#ffffff';x.beginPath();x.arc(r0-w*.55,-.12,.17,0,7);x.fill();               // the glint on the bend
-        x.fillStyle='#2c3138';for(const yy of[-w+.2,.12]){x.beginPath();x.arc(L+.05,yy,.3,0,7);x.fill()} // the little rubber tips
-        x.restore()}
-      x.restore()})}
+    // (dubi3 v2, 26 dic, her verdict: «el placement de los pinchos en el original estaban bien; es el dibujo del pinche»): same wrap, same
+    // five places and angles; only each pin is now a small silver DUCKBILL clip like her photo: a long flat bill tapering to a point,
+    // a slot and a row of punched holes down it, the lower jaw just showing under it, and a tiny box hinge at the base (the old bend)
+    ofxSpr('dubi6',-3,-21,28,18,dubi3Paint)}
   if(o==='surf'){ // a surfboard for Rincón, carried in her feet: white with a red stringer, the sky-blue nose with the white star, a fin underneath
     x.save();x.translate(3,17.5);x.rotate(-.07);
     const bd=()=>{x.beginPath();x.moveTo(-21,0);x.bezierCurveTo(-21,-4,-8,-4.4,6,-4.2);x.bezierCurveTo(16,-4,23,-2,25,0);x.bezierCurveTo(23,2,16,4,6,4.2);x.bezierCurveTo(-8,4.4,-21,4,-21,0);x.closePath()};
